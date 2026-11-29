@@ -17,8 +17,8 @@ const isPalm = e => e.pointerType === 'touch' && (PEN.down || Date.now() - PEN.l
    (v327) หรือวนทับตัวเอง ≥ minCross ครั้ง (ขีดวน) · ตัดสินตอนยกปากกาเท่านั้น (ระหว่างขีดแค่ทำให้จางบอกล่วงหน้า) · เส้นตรงเส้นเดียวไม่มีวันนับ
    เส้นที่ถูกลบ (v327): ≥ minCover ของความยาวเส้นอยู่ใน "พื้นที่ที่ขีดทับ" = ทางเดินปากกาหนา rad px + อุดช่องระหว่างรอบขีด ≤ fill px (scrubRegion) — เส้นข้าง ๆ / คำข้าง ๆ ไม่ถูกลบ
    ระหว่างขีด: เมื่อจำได้แล้ว รอยขีดจางลงเป็นสีเทา และเส้นที่จะถูกลบจางลง (บอกล่วงหน้า) · ยกปากกา = ลบทันที · ย้อน/ทำซ้ำได้ */
-const SCRUB = { minRev: 4, minLeg: 7, sharpCos: -.25, sharpShare: .6, minCross: 4, minDens: 3, minSpeed: .25, maxSize: 360, minCover: .45, rad: 9, fill: 16 };
-const SCRUB_LV = { low: { minRev: 5, minDens: 3.6, minCover: .6, sharpShare: .7, minSpeed: .4, minCross: 6 }, normal: {}, high: { minRev: 3, minDens: 2.4, minCover: .3, sharpShare: .5, minSpeed: .15, minCross: 3 } };
+const SCRUB = { minRev: 4, minLeg: 7, sharpCos: -.25, sharpShare: .6, minCross: 7, minDens: 3, minSpeed: .25, maxSize: 360, minCover: .45, rad: 9, fill: 16 };
+const SCRUB_LV = { low: { minRev: 5, minDens: 3.6, minCover: .6, sharpShare: .7, minSpeed: .4, minCross: 9 }, normal: {}, high: { minRev: 3, minDens: 2.4, minCover: .3, sharpShare: .5, minSpeed: .15, minCross: 5 } };
 const scrubCfg = () => Object.assign({}, SCRUB, SCRUB_LV[(typeof SET !== 'undefined' && SET.scrubLv) || 'normal'] || {});
 const scrubOn = () => typeof SET === 'undefined' || SET.scrubErase !== false;
 function scrubRes(P, step = 3) { if (!P.length) return []; const out = [{ x: P[0].x, y: P[0].y }]; let px = P[0].x, py = P[0].y, acc = 0; /* even spacing (step px), points added between far-apart samples */
@@ -50,7 +50,7 @@ function scrubShape(pts, ms, cfg = scrubCfg()) {
     if (rv.length > rev.length) rev = rv; }
   if (rev.length < cfg.minRev) return null;
   const sharp = rev.filter(k => { const a = R[Math.max(0, k - 3)], m = R[k], b = R[Math.min(R.length - 1, k + 3)], v1 = [m.x - a.x, m.y - a.y], v2 = [b.x - m.x, b.y - m.y], n = Math.hypot(...v1) * Math.hypot(...v2); return n && (v1[0] * v2[0] + v1[1] * v2[1]) / n < cfg.sharpCos; }).length;
-  if (sharp / rev.length < cfg.sharpShare && scrubCross(R) < cfg.minCross) return null; /* v327: วนเป็นห่วงทับตัวเองหลายรอบ (ขีดวน) ก็นับ แม้มุมกลับไม่แหลม */
+  if (sharp / rev.length < cfg.sharpShare && (scrubCross(R) < cfg.minCross || len / size < cfg.minDens * 1.6)) return null; /* v330: ลายมือวน ๆ (8 0 ม ทับรอยเดิม) ไม่ใช่ขีดลบ — ขีดวนต้องวนทับตัวเองหลายรอบและแน่น */ /* v327: วนเป็นห่วงทับตัวเองหลายรอบ (ขีดวน) ก็นับ แม้มุมกลับไม่แหลม */
   return { R, H: scrubHull(R), box: [x0, y0, x1, y1], G: scrubRegion(R, cfg) }; }
 /* v327: how many times the gesture crosses itself (segments 6 px apart, neighbours skipped) */
 const scrubSegX = (a, b, c, d) => { const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)), o1 = o(a, b, c), o2 = o(a, b, d), o3 = o(c, d, a), o4 = o(c, d, b); return o1 * o2 <= 0 && o3 * o4 <= 0 && !(o1 === 0 && o2 === 0 && o3 === 0 && o4 === 0); }; /* touching at an end counts (exact grid points) · collinear does not */
@@ -131,6 +131,7 @@ class InkPad {
     canvas.addEventListener('pointermove', e => this.move(e));
     canvas.addEventListener('pointerup', e => this.up(e));
     canvas.addEventListener('pointercancel', e => this.up(e));
+    canvas.addEventListener('lostpointercapture', e => { if (e.pointerId === this.pid) this.up(e); });
     this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(canvas); canvas.__pad = this;
     this.resize();
   }
@@ -145,6 +146,7 @@ class InkPad {
   down(e) {
     if (this.o.disabled || isPalm(e)) return;
     if (e.pointerType === 'pen' && this.cur && this.cur.type !== 'pen') { this.strokes.pop(); this.cur = null; this.redraw(); }
+    if ((this.cur || this.er) && e.pointerType === 'pen' && e.pointerId !== this.pid) this.up({ pointerId: this.pid, type: 'pointerup' }); /* v330: ยกปากกาครั้งก่อนหาย (ไม่มี pointerup) — ปิดเส้นเก่าก่อน ไม่ให้ช่องค้างเขียนไม่ติด */
     if (this.cur || this.er) return;
     e.preventDefault(); e.stopPropagation();
     try { this.c.setPointerCapture(e.pointerId); } catch (_) { }
@@ -438,6 +440,10 @@ function animateDigit(canvas, d, opts = {}) {
 }
 
 /* ---------------- Scratch layer (ทด) ---------------- */
+/* v330 (ผู้ใช้ขอ: เขียนด้วยปากกาติดบ้างไม่ติดบ้าง) ที่ที่ Apple Pencil เริ่มเขียนทดได้เมื่อปิดโหมดทด: ที่ว่าง และกระดานครู (.d1b ทั้งแผ่น — เดิมกระดานเป็น .ia ทั้งแผ่น เขียนทับไม่ติดเลย)
+   ไม่เริ่มบนปุ่ม ตัวเลือก ของที่ลาก แป้นตัวเลข ช่องเขียนคำตอบ และแถบบน/ล่าง · แตะเบา ๆ (ไม่ลาก) = แตะปกติ (ส่งคลิกให้เอง) */
+const PEN_NO = 'button,a,canvas,input,textarea,select,.opt,.xopt,.h6-chip,.chip,.keypad,.mi,.pi,.ncard,.slot,.counter,.heart,.obj.tappable,.drag,.piece,[draggable="true"],.topbar,.bottombar,.modal-bg,.sheet,.scratch-tools,.d1b-again';
+const penFree = t => !!t && !t.closest(PEN_NO) && (!t.closest('.ia') || !!t.closest('.d1b'));
 const Scratch = {
   on: false, enabled: false, color: '#4C9BF0', strokes: [], cur: null, hist: [], fwd: [], tool: 'pen', emode: (() => { try { return localStorage.getItem('eraseMode') || 'standard'; } catch (_) { return 'standard'; } })(),
   /* v327: เลือกปากกา / ยางลบ และโหมดยางลบ */
@@ -483,7 +489,7 @@ const Scratch = {
     // Apple Pencil: write anywhere on blank space even when scratch mode is off
     document.addEventListener('pointerdown', e => {
       if (this.on || !this.enabled || !SET.penAnywhere || e.pointerType !== 'pen') return;
-      if (e.target.closest('button,a,canvas,input,.ia,.mi,.pi,.opt,.ncard,.slot,.counter,.heart,.obj.tappable,.topbar,.bottombar,.modal-bg,.sheet')) return;
+      if (!penFree(e.target)) return;
       e.preventDefault(); this.start(e, true);
       const mv = ev => this.move(ev), up = ev => { this.end(ev); removeEventListener('pointermove', mv, true); removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true); };
       addEventListener('pointermove', mv, true); addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
@@ -491,17 +497,17 @@ const Scratch = {
     // fingers scroll the page; an Apple Pencil on blank space writes instead of scrolling (Safari reports touchType 'stylus')
     document.addEventListener('touchstart', e => {
       if (this.on || !this.enabled || !SET.penAnywhere) return; const t = e.touches[0]; if (!t || t.touchType !== 'stylus') return;
-      if (e.target.closest('button,a,canvas,input,.ia,.mi,.pi,.opt,.ncard,.slot,.counter,.heart,.obj.tappable,.topbar,.bottombar,.modal-bg,.sheet')) return;
+      if (!penFree(e.target)) return;
       e.preventDefault();
     }, { passive: false, capture: true });
     // swallow the click that follows a pen scribble so it doesn't advance the lesson
-    document.addEventListener('click', e => { if (this.ours) return; if (Date.now() < (this.blockClickUntil || 0)) { e.stopPropagation(); e.preventDefault(); } }, true);
+    addEventListener('click', e => { if (this.ours) return; if (Date.now() < (this.blockClickUntil || 0)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); /* v330: ฟังที่ window (ก่อนกระดานครูที่ฟัง click ที่ window) — เขียนทับกระดานแล้วกระดานไม่เดินเอง */
   },
   resize() {
     const d = devicePixelRatio || 1; this.c.width = innerWidth * d; this.c.height = innerHeight * d;
     this.c.style.width = innerWidth + 'px'; this.c.style.height = innerHeight + 'px'; this.x.setTransform(d, 0, 0, d, 0, 0); this.redraw();
   },
-  start(e, passive) { if (!passive && (this.tool === 'eraser' || inkEraserTip(e))) { const p = { x: e.clientX, y: e.clientY }; this.er = { id: e.pointerId, last: p, snap: this.strokes.slice(), ch: inkErase(this.strokes, p, p, this.emode) }; this.redraw(); inkCursor(this.x, p, this.emode); return; } this.cur = { pts: [{ x: e.clientX, y: e.clientY }], color: this.color, id: e.pointerId, moved: 0, passive, t0: performance.now() }; this.strokes.push(this.cur); this.drawSeg(this.cur); },
+  start(e, passive) { if (e.pointerType === 'pen' && this.cur && this.cur.type !== 'pen') { const i = this.strokes.lastIndexOf(this.cur); if (i >= 0) this.strokes.splice(i, 1); this.cur = null; this.tapC = null; this.redraw(); } /* v330: ฝ่ามือแตะก่อนปากกา — ทิ้งรอยฝ่ามือ ปากกาเขียนต่อได้ */ if (!passive && (this.tool === 'eraser' || inkEraserTip(e))) { const p = { x: e.clientX, y: e.clientY }; this.er = { id: e.pointerId, last: p, snap: this.strokes.slice(), ch: inkErase(this.strokes, p, p, this.emode) }; this.redraw(); inkCursor(this.x, p, this.emode); return; } this.cur = { pts: [{ x: e.clientX, y: e.clientY }], color: this.color, id: e.pointerId, type: e.pointerType, moved: 0, passive, t0: performance.now() }; this.strokes.push(this.cur); this.drawSeg(this.cur); },
   move(e) {
     const r = this.er; if (r && e.pointerId === r.id) { const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; let p = r.last; for (const ev of (evs.length ? evs : [e])) { const q = { x: ev.clientX, y: ev.clientY }; if (inkErase(this.strokes, p, q, this.emode)) r.ch = true; p = q; } r.last = p; this.redraw(); inkCursor(this.x, p, this.emode); return; }
     const s = this.cur; if (!s || e.pointerId !== s.id) return;
@@ -509,19 +515,19 @@ const Scratch = {
     for (const ev of (evs.length ? evs : [e])) { const l = s.pts[s.pts.length - 1]; s.moved += Math.hypot(ev.clientX - l.x, ev.clientY - l.y); s.pts.push({ x: ev.clientX, y: ev.clientY }); if (!s.__scrub) this.drawSeg(s); }
     if (scrubLive(s, this.strokes) || s.__scrub) this.redraw(); /* v263: กำลังขีดลบ → รอยขีดเป็นสีเทาจาง เส้นที่จะถูกลบจางลง */
   },
+  tapAt(x, y) { const el = this.under(x, y); if (!el) return; const o = { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 99, pointerType: 'touch', isPrimary: true };
+    try { el.dispatchEvent(new PointerEvent('pointerdown', o)); el.dispatchEvent(new PointerEvent('pointerup', o)); } catch (_) {}
+    this.ours = true; try { const b = el.closest('button, a, label'); if (b) b.click(); else el.dispatchEvent(new MouseEvent('click', o)); } finally { this.ours = false; } this.blockClickUntil = Date.now() + 500; },
   under(x, y) { this.c.style.pointerEvents = 'none'; const el = document.elementFromPoint(x, y); this.c.style.pointerEvents = ''; return el; },
   end(e) {
     const T = this.tapC; if (T && e.pointerId === T.id) { this.tapC = null;
       if (T.moved < 12 && Date.now() - T.t < 700 && e.type !== 'pointercancel') { // finger tap → act like a normal tap on the page
         const s = this.cur; if (s && s.id === e.pointerId) { this.cur = null; this.strokes.pop(); this.redraw(); }
         if (this.er && this.er.id === e.pointerId) { this.strokes = this.er.snap; this.er = null; this.redraw(); }
-        const el = this.under(T.x, T.y); if (!el) return;
-        const o = { bubbles: true, cancelable: true, clientX: T.x, clientY: T.y, pointerId: 99, pointerType: 'touch', isPrimary: true };
-      try { el.dispatchEvent(new PointerEvent('pointerdown', o)); el.dispatchEvent(new PointerEvent('pointerup', o)); } catch (_) {}
-        this.ours = true; try { const b = el.closest('button, a, label'); if (b) b.click(); else el.dispatchEvent(new MouseEvent('click', o)); } finally { this.ours = false; } this.blockClickUntil = Date.now() + 500; return; } }
+        this.tapAt(T.x, T.y); return; } }
     const r = this.er; if (r && e.pointerId === r.id) { this.er = null; if (r.ch && e.type !== 'pointercancel') { this.hist.push({ snap: r.snap, after: this.strokes.slice() }); this.fwd = []; } else if (r.ch) this.strokes = r.snap; this.redraw(); return; }
     const s = this.cur; if (!s || e.pointerId !== s.id) return; this.cur = null;
-    if (s.passive && s.moved < 6) { this.strokes.pop(); this.redraw(); return; } if (s.passive) this.blockClickUntil = Date.now() + 400;
+    if (s.passive && s.moved < 6) { this.strokes.pop(); this.redraw(); if (e.type !== 'pointercancel') this.tapAt(s.pts[0].x, s.pts[0].y); return; } if (s.passive) this.blockClickUntil = Date.now() + 400; /* v330: ปากกาแตะ = แตะ (ส่งคลิกเอง — iPad ไม่ส่งคลิกเพราะกัน touchstart ไว้) */
     const gone = e.type !== 'pointercancel' && scrubDo(s, this.strokes); /* v263: ขีดซ้ำเพื่อลบ */
     this.hist.push(gone ? { gone } : { add: s }); this.fwd = []; this.redraw();
   },

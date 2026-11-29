@@ -109,6 +109,27 @@ def run():
     res['eraser-standard-cross'] = ok(n() == 2 and pg.evaluate("Math.min(...Scratch.strokes[0].pts.map(p => p.x)) > 395"), str(n()))
     pg.evaluate("Scratch.undo()"); res['eraser-undo-exact'] = ok(pg.evaluate("JSON.stringify(Scratch.strokes.map(s => s.pts))") == before)
     pg.evaluate("Scratch.redo()"); res['eraser-redo'] = ok(n() == 2, str(n()))
+    # 6e v330 pen reliability: Apple Pencil with the scratch layer OFF (pen-anywhere) writes on the teacher board too,
+    # a pen tap still steps the board, buttons are not drawn on, loopy handwriting over old ink is kept, a lost pen-up does not lock the answer pad
+    pg.evaluate("Scratch.clear(); Scratch.toggle(false); Scratch.enabled = true; SET.penAnywhere = true; SET.scrubLv = 'normal'; startTeach(LESSONS.findIndex(L => L.id === 231), 0); 0"); pg.wait_for_timeout(2500)
+    beats = lambda: pg.evaluate("document.querySelectorAll('#stage .d1b-ink').length")
+    b0 = beats(); box = pg.evaluate("(() => { const r = document.querySelector('#stage .d1b-svg').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })()")
+    bx, by = box[0] + box[2] * .3, box[1] + box[3] * .5
+    pen([(bx + k * 6, by + (k % 3) * 2) for k in range(20)]); pg.wait_for_timeout(300)
+    res['pen-on-board-writes'] = ok(pg.evaluate("Scratch.strokes.length") == 1 and beats() == b0, f"strokes {pg.evaluate('Scratch.strokes.length')} beats {b0}->{beats()}")
+    for _ in range(3): pen([(bx + 40, by + 40), (bx + 41, by + 40)]); pg.wait_for_timeout(700)  # a tap first finishes the drawing, the next one steps
+    res['pen-tap-steps-board'] = ok(beats() > b0 and pg.evaluate("Scratch.strokes.length") == 1, f"beats {b0}->{beats()}")
+    btn = pg.evaluate("(() => { const b = [...document.querySelectorAll('#stage button')].find(b => b.offsetWidth > 20 && !/ทด|map|แผนที่/.test(b.textContent + (b.getAttribute('aria-label') || ''))); const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()")
+    n0 = pg.evaluate("Scratch.strokes.length"); pen([(btn[0] - 6, btn[1]), (btn[0] + 6, btn[1] + 2), (btn[0] + 10, btn[1] + 4)]); pg.wait_for_timeout(300)
+    res['pen-not-on-buttons'] = ok(pg.evaluate("Scratch.strokes.length") == n0, str(pg.evaluate("Scratch.strokes.length")) + ' ' + str(n0))
+    pg.evaluate("Scratch.clear(); Scratch.toggle(true); 0")
+    for d in ['8', '2']:
+        reset(); digit(d, 505, 290, True); digit(d, 507, 292, True); res[f'rewrite-{d}-kept'] = ok(n() == 2, str(n()))
+    # palm resting first, then the pen: the palm mark goes, the pen writes
+    reset(); pg.evaluate("(() => { const c = document.getElementById('scratch'), o = (id, t, x, y) => new PointerEvent(t, { pointerId: id, pointerType: id === 7 ? 'touch' : 'pen', clientX: x, clientY: y, bubbles: true, cancelable: true, isPrimary: true, buttons: 1 });"
+      "c.dispatchEvent(o(7, 'pointerdown', 600, 600)); c.dispatchEvent(o(7, 'pointermove', 604, 606)); c.dispatchEvent(o(8, 'pointerdown', 300, 300)); for (let i = 1; i < 12; i++) c.dispatchEvent(o(8, 'pointermove', 300 + i * 6, 300)); c.dispatchEvent(o(8, 'pointerup', 366, 300)); c.dispatchEvent(o(7, 'pointerup', 604, 606)); })()")
+    pg.wait_for_timeout(200)
+    res['palm-then-pen'] = ok(n() == 1 and pg.evaluate("Scratch.strokes[0].pts[0].x") == 300, str(n()))
     # 7 the answer pad (InkPad): scratch erases there too, undo brings it back, recognition is told
     pg.evaluate("Scratch.toggle(false); Scratch.clear(); window.__pd = (() => { const c = document.createElement('canvas'); Object.assign(c.style, { position: 'fixed', left: '200px', top: '200px', width: '500px', height: '300px', zIndex: 9999, background: '#fff' }); document.body.append(c); window.__calls = 0; return new InkPad(c, { onStroke: () => window.__calls++ }); })(); 0")
     pg.wait_for_timeout(200)
@@ -117,6 +138,10 @@ def run():
     pg.evaluate("__pd.undo()"); res['pad-undo'] = ok(pg.evaluate("__pd.strokes.length") == 4)
     pg.evaluate("__pd.tool = 'eraser'; Scratch.emode = 'stroke'"); path([(330, 270), (332, 350)], 3); res['pad-eraser'] = ok(pg.evaluate("__pd.strokes.length") == 2, str(pg.evaluate("__pd.strokes.length")))
     pg.evaluate("__pd.undo()"); res['pad-eraser-undo'] = ok(pg.evaluate("__pd.strokes.length") == 4)
+    pg.evaluate("__pd.tool = 'pen'; 0")
+    lost = pg.evaluate("(() => { const c = __pd.c, r = c.getBoundingClientRect(), o = (id, t, x, y) => new PointerEvent(t, { pointerId: id, pointerType: 'pen', clientX: r.left + x, clientY: r.top + y, bubbles: true, cancelable: true, isPrimary: true, buttons: 1 }), n = __pd.strokes.length;"
+      "c.dispatchEvent(o(21, 'pointerdown', 40, 40)); c.dispatchEvent(o(21, 'pointermove', 60, 50)); /* pen-up lost */ c.dispatchEvent(o(22, 'pointerdown', 120, 60)); c.dispatchEvent(o(22, 'pointermove', 150, 70)); c.dispatchEvent(o(22, 'pointerup', 150, 70)); return [n, __pd.strokes.length, !!__pd.cur]; })()")
+    res['pad-lost-penup'] = ok(lost[1] == lost[0] + 2 and not lost[2], str(lost))
     for k, v in res.items(): print(f'{k:22s} {v}')
     bad = [k for k, v in res.items() if not v.startswith('ok')]
     print(f'{len(res) - len(bad)} / {len(res)} checks pass' + (' ✓' if not bad else f' ✗ {bad}')); sys.exit(1 if bad else 0)
