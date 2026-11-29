@@ -222,8 +222,12 @@ Object.assign(Q, {
   /* which operation do we do first? */
   fFirst({ expr }) {
     const st = exprStep(expr), right = st.part, toks = exprTokens(expr), parts = [];
-    for (let j = 1; j < toks.length - 1; j++) if (toks[j].op && '+−×÷'.includes(toks[j].op) && toks[j - 1].lit && toks[j + 1].lit) parts.push(`${tokSrc([toks[j - 1]])} ${toks[j].op} ${tokSrc([toks[j + 1]])}`);
-    const opts = shuffle([...new Set([right, ...parts])]).slice(0, 3); if (!opts.includes(right)) opts[0] = right;
+    /* v331 (ผู้ใช้ขอ: ด่าน 526 มีตัวเลือกเดียว) ตัวลวง = ตัวเลขข้างเครื่องหมายแต่ละตัว ข้ามวงเล็บ (เช่น คูณก่อนทำในวงเล็บ) — ครบ 3 ตัวเลือกเสมอ */
+    const near = (j, d) => { for (let k = j + d; k >= 0 && k < toks.length; k += d) { if (toks[k].lit) return toks[k]; if (toks[k].op && '+−×÷'.includes(toks[k].op)) return null; } return null; };
+    for (let j = 1; j < toks.length - 1; j++) if (toks[j].op && '+−×÷'.includes(toks[j].op)) { const a = near(j, -1), b = near(j, 1); if (a && b) parts.push(`${tokSrc([a])} ${toks[j].op} ${tokSrc([b])}`); }
+    const lits = toks.filter(t => t.lit), ops = toks.filter(t => t.op && '+−×÷'.includes(t.op)), more = [];
+    if (lits.length > 1) ops.forEach(o => [[0, lits.length - 1], [1, lits.length - 1], [0, 1]].forEach(([i, k]) => { const a = tokSrc([lits[i]]), b = tokSrc([lits[k]]); if (i !== k && a !== b) more.push(`${a} ${o.op} ${b}`); }));
+    const opts = [right, ...[...new Set([...shuffle(parts), ...shuffle(more)])].filter(x => x !== right).slice(0, 2)];
     return { prompt: `${exprHTML(expr)}<br>ต้องคำนวณส่วนใด<span class="hl">ก่อน</span>?`, say: 'ต้องคำนวณส่วนใดก่อน',
       mount(bd, ctx) { bd.append(fNoPic() ? h('div', { class: 'fbig fq5', html: exprHTML(expr) }) : '', choices(ctx, shuffle(opts).map(o => ({ value: o, label: exprHTML(o) })), right, { hint: 'ลำดับ: ในวงเล็บก่อน → คูณ หาร (ซ้ายไปขวา) → บวก ลบ (ซ้ายไปขวา)' })); bd.querySelectorAll('.opt').forEach(o => o.classList.add('fopt')); } };
   },

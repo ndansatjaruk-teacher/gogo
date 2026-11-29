@@ -832,12 +832,12 @@ function qLayout(body) {
   const reset = () => { body.querySelectorAll('.ql-flat').forEach(n => n.classList.remove('ql-flat')); body.querySelectorAll('.ql-grid').forEach(n => n.classList.remove('ql-grid', 'ql-side'));
     body.querySelectorAll('.ql-top,.ql-left,.ql-right').forEach(n => { n.classList.remove(...CL); n.style.gridRow = ''; }); };
   const run = () => { const st0 = body.scrollTop; run0(); if (st0 && body.scrollTop !== st0) body.scrollTop = st0; }; // re-layout must not move the scroll (ผู้ใช้ขอ)
-  const run0 = () => { raf = 0; if (!body.isConnected) { mo.disconnect(); return; }
+  let wait = 0; const run0 = () => { raf = 0; if (!body.isConnected) { if (wait++ < 90) raf = requestAnimationFrame(run); else mo.disconnect(); return; } /* v331: ข้อลองทำสร้างก่อนติดหน้า — รอจนติดหน้าแล้วจัดวางเหมือนในเกม (เดิมเลิกเลย จัดวางไม่เหมือนเกม) */
+    body.querySelectorAll('.rowstack > .ans + .cap').forEach(cap => { const an = cap.previousElementSibling, sl = an.querySelector(':scope > .ans-slot'); if (!sl) return; // keep the unit beside its answer slot (v331: ก่อนทุกแบบ รวมแบบรูปซ้าย-ตอบขวา g4sd ที่เดิมหน่วยหล่นไปใต้แป้น)
+      const row = h('div', { class: 'ans-urow' }); sl.replaceWith(row); row.append(sl, cap); });
     if (body.querySelector('.g4sd')) { if (body.querySelector('.ql-grid')) reset(); return; } // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
     if (body.closest('.pzprac')) { if (body.querySelector('.ql-grid')) reset(); return; }
     if (body.querySelector('.feq-row')) { if (body.querySelector('.ql-grid')) reset(); return; } // ป.5: own row (fraction with the ? box left · keys right) // own fixed grid (pie-chart practice)
-    body.querySelectorAll('.rowstack > .ans + .cap').forEach(cap => { const an = cap.previousElementSibling, sl = an.querySelector(':scope > .ans-slot'); if (!sl) return; // keep the unit beside its answer slot
-      const row = h('div', { class: 'ans-urow' }); sl.replaceWith(row); row.append(sl, cap); });
     const kp = [...body.querySelectorAll('.keypad, canvas.pad')].find(k => k.offsetParent !== null), root = body.firstElementChild;
     if (!kp || !root || !root.contains(kp)) { if (body.querySelector('.ql-grid')) reset(); return; }
     const ans = kp.closest('.ans, .mc-ans') || kp.parentElement, P = kp.parentElement;

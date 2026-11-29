@@ -65,6 +65,8 @@ function ixDropBlank(body) {
   const btns = [...opts.querySelectorAll(':scope > .opt')]; if (btns.length < 2 || btns.length > 4) return;
   const T = targets[0]; T.classList.add('ix-dz'); opts.classList.add('ix-drag');
   opts.after(h('div', { class: 'cap ixcap' }, 'แตะคำตอบ หรือลากไปวางในช่องว่าง'));
+  { const q = opts.parentElement, fig = q && q.querySelector(':scope > .p4-fig'); /* v331 (ผู้ใช้ขอ): คำสั่งอยู่บนปุ่มตอบ · ไม่มีรูป (มีแต่ประโยค) → ปุ่มเรียงแถวเดียวใต้ประโยค · มีรูป → รูปซ้าย ปุ่มตอบขวา (ห่างขึ้น) */
+    if (q && fig) q.classList.add(fig.querySelector('svg:not(.icon):not(.ic), img, table, canvas') ? 'ixsd' : 'ixst'); }
   btns.forEach(b => {
     let st = null, ghost = null, swallow = false;
     b.addEventListener('pointerdown', e => { if (opts.dataset.done) return; st = { x: e.clientX, y: e.clientY, id: e.pointerId }; });

@@ -259,13 +259,27 @@ function checkButton(label, fn) { return h('button', { class: 'btn primary ia', 
    used by matchBoard (left ↔ right) and pairRows (top ↔ bottom)
    ========================================================= */
 const SVGNS = 'http://www.w3.org/2000/svg';
+/* v331 (ผู้ใช้ขอ) หัวเส้นที่ลากจับคู่ = ตัวละครตามโลกของชั้น: ป.1 รถ · ป.2 ปู · ป.3 ลิง · ป.4 อูฐ · ป.5 ค้างคาว · ป.6 แพะภูเขา · ม.1 ปลา · ม.2 แว่นขยาย · ม.3 เพนกวิน
+   เป็น <g class="lk-dot"> ที่ยังรับ setAttribute('cx'/'cy') ได้เหมือนวงกลมเดิม (เลื่อนด้วย transform) · หันหน้าตามทิศที่ลาก */
+const LK_MONKEY = `<ellipse cx="32" cy="60" rx="16" ry="3" fill="#2B2550" opacity=".12"/><path d="M44 50 q14 2 12 -12 q-1 -6 -6 -4" fill="none" stroke="#8A5A33" stroke-width="4" stroke-linecap="round"/><ellipse cx="32" cy="46" rx="14" ry="13" fill="#A86C3C"/><ellipse cx="32" cy="49" rx="8" ry="8" fill="#F1C99A"/><circle cx="14" cy="24" r="7" fill="#A86C3C"/><circle cx="50" cy="24" r="7" fill="#A86C3C"/><circle cx="14" cy="24" r="3.6" fill="#F1C99A"/><circle cx="50" cy="24" r="3.6" fill="#F1C99A"/><circle cx="32" cy="26" r="16" fill="#A86C3C"/><path d="M20 28 q0 -9 7 -8 q5 1 5 5 q0 -4 5 -5 q7 -1 7 8 q0 10 -12 10 q-12 0 -12 -10 z" fill="#F1C99A"/><circle cx="26.5" cy="26" r="2.6" fill="#2B2550"/><circle cx="37.5" cy="26" r="2.6" fill="#2B2550"/><circle cx="27.3" cy="25.2" r=".9" fill="#fff"/><circle cx="38.3" cy="25.2" r=".9" fill="#fff"/><path d="M28 33 q4 3 8 0" fill="none" stroke="#7A4524" stroke-width="2" stroke-linecap="round"/>`;
+const LK_LENS = `<path d="M40 40 l14 14" stroke="#7A4E2C" stroke-width="8" stroke-linecap="round"/><circle cx="27" cy="27" r="17" fill="#DDF1FF" stroke="#3B3355" stroke-width="5"/><path d="M18 22 q4 -7 12 -6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`;
+const lkArt = () => { const w = document.body.dataset.world || 'city', A = typeof ART !== 'undefined' ? ART : {}, S = typeof SCENERY !== 'undefined' ? SCENERY : {};
+  const k = { city: 'car', beach: 'crab', desert: 'camel', cave: 'bat', mountain: 'goat', river: 'fish' }[w]; if (w === 'desert' || w === 'cave') return S[k] || A[k] || '';
+  if (w === 'jungle') return LK_MONKEY; if (w === 'detect') return LK_LENS; if (w === 'polar' && typeof PL_PENG !== 'undefined') return `<g transform="translate(32 32) scale(1.7)">${PL_PENG}</g>`;
+  return A[k] || ''; };
+function lkHead(mk) { const g = mk('g', { class: 'lk-head' }), body = lkArt(), w = document.body.dataset.world || 'city', face = { city: -1, river: -1, desert: 1 }[w] || 0; let x = 0, y = 0, x0 = null, flip = 1; /* face: ทิศที่รูปหันอยู่เดิม (0 = สมมาตร ไม่กลับ) */
+  g.innerHTML = `<circle class="lk-ring" r="22"/>` + (body ? `<g class="lk-art"><svg x="-19" y="-19" width="38" height="38" viewBox="0 0 64 64" overflow="visible">${body}</svg></g>` : '');
+  const put = () => { g.setAttribute('transform', `translate(${x} ${y})`); const a = g.querySelector('.lk-art'); if (a && face) a.setAttribute('transform', `scale(${flip * face} 1)`); };
+  const sa = g.setAttribute.bind(g);
+  g.setAttribute = (k, v) => { if (k === 'cx') { const nx = +v; if (x0 == null) x0 = nx; if (Math.abs(nx - x) > 2) flip = nx < x ? -1 : 1; x = nx; put(); } else if (k === 'cy') { y = +v; put(); } else sa(k, v); };
+  return g; }
 function linker(wrap, svg, o) {
   // o: { sel: css for items, dir: 'h'|'v', anchor(el) → [x,y] in wrap coords, canLink(a,b), onLink(a,b) → true (ok) | false (wrong) }
   const mk = (t, at) => { const e = document.createElementNS(SVGNS, t); for (const k in at) e.setAttribute(k, at[k]); return e; };
   const curve = (p, q) => { if (o.dir === 'v') { const d = Math.max(24, Math.abs(q[1] - p[1]) * .45) * (q[1] >= p[1] ? 1 : -1); return `M${p[0]} ${p[1]} C${p[0]} ${p[1] + d} ${q[0]} ${q[1] - d} ${q[0]} ${q[1]}`; }
     const d = Math.max(24, Math.abs(q[0] - p[0]) * .45) * (q[0] >= p[0] ? 1 : -1); return `M${p[0]} ${p[1]} C${p[0] + d} ${p[1]} ${q[0] - d} ${q[1]} ${q[0]} ${q[1]}`; };
   const links = []; // { a, b, path }
-  const live = mk('path', { class: 'lk-live', fill: 'none' }), dot = mk('circle', { class: 'lk-dot', r: 9 });
+  const live = mk('path', { class: 'lk-live', fill: 'none' }), dot = lkHead(mk);
   let drag = null, raf = 0, sel = null;
   /* everything is kept in the board's OWN css pixels (what the svg draws in). getBoundingClientRect gives on-screen pixels, which differ
      whenever the page or the question is zoomed — so divide by the current on-screen scale of the board */

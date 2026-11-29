@@ -5,7 +5,7 @@
    + แตะชิปแทน simPrism5 simCuboid simIso simVolLayers simFill simTank simUnitConv ปุ่ม + −) → ② ทำให้ดู (ดินสอ) → ③ ลองทำ
    ตัด v5ex dcWalk dcStory · วางต่อจาก p5qd.js · ไม่แก้ p5v.js
    ========================================================= */
-const v5dCube = (G, o = {}) => s9fig([s9box(0, -.06, 0, G[0].length, .06, G.length, '#E8E2F5'), ...v5cubes(G, o)], { W: 400, H: 260, yaw: .55, pitch: .6, ...o });
+const v5dCube = (G, o = {}) => s9fig([s9under(0, -.06, 0, G[0].length, .06, G.length, '#E8E2F5'), ...v5cubes(G, o)], { W: 400, H: 260, yaw: .55, pitch: .6, ...o });
 const v5dLay = (w, l, hh) => v5dCube(Array.from({ length: w }, () => Array(l).fill(hh)), { layer: true });
 const v5dGlass = (L, W, Hh, lv, s = .1) => s9fig([s9glass(s9box(0, 0, 0, L * s, Hh * s, W * s)), ...(lv > 0 ? [s9box(0, 0, 0, L * s, lv * s, W * s, '#6FB2F5')] : [])], { W: 400, H: 260, yaw: .5, pitch: .4, hidden: true,
   labels: [{ a: [0, 0, W * s], b: [L * s, 0, W * s], t: `${L} ซม.` }, { a: [L * s, 0, 0], b: [L * s, 0, W * s], t: `${W}` }, { a: [L * s, 0, W * s], b: [L * s, Hh * s, W * s], t: `${Hh}` }] });

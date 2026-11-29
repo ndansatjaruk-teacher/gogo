@@ -22,9 +22,11 @@ function s9pyr(n, r, H, o = {}) { const soft = n > 16, b = s9ngon(n, r, -H / 2, 
   const F = [{ v: b.map((_, i) => i), col: o.base || S9C.b, hard: true, kind: 'base' }];
   for (let i = 0; i < n; i++) F.push({ v: [i, (i + 1) % n, n], col: o.side || S9C.c, hard: !soft, kind: 'side' });
   return { V, F, C: [0, -H / 4, 0] }; }
+const s9dist3 = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]);
 function s9box(x, y, z, w, hh, d, col = S9C.a, name) { const V = [[x, y, z], [x + w, y, z], [x + w, y, z + d], [x, y, z + d], [x, y + hh, z], [x + w, y + hh, z], [x + w, y + hh, z + d], [x, y + hh, z + d]];
   const F = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [3, 0, 4, 7]].map(v => ({ v, col, hard: true }));
   return { V, F, C: [x + w / 2, y + hh / 2, z + d / 2], name }; }
+const s9under = (...a) => Object.assign(s9box(...a), { under: 1 }); /* v331: แผ่นฐานใต้กองลูกบาศก์ วาดก่อนเสมอ */
 const s9glass = m => { m.F.forEach(f => { f.op = .22; f.col = '#BFDDF7'; }); m.glass = 1; return m; };
 const s9cube = (s = 2) => { const m = s9box(-s / 2, -s / 2, -s / 2, s, s, s, S9C.d); return m; };
 /* ---------- render: o.yaw o.pitch o.W o.H o.k o.hidden o.labels [{a,b,t}] o.sphere {r} o.center ---------- */
@@ -38,14 +40,14 @@ function s9render(meshes, o = {}) {
   const pr = p => { const q = s9rot(s9sub(p, cen), yaw, pitch); return [cx + q[0] * k, cy - q[1] * k, q[2]]; };
   const L = [-.35, .75, .55], ln = Math.hypot(...L), Ln = L.map(v => v / ln);
   let back = '', polys = [], marks = '';
-  meshes.forEach(m => { const P = m.V.map(pr), Cr = s9rot(s9sub(m.C, cen), yaw, pitch), E = {};
+  meshes.forEach((m, mi) => { const P = m.V.map(pr), Cr = s9rot(s9sub(m.C, cen), yaw, pitch), E = {}; m._P = P; m._E = E; m._mz = m.under ? -1e9 : Cr[2]; /* v331 */
     m.F.forEach((f, fi) => { const Q3 = f.v.map(i => { const q = s9rot(s9sub(m.V[i], cen), yaw, pitch); return q; }); let n = s9newell(Q3); const fc = s9mean(Q3); if (s9dot(n, s9sub(fc, Cr)) < 0) n = n.map(v => -v);
       const nl = Math.hypot(...n) || 1; f._front = n[2] / nl > 1e-6; f._lum = .72 + .34 * Math.max(0, s9dot(n.map(v => v / nl), Ln)); f._z = fc[2];
       f.v.forEach((a, i) => { const b = f.v[(i + 1) % f.v.length], key = a < b ? a + '-' + b : b + '-' + a; (E[key] = E[key] || []).push(fi); }); });
     const edgeOK = (a, b, f) => { const key = a < b ? a + '-' + b : b + '-' + a, fs = (E[key] || []).map(i => m.F[i]); return fs.some(g => g.hard) || fs.some(g => !g._front) || fs.length < 2; };
     if (o.hidden) Object.entries(E).forEach(([key, fs]) => { if (fs.every(i => !m.F[i]._front) && fs.some(i => m.F[i].hard)) { const [a, b] = key.split('-').map(Number); back += `<path d="M${P[a][0]} ${P[a][1]} L${P[b][0]} ${P[b][1]}" stroke="#7E78A0" stroke-width="1.4" stroke-dasharray="5 4"/>`; } });
     m.F.forEach(f => { if (!f._front) return; let edges = ''; f.v.forEach((a, i) => { const b = f.v[(i + 1) % f.v.length]; if (edgeOK(a, b, f)) edges += `<path d="M${P[a][0]} ${P[a][1]} L${P[b][0]} ${P[b][1]}" stroke="#2B2550" stroke-width="2" stroke-linecap="round"/>`; });
-      const col = f.hl || f.col; polys.push({ z: f._z, s: `<path d="M${f.v.map(i => P[i][0] + ' ' + P[i][1]).join(' L')} Z" fill="${s9shade(col, f._lum)}" fill-opacity="${f.op ?? 1}" stroke="${f.op ? 'none' : s9shade(col, f._lum)}" stroke-width=".8" stroke-linejoin="round"/>${edges}` }); });
+      const col = f.hl || f.col; polys.push({ z: f._z, mz: m._mz, s: `<path d="M${f.v.map(i => P[i][0] + ' ' + P[i][1]).join(' L')} Z" fill="${s9shade(col, f._lum)}" fill-opacity="${f.op ?? 1}" stroke="${f.op ? 'none' : s9shade(col, f._lum)}" stroke-width=".8" stroke-linejoin="round"/>${edges}` }); });
     /* o.markEdges / o.markVerts: every edge / vertex in colour (hidden ones dashed / hollow) — for counting สัน and จุดยอด */
     if (o.markEdges || o.markVerts) { const vis = new Set(), used = new Set();
       Object.entries(E).forEach(([key, fs]) => { if (!fs.some(i => m.F[i].hard)) return; const [a, b] = key.split('-').map(Number), front = fs.some(i => m.F[i]._front); used.add(a); used.add(b); if (front) { vis.add(a); vis.add(b); }
@@ -61,14 +63,33 @@ function s9render(meshes, o = {}) {
       const tw = String(C.t).length * 9.5 + 24, lx = Math.max(tw / 2 + 4, Math.min(W - tw / 2 - 4, tg[0] + dx * 92)), ly = Math.max(22, Math.min(H - 22, tg[1] + dy * 70));
       s2 += `<path d="M${lx} ${ly} L${tg[0]} ${tg[1]}" stroke="#2B2550" stroke-width="2.4"/><circle cx="${tg[0]}" cy="${tg[1]}" r="4" fill="#2B2550"/><rect x="${lx - tw / 2}" y="${ly - 16}" width="${tw}" height="32" rx="16" fill="#FFF3B0" stroke="#2B2550" stroke-width="2"/><text x="${lx}" y="${ly + 6}" text-anchor="middle" class="s9-call">${C.t}</text>`; }
     marks += s2; }
-  polys.sort((a, b) => a.z - b.z);
+  /* v331 (ผู้ใช้ขอ: กองลูกบาศก์วาดผิด) ลูกบาศก์หลายก้อน (กล่องเท่ากันทุกก้อน) หรือ o.byMesh → วาดทีละก้อนจากไกลไปใกล้ · แผ่นฐาน (m.under) วาดก่อนเสมอ */
+  const boxes = meshes.filter(m => !m.under), unitStack = boxes.length > 1 && boxes.every(m => m.V.length === 8 && m.F.length === 6 && Math.abs(s9dist3(m.V[0], m.V[6]) - s9dist3(boxes[0].V[0], boxes[0].V[6])) < 1e-6);
+  if (o.byMesh || unitStack || meshes.some(m => m.under)) polys.sort((a, b) => (a.mz - b.mz) || (a.z - b.z)); else polys.sort((a, b) => a.z - b.z);
   let s = `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg" aria-hidden="true">${o.under || ''}${polys.map(p => p.s).join('')}${back}${marks}`;
   if (o.sphere) { const c = pr(o.sphere.c || [0, 0, 0]), r = o.sphere.r * k, ry = r * Math.abs(Math.sin(pitch));
     s += `<defs><radialGradient id="s9sg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="${o.sphere.col || '#FFB38A'}"/><stop offset="1" stop-color="${s9shade(o.sphere.col || '#FFB38A', .7)}"/></radialGradient></defs>
       <circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="url(#s9sg)" stroke="#2B2550" stroke-width="2"/><path d="M${c[0] - r} ${c[1]} A${r} ${ry} 0 0 0 ${c[0] + r} ${c[1]}" fill="none" stroke="#2B2550" stroke-width="1.4"/><path d="M${c[0] - r} ${c[1]} A${r} ${ry} 0 0 1 ${c[0] + r} ${c[1]}" fill="none" stroke="#7E78A0" stroke-width="1.2" stroke-dasharray="5 4"/>`;
     if (o.sphereR) s += `<path d="M${c[0]} ${c[1]} L${c[0] + r} ${c[1]}" stroke="#E5487A" stroke-width="2.4"/><circle cx="${c[0]}" cy="${c[1]}" r="3.5" fill="#E5487A"/>`; }
-  (o.labels || []).forEach(g => { const A = pr(g.a), B = pr(g.b), M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], d = [M[0] - cx, M[1] - cy], dl = Math.hypot(...d) || 1, off = g.off ?? 16;
-    s += `<text x="${M[0] + d[0] / dl * off}" y="${M[1] + d[1] / dl * off + 5}" text-anchor="middle" class="t6-sv s9-l">${g.t}</text>`; });
+  /* v331 (ผู้ใช้ขอ: บอกความยาวที่สันที่มองเห็น) ป้ายความยาวสัน: ถ้าสันที่กำหนดเป็นสันที่มองไม่เห็นหรือสันกลางรูป ย้ายไปสันขนานยาวเท่ากันที่อยู่ขอบนอกรูป (เห็นชัด)
+     — แนวตั้งเลือกขอบขวาสุด แนวอื่นเลือกขอบล่างสุด · วางป้ายนอกรูป ตั้งฉากกับสัน ไม่ทับเส้น */
+  const same = (u, v) => Math.abs(u[0] - v[0]) + Math.abs(u[1] - v[1]) + Math.abs(u[2] - v[2]) < 1e-6;
+  (o.labels || []).forEach(g => { if (g.at) { const P0 = pr(g.at); s += `<text x="${P0[0]}" y="${P0[1] + 5}" text-anchor="middle" class="t6-sv s9-l">${g.t}</text>`; return; } /* g.at: ป้ายกลางหน้า (เช่น ความยาวแต่ละขั้นบันได) */
+    let A = pr(g.a), B = pr(g.b), C2 = [cx, cy];
+    const m = meshes.find(mm => { if (!mm._E) return false; const ia = mm.V.findIndex(v => same(v, g.a)), ib = mm.V.findIndex(v => same(v, g.b)); return ia >= 0 && ib >= 0 && !!mm._E[ia < ib ? ia + '-' + ib : ib + '-' + ia]; });
+    const solids = meshes.filter(mm => !mm.under), remap = solids.length === 1 || (solids.length === 2 && solids.some(mm => mm.glass) && !solids.every(mm => mm.glass)); /* รูปประกอบหลายก้อน: คงสันที่กำหนดไว้ (เลือกเองให้เห็น) */
+    if (m && !g.keep) { const ia = m.V.findIndex(v => same(v, g.a)), ib = m.V.findIndex(v => same(v, g.b)), key = ia < ib ? ia + '-' + ib : ib + '-' + ia, fsOf = k => (m._E[k] || []).map(i => m.F[i]);
+      const sil = k => { const fs = fsOf(k); return fs.length === 2 && fs.filter(f => f._front).length === 1 && fs.some(f => f.hard); };
+      const Pm = m._P, allP = (remap ? m._P : meshes.flatMap(mm => mm._P || [])), pc = s9mean(allP.map(p => [p[0], p[1], 0])); C2 = [pc[0], pc[1]];
+      if (remap && !sil(key)) { const d0 = s9sub(g.b, g.a), L0 = Math.hypot(...d0);
+        const cand = Object.keys(m._E).filter(k => sil(k)).map(k => k.split('-').map(Number)).filter(([a, b]) => { const d = s9sub(m.V[b], m.V[a]), Ld = Math.hypot(...d), cr = Math.hypot(d0[1] * d[2] - d0[2] * d[1], d0[2] * d[0] - d0[0] * d[2], d0[0] * d[1] - d0[1] * d[0]); return Math.abs(Ld - L0) < 1e-6 && cr < 1e-6 * (L0 * Ld + 1); });
+        if (cand.length) { const vert = Math.abs(A[1] - B[1]) > Math.abs(A[0] - B[0]), sc = ([a, b]) => vert ? (Pm[a][0] + Pm[b][0]) : (Pm[a][1] + Pm[b][1]); const best = cand.sort((u, v) => sc(v) - sc(u))[0]; A = Pm[best[0]]; B = Pm[best[1]]; } } }
+    if (!m || g.keep) { const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], d = [M[0] - cx, M[1] - cy], dl = Math.hypot(...d) || 1, off = g.off ?? 16; s += `<text x="${M[0] + d[0] / dl * off}" y="${M[1] + d[1] / dl * off + 5}" text-anchor="middle" class="t6-sv s9-l">${g.t}</text>`; return; } /* ป้ายที่ไม่ใช่สัน (เช่น ฐาน …) วางแบบเดิม */
+    const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], ex = B[0] - A[0], ey = B[1] - A[1], el = Math.hypot(ex, ey) || 1; let nx = -ey / el, ny = ex / el;
+    if ((M[0] - C2[0]) * nx + (M[1] - C2[1]) * ny < 0) { nx = -nx; ny = -ny; }
+    const SD = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[g.side]; if (SD) { nx = SD[0]; ny = SD[1]; }
+    const tw = String(g.t).length * 7.6, th = 15, off = (g.off ?? 9) + Math.abs(nx) * tw / 2 + Math.abs(ny) * th / 2;
+    s += `<text x="${M[0] + nx * off}" y="${M[1] + ny * off + 5}" text-anchor="middle" class="t6-sv s9-l">${g.t}</text>`; });
   return s + (o.extra || '') + '</svg>';
 }
 /* drag-to-rotate viewer */
@@ -400,21 +421,21 @@ const S9_TF = [['ปริซึมสามเหลี่ยมมีหน้
 const s9tf = ([text, ok, why]) => Q.hTF({ text, ok: !!ok, why });
 /* composite figures (unit = ซม. unless stated) */
 const s9B = (x, y, z, w, hh, d, c) => s9box(x, y, z, w, hh, d, c);
-const S9_COMP = [
-  { m: () => [s9B(0, 0, 0, 10, 3, 5, S9C.a), s9B(0, 3, 0, 4, 5, 5, S9C.b)], lab: [[[0, 0, 5], [10, 0, 5], '10 ซม.'], [[10, 0, 5], [10, 3, 5], '3 ซม.'], [[0, 8, 5], [4, 8, 5], '4 ซม.'], [[0, 3, 5], [0, 8, 5], '5 ซม.'], [[10, 3, 0], [10, 3, 5], '5 ซม.']], a: 250, hint: '10 × 3 × 5 + 4 × 5 × 5' },
-  { m: () => [s9B(0, 0, 0, 12, 2, 6, S9C.c), s9B(0, 2, 0, 8, 2, 6, S9C.d), s9B(0, 4, 0, 4, 2, 6, S9C.e)], lab: [[[0, 0, 6], [12, 0, 6], '12 ซม.'], [[0, 4, 6], [8, 4, 6], '8 ซม.'], [[0, 6, 6], [4, 6, 6], '4 ซม.'], [[0, 0, 6], [0, 6, 6], 'สูงชั้นละ 2 ซม.', 46], [[12, 2, 0], [12, 2, 6], '6 ซม.']], a: 288, hint: '12 × 2 × 6 + 8 × 2 × 6 + 4 × 2 × 6' },
-  { m: () => [s9B(0, 0, 0, 12, 3, 4, S9C.a), s9B(4, 3, 0, 4, 6, 4, S9C.f)], lab: [[[0, 0, 4], [12, 0, 4], '12 ม.'], [[12, 0, 4], [12, 3, 4], '3 ม.'], [[4, 9, 4], [8, 9, 4], '4 ม.'], [[8, 3, 4], [8, 9, 4], '6 ม.'], [[12, 3, 0], [12, 3, 4], '4 ม.']], a: 240, unit: 'ลบ.ม.', hint: '12 × 3 × 4 + 4 × 6 × 4' },
-  { m: () => [s9B(0, 0, 0, 10, 2, 4, S9C.g), s9B(0, 2, 0, 2, 5, 4, S9C.b), s9B(8, 2, 0, 2, 5, 4, S9C.b)], lab: [[[0, 0, 4], [10, 0, 4], '10 ซม.'], [[10, 0, 4], [10, 2, 4], '2 ซม.'], [[10, 2, 4], [10, 7, 4], '5 ซม.'], [[8, 7, 4], [10, 7, 4], '2 ซม.'], [[0, 7, 4], [2, 7, 4], '2 ซม.'], [[10, 2, 0], [10, 2, 4], '4 ซม.']], a: 160, hint: '10 × 2 × 4 + 2 × (2 × 5 × 4)' },
-  { m: () => [s9B(0, 0, 0, 9, 4, 6, S9C.d), s9B(0, 4, 0, 9, 3, 2, S9C.c)], lab: [[[0, 0, 6], [9, 0, 6], '9 ซม.'], [[9, 0, 6], [9, 4, 6], '4 ซม.'], [[9, 4, 2], [9, 7, 2], '3 ซม.'], [[9, 0, 0], [9, 0, 6], '6 ซม.'], [[9, 7, 0], [9, 7, 2], '2 ซม.']], a: 270, hint: '9 × 4 × 6 + 9 × 3 × 2' }];
-const s9compFig = c => s9fig(c.m(), { labels: c.lab.map(([a, b, t, off]) => ({ a, b, t, off })), yaw: .55, pitch: .42 });
+const S9_COMP = [ /* v331 (ผู้ใช้ขอ): บอกความยาวที่สันขอบนอกที่มองเห็น — ยาวที่สันล่างด้านหน้า กว้าง (ลึก) ที่สันล่างด้านซ้าย สูงที่สันตั้งขวาสุด */
+  { m: () => [s9B(0, 0, 0, 10, 3, 5, S9C.a), s9B(0, 3, 0, 4, 5, 5, S9C.b)], lab: [[[0, 0, 5], [10, 0, 5], '10 ซม.'], [[10, 0, 5], [10, 3, 5], '3 ซม.', 'right'], [[0, 0, 0], [0, 0, 5], '5 ซม.'], [[0, 8, 0], [4, 8, 0], '4 ซม.', 'up'], [[4, 3, 5], [4, 8, 5], '5 ซม.', 'right']], a: 250, hint: '10 × 3 × 5 + 4 × 5 × 5' },
+  { m: () => [s9B(0, 0, 0, 12, 2, 6, S9C.c), s9B(0, 2, 0, 8, 2, 6, S9C.d), s9B(0, 4, 0, 4, 2, 6, S9C.e)], lab: [[[0, 0, 6], [12, 0, 6], '12 ซม.'], [null, null, '8 ซม.', null, [4, 3, 6]], [null, null, '4 ซม.', null, [2, 5, 6]], [[12, 0, 6], [12, 2, 6], 'สูงชั้นละ 2 ซม.', 'right'], [[0, 0, 0], [0, 0, 6], '6 ซม.']], a: 288, hint: '12 × 2 × 6 + 8 × 2 × 6 + 4 × 2 × 6' },
+  { m: () => [s9B(0, 0, 0, 12, 3, 4, S9C.a), s9B(4, 3, 0, 4, 6, 4, S9C.f)], lab: [[[0, 0, 4], [12, 0, 4], '12 ม.'], [[12, 0, 4], [12, 3, 4], '3 ม.', 'right'], [[4, 9, 0], [8, 9, 0], '4 ม.', 'up'], [[8, 3, 4], [8, 9, 4], '6 ม.', 'right'], [[0, 0, 0], [0, 0, 4], '4 ม.']], a: 240, unit: 'ลบ.ม.', hint: '12 × 3 × 4 + 4 × 6 × 4' },
+  { m: () => [s9B(0, 0, 0, 10, 2, 4, S9C.g), s9B(0, 2, 0, 2, 5, 4, S9C.b), s9B(8, 2, 0, 2, 5, 4, S9C.b)], lab: [[[0, 0, 4], [10, 0, 4], '10 ซม.'], [[10, 0, 4], [10, 2, 4], '2 ซม.', 'right'], [[10, 2, 4], [10, 7, 4], '5 ซม.', 'right'], [[8, 7, 0], [10, 7, 0], '2 ซม.', 'up'], [[0, 7, 0], [2, 7, 0], '2 ซม.', 'up'], [[0, 0, 0], [0, 0, 4], '4 ซม.']], a: 160, hint: '10 × 2 × 4 + 2 × (2 × 5 × 4)' },
+  { m: () => [s9B(0, 0, 0, 9, 4, 6, S9C.d), s9B(0, 4, 0, 9, 3, 2, S9C.c)], lab: [[[0, 0, 6], [9, 0, 6], '9 ซม.'], [[9, 0, 6], [9, 4, 6], '4 ซม.', 'right'], [[9, 4, 2], [9, 7, 2], '3 ซม.', 'right'], [[0, 0, 0], [0, 0, 6], '6 ซม.'], [[9, 7, 0], [9, 7, 2], '2 ซม.']], a: 270, hint: '9 × 4 × 6 + 9 × 3 × 2' }];
+const s9compFig = c => s9fig(c.m(), { labels: c.lab.map(([a, b, t, side, at]) => ({ a, b, t, side, at })), yaw: .55, pitch: .42, pad: 58, W: 470 });
 const S9_COMPQ = ['หาปริมาตรของรูปเรขาคณิตสามมิติที่ประกอบด้วยทรงสี่เหลี่ยมมุมฉากนี้', 'บันไดปูน 3 ชั้นนี้มีปริมาตรเท่าใด', 'อาคารจำลองนี้มีปริมาตรเท่าใด', 'แท่นรูปตัว U นี้มีปริมาตรเท่าใด', 'บล็อกไม้ 2 ชั้นนี้มีปริมาตรเท่าใด'];
 const s9compQ = c => Q.s9Num({ fig: s9compFig(c), q: S9_COMPQ[S9_COMP.indexOf(c)] || S9_COMPQ[0], a: c.a, unit: c.unit || 'ลบ.ซม.', hint: c.hint });
 const S9_TANKS = [
   { m: () => [s9glass(s9B(0, 0, 0, 4, 2.5, 3)), s9B(0, 0, 0, 4, 1.9, 3, '#6FB2F5')], lab: [[[0, 0, 3], [4, 0, 3], '40 ซม.'], [[4, 0, 0], [4, 0, 3], '30 ซม.'], [[4, 0, 3], [4, 2.5, 3], '25 ซม.']], q: 'ตู้ปลาวัดขนาดภายในได้ดังรูป มีความจุกี่ลิตร', a: 30, unit: 'ลิตร', hint: '40 × 30 × 25 = 30,000 ลบ.ซม. = 30 ลิตร' },
   { m: () => [s9glass(s9B(0, 0, 0, 5, 4, 3)), s9B(0, 0, 0, 5, 2, 3, '#6FB2F5')], lab: [[[0, 0, 3], [5, 0, 3], '50 ซม.'], [[5, 0, 0], [5, 0, 3], '30 ซม.'], [[5, 0, 3], [5, 2, 3], 'น้ำสูง 20 ซม.']], q: 'อ่างวัดขนาดภายในได้ดังรูป มีน้ำอยู่กี่ลิตร', a: 30, unit: 'ลิตร', hint: '50 × 30 × 20 = 30,000 ลบ.ซม.' },
-  { m: () => [s9B(0, 0, 0, 5, 3, 4, '#D9C7A8'), s9B(.5, .5, .5, 4, 2.51, 3, '#FFF7E8')], lab: [[[0, 0, 4], [5, 0, 4], '50 ซม.'], [[5, 0, 0], [5, 0, 4], '40 ซม.'], [[5, 0, 4], [5, 3, 4], '30 ซม.']], q: 'กล่องวัดขนาดภายนอกได้ดังรูป ผนังและก้นหนา 5 ซม. มีความจุกี่ลูกบาศก์เซนติเมตร', a: 30000, unit: 'ลบ.ซม.', hint: '(50 − 10) × (40 − 10) × (30 − 5)' },
-  { m: () => [s9glass(s9B(0, 0, 0, 7, 2.5, 3)), s9glass(s9B(0, 2.5, 0, 3, 2.5, 3))], lab: [[[0, 0, 3], [7, 0, 3], '70 ซม.'], [[7, 0, 3], [7, 2.5, 3], '25 ซม.'], [[0, 5, 3], [3, 5, 3], '30 ซม.'], [[3, 2.5, 3], [3, 5, 3], '25 ซม.'], [[7, 0, 0], [7, 0, 3], '30 ซม.']], q: 'แบบหล่อวัดขนาดภายในได้ดังรูป มีความจุกี่ลูกบาศก์เซนติเมตร', a: 75000, unit: 'ลบ.ซม.', hint: '70 × 25 × 30 + 30 × 25 × 30' }];
-const s9tankQ = c => Q.s9Num({ fig: s9fig(c.m(), { labels: c.lab.map(([a, b, t]) => ({ a, b, t })), hidden: true, yaw: .5, pitch: .4 }), q: c.q, a: c.a, unit: c.unit, hint: c.hint });
+  { m: () => [s9B(0, 0, 0, 5, 3, 4, '#D9C7A8'), s9B(.5, .5, .5, 4, 2.51, 3, '#FFF7E8')], lab: [[[0, 0, 4], [5, 0, 4], '50 ซม.'], [[0, 0, 0], [0, 0, 4], '40 ซม.'], [[5, 0, 4], [5, 3, 4], '30 ซม.', 'right']], q: 'กล่องวัดขนาดภายนอกได้ดังรูป ผนังและก้นหนา 5 ซม. มีความจุกี่ลูกบาศก์เซนติเมตร', a: 30000, unit: 'ลบ.ซม.', hint: '(50 − 10) × (40 − 10) × (30 − 5)' },
+  { m: () => [s9glass(s9B(0, 0, 0, 7, 2.5, 3)), s9glass(s9B(0, 2.5, 0, 3, 2.5, 3))], lab: [[[0, 0, 3], [7, 0, 3], '70 ซม.'], [[7, 0, 3], [7, 2.5, 3], '25 ซม.', 'right'], [[0, 5, 0], [3, 5, 0], '30 ซม.', 'up'], [[3, 2.5, 3], [3, 5, 3], '25 ซม.', 'right'], [[0, 0, 0], [0, 0, 3], '30 ซม.']], q: 'แบบหล่อวัดขนาดภายในได้ดังรูป มีความจุกี่ลูกบาศก์เซนติเมตร', a: 75000, unit: 'ลบ.ซม.', hint: '70 × 25 × 30 + 30 × 25 × 30' }];
+const s9tankQ = c => Q.s9Num({ fig: s9fig(c.m(), { labels: c.lab.map(([a, b, t, side]) => ({ a, b, t, side })), hidden: true, yaw: .5, pitch: .4 }), q: c.q, a: c.a, unit: c.unit, hint: c.hint });
 const S9S = [ // โจทย์ปัญหา (แต่งตามแนวแบบฝึกหัด 9.4)
   D6S('โต๊ะหินอ่อน: แผ่นบนยาว 140 ซม. กว้าง 30 ซม. หนา 4 ซม. ขา 3 ชิ้น ชิ้นละ 14,600 ลบ.ซม. ใช้หินอ่อนรวมกี่ลูกบาศก์เซนติเมตร', '140 × 30 × 4 + 3 × 14600', ['140 × 30 × 4 + 14600', '140 × 30 + 3 × 14600'], 'ลูกบาศก์เซนติเมตร'),
   D6S('ลานบ้านประกอบด้วยสี่เหลี่ยมผืนผ้า 8 × 6 เมตร และ 4 × 3 เมตร เทปูนหนา 0.1 เมตร ใช้ปูนกี่ลูกบาศก์เมตร', '(8 × 6 + 4 × 3) × 0.1', ['8 × 6 + 4 × 3', '(8 × 6 + 4 × 3) × 10'], 'ลูกบาศก์เมตร'),
