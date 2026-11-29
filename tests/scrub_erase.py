@@ -1,4 +1,4 @@
-"""v263 ขีดซ้ำเพื่อลบ (scratch-to-erase แบบ Goodnotes) บนกระดาษทดและช่องเขียนคำตอบ
+"""v263/v327 ขีดซ้ำเพื่อลบ + ยางลบ 3 โหมด (scratch-to-erase แบบ Goodnotes) บนกระดาษทดและช่องเขียนคำตอบ
     python3 tests/scrub_erase.py
 ตรวจ: ขีดไปมาทับรอยเขียน → ลบเฉพาะเส้นที่อยู่ใต้รอยขีด · เส้นข้าง ๆ ยังอยู่ · มีสัญญาณระหว่างขีด · ย้อน/ทำซ้ำได้
       ลายมือปกติ (ตัวเลข 2 3 8 คำว่า ม w เส้นซิกแซกช้า ๆ) ไม่ลบอะไร · ขีดไปมาบนที่ว่าง = หมึกธรรมดา · ปิดในตั้งค่าได้ · ความไว ต่ำ/ปกติ/สูง
@@ -85,12 +85,38 @@ def run():
         a2, b2 = (295 + (80 if i % 2 else 0), 285 + 60 * i / 8), (295 + (0 if i % 2 else 80), 285 + 60 * (i + 1) / 8)
         zz += [(a2[0] + (b2[0] - a2[0]) * k / 6, a2[1] + (b2[1] - a2[1]) * k / 6) for k in range(6)]
     pen(zz); res['pen-erase'] = ok(n() == 2 and pg.evaluate("Scratch.strokes.every(s => s.pts[0].y > 400)"), str(n()))
+    # 6c v327 acceptance: a single straight line over handwriting never erases
+    reset(); word(300, 300); b = n(); path([(250, 300), (430, 318)], 3); res['straight-line-no-erase'] = ok(n() == b + 1, f'{b} → {n()}')
+    reset(); word(300, 300); b = n(); path([(250, 300), (430, 318)]); res['fast-line-no-erase'] = ok(n() == b + 1, f'{b} → {n()}')
+    # looping (circular) scribble that travels along a word also erases it
+    reset(); word(300, 300); word(300, 440)
+    lp = [(300 + 70 * t / 140 + 24 * math.cos(t * 2 * math.pi / 20), 308 + 26 * math.sin(t * 2 * math.pi / 20)) for t in range(141)]
+    path(lp); res['loop-scribble'] = ok(n() == 2 and pg.evaluate("Scratch.strokes.every(s => s.pts[0].y > 400)"), str(n()))
+    # scribbling over one word keeps the word right next to it
+    reset(); word(300, 300); word(392, 300); scribble(295, 285, 80, 60)
+    res['neighbour-word-kept'] = ok(n() == 2 and pg.evaluate("Scratch.strokes.every(s => s.pts[0].x >= 390)"), str(n()))
+    # 6d eraser modes (independent from scribble)
+    def erase(mode, pts):
+        pg.evaluate(f"Scratch.setEMode('{mode}')"); path(pts, 3); pg.evaluate("Scratch.setTool('pen')")
+    reset(); path([(200, 500), (600, 500)], 3); erase('stroke', [(400, 480), (402, 520)]); res['eraser-stroke'] = ok(n() == 0, str(n()))
+    pg.evaluate("Scratch.undo()"); res['eraser-stroke-undo'] = ok(n() == 1, str(n()))
+    reset(); path([(200, 500), (600, 500)], 3); erase('precision', [(400, 480), (402, 520)])
+    res['eraser-precision'] = ok(n() == 2 and pg.evaluate("Math.max(...Scratch.strokes[0].pts.map(p => p.x)) < 392 && Math.min(...Scratch.strokes[1].pts.map(p => p.x)) > 408"), str(n()))
+    reset(); path([(200, 450), (400, 450), (400, 650)], 3); erase('standard', [(300, 430), (302, 470)])
+    res['eraser-standard-corner'] = ok(n() == 1 and pg.evaluate("Scratch.strokes[0].pts.every(p => p.x > 395)"), str(n()))
+    reset(); path([(200, 560), (600, 560)], 3); path([(400, 460), (400, 650)], 3); before = pg.evaluate("JSON.stringify(Scratch.strokes.map(s => s.pts))")
+    erase('standard', [(300, 540), (302, 580)])
+    res['eraser-standard-cross'] = ok(n() == 2 and pg.evaluate("Math.min(...Scratch.strokes[0].pts.map(p => p.x)) > 395"), str(n()))
+    pg.evaluate("Scratch.undo()"); res['eraser-undo-exact'] = ok(pg.evaluate("JSON.stringify(Scratch.strokes.map(s => s.pts))") == before)
+    pg.evaluate("Scratch.redo()"); res['eraser-redo'] = ok(n() == 2, str(n()))
     # 7 the answer pad (InkPad): scratch erases there too, undo brings it back, recognition is told
     pg.evaluate("Scratch.toggle(false); Scratch.clear(); window.__pd = (() => { const c = document.createElement('canvas'); Object.assign(c.style, { position: 'fixed', left: '200px', top: '200px', width: '500px', height: '300px', zIndex: 9999, background: '#fff' }); document.body.append(c); window.__calls = 0; return new InkPad(c, { onStroke: () => window.__calls++ }); })(); 0")
     pg.wait_for_timeout(200)
     word(300, 300); word(500, 300); c0 = pg.evaluate("__calls"); scribble(295, 285, 80, 60)
     res['pad-erase'] = ok(pg.evaluate("__pd.strokes.length") == 2 and pg.evaluate("__calls") == c0 + 1, str(pg.evaluate("__pd.strokes.length")))
     pg.evaluate("__pd.undo()"); res['pad-undo'] = ok(pg.evaluate("__pd.strokes.length") == 4)
+    pg.evaluate("__pd.tool = 'eraser'; Scratch.emode = 'stroke'"); path([(330, 270), (332, 350)], 3); res['pad-eraser'] = ok(pg.evaluate("__pd.strokes.length") == 2, str(pg.evaluate("__pd.strokes.length")))
+    pg.evaluate("__pd.undo()"); res['pad-eraser-undo'] = ok(pg.evaluate("__pd.strokes.length") == 4)
     for k, v in res.items(): print(f'{k:22s} {v}')
     bad = [k for k, v in res.items() if not v.startswith('ok')]
     print(f'{len(res) - len(bad)} / {len(res)} checks pass' + (' ✓' if not bad else f' ✗ {bad}')); sys.exit(1 if bad else 0)

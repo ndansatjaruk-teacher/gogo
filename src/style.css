@@ -364,11 +364,15 @@ a{color:var(--sky-2)}
   padding:8px 10px 8px 16px;border-radius:var(--r-pill);background:rgba(255,253,248,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--e3),inset 0 0 0 1px var(--hair)}
 .scratch-tools.on{display:flex;animation:sheetIn2 var(--t2) var(--ease)}
 @keyframes sheetIn2{from{opacity:0;transform:translate(-50%,10px)}}
-.scratch-tools .t{font-size:14px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:6px;margin-right:4px}
+.scratch-tools .t{white-space:nowrap;font-size:14px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:6px;margin-right:4px}
 .scratch-tools .t.grip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:6px 10px 6px 6px;border-radius:999px;background:var(--bg-2,#F4F0FF)}.scratch-tools .t.grip::before{content:'⋮⋮';letter-spacing:-3px;color:var(--ink-3,#9A93B5);font-weight:800;margin-right:2px}.scratch-tools.dragging{animation:none;box-shadow:var(--e3)}.scratch-tools.dragging .t.grip{cursor:grabbing}
 .scratch-tools .sw{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),0 1px 3px rgba(0,0,0,.2);transition:transform var(--t1) var(--spring)}
 .scratch-tools .sw.on{transform:scale(1.18);box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--ink)}
 .scratch-tools .ibtn{width:40px;height:40px;box-shadow:none;background:transparent}
+/* v327 ยางลบ 3 โหมด */
+.scratch-tools .er-btn.on{background:var(--bg-2,#F4F0FF);box-shadow:inset 0 0 0 2px var(--ink)}
+.scratch-tools .er-modes{display:none;gap:4px}.scratch-tools.erasing .er-modes{display:flex}
+.scratch-tools .er-m{white-space:nowrap;min-height:40px;padding:0 12px;border-radius:999px;font:600 14px/1 inherit;font-family:inherit;color:var(--ink-2);background:transparent;box-shadow:inset 0 0 0 1px var(--hair)}.scratch-tools .er-m.on{background:var(--ink);color:#fff;box-shadow:none}
 
 /* Map */
 .maphead{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:var(--s4);padding:calc(var(--s3) + env(safe-area-inset-top)) var(--s5) var(--s3);
@@ -4931,3 +4935,5 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .h6d-pic svg{width:100%;height:auto;display:block}
 .h6d-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .h6d-chips .h6-chip{min-width:64px}
+
+.pad-tools .pad-er.on{background:var(--ink);color:#fff}

@@ -203,7 +203,8 @@ function answerBox(ctx, expected, opts = {}) {
       const cv = h('canvas', { class: 'pad', style: { width: W + 'px', height: H + 'px' } });
       body.append(cv, h('div', { class: 'pad-tools', style: { marginTop: '12px' } },
         h('button', { class: 'btn sm icon', 'aria-label': 'ย้อน', onclick: () => { pad.undo(); recog(); } }, icon('undo')),
-        h('button', { class: 'btn sm', onclick: () => { pad.clear(); setVal(''); msg.textContent = ''; } }, icon('eraser'), 'ล้าง'),
+        h('button', { class: 'btn sm icon pad-er', 'aria-label': 'ยางลบ', onclick: e => { pad.tool = pad.tool === 'eraser' ? 'pen' : 'eraser'; e.currentTarget.classList.toggle('on', pad.tool === 'eraser'); } }, icon('eraser')) /* v327: ยางลบ (โหมดเดียวกับกระดาษทด) */,
+        h('button', { class: 'btn sm', onclick: () => { pad.clear(); setVal(''); msg.textContent = ''; } }, icon('trash'), 'ล้าง'),
         h('button', { class: 'btn sm primary', onclick: () => { clearTimeout(timer); recog(); submit(); } }, icon('check'), 'ส่งคำตอบ')));
       pad = new InkPad(cv, {
         width: Math.max(6, H * .05),

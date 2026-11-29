@@ -14,10 +14,11 @@ const isPalm = e => e.pointerType === 'touch' && (PEN.down || Date.now() - PEN.l
    ใช้ได้ทั้งกระดาษทด (Scratch) และช่องเขียนคำตอบ (InkPad) · ปากกา Apple Pencil / สไตลัส นิ้ว และเมาส์
    จำว่าเป็นรอยขีดลบเมื่อ: เปลี่ยนทิศกลับไปมาตามแกนหลัก ≥ minRev ครั้ง (แต่ละขาไกลกว่า minLeg px) · มุมกลับแหลม (ไม่ใช่โค้งมนแบบลายมือ)
    ความยาวเส้นต่อขนาดกรอบ ≥ minDens · เร็วพอ (minSpeed px/ms) · กรอบไม่ใหญ่เกิน maxSize · และต้องมีหมึกอยู่ใต้รอยขีดจริง
-   เส้นที่ถูกลบ: แตะรอยขีด (ระยะ tol) และอยู่ในพื้นที่รอยขีด ≥ minCover ของความยาวเส้น (หรือเกือบทั้งเส้นอยู่ในพื้นที่) — เส้นข้าง ๆ ที่แค่เฉียดไม่ถูกลบ
+   (v327) หรือวนทับตัวเอง ≥ minCross ครั้ง (ขีดวน) · ตัดสินตอนยกปากกาเท่านั้น (ระหว่างขีดแค่ทำให้จางบอกล่วงหน้า) · เส้นตรงเส้นเดียวไม่มีวันนับ
+   เส้นที่ถูกลบ (v327): ≥ minCover ของความยาวเส้นอยู่ใน "พื้นที่ที่ขีดทับ" = ทางเดินปากกาหนา rad px + อุดช่องระหว่างรอบขีด ≤ fill px (scrubRegion) — เส้นข้าง ๆ / คำข้าง ๆ ไม่ถูกลบ
    ระหว่างขีด: เมื่อจำได้แล้ว รอยขีดจางลงเป็นสีเทา และเส้นที่จะถูกลบจางลง (บอกล่วงหน้า) · ยกปากกา = ลบทันที · ย้อน/ทำซ้ำได้ */
-const SCRUB = { minRev: 4, minLeg: 7, sharpCos: -.25, sharpShare: .6, minDens: 3, minSpeed: .25, maxSize: 360, minCover: .15, tol: 6 };
-const SCRUB_LV = { low: { minRev: 5, minDens: 3.6, minCover: .25, sharpShare: .7, minSpeed: .4 }, normal: {}, high: { minRev: 3, minDens: 2.4, minCover: .1, sharpShare: .5, minSpeed: .15 } };
+const SCRUB = { minRev: 4, minLeg: 7, sharpCos: -.25, sharpShare: .6, minCross: 4, minDens: 3, minSpeed: .25, maxSize: 360, minCover: .45, rad: 9, fill: 16 };
+const SCRUB_LV = { low: { minRev: 5, minDens: 3.6, minCover: .6, sharpShare: .7, minSpeed: .4, minCross: 6 }, normal: {}, high: { minRev: 3, minDens: 2.4, minCover: .3, sharpShare: .5, minSpeed: .15, minCross: 3 } };
 const scrubCfg = () => Object.assign({}, SCRUB, SCRUB_LV[(typeof SET !== 'undefined' && SET.scrubLv) || 'normal'] || {});
 const scrubOn = () => typeof SET === 'undefined' || SET.scrubErase !== false;
 function scrubRes(P, step = 3) { if (!P.length) return []; const out = [{ x: P[0].x, y: P[0].y }]; let px = P[0].x, py = P[0].y, acc = 0; /* even spacing (step px), points added between far-apart samples */
@@ -49,14 +50,32 @@ function scrubShape(pts, ms, cfg = scrubCfg()) {
     if (rv.length > rev.length) rev = rv; }
   if (rev.length < cfg.minRev) return null;
   const sharp = rev.filter(k => { const a = R[Math.max(0, k - 3)], m = R[k], b = R[Math.min(R.length - 1, k + 3)], v1 = [m.x - a.x, m.y - a.y], v2 = [b.x - m.x, b.y - m.y], n = Math.hypot(...v1) * Math.hypot(...v2); return n && (v1[0] * v2[0] + v1[1] * v2[1]) / n < cfg.sharpCos; }).length;
-  if (sharp / rev.length < cfg.sharpShare) return null;
-  return { R, H: scrubHull(R), box: [x0, y0, x1, y1] }; }
-/* the strokes under a scratch: they touch the scratch line and lie (mostly) inside its area */
-function scrubTargets(sc, strokes, skip, cfg = scrubCfg()) { const out = [], [bx0, by0, bx1, by1] = sc.box;
-  strokes.forEach(s => { if (!s || s === skip || s.erase || !s.pts || !s.pts.length) return; const tol = cfg.tol + (s.width || 4) / 2, Q = scrubRes(s.pts, 3);
-    if (!Q.some(p => p.x >= bx0 - tol && p.x <= bx1 + tol && p.y >= by0 - tol && p.y <= by1 + tol)) return;
-    let ins = 0, touch = false; for (const p of Q) { if (scrubInHull(p.x, p.y, sc.H, tol)) ins++; if (!touch) for (let i = 1; i < sc.R.length; i++) if (scrubSegD(p.x, p.y, [sc.R[i - 1].x, sc.R[i - 1].y], [sc.R[i].x, sc.R[i].y]) <= tol) { touch = true; break; } }
-    const cov = ins / Q.length; if ((touch && cov >= cfg.minCover) || cov >= .8) out.push(s); });
+  if (sharp / rev.length < cfg.sharpShare && scrubCross(R) < cfg.minCross) return null; /* v327: วนเป็นห่วงทับตัวเองหลายรอบ (ขีดวน) ก็นับ แม้มุมกลับไม่แหลม */
+  return { R, H: scrubHull(R), box: [x0, y0, x1, y1], G: scrubRegion(R, cfg) }; }
+/* v327: how many times the gesture crosses itself (segments 6 px apart, neighbours skipped) */
+const scrubSegX = (a, b, c, d) => { const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)), o1 = o(a, b, c), o2 = o(a, b, d), o3 = o(c, d, a), o4 = o(c, d, b); return o1 * o2 <= 0 && o3 * o4 <= 0 && !(o1 === 0 && o2 === 0 && o3 === 0 && o4 === 0); }; /* touching at an end counts (exact grid points) · collinear does not */
+function scrubCross(R) { const P = R.filter((_, i) => i % 2 === 0); let n = 0; for (let i = 1; i < P.length; i++) for (let j = i + 2; j < P.length; j++) if (scrubSegX(P[i - 1], P[i], P[j - 1], P[j])) n++; return n; }
+/* v327 (ผู้ใช้ขอ: ขีดลบแบบ Goodnotes) พื้นที่ที่ขีดทับ = ทางเดินของปากกาทั้งเส้น หนา rad px ทุกด้าน แล้วอุดช่องว่างระหว่างรอบขีด (≤ fill px) ให้เป็นพื้นเดียว
+   เป็นตาราง 3 px · ไม่ใช้กรอบนูนรอบทั้งรอย (เดิม) จึงไม่กินคำข้าง ๆ ที่อยู่ในมุมกรอบแต่ไม่ได้ถูกขีดทับ */
+function scrubRegion(R, cfg = scrubCfg()) { const c = 3, r = cfg.rad, k = Math.max(1, Math.ceil(cfg.fill / 2 / c)), pad = r + (k + 2) * c;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; R.forEach(p => { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }); x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  const gw = Math.ceil((x1 - x0) / c) + 1, gh = Math.ceil((y1 - y0) / c) + 1; let m = new Uint8Array(gw * gh);
+  for (let i = 0; i < R.length; i++) { const a = R[Math.max(0, i - 1)], b = R[i], cx0 = Math.max(0, Math.floor((Math.min(a.x, b.x) - r - x0) / c)), cx1 = Math.min(gw - 1, Math.ceil((Math.max(a.x, b.x) + r - x0) / c)), cy0 = Math.max(0, Math.floor((Math.min(a.y, b.y) - r - y0) / c)), cy1 = Math.min(gh - 1, Math.ceil((Math.max(a.y, b.y) + r - y0) / c));
+    for (let gy = cy0; gy <= cy1; gy++) for (let gx = cx0; gx <= cx1; gx++) if (!m[gy * gw + gx] && scrubSegD(x0 + gx * c, y0 + gy * c, [a.x, a.y], [b.x, b.y]) <= r) m[gy * gw + gx] = 1; }
+  const pass = (src, grow) => { const t = new Uint8Array(gw * gh), o = new Uint8Array(gw * gh); /* square max (grow) / min (shrink) filter, k cells, rows then columns */
+    for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { let v = grow ? 0 : 1; for (let d = -k; d <= k; d++) { const xx = x + d, q = xx < 0 || xx >= gw ? 0 : src[y * gw + xx]; if (grow ? q : !q) { v = grow ? 1 : 0; break; } } t[y * gw + x] = v; }
+    for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { let v = grow ? 0 : 1; for (let d = -k; d <= k; d++) { const yy = y + d, q = yy < 0 || yy >= gh ? 0 : t[yy * gw + x]; if (grow ? q : !q) { v = grow ? 1 : 0; break; } } o[y * gw + x] = v; }
+    return o; };
+  m = pass(pass(m, 1), 0); return { m, gw, gh, x0, y0, c }; }
+/* is (x, y) inside the region, allowing for a stroke half-width hw */
+const scrubInG = (G, x, y, hw = 0) => { const gx = Math.round((x - G.x0) / G.c), gy = Math.round((y - G.y0) / G.c), e = Math.ceil(hw / G.c); for (let dy = -e; dy <= e; dy++) for (let dx = -e; dx <= e; dx++) { const X = gx + dx, Y = gy + dy; if (X >= 0 && Y >= 0 && X < G.gw && Y < G.gh && G.m[Y * G.gw + X] && dx * dx + dy * dy <= e * e + .5) return true; } return false; };
+/* the strokes under a scratch: (v327) at least minCover of the stroke's length lies inside the scribbled region (stroke thickness counted)
+   — a stroke only grazed, or a neighbouring word, keeps its ink */
+function scrubTargets(sc, strokes, skip, cfg = scrubCfg()) { const out = [], G = sc.G || scrubRegion(sc.R, cfg), bx0 = G.x0, by0 = G.y0, bx1 = G.x0 + G.gw * G.c, by1 = G.y0 + G.gh * G.c;
+  strokes.forEach(s => { if (!s || s === skip || s.erase || !s.pts || !s.pts.length) return; const hw = Math.min(6, (s.width || 4) / 2), Q = scrubRes(s.pts, 3);
+    if (!Q.some(p => p.x >= bx0 && p.x <= bx1 && p.y >= by0 && p.y <= by1)) return;
+    let ins = 0; for (const p of Q) if (scrubInG(G, p.x, p.y, hw)) ins++;
+    if (ins / Q.length >= cfg.minCover) out.push(s); });
   return out; }
 /* live check while the pen is still down (every few points) · s.__scrub = the strokes that will go */
 function scrubLive(s, strokes) { if (!scrubOn() || s.erase) return false; const n = s.pts.length; if (n < 12 || n - (s.__chk || 0) < 4) return false; s.__chk = n;
@@ -70,6 +89,37 @@ function scrubDo(s, strokes) { if (!scrubOn() || s.erase) return null; const sc 
 const scrubBack = (strokes, items) => items.forEach(({ s, i }) => strokes.splice(Math.min(i, strokes.length), 0, s));
 /* how a stroke is painted while a scratch is being recognised */
 const scrubAlpha = (s, cur) => cur && cur.__scrub ? (s === cur ? .35 : cur.__scrub.includes(s) ? .22 : 1) : 1;
+
+/* ---------------- v327 (ผู้ใช้ขอ) ยางลบ 3 โหมด — แยกจากการขีดลบ ----------------
+   precision (ละเอียด): ลบเฉพาะหมึกที่อยู่ในวงยางลบ เส้นขาดเป็นท่อน · standard (เป็นช่วง): ลบทีละช่วงของเส้น — ช่วงแบ่งที่มุมหักและจุดที่เส้นตัดกัน
+   stroke (ทั้งเส้น): แตะเส้นไหน ลบทั้งเส้น · ลบขณะลาก · ย้อนได้ทั้งการลาก (เก็บสำเนาเส้นก่อนเริ่ม) · ปลายยางลบของปากกาสไตลัส (buttons & 32) ใช้ยางลบอัตโนมัติ */
+const ERASE_R = { precision: 10, standard: 9, stroke: 9 };
+const ERASE_MODES = [['precision', 'ละเอียด'], ['standard', 'เป็นช่วง'], ['stroke', 'ทั้งเส้น']];
+const inkD = s => s.__d || (s.__d = s.pts.length > 1 ? scrubRes(s.pts, 2).concat(s.pts.slice(-1)) : s.pts.slice());
+const inkBB = s => { if (s.__bb) return s.__bb; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of s.pts) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); } return (s.__bb = [x0, y0, x1, y1]); };
+const inkPiece = (s, pts) => { const n = Object.assign({}, s, { pts }); delete n.__d; delete n.__bb; delete n.__cuts; delete n.__scrub; delete n.__chk; delete n.__n; return n; };
+/* where a stroke may be split into "segments": sharp turns, and points where it crosses itself or another stroke */
+function inkCuts(s, strokes) { if (s.__cuts) return s.__cuts; const D = inkD(s), C = new Set(), bb = inkBB(s);
+  for (let k = 3; k < D.length - 3; k++) { const v1 = [D[k].x - D[k - 3].x, D[k].y - D[k - 3].y], v2 = [D[k + 3].x - D[k].x, D[k + 3].y - D[k].y], n = Math.hypot(...v1) * Math.hypot(...v2); if (n && (v1[0] * v2[0] + v1[1] * v2[1]) / n < .3) { C.add(k); k += 3; } }
+  const P = D.filter((_, i) => i % 2 === 0 || i === D.length - 1), ix = i => Math.min(D.length - 1, i * 2);
+  for (const o of strokes) { if (!o || o.erase || !o.pts || o.pts.length < 2) continue; const ob = inkBB(o); if (ob[0] > bb[2] || ob[2] < bb[0] || ob[1] > bb[3] || ob[3] < bb[1]) continue;
+    const Q = o === s ? P : inkD(o).filter((_, i) => i % 2 === 0);
+    for (let i = 1; i < P.length; i++) for (let j = o === s ? i + 2 : 1; j < Q.length; j++) if (scrubSegX(P[i - 1], P[i], Q[j - 1], Q[j])) { C.add(ix(i)); if (o === s) C.add(ix(j)); } }
+  return (s.__cuts = [...C].sort((a, b) => a - b)); }
+/* erase along the move a → b · mutates strokes · returns true when something changed */
+function inkErase(strokes, a, b, mode = 'standard', R = ERASE_R[mode] || 9) { let ch = false; const A = [a.x, a.y], B = [b.x, b.y];
+  for (let i = strokes.length - 1; i >= 0; i--) { const s = strokes[i]; if (!s || s.erase || !s.pts || !s.pts.length) continue; const tol = R + (s.width || 4) / 2, bb = inkBB(s);
+    if (bb[0] - tol > Math.max(a.x, b.x) || bb[2] + tol < Math.min(a.x, b.x) || bb[1] - tol > Math.max(a.y, b.y) || bb[3] + tol < Math.min(a.y, b.y)) continue;
+    const D = inkD(s), hit = D.map(p => scrubSegD(p.x, p.y, A, B) <= tol); if (!hit.some(Boolean)) continue; ch = true;
+    if (mode === 'stroke') { strokes.splice(i, 1); continue; }
+    let keep; if (mode === 'precision') keep = hit.map(h => !h);
+    else { const cuts = inkCuts(s, strokes), bnd = [0, ...cuts, D.length - 1]; keep = D.map(() => true);
+      for (let k = 1; k < bnd.length; k++) { const lo = bnd[k - 1], hi = bnd[k]; let any = false; for (let q = lo; q <= hi; q++) if (hit[q]) { any = true; break; } if (any) for (let q = lo + (k > 1 ? 1 : 0); q <= hi - (k < bnd.length - 1 ? 1 : 0); q++) keep[q] = false; } }
+    const runs = []; let cur = []; D.forEach((p, q) => { if (keep[q]) cur.push(p); else { if (cur.length > 1) runs.push(cur); cur = []; } }); if (cur.length > 1) runs.push(cur);
+    strokes.splice(i, 1, ...runs.map(r => inkPiece(s, r))); }
+  return ch; }
+const inkEraserTip = e => e.pointerType === 'pen' && (e.buttons & 32) === 32;
+function inkCursor(x, p, mode) { const R = ERASE_R[mode] || 9; x.save(); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.beginPath(); x.arc(p.x, p.y, R + 2, 0, 7); x.fillStyle = 'rgba(255,255,255,.55)'; x.fill(); x.lineWidth = 1.6; x.strokeStyle = '#8E86B0'; x.setLineDash(mode === 'stroke' ? [3, 3] : []); x.stroke(); x.restore(); }
 
 class InkPad {
   constructor(canvas, o = {}) {
@@ -95,15 +145,18 @@ class InkPad {
   down(e) {
     if (this.o.disabled || isPalm(e)) return;
     if (e.pointerType === 'pen' && this.cur && this.cur.type !== 'pen') { this.strokes.pop(); this.cur = null; this.redraw(); }
-    if (this.cur) return;
+    if (this.cur || this.er) return;
     e.preventDefault(); e.stopPropagation();
     try { this.c.setPointerCapture(e.pointerId); } catch (_) { }
     this.pid = e.pointerId;
+    if (this.tool === 'eraser' || inkEraserTip(e)) { const p = this.pos(e); this.er = { last: p, snap: this.strokes.slice(), ch: inkErase(this.strokes, p, p, this.emode()) }; this.redraw(); inkCursor(this.x, p, this.emode()); return; } /* v327 ยางลบ */
     this.cur = { pts: [this.pos(e)], type: e.pointerType, color: this.o.color, width: this.o.width, t0: performance.now() };
     this.strokes.push(this.cur); this.drawLast();
     this.o.onStart && this.o.onStart();
   }
+  emode() { return this.o.emode || (typeof Scratch !== 'undefined' && Scratch.emode) || 'standard'; }
   move(e) {
+    if (this.er && e.pointerId === this.pid) { e.preventDefault(); const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; let p = this.er.last; for (const ev of (evs.length ? evs : [e])) { const q = this.pos(ev); if (inkErase(this.strokes, p, q, this.emode())) this.er.ch = true; p = q; } this.er.last = p; this.redraw(); inkCursor(this.x, p, this.emode()); return; }
     if (!this.cur || e.pointerId !== this.pid) return;
     e.preventDefault();
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
@@ -111,6 +164,7 @@ class InkPad {
     if (!this.o.noScrub && scrubLive(this.cur, this.strokes)) this.redraw(); /* v263: บอกล่วงหน้าว่ากำลังขีดลบ */
   }
   up(e) {
+    if (this.er && e.pointerId === this.pid) { const r = this.er; this.er = null; this.pid = null; if (r.ch) { this.hist.push({ snap: r.snap }); this.o.onErase && this.o.onErase([]); this.o.onStroke && this.o.onStroke(this.strokes); } this.redraw(); return; }
     if (!this.cur || e.pointerId !== this.pid) return;
     const s = this.cur; this.cur = null; this.pid = null;
     const gone = !this.o.noScrub && scrubDo(s, this.strokes); /* v263: ขีดซ้ำเพื่อลบ */
@@ -133,8 +187,8 @@ class InkPad {
     this.o.drawBg && this.o.drawBg(this.x, this.w, this.h);
     for (const s of this.strokes) this.drawStroke(s);
   }
-  clear() { this.strokes = []; this.cur = null; this.hist = []; this.redraw(); }
-  undo() { const h = this.hist[this.hist.length - 1]; if (h && h.n === this.strokes.length) { this.hist.pop(); scrubBack(this.strokes, h.gone); } else this.strokes.pop(); this.redraw(); } /* v263: ย้อนการขีดลบได้ */
+  clear() { this.strokes = []; this.cur = null; this.er = null; this.hist = []; this.redraw(); }
+  undo() { const h = this.hist[this.hist.length - 1]; if (h && h.snap) { this.hist.pop(); this.strokes = h.snap.slice(); } else if (h && h.n === this.strokes.length) { this.hist.pop(); scrubBack(this.strokes, h.gone); } else this.strokes.pop(); this.redraw(); } /* v263: ย้อนการขีดลบได้ */
   destroy() { this.ro.disconnect(); }
 }
 
@@ -385,7 +439,10 @@ function animateDigit(canvas, d, opts = {}) {
 
 /* ---------------- Scratch layer (ทด) ---------------- */
 const Scratch = {
-  on: false, enabled: false, color: '#4C9BF0', strokes: [], cur: null, hist: [], fwd: [],
+  on: false, enabled: false, color: '#4C9BF0', strokes: [], cur: null, hist: [], fwd: [], tool: 'pen', emode: (() => { try { return localStorage.getItem('eraseMode') || 'standard'; } catch (_) { return 'standard'; } })(),
+  /* v327: เลือกปากกา / ยางลบ และโหมดยางลบ */
+  setTool(t) { this.tool = t; if (!this.tools) return; this.tools.classList.toggle('erasing', t === 'eraser'); this.tools.querySelector('.er-btn').classList.toggle('on', t === 'eraser'); this.tools.querySelectorAll('.sw').forEach(b => b.classList.toggle('on', t === 'pen' && b.dataset.c === this.color)); },
+  setEMode(m) { this.emode = m; try { localStorage.setItem('eraseMode', m); } catch (_) { } this.tools && this.tools.querySelectorAll('.er-m').forEach(b => b.classList.toggle('on', b.dataset.m === m)); this.setTool('eraser'); },
   /* v179 (ผู้ใช้ขอ: แถบเครื่องมือทดลากย้ายได้) จับที่ป้าย "กระดาษทด" แล้วลาก — แถบไม่บังโจทย์ · จำตำแหน่งไว้ (ถ้าเบราว์เซอร์ให้เก็บ) */
   dragBar() { const T = this.tools, g = T.querySelector('.t'); g.classList.add('grip'); g.title = 'ลากเพื่อย้ายแถบ';
     const place = (x, y) => { const r = T.getBoundingClientRect(), X = Math.max(4, Math.min(innerWidth - r.width - 4, x)), Y = Math.max(4, Math.min(innerHeight - r.height - 4, y)); Object.assign(T.style, { left: X + 'px', top: Y + 'px', bottom: 'auto', transform: 'none' }); return [X, Y]; };
@@ -398,12 +455,14 @@ const Scratch = {
     addEventListener('resize', () => { if (this.barPos) this.barPos = place(...this.barPos); }); },
   init() {
     this.c = h('canvas', { id: 'scratch' }); document.body.append(this.c); this.x = this.c.getContext('2d');
-    const sw = c => h('button', { class: 'sw' + (c === this.color ? ' on' : ''), style: { background: c }, 'aria-label': 'สี', onclick: e => { this.color = c; this.tools.querySelectorAll('.sw').forEach(b => b.classList.toggle('on', b === e.currentTarget)); } });
+    const sw = c => h('button', { class: 'sw' + (c === this.color ? ' on' : ''), 'data-c': c, style: { background: c }, 'aria-label': 'สี', onclick: () => { this.color = c; this.setTool('pen'); } });
     this.tools = h('div', { class: 'scratch-tools' }, h('span', { class: 't' }, icon('pencil'), 'กระดาษทด'),
       ['#4C9BF0', '#FF6F7D', '#2FBF8C', '#2B2550'].map(sw),
       h('button', { class: 'ibtn', 'aria-label': 'ย้อน', onclick: () => this.undo() }, icon('undo')),
       h('button', { class: 'ibtn', 'aria-label': 'ทำซ้ำ', onclick: () => this.redo() }, icon('redo')),
-      h('button', { class: 'ibtn', 'aria-label': 'ล้าง', onclick: () => this.clear(true) }, icon('eraser')),
+      h('button', { class: 'ibtn er-btn', 'aria-label': 'ยางลบ', onclick: () => this.setTool(this.tool === 'eraser' ? 'pen' : 'eraser') }, icon('eraser')),
+      h('span', { class: 'er-modes' }, ...ERASE_MODES.map(([m, t]) => h('button', { class: 'er-m' + (m === this.emode ? ' on' : ''), 'data-m': m, onclick: () => this.setEMode(m) }, t))),
+      h('button', { class: 'ibtn', 'aria-label': 'ล้าง', onclick: () => this.clear(true) }, icon('trash')),
       h('button', { class: 'ibtn', 'aria-label': 'ปิด', onclick: () => this.toggle(false) }, icon('close')));
     document.body.append(this.tools); this.dragBar();
     addEventListener('resize', () => this.resize()); this.resize();
@@ -442,8 +501,9 @@ const Scratch = {
     const d = devicePixelRatio || 1; this.c.width = innerWidth * d; this.c.height = innerHeight * d;
     this.c.style.width = innerWidth + 'px'; this.c.style.height = innerHeight + 'px'; this.x.setTransform(d, 0, 0, d, 0, 0); this.redraw();
   },
-  start(e, passive) { this.cur = { pts: [{ x: e.clientX, y: e.clientY }], color: this.color, id: e.pointerId, moved: 0, passive, t0: performance.now() }; this.strokes.push(this.cur); this.drawSeg(this.cur); },
+  start(e, passive) { if (!passive && (this.tool === 'eraser' || inkEraserTip(e))) { const p = { x: e.clientX, y: e.clientY }; this.er = { id: e.pointerId, last: p, snap: this.strokes.slice(), ch: inkErase(this.strokes, p, p, this.emode) }; this.redraw(); inkCursor(this.x, p, this.emode); return; } this.cur = { pts: [{ x: e.clientX, y: e.clientY }], color: this.color, id: e.pointerId, moved: 0, passive, t0: performance.now() }; this.strokes.push(this.cur); this.drawSeg(this.cur); },
   move(e) {
+    const r = this.er; if (r && e.pointerId === r.id) { const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; let p = r.last; for (const ev of (evs.length ? evs : [e])) { const q = { x: ev.clientX, y: ev.clientY }; if (inkErase(this.strokes, p, q, this.emode)) r.ch = true; p = q; } r.last = p; this.redraw(); inkCursor(this.x, p, this.emode); return; }
     const s = this.cur; if (!s || e.pointerId !== s.id) return;
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     for (const ev of (evs.length ? evs : [e])) { const l = s.pts[s.pts.length - 1]; s.moved += Math.hypot(ev.clientX - l.x, ev.clientY - l.y); s.pts.push({ x: ev.clientX, y: ev.clientY }); if (!s.__scrub) this.drawSeg(s); }
@@ -454,25 +514,27 @@ const Scratch = {
     const T = this.tapC; if (T && e.pointerId === T.id) { this.tapC = null;
       if (T.moved < 12 && Date.now() - T.t < 700 && e.type !== 'pointercancel') { // finger tap → act like a normal tap on the page
         const s = this.cur; if (s && s.id === e.pointerId) { this.cur = null; this.strokes.pop(); this.redraw(); }
+        if (this.er && this.er.id === e.pointerId) { this.strokes = this.er.snap; this.er = null; this.redraw(); }
         const el = this.under(T.x, T.y); if (!el) return;
         const o = { bubbles: true, cancelable: true, clientX: T.x, clientY: T.y, pointerId: 99, pointerType: 'touch', isPrimary: true };
       try { el.dispatchEvent(new PointerEvent('pointerdown', o)); el.dispatchEvent(new PointerEvent('pointerup', o)); } catch (_) {}
         this.ours = true; try { const b = el.closest('button, a, label'); if (b) b.click(); else el.dispatchEvent(new MouseEvent('click', o)); } finally { this.ours = false; } this.blockClickUntil = Date.now() + 500; return; } }
+    const r = this.er; if (r && e.pointerId === r.id) { this.er = null; if (r.ch && e.type !== 'pointercancel') { this.hist.push({ snap: r.snap, after: this.strokes.slice() }); this.fwd = []; } else if (r.ch) this.strokes = r.snap; this.redraw(); return; }
     const s = this.cur; if (!s || e.pointerId !== s.id) return; this.cur = null;
     if (s.passive && s.moved < 6) { this.strokes.pop(); this.redraw(); return; } if (s.passive) this.blockClickUntil = Date.now() + 400;
     const gone = e.type !== 'pointercancel' && scrubDo(s, this.strokes); /* v263: ขีดซ้ำเพื่อลบ */
     this.hist.push(gone ? { gone } : { add: s }); this.fwd = []; this.redraw();
   },
   /* v263: ย้อน / ทำซ้ำ (รวมการขีดลบและการล้าง) */
-  undo() { const h = this.hist.pop(); if (!h) { this.strokes.pop(); this.redraw(); return; } if (h.add) { const i = this.strokes.lastIndexOf(h.add); if (i >= 0) this.strokes.splice(i, 1); } else if (h.gone) scrubBack(this.strokes, h.gone); else if (h.all) this.strokes = h.all.slice(); this.fwd.push(h); this.redraw(); },
-  redo() { const h = this.fwd.pop(); if (!h) return; if (h.add) this.strokes.push(h.add); else if (h.gone) h.gone.slice().reverse().forEach(({ s }) => { const i = this.strokes.indexOf(s); if (i >= 0) this.strokes.splice(i, 1); }); else if (h.all) this.strokes = []; this.hist.push(h); this.redraw(); },
+  undo() { const h = this.hist.pop(); if (!h) { this.strokes.pop(); this.redraw(); return; } if (h.add) { const i = this.strokes.lastIndexOf(h.add); if (i >= 0) this.strokes.splice(i, 1); } else if (h.gone) scrubBack(this.strokes, h.gone); else if (h.snap) this.strokes = h.snap.slice(); else if (h.all) this.strokes = h.all.slice(); this.fwd.push(h); this.redraw(); },
+  redo() { const h = this.fwd.pop(); if (!h) return; if (h.add) this.strokes.push(h.add); else if (h.gone) h.gone.slice().reverse().forEach(({ s }) => { const i = this.strokes.indexOf(s); if (i >= 0) this.strokes.splice(i, 1); }); else if (h.snap) this.strokes = h.after.slice(); else if (h.all) this.strokes = []; this.hist.push(h); this.redraw(); },
   drawSeg(s) {
     const x = this.x, p = s.pts, n = p.length; x.strokeStyle = s.color; x.fillStyle = s.color; x.lineWidth = 4; x.lineCap = 'round'; x.lineJoin = 'round';
     if (n === 1) { x.beginPath(); x.arc(p[0].x, p[0].y, 2, 0, 7); x.fill(); return; }
     x.beginPath(); x.moveTo(p[n - 2].x, p[n - 2].y); x.lineTo(p[n - 1].x, p[n - 1].y); x.stroke();
   },
   redraw() { this.x.clearRect(0, 0, innerWidth, innerHeight); for (const s of this.strokes) { const p = s.pts; this.x.globalAlpha = scrubAlpha(s, this.cur); this.x.strokeStyle = s.__scrub ? '#9A93B8' : s.color; this.x.lineWidth = 4; this.x.lineCap = 'round'; this.x.lineJoin = 'round'; this.x.beginPath(); p.forEach((q, i) => i ? this.x.lineTo(q.x, q.y) : this.x.moveTo(q.x, q.y)); this.x.stroke(); } this.x.globalAlpha = 1; },
-  clear(undoable) { if (undoable && this.strokes.length) { this.hist.push({ all: this.strokes.slice() }); this.fwd = []; } else { this.hist = []; this.fwd = []; } this.strokes = []; this.cur = null; this.redraw(); },
+  clear(undoable) { if (undoable && this.strokes.length) { this.hist.push({ all: this.strokes.slice() }); this.fwd = []; } else { this.hist = []; this.fwd = []; } this.strokes = []; this.cur = null; this.er = null; this.redraw(); },
   toggle(v = !this.on) { this.on = v; this.c.classList.toggle('on', v); this.tools.classList.toggle('on', v); const b = $('#btnScratch'); b && b.classList.toggle('on', v); if (v && this.barPos && this.placeBar) requestAnimationFrame(() => { this.barPos = this.placeBar(...this.barPos); }); },
   setEnabled(v) { this.enabled = v; if (!v) { this.toggle(false); this.clear(); } }
 };
