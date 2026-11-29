@@ -4964,3 +4964,28 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .visual > .prac-game{flex:1 1 auto;align-self:stretch;width:100%;min-height:0;height:100%}
 .prac-game > .qsim.qs-game{flex:1 1 auto;width:100%;min-height:0;height:100%;gap:0}
 .prac-game .qsim.qs-game > .qsim-body.qbody{flex:1 1 auto;width:100%;min-height:0}
+
+/* v332 ม.2 บทที่ 1 ทฤษฎีบทพีทาโกรัส (m2p.js · m2pd.js) — ตัวอักษรบนรูป รูปใหญ่ขึ้น รูปซ้าย ตัวเลือกเรียงลงด้านขวา */
+.pg-nm{font:900 22px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.pg-ar{font:900 24px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.pg-lb{font:800 19px var(--font);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.pgq .tg-fig .pg-tri{width:min(470px,46cqw);max-height:min(54cqh,380px)}
+.pgq .tg-fig .pg-scn{width:min(500px,48cqw);max-height:min(50cqh,330px)}
+.pgq .tg-left .tg-fig .pg-scn{max-height:min(38cqh,250px)}
+.pgq .colstack > .tg-fig .pg-tri{width:min(560px,62cqw);max-height:min(56cqh,400px)}
+.pgq .tg-qrow{flex-wrap:nowrap;gap:clamp(28px,5cqw,70px)}
+.pgq .tg-qrow > .opts{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+.pgq .tg-qrow > .opts .opt{min-width:min(260px,26cqw)}
+.pg-tap .pg-hit{cursor:pointer}
+.pgq .colstack > .opts:has(.opt.txt){flex-direction:column;align-items:center}
+.pgq .colstack > .opts:has(.opt.txt) .opt{min-width:min(420px,50cqw)}
+.pgq .tg-left .tg-fig .pg-scn{max-height:min(46cqh,320px)}
+.tg-board .pg-big{width:min(520px,58cqw);max-height:min(50cqh,370px)}
+.pg-sort{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(900px,92cqw)}
+.pg-card{background:#fff;border-radius:16px;box-shadow:var(--e1);padding:12px 14px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.pg-card.ok{box-shadow:inset 0 0 0 2.5px #4FC79A,var(--e1);background:#F2FBF6}
+.pg-ct{font-weight:700;font-size:clamp(16px,1.9cqw,20px);line-height:1.5;color:var(--ink)}
+.pg-cb{display:flex;gap:10px;justify-content:center}
+.pg-cb .btn{min-width:120px;min-height:48px;font-size:18px}
+.pg-cb .btn.on{background:#DDF6EC;color:#1B8862}
+.tg-pg .tg-board .tg-scene{max-height:min(58cqh,410px)}

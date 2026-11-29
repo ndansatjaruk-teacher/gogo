@@ -4,7 +4,7 @@
 
 ทุกชนิดคืนค่าเป็น object คำถาม `{ prompt, say, mount(bd, ctx) … }` ใช้ในฟังก์ชัน `game` ของด่าน · ก่อนสร้างชนิดใหม่ ให้หาในตารางนี้ก่อนว่ามีของเดิมใช้ได้ไหม
 
-464 types
+465 types
 
 | ชนิด | พารามิเตอร์ | ไฟล์ |
 |---|---|---|
@@ -309,6 +309,7 @@
 | `Q.pConv` | `{ kind, v, d = 100 }` | [`grades/p5/p5p.js:66`](../src/grades/p5/p5p.js#L66) |
 | `Q.pFind` | `{ part, whole, text }` | [`grades/p5/p5p.js:88`](../src/grades/p5/p5p.js#L88) |
 | `Q.pGrid` | `{ n }` | [`grades/p5/p5p.js:76`](../src/grades/p5/p5p.js#L76) |
+| `Q.pgTap` | `{ q, tri, ask, hint, sig, diff }` | [`grades/m2/m2p.js:173`](../src/grades/m2/m2p.js#L173) |
 | `Q.pickExpand2` | `{ n }` | [`engine/questions.js:1316`](../src/engine/questions.js#L1316) |
 | `Q.pickExpand20` | `{ n }` | [`engine/questions.js:837`](../src/engine/questions.js#L837) |
 | `Q.pickExpanded` | `{ n }` | [`engine/questions.js:636`](../src/engine/questions.js#L636) |

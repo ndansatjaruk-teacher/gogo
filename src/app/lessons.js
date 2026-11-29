@@ -2974,6 +2974,9 @@ const CITIES = [
   /* v277 (ผู้ใช้ขอ): ม.1 บทที่ 9 สถิติ (1) — 12 ด่าน 2901–2912 + บอส 2919 */
   { id: 102, grade: 7, term: 2, name: 'ลำน้ำสถิติ', chapter: 'บทที่ 9 สถิติ (1)', lessons: LESSONS_M1C9,
     theme: { river: true, hills: ['#F6D6C8', '#F0C6B5', '#FBE4DA'], far: '#FCEDE6', edge: ['pier', 'stilthouse', 'ricebarn', 'tree'], small: ['lotus', 'kayak', 'reeds', 'duck', 'paddy', 'flowers'] } },
+  /* v332 (ผู้ใช้ขอ): ม.2 บทที่ 1 ทฤษฎีบทพีทาโกรัส — 12 ด่าน 8101–8112 + บอส 8119 (m2p.js เกม/บอส · m2pd.js หน้าสอน) */
+  { id: 103, grade: 8, name: 'เมืองนักสืบพีทาโกรัส', chapter: 'บทที่ 1 ทฤษฎีบทพีทาโกรัส', lessons: LESSONS_M2C1,
+    theme: { detect: true, hills: ['#DDEAF6', '#CFE0F0', '#F2E6DA'], far: '#EBF2FA', edge: ['dtboard', 'dtoffice', 'dtlamp', 'dthouse'], small: ['dtprints', 'dtmagnify', 'dtbook', 'dtbench', 'dtbox', 'dthydrant'] } },
   /* v248 (ผู้ใช้ขอ): ม.2 บทที่ 5 สมบัติของเลขยกกำลัง — 18 ด่าน 8501–8518 + บอส 8519 (ความยากเท่าแบบฝึกหัดที่ผู้ใช้ส่งมา) */
   { id: 98, grade: 8, name: 'เมืองนักสืบเลขยกกำลัง', chapter: 'บทที่ 5 สมบัติของเลขยกกำลัง', lessons: LESSONS_M2C5,
     theme: { detect: true, hills: ['#DDE4F6', '#D1DAF0', '#EFE6DA'], far: '#ECF0FA', edge: ['dtoffice', 'dtlamp', 'dthouse', 'dtboard'], small: ['dtbook', 'dtmagnify', 'dtbox', 'dtprints', 'dtbench', 'dthydrant'] } },
