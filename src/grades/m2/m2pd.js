@@ -27,10 +27,10 @@ function pgdTapSeq(list) {
 
 /* ---------- ลงมือเอง: ลากจุด B (ซ้าย–ขวา) และจุด A (ขึ้น–ลง) — สี่เหลี่ยมจัตุรัสบนด้านทั้งสามโต/เล็กตาม ---------- */
 function pgdSqSim() { const U = 20, O = [30 + 6 * U, 20 + 12 * U], W = 30 + 18 * U + 24, H = 20 + 18 * U + 16;
-  return tgScene({ W, H, st: { a: 2, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> เปลี่ยนความยาวด้านประกอบมุมฉาก แล้วดูพื้นที่ของสี่เหลี่ยมจัตุรัสทั้งสามรูป',
+  return tgScene({ W, H, st: { a: 4, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> เปลี่ยนความยาวด้านประกอบมุมฉาก แล้วดูพื้นที่ของสี่เหลี่ยมจัตุรัสทั้งสามรูป',
     svg: st => { const T = pgTri({ pts: { C: [0, 0], B: [st.a, 0], A: [0, st.b] }, org: O, scale: U, sq: true, grid: true, W, H });
       const ar = k => { const c = T.sqC(k), v = k === 'a' ? st.a * st.a : k === 'b' ? st.b * st.b : st.a * st.a + st.b * st.b; return pgTx(c[0], c[1] + 9, v, PGC.ink, 'pg-ar'); };
-      return T.inner + ar('a') + ar('b') + ar('c') + pgdHandle(T.S.B[0], T.S.B[1]) + pgdHandle(T.S.A[0], T.S.A[1]); },
+      return pgdGridBg(O[0] - 6 * U, O[1] - 12 * U, O[0] + 12 * U, O[1] + 6 * U, U) + T.inner + ar('a') + ar('b') + ar('c') + pgdHandle(T.S.B[0], T.S.B[1]) + pgdHandle(T.S.A[0], T.S.A[1]); },
     drag: (p, st) => { const g = pgdGrab(st, p, { B: [O[0] + st.a * U, O[1]], A: [O[0], O[1] - st.b * U] }), n = { ...st, ...g };
       if (g.h === 'B') n.a = Math.max(1, Math.min(6, Math.round((p[0] - O[0]) / U))); else n.b = Math.max(1, Math.min(6, Math.round((O[1] - p[1]) / U))); return n; },
     info: st => `${st.a}² + ${st.b}² = ${st.a * st.a} + ${st.b * st.b} = <b>${st.a * st.a + st.b * st.b}</b> = พื้นที่สี่เหลี่ยมบนด้านตรงข้ามมุมฉาก`,

@@ -85,7 +85,7 @@ def run():
     check('hand1', 8101, 'แตะด้านตรงข้าม', tapseq)
     def sq():
         O = (150, 260); U = 20
-        drag((O[0] + 2 * U, O[1]), (O[0] + 3 * U, O[1])); drag((O[0], O[1] - U), (O[0], O[1] - 2 * U))
+        drag((O[0] + 4 * U, O[1]), (O[0] + 3 * U, O[1])); drag((O[0], O[1] - U), (O[0], O[1] - 2 * U))
         if not locked(): raise Exception('unlocked after one mission')
         drag((O[0] + 3 * U, O[1]), (O[0] + 4 * U, O[1])); drag((O[0], O[1] - 2 * U), (O[0], O[1] - 3 * U)); drag((O[0], O[1] - 3 * U), (O[0], O[1] - 4 * U))
     check('hand2', 8102, 'ลากเปลี่ยนด้าน', sq)
