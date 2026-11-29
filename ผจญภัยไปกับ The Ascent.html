@@ -39039,8 +39039,15 @@ function d1dBoardDo(o) {
   let k = 0, tm = null, pF = [W * .92, H * .9], started = false, phase = 'wait', cur = null;
   const A = (el, kf, op) => el.animate ? el.animate(kf, { fill: 'both', ...op, duration: op.duration * F(), delay: (op.delay || 0) * F() }) : null;
   const pct = ([x, y]) => ({ left: `${(x / W * 100).toFixed(2)}%`, top: `${(y / H * 100).toFixed(2)}%` });
-  const ink = s => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'd1b-ink'); g.innerHTML = s; if (typeof sbKeys === 'function') sbKeys(g).forEach(([e, key]) => { e.__k = key; }); lay.append(g);
-    const els = [...g.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse, text')]; let t = 120; const kf = [{ ...pct(pF), t: 0 }];
+  /* v322 (ผู้ใช้ขอ): รูปใหม่ทั้งรูป (clear) ไม่วาดใหม่หมด — ชิ้นที่เหมือนเดิมทุกอย่างอยู่กับที่ ขึ้นเฉพาะชิ้นที่เพิ่ม/เปลี่ยน ชิ้นที่ไม่มีแล้วค่อย ๆ หายไป */
+  const LEAF = 'path, line, polyline, polygon, rect, circle, ellipse, text', aSig = p => p.tagName + '[' + [...p.attributes].filter(a => a.name !== 'style').map(a => a.name + '=' + a.value).join(',') + ']';
+  const sig = (e, root) => { let k = '', p = e.parentNode; while (p && p !== root && p.attributes) { k = aSig(p) + '>' + k; p = p.parentNode; } const c = e.cloneNode(true); c.removeAttribute('style'); return k + c.outerHTML; };
+  const ink = (s, old) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'd1b-ink'); g.innerHTML = s; if (typeof sbKeys === 'function') sbKeys(g).forEach(([e, key]) => { e.__k = key; }); lay.append(g);
+    const all = [...g.querySelectorAll(LEAF)]; all.forEach(e => { e.__sig = sig(e, g); });
+    let els = all; if (old) { const pool = new Map(); old.forEach(e => { if (!pool.has(e.__sig)) pool.set(e.__sig, []); pool.get(e.__sig).push(e); });
+      els = all.filter(e => { const L = pool.get(e.__sig); if (!L || !L.length) return true; const o0 = L.pop(); o0.getAnimations && o0.getAnimations().forEach(a => a.cancel()); o0.style.visibility = 'hidden'; o0.__hid = 1; return false; });
+      [...pool.values()].flat().forEach(e => { e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); }); }
+    let t = 120; const kf = [{ ...pct(pF), t: 0 }];
     els.forEach(e => { let bb = null; try { bb = e.getBBox(); } catch (_) { } const tag = e.tagName.toLowerCase(), st = e.getAttribute('stroke'), fl = e.getAttribute('fill') || (tag === 'text' ? '' : 'none'), dash = e.getAttribute('stroke-dasharray');
       if (tag === 'text') { const d = Math.min(650, 150 + 40 * (e.textContent || '').length); A(e, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: d, delay: t });
         if (bb) { kf.push({ ...pct([bb.x, bb.y + bb.height * .9]), t }); kf.push({ ...pct([bb.x + bb.width, bb.y + bb.height * .9]), t: t + d }); } t += d; return; }
@@ -39052,10 +39059,10 @@ function d1dBoardDo(o) {
     return t + 150; };
   const speak = t => { const tx = r4dTxt(t); cap.innerHTML = `<span>${t}</span>`; cap.classList.add('on'); A(cap, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: Math.min(1500, 300 + 24 * tx.length), easing: 'linear' }); say(t, true); /* v279: ส่ง HTML ให้ speakText อ่านเศษส่วน (.fq) และ &lt; ได้ถูก */ return Math.max(2400, 700 + 88 * tx.length); };
   const step = () => { tm = null; if (!root.isConnected) return; if (k >= S.length) { end(); return; } const b = S[k]; dots.children[k].className = 'on'; k++; phase = 'ink'; cur = b; tip.classList.remove('wait');
-    if (b.hide && b.hide.length) { const c = {}; b.hide.forEach(x => { c[x] = (c[x] || 0) + 1; }); lay.querySelectorAll('*').forEach(e => { if (e.__k && c[e.__k] > 0) { c[e.__k]--; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 }); } }); } /* v272: ส่วนที่รูปถัดไปไม่มีแล้ว ค่อย ๆ หายไป (รูปเดิมอยู่ต่อ ไม่วาดใหม่) */
+    if (b.hide && b.hide.length) { const c = {}; b.hide.forEach(x => { c[x] = (c[x] || 0) + 1; }); lay.querySelectorAll('*').forEach(e => { if (e.__k && c[e.__k] > 0) { c[e.__k]--; e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 }); } }); } /* v272: ส่วนที่รูปถัดไปไม่มีแล้ว ค่อย ๆ หายไป (รูปเดิมอยู่ต่อ ไม่วาดใหม่) */
     if (b.off) b.off.forEach(sel => svg.querySelectorAll(sel).forEach(e => A(e, [{ opacity: 1 }, { opacity: .12 }], { duration: 300 })));
-    if (b.clear) lay.querySelectorAll('.d1b-ink').forEach(e => A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 })); /* v271: รูปใหม่ทั้งรูป → รูปเดิมหายไป */
-    const d1 = b.ink ? ink(b.ink) : 0; tm = setTimeout(() => { if (!root.isConnected) return; pen.classList.remove('on'); phase = 'talk'; speak(b.t); tip.classList.add('wait'); }, d1 * F()); }; /* v272 (ผู้ใช้ขอ): ไม่ไปขั้นถัดไปเอง — รอแตะ / Space / ถัดไป */
+    let old = null; if (b.clear) { old = [...lay.querySelectorAll('.d1b-ink')].filter(g => !g.__gone).flatMap(g => { g.__gone = 1; return [...g.querySelectorAll(LEAF)]; }).filter(e => !e.__hid && e.__sig); if (!b.ink) old.forEach(e => { e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); }); } /* v271: รูปใหม่ทั้งรูป → รูปเดิมหายไป · v322: ยกเว้นชิ้นที่เหมือนเดิม */
+    const d1 = b.ink ? ink(b.ink, b.ink ? old : null) : 0; tm = setTimeout(() => { if (!root.isConnected) return; pen.classList.remove('on'); phase = 'talk'; speak(b.t); tip.classList.add('wait'); }, d1 * F()); }; /* v272 (ผู้ใช้ขอ): ไม่ไปขั้นถัดไปเอง — รอแตะ / Space / ถัดไป */
   const again = h('button', { class: 'btn sm ia d1b-again', style: { display: 'none' }, onclick: e => { e.stopPropagation(); clearTimeout(tm); svg.querySelectorAll('*').forEach(x => x.getAnimations && x.getAnimations().forEach(a => a.cancel())); lay.innerHTML = ''; k = 0; pF = [W * .92, H * .9];
     [...dots.children].forEach(i => { i.className = ''; }); cap.innerHTML = ''; cap.classList.remove('on', 'fin'); again.style.display = 'none'; root.classList.add('ia'); phase = 'wait'; sfx.tap(); tm = setTimeout(step, 400 * F()); } }, icon('replay'), h('span', null, 'ดูอีกครั้ง'));
   const end = () => { phase = 'end'; tip.classList.remove('wait'); root.classList.remove('ia'); tip.textContent = 'ครบแล้ว — แตะหรือกด Space ไปหน้าถัดไป'; pen.classList.remove('on'); if (o.fin) { cap.innerHTML = `<span>★ ${o.fin}</span>`; cap.classList.add('fin'); A(cap, [{ transform: 'scale(.96)' }, { transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 420 }); } again.style.display = ''; sfx.ok(); teachDone(root); };
@@ -45199,7 +45206,10 @@ const h6dOld = (title, f) => T(`<b>ลงมือเอง</b> — ${title}`, `
 /* a hands-on picture driven by a row of number chips (instead of + − buttons): draw(v) → { s, H, note, ok, done } */
 function h6dChip(cap, vals, draw, o = {}) {
   const pic = h('div', { class: 'h6d-pic' }), out = fNote(), row = h('div', { class: 'h6d-chips ia' }); let done = false;
-  const paint = r => { pic.innerHTML = `<svg viewBox="0 0 400 ${r.H || 200}" class="r4d-svg" aria-hidden="true">${r.s}</svg>`; out.innerHTML = r.note || ''; };
+  const LF = 'path, line, polyline, polygon, rect, circle, ellipse, text', sg = (e, root) => { let k = '', p = e.parentNode; while (p && p !== root && p.attributes) { k = p.tagName + [...p.attributes].map(a => a.name + a.value).join() + '>' + k; p = p.parentNode; } return k + e.outerHTML; };
+  const paint = r => { const before = new Map(); const sv0 = pic.firstChild; if (sv0) sv0.querySelectorAll(LF).forEach(e => { const k = e.__sg; if (k) before.set(k, (before.get(k) || 0) + 1); });
+    pic.innerHTML = `<svg viewBox="0 0 400 ${r.H || 200}" class="r4d-svg" aria-hidden="true">${r.s}</svg>`; out.innerHTML = r.note || ''; const sv = pic.firstChild;
+    sv.querySelectorAll(LF).forEach(e => { e.__sg = sg(e, sv); if (!sv0) return; const n = before.get(e.__sg) || 0; if (n) { before.set(e.__sg, n - 1); return; } if (e.animate) e.animate([{ opacity: 0 }, { opacity: +(e.getAttribute('opacity') || 1) }], { duration: 380, easing: 'ease-out' }); }); }; /* v322 (ผู้ใช้ขอ): แตะชิปแล้วรูปเดิมอยู่กับที่ ขึ้นเฉพาะส่วนที่เปลี่ยน */
   const pick = v => { row.querySelectorAll('.h6-chip').forEach(b => b.classList.toggle('on', +b.dataset.v === v)); const r = draw(v); paint(r); if (r.ok) sfx.ok(); else sfx.no(); if (r.done && !done) { done = true; teachDone(pic); } };
   vals.forEach(v => row.append(h('button', { class: 'h6-chip', 'data-v': v, onclick: e => { e.stopPropagation(); pick(v); } }, o.lab ? o.lab(v) : String(v))));
   paint(draw(null)); return h('div', { class: 'colstack h6d-hand' }, h6wait(), h('div', { class: 'cap', html: cap }), pic, row, out); }
@@ -49253,13 +49263,15 @@ w3dSet(LESSONS_P3C13, X3D_TEACH);
 /* base-ten blocks: flats (100) · rods (10) · units (1) → { s, c: centres of [flats, rods, units], w, h } */
 const n2dB = (n, x = 0, y = 0, k = 1) => { const H = Math.floor(n / 100), T = Math.floor(n % 100 / 10), U = n % 10; let s = '';
   const grid = (gx, gy, w, hh, v, hz) => { let p = ''; for (let i = 1; i < 10; i++) p += (v ? `M${a4n(gx + i * 4.6)} ${gy} V${gy + hh} ` : '') + (hz ? `M${gx} ${a4n(gy + i * 4.6)} H${gx + w} ` : ''); return `<path d="${p}" stroke="#2B2550" stroke-width=".5" opacity=".45"/>`; };
-  for (let i = 0; i < H; i++) { const fx = (i % 5) * 52, fy = Math.floor(i / 5) * 52; s += `<rect x="${fx}" y="${fy}" width="46" height="46" rx="2" fill="#8EC5FA" stroke="#2B2550" stroke-width="1.2"/>` + grid(fx, fy, 46, 46, 1, 1); }
+  /* v322: ด้านบนและด้านขวาของก้อน ให้ดูเป็น 3 มิติ */
+  const cube = (x, y, w, hh, d, c1, c2) => `<path d="M${x} ${y} L${x + d} ${y - d} H${x + w + d} L${x + w} ${y} Z" fill="${c1}" stroke="#2B2550" stroke-width=".8"/><path d="M${x + w} ${y} L${x + w + d} ${y - d} V${y + hh - d} L${x + w} ${y + hh} Z" fill="${c2}" stroke="#2B2550" stroke-width=".8"/>`;
+  for (let i = 0; i < H; i++) { const fx = (i % 5) * 52, fy = Math.floor(i / 5) * 52; s += cube(fx, fy, 46, 46, 4, '#C4E1FC', '#5E9FD8') + `<rect x="${fx}" y="${fy}" width="46" height="46" rx="2" fill="#8EC5FA" stroke="#2B2550" stroke-width="1.2"/>` + grid(fx, fy, 46, 46, 1, 1); }
   const hx = H ? Math.min(H, 5) * 52 : 0;
-  for (let j = 0; j < T; j++) { const rx = hx + j * 11; s += `<rect x="${rx}" y="0" width="8" height="46" rx="1.5" fill="#FFC24C" stroke="#2B2550" stroke-width="1.1"/>` + grid(rx, 0, 8, 46, 0, 1); }
+  for (let j = 0; j < T; j++) { const rx = hx + j * 11; s += cube(rx, 0, 8, 46, 3, '#FFE19C', '#D99A1E') + `<rect x="${rx}" y="0" width="8" height="46" rx="1.5" fill="#FFC24C" stroke="#2B2550" stroke-width="1.1"/>` + grid(rx, 0, 8, 46, 0, 1); }
   const tx = hx + (T ? T * 11 + 6 : 0);
-  for (let j = 0; j < U; j++) s += `<rect x="${tx + Math.floor(j / 5) * 11}" y="${37 - (j % 5) * 10}" width="8" height="8" rx="1.5" fill="#F48FB1" stroke="#2B2550" stroke-width=".9"/>`;
+  for (let j = 0; j < U; j++) s += cube(tx + Math.floor(j / 5) * 11, 37 - (j % 5) * 10, 8, 8, 2.5, '#FBC4D6', '#C9577D') + `<rect x="${tx + Math.floor(j / 5) * 11}" y="${37 - (j % 5) * 10}" width="8" height="8" rx="1.5" fill="#F48FB1" stroke="#2B2550" stroke-width=".9"/>`;
   const w = tx + (U ? Math.ceil(U / 5) * 11 : 0);
-  return { s: `<g transform="translate(${a4n(x)} ${a4n(y)}) scale(${k})">${s}</g>`, c: [x + hx / 2 * k, x + (hx + T * 5.5) * k, x + (tx + Math.ceil(U / 5) * 5.5) * k], w: w * k, h: (Math.ceil(H / 5) || 1) * 52 * k }; };
+  return { s: `<g class="dp3-off" transform="translate(${a4n(x)} ${a4n(y)}) scale(${k})">${s}</g>`, c: [x + hx / 2 * k, x + (hx + T * 5.5) * k, x + (tx + Math.ceil(U / 5) * 5.5) * k], w: w * k, h: (Math.ceil(H / 5) || 1) * 52 * k }; };
 const n2dCh = (n, y0 = 44) => n4dChart(String(n), { groups: false, places: 3, y0 });
 /* groups of objects with running count labels shown as a later beat */
 const n2dCnt = (g, s, item, x = 0, y = 0, k = 1) => { const I = s > 6 ? 15 : 18, cols = s <= 3 ? Math.max(s, 1) : 3, bw = cols * I + 12, rows = Math.ceil(s / cols), bh = rows * I + 14;
@@ -50086,8 +50098,9 @@ w3dSet(LESSONS_P2C11, C2D_TEACH);
 /* ---------- shared ป.1 picture helpers (SVG, board units) ---------- */
 const a1dRow = (e, n, x, y, s = 36, gap = 42, per = 10) => Array.from({ length: n }, (_, i) => mtIco(e, x + (i % per) * gap, y + Math.floor(i / per) * (s + 8), s)).join('');
 /* ten frame 2 × 5: n dots (first `a` red, rest blue when o.two) */
-const a1dTF = (n, x, y, c = 34, o = {}) => { let s = ''; for (let i = 0; i < 10; i++) { const cx = x + (i % 5) * c, cy = y + Math.floor(i / 5) * c; s += `<rect x="${cx}" y="${cy}" width="${c}" height="${c}" fill="#fff" stroke="${H6C.ink}" stroke-width="1.6"/>`;
-  if (i < n) s += `<circle cx="${cx + c / 2}" cy="${cy + c / 2}" r="${c * .36}" fill="${o.a != null && i >= o.a ? '#4A90E2' : '#E5505E'}"/>`; } return s; };
+const a1dTF = (n, x, y, c = 34, o = {}) => { const g = c * .12, cc = c - g; let s = `<rect x="${a4n(x - g * 2)}" y="${a4n(y - g * 2)}" width="${a4n(c * 5 + g * 3)}" height="${a4n(c * 2 + g * 3)}" rx="${a4n(c * .42)}" fill="#ECE6DA" stroke="#DCD4C4" stroke-width="1.6"/>`; /* v322: ถาดกรอบสิบแบบมีมิติ */
+  for (let i = 0; i < 10; i++) { const cx = x + (i % 5) * c, cy = y + Math.floor(i / 5) * c; s += `<rect x="${a4n(cx)}" y="${a4n(cy)}" width="${a4n(cc)}" height="${a4n(cc)}" rx="${a4n(c * .22)}" fill="#FFFDF8" stroke="#E8E1D3" stroke-width="1"/>`;
+    if (i < n) s += `<circle cx="${a4n(cx + cc / 2)}" cy="${a4n(cy + cc / 2)}" r="${a4n(c * .36)}" fill="${o.a != null && i >= o.a ? '#4A90E2' : '#E5505E'}"/>`; } return s; };
 const a1dN = (n, x, y, col = H6C.p, cls = 'r4d-big') => h6dT(x, y, String(n), col, cls);
 /* two rows of icons, the first k pairs joined */
 const a1dPair = (eA, nA, eB, nB, k, x = 20, y = 10, gap = 44, s = 34) => { let g = a1dRow(eA, nA, x, y, s, gap) + a1dRow(eB, nB, x, y + 76, s, gap);
@@ -50212,6 +50225,93 @@ const B1D_TEACH = {
     w3dTry(L, 'โจทย์ปัญหาการบวก')]
 };
 w3dSet(LESSONS_CH2, B1D_TEACH);
+
+/* =========================================================
+   ป.1 บทที่ 3 การลบจำนวนสองจำนวนที่ตัวตั้งไม่เกิน 10 (ด่าน 31–38) — หน้าสอนและเกมเรียงใหม่ (v322 · ผู้ใช้ขอ) · prefix c1d
+   ประเด็นละหน้า: ① ดูภาพ (กระดานครู: เอาออกแล้วขีดฆ่า · ชื่อตัวตั้ง ตัวลบ ผลลบ · ลบด้วย 0 ลบด้วยตัวเอง · จับคู่หาผลต่าง · ครอบครัวบวก–ลบ · ส่วนรวม − ส่วนย่อย · ถอยบนเส้นจำนวน · □ · คำที่บอกว่าเป็นการลบ · ขั้นตอนแก้โจทย์)
+   → ลงมือเอง (คง popDemo diffDemo liveSplitSub tenSubDemo · ชิปแทน countBack (ปุ่มกระโดด)) → ② ทำให้ดู (ดินสอนับถอยหลัง) → ③ ลองทำ · วางต่อจาก p1ad.js · ใช้ a1d* และ w3dSet/w3dTry
+   ========================================================= */
+const c1dRowX = (e, n, k, x, y, s = 36, gap = 42) => a1dRow(e, n, x, y, s, gap) + Array.from({ length: k }, (_, i) => h6dX(x + (n - 1 - i) * gap + s / 2, y + s / 2, s * .45, H6C.p)).join('');
+const c1dBackShow = (title, a, b, q) => r4dShow(title, { W: 360, H: 120, fig: h6dT(180, 50, `${a} − ${b} = ?`, H6C.ink, 'r4d-big'), q, steps: [{ ink: `<circle cx="40" cy="96" r="16" fill="${H6C.y}"/>` + h6dT(40, 102, String(a), H6C.ink, 'r4d-tx'), w: `เริ่มที่ ${a}`, n: 'ตัวตั้ง' }, ...Array.from({ length: b }, (_, i) => ({ ink: h6dT(90 + i * 46, 102, String(a - i - 1), H6C.o, 'r4d-tx'), w: `นับถอยหลัง ${a - i - 1}`, n: '', ans: i === b - 1 ? 1 : 0 }))], fin: 'เริ่มที่ตัวตั้ง แล้วนับถอยหลังเท่ากับตัวลบ', say: 'เริ่มที่ตัวตั้ง แล้วนับถอยหลังเท่ากับตัวลบ' });
+const C1D_TEACH = {
+  31: L => [
+    h6dB('เอาออก', [[a1dRow('balloon', 6, 40, 10, 40, 48), 'มีลูกโป่ง 6 ลูก'], [c1dRowX('balloon', 6, 3, 40, 10, 40, 48), 'แตก 3 ลูก <b>เอาออก</b>ไป'], [h6dT(180, 100, '6 − 3 = 3', H6C.g, 'r4d-big'), 'เหลือ 3 ลูก เขียนเป็น <b>6 − 3 = 3</b> − อ่านว่า ลบ'],
+      [h6dT(90, 140, 'ตัวตั้ง', H6C.p, 'r4d-sm') + h6dT(180, 140, 'ตัวลบ', H6C.p, 'r4d-sm') + h6dT(275, 140, 'ผลลบ', H6C.g, 'r4d-sm'), 'ตัวตั้ง − ตัวลบ = ผลลบ'], [h6dT(110, 184, '5 − 0 = 5', H6C.b, 'r4d-tx') + h6dT(260, 184, '4 − 4 = 0', H6C.o, 'r4d-tx'), 'ลบด้วย 0 เหลือเท่าเดิม ลบด้วยตัวเอง เหลือ 0']], 'เอาออก เหลือเท่าไร ใช้การลบ', { W: 360, H: 200 }),
+    ...s9dKeep(L, [1]),
+    c1dBackShow('นับถอยหลัง', 7, 2, '7 − 2 เท่ากับเท่าใด'),
+    w3dTry(L, 'การลบโดยการเอาออก')],
+  32: L => [
+    h6dB('ลบโดยการเปรียบเทียบ', [[a1dPair('pig', 8, 'cat', 5, 0, 10, 10, 42, 32), 'หมู 8 ตัว แมว 5 ตัว หมูมากกว่าแมวกี่ตัว'], { ink: a1dPair('pig', 8, 'cat', 5, 5, 10, 10, 42, 32), t: 'จับคู่ทีละ 1 ตัว หมูเหลือ <b>3 ตัว</b> ที่ไม่มีคู่', clear: 1 }, [h6dT(180, 170, '8 − 5 = 3', H6C.g, 'r4d-big'), 'หมูมากกว่าแมว 3 ตัว เขียนเป็น 8 − 5 = 3']], 'ส่วนที่ไม่มีคู่คือผลต่าง', { W: 360, H: 186 }),
+    ...s9dKeep(L, [3]),
+    r4dShow('ปลากับปู', { W: 360, H: 140, fig: a1dPair('fish', 6, 'crab', 4, 0, 30, 10, 46, 34), q: 'ปลามากกว่าปูกี่ตัว', steps: [{ ink: a1dPair('fish', 6, 'crab', 4, 4, 30, 10, 46, 34), w: 'จับคู่ทีละ 1', n: '' }, { ink: '', w: 'ปลาเหลือ 2 ตัว', n: '' }, { ink: '', w: '6 − 4 = 2', n: 'มากกว่า 2 ตัว', ans: 1 }], fin: 'มากกว่ากี่ตัว ใช้ลบ', say: 'มากกว่ากี่ตัว ใช้ลบ' }),
+    w3dTry(L, 'ลบโดยการเปรียบเทียบ')],
+  33: L => [
+    h6dB('บวกกับลบเป็นครอบครัวเดียวกัน', [[a1dCtr(3, 4, 60, 10), 'จำนวน 3 4 และ 7 เป็นครอบครัวเดียวกัน'], [h6dT(100, 80, '3 + 4 = 7', H6C.b, 'r4d-tx') + h6dT(260, 80, '4 + 3 = 7', H6C.b, 'r4d-tx'), 'ประโยคการบวก 2 ประโยค'],
+      [h6dT(100, 126, '7 − 4 = 3', H6C.o, 'r4d-tx') + h6dT(260, 126, '7 − 3 = 4', H6C.o, 'r4d-tx'), 'รู้ว่า 3 + 4 = 7 ก็รู้ว่า 7 − 4 = 3 และ 7 − 3 = 4'], [h6dT(180, 172, '9 − 6 = ?  คิดว่า 6 + ? = 9', H6C.g, 'r4d-sm'), 'ลองใช้: 9 − 6 คิดว่า 6 บวกอะไรได้ 9 → 3']], 'ใช้การบวกช่วยหาผลลบ', { W: 360, H: 188 }),
+    f6dEq('9 − 6', [{ e: '9 − 6 = □' }, { e: '6 + □ = 9', w: 'คิดเป็นการบวก', n: '' }, { e: '6 + 3 = 9', w: 'นับต่อ 7, 8, 9', n: '' }, { e: '□ = *3', w: '9 − 6 = 3', n: '', ans: 1 }], { q: '9 − 6 เท่ากับเท่าใด', fin: 'ใช้การบวกช่วยหาผลลบ', say: 'ใช้การบวกช่วยหาผลลบ' }),
+    w3dTry(L, 'ความสัมพันธ์ของการบวกและการลบ')],
+  34: L => [
+    h6dB('ส่วนรวม − ส่วนย่อย', [[a1dPW(7, 2, 5, 148, 10), 'ส่วนรวม 7 แบ่งเป็น 2 กับ 5'], [h6dT(100, 170, '7 − 2 = 5', H6C.b, 'r4d-tx') + h6dT(260, 170, '7 − 5 = 2', H6C.o, 'r4d-tx'), 'เอาส่วนย่อยหนึ่งออกจากส่วนรวม เหลืออีกส่วน']], 'ส่วนรวม − ส่วนย่อย = อีกส่วนย่อย', { W: 360, H: 186 }),
+    ...s9dKeep(L, [2]),
+    f6dEq('ส่วนรวม 8', [{ e: 'ส่วนรวม 8 ส่วนย่อย 3' }, { e: '8 − 3 = □', w: 'เอาส่วนย่อยออก', n: '' }, { e: '□ = *5', w: 'อีกส่วนคือ 5', n: '7, 6, 5', ans: 1 }], { q: 'ส่วนรวม 8 ส่วนย่อยหนึ่งคือ 3 อีกส่วนย่อยคือเท่าใด', fin: 'ส่วนรวม − ส่วนย่อย = อีกส่วนย่อย', say: 'ส่วนรวม ลบ ส่วนย่อย เท่ากับ อีกส่วนย่อย' }),
+    w3dTry(L, 'ส่วนย่อย ส่วนรวม กับการลบ')],
+  35: L => { const N = n3dNL(0, 10, [10], { tick: 1, y: 60 });
+    return [
+      h6dB('ลบบนเส้นจำนวน', [[N.s + N.dots, 'เริ่มที่ 10'], [n3dHop([10, 9, 8, 7, 6], { y: 160 }), 'การลบ = กระโดด<b>ถอยไปทางซ้าย</b> 4 ครั้ง'], [h6dT(180, 200, '10 − 4 = 6', H6C.g, 'r4d-big'), 'ถอยหลัง 4 ช่อง หยุดที่ 6 → 10 − 4 = 6']], 'เริ่มที่ตัวตั้ง ถอยหลังเท่ากับตัวลบ', { W: 360, H: 216 }),
+      q5dChip('แตะเลือกประโยคการลบ', 'แตะเลือก<b>ประโยคการลบ</b> ดูการถอยหลัง', [[9, 3], [10, 4], [7, 5]], ([a, b]) => `${a} − ${b}`, v => v == null ? { s: h6dT(180, 60, '? − ? = ?', '#8E86B0', 'r4d-big'), H: 130 } : { s: n3dHop(Array.from({ length: v[1] + 1 }, (_, i) => v[0] - i), { y: 80 }) + h6dT(180, 118, `${v[0]} − ${v[1]} = ${v[0] - v[1]}`, H6C.g, 'r4d-tx'), H: 130, note: `เริ่มที่ ${v[0]} ถอยหลัง ${v[1]} ครั้ง หยุดที่ <b>${v[0] - v[1]}</b>` }),
+      ...s9dKeep(L, [2]),
+      c1dBackShow('นับถอยหลัง', 8, 3, '8 − 3 เท่ากับเท่าใด'),
+      w3dTry(L, 'ลบโดยใช้เส้นจำนวน')]; },
+  36: L => [
+    h6dB('หาค่าของ ☐', [[h6dT(180, 40, '4 + ☐ = 9', H6C.ink, 'r4d-big'), '☐ คือจำนวนที่ยังไม่รู้'], [h6dT(180, 76, 'ส่วนรวม 9 ส่วนย่อย 4 → 9 − 4 = 5', H6C.b, 'r4d-sm'), '4 + ☐ = 9: อีกส่วนย่อยคือ 9 − 4 = <b>5</b>'],
+      [h6dT(180, 122, '☐ − 3 = 4 → 4 + 3 = 7', H6C.o, 'r4d-tx'), '☐ − 3 = 4: ตัวตั้งคือส่วนรวม 4 + 3 = <b>7</b>'], [h6dT(180, 168, '8 − ☐ = 6 → 8 − 6 = 2', H6C.g, 'r4d-tx'), '8 − ☐ = 6: 8 − 6 = <b>2</b>']], 'ดูว่า ☐ เป็นส่วนรวมหรือส่วนย่อย', { W: 360, H: 184 }),
+    f6dEq('☐ − 2 = 5', [{ e: '☐ − 2 = 5' }, { e: '☐ คือส่วนรวม', w: 'ตัวตั้งคือส่วนรวม', n: '' }, { e: '5 + 2 = *7', w: '☐ = 7', n: 'ตรวจ 7 − 2 = 5', ans: 1 }], { q: '☐ − 2 = 5 จำนวนใน ☐ คือเท่าใด', fin: 'ไม่รู้ตัวตั้ง ใช้บวก', say: 'ไม่รู้ตัวตั้ง ใช้บวก' }),
+    w3dTry(L, 'หาค่าของ ☐')],
+  37: L => [
+    h6dB('สถานการณ์การลบ', [[c1dRowX('cupcake', 7, 0, 20, 10, 38, 46), 'มีคัพเค้ก 7 ชิ้น'], [c1dRowX('cupcake', 7, 2, 20, 10, 38, 46), 'กินไป 2 ชิ้น'], [h6dT(180, 90, '7 − 2 = 5', H6C.g, 'r4d-big'), 'เหลือ 7 − 2 = <b>5</b> ชิ้น'],
+      [h6dT(180, 136, 'ส้ม 6 กล้วย 4 → 6 − 4 = 2', H6C.b, 'r4d-tx'), 'ส้มมากกว่ากล้วยกี่ผล ก็ใช้การลบ 6 − 4 = 2'], [h6dT(180, 178, 'เอาออก กินไป แตก ให้ไป เหลือ มากกว่า → ลบ', H6C.p, 'r4d-sm'), 'คำที่บอกว่าเป็นการลบ']], 'เหลือ มากกว่ากี่ ใช้ลบ', { W: 360, H: 194 }),
+    f6dEq('ไข่ที่เหลือ', [{ e: 'ไข่ 9 ฟอง แตก 3 ฟอง' }, { e: '9 − 3 = □', w: 'แตกไป → ลบ', n: '' }, { e: '□ = *6', w: 'เหลือไข่ 6 ฟอง', n: '8, 7, 6', ans: 1 }], { q: 'มีไข่ 9 ฟอง แตกไป 3 ฟอง เหลือไข่กี่ฟอง', fin: 'เอาออก เหลือ ใช้ลบ', say: 'เอาออก เหลือ ใช้ลบ' }),
+    w3dTry(L, 'สถานการณ์การลบ')],
+  38: L => [
+    h6dB('แก้โจทย์การลบ', [[h6dT(180, 26, 'ภูมีลูกอม 8 เม็ด แบ่งให้น้อง 6 เม็ด ภูยังมีลูกอมอยู่กี่เม็ด', H6C.ink, 'r4d-sm'), 'อ่านโจทย์'], [h6dT(180, 64, '① บอก: มี 8 เม็ด แบ่งให้น้อง 6 เม็ด', H6C.b, 'r4d-sm'), '① โจทย์บอกอะไร'],
+      [h6dT(180, 98, '② ถาม: ยังมีอยู่กี่เม็ด → เหลือ ใช้ลบ', H6C.o, 'r4d-sm'), '② โจทย์ถามอะไร'], [h6dT(180, 140, '③ 8 − 6 = ☐', H6C.p, 'r4d-big'), '③ เขียนประโยคสัญลักษณ์'], [h6dT(180, 184, '④ ตอบ ภูเหลือลูกอม 2 เม็ด', H6C.g, 'r4d-tx'), '④ หาคำตอบ ตอบพร้อมหน่วย']], 'บอกอะไร ถามอะไร ประโยคสัญลักษณ์ ตอบ', { W: 360, H: 200 }),
+    f6dEq('ดินสอที่เหลือ', [{ e: 'ดินสอ 10 แท่ง ให้เพื่อน 4' }, { e: '10 − 4 = ☐', w: 'ให้เพื่อนไป → ลบ', n: '' }, { e: '☐ = *6', w: 'ตอบ เหลือดินสอ 6 แท่ง', n: '9, 8, 7, 6', ans: 1 }], { q: 'ฟ้ามีดินสอ 10 แท่ง ให้เพื่อนไป 4 แท่ง ฟ้าเหลือดินสอกี่แท่ง', fin: 'ตอบให้ครบพร้อมหน่วย', say: 'ตอบให้ครบพร้อมหน่วย' }),
+    w3dTry(L, 'โจทย์ปัญหาการลบ')]
+};
+w3dSet(LESSONS_CH3, C1D_TEACH);
+
+/* =========================================================
+   v322 (ผู้ใช้ขอ): รูปบนกระดาน / ดินสอ / ชิป (svg.r4d-svg) ดูเป็น 3 มิติ — prefix dp3
+   ไม่ต้องแก้ตัววาดทีละบท: เมื่อ svg.r4d-svg ถูกใส่ลงหน้า จะเติมให้อัตโนมัติ
+   · วงกลม / วงรีที่มีสี → ไล่สีแบบลูกบอลมีแสง (radial) + เงา
+   · สี่เหลี่ยมมุมมน (rx ≥ 3) ที่มีสี → ไล่สีบนสว่างล่างเข้ม + เงา · การ์ดสีขาวมุมมน → เงาอย่างเดียว
+   · รูปปิดที่มีสี (path/polygon นอกไอคอน) → เงา
+   ไม่แตะ: ตัวหนังสือ เส้น ตาราง/กริด (มุมฉาก) สีขาว ไอคอนที่มีไล่สีอยู่แล้ว (url(...)) และของใน svg ซ้อน (ไอคอนผลไม้ ฯลฯ)
+   ========================================================= */
+const DP3 = { defs: null, made: new Set() };
+const dp3Hex = c => { c = String(c || '').trim(); if (/^#[0-9a-f]{3}$/i.test(c)) c = '#' + [...c.slice(1)].map(x => x + x).join(''); return /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : null; };
+const dp3Mix = (h, t, k) => { const a = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), b = t === 'w' ? [255, 255, 255] : [30, 24, 60]; return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+const dp3Lum = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255); return .3 * r + .59 * g + .11 * b; };
+const dp3Defs = () => { if (DP3.defs && DP3.defs.isConnected) return DP3.defs; const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('width', '0'); s.setAttribute('height', '0'); s.setAttribute('aria-hidden', 'true'); s.style.position = 'absolute';
+  s.innerHTML = '<defs><filter id="dp3s" x="-30%" y="-30%" width="160%" height="175%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#2B2550" flood-opacity=".26"/></filter><filter id="dp3S" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="2.4" stdDeviation="2.2" flood-color="#2B2550" flood-opacity=".18"/></filter></defs>';
+  document.body.append(s); DP3.defs = s.firstChild; DP3.made = new Set(); return DP3.defs; };
+const dp3Grad = (h, kind) => { const id = `dp3${kind}${h.slice(1)}`; if (DP3.made.has(id) && document.getElementById(id)) return id; const d = dp3Defs(), ns = 'http://www.w3.org/2000/svg', g = document.createElementNS(ns, kind === 'r' ? 'radialGradient' : 'linearGradient'); g.id = id;
+  if (kind === 'r') { g.setAttribute('cx', '.36'); g.setAttribute('cy', '.3'); g.setAttribute('r', '.78'); g.innerHTML = `<stop offset="0" stop-color="${dp3Mix(h, 'w', .62)}"/><stop offset=".5" stop-color="${h}"/><stop offset="1" stop-color="${dp3Mix(h, 'k', .26)}"/>`; }
+  else { const k = kind === 's' ? [.2, .08] : [.3, .14]; g.setAttribute('x1', '0'); g.setAttribute('y1', '0'); g.setAttribute('x2', '0'); g.setAttribute('y2', '1'); g.innerHTML = `<stop offset="0" stop-color="${dp3Mix(h, 'w', k[0])}"/><stop offset=".55" stop-color="${h}"/><stop offset="1" stop-color="${dp3Mix(h, 'k', k[1])}"/>`; }
+  d.append(g); DP3.made.add(id); return id; };
+function dp3Leaf(e, root) { if (e.__dp3) return; e.__dp3 = 1; if (e.closest('.dp3-off')) return;
+  for (let p = e.parentNode; p && p !== root; p = p.parentNode) if (p.tagName && p.tagName.toLowerCase() === 'svg') return; /* ไอคอนใน svg ซ้อน */
+  const tag = e.tagName.toLowerCase(), fill = e.getAttribute('fill'), h = dp3Hex(fill), op = +(e.getAttribute('opacity') || e.getAttribute('fill-opacity') || 1), num = n => +(e.getAttribute(n) || 0);
+  if (!h || op < .5) return; const white = dp3Lum(h) > .95;
+  if (tag === 'circle' || tag === 'ellipse') { const r = tag === 'circle' ? num('r') : Math.min(num('rx'), num('ry')); if (r < 6 || white) return; e.setAttribute('fill', `url(#${dp3Grad(h, 'r')})`); if (r >= 8) e.setAttribute('filter', 'url(#dp3s)'); return; }
+  if (tag === 'rect') { const w = num('width'), hh = num('height'), rx = num('rx'); if (w < 12 || hh < 12) return; if (rx < 3) { if (!white && w >= 14 && hh >= 14 && w * hh < 60000) e.setAttribute('fill', `url(#${dp3Grad(h, 's')})`); return; } /* มุมฉาก (แถบ ตาราง) → ไล่สีอ่อน ไม่มีเงา */ if (white) { if (w >= 40 && hh >= 26 && w * hh < 90000) e.setAttribute('filter', 'url(#dp3S)'); return; }
+    e.setAttribute('fill', `url(#${dp3Grad(h, 'l')})`); if (w * hh < 60000) e.setAttribute('filter', 'url(#dp3s)'); return; }
+  if ((tag === 'path' || tag === 'polygon') && !white && !e.closest('.t6-svg, .s9-svg')) { const d = e.getAttribute('d') || ''; if (tag === 'path' && !/z\s*$/i.test(d.trim())) return; e.setAttribute('fill', `url(#${dp3Grad(h, 's')})`); e.setAttribute('filter', 'url(#dp3s)'); } }
+const dp3Svg = (svg, from) => (from || svg).querySelectorAll('circle, ellipse, rect, path, polygon').forEach(e => dp3Leaf(e, svg));
+const DP3_OBS = typeof MutationObserver !== 'undefined' ? new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType !== 1) return;
+  const host = n.closest && n.closest('svg.r4d-svg'); if (host) { if (n.matches('circle, ellipse, rect, path, polygon')) dp3Leaf(n, host); else dp3Svg(host, n); return; }
+  if (n.querySelectorAll) n.querySelectorAll('svg.r4d-svg').forEach(s => dp3Svg(s)); }))) : null;
+if (DP3_OBS && typeof document !== 'undefined') { const st = () => DP3_OBS.observe(document.documentElement, { childList: true, subtree: true }); if (document.documentElement) st(); }
 
 'use strict';
 /* =========================================================
