@@ -23,7 +23,10 @@ const h6dOld = (title, f) => T(`<b>ลงมือเอง</b> — ${title}`, `
 /* a hands-on picture driven by a row of number chips (instead of + − buttons): draw(v) → { s, H, note, ok, done } */
 function h6dChip(cap, vals, draw, o = {}) {
   const pic = h('div', { class: 'h6d-pic' }), out = fNote(), row = h('div', { class: 'h6d-chips ia' }); let done = false;
-  const paint = r => { pic.innerHTML = `<svg viewBox="0 0 400 ${r.H || 200}" class="r4d-svg" aria-hidden="true">${r.s}</svg>`; out.innerHTML = r.note || ''; };
+  const LF = 'path, line, polyline, polygon, rect, circle, ellipse, text', sg = (e, root) => { let k = '', p = e.parentNode; while (p && p !== root && p.attributes) { k = p.tagName + [...p.attributes].map(a => a.name + a.value).join() + '>' + k; p = p.parentNode; } return k + e.outerHTML; };
+  const paint = r => { const before = new Map(); const sv0 = pic.firstChild; if (sv0) sv0.querySelectorAll(LF).forEach(e => { const k = e.__sg; if (k) before.set(k, (before.get(k) || 0) + 1); });
+    pic.innerHTML = `<svg viewBox="0 0 400 ${r.H || 200}" class="r4d-svg" aria-hidden="true">${r.s}</svg>`; out.innerHTML = r.note || ''; const sv = pic.firstChild;
+    sv.querySelectorAll(LF).forEach(e => { e.__sg = sg(e, sv); if (!sv0) return; const n = before.get(e.__sg) || 0; if (n) { before.set(e.__sg, n - 1); return; } if (e.animate) e.animate([{ opacity: 0 }, { opacity: +(e.getAttribute('opacity') || 1) }], { duration: 380, easing: 'ease-out' }); }); }; /* v322 (ผู้ใช้ขอ): แตะชิปแล้วรูปเดิมอยู่กับที่ ขึ้นเฉพาะส่วนที่เปลี่ยน */
   const pick = v => { row.querySelectorAll('.h6-chip').forEach(b => b.classList.toggle('on', +b.dataset.v === v)); const r = draw(v); paint(r); if (r.ok) sfx.ok(); else sfx.no(); if (r.done && !done) { done = true; teachDone(pic); } };
   vals.forEach(v => row.append(h('button', { class: 'h6-chip', 'data-v': v, onclick: e => { e.stopPropagation(); pick(v); } }, o.lab ? o.lab(v) : String(v))));
   paint(draw(null)); return h('div', { class: 'colstack h6d-hand' }, h6wait(), h('div', { class: 'cap', html: cap }), pic, row, out); }

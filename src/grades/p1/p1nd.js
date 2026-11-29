@@ -7,8 +7,9 @@
 /* ---------- shared ป.1 picture helpers (SVG, board units) ---------- */
 const a1dRow = (e, n, x, y, s = 36, gap = 42, per = 10) => Array.from({ length: n }, (_, i) => mtIco(e, x + (i % per) * gap, y + Math.floor(i / per) * (s + 8), s)).join('');
 /* ten frame 2 × 5: n dots (first `a` red, rest blue when o.two) */
-const a1dTF = (n, x, y, c = 34, o = {}) => { let s = ''; for (let i = 0; i < 10; i++) { const cx = x + (i % 5) * c, cy = y + Math.floor(i / 5) * c; s += `<rect x="${cx}" y="${cy}" width="${c}" height="${c}" fill="#fff" stroke="${H6C.ink}" stroke-width="1.6"/>`;
-  if (i < n) s += `<circle cx="${cx + c / 2}" cy="${cy + c / 2}" r="${c * .36}" fill="${o.a != null && i >= o.a ? '#4A90E2' : '#E5505E'}"/>`; } return s; };
+const a1dTF = (n, x, y, c = 34, o = {}) => { const g = c * .12, cc = c - g; let s = `<rect x="${a4n(x - g * 2)}" y="${a4n(y - g * 2)}" width="${a4n(c * 5 + g * 3)}" height="${a4n(c * 2 + g * 3)}" rx="${a4n(c * .42)}" fill="#ECE6DA" stroke="#DCD4C4" stroke-width="1.6"/>`; /* v322: ถาดกรอบสิบแบบมีมิติ */
+  for (let i = 0; i < 10; i++) { const cx = x + (i % 5) * c, cy = y + Math.floor(i / 5) * c; s += `<rect x="${a4n(cx)}" y="${a4n(cy)}" width="${a4n(cc)}" height="${a4n(cc)}" rx="${a4n(c * .22)}" fill="#FFFDF8" stroke="#E8E1D3" stroke-width="1"/>`;
+    if (i < n) s += `<circle cx="${a4n(cx + cc / 2)}" cy="${a4n(cy + cc / 2)}" r="${a4n(c * .36)}" fill="${o.a != null && i >= o.a ? '#4A90E2' : '#E5505E'}"/>`; } return s; };
 const a1dN = (n, x, y, col = H6C.p, cls = 'r4d-big') => h6dT(x, y, String(n), col, cls);
 /* two rows of icons, the first k pairs joined */
 const a1dPair = (eA, nA, eB, nB, k, x = 20, y = 10, gap = 44, s = 34) => { let g = a1dRow(eA, nA, x, y, s, gap) + a1dRow(eB, nB, x, y + 76, s, gap);

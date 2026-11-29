@@ -169,4 +169,6 @@ grades/p2/p2od.js
 grades/p2/p2cd.js
 grades/p1/p1nd.js
 grades/p1/p1ad.js
+grades/p1/p1sd.js
+app/depth3d.js
 app/app.js
