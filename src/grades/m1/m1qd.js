@@ -16,7 +16,7 @@ function e1dParse(str) { return str.trim().split(/\s+/).map(t => { let col = nul
 const e1dWid = (k, fs) => k.pw ? e1dTw(k.t, fs) + e1dTw(k.pw.s, fs * .62) + 2 : k.f ? Math.max(e1dTw(k.f[0].s, fs * .82), e1dTw(k.f[1].s, fs * .82)) + 6 : k.op ? fs * .62 : e1dTw(k.t, fs);
 const e1dGap = (a, b, fs) => a.stick || (b && b.t === ')') ? 0 : fs * .3;
 const e1dSides = (T, fs) => { const e = T.findIndex(k => k.t === '='); let L = 0, R = 0; T.forEach((k, i) => { const w = e1dWid(k, fs) + (i < T.length - 1 ? e1dGap(k, T[i + 1], fs) : 0); if (e < 0 || i > e) R += w; else if (i < e) L += w; }); return { e, L, R }; };
-function e1dLine(str, eqX, y, fs, col = E1C.ink) { const T = e1dParse(str), S = e1dSides(T, fs), eqW = fs * .62, g = fs * .3; let x = S.e < 0 ? eqX + eqW / 2 + g : eqX - eqW / 2 - g - S.L, s = ''; const xs = [];
+function e1dLine(str, eqX, y, fs, col = E1C.ink, cx = null) { const T = e1dParse(str), S = e1dSides(T, fs), eqW = fs * .62, g = fs * .3; let x = S.e < 0 ? (cx != null ? cx - S.R / 2 : eqX + eqW / 2 + g) : eqX - eqW / 2 - g - S.L, s = ''; const xs = []; /* v328: cx = แถวไม่มี "=" จัดกึ่งกลางที่ cx */
   T.forEach((k, i) => { const w = e1dWid(k, fs), c = x + w / 2, kc = k.col || col; xs.push([x, x + w]);
     if (k.f) { const fs2 = fs * .82; s += `<text x="${a4n(c)}" y="${a4n(y - fs * .42)}" class="e1d-t" text-anchor="middle" style="fill:${k.f[0].col || kc};font-size:${a4n(fs2)}px">${k.f[0].s}</text><path d="M${a4n(x + 1)} ${a4n(y - fs * .3)} H${a4n(x + w - 1)}" stroke="${kc}" stroke-width="2"/><text x="${a4n(c)}" y="${a4n(y + fs * .5)}" class="e1d-t" text-anchor="middle" style="fill:${k.f[1].col || kc};font-size:${a4n(fs2)}px">${k.f[1].s}</text>`; }
     else if (k.pw) { const bw = e1dTw(k.t, fs); s += `<text x="${a4n(x + bw / 2)}" y="${a4n(y)}" class="e1d-t" text-anchor="middle" style="fill:${kc};font-size:${a4n(fs)}px">${k.t}</text><text x="${a4n(x + bw + 1)}" y="${a4n(y - fs * .5)}" class="e1d-t" style="fill:${k.pw.col || kc};font-size:${a4n(fs * .62)}px">${k.pw.s}</text>`; }
@@ -25,10 +25,11 @@ function e1dLine(str, eqX, y, fs, col = E1C.ink) { const T = e1dParse(str), S = 
   return { s, xs, T, y, fs }; }
 /* equation lines one under another, the "=" signs in one column · rows[0] is the problem (printed), every other row is written by the pencil */
 function e1dEq(rows, o = {}) {
-  const fs0 = 24, meas = rows.filter(r => r.e).map(r => e1dSides(e1dParse(r.e), fs0)), mL = Math.max(1, ...meas.map(m => m.e < 0 ? 0 : m.L)), mR = Math.max(1, ...meas.map(m => m.e < 0 ? m.R + fs0 : m.R));
-  const eqX = o.eqX || Math.max(70, Math.min(290, 180 + (mL - mR) / 2)), sc = Math.min(1, (eqX - 20) / mL, (346 - eqX - 20) / mR), fs = Math.max(15, Math.round(fs0 * sc * 10) / 10);
+  /* v328 (ผู้ใช้ขอ: ตัวหนังสือไม่เยื้อง) แถวที่มี "=" จัดเครื่องหมาย = ตรงกัน แล้ววางทั้งก้อนกึ่งกลาง · แถวที่ไม่มี "=" (โจทย์ รายการนับ) จัดกึ่งกลางก้อน ไม่ชิดคอลัมน์ = */
+  const fs0 = 24, meas = rows.filter(r => r.e).map(r => e1dSides(e1dParse(r.e), fs0)), mq = meas.filter(m => m.e >= 0), mL = Math.max(1, ...mq.map(m => m.L)), mR = Math.max(1, ...mq.map(m => m.R)), nW = Math.max(1, ...meas.filter(m => m.e < 0).map(m => m.R));
+  const eqX = o.eqX || Math.max(70, Math.min(290, 180 + (mL - mR) / 2)), sc = Math.min(1, (eqX - 20) / mL, (346 - eqX - 20) / mR, 326 / nW), fs = Math.max(15, Math.round(fs0 * sc * 10) / 10), cx = mq.length ? eqX + (mR - mL) / 2 * fs / fs0 : 180;
   let y = o.y0 || 44; const ys = rows.map((r, i) => { const fr = r.e && /\{/.test(r.e); if (i && !r.sk) y += (fr || /\{/.test(rows[i - 1].e || '') ? 1.95 : 1.62) * fs; return y; });
-  const H = Math.max(240, y + 30 + (o.extraH || 0)), Ls = rows.map((r, i) => r.e ? e1dLine(r.e, eqX, ys[i], fs) : null);
+  const H = Math.max(240, y + 30 + (o.extraH || 0)), Ls = rows.map((r, i) => r.e ? e1dLine(r.e, eqX, ys[i], fs, E1C.ink, cx) : null);
   const steps = rows.slice(1).map((r, j) => { const i = j + 1; return { ink: (r.e ? Ls[i].s : '') + (r.ex ? r.ex(Ls, { eqX, fs, ys }) : ''), w: r.w, n: r.n, ans: r.ans, tmp: r.tmp }; });
   return { W: 360, H, fig: (o.fig || '') + Ls[0].s, steps, q: o.q, fin: o.fin, say: o.say, dense: steps.length > 3 || o.dense, Ls, eqX, fs, ys }; }
 /* drawing on a written line */

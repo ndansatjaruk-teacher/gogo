@@ -4937,3 +4937,5 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .h6d-chips .h6-chip{min-width:64px}
 
 .pad-tools .pad-er.on{background:var(--ink);color:#fff}
+/* v328 two charts side by side (left) · answer (right) */
+.pq2d .pp-sd{grid-template-columns:minmax(0,2.4fr) minmax(250px,1fr);align-items:center;gap:12px}.pq2d .pq2{gap:8px}.pq2d .pq2 .pz-b{padding:6px}.pq2d .pq2 .pz-b svg{width:100%;height:auto;max-height:52cqh}
