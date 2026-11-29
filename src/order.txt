@@ -174,5 +174,6 @@ grades/p1/p1td.js
 grades/p1/p1pd.js
 grades/p1/p1cd.js
 grades/p1/p1wd.js
+grades/p1/p1od.js
 app/depth3d.js
 app/app.js
