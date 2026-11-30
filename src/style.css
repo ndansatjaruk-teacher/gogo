@@ -4989,3 +4989,9 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .pg-cb .btn{min-width:120px;min-height:48px;font-size:18px}
 .pg-cb .btn.on{background:#DDF6EC;color:#1B8862}
 .tg-pg .tg-board .tg-scene{max-height:min(58cqh,410px)}
+/* v333 รูปปริมาตรก้อนเดียว (s9solid) ใหญ่ขึ้น */
+.t6-q > .t6-board.sm:has(.s9-solid){width:min(500px,50cqw)}
+.t6-board .s9-solid{max-height:min(52cqh,360px)}
+.t6-board.s9-solidv{width:min(500px,52cqw)}
+.s9s .pzs-l > .colstack:has(.s9-solidv){width:100%;align-items:center}
+.s9s .pzs-l .t6-board.s9-solidv{width:100%;max-width:560px}
