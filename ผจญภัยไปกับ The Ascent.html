@@ -5002,6 +5002,17 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .t6-board.s9-solidv{width:min(500px,52cqw)}
 .s9s .pzs-l > .colstack:has(.s9-solidv){width:100%;align-items:center}
 .s9s .pzs-l .t6-board.s9-solidv{width:100%;max-width:560px}
+.pgq .tg-fig .s9-solid{width:min(440px,44cqw);max-height:min(52cqh,330px)}
+/* v334 ม.2 บทที่ 2 จำนวนจริง (m2rd.js) */
+.rj-sort .pg-cb{flex-wrap:wrap}.rj-sort .pg-cb .btn{min-width:96px;font-size:17px}
+.rj-ct{text-align:center;font-size:clamp(18px,2.1cqw,22px)}
+.rj-ord{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.rj-tile{min-width:96px;min-height:58px;font-size:24px;font-weight:800}.rj-tile.on{opacity:.35}
+.rj-seq{display:flex;gap:10px;justify-content:center;min-height:52px;flex-wrap:wrap}
+.rj-chip{padding:8px 16px;border-radius:999px;background:#DDF6EC;color:#1B8862;font-weight:800;font-size:20px}.rj-chip small{font-size:13px;color:#5A6A8A;font-weight:700}
+.rj-sort.rj-c3{grid-template-columns:repeat(3,1fr)}
+.rj-sort .rj-ct{font-size:clamp(20px,2.4cqw,26px)}
+.rj-sort .pg-cb .btn{min-height:46px}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -41969,6 +41980,357 @@ LESSONS_M2C1.push({ id: 8119, boss: true, place: 'รังจอมโจรพ
   exam: EXAM_M2C1, pass: 16, bossName: 'จอมโจรพีทาโกรัส', bossPal: 'coral', emblem: 'c²', bossKind: 'owlthief',
   winLine: 'จับจอมโจรพีทาโกรัสได้แล้ว! วัดระยะด้วยสามเหลี่ยมมุมฉากได้แม่นเหมือนนักสืบตัวจริง', loseLine: 'จอมโจรพีทาโกรัสยังหนีไปได้ ลองทวนการหาด้านและบทกลับอีกนิดแล้วมาไล่จับใหม่นะ!' });
 
+/* =========================================================
+   ม.2 บทที่ 2 ความรู้เบื้องต้นเกี่ยวกับจำนวนจริง — ด่าน 8201–8216 + บอส 8219 (v334 · ผู้ใช้ขอ) · prefix rj · เมือง 104 (โลกเมืองนักสืบ ม.2)
+   ตามแผน 16 ด่านของผู้ใช้: ระบบจำนวน (1–4) · รากที่สอง (5–10) · รากที่สาม (11–13) · ประยุกต์ (14–15) · พิชิตจำนวนจริง (16)
+   เน้น 4 เรื่องตามที่ผู้ใช้ขอ: ตรรกยะ/อตรรกยะจากหลักการ · "รากที่สองของ 9" = ±3 แต่ √9 = 3 · กำลังสองสมบูรณ์ 1²–20² · กรณฑ์อย่างง่ายเป็นทักษะแยก
+   ไฟล์นี้: เส้นจำนวน แผนภาพระบบจำนวน ชนิดข้อ (ห่อ Q.tgNum/Q.tgOpt + .pgq ของบทที่ 1) เกมทุกด่าน และบอส · หน้าสอนอยู่ใน m2rd.js
+   โจทย์แต่งใหม่ทั้งหมด (เอกสารที่ผู้ใช้ส่งใช้ดูระดับความยากเท่านั้น)
+   ========================================================= */
+const rjR = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const rjP = a => a[Math.floor(Math.random() * a.length)];
+const rjN = x => { const v = Math.round(x * 1e6) / 1e6; return (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-US', { maximumFractionDigits: 6 }); };
+const rjF = (n, d) => (n < 0 ? '−' : '') + fqHTML(Math.abs(n), d);
+const rjSq = n => `√${rjN(n)}`, rjCb = n => `∛${n < 0 ? '(' + rjN(n) + ')' : rjN(n)}`;
+const rjGcd = (a, b) => b ? rjGcd(b, a % b) : Math.abs(a);
+/* k√m in simplest form: n = k² × m */
+const rjSimp = n => { let k = 1, m = n; for (let f = Math.floor(Math.sqrt(n)); f > 1; f--) if (n % (f * f) === 0) { k = f; m = n / (f * f); break; } return { k, m }; };
+const rjSimpT = n => { const { k, m } = rjSimp(n); return m === 1 ? String(k) : (k === 1 ? '' : k) + '√' + m; };
+/* speech: fractions, repeating dots, roots */
+const rjSay = t => miSay(String(t).replace(/<span class="fq"><i>(\d+)<\/i><i>(\d+)<\/i><\/span>/g, ' $1 ส่วน $2 ').replace(/<span class="d1r">(\d)<i class="d1rm">.<\/i><\/span>/g, '$1 ซ้ำ ')
+  .replace(/<[^>]+>/g, ' ').replace(/∛/g, ' รากที่สามของ ').replace(/√/g, ' รากที่สองของ ').replace(/π/g, ' พาย ').replace(/²/g, ' กำลังสอง ').replace(/³/g, ' กำลังสาม ').replace(/≈/g, ' ประมาณ ').replace(/…|\.\.\./g, ' ไปเรื่อย ๆ '));
+const rjK = (q, kind, sig, diff, say, keep) => { const m0 = q.mount; return Object.assign(q, { __sig: `rj${kind} ${sig}`, __kind: 'rj' + kind, __diff: diff, __tier: 0, ...(say ? { say } : {}), mount(bd, ctx) { bd.classList.add('pgq', 'rjq'); const r = m0.call(this, bd, ctx);
+  if (keep) bd.querySelectorAll('.opts').forEach(w => [...w.children].sort((a, b) => a.textContent.localeCompare(b.textContent)).forEach(b => w.append(b))); /* o.keep: ตัวเลือก A B C D เรียงตามลำดับ ไม่สลับ */ return r; } }); };
+const rjNum = (kind, o) => rjK(Q.tgNum({ story: o.story, q: o.q, fig: o.fig, a: o.a, unit: o.unit, hint: o.hint, sig: 'rj' + kind + (o.sig ?? o.q) }), kind, o.sig ?? o.q, o.diff ?? 5, rjSay((o.story ? o.story + ' ' : '') + o.q));
+const rjOpt = (kind, o) => { const opts = [...new Set(o.opts.map(String))].slice(0, o.max || 3), r = String(o.right), op = opts.includes(r) ? opts : [r, ...opts.slice(0, -1)];
+  return rjK(Q.tgOpt({ story: o.story, q: o.q, fig: o.fig, opts: op, right: r, hint: o.hint, sig: 'rj' + kind + (o.sig ?? o.q) }), kind, o.sig ?? o.q, o.diff ?? 5, rjSay((o.story ? o.story + ' ' : '') + o.q), o.keep); };
+const rjTF = (text, ok, why, diff = 3) => rjK({ ...Q.hTF({ text, ok, why }), say: rjSay(text + ' ถูกต้องหรือไม่') }, 'tf', text, diff);
+const RJ_CMP = ['<', '>', '='];
+const rjCmp = (kind, a, b, va, vb, diff, hint) => rjOpt(kind, { q: `เติมเครื่องหมาย &lt; &gt; หรือ = &emsp;<b>${a} ☐ ${b}</b>`, opts: RJ_CMP.map(s => s.replace('<', '&lt;').replace('>', '&gt;')), right: (Math.abs(va - vb) < 1e-12 ? '=' : va < vb ? '&lt;' : '&gt;'), hint, sig: a + '?' + b, diff, keep: 1 });
+
+/* ---------- number line (svg 440 × 120): marks [{ v, t, col, up }] · points labelled above, numbers below ---------- */
+function rjNL(lo, hi, marks = [], o = {}) { const W = o.W || 440, H = o.H || 120, x0 = 30, x1 = W - 30, y = o.y || 70, st = o.step || 1, X = v => x0 + (v - lo) * (x1 - x0) / (hi - lo);
+  let s = `<path d="M${x0 - 14} ${y} H${x1 + 14}" stroke="#2B2550" stroke-width="2.6"/><path d="M${x1 + 14} ${y} l-9 -6 v12 z M${x0 - 14} ${y} l9 -6 v12 z" fill="#2B2550"/>`;
+  for (let k = 0, v = lo; v <= hi + 1e-9; k++, v = lo + k * st) { const big = Math.abs(v - Math.round(v)) < 1e-9; s += `<path d="M${a4n(X(v))} ${y - (big ? 9 : 5)} V${y + (big ? 9 : 5)}" stroke="#2B2550" stroke-width="${big ? 2 : 1.2}"/>` + (big || o.all ? pgTx(X(v), y + 32, rjN(v), '#2B2550', 'tg-sv') : ''); }
+  marks.forEach(m => { s += `<circle cx="${a4n(X(m.v))}" cy="${y}" r="7.5" fill="${m.col || PGC.c}" stroke="#fff" stroke-width="2.4"/>` + (m.t ? pgTx(X(m.v), y - 18, m.t, m.col || PGC.c, 'tg-sv') : ''); });
+  return { X, y, W, H, s, svg: `<svg viewBox="0 0 ${W} ${H}" class="tg-tri pg-tri rj-nl" aria-hidden="true">${s}</svg>` }; }
+
+/* ---------- the number system as nested boxes: จำนวนจริง ⊃ ตรรกยะ (⊃ จำนวนเต็ม ⊃ จำนวนนับ) + อตรรกยะ · hl = key to colour · items [[key, text]] ---------- */
+const RJ_SET = { real: [10, 10, 420, 250, 'จำนวนจริง', '#F2EEFB'], rat: [22, 40, 244, 210, 'จำนวนตรรกยะ', '#DCEBFA'], int: [34, 80, 172, 160, 'จำนวนเต็ม', '#D5F1E3'], nat: [46, 120, 104, 110, 'จำนวนนับ', '#FFF1C9'], irr: [278, 40, 140, 210, 'จำนวนอตรรกยะ', '#FCDDE7'] };
+function rjVenn(o = {}) { const W = 430, H = 262; let s = '';
+  ['real', 'rat', 'int', 'nat', 'irr'].forEach(k => { const [x, y, w, h, t, c] = RJ_SET[k], on = o.hl === k; s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${c}" stroke="${on ? PGC.c : '#7A70A0'}" stroke-width="${on ? 4 : 1.8}"/>` + pgTx(x + w / 2, y + 22, t, on ? PGC.c : '#3A2F6B', 'pg-lb'); });
+  if (o.letters) Object.entries(o.letters).forEach(([k, t]) => { const [x, y, w, h] = RJ_SET[k], cx = k === 'rat' ? x + w - 34 : k === 'int' ? x + w - 32 : x + w / 2; s += `<circle cx="${cx}" cy="${y + h - 30}" r="16" fill="#fff" stroke="#2B2550" stroke-width="2"/>` + pgTx(cx, y + h - 23, t, '#2B2550', 'tg-sv'); });
+  (o.items || []).forEach(([k, t], i) => { const [x, y, w, h] = RJ_SET[k], n = (o.items.filter(z => z[0] === k)).findIndex(z => z[1] === t); s += pgTx(x + (k === 'rat' ? w - 38 : k === 'int' ? w - 36 : w / 2), y + 52 + n * 26, t, '#2B2550', 'r4d-tx'); });
+  return { s, W, H, svg: `<svg viewBox="0 0 ${W} ${H}" class="tg-tri pg-tri rj-venn" aria-hidden="true">${s}</svg>` }; }
+/* a square of side s units on a light grid with its area written inside (for √) */
+const rjSqFig = (lab, area, o = {}) => { const W = 240, H = 236, a = o.px || 170, x = (W - a) / 2, y = 16;
+  return `<svg viewBox="0 0 ${W} ${H}" class="tg-tri pg-tri" aria-hidden="true"><rect x="${x}" y="${y}" width="${a}" height="${a}" fill="#D6EAFA" stroke="#2F7BC0" stroke-width="3"/>${pgTx(W / 2, y + a / 2 + 9, area, '#2B2550', 'pg-ar')}${pgTx(W / 2, y + a + 30, lab, PGC.c, 'tg-sv')}</svg>`; };
+const rjCubeFig = (lab, o = {}) => s9solid([[0, 0, 0, 4, 4, 4]], { labels: [[[0, 0, 4], [4, 0, 4], lab, 'down']], col: o.col || '#9FD0F0', W: 360, H: 250, pad: 50, extra: o.vol ? `<text x="180" y="30" text-anchor="middle" class="t6-sv s9-l">${o.vol}</text>` : '' });
+
+/* =========================================================
+   games ① … ⑯
+   ========================================================= */
+/* ① ทบทวนระบบจำนวน */
+const rjG1 = () => { const a = rjR(2, 9), b = rjR(-9, -2), c = rjP([[1, 2], [3, 4], [2, 5], [7, 10]]), lo = -rjR(2, 5) - .5, hi = rjR(1, 4) + .4, nInt = Math.floor(hi) - Math.ceil(lo) + 1, d = rjP([[3, 4, .75], [2, 5, .4], [7, 8, .875], [9, 20, .45]]), x = rjP([-1.5, -2.5, .5, 1.5]), m = rjR(3, 8), n = rjR(m + 1, 12);
+  const big = rjP([[[-2.5, '−2.5'], [-1.5, rjF(-3, 2)], [-2, '−2']], [[0.4, '0.4'], [0.5, rjF(1, 2)], [0.45, '0.45']], [[-0.3, '−0.3'], [-0.25, rjF(-1, 4)], [-0.5, '−0.5']]]), bigR = big.reduce((p, q) => q[0] > p[0] ? q : p);
+  return [
+    rjOpt('nat', { q: 'จำนวนใดเป็นจำนวนนับ', opts: [String(a), '0', '−' + a], right: String(a), hint: 'จำนวนนับคือ 1, 2, 3, … ไม่รวม 0 และจำนวนลบ', sig: a, diff: 1 }),
+    rjOpt('neg', { q: 'จำนวนใดเป็นจำนวนเต็มลบ', opts: [rjN(b), rjN(-b), rjN(b / 2)], right: rjN(b), hint: 'จำนวนเต็มลบไม่มีทศนิยมหรือเศษส่วน และน้อยกว่า 0', sig: b, diff: 2 }),
+    rjOpt('zero', { q: '0 เป็นจำนวนชนิดใด', opts: ['จำนวนเต็มที่ไม่เป็นบวกและไม่เป็นลบ', 'จำนวนนับ', 'จำนวนเต็มลบ'], right: 'จำนวนเต็มที่ไม่เป็นบวกและไม่เป็นลบ', hint: 'จำนวนนับเริ่มที่ 1', sig: 0, diff: 2 }),
+    rjCmp('cmp', rjN(-m), rjN(-n), -m, -n, 3, 'บนเส้นจำนวน จำนวนที่อยู่ทางขวามากกว่า'),
+    rjOpt('big', { q: 'จำนวนใดมากที่สุด', opts: big.map(z => z[1]), right: bigR[1], hint: 'เขียนทุกจำนวนเป็นทศนิยมก่อนแล้วเทียบ', sig: big.map(z => z[0]).join(), diff: 5 }),
+    rjNum('dec', { q: `เขียน ${rjF(d[0], d[1])} ในรูปทศนิยม`, a: d[2], hint: 'นำตัวเศษหารด้วยตัวส่วน', sig: d.join(), diff: 3 }),
+    rjNum('ints', { q: `จำนวนเต็มที่อยู่ระหว่าง ${rjN(lo)} กับ ${rjN(hi)} มีกี่จำนวน`, a: nInt, hint: `นับ ${Math.ceil(lo)}, ${Math.ceil(lo) + 1}, … ถึง ${Math.floor(hi)}`, sig: lo + ',' + hi, diff: 5 }),
+    rjOpt('pt', { q: 'จากเส้นจำนวน จุด A แทนจำนวนใด', fig: rjNL(-3, 3, [{ v: x, t: 'A' }], { step: .5 }).svg, opts: [rjN(x), rjN(-x), rjN(x > 0 ? x + .5 : x - .5)], right: rjN(x), hint: 'แต่ละช่องเล็กยาวครึ่งหน่วย', sig: x, diff: 4 }),
+    rjTF('จำนวนนับทุกจำนวนเป็นจำนวนเต็ม', true, 'จำนวนนับ 1, 2, 3, … เป็นจำนวนเต็มบวก', 3),
+    rjTF('จำนวนเต็มทุกจำนวนเป็นจำนวนนับ', false, '0 และจำนวนเต็มลบเป็นจำนวนเต็มแต่ไม่ใช่จำนวนนับ', 4),
+    rjOpt('ord', { q: 'ข้อใดเรียงจากน้อยไปมากได้ถูกต้อง', opts: [`−2, ${rjF(-1, 2)}, 0.3, 1`, `${rjF(-1, 2)}, −2, 0.3, 1`, `−2, 0.3, ${rjF(-1, 2)}, 1`], right: `−2, ${rjF(-1, 2)}, 0.3, 1`, hint: 'จำนวนลบที่ห่างจาก 0 มากกว่าจะน้อยกว่า', sig: 'ord', diff: 6 })
+  ]; };
+
+/* ② จำนวนตรรกยะ */
+const RJ_REP = [[1, 3, '0.[3]'], [2, 3, '0.[6]'], [1, 6, '0.1[6]'], [5, 6, '0.8[3]'], [2, 9, '0.[2]'], [4, 11, '0.[36]'], [5, 11, '0.[45]'], [1, 12, '0.08[3]'], [7, 9, '0.[7]'], [2, 11, '0.[18]']];
+/* a wrong place for the repeat dots: 0.[36] → 0.3[6] · 0.1[6] → 0.[16] · 0.[3] → 0.0[3] */
+const rjRepAlt = t => /^0\.\[\d\]$/.test(t) ? t.replace('0.[', '0.0[') : /^0\.\[(\d)(\d+)\]$/.test(t) ? t.replace(/^0\.\[(\d)(\d+)\]$/, '0.$1[$2]') : t.replace(/^0\.(\d*)(\d)\[(\d+)\]$/, '0.$1[$2$3]');
+const RJ_TERM = [[1, 4, '0.25'], [3, 8, '0.375'], [7, 20, '0.35'], [3, 5, '0.6'], [9, 25, '0.36'], [5, 16, '0.3125']];
+const rjG2 = () => { const r = rjP(RJ_REP), r2 = rjP(RJ_REP.filter(z => z !== r)), t = rjP(RJ_TERM), w = rjR(2, 9), pos = rjR(15, 40), dg = rjP(['142857', '36', '285714', '45']), digit = dg[(pos - 1) % dg.length];
+  const fx = rjP([[0.4, '2/5'], [0.75, '3/4'], [0.125, '1/8'], [0.65, '13/20'], [0.04, '1/25']]);
+  return [
+    rjOpt('wh', { q: `${w} เขียนในรูปเศษส่วนได้ตามข้อใด`, opts: [rjF(w, 1), rjF(1, w), rjF(w, 10)], right: rjF(w, 1), hint: 'จำนวนเต็มใด ๆ เขียนเป็นเศษส่วนที่มีตัวส่วนเป็น 1 ได้', sig: w, diff: 1 }),
+    rjOpt('def', { q: 'ข้อใดเป็นความหมายของจำนวนตรรกยะ', opts: ['จำนวนที่เขียนในรูป a/b ได้ เมื่อ a, b เป็นจำนวนเต็ม และ b ≠ 0', 'จำนวนที่เป็นทศนิยมเท่านั้น', 'จำนวนที่มากกว่า 0'], right: 'จำนวนที่เขียนในรูป a/b ได้ เมื่อ a, b เป็นจำนวนเต็ม และ b ≠ 0', hint: 'ตรรกยะ มาจากคำว่า อัตราส่วน', sig: 'd', diff: 2 }),
+    rjNum('t2f', { q: `เขียน ${fx[0]} ในรูปเศษส่วนอย่างต่ำ (กด / คั่นตัวเศษกับตัวส่วน)`, a: fx[1], hint: `${fx[0]} = ${Math.round(fx[0] * 1000)}/1000 แล้วทำเป็นเศษส่วนอย่างต่ำ`, sig: fx[0], diff: 3 }),
+    rjOpt('which', { q: 'เศษส่วนใดเขียนเป็นทศนิยมซ้ำ', opts: [rjF(r[0], r[1]), rjF(t[0], t[1]), rjF(1, 2)], right: rjF(r[0], r[1]), hint: 'ตัวส่วน (อย่างต่ำ) มีตัวประกอบเฉพาะอื่นนอกจาก 2 และ 5 จะเป็นทศนิยมซ้ำ', sig: r.join() + t.join(), diff: 4 }),
+    rjOpt('f2r', { q: `${rjF(r2[0], r2[1])} เขียนเป็นทศนิยมได้ตามข้อใด`, opts: [d1Rep(r2[2]), r2[2].replace(/[[\]]/g, ''), d1Rep(rjRepAlt(r2[2]))], right: d1Rep(r2[2]), hint: 'หารยาวจนเห็นเศษซ้ำ', sig: r2.join(), diff: 4 }),
+    rjOpt('r2f', { q: `${d1Rep(r[2])} เขียนในรูปเศษส่วนได้ตามข้อใด`, opts: [rjF(r[0] / rjGcd(r[0], r[1]), r[1] / rjGcd(r[0], r[1])), rjF(+r[2].replace(/[[\]]/g, '').slice(2), 10 ** (r[2].replace(/[[\]]/g, '').length - 2)), rjF(+r[2].replace(/[[\]]/g, '').slice(2), 10 ** (r[2].replace(/[[\]]/g, '').length - 1))], right: rjF(r[0] / rjGcd(r[0], r[1]), r[1] / rjGcd(r[0], r[1])), hint: 'ทศนิยมซ้ำไม่จบ จึงไม่เท่ากับเศษส่วนที่ตัวส่วนเป็น 10, 100', sig: 'b' + r.join(), diff: 6 }),
+    rjNum('digit', { q: `เลขโดดในตำแหน่งที่ ${pos} หลังจุดทศนิยมของ ${d1Rep('0.[' + dg + ']')} คือเลขใด`, a: +digit, hint: `ชุดที่ซ้ำมี ${dg.length} ตัว หารตำแหน่งด้วย ${dg.length} ดูเศษ`, sig: dg + pos, diff: 7 }),
+    rjTF('ทศนิยมซ้ำทุกจำนวนเป็นจำนวนตรรกยะ', true, 'ทศนิยมซ้ำเขียนในรูปเศษส่วนได้เสมอ', 3),
+    rjTF('ทศนิยมที่ไม่สิ้นสุดทุกจำนวนเป็นจำนวนตรรกยะ', false, 'ทศนิยมไม่สิ้นสุดที่ไม่ซ้ำ (เช่น 1.4142…) ไม่ใช่จำนวนตรรกยะ', 5),
+    rjOpt('nine', { q: `${d1Rep('0.[9]')} เท่ากับข้อใด`, opts: ['1', '0.9', '0.99'], right: '1', hint: `ให้ x = ${d1Rep('0.[9]')} แล้ว 10x − x = 9`, sig: '9', diff: 8 }),
+    rjOpt('mix', { q: `${d1Rep('0.1[6]')} เขียนในรูปเศษส่วนอย่างต่ำได้ตามข้อใด`, opts: [rjF(1, 6), rjF(16, 100), rjF(16, 99)], right: rjF(1, 6), hint: 'ให้ x = 0.1666… แล้ว 100x − 10x = 15', sig: '16', diff: 8 })
+  ]; };
+
+/* ③ จำนวนอตรรกยะ */
+const RJ_NSQ = [2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 17, 18, 20];
+const rjG3 = () => { const q1 = rjP(RJ_NSQ), q2 = rjP([4, 9, 16, 25, 36, 49]), q3 = rjP(RJ_NSQ.filter(z => z !== q1)), lim = rjR(9, 20), irrCnt = lim - Math.floor(Math.sqrt(lim)), r = rjP(RJ_REP);
+  return [
+    rjOpt('irr', { q: 'จำนวนใดเป็นจำนวนอตรรกยะ', opts: [rjSq(q1), rjSq(q2), d1Rep(r[2])], right: rjSq(q1), hint: 'รากที่สองของจำนวนที่ไม่ใช่กำลังสองสมบูรณ์เป็นจำนวนอตรรกยะ', sig: q1 + ',' + q2, diff: 2 }),
+    rjOpt('rat', { q: 'จำนวนใดเป็นจำนวนตรรกยะ', opts: [rjSq(q2), rjSq(q3), 'π'], right: rjSq(q2), hint: `${rjSq(q2)} = ${Math.sqrt(q2)}`, sig: 'r' + q2 + ',' + q3, diff: 2 }),
+    rjOpt('decs', { q: 'ทศนิยมใดเป็นจำนวนอตรรกยะ', opts: ['0.1010010001…', d1Rep('0.[12]'), '0.125'], right: '0.1010010001…', hint: 'ดูว่ามีชุดตัวเลขซ้ำเดิมหรือไม่', sig: 'd', diff: 3 }),
+    rjOpt('def', { q: 'ข้อใดเป็นลักษณะของจำนวนอตรรกยะ', opts: ['เป็นทศนิยมไม่รู้จบแบบไม่ซ้ำ', 'เป็นทศนิยมซ้ำ', 'เป็นทศนิยมรู้จบ'], right: 'เป็นทศนิยมไม่รู้จบแบบไม่ซ้ำ', hint: 'ทศนิยมรู้จบและทศนิยมซ้ำเขียนเป็นเศษส่วนได้', sig: 'def', diff: 2 }),
+    rjTF('π = 22/7 พอดี', false, '22/7 เป็นค่าประมาณของ π เท่านั้น π เป็นจำนวนอตรรกยะ', 4),
+    rjTF(`${rjSq(q1)} เป็นทศนิยมไม่รู้จบแบบไม่ซ้ำ`, true, `${q1} ไม่ใช่กำลังสองสมบูรณ์`, 3),
+    rjNum('cnt', { q: `ในจำนวน √1, √2, √3, …, √${lim} มีจำนวนอตรรกยะกี่จำนวน`, a: irrCnt, hint: `ลบจำนวนที่เป็นกำลังสองสมบูรณ์ (1, 4, 9, …) ออกจาก ${lim}`, sig: lim, diff: 6 }),
+    rjOpt('when', { q: '√n (n เป็นจำนวนนับ) เป็นจำนวนตรรกยะเมื่อใด', opts: ['เมื่อ n เป็นจำนวนกำลังสองสมบูรณ์', 'เมื่อ n เป็นจำนวนคู่', 'ทุกครั้ง'], right: 'เมื่อ n เป็นจำนวนกำลังสองสมบูรณ์', hint: 'เช่น √4 = 2 แต่ √8 ไม่ลงตัว', sig: 'w', diff: 4 }),
+    rjOpt('mul', { q: `√${q1} × √${q1} มีค่าเท่าใด`, opts: [String(q1), rjSq(q1), String(q1 * q1)], right: String(q1), hint: `(√a)² = a`, sig: 'm' + q1, diff: 5 }),
+    rjOpt('pi', { q: 'จำนวนใดเป็นจำนวนอตรรกยะ', opts: ['π', '3.14', rjF(22, 7)], right: 'π', hint: '3.14 และ 22/7 เป็นค่าประมาณของ π', sig: 'pi', diff: 5 })
+  ]; };
+
+/* ④ ระบบจำนวนจริง */
+const rjG4 = () => { const n = rjR(-9, -2), q = rjP(RJ_NSQ), list = shuffle(['−3', '0.5', rjSq(q), '7', rjF(2, 3), 'π']), rat = list.filter(z => !/√|π/.test(z)).length;
+  const place = rjP([[rjSq(q), 'irr'], ['−4', 'int'], ['6', 'nat'], [rjF(3, 5), 'rat'], ['π', 'irr'], [d1Rep('0.[3]'), 'rat']]), L = { nat: 'A', int: 'B', rat: 'C', irr: 'D' };
+  return [
+    rjOpt('cls', { q: `${rjN(n)} เป็นจำนวนประเภทใด`, opts: ['จำนวนเต็ม ตรรกยะ และจำนวนจริง', 'จำนวนนับ', 'จำนวนอตรรกยะ'], right: 'จำนวนเต็ม ตรรกยะ และจำนวนจริง', hint: 'จำนวนเต็มทุกจำนวนเป็นจำนวนตรรกยะ', sig: n, diff: 3 }),
+    rjOpt('notR', { q: 'ข้อใดไม่เป็นจำนวนจริง', opts: ['√(−4)', '−√4', '0'], right: '√(−4)', hint: 'ไม่มีจำนวนจริงใดยกกำลังสองแล้วได้จำนวนลบ', sig: 'n', diff: 5 }),
+    rjNum('cnt', { q: `ในจำนวน ${list.join(', ')} มีจำนวนตรรกยะกี่จำนวน`, a: rat, hint: 'จำนวนที่เขียนเป็นเศษส่วนได้', sig: list.join(), diff: 5 }),
+    rjTF('จำนวนจริงประกอบด้วยจำนวนตรรกยะและจำนวนอตรรกยะ', true, 'ทุกจำนวนจริงเป็นตรรกยะหรืออตรรกยะอย่างใดอย่างหนึ่ง', 2),
+    rjTF('จำนวนบางจำนวนเป็นทั้งจำนวนตรรกยะและจำนวนอตรรกยะ', false, 'จำนวนตรรกยะกับอตรรกยะไม่มีส่วนที่ซ้อนกัน', 4),
+    rjOpt('venn', { q: `จากแผนภาพ ${place[0]} อยู่ในส่วนใด (เลือกส่วนที่เล็กที่สุดที่มีจำนวนนั้น)`, fig: rjVenn({ letters: L }).svg, opts: ['A', 'B', 'C', 'D'].map(x => 'ส่วน ' + x), right: 'ส่วน ' + L[place[1]], hint: 'ตรวจทีละชั้น: นับ → เต็ม → ตรรกยะ หรืออตรรกยะ', sig: place[0], diff: 6, max: 4, keep: 1 }),
+    rjOpt('sub', { q: 'ข้อใดถูกต้อง', opts: ['จำนวนเต็มทุกจำนวนเป็นจำนวนตรรกยะ', 'จำนวนตรรกยะทุกจำนวนเป็นจำนวนเต็ม', 'จำนวนจริงทุกจำนวนเป็นจำนวนตรรกยะ'], right: 'จำนวนเต็มทุกจำนวนเป็นจำนวนตรรกยะ', hint: 'จำนวนเต็ม a = a/1', sig: 's', diff: 4 }),
+    rjOpt('frac', { q: `${rjF(5, 8)} เป็นจำนวนประเภทใด`, opts: ['จำนวนตรรกยะ', 'จำนวนอตรรกยะ', 'จำนวนเต็ม'], right: 'จำนวนตรรกยะ', hint: 'เขียนในรูป a/b ได้', sig: 'f', diff: 2 }),
+    rjOpt('dec', { q: '2.7182818284… (ทศนิยมไม่ซ้ำ) เป็นจำนวนประเภทใด', opts: ['จำนวนอตรรกยะ', 'จำนวนตรรกยะ', 'ไม่ใช่จำนวนจริง'], right: 'จำนวนอตรรกยะ', hint: 'ทศนิยมไม่รู้จบแบบไม่ซ้ำ', sig: 'e', diff: 4 }),
+    rjOpt('nat', { q: 'จำนวนใดเป็นทั้งจำนวนเต็มและจำนวนตรรกยะ แต่ไม่เป็นจำนวนนับ', opts: ['−5', '5', '0.5'], right: '−5', hint: 'จำนวนเต็มที่ไม่ใช่ 1, 2, 3, …', sig: 'nn', diff: 6 })
+  ]; };
+
+/* ⑤ กำลังสองและรากที่สอง */
+const rjG5 = () => { const a = rjR(4, 13), b = rjR(4, 12), c = rjR(5, 15), d = rjR(3, 9), e = rjR(6, 14), f = rjR(2, 12);
+  return [
+    rjNum('sq', { q: `(−${a})² มีค่าเท่าใด`, a: a * a, hint: `(−${a}) × (−${a}) ลบคูณลบได้บวก`, sig: a, diff: 1 }),
+    rjNum('sqn', { q: `−${d}² มีค่าเท่าใด`, a: -d * d, hint: `ยกกำลังเฉพาะ ${d} แล้วจึงใส่เครื่องหมายลบ`, sig: d, diff: 4 }),
+    rjOpt('roots', { q: `รากที่สองของ ${b * b} คือข้อใด`, opts: [`${b} และ −${b}`, String(b), `−${b}`], right: `${b} และ −${b}`, hint: `${b}² = ${b * b} และ (−${b})² = ${b * b}`, sig: b, diff: 2 }),
+    rjOpt('val', { q: `√${c * c} มีค่าเท่าใด`, opts: [String(c), `${c} และ −${c}`, `−${c}`], right: String(c), hint: '√ หมายถึงรากที่สองที่เป็นบวก (ไม่เป็นลบ) เท่านั้น', sig: c, diff: 3 }),
+    rjOpt('neg', { q: `−√${e * e} มีค่าเท่าใด`, opts: [`−${e}`, String(e), `${e} และ −${e}`], right: `−${e}`, hint: `√${e * e} = ${e} แล้วใส่เครื่องหมายลบ`, sig: e, diff: 4 }),
+    rjTF('รากที่สองของ 0 คือ 0', true, '0² = 0 และมีรากเดียว', 3),
+    rjTF('รากที่สองของ −16 คือ 4 และ −4', false, '4² และ (−4)² เป็นบวก ไม่มีจำนวนจริงยกกำลังสองได้ −16', 4),
+    rjNum('neg2', { q: `ถ้า x² = ${f * f} และ x < 0 แล้ว x มีค่าเท่าใด`, a: -f, hint: 'x เป็นรากที่สองที่เป็นลบ', sig: f, diff: 5 }),
+    rjOpt('back', { q: `(√${a + 7})² มีค่าเท่าใด`, opts: [String(a + 7), rjSq(a + 7), String((a + 7) ** 2)], right: String(a + 7), hint: 'ยกกำลังสองกับถอดรากที่สองหักล้างกัน', sig: 'b' + a, diff: 5 }),
+    rjNum('absq', { q: `√((−${b})²) มีค่าเท่าใด`, a: b, hint: `(−${b})² = ${b * b} แล้ว √ ให้ค่าบวก`, sig: 'q' + b, diff: 7 })
+  ]; };
+
+/* ⑥ รากที่สองของจำนวนกำลังสองสมบูรณ์ */
+const rjG6 = () => { const a = rjR(11, 20), fr = rjP([[4, 9], [9, 16], [16, 25], [25, 36], [49, 64], [36, 121]]), dc = rjP([[0.09, 0.3], [0.49, 0.7], [1.44, 1.2], [0.0025, 0.05], [2.25, 1.5], [0.16, 0.4]]), big = rjP([[676, 26], [576, 24], [784, 28], [1225, 35], [1024, 32]]);
+  const ex = rjP([[[2, 2], [3, 2]], [[2, 4], [5, 2]], [[3, 2], [5, 2]], [[2, 2], [7, 2]]]), exV = Math.sqrt(ex.reduce((t, [b, e]) => t * b ** e, 1)), per = rjP([144, 169, 196, 225, 256, 289]), np = [per + 6, per - 4].map(String);
+  return [
+    rjOpt('perf', { q: 'จำนวนใดเป็นจำนวนกำลังสองสมบูรณ์', opts: [String(per), ...np], right: String(per), hint: 'เป็นกำลังสองของจำนวนเต็ม', sig: per, diff: 2 }),
+    rjNum('int', { q: `√${(a * a).toLocaleString('en-US')} มีค่าเท่าใด`, a, hint: 'ใช้ตารางกำลังสอง 11² ถึง 20²', sig: a, diff: 2 }),
+    rjNum('frac', { q: `√(${fr[0]}/${fr[1]}) มีค่าเท่าใด (ตอบเป็นเศษส่วน)`, a: `${Math.sqrt(fr[0])}/${Math.sqrt(fr[1])}`, hint: 'หารากที่สองของตัวเศษและตัวส่วนแยกกัน', sig: fr.join(), diff: 4 }),
+    rjNum('dec', { q: `√${dc[0]} มีค่าเท่าใด`, a: dc[1], hint: `${dc[1]} × ${dc[1]} = ?  นับตำแหน่งทศนิยมให้ครบ`, sig: dc[0], diff: 5 }),
+    rjOpt('decR', { q: `รากที่สองของ ${dc[0]} คือข้อใด`, opts: [`${dc[1]} และ −${dc[1]}`, `${dc[0] / 2} และ −${dc[0] / 2}`, `${dc[1] / 10} และ −${dc[1] / 10}`], right: `${dc[1]} และ −${dc[1]}`, hint: 'ยกกำลังสองตัวเลือกแล้วตรวจ', sig: 'r' + dc[0], diff: 5 }),
+    rjNum('exp', { q: `√(${ex.map(([b, e]) => `${b}${e === 2 ? '²' : '⁴'}`).join(' × ')}) มีค่าเท่าใด`, a: exV, hint: 'ลดเลขชี้กำลังลงครึ่งหนึ่งแล้วคูณกัน', sig: JSON.stringify(ex), diff: 6 }),
+    rjNum('fact', { q: `√${big[0].toLocaleString('en-US')} มีค่าเท่าใด (แยกตัวประกอบช่วย)`, a: big[1], hint: 'แยกตัวประกอบเป็นคู่ ๆ แล้วหยิบมาคู่ละตัว', sig: big[0], diff: 7 }),
+    rjNum('eq', { q: `x² = ${dc[0]} และ x > 0 หาค่า x`, a: dc[1], hint: 'x คือรากที่สองที่เป็นบวก', sig: 'e' + dc[0], diff: 6 }),
+    rjNum('eq2', { q: `x² − 36 = ${a * a - 36} หาค่า x ที่เป็นบวก`, a, hint: 'ย้าย 36 ไปบวกก่อน', sig: 'n' + a, diff: 7 }),
+    rjTF(`√${a * a + 1} เป็นจำนวนเต็ม`, false, `${a * a + 1} ไม่ใช่กำลังสองสมบูรณ์ (${a}² = ${a * a})`, 4)
+  ]; };
+
+/* ⑦ ประมาณค่ารากที่สอง */
+const rjG7 = () => { const n = rjP(RJ_NSQ.concat([30, 40, 50, 60, 70, 80, 90])), lo = Math.floor(Math.sqrt(n)), m = rjP([30, 40, 50, 55, 70, 85, 110]), mlo = Math.floor(Math.sqrt(m)), near = (m - mlo * mlo) <= ((mlo + 1) ** 2 - m) ? mlo : mlo + 1;
+  const k = rjP([7, 10, 13, 20, 28, 45]), kv = Math.sqrt(k), apx = Math.round(kv * 10) / 10, big = rjP([40, 60, 90, 120, 150]), t = rjP([20, 30, 45, 60]), tlo = Math.floor(Math.sqrt(t)), half = tlo + .5;
+  return [
+    rjOpt('btw', { q: `√${n} อยู่ระหว่างจำนวนเต็มคู่ใด`, opts: [`${lo} กับ ${lo + 1}`, `${lo - 1} กับ ${lo}`, `${lo + 1} กับ ${lo + 2}`], right: `${lo} กับ ${lo + 1}`, hint: `${lo}² = ${lo * lo} และ ${lo + 1}² = ${(lo + 1) ** 2}`, sig: n, diff: 2 }),
+    rjOpt('near', { q: `√${m} ใกล้จำนวนเต็มใดที่สุด`, opts: [String(near), String(near === mlo ? mlo + 1 : mlo), String(near + 2)], right: String(near), hint: `${m} ใกล้ ${mlo * mlo} หรือ ${(mlo + 1) ** 2} มากกว่ากัน`, sig: m, diff: 4 }),
+    rjOpt('nl', { q: `จากเส้นจำนวน จุดใดแทน √${k}`, fig: rjNL(0, 7, [{ v: kv, t: 'A', col: PGC.c }, { v: kv > 5 ? kv - 2.4 : kv + 1.3, t: 'B', col: PGC.a }, { v: kv > 5 ? kv - 1.2 : Math.max(.3, kv - 1.1), t: 'C', col: PGC.b }]).svg, opts: ['A', 'B', 'C'], keep: 1, right: 'A', hint: `√${k} อยู่ระหว่าง ${Math.floor(kv)} กับ ${Math.floor(kv) + 1}`, sig: k, diff: 3 }),
+    rjOpt('apx', { q: `√${k} มีค่าประมาณเท่าใด (ทศนิยม 1 ตำแหน่ง)`, opts: [String(apx), String(Math.round((apx + .4) * 10) / 10), String(Math.round(k / 2 * 10) / 10)], right: String(apx), hint: `ลองยกกำลังสองตัวเลือก เทียบกับ ${k}`, sig: 'a' + k, diff: 6 }),
+    rjNum('fl', { q: `จำนวนเต็มที่มากที่สุดที่น้อยกว่า √${big} คือจำนวนใด`, a: Math.floor(Math.sqrt(big)), hint: `หาจำนวนที่ยกกำลังสองแล้วไม่เกิน ${big}`, sig: big, diff: 5 }),
+    rjNum('cnt', { q: `จำนวนนับที่น้อยกว่า √${big} มีกี่จำนวน`, a: Math.floor(Math.sqrt(big)) - (Number.isInteger(Math.sqrt(big)) ? 1 : 0), hint: `นับ 1, 2, 3, … ที่ยกกำลังสองแล้วน้อยกว่า ${big}`, sig: 'c' + big, diff: 6 }),
+    rjTF(`√${t} > ${half}`, half * half < t, `${half}² = ${half * half} ${half * half < t ? 'น้อยกว่า' : 'มากกว่า'} ${t}`, 6),
+    rjTF('√50 อยู่ระหว่าง 7 กับ 8', true, '7² = 49 และ 8² = 64', 3),
+    rjOpt('neg', { q: `−√${n} อยู่ระหว่างจำนวนเต็มคู่ใด`, opts: [`−${lo + 1} กับ −${lo}`, `${lo} กับ ${lo + 1}`, `−${lo} กับ −${lo - 1}`], right: `−${lo + 1} กับ −${lo}`, hint: `√${n} อยู่ระหว่าง ${lo} กับ ${lo + 1} แล้วกลับเครื่องหมาย`, sig: 'n' + n, diff: 7 })
+  ]; };
+
+/* ⑧ เปรียบเทียบและเรียงลำดับ */
+const rjG8 = () => { const n = rjP([45, 50, 60, 80, 99, 110]), k = Math.round(Math.sqrt(n)), p = rjP([[3, 5, 5, 3], [2, 7, 3, 3], [4, 2, 2, 5], [5, 2, 3, 5]]) /* a√b vs c√d */, A2 = p[0] ** 2 * p[1], B2 = p[2] ** 2 * p[3];
+  const lo = rjP([5, 8, 10, 15]), hi = rjP([40, 50, 60, 70]), cnt = Math.floor(Math.sqrt(hi - 1e-9)) - Math.ceil(Math.sqrt(lo + 1e-9)) + 1, m = rjP([18, 20, 24, 30]), mk = Math.floor(Math.sqrt(m));
+  const sets = rjP([[['3', 3], ['√10', Math.sqrt(10)], ['π', Math.PI]], [['√5', Math.sqrt(5)], ['2.2', 2.2], [rjF(9, 4), 2.25]], [['2√3', Math.sqrt(12)], ['3.5', 3.5], ['√11', Math.sqrt(11)]]]), asc = [...sets].sort((a, b) => a[1] - b[1]).map(z => z[0]);
+  const mx = rjP([[['√50', Math.sqrt(50)], ['7.2', 7.2], ['2√13', Math.sqrt(52)]], [['3√3', Math.sqrt(27)], ['5.1', 5.1], ['√26', Math.sqrt(26)]], [['4√2', Math.sqrt(32)], ['5.7', 5.7], ['√33', Math.sqrt(33)]]]), mxR = mx.reduce((a, b) => b[1] > a[1] ? b : a)[0];
+  return [
+    rjCmp('cmpI', `√${n}`, String(k), Math.sqrt(n), k, 2, `${k}² = ${k * k} เทียบกับ ${n}`),
+    rjCmp('cmpN', `−√${m}`, `−${mk}`, -Math.sqrt(m), -mk, 6, `√${m} มากกว่า ${mk} ดังนั้นเมื่อเป็นลบจะกลับกัน`),
+    rjOpt('ab', { q: `${p[0]}√${p[1]} กับ ${p[2]}√${p[3]} จำนวนใดมากกว่า`, opts: [A2 > B2 ? `${p[0]}√${p[1]}` : `${p[2]}√${p[3]}`, A2 > B2 ? `${p[2]}√${p[3]}` : `${p[0]}√${p[1]}`, 'เท่ากัน'], right: A2 > B2 ? `${p[0]}√${p[1]}` : `${p[2]}√${p[3]}`, hint: `ยกกำลังสอง: (${p[0]}√${p[1]})² = ${A2} และ (${p[2]}√${p[3]})² = ${B2}`, sig: p.join(), diff: 6 }),
+    rjOpt('asc', { q: 'ข้อใดเรียงจากน้อยไปมากได้ถูกต้อง', opts: [asc.join(', '), [asc[1], asc[0], asc[2]].join(', '), [asc[0], asc[2], asc[1]].join(', ')], right: asc.join(', '), hint: 'เปลี่ยนเป็นทศนิยมโดยประมาณ หรือยกกำลังสองทุกจำนวน', sig: asc.join(), diff: 5 }),
+    rjOpt('max', { q: 'จำนวนใดมากที่สุด', opts: mx.map(z => z[0]), right: mxR, hint: 'ยกกำลังสองทุกจำนวนแล้วเทียบ', sig: mx.map(z => z[0]).join(), diff: 7 }),
+    rjNum('cnt', { q: `จำนวนเต็มที่อยู่ระหว่าง √${lo} กับ √${hi} มีกี่จำนวน`, a: cnt, hint: `√${lo} ≈ ${(Math.round(Math.sqrt(lo) * 10) / 10)} และ √${hi} ≈ ${(Math.round(Math.sqrt(hi) * 10) / 10)}`, sig: lo + ',' + hi, diff: 6 }),
+    rjCmp('cmpS', `√${n}`, `√${n + 3}`, Math.sqrt(n), Math.sqrt(n + 3), 1, 'จำนวนใต้เครื่องหมาย √ มากกว่า ค่าก็มากกว่า'),
+    rjTF('3√2 > 2√3', true, '(3√2)² = 18 และ (2√3)² = 12', 5),
+    rjTF('√2 + √3 = √5', false, '√2 + √3 ≈ 1.41 + 1.73 = 3.14 แต่ √5 ≈ 2.24', 7)
+  ]; };
+
+/* ⑨ การคูณ หาร และกรณฑ์อย่างง่าย */
+const RJ_SIMP = [8, 12, 18, 20, 24, 27, 28, 32, 45, 48, 50, 54, 63, 72, 75, 80, 98, 200];
+const rjG9 = () => { const s = rjP(RJ_SIMP), s2 = rjP(RJ_SIMP.filter(z => z !== s)), { k, m } = rjSimp(s), mp = rjP([[3, 12, 6], [2, 8, 4], [5, 20, 10], [2, 18, 6], [3, 27, 9], [6, 24, 12]]), dv = rjP([[50, 2, 5], [48, 3, 4], [72, 2, 6], [45, 5, 3], [98, 2, 7]]);
+  const ab = rjP([[2, 3, 3, 2], [3, 5, 2, 2], [4, 2, 5, 3], [2, 7, 3, 7]]), abR = ab[0] * ab[2] + (ab[1] === ab[3] ? '' : '√' + ab[1] * ab[3]), abR2 = ab[1] === ab[3] ? String(ab[0] * ab[2] * ab[1]) : abR, back = rjP([[3, 5], [2, 7], [4, 3], [5, 2]]);
+  const so = (n => { const z = rjSimp(n); return [rjSimpT(n), `${z.m}√${z.k}`, `${z.k * 2}√${z.m}`, `√${n / 2}`]; })(s);
+  return [
+    rjNum('mul', { q: `√${mp[0]} × √${mp[1]} มีค่าเท่าใด`, a: mp[2], hint: `√a × √b = √(a × b) = √${mp[0] * mp[1]}`, sig: mp.join(), diff: 2 }),
+    rjNum('div', { q: `√${dv[0]} ÷ √${dv[1]} มีค่าเท่าใด`, a: dv[2], hint: `√a ÷ √b = √(a ÷ b) = √${dv[0] / dv[1]}`, sig: dv.join(), diff: 3 }),
+    rjOpt('simp', { q: `√${s} เขียนในรูปอย่างง่ายได้ตามข้อใด`, opts: so, right: so[0], hint: `หาจำนวนกำลังสองสมบูรณ์ที่ใหญ่ที่สุดที่หาร ${s} ลงตัว`, sig: s, diff: 4 }),
+    rjOpt('simp2', { q: `√${s2} เขียนในรูปอย่างง่ายได้ตามข้อใด`, opts: (n => { const z = rjSimp(n); return [rjSimpT(n), `${z.m}√${z.k}`, `${z.k + 1}√${z.m}`]; })(s2), right: rjSimpT(s2), hint: `${s2} = ${rjSimp(s2).k ** 2} × ${rjSimp(s2).m}`, sig: s2, diff: 5 }),
+    rjOpt('ab', { q: `${ab[0]}√${ab[1]} × ${ab[2]}√${ab[3]} มีค่าเท่าใด`, opts: [abR2, `${ab[0] + ab[2]}√${ab[1] * ab[3]}`, `${ab[0] * ab[2]}√${ab[1] + ab[3]}`], right: abR2, hint: 'คูณตัวเลขนอกกรณฑ์ด้วยกัน และคูณจำนวนในกรณฑ์ด้วยกัน', sig: ab.join(), diff: 6 }),
+    rjOpt('back', { q: `${back[0]}√${back[1]} เขียนในรูป √a ได้ตามข้อใด`, opts: [`√${back[0] ** 2 * back[1]}`, `√${back[0] * back[1]}`, `√${back[0] + back[1]}`], right: `√${back[0] ** 2 * back[1]}`, hint: `นำ ${back[0]} เข้าไปในกรณฑ์เป็น ${back[0]}²`, sig: back.join(), diff: 5 }),
+    rjTF('√(a × b) = √a × √b เมื่อ a, b ไม่เป็นลบ', true, 'เป็นสมบัติของกรณฑ์', 2),
+    rjTF(`√${k * k * m} = ${k * k}√${m}`, false, `${k * k * m} = ${k}² × ${m} จึงได้ ${k}√${m}`, 4),
+    rjNum('mul2', { q: `√${s} × √${s} มีค่าเท่าใด`, a: s, hint: '(√a)² = a', sig: 's' + s, diff: 3 }),
+    rjOpt('frac', { q: `√${dv[0]} ÷ √${dv[1] * 4} เท่ากับข้อใด`, opts: [rjF(dv[2], 2), String(dv[2] * 2), rjF(dv[2], 4)], right: rjF(dv[2], 2), hint: `√${dv[0]} ÷ √${dv[1] * 4} = √(${dv[0]}/${dv[1] * 4})`, sig: 'f' + dv.join(), diff: 7 })
+  ]; };
+
+/* ⑩ โจทย์ผสมเกี่ยวกับรากที่สอง */
+const rjG10 = () => { const a = rjR(2, 6), b = rjR(2, 7), r = rjP([2, 3, 5, 7]), pr = rjP([[12, 27, 3, 5], [8, 18, 2, 5], [20, 45, 5, 5], [50, 8, 2, 7], [48, 12, 3, 6]]) /* √x + √y = c√r */, mi = rjP([[3, 2, 8, 1], [5, 3, 12, 3], [4, 5, 20, 2], [6, 2, 18, 3]]) /* a√r − √y = c√r */;
+  const dist = rjP([[3, 2], [2, 5], [5, 3]]), sq = rjP([[2, 3], [3, 2], [1, 5]]) /* (a + √b)² */;
+  return [
+    rjOpt('add', { q: `${a}√${r} + ${b}√${r} มีค่าเท่าใด`, opts: [`${a + b}√${r}`, `${a + b}√${2 * r}`, `${a * b}√${r}`], right: `${a + b}√${r}`, hint: 'เหมือนรวมพจน์ที่คล้ายกัน: a√r + b√r = (a + b)√r', sig: a + ',' + b + ',' + r, diff: 2 }),
+    rjOpt('sub', { q: `${a + b}√${r} − ${a}√${r} มีค่าเท่าใด`, opts: [`${b}√${r}`, String(b), `${b}√0`], right: `${b}√${r}`, hint: 'ลบเฉพาะตัวเลขหน้ากรณฑ์', sig: 's' + a + ',' + b + r, diff: 3 }),
+    rjOpt('mixA', { q: `√${pr[0]} + √${pr[1]} มีค่าเท่าใด`, opts: [`${pr[3]}√${pr[2]}`, `√${pr[0] + pr[1]}`, `${pr[3]}√${pr[2] * 2}`], right: `${pr[3]}√${pr[2]}`, hint: 'ทำแต่ละพจน์ให้อยู่ในรูปอย่างง่ายก่อน แล้วรวม', sig: pr.join(), diff: 6 }),
+    rjOpt('mixS', { q: `${mi[0]}√${mi[1]} − √${mi[2]} มีค่าเท่าใด`, opts: [mi[3] === 1 ? `√${mi[1]}` : `${mi[3]}√${mi[1]}`, `${mi[0] - 1}√${mi[1]}`, `√${mi[0] ** 2 * mi[1] - mi[2]}`], right: mi[3] === 1 ? `√${mi[1]}` : `${mi[3]}√${mi[1]}`, hint: `√${mi[2]} = ${rjSimpT(mi[2])}`, sig: mi.join(), diff: 7 }),
+    rjOpt('dist', { q: `√${dist[0]}(${dist[1]} + √${dist[0]}) มีค่าเท่าใด`, opts: [`${dist[1]}√${dist[0]} + ${dist[0]}`, `${dist[1]}√${dist[0]} + √${dist[0]}`, `${dist[1] + dist[0]}√${dist[0]}`], right: `${dist[1]}√${dist[0]} + ${dist[0]}`, hint: `แจกแจง: √${dist[0]} × √${dist[0]} = ${dist[0]}`, sig: dist.join(), diff: 7 }),
+    rjTF(`${a}√${r} + ${b}√${r + 1} = ${a + b}√${2 * r + 1}`, false, 'รวมกันได้เฉพาะเมื่อจำนวนในกรณฑ์เหมือนกัน', 4),
+    rjNum('val', { q: `${a}√${r * r} + ${b} มีค่าเท่าใด`, a: a * r + b, hint: `√${r * r} = ${r}`, sig: 'v' + a + b + r, diff: 3 }),
+    rjOpt('sq', { q: `(${sq[0]} + √${sq[1]})² มีค่าเท่าใด`, opts: [`${sq[0] ** 2 + sq[1]} + ${2 * sq[0]}√${sq[1]}`, `${sq[0] ** 2 + sq[1]}`, `${sq[0] ** 2} + √${sq[1]}`], right: `${sq[0] ** 2 + sq[1]} + ${2 * sq[0]}√${sq[1]}`, hint: '(a + b)² = a² + 2ab + b²', sig: sq.join(), diff: 8 }),
+    rjOpt('like', { q: 'คู่ใดรวมกันเป็นพจน์เดียวได้', opts: ['√8 กับ √18', '√2 กับ √3', '√5 กับ √10'], right: '√8 กับ √18', hint: 'ทำให้อยู่ในรูปอย่างง่ายก่อน ดูว่าจำนวนในกรณฑ์เหมือนกันไหม', sig: 'l', diff: 5 })
+  ]; };
+
+/* ⑪ กำลังสามและรากที่สาม */
+const rjG11 = () => { const a = rjR(2, 6), b = rjR(2, 5), c = rjR(3, 9), d = rjR(2, 10), e = rjR(2, 7);
+  return [
+    rjNum('cube', { q: `${a}³ มีค่าเท่าใด`, a: a ** 3, hint: `${a} × ${a} × ${a}`, sig: a, diff: 1 }),
+    rjNum('cubeN', { q: `(−${b})³ มีค่าเท่าใด`, a: -(b ** 3), hint: 'ลบคูณกัน 3 ตัว ได้ลบ', sig: b, diff: 2 }),
+    rjOpt('root', { q: `รากที่สามของ ${c ** 3} คือข้อใด`, opts: [String(c), `${c} และ −${c}`, String(Number.isInteger(Math.sqrt(c ** 3)) ? Math.sqrt(c ** 3) : c * 3)], right: String(c), hint: 'รากที่สามของจำนวนจริงมีเพียงค่าเดียว', sig: c, diff: 3 }),
+    rjOpt('rootN', { q: `รากที่สามของ −${d ** 3} คือข้อใด`, opts: [`−${d}`, String(d), 'ไม่มี'], right: `−${d}`, hint: `(−${d})³ = −${d ** 3}`, sig: d, diff: 4 }),
+    rjTF('จำนวนลบมีรากที่สามที่เป็นจำนวนจริง', true, 'เช่น (−2)³ = −8 รากที่สามของ −8 คือ −2', 3),
+    rjTF('รากที่สามของ 8 คือ 2 และ −2', false, '(−2)³ = −8 ไม่ใช่ 8 รากที่สามของ 8 จึงมีค่าเดียวคือ 2', 4),
+    rjOpt('diff', { q: 'ข้อใดถูกต้อง', opts: ['รากที่สามของจำนวนจริงมีค่าเดียวเสมอ', 'รากที่สามของจำนวนบวกมี 2 ค่า', 'จำนวนลบไม่มีรากที่สาม'], right: 'รากที่สามของจำนวนจริงมีค่าเดียวเสมอ', hint: 'ต่างจากรากที่สองที่มีทั้งบวกและลบ', sig: 'df', diff: 5 }),
+    rjOpt('back', { q: `(∛${e + 3})³ มีค่าเท่าใด`, opts: [String(e + 3), `∛${e + 3}`, String((e + 3) ** 3)], right: String(e + 3), hint: 'ยกกำลังสามกับถอดรากที่สามหักล้างกัน', sig: 'b' + e, diff: 4 }),
+    rjNum('sym', { q: `${rjCb(-(e ** 3))} มีค่าเท่าใด`, a: -e, hint: `(−${e})³ = −${e ** 3}`, sig: 'n' + e, diff: 5 }),
+    rjOpt('sq3', { q: `รากที่สองของ 64 กับรากที่สามของ 64 ต่างกันอย่างไร`, opts: ['รากที่สอง: 8 และ −8 · รากที่สาม: 4', 'เท่ากันคือ 8', 'รากที่สอง: 8 · รากที่สาม: 4 และ −4'], right: 'รากที่สอง: 8 และ −8 · รากที่สาม: 4', hint: '8² = 64 และ 4³ = 64', sig: '64', diff: 6 })
+  ]; };
+
+/* ⑫ รากที่สามของจำนวนกำลังสามสมบูรณ์ */
+const rjG12 = () => { const a = rjR(6, 12), b = rjR(3, 10), fr = rjP([[8, 27], [27, 64], [1, 125], [64, 125], [8, 125], [27, 1000]]), dc = rjP([[0.064, 0.4], [0.008, 0.2], [0.125, 0.5], [0.343, 0.7], [0.001, 0.1]]), big = rjP([[1728, 12], [2744, 14], [3375, 15], [4096, 16], [8000, 20]]);
+  const ex = rjP([[2, 5], [2, 3], [3, 5], [2, 7]]), eq = rjP([-8000, -1000, -27000, 729000]), per = rjP([216, 343, 512, 729, 1000]);
+  return [
+    rjOpt('perf', { q: 'จำนวนใดเป็นจำนวนกำลังสามสมบูรณ์', opts: [String(per), String(per + 8), String(per * 2)], right: String(per), hint: 'เป็นกำลังสามของจำนวนเต็ม', sig: per, diff: 2 }),
+    rjNum('int', { q: `${rjCb(a ** 3)} มีค่าเท่าใด`, a, hint: 'ใช้ตารางกำลังสาม', sig: a, diff: 2 }),
+    rjNum('neg', { q: `${rjCb(-(b ** 3))} มีค่าเท่าใด`, a: -b, hint: 'รากที่สามของจำนวนลบเป็นจำนวนลบ', sig: b, diff: 3 }),
+    rjNum('frac', { q: `∛(${fr[0]}/${fr[1]}) มีค่าเท่าใด (ตอบเป็นเศษส่วน)`, a: `${Math.round(Math.cbrt(fr[0]))}/${Math.round(Math.cbrt(fr[1]))}`, hint: 'หารากที่สามของตัวเศษและตัวส่วนแยกกัน', sig: fr.join(), diff: 4 }),
+    rjNum('dec', { q: `∛${dc[0]} มีค่าเท่าใด`, a: dc[1], hint: 'ทศนิยม 3 ตำแหน่ง ถอดรากที่สามได้ทศนิยม 1 ตำแหน่ง', sig: dc[0], diff: 5 }),
+    rjNum('exp', { q: `∛(${ex[0]}³ × ${ex[1]}³) มีค่าเท่าใด`, a: ex[0] * ex[1], hint: 'ลดเลขชี้กำลัง 3 ลงเป็น 1', sig: ex.join(), diff: 5 }),
+    rjNum('fact', { q: `∛${big[0].toLocaleString('en-US')} มีค่าเท่าใด (แยกตัวประกอบช่วย)`, a: big[1], hint: 'แยกตัวประกอบเป็นกลุ่มละ 3 ตัวที่เหมือนกัน', sig: big[0], diff: 7 }),
+    rjNum('eq', { q: `x³ = ${eq.toLocaleString('en-US').replace('-', '−')} หาค่า x`, a: Math.round(Math.cbrt(eq)), hint: 'x คือรากที่สามของจำนวนนั้น', sig: eq, diff: 6 }),
+    rjNum('neg2', { q: `${rjCb(-dc[0])} มีค่าเท่าใด`, a: -dc[1], hint: 'รากที่สามของจำนวนลบเป็นลบ', sig: 'n' + dc[0], diff: 6 }),
+    rjTF(`∛${(a ** 3).toLocaleString('en-US')} = ${a * 3}`, false, `${a}³ = ${a ** 3} จึงได้ ${a} ไม่ใช่ ${a * 3}`, 4)
+  ]; };
+
+/* ⑬ ประมาณค่ารากที่สาม */
+const rjG13 = () => { const n = rjP([10, 20, 30, 40, 50, 70, 100, 150, 200, 300, 500]), lo = Math.floor(Math.cbrt(n) + 1e-9), m = rjP([10, 20, 50, 100, 200, 400]), ml = Math.floor(Math.cbrt(m) + 1e-9), near = (m - ml ** 3) <= ((ml + 1) ** 3 - m) ? ml : ml + 1;
+  const k = rjP([10, 20, 30, 50, 100]), kv = Math.cbrt(k), ng = rjP([10, 30, 50, 100]), nl = Math.floor(Math.cbrt(ng)), big = rjP([100, 200, 300, 600, 900]);
+  return [
+    rjOpt('btw', { q: `∛${n} อยู่ระหว่างจำนวนเต็มคู่ใด`, opts: [`${lo} กับ ${lo + 1}`, `${lo - 1} กับ ${lo}`, `${lo + 1} กับ ${lo + 2}`], right: `${lo} กับ ${lo + 1}`, hint: `${lo}³ = ${lo ** 3} และ ${lo + 1}³ = ${(lo + 1) ** 3}`, sig: n, diff: 2 }),
+    rjOpt('near', { q: `∛${m} ใกล้จำนวนเต็มใดที่สุด`, opts: [String(near), String(near === ml ? ml + 1 : ml), String(near + 2)], right: String(near), hint: `${m} ใกล้ ${ml ** 3} หรือ ${(ml + 1) ** 3} มากกว่ากัน`, sig: m, diff: 4 }),
+    rjOpt('nl', { q: `จากเส้นจำนวน จุดใดแทน ∛${k}`, fig: rjNL(0, 6, [{ v: kv, t: 'A', col: PGC.c }, { v: Math.min(5.8, kv + 1.5), t: 'B', col: PGC.a }, { v: Math.max(.4, kv - 1.5), t: 'C', col: PGC.b }]).svg, opts: ['A', 'B', 'C'], keep: 1, right: 'A', hint: `∛${k} อยู่ระหว่าง ${Math.floor(kv)} กับ ${Math.floor(kv) + 1}`, sig: k, diff: 4 }),
+    rjOpt('neg', { q: `∛(−${ng}) อยู่ระหว่างจำนวนเต็มคู่ใด`, opts: [`−${nl + 1} กับ −${nl}`, `${nl} กับ ${nl + 1}`, `−${nl} กับ −${nl - 1}`], right: `−${nl + 1} กับ −${nl}`, hint: `∛${ng} อยู่ระหว่าง ${nl} กับ ${nl + 1} แล้วกลับเครื่องหมาย`, sig: 'n' + ng, diff: 6 }),
+    rjNum('fl', { q: `จำนวนเต็มที่มากที่สุดที่น้อยกว่า ∛${big} คือจำนวนใด`, a: Math.floor(Math.cbrt(big)), hint: `หาจำนวนที่ยกกำลังสามแล้วไม่เกิน ${big}`, sig: big, diff: 5 }),
+    rjCmp('cmp', `∛${big}`, String(Math.floor(Math.cbrt(big)) + 1), Math.cbrt(big), Math.floor(Math.cbrt(big)) + 1, 5, 'ยกกำลังสามทั้งสองข้างแล้วเทียบ'),
+    rjTF('∛30 อยู่ระหว่าง 3 กับ 4', true, '3³ = 27 และ 4³ = 64', 3),
+    rjTF('∛100 มากกว่า 5', false, '5³ = 125 ซึ่งมากกว่า 100', 5),
+    rjOpt('sq3', { q: 'จำนวนใดมากที่สุด', opts: ['√50', '∛50', '∛(−50)'], right: '√50', hint: '√50 ≈ 7.1 · ∛50 ≈ 3.7 · ∛(−50) เป็นลบ', sig: 'm', diff: 6 })
+  ]; };
+
+/* ⑭ ประยุกต์รากที่สอง */
+const rjG14 = () => { const a = rjR(5, 15), b = rjP([18, 32, 50, 72, 8, 20]), r = rjP([[72, 2, 6], [98, 2, 7], [48, 3, 4], [75, 3, 5]]) /* area, ratio, width */, f = rjR(20, 45), t = rjP([[0.25, 0.5], [0.36, 0.6], [1.44, 1.2], [2.25, 1.5]]), dg = rjR(2, 6);
+  return [
+    rjNum('side', { q: 'รูปสี่เหลี่ยมจัตุรัสมีพื้นที่ดังรูป ยาวด้านละกี่เซนติเมตร', fig: rjSqFig('ด้าน = ?', `${a * a} ตร.ซม.`), a, unit: 'ซม.', hint: 'ด้าน = √พื้นที่', sig: a, diff: 1 }),
+    rjOpt('sideR', { q: `รูปสี่เหลี่ยมจัตุรัสมีพื้นที่ ${b} ตารางเซนติเมตร ยาวด้านละเท่าใด`, opts: [`${rjSimpT(b)} ซม.`, `${b / 2} ซม.`, `${b / 4} ซม.`], right: `${rjSimpT(b)} ซม.`, hint: `ด้าน = √${b} แล้วทำให้อยู่ในรูปอย่างง่าย`, sig: b, diff: 4 }),
+    rjNum('rect', { q: `สี่เหลี่ยมผืนผ้ามีพื้นที่ ${r[0]} ตารางเซนติเมตร ยาวเป็น ${r[1]} เท่าของกว้าง กว้างกี่เซนติเมตร`, a: r[2], unit: 'ซม.', hint: `กว้าง × ${r[1]} × กว้าง = ${r[0]} → กว้าง² = ${r[0] / r[1]}`, sig: r.join(), diff: 6 }),
+    rjNum('fence', { story: `สนามรูปสี่เหลี่ยมจัตุรัสมีพื้นที่ ${(f * f).toLocaleString('en-US')} ตารางเมตร`, q: 'ล้อมรั้วรอบสนามต้องใช้รั้วยาวกี่เมตร', a: 4 * f, unit: 'ม.', hint: 'หาความยาวด้านก่อน แล้วคูณ 4', sig: f, diff: 5 }),
+    rjNum('tile', { q: `กระเบื้องรูปสี่เหลี่ยมจัตุรัสมีพื้นที่ ${t[0]} ตารางเมตร ยาวด้านละกี่เมตร`, a: t[1], unit: 'ม.', hint: `${t[1]} × ${t[1]} = ?`, sig: t[0], diff: 3 }),
+    rjOpt('diag', { q: `รูปสี่เหลี่ยมจัตุรัสยาวด้านละ ${dg} ซม. เส้นทแยงมุมยาวเท่าใด`, opts: [`${dg}√2 ซม.`, `${2 * dg} ซม.`, `√${2 * dg} ซม.`], right: `${dg}√2 ซม.`, hint: `เส้นทแยงมุม² = ${dg}² + ${dg}² = ${2 * dg * dg}`, sig: dg, diff: 6 }),
+    rjOpt('dbl', { q: 'ถ้าพื้นที่ของรูปสี่เหลี่ยมจัตุรัสเพิ่มเป็น 4 เท่า ความยาวด้านเพิ่มเป็นกี่เท่า', opts: ['2 เท่า', '4 เท่า', '16 เท่า'], right: '2 เท่า', hint: 'ด้าน = √พื้นที่ และ √4 = 2', sig: 'd', diff: 6 }),
+    rjNum('cnt', { story: `แบ่งที่ดินรูปสี่เหลี่ยมจัตุรัสพื้นที่ ${(a * a * 4).toLocaleString('en-US')} ตารางเมตร เป็นแปลงสี่เหลี่ยมจัตุรัสเท่า ๆ กัน 4 แปลง (2 × 2)`, q: 'แต่ละแปลงยาวด้านละกี่เมตร', a, unit: 'ม.', hint: `ที่ดินยาวด้านละ √${a * a * 4} แล้วแบ่งครึ่ง`, sig: 'c' + a, diff: 7 }),
+    rjTF('รูปสี่เหลี่ยมจัตุรัสพื้นที่ 50 ตร.ซม. ยาวด้านละ 25 ซม.', false, 'ด้าน = √50 ≈ 7.07 ไม่ใช่ 50 ÷ 2', 3)
+  ]; };
+
+/* ⑮ ประยุกต์รากที่สาม */
+const rjG15 = () => { const a = rjR(2, 9), b = rjR(3, 8), c = rjP([10, 20, 30]), d = rjP([[0.125, 0.5], [0.216, 0.6], [0.027, 0.3]]), s = rjR(3, 7), k = rjP([[8, 2], [27, 3], [64, 4]]);
+  return [
+    rjNum('edge', { q: 'ลูกบาศก์มีปริมาตรดังรูป ยาวด้านละกี่เซนติเมตร', fig: rjCubeFig('?', { vol: `ปริมาตร ${a ** 3} ลบ.ซม.` }), a, unit: 'ซม.', hint: 'ด้าน = ∛ปริมาตร', sig: a, diff: 1 }),
+    rjNum('vol', { q: 'ลูกบาศก์ยาวด้านละเท่าในรูป มีปริมาตรกี่ลูกบาศก์เซนติเมตร', fig: rjCubeFig(`${b} ซม.`), a: b ** 3, unit: 'ลบ.ซม.', hint: 'ปริมาตร = ด้าน × ด้าน × ด้าน', sig: b, diff: 2 }),
+    rjNum('tank', { story: `ถังน้ำทรงลูกบาศก์มีความจุ ${(c ** 3).toLocaleString('en-US')} ลูกบาศก์เซนติเมตร`, q: 'ถังสูงกี่เซนติเมตร', a: c, unit: 'ซม.', hint: 'ด้าน = ∛ความจุ', sig: c, diff: 4 }),
+    rjNum('dec', { q: `ลูกบาศก์มีปริมาตร ${d[0]} ลูกบาศก์เมตร ยาวด้านละกี่เมตร`, a: d[1], unit: 'ม.', hint: `${d[1]} × ${d[1]} × ${d[1]} = ?`, sig: d[0], diff: 5 }),
+    rjNum('surf', { q: `ลูกบาศก์มีพื้นที่ผิวทั้งหมด ${6 * s * s} ตารางเซนติเมตร มีปริมาตรกี่ลูกบาศก์เซนติเมตร`, a: s ** 3, unit: 'ลบ.ซม.', hint: 'พื้นที่ 1 หน้า = พื้นที่ผิว ÷ 6 → ด้าน = √(พื้นที่ 1 หน้า)', sig: s, diff: 7 }),
+    rjOpt('k', { q: `ถ้าปริมาตรของลูกบาศก์เพิ่มเป็น ${k[0]} เท่า ความยาวด้านเพิ่มเป็นกี่เท่า`, opts: [`${k[1]} เท่า`, `${k[0] / 2} เท่า`, `${k[0]} เท่า`], right: `${k[1]} เท่า`, hint: `∛${k[0]} = ${k[1]}`, sig: k.join(), diff: 6 }),
+    rjNum('small', { story: `ลูกบาศก์ใหญ่ปริมาตร ${(b ** 3)} ลูกบาศก์เซนติเมตร ตัดเป็นลูกบาศก์เล็กยาวด้านละ 1 ซม.`, q: 'ลูกบาศก์ใหญ่ยาวด้านละกี่เซนติเมตร', a: b, unit: 'ซม.', hint: 'ด้าน = ∛ปริมาตร', sig: 's' + b, diff: 3 }),
+    rjTF('ลูกบาศก์ปริมาตร 27 ลบ.ซม. ยาวด้านละ 9 ซม.', false, '∛27 = 3 (27 ÷ 3 = 9 ไม่ใช่วิธีหาด้าน)', 3),
+    rjOpt('which', { q: 'จะหาความยาวด้านของลูกบาศก์จากปริมาตร ต้องใช้วิธีใด', opts: ['หารากที่สามของปริมาตร', 'หารากที่สองของปริมาตร', 'หารปริมาตรด้วย 3'], right: 'หารากที่สามของปริมาตร', hint: 'ปริมาตร = ด้าน³', sig: 'w', diff: 2 })
+  ]; };
+
+/* ⑯ พิชิตจำนวนจริง */
+const RJ_TOOL = ['หารากที่สอง', 'หารากที่สาม', 'ยกกำลังสอง'];
+const rjG16 = () => { const a = rjR(6, 15), b = rjR(3, 9);
+  const tool = [
+    rjOpt('tool', { story: `สี่เหลี่ยมจัตุรัสมีพื้นที่ ${a * a} ตร.ซม. ต้องการหาความยาวด้าน`, q: 'ต้องใช้วิธีใด', opts: RJ_TOOL, right: RJ_TOOL[0], hint: 'พื้นที่ = ด้าน²', sig: 'a' + a, diff: 2 }),
+    rjOpt('tool', { story: `ลูกบาศก์มีปริมาตร ${b ** 3} ลบ.ซม. ต้องการหาความยาวด้าน`, q: 'ต้องใช้วิธีใด', opts: RJ_TOOL, right: RJ_TOOL[1], hint: 'ปริมาตร = ด้าน³', sig: 'b' + b, diff: 2 }),
+    rjOpt('tool', { story: `สี่เหลี่ยมจัตุรัสยาวด้านละ ${a} ซม. ต้องการหาพื้นที่`, q: 'ต้องใช้วิธีใด', opts: RJ_TOOL, right: RJ_TOOL[2], hint: 'พื้นที่ = ด้าน × ด้าน', sig: 'c' + a, diff: 2 })];
+  const mix = [rjG2, rjG3, rjG4, rjG6, rjG7, rjG8, rjG9, rjG10, rjG12, rjG13, rjG14, rjG15].flatMap(g => shuffle(g().filter(q => (q.__diff || 0) >= 3)).slice(0, 1));
+  return [...tool, ...mix.map(q => Object.assign(q, { __diff: Math.max(3, q.__diff) }))]; };
+
+/* =========================================================
+   lessons (teach pages come from m2rd.js)
+   ========================================================= */
+const LR2 = (no, place, title, short, goal, game) => ({ id: 8200 + no, no, place, title, short, tone: TONES5[(no + 4) % 6], goal, teach: [T(`<b>${title}</b>`, title, el => el.append(fNote(goal)))], game, gameN: 10 });
+const LESSONS_M2C2 = [
+  LR2(1, 'ห้องเก็บแฟ้มจำนวน', 'ทบทวนระบบจำนวนที่เคยเรียน', 'ทบทวนจำนวน', 'บอกชนิดของจำนวนนับ จำนวนเต็ม เศษส่วน ทศนิยม และเปรียบเทียบจำนวนบวกและลบได้', rjG1),
+  LR2(2, 'ตู้เศษส่วนลับ', 'จำนวนตรรกยะ', 'ตรรกยะ', 'บอกความหมายของจำนวนตรรกยะ เขียนจำนวนเต็มและทศนิยมรู้จบในรูปเศษส่วน และเปลี่ยนทศนิยมซ้ำเป็นเศษส่วน', rjG2),
+  LR2(3, 'ห้องทศนิยมไม่รู้จบ', 'จำนวนอตรรกยะ', 'อตรรกยะ', 'บอกความหมายของจำนวนอตรรกยะ (ทศนิยมไม่รู้จบแบบไม่ซ้ำ) และแยกจำนวนตรรกยะกับอตรรกยะจากหลักการ', rjG3),
+  LR2(4, 'ผังรวมคดีจำนวน', 'ระบบจำนวนจริง', 'จำนวนจริง', 'อธิบายความสัมพันธ์ของจำนวนนับ จำนวนเต็ม ตรรกยะ อตรรกยะ และจำนวนจริงด้วยแผนภาพ และจัดกลุ่มจำนวนได้', rjG4),
+  LR2(5, 'ห้องรากที่สอง', 'กำลังสองและรากที่สอง', 'รากที่สอง', 'เชื่อมการยกกำลังสองกับรากที่สอง บอกว่ารากที่สองของ a มีทั้งบวกและลบ แต่ √a ให้ค่าที่ไม่เป็นลบเท่านั้น', rjG5),
+  LR2(6, 'ตารางกำลังสอง', 'รากที่สองของจำนวนกำลังสองสมบูรณ์', 'กำลังสองสมบูรณ์', 'หารากที่สองของจำนวนกำลังสองสมบูรณ์ ทั้งจำนวนเต็ม เศษส่วน ทศนิยม และใช้การแยกตัวประกอบหรือเลขยกกำลังช่วย', rjG6),
+  LR2(7, 'หอประมาณค่า', 'ประมาณค่ารากที่สอง', 'ประมาณค่า', 'ประมาณค่ารากที่สองของจำนวนที่ไม่เป็นกำลังสองสมบูรณ์จากกำลังสองสมบูรณ์ที่ใกล้เคียง และบอกตำแหน่งบนเส้นจำนวน', rjG7),
+  LR2(8, 'ห้องเรียงลำดับ', 'เปรียบเทียบและเรียงลำดับจำนวนที่มีกรณฑ์', 'เปรียบเทียบ', 'เปรียบเทียบและเรียงลำดับจำนวนที่อยู่ในรูปกรณฑ์ โดยยกกำลังสองหรือประมาณค่า', rjG8),
+  LR2(9, 'โรงงานกรณฑ์', 'คูณ หาร และกรณฑ์อย่างง่าย', 'กรณฑ์อย่างง่าย', 'คูณและหารจำนวนในรูปกรณฑ์ และทำกรณฑ์ให้อยู่ในรูปอย่างง่ายโดยแยกตัวประกอบที่เป็นกำลังสองสมบูรณ์', rjG9),
+  LR2(10, 'ห้องรวมพจน์', 'โจทย์ผสมเกี่ยวกับรากที่สอง', 'บวกลบกรณฑ์', 'บวกลบจำนวนที่มีกรณฑ์ รวมพจน์ที่คล้ายกัน และจัดรูปนิพจน์ที่มีกรณฑ์หลายขั้นตอน', rjG10),
+  LR2(11, 'ห้องลูกบาศก์', 'กำลังสามและรากที่สาม', 'รากที่สาม', 'เชื่อมการยกกำลังสามกับรากที่สาม และบอกความต่างของรากที่สองกับรากที่สาม (รากที่สามมีค่าเดียว และหาได้แม้จำนวนลบ)', rjG11),
+  LR2(12, 'ตารางกำลังสาม', 'รากที่สามของจำนวนกำลังสามสมบูรณ์', 'กำลังสามสมบูรณ์', 'หารากที่สามของจำนวนกำลังสามสมบูรณ์ ทั้งจำนวนเต็มบวก เต็มลบ เศษส่วน และทศนิยม', rjG12),
+  LR2(13, 'หอประมาณลูกบาศก์', 'ประมาณค่ารากที่สาม', 'ประมาณรากที่สาม', 'ประมาณค่ารากที่สามจากกำลังสามสมบูรณ์ที่ใกล้เคียง เปรียบเทียบ และบอกตำแหน่งบนเส้นจำนวน', rjG13),
+  LR2(14, 'ลานพื้นที่', 'การประยุกต์ใช้รากที่สอง', 'ใช้รากที่สอง', 'ใช้รากที่สองหาความยาวด้านจากพื้นที่ของรูปสี่เหลี่ยมจัตุรัส รูปสี่เหลี่ยมผืนผ้า และโจทย์สถานการณ์', rjG14),
+  LR2(15, 'คลังกล่อง', 'การประยุกต์ใช้รากที่สาม', 'ใช้รากที่สาม', 'ใช้รากที่สามหาความยาวด้านของลูกบาศก์จากปริมาตร และหาปริมาตรจากความยาวด้าน', rjG15),
+  LR2(16, 'สำนักงานนักสืบจำนวน', 'พิชิตจำนวนจริง', 'พิชิตจำนวนจริง', 'จำแนกจำนวนจริง หารากที่สองและรากที่สาม ประมาณค่า จัดรูปกรณฑ์ และแก้โจทย์ผสม', rjG16)
+];
+
+/* ---------- บอส: 20 ข้อ (แต่งใหม่ทั้งหมด) ---------- */
+const EXAM_M2C2 = xrot([
+  { q: 'จำนวนใดเป็นจำนวนอตรรกยะ', opts: ['√7', '√49', '0.252525…', '22/7'], a: 0 },
+  { q: 'จำนวนใดเป็นจำนวนตรรกยะ', opts: ['√0.25', '√0.5', 'π', '√3'], a: 0 },
+  { q: '0.363636… (36 ซ้ำ) เขียนในรูปเศษส่วนอย่างต่ำได้ตามข้อใด', opts: ['4/11', '36/100', '9/25', '3/10'], a: 0 },
+  { q: 'ข้อใดถูกต้อง', opts: ['จำนวนเต็มทุกจำนวนเป็นจำนวนตรรกยะ', 'จำนวนตรรกยะทุกจำนวนเป็นจำนวนเต็ม', 'ทศนิยมไม่รู้จบทุกจำนวนเป็นจำนวนอตรรกยะ', 'π = 3.14'], a: 0 },
+  { q: 'รากที่สองของ 81 คือข้อใด', opts: ['9 และ −9', '9', '−9', '40.5'], a: 0 },
+  { q: '√81 มีค่าเท่าใด', opts: ['9', '9 และ −9', '−9', '27'], a: 0 },
+  { q: '√(49/144) มีค่าเท่าใด', opts: ['7/12', '49/12', '7/72', '7/144'], a: 0 },
+  { q: '√0.0016 มีค่าเท่าใด', opts: ['0.04', '0.4', '0.004', '0.0008'], a: 0 },
+  { q: '√70 อยู่ระหว่างจำนวนเต็มคู่ใด', opts: ['8 กับ 9', '7 กับ 8', '9 กับ 10', '35 กับ 36'], a: 0 },
+  { q: 'ข้อใดเรียงจากน้อยไปมากได้ถูกต้อง', opts: ['√8, 3, √10', '3, √8, √10', '√10, 3, √8', '√8, √10, 3'], a: 0 },
+  { q: '4√3 กับ 3√5 จำนวนใดมากกว่า', opts: ['3√5', '4√3', 'เท่ากัน', 'เปรียบเทียบไม่ได้'], a: 0 },
+  { q: '√72 เขียนในรูปอย่างง่ายได้ตามข้อใด', opts: ['6√2', '2√6', '3√8', '36√2'], a: 0 },
+  { q: '√6 × √24 มีค่าเท่าใด', opts: ['12', '√30', '144', '6√4'], a: 0 },
+  { q: '√50 + √18 มีค่าเท่าใด', opts: ['8√2', '√68', '2√17', '15√2'], a: 0 },
+  { q: 'รากที่สามของ −343 คือข้อใด', opts: ['−7', '7', '7 และ −7', 'ไม่มีรากที่สาม'], a: 0 },
+  { q: '∛(8/125) มีค่าเท่าใด', opts: ['2/5', '4/25', '2/25', '8/5'], a: 0 },
+  { q: 'จำนวนเต็มที่มากที่สุดที่น้อยกว่า ∛150 คือจำนวนใด', opts: ['5', '6', '12', '50'], a: 0 },
+  { q: 'สนามรูปสี่เหลี่ยมจัตุรัสพื้นที่ 1,225 ตร.ม. ล้อมรั้วรอบสนามต้องใช้รั้วยาวเท่าใด', opts: ['140 ม.', '35 ม.', '306.25 ม.', '4,900 ม.'], a: 0 },
+  { q: 'ถังทรงลูกบาศก์มีความจุ 27,000 ลบ.ซม. ถังสูงเท่าใด', opts: ['30 ซม.', '9,000 ซม.', '90 ซม.', '300 ซม.'], a: 0 },
+  { q: 'x² = 0.49 และ x < 0 x มีค่าเท่าใด', opts: ['−0.7', '0.7', '−0.07', '−0.245'], a: 0 }
+], 7);
+LESSONS_M2C2.push({ id: 8219, boss: true, place: 'รังจอมโจรกรณฑ์', title: 'ด่านบอส: ม.2 บทที่ 2 ความรู้เบื้องต้นเกี่ยวกับจำนวนจริง', short: 'ด่านบอส · ข้อสอบ', tone: 'mint',
+  goal: 'ตอบคำถามเรื่องจำนวนจริง รากที่สอง และรากที่สาม 20 ข้อ ตอบถูก 16 ข้อขึ้นไปเพื่อจับจอมโจรกรณฑ์',
+  exam: EXAM_M2C2, pass: 16, bossName: 'จอมโจรกรณฑ์', bossPal: 'mint', emblem: '√', bossKind: 'owlthief',
+  winLine: 'จับจอมโจรกรณฑ์ได้แล้ว! แยกจำนวนจริงและหารากได้คล่องเหมือนนักสืบตัวจริง', loseLine: 'จอมโจรกรณฑ์ยังหนีไปได้ ลองทวนรากที่สองกับรากที่สามอีกนิดแล้วมาไล่จับใหม่นะ!' });
+
 'use strict';
 /* =========================================================
    Each lesson = { id, title, goal, video, icon, color,
@@ -44948,6 +45310,9 @@ const CITIES = [
   /* v332 (ผู้ใช้ขอ): ม.2 บทที่ 1 ทฤษฎีบทพีทาโกรัส — 12 ด่าน 8101–8112 + บอส 8119 (m2p.js เกม/บอส · m2pd.js หน้าสอน) */
   { id: 103, grade: 8, name: 'เมืองนักสืบพีทาโกรัส', chapter: 'บทที่ 1 ทฤษฎีบทพีทาโกรัส', lessons: LESSONS_M2C1,
     theme: { detect: true, hills: ['#DDEAF6', '#CFE0F0', '#F2E6DA'], far: '#EBF2FA', edge: ['dtboard', 'dtoffice', 'dtlamp', 'dthouse'], small: ['dtprints', 'dtmagnify', 'dtbook', 'dtbench', 'dtbox', 'dthydrant'] } },
+  /* v334 (ผู้ใช้ขอ): ม.2 บทที่ 2 ความรู้เบื้องต้นเกี่ยวกับจำนวนจริง — 16 ด่าน 8201–8216 + บอส 8219 (m2r.js เกม/บอส · m2rd.js หน้าสอน) */
+  { id: 104, grade: 8, name: 'เมืองนักสืบจำนวนจริง', chapter: 'บทที่ 2 ความรู้เบื้องต้นเกี่ยวกับจำนวนจริง', lessons: LESSONS_M2C2,
+    theme: { detect: true, hills: ['#DFF0E6', '#D0E8DA', '#F2E6DA'], far: '#EDF6F0', edge: ['dthouse', 'dtboard', 'dtoffice', 'dtlamp'], small: ['dtbook', 'dtprints', 'dtmagnify', 'dtbox', 'dthydrant', 'dtbench'] } },
   /* v248 (ผู้ใช้ขอ): ม.2 บทที่ 5 สมบัติของเลขยกกำลัง — 18 ด่าน 8501–8518 + บอส 8519 (ความยากเท่าแบบฝึกหัดที่ผู้ใช้ส่งมา) */
   { id: 98, grade: 8, name: 'เมืองนักสืบเลขยกกำลัง', chapter: 'บทที่ 5 สมบัติของเลขยกกำลัง', lessons: LESSONS_M2C5,
     theme: { detect: true, hills: ['#DDE4F6', '#D1DAF0', '#EFE6DA'], far: '#ECF0FA', edge: ['dtoffice', 'dtlamp', 'dthouse', 'dtboard'], small: ['dtbook', 'dtmagnify', 'dtbox', 'dtprints', 'dtbench', 'dthydrant'] } },
@@ -51531,6 +51896,216 @@ const PGD_TEACH = {
     pgdTry(L, 'พิชิตโจทย์', 5)]
 };
 LESSONS_M2C1.forEach(L => { const f = PGD_TEACH[L.id]; if (!f || L.boss) return; L.teach = f(L).filter(Boolean); L.__pracDone = 1; L.learned = true; });
+
+/* =========================================================
+   ม.2 บทที่ 2 ความรู้เบื้องต้นเกี่ยวกับจำนวนจริง — หน้าสอน (v334 · ผู้ใช้ขอ) · prefix rjd · วางท้าย order.txt
+   ประเด็นละหน้า: ① ดูภาพ (กระดานครู) → ลงมือเอง (ลากจุดบนเส้นจำนวนประมาณ √n / ∛n · ลากด้านสี่เหลี่ยมจัตุรัส ·
+   แตะจัดประเภท · แตะเรียงลำดับ · ชิป: หารยาวหาทศนิยมซ้ำ · ซูม √2 · แยกตัวประกอบในกรณฑ์ · ลูกบาศก์) → ② ทำให้ดู → ③ ลองทำ
+   ใช้ h6dB r4dShow f6dEq q5dChip g5dTry tgScene และ pgdTry pgdWrap pgdHandle pgdGridBg จาก m2pd.js
+   ========================================================= */
+const rjdT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => h6dT(x, y, t, col, cls, anc);
+const rjdIn = s => String(s).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+
+/* ---------- ลงมือเอง: แตะเลือกประเภทให้ครบทุกการ์ด ---------- */
+function rjdPick(cap, cards, labels, why) {
+  const wrap = pgdWrap(), out = fNote2(), done = new Set(), box = h('div', { class: 'pg-sort rj-sort' + (labels.length === 2 && cards.length >= 5 ? ' rj-c3' : '') });
+  cards.forEach(([t, k], i) => { const card = h('div', { class: 'pg-card' }, h('div', { class: 'pg-ct rj-ct', html: t })), row = h('div', { class: 'pg-cb' });
+    labels.forEach((lb, j) => row.append(h('button', { class: 'btn pg-pick', onclick: e => { e.stopPropagation(); if (done.has(i)) return;
+      if (j !== k) { sfx.no(); out.innerHTML = why(i, k); return; }
+      done.add(i); card.classList.add('ok'); e.currentTarget.classList.add('on'); sfx.pop(done.size + 2); out.innerHTML = `ถูกต้อง (${done.size}/${cards.length}) — ${why(i, k)}`;
+      if (done.size === cards.length) { sfx.ok(); out.innerHTML = `ครบทุกการ์ดแล้ว ✓`; teachDone(wrap); } } }, lb)));
+    card.append(row); box.append(card); });
+  out.innerHTML = 'แตะเลือกให้ครบทุกการ์ด'; wrap.append(h('div', { class: 'cap', html: cap }), box, out); return wrap; }
+
+/* ---------- ลงมือเอง: แตะจำนวนจากน้อยไปมาก ---------- */
+function rjdOrder(cap, items) {
+  const wrap = pgdWrap(), out = fNote2(), row = h('div', { class: 'rj-ord ia' }), seq = h('div', { class: 'rj-seq' }), sorted = [...items].sort((a, b) => a[1] - b[1]); let k = 0;
+  shuffle(items).forEach(([t, v]) => row.append(h('button', { class: 'btn rj-tile', 'data-v': v, html: t, onclick: e => { e.stopPropagation(); const b = e.currentTarget; if (b.disabled) return;
+    if (Math.abs(v - sorted[k][1]) > 1e-12) { sfx.no(); out.innerHTML = `ยังไม่ใช่ — หาจำนวนที่<b>น้อยที่สุด</b>ที่เหลืออยู่ (ลองประมาณเป็นทศนิยม)`; return; }
+    k++; b.disabled = true; b.classList.add('on'); seq.append(h('span', { class: 'rj-chip', html: t + ` <small>≈ ${rjN(Math.round(v * 100) / 100)}</small>` })); sfx.pop(k + 2);
+    out.innerHTML = k < items.length ? `ถูกต้อง ต่อไปแตะจำนวนที่น้อยที่สุดที่เหลือ` : 'เรียงครบแล้ว ✓'; if (k === items.length) { sfx.ok(); teachDone(wrap); } } })));
+  out.innerHTML = 'แตะจำนวนที่<b>น้อยที่สุด</b>ก่อน'; wrap.append(h('div', { class: 'cap', html: cap }), row, seq, out); return wrap; }
+
+/* ---------- ลงมือเอง: ลากจุดบนเส้นจำนวนไปที่ √n (pw = 2) หรือ ∛n (pw = 3) ---------- */
+function rjdNLDrag(n, pw = 2, hi = 8) { const W = 460, H = 180, x0 = 30, x1 = W - 30, y = 90, X = v => x0 + v * (x1 - x0) / hi, V = x => Math.max(0, Math.min(hi, Math.round((x - x0) / (x1 - x0) * hi * 10) / 10)), r = n ** (1 / pw), lo = Math.floor(r + 1e-9), sym = pw === 2 ? '√' : '∛', sup = pw === 2 ? '²' : '³';
+  return tgScene({ W, H, st: { v: .5 }, cap: `ลาก<b>จุดสีส้ม</b> ไปที่ตำแหน่งของ <b>${sym}${n}</b> บนเส้นจำนวน (ปรับทีละ 0.1 · ตัวเลขในวงเล็บ = จำนวนนั้นยกกำลัง${pw === 2 ? 'สอง' : 'สาม'})`,
+    svg: st => { let s = `<path d="M${x0 - 12} ${y} H${x1 + 12}" stroke="#2B2550" stroke-width="2.6"/>`;
+      for (let k = 0; k <= hi * 10; k++) { const v = k / 10, big = k % 10 === 0; s += `<path d="M${a4n(X(v))} ${y - (big ? 10 : 4)} V${y + (big ? 10 : 4)}" stroke="#2B2550" stroke-width="${big ? 2 : .9}"/>` + (big ? pgTx(X(v), y + 34, v, '#2B2550', 'tg-sv') + pgTx(X(v), y + 58, `(${v ** pw})`, '#8E86B0', 'r4d-sm') : ''); }
+      s += `<path d="M${a4n(X(lo))} ${y - 22} H${a4n(X(lo + 1))}" stroke="${H6C.g}" stroke-width="5" opacity="${st.ok1 ? .7 : 0}"/>`;
+      return s + pgdHandle(X(st.v), y) + pgTx(X(st.v), y - 30, st.v, H6C.o, 'tg-sv'); },
+    drag: (p, st) => { const v = V(p[0]), n1 = { ...st, v }; if (v >= lo && v <= lo + 1) n1.ok1 = 1; return n1; },
+    info: st => `${st.v}${sup} = <b>${rjN(Math.round(st.v ** pw * 1000) / 1000)}</b> ${st.v ** pw < n ? '<' : st.v ** pw > n ? '>' : '='} ${n}&emsp;${Math.abs(st.v ** pw - n) < (pw === 2 ? 2 * r * .1 : 3 * r * r * .1) ? '→ ใกล้มากแล้ว' : st.v ** pw < n ? '→ ขยับไปทางขวา' : '→ ขยับไปทางซ้าย'}`,
+    missions: [[`อยู่ระหว่าง ${lo} กับ ${lo + 1}`, st => st.v > lo && st.v < lo + 1], [`ใกล้ ${sym}${n} ที่สุด (ทศนิยม 1 ตำแหน่ง)`, st => Math.abs(st.v - Math.round(r * 10) / 10) < 1e-9]] }); }
+
+/* ---------- ลงมือเอง: ลากมุมสี่เหลี่ยมจัตุรัส (ด้านทีละ 0.5) — พื้นที่ = ด้าน² ---------- */
+function rjdSquareSim() { const U = 26, O = [40, 286], W = 40 + 10 * U + 150, H = 306;
+  return tgScene({ W, H, st: { s: 2 }, cap: 'ลาก<b>มุมสีส้ม</b> เปลี่ยนความยาวด้าน (ช่องละ 1 หน่วย) ดูพื้นที่ แล้วกลับกัน: รู้พื้นที่ หาด้าน',
+    svg: st => { const a = st.s * U; return pgdGridBg(O[0], O[1] - 10 * U, O[0] + 10 * U, O[1], U) + `<rect x="${O[0]}" y="${a4n(O[1] - a)}" width="${a4n(a)}" height="${a4n(a)}" fill="#D6EAFA" fill-opacity=".85" stroke="${H6C.b}" stroke-width="3"/>`
+      + pgTx(O[0] + a / 2, O[1] - a / 2 + 9, rjN(st.s * st.s), '#2B2550', 'pg-ar') + pgTx(O[0] + a / 2, O[1] + 2 - 8, '', '#2B2550') + pgTx(O[0] + 10 * U + 72, 60, `ด้าน = ${rjN(st.s)}`, H6C.p, 'tg-sv') + pgTx(O[0] + 10 * U + 72, 100, `พื้นที่ = ${rjN(st.s * st.s)}`, H6C.b, 'tg-sv') + pgdHandle(O[0] + a, O[1] - a); },
+    drag: (p, st) => ({ s: Math.max(.5, Math.min(10, Math.round(Math.max(p[0] - O[0], O[1] - p[1]) / U * 2) / 2)) }),
+    info: st => `พื้นที่ = ${rjN(st.s)}² = <b>${rjN(st.s * st.s)}</b>&emsp;จึงได้ √${rjN(st.s * st.s)} = <b>${rjN(st.s)}</b>`,
+    missions: [['พื้นที่ 49', st => st.s === 7], ['พื้นที่ 6.25', st => st.s === 2.5], ['พื้นที่ 100', st => st.s === 10]] }); }
+
+/* long division a ÷ b written as digits + the remainders it meets (stops when a remainder comes back or becomes 0) */
+const rjdDiv = (a, b) => { let r = a % b, digs = '', seen = new Map(), rep = -1; const rems = []; while (r && digs.length < 12) { if (seen.has(r)) { rep = seen.get(r); break; } seen.set(r, digs.length); rems.push(r); r *= 10; digs += Math.floor(r / b); r %= b; }
+  return { int: Math.floor(a / b), digs, rep, rems }; };
+
+/* =========================================================
+   หน้าสอนของแต่ละด่าน
+   ========================================================= */
+const RJD_TEACH = {
+  8201: L => { const nl = rjNL(-4, 4, [], { step: .5 });
+    return [
+      h6dB('จำนวนที่เคยเรียน', [[rjdT(210, 40, 'จำนวนนับ: 1, 2, 3, 4, …', H6C.o), '<b>จำนวนนับ</b> ใช้นับสิ่งของ เริ่มที่ 1'], [rjdT(210, 82, 'จำนวนเต็ม: …, −2, −1, 0, 1, 2, …', H6C.g), '<b>จำนวนเต็ม</b> = จำนวนเต็มลบ ศูนย์ และจำนวนเต็มบวก'],
+        [rjdT(210, 124, `เศษส่วน: ${'½'} , −¾ , 5⁄3`, H6C.b), '<b>เศษส่วน</b> แสดงส่วนของสิ่งของ มีทั้งบวกและลบ'], [rjdT(210, 166, 'ทศนิยม: 0.5, −2.75, 3.125', H6C.v), '<b>ทศนิยม</b> เขียนแทนเศษส่วนที่ตัวส่วนเป็น 10, 100, …'],
+        [rjdT(210, 212, 'จำนวนนับ ⊂ จำนวนเต็ม', H6C.p, 'r4d-big'), 'จำนวนนับทุกจำนวนเป็นจำนวนเต็ม แต่จำนวนเต็มบางจำนวนไม่ใช่จำนวนนับ']], 'จำนวนนับ ⊂ จำนวนเต็ม', { W: 420, H: 230 }),
+      h6dB('เปรียบเทียบบนเส้นจำนวน', [[rjdIn(nl.svg), 'บนเส้นจำนวน ยิ่งไปทางขวายิ่งมาก'], [`<circle cx="${nl.X(-3)}" cy="${nl.y}" r="8" fill="${H6C.b}"/><circle cx="${nl.X(-1.5)}" cy="${nl.y}" r="8" fill="${H6C.p}"/>` + rjdT(nl.X(-3), nl.y - 20, '−3', H6C.b) + rjdT(nl.X(-1.5), nl.y - 20, '−1.5', H6C.p), '−1.5 อยู่ทางขวาของ −3 จึง <b>−3 < −1.5</b>'],
+        [`<circle cx="${nl.X(2.5)}" cy="${nl.y}" r="8" fill="${H6C.g}"/>` + rjdT(nl.X(2.5), nl.y - 20, '2.5', H6C.g), '2.5 อยู่ระหว่าง 2 กับ 3'], [rjdT(220, 150, '−3 < −1.5 < 0 < 2.5', H6C.ink, 'r4d-big'), 'จำนวนลบน้อยกว่า 0 และน้อยกว่าจำนวนบวกเสมอ']], 'ทางขวามากกว่าทางซ้าย', { W: 440, H: 166 }),
+      h6dOld('แตะเลือกชนิดของจำนวน', el => el.append(rjdPick('แต่ละจำนวนเป็นจำนวนนับหรือไม่', [['7', 0], ['0', 1], ['−4', 1], ['12', 0], ['2.5', 1], [rjF(8, 2) + ' (= 4)', 0]], ['เป็นจำนวนนับ', 'ไม่เป็น'], (i, k) => ['7 เป็นจำนวนนับ', '0 ไม่ใช่จำนวนนับ (จำนวนนับเริ่มที่ 1)', 'จำนวนลบไม่ใช่จำนวนนับ', '12 เป็นจำนวนนับ', '2.5 ไม่ใช่จำนวนเต็ม', '8/2 = 4 เป็นจำนวนนับ'][i]))),
+      f6dEq('เปลี่ยนเศษส่วนเป็นทศนิยมแล้วเทียบ', [{ e: '−_ {3|4} ☐ −0.7' }, { e: '−_ {3|4} = −0.75', w: '3 ÷ 4 = 0.75', n: '' }, { e: '−0.75 < −0.7', w: '−0.75 อยู่ทางซ้าย', n: '' }, { e: '−_ {3|4} *< −0.7', w: 'ตอบ <', n: '', ans: 1 }], { q: 'เติม < หรือ > ให้ถูกต้อง', fin: 'เปลี่ยนเป็นทศนิยมก่อนแล้วเทียบ', say: 'เปลี่ยนเป็นทศนิยมก่อนแล้วเทียบ' }),
+      pgdTry(L, 'ระบบจำนวน', 3)]; },
+
+  8202: L => [
+    h6dB('จำนวนตรรกยะ', [[rjdT(210, 40, 'เขียนในรูป a/b ได้ (a, b เป็นจำนวนเต็ม, b ≠ 0)', H6C.p), '<b>จำนวนตรรกยะ</b> คือจำนวนที่เขียนเป็นเศษส่วนของจำนวนเต็มได้'],
+      [rjdT(210, 86, '5 = 5/1 · −3 = −3/1 · 0 = 0/1', H6C.g), 'จำนวนเต็มทุกจำนวนเป็นจำนวนตรรกยะ'], [rjdT(210, 128, '0.25 = 25/100 = 1/4', H6C.b), 'ทศนิยมรู้จบเป็นจำนวนตรรกยะ'],
+      [rjdT(210, 170, '1/3 = 0.333… (3 ซ้ำ)', H6C.v), 'ทศนิยมซ้ำก็เป็นจำนวนตรรกยะ'], [rjdT(210, 212, 'ตรรกยะ = ทศนิยมรู้จบ หรือ ทศนิยมซ้ำ', H6C.p, 'r4d-big'), 'เมื่อเขียนเป็นทศนิยม จำนวนตรรกยะจะรู้จบ หรือซ้ำเสมอ']], 'ตรรกยะ = เขียนเป็น a/b ได้', { W: 420, H: 230 }),
+    q5dChip('หารยาว ดูว่ารู้จบหรือซ้ำ', 'แตะเลือกเศษส่วน ดูการหารยาว (ลองให้ครบ 3 จำนวน)', [[1, 3], [2, 11], [1, 6], [3, 8], [7, 20]], f => `${f[0]}/${f[1]}`, f => { if (f == null) return { s: rjdT(200, 100, 'แตะเศษส่วนด้านล่าง', '#8E86B0'), H: 200 };
+      const D = rjdDiv(f[0], f[1]), dec = D.rep < 0 ? `${D.int}.${D.digs}` : `${D.int}.${D.digs.slice(0, D.rep)}[${D.digs.slice(D.rep)}]`, plain = dec.replace(/[[\]]/g, '');
+      return { s: rjdT(200, 46, `${f[0]} ÷ ${f[1]} = ${plain}${D.rep >= 0 ? '…' : ''}`, H6C.ink, 'r4d-big') + rjdT(200, 96, `เศษที่พบ: ${D.rems.join(', ')}${D.rep >= 0 ? `, ${D.rems[D.rep]} …` : ', 0'}`, H6C.b) + rjdT(200, 150, D.rep >= 0 ? 'เศษวนกลับมาซ้ำ → ทศนิยมซ้ำ' : 'เศษเป็น 0 → ทศนิยมรู้จบ', D.rep >= 0 ? H6C.p : H6C.g), H: 200,
+        note: D.rep >= 0 ? `${f[0]}/${f[1]} = <b>${d1Rep(dec)}</b> ทศนิยมซ้ำ (จุดบนเลขที่ซ้ำ)` : `${f[0]}/${f[1]} = <b>${plain}</b> ทศนิยมรู้จบ` }; }),
+    f6dEq('เปลี่ยนทศนิยมซ้ำเป็นเศษส่วน', [{ e: 'x = 0.4545…' }, { e: '100x = 45.4545…', w: 'คูณ 100 (ซ้ำ 2 หลัก)', n: '' }, { e: '100x − x = 45', w: 'ลบกัน ส่วนที่ซ้ำหายไป', n: '' }, { e: '99x = 45', w: '', n: '' }, { e: 'x = {45|99} = *{5|11}', w: 'ทำเป็นเศษส่วนอย่างต่ำ', n: '', ans: 1 }], { q: 'เขียน 0.4545… (45 ซ้ำ) ในรูปเศษส่วน', fin: 'คูณด้วย 10 ยกกำลังจำนวนหลักที่ซ้ำ แล้วลบ', say: 'คูณด้วยสิบยกกำลังจำนวนหลักที่ซ้ำ แล้วลบ' }),
+    f6dEq('ทศนิยมซ้ำที่เริ่มซ้ำทีหลัง', [{ e: 'x = 0.1666…' }, { e: '10x = 1.666…', w: 'เลื่อนให้เริ่มซ้ำหลังจุด', n: '' }, { e: '100x = 16.666…', w: '', n: '' }, { e: '100x − 10x = 15', w: '', n: '' }, { e: 'x = {15|90} = *{1|6}', w: '', n: '', ans: 1 }], { q: 'เขียน 0.1666… (6 ซ้ำ) ในรูปเศษส่วน', fin: '0.1666… = 1/6', say: 'ได้หนึ่งส่วนหก' }),
+    pgdTry(L, 'จำนวนตรรกยะ')],
+
+  8203: L => [
+    h6dB('จำนวนอตรรกยะ', [[rjdT(210, 40, '√2 = 1.41421356237…', H6C.p, 'r4d-big'), '√2 เป็นทศนิยมไม่รู้จบ และ<b>ไม่มีชุดตัวเลขซ้ำ</b>'], [rjdT(210, 86, 'π = 3.14159265358…', H6C.p, 'r4d-big'), 'π ก็เป็นทศนิยมไม่รู้จบแบบไม่ซ้ำ'],
+      [rjdT(210, 132, 'เขียนในรูป a/b ไม่ได้', H6C.ink), '<b>จำนวนอตรรกยะ</b> คือจำนวนที่เขียนเป็นเศษส่วนของจำนวนเต็มไม่ได้'], [rjdT(210, 172, 'ซ้ำ: 0.272727…  ·  ไม่ซ้ำ: 0.272772777…', H6C.b), 'ทศนิยมซ้ำเป็นตรรกยะ ทศนิยมไม่ซ้ำเป็นอตรรกยะ'],
+      [rjdT(210, 212, '√n อตรรกยะ เมื่อ n ไม่ใช่กำลังสองสมบูรณ์', H6C.g), 'เช่น √3, √5, √8 · แต่ √9 = 3 เป็นตรรกยะ']], 'ไม่รู้จบ + ไม่ซ้ำ = อตรรกยะ', { W: 420, H: 230 }),
+    q5dChip('ซูมดู √2', 'แตะทศนิยมของ √2 ทีละตำแหน่ง ยกกำลังสองแล้วได้ 2 พอดีไหม (ลองให้ครบ 3)', ['1.4', '1.41', '1.414', '1.4142', '1.41421'], t => t, t => { if (t == null) return { s: rjdT(200, 100, 'แตะทศนิยมด้านล่าง', '#8E86B0'), H: 200 };
+      const v = +t, sq = Math.round(v * v * 1e10) / 1e10, gap = Math.round((2 - sq) * 1e10) / 1e10;
+      return { s: rjdT(200, 60, `${t}² = ${sq}`, H6C.ink, 'r4d-big') + rjdT(200, 110, `ยังขาดอีก ${gap}`, H6C.p) + rjdT(200, 156, 'ใกล้ 2 ขึ้นเรื่อย ๆ แต่ไม่เท่ากับ 2 พอดี', H6C.b), H: 200, note: `ทศนิยมกี่ตำแหน่งก็ยังไม่เท่ากับ 2 พอดี — √2 เป็นทศนิยม<b>ไม่รู้จบแบบไม่ซ้ำ</b>` }; }),
+    h6dOld('แตะเลือก ตรรกยะ หรือ อตรรกยะ', el => el.append(rjdPick('แต่ละจำนวนเป็นจำนวนตรรกยะหรืออตรรกยะ', [['√5', 1], ['√16', 0], [d1Rep('0.[27]'), 0], ['π', 1], ['0.1010010001…', 1], [rjF(22, 7), 0]], ['ตรรกยะ', 'อตรรกยะ'],
+      i => ['5 ไม่ใช่กำลังสองสมบูรณ์ √5 จึงไม่รู้จบแบบไม่ซ้ำ', '√16 = 4 เขียนเป็น 4/1 ได้', 'ทศนิยมซ้ำเขียนเป็นเศษส่วนได้', 'π ไม่รู้จบแบบไม่ซ้ำ', 'แต่ละครั้งมี 0 เพิ่มขึ้น ไม่มีชุดซ้ำ', '22/7 เป็นเศษส่วน (เป็นค่าประมาณของ π)'][i]))),
+    pgdShow('นับจำนวนอตรรกยะ', { W: 400, H: 120, fig: rjdT(200, 50, '√1, √2, √3, …, √10', H6C.ink, 'r4d-big'), q: 'ในจำนวน √1 ถึง √10 มีจำนวนอตรรกยะกี่จำนวน',
+      steps: [{ w: 'กำลังสองสมบูรณ์: 1, 4, 9', n: 'ได้ √ เป็นจำนวนเต็ม' }, { w: '√1 = 1, √4 = 2, √9 = 3 เป็นตรรกยะ', n: '3 จำนวน' }, { w: 'อตรรกยะ = 10 − 3 = 7 จำนวน', n: '', ans: 1 }], fin: 'ตอบ 7 จำนวน', say: 'มีจำนวนอตรรกยะ 7 จำนวน' }),
+    pgdTry(L, 'จำนวนอตรรกยะ', 3)],
+
+  8204: L => { const V = rjVenn().s, VI = rjVenn({ items: [['nat', '1, 2, 3'], ['int', '0'], ['int', '−5'], ['rat', '0.5'], ['rat', '⅔'], ['irr', '√2'], ['irr', 'π']] });
+    return [
+      h6dB('แผนภาพระบบจำนวนจริง', [[`<g data-grp="1">${V}</g>`, '<b>จำนวนจริง</b> แบ่งเป็น 2 กลุ่มที่ไม่ซ้อนกัน: ตรรกยะ กับ อตรรกยะ'], [`<rect x="${RJ_SET.int[0]}" y="${RJ_SET.int[1]}" width="${RJ_SET.int[2]}" height="${RJ_SET.int[3]}" rx="14" fill="none" stroke="${H6C.g}" stroke-width="4"/>`, 'จำนวนเต็มอยู่<b>ใน</b>จำนวนตรรกยะ'],
+        [`<rect x="${RJ_SET.nat[0]}" y="${RJ_SET.nat[1]}" width="${RJ_SET.nat[2]}" height="${RJ_SET.nat[3]}" rx="14" fill="none" stroke="${H6C.o}" stroke-width="4"/>`, 'จำนวนนับอยู่ในจำนวนเต็ม'], [VI.s.replace(/<rect[^>]*>/g, '').replace(/<text[^>]*class="pg-lb"[^>]*>[^<]*<\/text>/g, ''), 'ตัวอย่างจำนวนในแต่ละกลุ่ม']], 'ตรรกยะ + อตรรกยะ = จำนวนจริง', { W: 430, H: 262 }),
+      h6dOld('จัดกลุ่มจำนวน', el => el.append(rjdPick('แต่ละจำนวนอยู่กลุ่มที่เล็กที่สุดกลุ่มใด', [['8', 0], ['−3', 1], [rjF(4, 9), 2], ['√7', 3]], ['จำนวนนับ', 'จำนวนเต็ม', 'ตรรกยะ', 'อตรรกยะ'],
+        i => ['8 เป็นจำนวนนับ', '−3 เป็นจำนวนเต็ม (ไม่ใช่จำนวนนับ)', '4/9 เป็นเศษส่วน ไม่ใช่จำนวนเต็ม', '√7 ไม่รู้จบแบบไม่ซ้ำ'][i]))),
+      pgdShow('จำนวนนี้เป็นประเภทใดบ้าง', { W: 430, H: 262, fig: V, q: '−6 เป็นจำนวนประเภทใดบ้าง',
+        steps: [{ w: '−6 ไม่ใช่จำนวนนับ', n: 'ติดลบ' }, { ink: `<rect x="${RJ_SET.int[0]}" y="${RJ_SET.int[1]}" width="${RJ_SET.int[2]}" height="${RJ_SET.int[3]}" rx="14" fill="none" stroke="${H6C.p}" stroke-width="4"/>`, w: '−6 เป็นจำนวนเต็ม', n: '' }, { w: '−6 = −6/1 เป็นตรรกยะ', n: 'อยู่ในกล่องตรรกยะ' }, { w: 'เป็นจำนวนเต็ม ตรรกยะ และจำนวนจริง', n: '', ans: 1 }], fin: 'กล่องในอยู่ในกล่องนอกเสมอ', say: 'ลบหก เป็นจำนวนเต็ม ตรรกยะ และจำนวนจริง' }),
+      pgdTry(L, 'ระบบจำนวนจริง')]; },
+
+  8205: L => [
+    h6dB('ยกกำลังสอง กับ รากที่สอง', [[rjdT(210, 40, '7² = 49 และ (−7)² = 49', H6C.b, 'r4d-big'), 'ทั้ง 7 และ −7 ยกกำลังสองได้ 49'], [rjdT(210, 88, 'รากที่สองของ 49 คือ 7 และ −7', H6C.p), '<b>รากที่สองของ a</b> คือจำนวนที่ยกกำลังสองแล้วได้ a — มี 2 ค่า (บวกและลบ)'],
+      [rjdT(210, 136, '√49 = 7 เท่านั้น', H6C.g, 'r4d-big'), 'สัญลักษณ์ <b>√</b> (กรณฑ์) หมายถึงรากที่สองที่<b>ไม่เป็นลบ</b> เท่านั้น'], [rjdT(210, 180, '−√49 = −7', H6C.ink), 'ถ้าต้องการรากที่เป็นลบ เขียน −√49'],
+      [rjdT(210, 220, 'จำนวนลบไม่มีรากที่สองที่เป็นจำนวนจริง', H6C.bad, 'r4d-sm'), 'เพราะจำนวนจริงยกกำลังสองแล้วไม่เป็นลบ']], 'รากที่สองของ 49 = ±7 · √49 = 7', { W: 420, H: 236 }),
+    h6dOld('ลากด้าน ดูพื้นที่', el => el.append(rjdSquareSim())),
+    h6dOld('แตะเลือก ±7 หรือ 7', el => el.append(rjdPick('แต่ละคำถามได้คำตอบใด', [['รากที่สองของ 49', 0], ['√49', 1], ['x² = 49', 0], ['−√49', 2]], ['7 และ −7', '7', '−7'], i => ['รากที่สองมีทั้งบวกและลบ', '√ ให้ค่าที่ไม่เป็นลบ', 'x ยกกำลังสองได้ 49 ได้ทั้ง 7 และ −7', 'ใส่ลบหน้า √ ได้ −7'][i]))),
+    f6dEq('ระวังวงเล็บ', [{ e: '(−6)² กับ −6²' }, { e: '(−6)² = (−6) × (−6) = *36', w: 'ยกกำลังทั้งวงเล็บ', n: '' }, { e: '−6² = −(6 × 6) = −36', w: 'ยกกำลังเฉพาะ 6', n: '', ans: 1 }], { q: 'หาค่า (−6)² และ −6²', fin: 'วงเล็บสำคัญมาก', say: 'วงเล็บสำคัญมาก' }),
+    pgdTry(L, 'รากที่สอง')],
+
+  8206: L => { const sq = Array.from({ length: 20 }, (_, i) => i + 1), cell = (i, hl) => { const c = i % 5, r = Math.floor(i / 5), x = 12 + c * 82, y = 14 + r * 50; return `<rect x="${x}" y="${y}" width="76" height="42" rx="9" fill="${hl ? H6C.y : '#fff'}" stroke="#B7AED3" stroke-width="1.4"/>` + rjdT(x + 38, y + 28, `${i + 1}² = ${(i + 1) ** 2}`, H6C.ink, 'r4d-sm'); };
+    return [
+      h6dB('ตารางกำลังสอง 1² ถึง 20²', [[sq.slice(0, 10).map((_, i) => cell(i)).join(''), 'จำกำลังสองของ 1–10 ให้ได้'], [sq.slice(10).map((_, i) => cell(i + 10)).join(''), 'และ 11–20 ใช้หารากที่สองและประมาณค่า'], [[13, 15, 19].map(i => cell(i, 1)).join(''), 'เช่น √196 = 14 · √256 = 16 · √400 = 20']], 'กำลังสองสมบูรณ์ = กำลังสองของจำนวนเต็ม', { W: 424, H: 214 }),
+      h6dB('เศษส่วนและทศนิยม', [[rjdT(210, 44, '√(49/64) = √49 / √64 = 7/8', H6C.b, 'r4d-big'), 'เศษส่วน: หารากที่สองของตัวเศษและตัวส่วนแยกกัน'], [rjdT(210, 100, '√0.09 = 0.3 เพราะ 0.3² = 0.09', H6C.g, 'r4d-big'), 'ทศนิยม: ตำแหน่งทศนิยมของรากเป็นครึ่งหนึ่ง'],
+        [rjdT(210, 156, '√(2⁴ × 3²) = 2² × 3 = 12', H6C.p, 'r4d-big'), 'เลขยกกำลัง: ลดเลขชี้กำลังลงครึ่งหนึ่ง']], 'แยกตัวเศษ ตัวส่วน · ทศนิยมครึ่งตำแหน่ง', { W: 420, H: 180 }),
+      h6dOld('แตะเลือก ใช่หรือไม่ใช่กำลังสองสมบูรณ์', el => el.append(rjdPick('จำนวนใดเป็นจำนวนกำลังสองสมบูรณ์', [['144', 0], ['150', 1], ['361', 0], ['0.25', 2]], ['ใช่ (จำนวนเต็ม)', 'ไม่ใช่', 'กำลังสองของทศนิยม'], i => ['12² = 144', '12² = 144 และ 13² = 169 ไม่มี 150', '19² = 361', '0.5² = 0.25'][i]))),
+      f6dEq('หารากที่สองโดยแยกตัวประกอบ', [{ e: '√676' }, { e: '676 = 2 × 2 × 13 × 13', w: 'แยกตัวประกอบ', n: '' }, { e: '676 = (2 × 13)²', w: 'จับคู่', n: '' }, { e: '√676 = *26', w: 'หยิบมาคู่ละตัว', n: '', ans: 1 }], { q: 'หา √676', fin: 'จับตัวประกอบเป็นคู่ หยิบมาคู่ละตัว', say: 'จับตัวประกอบเป็นคู่ หยิบมาคู่ละตัว' }),
+      pgdTry(L, 'รากที่สองของกำลังสองสมบูรณ์')]; },
+
+  8207: L => { const nl = rjNL(0, 8, [], {}), X = nl.X;
+    return [
+      h6dB('√20 อยู่ตรงไหน', [[rjdIn(nl.svg), 'หา √20 บนเส้นจำนวน'], [rjdT(220, 24, '4² = 16 < 20 < 25 = 5²', H6C.b), '20 อยู่ระหว่างกำลังสองสมบูรณ์ 16 กับ 25'], [`<path d="M${X(4)} ${nl.y - 16} H${X(5)}" stroke="${H6C.g}" stroke-width="6" opacity=".7"/>`, '√20 จึงอยู่ระหว่าง <b>4 กับ 5</b>'],
+        [`<circle cx="${X(Math.sqrt(20))}" cy="${nl.y}" r="8" fill="${H6C.p}"/>` + rjdT(X(Math.sqrt(20)), nl.y - 22, '√20 ≈ 4.5', H6C.p), '20 ใกล้ 16 (ห่าง 4) มากกว่า 25 (ห่าง 5) จึงอยู่ค่อนไปทาง 4: √20 ≈ 4.47']], 'หากำลังสองสมบูรณ์สองตัวที่ล้อมไว้', { W: 440, H: 120 }),
+      h6dOld('ลากจุดไปที่ √20', el => el.append(rjdNLDrag(20, 2, 8))),
+      pgdShow('ประมาณค่าทศนิยม 1 ตำแหน่ง', { W: 400, H: 110, fig: rjdT(200, 50, '√7 ≈ ?', H6C.ink, 'r4d-big'), q: 'หาค่าประมาณของ √7 เป็นทศนิยม 1 ตำแหน่ง',
+        steps: [{ w: '2² = 4 < 7 < 9 = 3²', n: 'อยู่ระหว่าง 2 กับ 3' }, { w: '2.6² = 6.76 · 2.7² = 7.29', n: 'ลองทศนิยม' }, { w: '7 − 6.76 = 0.24 · 7.29 − 7 = 0.29', n: 'ใกล้ 2.6 มากกว่า' }, { w: '√7 ≈ 2.6', n: '', ans: 1 }], fin: 'ตอบ √7 ≈ 2.6', say: 'รากที่สองของเจ็ด ประมาณสองจุดหก' }),
+      pgdTry(L, 'ประมาณค่ารากที่สอง')]; },
+
+  8208: L => [
+    h6dB('เทียบด้วยการยกกำลังสอง', [[rjdT(210, 40, '3√5 กับ 5√3 จำนวนใดมากกว่า', H6C.ink), 'เทียบตรง ๆ ยาก'], [rjdT(210, 88, '(3√5)² = 9 × 5 = 45', H6C.b, 'r4d-big'), 'ยกกำลังสองทั้งสองจำนวน (เป็นบวกทั้งคู่)'], [rjdT(210, 132, '(5√3)² = 25 × 3 = 75', H6C.g, 'r4d-big'), ''],
+      [rjdT(210, 180, '45 < 75 → 3√5 < 5√3', H6C.p, 'r4d-big'), 'กำลังสองมากกว่า จำนวนนั้นก็มากกว่า (เมื่อเป็นบวก)']], 'จำนวนบวก: กำลังสองมากกว่า ก็มากกว่า', { W: 420, H: 200 }),
+    h6dOld('แตะเรียงจากน้อยไปมาก', el => el.append(rjdOrder('แตะจำนวนจาก<b>น้อยไปมาก</b>', [['√10', Math.sqrt(10)], ['3', 3], ['π', Math.PI], ['2√2', Math.sqrt(8)], ['3.2', 3.2]]))),
+    pgdShow('นับจำนวนเต็มระหว่างกรณฑ์', { W: 400, H: 110, fig: rjdT(200, 50, 'ระหว่าง √8 กับ √50', H6C.ink, 'r4d-big'), q: 'มีจำนวนเต็มที่อยู่ระหว่าง √8 กับ √50 กี่จำนวน',
+      steps: [{ w: '2² = 4 < 8 < 9 = 3² → √8 ≈ 2.8', n: '' }, { w: '7² = 49 < 50 < 64 → √50 ≈ 7.1', n: '' }, { w: 'จำนวนเต็ม 3, 4, 5, 6, 7', n: '' }, { w: 'มี 5 จำนวน', n: '', ans: 1 }], fin: 'ตอบ 5 จำนวน', say: 'มีจำนวนเต็ม 5 จำนวน' }),
+    pgdTry(L, 'เปรียบเทียบกรณฑ์')],
+
+  8209: L => [
+    h6dB('คูณและหารกรณฑ์', [[rjdT(210, 44, '√a × √b = √(a × b)', H6C.b, 'r4d-big'), 'คูณกรณฑ์: คูณจำนวนข้างในเข้าด้วยกัน (a, b ไม่เป็นลบ)'], [rjdT(210, 90, '√3 × √12 = √36 = 6', H6C.ink), ''],
+      [rjdT(210, 140, '√a ÷ √b = √(a ÷ b)', H6C.g, 'r4d-big'), 'หารกรณฑ์: หารจำนวนข้างใน (b ≠ 0)'], [rjdT(210, 186, '√50 ÷ √2 = √25 = 5', H6C.ink), '']], 'คูณ/หาร ข้างในได้', { W: 420, H: 206 }),
+    q5dChip('แยก √72 ให้อยู่ในรูปอย่างง่าย', 'แตะเลือกวิธีแยก 72 แล้วดูผล (ลองให้ครบ 3 แบบ)', [[4, 18], [9, 8], [36, 2], [2, 36]], p => `${p[0]} × ${p[1]}`, p => { if (p == null) return { s: rjdT(200, 100, 'แตะการแยกตัวประกอบด้านล่าง', '#8E86B0'), H: 200 };
+      const sq = Number.isInteger(Math.sqrt(p[0])) ? p[0] : Number.isInteger(Math.sqrt(p[1])) ? p[1] : 0, other = sq === p[0] ? p[1] : p[0], k = Math.sqrt(sq), done = rjSimp(other).k === 1;
+      return { s: rjdT(200, 50, `√72 = √(${p[0]} × ${p[1]})`, H6C.ink, 'r4d-big') + rjdT(200, 100, `= ${k}√${other}`, done ? H6C.g : H6C.o, 'r4d-big') + rjdT(200, 152, done ? 'ข้างในไม่มีกำลังสองสมบูรณ์เหลือ → อย่างง่ายแล้ว' : `√${other} ยังแยกต่อได้ → ยังไม่ใช่รูปอย่างง่าย`, done ? H6C.g : H6C.p), H: 200,
+        note: done ? 'ใช้กำลังสองสมบูรณ์ที่<b>ใหญ่ที่สุด</b> (36) ได้ <b>6√2</b> ทันที' : `${k}√${other} ยังทำต่อได้ — ลองหากำลังสองสมบูรณ์ที่ใหญ่กว่า` }; }),
+    f6dEq('ทำกรณฑ์ให้อยู่ในรูปอย่างง่าย', [{ e: '√75' }, { e: '√75 = √(25 × 3)', w: '25 = กำลังสองสมบูรณ์ที่ใหญ่ที่สุด', n: '' }, { e: '= √25 × √3', w: '', n: '' }, { e: '= *5√3', w: '', n: '', ans: 1 }], { q: 'เขียน √75 ในรูปอย่างง่าย', fin: 'หากำลังสองสมบูรณ์ที่ใหญ่ที่สุดที่หารลงตัว', say: 'หากำลังสองสมบูรณ์ที่ใหญ่ที่สุดที่หารลงตัว' }),
+    f6dEq('คูณกรณฑ์ที่มีตัวเลขข้างหน้า', [{ e: '2√3 × 5√6' }, { e: '= (2 × 5) × √(3 × 6)', w: 'ข้างนอกคูณข้างนอก ข้างในคูณข้างใน', n: '' }, { e: '= 10√18', w: '', n: '' }, { e: '= 10 × 3√2 = *30√2', w: '√18 = 3√2', n: '', ans: 1 }], { q: 'หาค่า 2√3 × 5√6', fin: 'ทำให้อยู่ในรูปอย่างง่ายเสมอ', say: 'ทำให้อยู่ในรูปอย่างง่ายเสมอ' }),
+    pgdTry(L, 'กรณฑ์อย่างง่าย')],
+
+  8210: L => [
+    h6dB('บวกลบกรณฑ์', [[rjdT(210, 44, '2√3 + 5√3 = 7√3', H6C.b, 'r4d-big'), 'บวกลบได้เมื่อจำนวนในกรณฑ์<b>เหมือนกัน</b> — คล้าย 2x + 5x = 7x'], [rjdT(210, 92, '√2 + √3 ≠ √5', H6C.bad, 'r4d-big'), 'จำนวนในกรณฑ์ต่างกัน รวมกันไม่ได้'],
+      [rjdT(210, 140, '√12 + √27 = 2√3 + 3√3', H6C.ink), 'ถ้าดูเหมือนต่าง ลองทำให้อยู่ในรูปอย่างง่ายก่อน'], [rjdT(210, 184, '= 5√3', H6C.g, 'r4d-big'), 'กลายเป็นพจน์ที่คล้ายกัน รวมได้']], 'อย่างง่ายก่อน แล้วรวมพจน์ที่คล้ายกัน', { W: 420, H: 204 }),
+    h6dOld('แตะเลือก รวมได้หรือไม่', el => el.append(rjdPick('คู่ใดรวมกันเป็นพจน์เดียวได้', [['3√5 + 2√5', 0], ['√2 + √3', 1], ['√8 + √18', 0], ['√5 + √10', 1], ['4√7 − √7', 0], ['2√3 + 3√2', 1]], ['รวมได้', 'รวมไม่ได้'], i => ['= 5√5', 'จำนวนในกรณฑ์ต่างกัน', '2√2 + 3√2 = 5√2', '√10 ทำให้เป็น √5 ไม่ได้', '= 3√7', '√3 กับ √2 ต่างกัน'][i]))),
+    f6dEq('จัดรูปนิพจน์', [{ e: '√3(4 + √3) − 2√12' }, { e: '= 4√3 + 3 − 2√12', w: 'แจกแจง √3 × √3 = 3', n: '' }, { e: '= 4√3 + 3 − 4√3', w: '2√12 = 2 × 2√3', n: '' }, { e: '= *3', w: 'พจน์ √3 หักล้างกัน', n: '', ans: 1 }], { q: 'หาค่า √3(4 + √3) − 2√12', fin: 'แจกแจง → อย่างง่าย → รวม', say: 'แจกแจง ทำให้อย่างง่าย แล้วรวม' }),
+    pgdTry(L, 'โจทย์ผสมรากที่สอง', 5)],
+
+  8211: L => { const cube = s => s9solid([[0, 0, 0, s, s, s]], { labels: [[[0, 0, s], [s, 0, s], String(s), 'down']], col: '#9FD0F0', W: 260, H: 200, pad: 40 });
+    return [
+      h6dB('ยกกำลังสาม กับ รากที่สาม', [[rjdT(210, 40, '4³ = 4 × 4 × 4 = 64', H6C.b, 'r4d-big'), 'ยกกำลังสาม คือคูณตัวเอง 3 ตัว — ปริมาตรลูกบาศก์'], [rjdT(210, 86, 'รากที่สามของ 64 คือ 4', H6C.p), '<b>รากที่สามของ a</b> คือจำนวนที่ยกกำลังสามแล้วได้ a เขียนว่า ∛64'],
+        [rjdT(210, 132, '(−4)³ = −64 → ∛(−64) = −4', H6C.g, 'r4d-big'), 'จำนวนลบก็มีรากที่สาม (ลบคูณกัน 3 ตัวได้ลบ)'], [rjdT(210, 178, 'รากที่สามมีค่าเดียวเสมอ', H6C.p, 'r4d-big'), 'ต่างจากรากที่สอง: (−4)³ ไม่ได้ 64 จึงไม่มีรากที่สามของ 64 ที่เป็นลบ']], 'รากที่สาม: ค่าเดียว · ลบก็หาได้', { W: 420, H: 196 }),
+      q5dChip('ลูกบาศก์ยาวด้านละเท่าใด', 'แตะเลือกความยาวด้าน ดูปริมาตร (ลองให้ครบ 3 ค่า)', [1, 2, 3, 4, 5], s => `ด้าน ${s}`, s => s == null ? { s: rjdT(200, 100, 'แตะความยาวด้านด้านล่าง', '#8E86B0'), H: 210 } : { s: `<g transform="translate(0 4) scale(.8)">${rjdIn(cube(s))}</g>` + rjdT(300, 80, `${s}³ = ${s ** 3}`, H6C.b, 'r4d-big') + rjdT(300, 130, `∛${s ** 3} = ${s}`, H6C.p, 'r4d-big'), H: 210, note: `ปริมาตร ${s ** 3} → ด้าน ∛${s ** 3} = <b>${s}</b>` }),
+      h6dOld('แตะเลือก รากที่สอง หรือ รากที่สาม', el => el.append(rjdPick('แต่ละข้อความเป็นจริงกับรากแบบใด', [['มี 2 ค่า (บวกและลบ) เมื่อเป็นจำนวนบวก', 0], ['หาได้แม้จำนวนนั้นเป็นลบ', 1], ['ของ 27 คือ 3', 1], ['ของ 16 คือ 4 และ −4', 0]], ['รากที่สอง', 'รากที่สาม'], i => ['รากที่สองของ 9 คือ ±3', '∛(−8) = −2', '3³ = 27', '4² = (−4)² = 16'][i]))),
+      f6dEq('รากที่สามของจำนวนลบ', [{ e: '∛(−125)' }, { e: '5³ = 125', w: '', n: '' }, { e: '(−5)³ = −125', w: 'ลบ × ลบ × ลบ = ลบ', n: '' }, { e: '∛(−125) = *−5', w: '', n: '', ans: 1 }], { q: 'หาค่า ∛(−125)', fin: 'รากที่สามของจำนวนลบเป็นจำนวนลบ', say: 'รากที่สามของจำนวนลบเป็นจำนวนลบ' }),
+      pgdTry(L, 'รากที่สาม')]; },
+
+  8212: L => { const cell = (i, hl) => { const c = i % 5, r = Math.floor(i / 5), x = 10 + c * 82, y = 14 + r * 50; return `<rect x="${x}" y="${y}" width="78" height="42" rx="9" fill="${hl ? H6C.y : '#fff'}" stroke="#B7AED3" stroke-width="1.4"/>` + rjdT(x + 39, y + 28, `${i + 1}³ = ${((i + 1) ** 3).toLocaleString('en-US')}`, H6C.ink, 'r4d-sm'); };
+    return [
+      h6dB('ตารางกำลังสาม 1³ ถึง 10³', [[Array.from({ length: 10 }, (_, i) => cell(i)).join(''), 'จำกำลังสามของ 1–10 ช่วยหารากที่สาม'], [[5, 9].map(i => cell(i, 1)).join(''), 'เช่น ∛216 = 6 · ∛1,000 = 10']], 'กำลังสามสมบูรณ์ = กำลังสามของจำนวนเต็ม', { W: 424, H: 116 }),
+      h6dB('เศษส่วน ทศนิยม จำนวนลบ', [[rjdT(210, 44, '∛(8/27) = ∛8 / ∛27 = 2/3', H6C.b, 'r4d-big'), 'เศษส่วน: แยกตัวเศษ ตัวส่วน'], [rjdT(210, 96, '∛0.064 = 0.4 เพราะ 0.4³ = 0.064', H6C.g), 'ทศนิยม 3 ตำแหน่ง ได้รากทศนิยม 1 ตำแหน่ง'],
+        [rjdT(210, 146, '∛(−1,000) = −10', H6C.p, 'r4d-big'), 'จำนวนลบ ได้รากที่สามเป็นลบ']], 'แยกตัวเศษ ตัวส่วน · ทศนิยมหนึ่งในสาม', { W: 420, H: 170 }),
+      h6dOld('แตะเลือก ใช่หรือไม่ใช่กำลังสามสมบูรณ์', el => el.append(rjdPick('จำนวนใดเป็นจำนวนกำลังสามสมบูรณ์', [['343', 0], ['300', 1], ['512', 0], ['100', 1], ['−27', 0], ['64', 0]], ['ใช่', 'ไม่ใช่'], i => ['7³ = 343', '6³ = 216 และ 7³ = 343', '8³ = 512', '4³ = 64 และ 5³ = 125', '(−3)³ = −27', '4³ = 64'][i]))),
+      f6dEq('หารากที่สามโดยแยกตัวประกอบ', [{ e: '∛1,728' }, { e: '1,728 = 2⁶ × 3³', w: 'แยกตัวประกอบ', n: '' }, { e: '= (2² × 3)³', w: 'แบ่งเลขชี้กำลังด้วย 3', n: '' }, { e: '∛1,728 = *12', w: '', n: '', ans: 1 }], { q: 'หา ∛1,728', fin: 'จับตัวประกอบเป็นกลุ่มละ 3', say: 'จับตัวประกอบเป็นกลุ่มละสาม' }),
+      pgdTry(L, 'รากที่สามของกำลังสามสมบูรณ์')]; },
+
+  8213: L => { const nl = rjNL(0, 6, []), X = nl.X;
+    return [
+      h6dB('∛30 อยู่ตรงไหน', [[rjdIn(nl.svg), 'หา ∛30 บนเส้นจำนวน'], [rjdT(220, 24, '3³ = 27 < 30 < 64 = 4³', H6C.b), '30 อยู่ระหว่างกำลังสามสมบูรณ์ 27 กับ 64'], [`<path d="M${X(3)} ${nl.y - 16} H${X(4)}" stroke="${H6C.g}" stroke-width="6" opacity=".7"/>`, '∛30 จึงอยู่ระหว่าง <b>3 กับ 4</b>'],
+        [`<circle cx="${X(Math.cbrt(30))}" cy="${nl.y}" r="8" fill="${H6C.p}"/>` + rjdT(X(Math.cbrt(30)), nl.y - 22, '∛30 ≈ 3.1', H6C.p), '30 ใกล้ 27 มาก ∛30 จึงอยู่ใกล้ 3 (≈ 3.11)']], 'หากำลังสามสมบูรณ์สองตัวที่ล้อมไว้', { W: 440, H: 120 }),
+      h6dOld('ลากจุดไปที่ ∛50', el => el.append(rjdNLDrag(50, 3, 6))),
+      pgdShow('จำนวนเต็มที่น้อยกว่ารากที่สาม', { W: 400, H: 110, fig: rjdT(200, 50, '∛200', H6C.ink, 'r4d-big'), q: 'หาจำนวนเต็มที่มากที่สุดที่น้อยกว่า ∛200',
+        steps: [{ w: '5³ = 125 < 200', n: '' }, { w: '6³ = 216 > 200', n: '' }, { w: '∛200 อยู่ระหว่าง 5 กับ 6', n: '' }, { w: 'ตอบ 5', n: '', ans: 1 }], fin: 'ตอบ 5', say: 'ตอบ 5' }),
+      pgdTry(L, 'ประมาณค่ารากที่สาม')]; },
+
+  8214: L => [
+    h6dB('จากพื้นที่ หาความยาวด้าน', [[rjdIn(rjSqFig('ด้าน = ?', '81 ตร.ม.')), 'สี่เหลี่ยมจัตุรัสพื้นที่ 81 ตารางเมตร'], [rjdT(330, 70, 'ด้าน² = 81', H6C.ink, 'r4d-big'), 'พื้นที่ = ด้าน × ด้าน = ด้าน²'], [rjdT(330, 120, 'ด้าน = √81 = 9', H6C.g, 'r4d-big'), 'ความยาวเป็นบวก ใช้ √ (ไม่ใช้ −9)'],
+      [rjdT(330, 170, 'รั้ว = 4 × 9 = 36 ม.', H6C.p), 'ล้อมรั้วรอบ: ยาวรอบรูป = 4 × ด้าน']], 'ด้าน = √พื้นที่', { W: 440, H: 236 }),
+    h6dOld('ลากด้าน หาความยาวจากพื้นที่', el => el.append(rjdSquareSim())),
+    pgdShow('สี่เหลี่ยมผืนผ้า', { W: 400, H: 110, fig: rjdT(200, 50, 'ยาว = 2 × กว้าง · พื้นที่ 72', H6C.ink, 'r4d-big'), q: 'สี่เหลี่ยมผืนผ้าพื้นที่ 72 ตร.ซม. ยาวเป็น 2 เท่าของกว้าง กว้างเท่าใด',
+      steps: [{ w: 'กว้าง × (2 × กว้าง) = 72', n: '' }, { w: '2 × กว้าง² = 72 → กว้าง² = 36', n: '' }, { w: 'กว้าง = √36 = 6 ซม.', n: 'ยาว 12 ซม.', ans: 1 }], fin: 'ตอบ 6 เซนติเมตร', say: 'กว้าง 6 เซนติเมตร' }),
+    pgdTry(L, 'ประยุกต์รากที่สอง')],
+
+  8215: L => { const cube = s9solid([[0, 0, 0, 4, 4, 4]], { labels: [[[0, 0, 4], [4, 0, 4], '? ซม.', 'down']], col: '#9FD0F0', W: 260, H: 220, pad: 44 });
+    return [
+      h6dB('จากปริมาตร หาความยาวด้าน', [[rjdIn(cube), 'ลูกบาศก์ปริมาตร 125 ลูกบาศก์เซนติเมตร'], [rjdT(340, 70, 'ด้าน³ = 125', H6C.ink, 'r4d-big'), 'ปริมาตร = ด้าน × ด้าน × ด้าน = ด้าน³'], [rjdT(340, 120, 'ด้าน = ∛125 = 5', H6C.g, 'r4d-big'), 'ใช้รากที่สาม'],
+        [rjdT(340, 170, 'ปริมาตร × 8 → ด้าน × 2', H6C.p, 'r4d-sm'), 'ถ้าปริมาตรเพิ่ม 8 เท่า ด้านเพิ่ม ∛8 = 2 เท่า']], 'ด้าน = ∛ปริมาตร', { W: 440, H: 220 }),
+      q5dChip('ปริมาตรกับด้าน', 'แตะเลือกปริมาตร ดูความยาวด้าน (ลองให้ครบ 3 ค่า)', [8, 27, 64, 125, 1000], v => `${v.toLocaleString('en-US')}`, v => v == null ? { s: rjdT(200, 100, 'แตะปริมาตรด้านล่าง', '#8E86B0'), H: 200 } : { s: rjdT(200, 70, `ปริมาตร ${v.toLocaleString('en-US')} ลบ.ซม.`, H6C.ink, 'r4d-big') + rjdT(200, 126, `ด้าน = ∛${v.toLocaleString('en-US')} = ${Math.round(Math.cbrt(v))} ซม.`, H6C.g, 'r4d-big'), H: 200, note: `${Math.round(Math.cbrt(v))}³ = ${v.toLocaleString('en-US')}` }),
+      pgdShow('จากพื้นที่ผิว หาปริมาตร', { W: 260, H: 220, fig: rjdIn(cube), q: 'ลูกบาศก์มีพื้นที่ผิวทั้งหมด 150 ตร.ซม. มีปริมาตรเท่าใด',
+        steps: [{ w: 'พื้นที่ 1 หน้า = 150 ÷ 6 = 25', n: 'ลูกบาศก์มี 6 หน้า' }, { w: 'ด้าน = √25 = 5 ซม.', n: 'ใช้รากที่สอง' }, { w: 'ปริมาตร = 5³ = 125 ลบ.ซม.', n: '', ans: 1 }], fin: 'ใช้ทั้งรากที่สองและยกกำลังสาม', say: 'ปริมาตร 125 ลูกบาศก์เซนติเมตร' }),
+      pgdTry(L, 'ประยุกต์รากที่สาม')]; },
+
+  8216: L => [
+    h6dB('เลือกเครื่องมือให้ถูก', [[`<rect x="12" y="12" width="196" height="96" rx="14" fill="${PGC.sa}"/>` + rjdT(110, 46, 'รู้พื้นที่ → หาด้าน', H6C.b) + rjdT(110, 84, 'ใช้ √', H6C.b, 'r4d-big'), 'พื้นที่ = ด้าน² จึงใช้รากที่สอง'], [`<rect x="222" y="12" width="196" height="96" rx="14" fill="${PGC.sc}"/>` + rjdT(320, 46, 'รู้ปริมาตร → หาด้าน', H6C.p) + rjdT(320, 84, 'ใช้ ∛', H6C.p, 'r4d-big'), 'ปริมาตร = ด้าน³ จึงใช้รากที่สาม'],
+      [`<rect x="12" y="122" width="406" height="92" rx="14" fill="${PGC.sb}"/>` + rjdT(215, 156, 'จำแนก: ทศนิยมรู้จบ/ซ้ำ = ตรรกยะ · ไม่ซ้ำ = อตรรกยะ', H6C.g, 'r4d-sm') + rjdT(215, 190, 'กรณฑ์: ทำให้อย่างง่ายก่อนเสมอ', H6C.g, 'r4d-sm'), 'และอย่าลืม: รากที่สองของ a มี ± แต่ √a ไม่เป็นลบ']], 'ดูว่าโจทย์ให้อะไร ถามอะไร', { W: 430, H: 226 }),
+    h6dOld('แตะเลือกเครื่องมือ', el => el.append(rjdPick('แต่ละโจทย์ต้องใช้อะไร', [['สี่เหลี่ยมจัตุรัสพื้นที่ 144 ตร.ซม. ด้านยาวเท่าใด', 0], ['ลูกบาศก์ปริมาตร 343 ลบ.ซม. ด้านยาวเท่าใด', 1], ['x³ = −64 หาค่า x', 1], ['x² = 0.36 หาค่า x', 0]], ['รากที่สอง', 'รากที่สาม'], i => ['ด้าน = √144 = 12', 'ด้าน = ∛343 = 7', 'x = ∛(−64) = −4', 'x = ±0.6'][i]))),
+    pgdShow('โจทย์ผสม', { W: 400, H: 110, fig: rjdT(200, 50, '√48 − ∛(−27) + √(1/4)', H6C.ink, 'r4d-big'), q: 'หาค่า √48 − ∛(−27) + √(1/4)',
+      steps: [{ w: '√48 = 4√3', n: 'อย่างง่าย' }, { w: '∛(−27) = −3', n: 'รากที่สามของลบ' }, { w: '√(1/4) = 1/2', n: '' }, { w: '= 4√3 + 3 + 1/2', n: 'ลบลบเป็นบวก' }, { w: '= 4√3 + 3.5', n: '', ans: 1 }], fin: 'ทำทีละพจน์ แล้วรวม', say: 'สี่รากที่สองของสาม บวกสามจุดห้า' }),
+    pgdTry(L, 'พิชิตจำนวนจริง', 5)]
+};
+LESSONS_M2C2.forEach(L => { const f = RJD_TEACH[L.id]; if (!f || L.boss) return; L.teach = f(L).filter(Boolean); L.__pracDone = 1; L.learned = true; });
 
 /* =========================================================
    v322 (ผู้ใช้ขอ): รูปบนกระดาน / ดินสอ / ชิป (svg.r4d-svg) ดูเป็น 3 มิติ — prefix dp3
