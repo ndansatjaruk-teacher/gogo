@@ -2977,6 +2977,9 @@ const CITIES = [
   /* v332 (ผู้ใช้ขอ): ม.2 บทที่ 1 ทฤษฎีบทพีทาโกรัส — 12 ด่าน 8101–8112 + บอส 8119 (m2p.js เกม/บอส · m2pd.js หน้าสอน) */
   { id: 103, grade: 8, name: 'เมืองนักสืบพีทาโกรัส', chapter: 'บทที่ 1 ทฤษฎีบทพีทาโกรัส', lessons: LESSONS_M2C1,
     theme: { detect: true, hills: ['#DDEAF6', '#CFE0F0', '#F2E6DA'], far: '#EBF2FA', edge: ['dtboard', 'dtoffice', 'dtlamp', 'dthouse'], small: ['dtprints', 'dtmagnify', 'dtbook', 'dtbench', 'dtbox', 'dthydrant'] } },
+  /* v334 (ผู้ใช้ขอ): ม.2 บทที่ 2 ความรู้เบื้องต้นเกี่ยวกับจำนวนจริง — 16 ด่าน 8201–8216 + บอส 8219 (m2r.js เกม/บอส · m2rd.js หน้าสอน) */
+  { id: 104, grade: 8, name: 'เมืองนักสืบจำนวนจริง', chapter: 'บทที่ 2 ความรู้เบื้องต้นเกี่ยวกับจำนวนจริง', lessons: LESSONS_M2C2,
+    theme: { detect: true, hills: ['#DFF0E6', '#D0E8DA', '#F2E6DA'], far: '#EDF6F0', edge: ['dthouse', 'dtboard', 'dtoffice', 'dtlamp'], small: ['dtbook', 'dtprints', 'dtmagnify', 'dtbox', 'dthydrant', 'dtbench'] } },
   /* v248 (ผู้ใช้ขอ): ม.2 บทที่ 5 สมบัติของเลขยกกำลัง — 18 ด่าน 8501–8518 + บอส 8519 (ความยากเท่าแบบฝึกหัดที่ผู้ใช้ส่งมา) */
   { id: 98, grade: 8, name: 'เมืองนักสืบเลขยกกำลัง', chapter: 'บทที่ 5 สมบัติของเลขยกกำลัง', lessons: LESSONS_M2C5,
     theme: { detect: true, hills: ['#DDE4F6', '#D1DAF0', '#EFE6DA'], far: '#ECF0FA', edge: ['dtoffice', 'dtlamp', 'dthouse', 'dtboard'], small: ['dtbook', 'dtmagnify', 'dtbox', 'dtprints', 'dtbench', 'dthydrant'] } },

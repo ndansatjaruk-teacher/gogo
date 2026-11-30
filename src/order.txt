@@ -120,6 +120,7 @@ grades/m1/m1id.js
 grades/m1/m1t.js
 grades/m1/m1td.js
 grades/m2/m2p.js
+grades/m2/m2r.js
 app/lessons.js
 app/seeboard.js
 app/learn.js
@@ -177,5 +178,6 @@ grades/p1/p1cd.js
 grades/p1/p1wd.js
 grades/p1/p1od.js
 grades/m2/m2pd.js
+grades/m2/m2rd.js
 app/depth3d.js
 app/app.js

@@ -4995,3 +4995,14 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .t6-board.s9-solidv{width:min(500px,52cqw)}
 .s9s .pzs-l > .colstack:has(.s9-solidv){width:100%;align-items:center}
 .s9s .pzs-l .t6-board.s9-solidv{width:100%;max-width:560px}
+.pgq .tg-fig .s9-solid{width:min(440px,44cqw);max-height:min(52cqh,330px)}
+/* v334 ม.2 บทที่ 2 จำนวนจริง (m2rd.js) */
+.rj-sort .pg-cb{flex-wrap:wrap}.rj-sort .pg-cb .btn{min-width:96px;font-size:17px}
+.rj-ct{text-align:center;font-size:clamp(18px,2.1cqw,22px)}
+.rj-ord{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.rj-tile{min-width:96px;min-height:58px;font-size:24px;font-weight:800}.rj-tile.on{opacity:.35}
+.rj-seq{display:flex;gap:10px;justify-content:center;min-height:52px;flex-wrap:wrap}
+.rj-chip{padding:8px 16px;border-radius:999px;background:#DDF6EC;color:#1B8862;font-weight:800;font-size:20px}.rj-chip small{font-size:13px;color:#5A6A8A;font-weight:700}
+.rj-sort.rj-c3{grid-template-columns:repeat(3,1fr)}
+.rj-sort .rj-ct{font-size:clamp(20px,2.4cqw,26px)}
+.rj-sort .pg-cb .btn{min-height:46px}
