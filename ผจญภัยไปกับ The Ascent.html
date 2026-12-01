@@ -5013,6 +5013,18 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .rj-sort.rj-c3{grid-template-columns:repeat(3,1fr)}
 .rj-sort .rj-ct{font-size:clamp(20px,2.4cqw,26px)}
 .rj-sort .pg-cb .btn{min-height:46px}
+
+/* v335 ม.2 บทที่ 3 ปริซึมและทรงกระบอก (m2c.js / m2cd.js) */
+.cy-lb{font-size:21px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.pgq .tg-fig .cy-fig{width:min(480px,48cqw);max-height:min(56cqh,370px)}
+.pgq .colstack > .tg-fig .cy-fig{width:min(520px,58cqw);max-height:min(50cqh,340px)}
+.xfig .cy-fig{max-height:210px}
+.cy-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cy-tabs .cy-tab{min-height:44px;padding:6px 14px;font-size:16px;border-radius:12px;background:#fff;border:2px solid #E4DDF6}
+.cy-tabs .cy-tab.on{background:#FFE7A8;border-color:#F0B53C}
+.cy-net svg{touch-action:none}
+.cy-net{width:min(520px,62cqw)}
+.tg-board .tg-scene.cy-netsv{width:auto;height:min(330px,42vh);max-height:none;max-width:64cqw;overflow:hidden}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -15611,9 +15623,10 @@ function s9solid(boxes, o = {}) {
   const k = Math.min((W - 2 * pad) / bw, (H - 2 * pad) / bh), ox = W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * k, oy = H / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * k;
   const pr = p => { const q = P2(p); return [ox + q[0] * k, oy + q[1] * k]; }, f2 = p => `${s9r1(p[0])} ${s9r1(p[1])}`;
   let g = '';
-  faces.forEach(f => { const c = s9shade(o.split ? (boxes[f.bi][6] || [S9C.a, S9C.b, S9C.c, S9C.d][f.bi % 4]) : col, SH[f.ax]), Q = f.quad.map(pr); g += `<path d="M${Q.map(f2).join(' L')} Z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`;
+  const tint = o.split && o.split !== 'grid'; /* v335: o.split 'grid' = สีเดียว เส้นบางทึบตรงรอยต่อ (ลูกบาศก์หน่วยในกล่อง) */
+  faces.forEach(f => { const c = s9shade(tint ? (boxes[f.bi][6] || [S9C.a, S9C.b, S9C.c, S9C.d][f.bi % 4]) : col, SH[f.ax]), Q = f.quad.map(pr); g += `<path d="M${Q.map(f2).join(' L')} Z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`;
     f.sides.forEach(([a, b]) => { g += `<path d="M${f2(pr(a))} L${f2(pr(b))}" stroke="#2B2550" stroke-width="2.4" stroke-linecap="round"/>`; });
-    f.seams.forEach(([a, b]) => { g += `<path d="M${f2(pr(a))} L${f2(pr(b))}" stroke="#2B2550" stroke-width="1.8" stroke-dasharray="6 5"/>`; }); });
+    f.seams.forEach(([a, b]) => { g += o.split === 'grid' ? `<path d="M${f2(pr(a))} L${f2(pr(b))}" stroke="#2B2550" stroke-width="1.1" opacity=".55"/>` : `<path d="M${f2(pr(a))} L${f2(pr(b))}" stroke="#2B2550" stroke-width="1.8" stroke-dasharray="6 5"/>`; }); });
   const cen = [W / 2, H / 2];
   (o.labels || []).forEach(([a, b, t, side]) => { const A = pr(a), B = pr(b), M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], ex = B[0] - A[0], ey = B[1] - A[1], el = Math.hypot(ex, ey) || 1; let nx = -ey / el, ny = ex / el;
     if ((M[0] - cen[0]) * nx + (M[1] - cen[1]) * ny < 0) { nx = -nx; ny = -ny; } const SD = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[side]; if (SD) { nx = SD[0]; ny = SD[1]; }
@@ -42331,6 +42344,372 @@ LESSONS_M2C2.push({ id: 8219, boss: true, place: 'รังจอมโจรก
   exam: EXAM_M2C2, pass: 16, bossName: 'จอมโจรกรณฑ์', bossPal: 'mint', emblem: '√', bossKind: 'owlthief',
   winLine: 'จับจอมโจรกรณฑ์ได้แล้ว! แยกจำนวนจริงและหารากได้คล่องเหมือนนักสืบตัวจริง', loseLine: 'จอมโจรกรณฑ์ยังหนีไปได้ ลองทวนรากที่สองกับรากที่สามอีกนิดแล้วมาไล่จับใหม่นะ!' });
 
+/* =========================================================
+   ม.2 บทที่ 3 ปริซึมและทรงกระบอก — ด่าน 8301–8316 + บอส 8319 (v335 · ผู้ใช้ขอ) · prefix cy · เมือง 105 (โลกเมืองนักสืบ ม.2)
+   ตามแผน 16 ด่านของผู้ใช้: รูปทรงสามมิติ (1–3) · พื้นที่ผิวปริซึม (4–8) · ปริมาตรปริซึม (9–11) · ทรงกระบอก (12–15) · พิชิต (16)
+   ผู้ใช้ขอ: แยกพื้นที่ผิวกับปริมาตรก่อน แล้วค่อยผสมในด่านสุดท้าย · ให้เห็นที่มาของสูตรจากรูปคลี่ ลูกบาศก์หน่วย และการคลี่ทรงกระบอก
+   ไฟล์นี้: รูปปริซึมมีป้าย (cyPrism) ทรงกระบอก (cyCyl) รูปคลี่ (cyNet) ลูกบาศก์หน่วย (cyCubes) ชนิดข้อ เกม และบอส · หน้าสอนอยู่ใน m2cd.js
+   π ใช้ 22/7 (รัศมีเป็นพหุคูณของ 7) · โจทย์แต่งใหม่ทั้งหมด
+   ========================================================= */
+const cyR = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const cyP = a => a[Math.floor(Math.random() * a.length)];
+const cyN = x => (Math.round(x * 1000) / 1000).toLocaleString('en-US', { maximumFractionDigits: 3 });
+const cyT = (x, y, t, col = '#2B2550', cls = 'cy-lb', anc = 'middle') => `<text x="${s9r1(x)}" y="${s9r1(y)}" text-anchor="${anc}" class="${cls}" style="fill:${col}">${t}</text>`;
+const CYC = { front: '#FFD6A5', side: '#F6C27F', top: '#FBE3BF', base: '#E5487A', lat: '#1B8862', cyl: '#9FD0F0', ink: '#2B2550' };
+
+/* ---------- a prism lying on a side face: base polygon (front face, [x, y] counter-clockwise) pushed back by L (oblique view, depth goes up-right)
+   o = { W H pad ang kd · lab [{ e: [i, j], t } front edge · { r: i, t } depth edge at vertex i · { b: [i, j], t } back edge] · hl: 'base' | 'side' · hidden (dashed hidden edges) · col } ---------- */
+function cyPrism(base, L, o = {}) {
+  const W = o.W || 400, H = o.H || 270, th = (o.ang ?? 30) * Math.PI / 180, kd = o.kd ?? .8, pad = o.pad ?? 56, n = base.length, dir = [Math.cos(th), Math.sin(th)];
+  const P3 = (p, z) => [p[0] + z * kd * dir[0], p[1] + z * kd * dir[1]], F = base.map(p => P3(p, 0)), B = base.map(p => P3(p, L));
+  const all = [...F, ...B], xs = all.map(p => p[0]), ys = all.map(p => p[1]), x0 = Math.min(...xs), y1 = Math.max(...ys), w = Math.max(...xs) - x0 || 1, hh = y1 - Math.min(...ys) || 1;
+  const k = Math.min((W - 2 * pad) / w, (H - 2 * pad) / hh), ox = (W - w * k) / 2, oy = (H - hh * k) / 2, X = p => [ox + (p[0] - x0) * k, oy + (y1 - p[1]) * k], f = p => `${s9r1(X(p)[0])} ${s9r1(X(p)[1])}`;
+  const area = base.reduce((s, p, i) => { const q = base[(i + 1) % n]; return s + p[0] * q[1] - q[0] * p[1]; }, 0), sg = area > 0 ? 1 : -1;
+  const vis = base.map((p, i) => { const q = base[(i + 1) % n], e = [q[0] - p[0], q[1] - p[1]], nrm = [e[1] * sg, -e[0] * sg]; return nrm[0] * dir[0] + nrm[1] * dir[1] > 1e-9; });
+  const side = o.col || CYC.side, fr = o.col ? s9shade(o.col, 1.08) : CYC.front;
+  let s = '';
+  base.forEach((p, i) => { if (!vis[i]) return; const j = (i + 1) % n, c = o.hl === 'side' ? '#BDEBD2' : side; s += `<path d="M${f(F[i])} L${f(F[j])} L${f(B[j])} L${f(B[i])} Z" fill="${c}" stroke="${CYC.ink}" stroke-width="2.4" stroke-linejoin="round"/>`; });
+  s += `<path d="M${F.map(f).join(' L')} Z" fill="${o.hl === 'base' ? '#FBC7D8' : fr}" stroke="${CYC.ink}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  if (o.hidden !== false) { base.forEach((p, i) => { const j = (i + 1) % n; if (!vis[i]) s += `<path d="M${f(B[i])} L${f(B[j])}" stroke="#7E78A0" stroke-width="1.6" stroke-dasharray="6 5"/>`; if (!vis[i] && !vis[(i - 1 + n) % n]) s += `<path d="M${f(F[i])} L${f(B[i])}" stroke="#7E78A0" stroke-width="1.6" stroke-dasharray="6 5"/>`; }); }
+  const C = all.map(X).reduce((a, p) => [a[0] + p[0] / all.length, a[1] + p[1] / all.length], [0, 0]);
+  const lab = (A, Bp, t, col = CYC.ink, side2) => { const a = X(A), b = X(Bp), M = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ex = b[0] - a[0], ey = b[1] - a[1], el = Math.hypot(ex, ey) || 1; let nx = -ey / el, ny = ex / el;
+    if ((M[0] - C[0]) * nx + (M[1] - C[1]) * ny < 0) { nx = -nx; ny = -ny; } const SD = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[side2]; if (SD) { nx = SD[0]; ny = SD[1]; }
+    const tw = String(t).length * 12, off = 10 + Math.abs(nx) * tw / 2 + Math.abs(ny) * 12; return cyT(M[0] + nx * off, M[1] + ny * off + 8, t, col); };
+  (o.lab || []).forEach(L2 => { if (L2.e) s += lab(F[L2.e[0]], F[L2.e[1]], L2.t, L2.col, L2.side); else if (L2.r != null) s += lab(F[L2.r], B[L2.r], L2.t, L2.col, L2.side); else if (L2.b) s += lab(B[L2.b[0]], B[L2.b[1]], L2.t, L2.col, L2.side);
+    else if (L2.in) { const c = F.map(X).reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]); s += cyT(c[0], c[1] + 7, L2.t, L2.col || CYC.ink); } });
+  if (o.ra != null) { const i = o.ra, p = F[i], a = F[(i + 1) % n], b = F[(i - 1 + n) % n], u = q => { const d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d); return [d[0] / l, d[1] / l]; }, ua = u(a), ub = u(b), q = 14 / k;
+    s += `<path d="M${f([p[0] + ua[0] * q, p[1] + ua[1] * q])} L${f([p[0] + (ua[0] + ub[0]) * q, p[1] + (ua[1] + ub[1]) * q])} L${f([p[0] + ub[0] * q, p[1] + ub[1] * q])}" fill="none" stroke="${CYC.ink}" stroke-width="2"/>`; }
+  if (o.extra) s += o.extra({ X, F, B, k });
+  return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig" aria-hidden="true">${s}</svg>`;
+}
+/* base shapes (counter-clockwise, y up) */
+const cyRT = (a, b) => [[0, 0], [a, 0], [0, b]];
+const cyTri = (b, hh, apex = .5) => [[0, 0], [b, 0], [b * apex, hh]];
+const cyRect = (w, hh) => [[0, 0], [w, 0], [w, hh], [0, hh]];
+const cyTrap = (a, b, hh) => [[0, 0], [a, 0], [(a + b) / 2, hh], [(a - b) / 2, hh]];
+const cyRTrap = (a, b, hh) => [[0, 0], [a, 0], [b, hh], [0, hh]];
+const cyHex = s => Array.from({ length: 6 }, (_, i) => [s * Math.cos(i * Math.PI / 3), s * Math.sin(i * Math.PI / 3)]);
+const cyPent = s => { const r = s / (2 * Math.sin(Math.PI / 5)); return Array.from({ length: 5 }, (_, i) => [r * Math.cos(-Math.PI / 2 + Math.PI / 5 + i * 2 * Math.PI / 5), r * Math.sin(-Math.PI / 2 + Math.PI / 5 + i * 2 * Math.PI / 5)]); };
+
+/* ---------- an upright cylinder: o = { r: label, d: label (diameter across the top), h: label, W, H, col, hl: 'base' | 'side' } ---------- */
+function cyCyl(r, hgt, o = {}) {
+  const W = o.W || 360, H = o.H || 260, pad = o.pad ?? 40, e = .3, k = Math.min((W - 2 * pad - 96) / (2 * r), (H - 2 * pad) / (hgt + 2 * r * e)), R = r * k, ry = R * e, Hh = hgt * k, cx = W / 2 - 34, yT = (H - Hh) / 2, yB = yT + Hh;
+  const col = o.col || CYC.cyl, sideC = o.hl === 'side' ? '#BDEBD2' : col, topC = o.hl === 'base' ? '#FBC7D8' : s9shade(col, 1.12);
+  let s = `<path d="M${s9r1(cx - R)} ${s9r1(yT)} V${s9r1(yB)} A${s9r1(R)} ${s9r1(ry)} 0 0 0 ${s9r1(cx + R)} ${s9r1(yB)} V${s9r1(yT)} Z" fill="${sideC}" stroke="${CYC.ink}" stroke-width="2.4"/>`;
+  s += `<path d="M${s9r1(cx - R)} ${s9r1(yB)} A${s9r1(R)} ${s9r1(ry)} 0 0 1 ${s9r1(cx + R)} ${s9r1(yB)}" fill="none" stroke="#7E78A0" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+  s += `<ellipse cx="${s9r1(cx)}" cy="${s9r1(yT)}" rx="${s9r1(R)}" ry="${s9r1(ry)}" fill="${topC}" stroke="${CYC.ink}" stroke-width="2.4"/>`;
+  if (o.r) s += `<path d="M${s9r1(cx)} ${s9r1(yT)} H${s9r1(cx + R)}" stroke="${CYC.base}" stroke-width="2.6"/><circle cx="${s9r1(cx)}" cy="${s9r1(yT)}" r="3.5" fill="${CYC.ink}"/>` + cyT(cx + R / 2, yT - 8, o.r, CYC.base);
+  if (o.d) s += `<path d="M${s9r1(cx - R)} ${s9r1(yT)} H${s9r1(cx + R)}" stroke="${CYC.base}" stroke-width="2.6"/>` + cyT(cx, yT - ry - 10, o.d, CYC.base);
+  if (o.h) s += `<path d="M${s9r1(cx + R + 16)} ${s9r1(yT)} V${s9r1(yB)} M${s9r1(cx + R + 10)} ${s9r1(yT)} h12 M${s9r1(cx + R + 10)} ${s9r1(yB)} h12" stroke="${CYC.lat}" stroke-width="2"/>` + cyT(cx + R + 24, (yT + yB) / 2 + 6, o.h, CYC.lat, 'cy-lb', 'start');
+  if (o.extra) s += o.extra({ cx, yT, yB, R, ry });
+  return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig" aria-hidden="true">${s}</svg>`;
+}
+/* a box built from unit cubes l × w × h (thin lines between the cubes) */
+const cyCubes = (l, w, hh, o = {}) => { const B = []; for (let i = 0; i < l; i++) for (let j = 0; j < hh; j++) for (let k = 0; k < w; k++) B.push([i, j, k, 1, 1, 1]); return s9solid(B, { split: 'grid', col: o.col || '#9FD0F0', labels: o.labels, W: o.W || 400, H: o.H || 260, pad: o.pad ?? 50 }); };
+/* flat net of a prism with a polygon base given by its side lengths; strip of side rectangles (height hh) + the two bases on the first rectangle.
+   base = polygon points (for the two bases) · o.lab: { h, sides: [labels] } */
+function cyNet(base, hh, o = {}) {
+  const n = base.length, sides = base.map((p, i) => Math.hypot(base[(i + 1) % n][0] - p[0], base[(i + 1) % n][1] - p[1])), tot = sides.reduce((a, b) => a + b, 0);
+  const bxs = base.map(p => p[0]), bys = base.map(p => p[1]), bh = Math.max(...bys) - Math.min(...bys), W = o.W || 440, H = o.H || 280, pad = 30, k = Math.min((W - 2 * pad) / tot, (H - 2 * pad) / (hh + 2 * bh)), x0 = (W - tot * k) / 2, yS = (H - hh * k) / 2;
+  let s = '', x = x0;
+  sides.forEach((L, i) => { s += `<rect x="${s9r1(x)}" y="${s9r1(yS)}" width="${s9r1(L * k)}" height="${s9r1(hh * k)}" fill="${o.mono ? '#FFF3C4' : '#BDEBD2'}" stroke="${CYC.ink}" stroke-width="2" data-f="s${i}"/>`; if (o.lab && o.lab.sides && o.lab.sides[i]) s += cyT(x + L * k / 2, yS + hh * k - 12, o.lab.sides[i]); /* ใต้แถบมีฐานอยู่ ป้ายจึงอยู่ในแถบ */ x += L * k; });
+  /* the bases sit on the first side (edge base[0] → base[1]) above and (mirrored) below */
+  const a = base[0], b = base[1], ux = [(b[0] - a[0]) / sides[0], (b[1] - a[1]) / sides[0]], vx = [-ux[1], ux[0]], loc = p => [(p[0] - a[0]) * ux[0] + (p[1] - a[1]) * ux[1], (p[0] - a[0]) * vx[0] + (p[1] - a[1]) * vx[1]];
+  const top = base.map(p => { const q = loc(p); return [x0 + q[0] * k, yS - q[1] * k]; }), bot = base.map(p => { const q = loc(p); return [x0 + q[0] * k, yS + hh * k + q[1] * k]; });
+  s += `<path d="M${top.map(p => `${s9r1(p[0])} ${s9r1(p[1])}`).join(' L')} Z" fill="${o.mono ? '#FFF3C4' : '#FBC7D8'}" stroke="${CYC.ink}" stroke-width="2" data-f="b0"/><path d="M${bot.map(p => `${s9r1(p[0])} ${s9r1(p[1])}`).join(' L')} Z" fill="${o.mono ? '#FFF3C4' : '#FBC7D8'}" stroke="${CYC.ink}" stroke-width="2" data-f="b1"/>`;
+  if (o.lab && o.lab.h) s += cyT(x + 12, yS + hh * k / 2 + 6, o.lab.h, CYC.lat, 'cy-lb', 'start');
+  return { s, W, H, svg: `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig" aria-hidden="true">${s}</svg>` }; }
+/* a flat cylinder net: rectangle 2πr × h with two circles */
+const cyCylNet = (r, hh, o = {}) => { const W = o.W || 440, H = o.H || 280, C = 2 * Math.PI * r, k = Math.min((W - 60) / C, (H - 40) / (hh + 4 * r)), x0 = (W - C * k) / 2, y0 = (H - hh * k) / 2, R = r * k;
+  return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig" aria-hidden="true"><rect x="${s9r1(x0)}" y="${s9r1(y0)}" width="${s9r1(C * k)}" height="${s9r1(hh * k)}" fill="#BDEBD2" stroke="${CYC.ink}" stroke-width="2"/><circle cx="${s9r1(x0 + C * k / 2)}" cy="${s9r1(y0 - R)}" r="${s9r1(R)}" fill="#FBC7D8" stroke="${CYC.ink}" stroke-width="2"/><circle cx="${s9r1(x0 + C * k / 2)}" cy="${s9r1(y0 + hh * k + R)}" r="${s9r1(R)}" fill="#FBC7D8" stroke="${CYC.ink}" stroke-width="2"/>`
+  + (o.w ? cyT(x0 + C * k / 2, y0 + hh * k / 2 + 6, o.w, CYC.ink) : '') + (o.h ? cyT(x0 + C * k + 10, y0 + hh * k / 2 + 6, o.h, CYC.lat, 'cy-lb', 'start') : '') + (o.r ? `<path d="M${s9r1(x0 + C * k / 2)} ${s9r1(y0 - R)} h${s9r1(R)}" stroke="${CYC.base}" stroke-width="2.4"/>` + cyT(x0 + C * k / 2 + R + 10, y0 - R + 6, o.r, CYC.base, 'cy-lb', 'start') : '') + '</svg>'; };
+
+/* ---------- question types (same look as บทที่ 1–2: picture left, answer right) ---------- */
+const cySay = t => miSay(String(t).replace(/<[^>]+>/g, ' ').replace(/π/g, ' พาย ').replace(/²/g, ' กำลังสอง ').replace(/³/g, ' กำลังสาม ').replace(/(\d)\s*\/\s*(\d)/g, '$1 ส่วน $2'));
+const cyK = (q, kind, sig, diff, say) => { const m0 = q.mount; return Object.assign(q, { __sig: `cy${kind} ${sig}`, __kind: 'cy' + kind, __diff: diff, __tier: 0, say, mount(bd, ctx) { bd.classList.add('pgq', 'cyq'); return m0.call(this, bd, ctx); } }); };
+const cyQ = o => o.story ? Object.assign({}, o, { q: o.story + ' ' + o.q, story: undefined, sig: o.sig ?? o.q }) : o; /* โจทย์เรื่องรวมเป็นบรรทัดเดียว ตัวใหญ่ */
+const cyNum = (kind, o) => (o = cyQ(o), cyK(Q.tgNum({ story: o.story, q: o.q, fig: o.fig, a: o.a, unit: o.unit, hint: o.hint, sig: 'cy' + kind + (o.sig ?? o.q) }), kind, o.sig ?? o.q, o.diff ?? 5, cySay(o.q)));
+const cyOpt = (kind, o) => { o = cyQ(o); const opts = [...new Set(o.opts.map(String))].slice(0, o.max || 3), r = String(o.right), op = opts.includes(r) ? opts : [r, ...opts.slice(0, -1)];
+  return cyK(Q.tgOpt({ story: o.story, q: o.q, fig: o.fig, opts: op, right: r, hint: o.hint, sig: 'cy' + kind + (o.sig ?? o.q) }), kind, o.sig ?? o.q, o.diff ?? 5, cySay((o.story ? o.story + ' ' : '') + o.q)); };
+const cyTF = (text, ok, why, diff = 3) => cyK({ ...Q.hTF({ text, ok, why }) }, 'tf', text, diff, cySay(text + ' ถูกต้องหรือไม่'));
+const CY_PI = '(ใช้ π ≈ 22/7)';
+const cyU = () => cyP(['ซม.', 'ม.']), cyU2 = u => u === 'ม.' ? 'ตร.ม.' : 'ตร.ซม.', cyU3 = u => u === 'ม.' ? 'ลบ.ม.' : 'ลบ.ซม.';
+
+/* =========================================================
+   games ① … ⑯
+   ========================================================= */
+const CY_TH = { 3: 'สามเหลี่ยม', 4: 'สี่เหลี่ยม', 5: 'ห้าเหลี่ยม', 6: 'หกเหลี่ยม', 7: 'เจ็ดเหลี่ยม', 8: 'แปดเหลี่ยม' };
+/* ① รู้จักรูปทรงสามมิติ */
+const cyG1 = () => { const n = cyP([3, 5, 6]), m = cyP([3, 4, 5, 6, 8]), w = cyP(['faces', 'edges', 'verts']), cnt = { faces: m + 2, edges: 3 * m, verts: 2 * m }[w], wt = { faces: 'หน้า', edges: 'สัน', verts: 'จุดยอด' }[w];
+  const names = [['prism', n, `ปริซึม${CY_TH[n]}`], ['pyr', n, `พีระมิดฐาน${CY_TH[n]}`], ['cyl', 0, 'ทรงกระบอก'], ['cone', 0, 'กรวย']], pk = cyP(names), others = shuffle(names.filter(x => x !== pk)).slice(0, 2).map(x => x[2]);
+  return [
+    cyOpt('2d3d', { q: 'ข้อใดเป็นรูปเรขาคณิตสามมิติ', opts: ['กล่องนม', 'รูปสี่เหลี่ยมผืนผ้า', 'วงกลม'], right: 'กล่องนม', hint: 'รูปสามมิติมีความยาว ความกว้าง และความสูง', sig: '23', diff: 1 }),
+    cyOpt('name', { q: 'รูปเรขาคณิตสามมิตินี้ชื่ออะไร', fig: s9solFig(pk[0], pk[1], { yaw: .5 }), opts: [pk[2], ...others], right: pk[2], hint: 'ดูจำนวนฐาน และดูว่ามียอดแหลมหรือไม่', sig: pk[2], diff: 2 }),
+    cyNum('count', { q: `ปริซึม${CY_TH[m]}มี${wt}ทั้งหมดกี่${wt === 'จุดยอด' ? 'จุด' : wt}`, fig: s9solFig('prism', m, { hidden: true, yaw: .5 }), a: cnt, hint: `ปริซึมฐาน n เหลี่ยม: ${m + 2} หน้า ${3 * m} สัน ${2 * m} จุดยอด (n = ${m})`, sig: m + w, diff: 4 }),
+    cyOpt('cut', { q: 'ตัดทรงกระบอกด้วยระนาบที่ขนานกับฐาน ได้หน้าตัดเป็นรูปใด', opts: ['วงกลม', 'สี่เหลี่ยมผืนผ้า', 'สามเหลี่ยม'], right: 'วงกลม', hint: 'หน้าตัดที่ขนานกับฐานมีรูปร่างเหมือนฐาน', sig: 'c', diff: 3 }),
+    cyOpt('cutP', { q: `ตัดปริซึม${CY_TH[n]}ด้วยระนาบที่ขนานกับฐาน ได้หน้าตัดเป็นรูปใด`, opts: [`รูป${CY_TH[n]}`, 'สี่เหลี่ยมผืนผ้า', 'วงกลม'], right: `รูป${CY_TH[n]}`, hint: 'หน้าตัดขนานกับฐานเท่ากับฐานทุกประการ', sig: 'p' + n, diff: 4 }),
+    cyOpt('base', { q: 'รูปเรขาคณิตสามมิติใดมีฐาน 2 ฐานที่เท่ากันทุกประการและขนานกัน', opts: ['ปริซึม', 'พีระมิด', 'กรวย'], right: 'ปริซึม', hint: 'พีระมิดและกรวยมีฐานเดียว', sig: 'b', diff: 3 }),
+    cyTF('ทรงกลมมีหน้า สัน และจุดยอด', false, 'ทรงกลมมีแต่ผิวโค้ง ไม่มีสันและจุดยอด', 3),
+    cyTF('ลูกบาศก์เป็นปริซึมชนิดหนึ่ง', true, 'ลูกบาศก์มีฐาน 2 ฐานเป็นสี่เหลี่ยมจัตุรัสที่เท่ากันและขนานกัน', 5),
+    cyNum('edges', { q: 'ปริซึมรูปหนึ่งมี 18 สัน ฐานเป็นรูปกี่เหลี่ยม', a: 6, hint: 'ปริซึมฐาน n เหลี่ยมมี 3n สัน', sig: '18', diff: 6 }),
+    cyOpt('fe', { q: 'ข้อใดมีจำนวนหน้ามากที่สุด', opts: ['ปริซึมหกเหลี่ยม', 'พีระมิดฐานห้าเหลี่ยม', 'ลูกบาศก์'], right: 'ปริซึมหกเหลี่ยม', hint: 'ปริซึมหกเหลี่ยม 8 หน้า · พีระมิดฐานห้าเหลี่ยม 6 หน้า · ลูกบาศก์ 6 หน้า', sig: 'fe', diff: 6 })
+  ]; };
+
+/* ② รู้จักปริซึม */
+const cyG2 = () => { const n = cyP([3, 4, 5, 6, 8]), m = cyP([5, 6, 8]);
+  return [
+    cyOpt('nm', { q: 'ปริซึมนี้ชื่ออะไร', fig: s9solFig('prism', n, { yaw: .5 }), opts: [`ปริซึม${CY_TH[n]}`, `ปริซึม${CY_TH[n === 8 ? 6 : n + 1]}`, `พีระมิดฐาน${CY_TH[n]}`], right: `ปริซึม${CY_TH[n]}`, hint: 'เรียกชื่อปริซึมตามรูปฐาน', sig: n, diff: 1 }),
+    cyNum('side', { q: `ปริซึม${CY_TH[m]}มีหน้าข้างกี่หน้า`, a: m, hint: 'ฐานมีกี่ด้าน ก็มีหน้าข้างเท่านั้น', sig: m, diff: 2 }),
+    cyOpt('sh', { q: 'หน้าข้างของปริซึมตรงเป็นรูปใด', opts: ['รูปสี่เหลี่ยมมุมฉาก', 'รูปสามเหลี่ยม', 'รูปวงกลม'], right: 'รูปสี่เหลี่ยมมุมฉาก', hint: 'หน้าข้างของปริซึมตรงตั้งฉากกับฐาน', sig: 's', diff: 2 }),
+    cyOpt('h', { q: 'ความสูงของปริซึมคืออะไร', opts: ['ระยะห่างระหว่างฐานทั้งสอง', 'ความยาวด้านของฐาน', 'ความยาวเส้นทแยงมุมของหน้าข้าง'], right: 'ระยะห่างระหว่างฐานทั้งสอง', hint: 'วัดตั้งฉากระหว่างฐานทั้งสอง', sig: 'h', diff: 3 }),
+    cyOpt('base', { q: 'จากรูป หน้าที่ระบายสีเรียกว่าอะไร', fig: cyPrism(cyRT(4, 3), 6, { hl: 'base', ra: 0 }), opts: ['ฐาน (หน้าตัด)', 'หน้าข้าง', 'ความสูง'], right: 'ฐาน (หน้าตัด)', hint: 'ปริซึมมีฐาน 2 หน้าที่เท่ากันและขนานกัน', sig: 'b', diff: 3 }),
+    cyOpt('not', { q: 'ข้อใดไม่ใช่ปริซึม', opts: ['พีระมิดฐานสี่เหลี่ยม', 'ลูกบาศก์', 'ปริซึมสามเหลี่ยม'], right: 'พีระมิดฐานสี่เหลี่ยม', hint: 'ปริซึมต้องมีฐาน 2 ฐาน', sig: 'n', diff: 3 }),
+    cyTF('ปริซึมเอียงมีหน้าข้างเป็นรูปสี่เหลี่ยมด้านขนานที่ไม่ใช่มุมฉาก', true, 'ปริซึมเอียงหน้าข้างไม่ตั้งฉากกับฐาน', 6),
+    cyTF('ฐานทั้งสองของปริซึมอาจมีขนาดไม่เท่ากัน', false, 'ฐานทั้งสองเท่ากันทุกประการ', 4),
+    cyNum('vt', { q: `ปริซึม${CY_TH[m]}มีจุดยอดกี่จุด`, a: 2 * m, hint: 'ฐานละ n จุด 2 ฐาน', sig: 'v' + m, diff: 4 }),
+    cyOpt('face', { q: 'ปริซึมที่มีทั้งหมด 7 หน้า เป็นปริซึมอะไร', opts: ['ปริซึมห้าเหลี่ยม', 'ปริซึมเจ็ดเหลี่ยม', 'ปริซึมหกเหลี่ยม'], right: 'ปริซึมห้าเหลี่ยม', hint: 'จำนวนหน้า = หน้าข้าง n + ฐาน 2', sig: '7', diff: 6 })
+  ]; };
+
+/* ③ รู้จักทรงกระบอก */
+const cyG3 = () => { const r = cyR(3, 15), d = 2 * cyR(4, 12);
+  return [
+    cyNum('d', { q: `ทรงกระบอกมีรัศมีของฐาน ${r} เซนติเมตร เส้นผ่านศูนย์กลางของฐานยาวกี่เซนติเมตร`, a: 2 * r, unit: 'ซม.', hint: 'เส้นผ่านศูนย์กลาง = 2 × รัศมี', sig: r, diff: 1 }),
+    cyNum('r', { q: `ทรงกระบอกมีเส้นผ่านศูนย์กลางของฐาน ${d} เซนติเมตร รัศมียาวกี่เซนติเมตร`, a: d / 2, unit: 'ซม.', hint: 'รัศมี = ครึ่งหนึ่งของเส้นผ่านศูนย์กลาง', sig: d, diff: 2 }),
+    cyOpt('base', { q: 'ฐานของทรงกระบอกเป็นรูปใด และมีกี่ฐาน', opts: ['วงกลม 2 ฐาน', 'วงกลม 1 ฐาน', 'สี่เหลี่ยม 2 ฐาน'], right: 'วงกลม 2 ฐาน', hint: 'ทรงกระบอกมีฐานบนและฐานล่าง', sig: 'b', diff: 1 }),
+    cyOpt('lat', { q: 'ถ้าคลี่ผิวข้างของทรงกระบอกตรงออก จะได้รูปใด', opts: ['รูปสี่เหลี่ยมผืนผ้า', 'รูปวงกลม', 'รูปสามเหลี่ยม'], right: 'รูปสี่เหลี่ยมผืนผ้า', hint: 'ลองนึกถึงฉลากรอบกระป๋อง', sig: 'l', diff: 3 }),
+    cyOpt('fig', { q: 'จากรูป ส่วนที่ระบายสีคืออะไร', fig: cyCyl(3, 5, { hl: 'side' }), opts: ['ผิวข้าง', 'ฐาน', 'รัศมี'], right: 'ผิวข้าง', hint: 'ผิวโค้งที่ล้อมรอบ', sig: 'f', diff: 2 }),
+    cyOpt('diff', { q: 'ข้อใดเป็นความแตกต่างระหว่างปริซึมกับทรงกระบอก', opts: ['ฐานปริซึมเป็นรูปหลายเหลี่ยม ฐานทรงกระบอกเป็นวงกลม', 'ปริซึมมีฐานเดียว', 'ทรงกระบอกไม่มีความสูง'], right: 'ฐานปริซึมเป็นรูปหลายเหลี่ยม ฐานทรงกระบอกเป็นวงกลม', hint: 'ทั้งสองมีฐาน 2 ฐานที่ขนานกัน', sig: 'df', diff: 4 }),
+    cyTF('ทรงกระบอกมีสันเป็นเส้นตรง', false, 'ทรงกระบอกมีขอบโค้ง (วงกลม) ไม่มีสันที่เป็นเส้นตรง', 4),
+    cyTF('ความสูงของทรงกระบอกคือระยะห่างระหว่างฐานทั้งสอง', true, 'วัดตั้งฉากกับฐาน', 3),
+    cyOpt('hfig', { q: 'จากรูป ความสูงของทรงกระบอกคือข้อใด', fig: cyCyl(4, 9, { r: '4 ซม.', h: '9 ซม.' }), opts: ['9 ซม.', '4 ซม.', '8 ซม.'], right: '9 ซม.', hint: 'ความสูงวัดจากฐานล่างถึงฐานบน', sig: 'hf', diff: 2 }),
+    cyNum('dfig', { q: 'จากรูป เส้นผ่านศูนย์กลางของฐานยาวกี่เซนติเมตร', fig: cyCyl(r, Math.max(6, r * 1.4), { r: `${r} ซม.`, h: `${Math.round(r * 1.4)} ซม.` }), a: 2 * r, unit: 'ซม.', hint: 'เส้นผ่านศูนย์กลาง = 2 × รัศมี', sig: 'df' + r, diff: 3 })
+  ]; };
+
+/* ④ ทบทวนพื้นที่รูปสองมิติ */
+const cyG4 = () => { const a = cyR(4, 12), b = cyR(3, 9), t = cyP([[6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]), tr = cyP([[10, 6, 4], [12, 8, 5], [14, 6, 6], [9, 5, 4]]), sq = cyR(5, 13), hx = cyP([[6, 5], [8, 4], [10, 3]]);
+  return [
+    cyNum('rect', { q: `รูปสี่เหลี่ยมผืนผ้ากว้าง ${b} ซม. ยาว ${a} ซม. มีพื้นที่กี่ตารางเซนติเมตร`, a: a * b, unit: 'ตร.ซม.', hint: 'กว้าง × ยาว', sig: a + 'x' + b, diff: 1 }),
+    cyNum('sq', { q: `รูปสี่เหลี่ยมจัตุรัสยาวด้านละ ${sq} ซม. มีพื้นที่กี่ตารางเซนติเมตร`, a: sq * sq, unit: 'ตร.ซม.', hint: 'ด้าน × ด้าน', sig: sq, diff: 1 }),
+    cyNum('tri', { q: `รูปสามเหลี่ยมมีฐาน ${2 * a} ซม. สูง ${b} ซม. มีพื้นที่กี่ตารางเซนติเมตร`, a: a * b, unit: 'ตร.ซม.', hint: '½ × ฐาน × สูง', sig: 't' + a + b, diff: 2 }),
+    cyNum('rt', { q: 'จากรูป ฐานของปริซึม (รูปสามเหลี่ยมมุมฉาก) มีพื้นที่กี่ตารางเซนติเมตร', fig: cyPrism(cyRT(t[1], t[0]), 7, { lab: [{ e: [0, 1], t: `${t[1]} ซม.` }, { e: [2, 0], t: `${t[0]} ซม.` }, { e: [1, 2], t: `${t[2]} ซม.` }], hl: 'base', ra: 0 }), a: t[0] * t[1] / 2, unit: 'ตร.ซม.', hint: 'สามเหลี่ยมมุมฉาก: ½ × ด้านประกอบมุมฉากสองด้าน', sig: t.join(), diff: 4 }),
+    cyNum('trap', { q: `รูปสี่เหลี่ยมคางหมูมีด้านคู่ขนานยาว ${tr[0]} และ ${tr[1]} ซม. สูง ${tr[2]} ซม. มีพื้นที่กี่ตารางเซนติเมตร`, a: (tr[0] + tr[1]) * tr[2] / 2, unit: 'ตร.ซม.', hint: '½ × ผลบวกด้านคู่ขนาน × สูง', sig: tr.join(), diff: 4 }),
+    cyNum('per', { q: 'จากรูป ฐานของปริซึมยาวรอบรูปกี่เซนติเมตร', fig: cyPrism(cyRT(t[1], t[0]), 7, { lab: [{ e: [0, 1], t: `${t[1]} ซม.` }, { e: [2, 0], t: `${t[0]} ซม.` }, { e: [1, 2], t: `${t[2]} ซม.` }], hl: 'base', ra: 0 }), a: t[0] + t[1] + t[2], unit: 'ซม.', hint: 'รวมความยาวทุกด้านของฐาน', sig: 'p' + t.join(), diff: 3 }),
+    cyNum('hex', { q: `รูปหกเหลี่ยมด้านเท่ายาวด้านละ ${hx[0]} ซม. ยาวรอบรูปกี่เซนติเมตร`, a: 6 * hx[0], unit: 'ซม.', hint: '6 ด้านยาวเท่ากัน', sig: 'h' + hx[0], diff: 2 }),
+    cyNum('rtP', { q: `ฐานเป็นรูปสามเหลี่ยมมุมฉากมีด้านประกอบมุมฉาก ${t[0]} และ ${t[1]} ซม. ฐานยาวรอบรูปกี่เซนติเมตร`, a: t[0] + t[1] + t[2], unit: 'ซม.', hint: 'หาด้านตรงข้ามมุมฉากด้วยทฤษฎีบทพีทาโกรัสก่อน', sig: 'q' + t.join(), diff: 7 }),
+    cyOpt('which', { q: 'ข้อใดเป็นสูตรพื้นที่รูปสามเหลี่ยม', opts: ['½ × ฐาน × สูง', 'ฐาน × สูง', '2 × (ฐาน + สูง)'], right: '½ × ฐาน × สูง', hint: 'สามเหลี่ยมเป็นครึ่งหนึ่งของสี่เหลี่ยมด้านขนาน', sig: 'w', diff: 2 })
+  ]; };
+
+/* ⑤ รูปคลี่ */
+const cyG5 = () => { const n = cyP([3, 4, 5, 6]), n2 = cyP([3, 4, 5].filter(x => x !== n));
+  const ok = s9netSVG(s9netPrism(n), { W: 400, H: 280 }), pyr = s9netSVG(s9netPyr(n), { W: 400, H: 280 });
+  return [
+    cyOpt('which', { q: `รูปคลี่นี้พับแล้วได้รูปเรขาคณิตสามมิติใด`, fig: ok, opts: [`ปริซึม${CY_TH[n]}`, `พีระมิดฐาน${CY_TH[n]}`, `ปริซึม${CY_TH[n === 6 ? 5 : n + 1]}`], right: `ปริซึม${CY_TH[n]}`, hint: 'นับรูปที่เป็นฐาน (2 รูป) และหน้าข้าง', sig: n, diff: 2 }),
+    cyOpt('pyr', { q: 'รูปคลี่นี้พับแล้วได้รูปเรขาคณิตสามมิติใด', fig: pyr, opts: [`พีระมิดฐาน${CY_TH[n]}`, `ปริซึม${CY_TH[n]}`, 'ทรงกระบอก'], right: `พีระมิดฐาน${CY_TH[n]}`, hint: 'หน้าข้างเป็นรูปสามเหลี่ยม ฐานมีรูปเดียว', sig: 'p' + n, diff: 3 }),
+    cyNum('cnt', { q: 'รูปคลี่ของปริซึมนี้มีรูปสี่เหลี่ยม (หน้าข้าง) กี่รูป', fig: s9netSVG(s9netPrism(n2), { W: 400, H: 280 }), a: n2, hint: 'หน้าข้างเท่ากับจำนวนด้านของฐาน', sig: 'c' + n2, diff: 2 }),
+    cyOpt('cyl', { q: 'รูปคลี่นี้พับแล้วได้รูปใด', fig: S9_CYLNET, opts: ['ทรงกระบอก', 'กรวย', 'ปริซึมสี่เหลี่ยม'], right: 'ทรงกระบอก', hint: 'วงกลม 2 วงกับสี่เหลี่ยมผืนผ้า', sig: 'cy', diff: 2 }),
+    cyOpt('tri', { q: 'จากรูปคลี่ หน้าสีชมพูคือส่วนใดของปริซึม', fig: cyNet(cyRT(4, 3), 6).svg, opts: ['ฐาน', 'หน้าข้าง', 'สัน'], right: 'ฐาน', hint: 'ฐานมี 2 รูปเท่ากันทุกประการ', sig: 't', diff: 3 }),
+    cyNum('faces', { q: `รูปคลี่ของปริซึม${CY_TH[n]}มีรูปทั้งหมดกี่รูป`, a: n + 2, hint: 'หน้าข้าง + ฐาน 2 รูป', sig: 'f' + n, diff: 3 }),
+    cyTF('รูปคลี่ของปริซึมสามเหลี่ยมมีรูปสามเหลี่ยม 2 รูป และรูปสี่เหลี่ยม 3 รูป', true, 'ฐาน 2 + หน้าข้าง 3', 3),
+    cyTF('รูปคลี่ของลูกบาศก์มีรูปสี่เหลี่ยมจัตุรัส 4 รูป', false, 'ลูกบาศก์มี 6 หน้า', 2),
+    cyOpt('len', { q: 'จากรูปคลี่ ความยาวรวมของแถบหน้าข้าง (สีเขียว) เท่ากับอะไรของฐาน', fig: cyNet(cyRect(4, 2), 5, { lab: { sides: ['4', '2', '4', '2'], h: '5' } }).svg, opts: ['ความยาวรอบรูปของฐาน', 'พื้นที่ฐาน', 'ความสูงของปริซึม'], right: 'ความยาวรอบรูปของฐาน', hint: '4 + 2 + 4 + 2 = ความยาวรอบฐาน', sig: 'l', diff: 5 })
+  ]; };
+
+/* ⑥ พื้นที่ผิวด้านข้าง */
+const cyG6 = () => { const u = cyU(), t = cyP([[3, 4, 5], [6, 8, 10], [5, 12, 13]]), h = cyR(5, 12), w = cyR(3, 8), l = cyR(w + 1, 12), hh = cyR(4, 10), s6 = cyP([2, 3, 4, 5]), h6 = cyP([10, 12, 15, 20]), sq = cyR(3, 9), hs = cyR(5, 12);
+  return [
+    cyNum('rect', { q: `ปริซึมสี่เหลี่ยมมุมฉาก ฐานกว้าง ${w} ยาว ${l} ${u} สูง ${hh} ${u} มีพื้นที่ผิวด้านข้างเท่าใด`, fig: cyPrism(cyRect(l, hh), w, { lab: [{ e: [0, 1], t: `${l}` }, { e: [1, 2], t: `${hh}`, side: 'right' }, { r: 2, t: `${w}` }], kd: .75 }), a: 2 * (w + l) * hh, unit: cyU2(u), hint: 'ความยาวรอบฐาน × ความสูง', sig: [w, l, hh].join(), diff: 3 }),
+    cyNum('tri', { q: `ปริซึมสามเหลี่ยม ฐานมีด้านยาว ${t.join(', ')} ซม. ปริซึมยาว ${h} ซม. มีพื้นที่ผิวด้านข้างกี่ตารางเซนติเมตร`, fig: cyPrism(cyRT(t[1], t[0]), h, { lab: [{ e: [0, 1], t: `${t[1]}` }, { e: [2, 0], t: `${t[0]}` }, { e: [1, 2], t: `${t[2]}` }, { r: 1, t: `${h}` }], ra: 0 }), a: (t[0] + t[1] + t[2]) * h, unit: 'ตร.ซม.', hint: `(${t.join(' + ')}) × ${h}`, sig: t.join() + h, diff: 4 }),
+    cyNum('hex', { story: `เสาตันฐานเป็นรูปหกเหลี่ยมด้านเท่า ยาวด้านละ ${s6} เมตร เสาสูง ${h6} เมตร`, q: 'ทาสีรอบเสา (ไม่ทาฐาน) ต้องทาพื้นที่กี่ตารางเมตร', a: 6 * s6 * h6, unit: 'ตร.ม.', hint: 'รอบฐาน = 6 × ด้าน แล้วคูณความสูง', sig: s6 + ',' + h6, diff: 5 }),
+    cyNum('cube', { q: `ลูกบาศก์ยาวด้านละ ${sq} ซม. มีพื้นที่ผิวด้านข้าง (4 หน้า) กี่ตารางเซนติเมตร`, a: 4 * sq * sq, unit: 'ตร.ซม.', hint: '4 หน้า หน้าละ ด้าน × ด้าน', sig: sq, diff: 3 }),
+    cyNum('net', { q: 'จากรูปคลี่ หน้าข้าง (สีเขียว) มีพื้นที่รวมกี่ตารางเซนติเมตร', fig: cyNet(cyRect(5, 3), hs, { lab: { sides: ['5', '3', '5', '3'], h: `${hs}` } }).svg, a: 16 * hs, unit: 'ตร.ซม.', hint: `(5 + 3 + 5 + 3) × ${hs}`, sig: 'n' + hs, diff: 4 }),
+    cyOpt('f', { q: 'พื้นที่ผิวด้านข้างของปริซึมหาได้จากข้อใด', opts: ['ความยาวรอบฐาน × ความสูง', 'พื้นที่ฐาน × ความสูง', '2 × พื้นที่ฐาน'], right: 'ความยาวรอบฐาน × ความสูง', hint: 'คลี่หน้าข้างได้สี่เหลี่ยมผืนผ้ายาวเท่ารอบฐาน', sig: 'f', diff: 2 }),
+    cyTF('พื้นที่ผิวด้านข้างของปริซึมรวมพื้นที่ฐานทั้งสองด้วย', false, 'พื้นที่ผิวด้านข้างนับเฉพาะหน้าข้าง', 3),
+    cyNum('tent', { story: 'เต็นท์รูปปริซึมสามเหลี่ยม ด้านทั้งสองของหลังคายาวด้านละ 2.5 เมตร เต็นท์ยาว 4 เมตร', q: 'ผ้าใบหลังคา (2 ด้านเอียง) ใช้กี่ตารางเมตร', a: 20, unit: 'ตร.ม.', hint: '2 × (2.5 × 4)', sig: 'tent', diff: 6 }),
+    cyNum('pent', { q: `ปริซึมห้าเหลี่ยมด้านเท่า ยาวด้านละ ${s6 + 1} ซม. สูง ${h} ซม. มีพื้นที่ผิวด้านข้างกี่ตารางเซนติเมตร`, fig: cyPrism(cyPent(s6 + 1), h, { lab: [{ e: [0, 1], t: `${s6 + 1}` }, { r: 1, t: `${h}` }], kd: .85 }), a: 5 * (s6 + 1) * h, unit: 'ตร.ซม.', hint: 'รอบฐาน = 5 × ด้าน', sig: 'p' + s6 + h, diff: 5 })
+  ]; };
+
+/* ⑦ พื้นที่ผิวทั้งหมดของปริซึม */
+const cyG7 = () => { const u = cyU(), sq = cyR(3, 9), w = cyR(2, 6), l = cyR(w + 1, 10), hh = cyR(3, 8), t = cyP([[3, 4, 5], [6, 8, 10], [5, 12, 13]]), h = cyR(5, 12), tr = cyP([[8, 4, 3, 5], [10, 4, 4, 5], [12, 6, 4, 5]]) /* bottom, top, h, slant (isosceles) */, L = cyR(6, 12);
+  return [
+    cyNum('cube', { q: `ลูกบาศก์ยาวด้านละ ${sq} ซม. มีพื้นที่ผิวทั้งหมดกี่ตารางเซนติเมตร`, fig: cyCubes(1, 1, 1, { labels: [[[0, 0, 1], [1, 0, 1], `${sq} ซม.`, 'down']] }), a: 6 * sq * sq, unit: 'ตร.ซม.', hint: '6 หน้า หน้าละ ด้าน × ด้าน', sig: sq, diff: 2 }),
+    cyNum('box', { q: `กล่องกว้าง ${w} ยาว ${l} สูง ${hh} ${u} มีพื้นที่ผิวทั้งหมดเท่าใด`, fig: cyPrism(cyRect(l, hh), w, { lab: [{ e: [0, 1], t: `${l}` }, { e: [1, 2], t: `${hh}`, side: 'right' }, { r: 2, t: `${w}` }], kd: .75 }), a: 2 * (w * l + w * hh + l * hh), unit: cyU2(u), hint: 'ฐาน 2 หน้า + หน้าข้าง (รอบฐาน × สูง)', sig: [w, l, hh].join(), diff: 4 }),
+    cyNum('tri', { q: 'จากรูป ปริซึมสามเหลี่ยมมีพื้นที่ผิวทั้งหมดกี่ตารางเซนติเมตร', fig: cyPrism(cyRT(t[1], t[0]), h, { lab: [{ e: [0, 1], t: `${t[1]}` }, { e: [2, 0], t: `${t[0]}` }, { e: [1, 2], t: `${t[2]}` }, { r: 1, t: `${h}` }], ra: 0 }), a: t[0] * t[1] + (t[0] + t[1] + t[2]) * h, unit: 'ตร.ซม.', hint: `ฐาน 2 รูป = 2 × ½ × ${t[0]} × ${t[1]} · หน้าข้าง = (${t.join(' + ')}) × ${h}`, sig: t.join() + h, diff: 5 }),
+    cyNum('net', { q: 'จากรูปคลี่ ปริซึมนี้มีพื้นที่ผิวทั้งหมดกี่ตารางเซนติเมตร', fig: cyNet(cyRect(4, 3), 6, { lab: { sides: ['4', '3', '4', '3'], h: '6' } }).svg, a: 2 * 12 + 14 * 6, unit: 'ตร.ซม.', hint: 'ฐาน 2 รูป (4 × 3) + หน้าข้าง (4 + 3 + 4 + 3) × 6', sig: 'n', diff: 5 }),
+    cyNum('trap', { q: `ปริซึมฐานรูปสี่เหลี่ยมคางหมูหน้าจั่ว ด้านคู่ขนาน ${tr[0]} และ ${tr[1]} ซม. สูง ${tr[2]} ซม. ด้านเอียงยาว ${tr[3]} ซม. ปริซึมยาว ${L} ซม. มีพื้นที่ผิวทั้งหมดกี่ตารางเซนติเมตร`, fig: cyPrism(cyTrap(tr[0], tr[1], tr[2]), L, { lab: [{ e: [0, 1], t: `${tr[0]}` }, { e: [2, 3], t: `${tr[1]}` }, { e: [1, 2], t: `${tr[3]}` }, { r: 1, t: `${L}` }] }), a: (tr[0] + tr[1]) * tr[2] + (tr[0] + tr[1] + 2 * tr[3]) * L, unit: 'ตร.ซม.', hint: 'ฐาน 2 รูป + รอบฐาน × ความยาว', sig: tr.join() + L, diff: 7 }),
+    cyOpt('f', { q: 'พื้นที่ผิวทั้งหมดของปริซึมเท่ากับข้อใด', opts: ['2 × พื้นที่ฐาน + พื้นที่ผิวด้านข้าง', 'พื้นที่ฐาน × ความสูง', 'พื้นที่ฐาน + พื้นที่ผิวด้านข้าง'], right: '2 × พื้นที่ฐาน + พื้นที่ผิวด้านข้าง', hint: 'ปริซึมมีฐาน 2 ฐาน', sig: 'f', diff: 2 }),
+    cyOpt('mist', { q: `นักเรียนคนหนึ่งหาพื้นที่ผิวทั้งหมดของกล่องกว้าง ${w} ยาว ${l} สูง ${hh} ซม. ได้ ${w * l + (w + l) * 2 * hh} ตร.ซม. ผิดเพราะอะไร`, opts: ['นับฐานเพียง 1 ฐาน', 'ลืมนับหน้าข้าง', 'ใช้สูตรปริมาตร'], right: 'นับฐานเพียง 1 ฐาน', hint: 'กล่องปิดมีฐานบนและฐานล่าง', sig: 'm' + w + l + hh, diff: 6 }),
+    cyTF(`กล่องลูกบาศก์ยาวด้านละ ${sq} ซม. มีพื้นที่ผิวทั้งหมด ${sq ** 3} ตร.ซม.`, false, `${sq ** 3} คือปริมาตร พื้นที่ผิว = 6 × ${sq}²`, 4)
+  ]; };
+
+/* ⑧ หาค่าที่ไม่ทราบจากพื้นที่ผิว */
+const cyG8 = () => { const s = cyR(2, 9), w = cyR(2, 6), l = cyR(w + 1, 10), hh = cyR(3, 9), t = cyP([[3, 4, 5], [6, 8, 10], [5, 12, 13]]), h = cyR(4, 12), x = cyR(2, 6), pr = cyR(4, 9), ph = cyR(3, 10);
+  return [
+    cyNum('cube', { q: `ลูกบาศก์มีพื้นที่ผิวทั้งหมด ${6 * s * s} ตารางนิ้ว ยาวด้านละกี่นิ้ว`, a: s, unit: 'นิ้ว', hint: 'พื้นที่ 1 หน้า = พื้นที่ผิว ÷ 6 แล้วถอดรากที่สอง', sig: s, diff: 3 }),
+    cyNum('lsaH', { q: `ปริซึมสี่เหลี่ยมมุมฉาก ฐานกว้าง ${w} ยาว ${l} ซม. มีพื้นที่ผิวด้านข้าง ${2 * (w + l) * hh} ตร.ซม. สูงกี่เซนติเมตร`, a: hh, unit: 'ซม.', hint: 'ความสูง = พื้นที่ผิวด้านข้าง ÷ ความยาวรอบฐาน', sig: [w, l, hh].join(), diff: 4 }),
+    cyNum('tsaH', { q: `กล่องฐานกว้าง ${w} ยาว ${l} ซม. มีพื้นที่ผิวทั้งหมด ${2 * (w * l + w * hh + l * hh)} ตร.ซม. กล่องสูงกี่เซนติเมตร`, a: hh, unit: 'ซม.', hint: `ลบพื้นที่ฐาน 2 × ${w * l} ออกก่อน แล้วหารด้วยรอบฐาน ${2 * (w + l)}`, sig: 't' + [w, l, hh].join(), diff: 6 }),
+    cyNum('triH', { q: `ปริซึมสามเหลี่ยม ฐานมีด้าน ${t.join(', ')} ซม. มีพื้นที่ผิวด้านข้าง ${(t[0] + t[1] + t[2]) * h} ตร.ซม. ปริซึมยาวกี่เซนติเมตร`, a: h, unit: 'ซม.', hint: 'หารด้วยความยาวรอบฐาน', sig: t.join() + h, diff: 5 }),
+    cyNum('x', { q: `ลูกบาศก์ยาวด้านละ x ซม. มีพื้นที่ผิวทั้งหมด ${6 * x * x} ตร.ซม. หาค่า x`, a: x, unit: 'ซม.', hint: '6x² = พื้นที่ผิว', sig: 'x' + x, diff: 5 }),
+    cyNum('paper', { story: `ห่อกล่องของขวัญกว้าง ${w} ยาว ${l} สูง ${hh} ซม. ด้วยกระดาษพอดีทุกหน้า`, q: 'ต้องใช้กระดาษอย่างน้อยกี่ตารางเซนติเมตร', a: 2 * (w * l + w * hh + l * hh), unit: 'ตร.ซม.', hint: 'คือพื้นที่ผิวทั้งหมดของกล่อง', sig: 'p' + [w, l, hh].join(), diff: 4 }),
+    cyNum('paint', { story: `ทาสีผนังด้านนอกรอบห้องเก็บของทรงสี่เหลี่ยมมุมฉาก กว้าง ${pr} ม. ยาว ${pr + 2} ม. สูง ${ph} ม. (ไม่ทาหลังคาและพื้น) ทาสี 1 ลิตรได้ 10 ตร.ม.`, q: 'ต้องใช้สีกี่ลิตร', a: (2 * (2 * pr + 2) * ph) / 10, unit: 'ลิตร', hint: 'พื้นที่ผิวด้านข้าง ÷ 10', sig: pr + ',' + ph, diff: 7 }),
+    cyOpt('back', { q: 'รู้พื้นที่ผิวด้านข้างและความยาวรอบฐาน จะหาความสูงอย่างไร', opts: ['พื้นที่ผิวด้านข้าง ÷ ความยาวรอบฐาน', 'พื้นที่ผิวด้านข้าง × ความยาวรอบฐาน', 'พื้นที่ผิวด้านข้าง − ความยาวรอบฐาน'], right: 'พื้นที่ผิวด้านข้าง ÷ ความยาวรอบฐาน', hint: 'ย้อนกลับจาก รอบฐาน × สูง', sig: 'b', diff: 3 })
+  ]; };
+
+/* ⑨ ความหมายของปริมาตร */
+const cyG9 = () => { const l = cyR(2, 5), w = cyR(2, 3), hh = cyR(1, 3), l2 = cyR(2, 4), w2 = cyR(2, 3), h2 = cyR(2, 4);
+  return [
+    cyNum('count', { q: 'กล่องนี้ประกอบด้วยลูกบาศก์ 1 ลูกบาศก์หน่วยกี่ลูก', fig: cyCubes(l, w, hh), a: l * w * hh, hint: 'ชั้นละ ยาว × กว้าง แล้วคูณจำนวนชั้น', sig: [l, w, hh].join(), diff: 2 }),
+    cyNum('layer', { q: `กล่องวางลูกบาศก์ได้ชั้นละ ${l2 * w2} ลูก ซ้อนได้ ${h2} ชั้น บรรจุได้ทั้งหมดกี่ลูก`, a: l2 * w2 * h2, hint: 'ชั้นละ × จำนวนชั้น', sig: 'l' + [l2, w2, h2].join(), diff: 2 }),
+    cyOpt('meaning', { q: 'ปริมาตรของรูปเรขาคณิตสามมิติหมายถึงอะไร', opts: ['ขนาดของที่ว่างภายในรูป', 'พื้นที่ผิวด้านนอกของรูป', 'ความยาวรอบฐาน'], right: 'ขนาดของที่ว่างภายในรูป', hint: 'ปริมาตรบอกว่าบรรจุได้มากเท่าใด', sig: 'm', diff: 1 }),
+    cyOpt('unit', { q: 'ปริมาตรใช้หน่วยใด', opts: ['ลูกบาศก์เซนติเมตร', 'ตารางเซนติเมตร', 'เซนติเมตร'], right: 'ลูกบาศก์เซนติเมตร', hint: 'ปริมาตรนับเป็นจำนวนลูกบาศก์หน่วย', sig: 'u', diff: 1 }),
+    cyOpt('sa', { q: 'สถานการณ์ใดต้องหาปริมาตร', opts: ['เติมน้ำให้เต็มถัง', 'ทาสีรอบถัง', 'ติดฉลากรอบกระป๋อง'], right: 'เติมน้ำให้เต็มถัง', hint: 'ปริมาตร = สิ่งที่อยู่ข้างใน · พื้นที่ผิว = ด้านนอก', sig: 'sa', diff: 2 }),
+    cyOpt('sa2', { q: 'สถานการณ์ใดต้องหาพื้นที่ผิว', opts: ['ห่อกล่องด้วยกระดาษ', 'เทข้าวสารใส่กล่องให้เต็ม', 'เทคอนกรีตลงแบบหล่อ'], right: 'ห่อกล่องด้วยกระดาษ', hint: 'กระดาษห่ออยู่ด้านนอก', sig: 'sa2', diff: 3 }),
+    cyNum('baseH', { q: `กล่องนี้มีพื้นที่ฐาน ${l * w} ตารางหน่วย สูง ${hh + 1} หน่วย มีปริมาตรกี่ลูกบาศก์หน่วย`, fig: cyCubes(l, w, hh + 1), a: l * w * (hh + 1), hint: 'ปริมาตร = พื้นที่ฐาน × ความสูง', sig: 'b' + [l, w, hh].join(), diff: 3 }),
+    cyTF('ถ้าความสูงของกล่องเพิ่มเป็น 2 เท่า (ฐานเท่าเดิม) ปริมาตรเพิ่มเป็น 2 เท่า', true, 'ปริมาตร = พื้นที่ฐาน × ความสูง', 5),
+    cyTF('กล่องสองใบที่มีปริมาตรเท่ากัน ต้องมีพื้นที่ผิวเท่ากันเสมอ', false, 'เช่น 1×1×8 กับ 2×2×2 ปริมาตร 8 เท่ากัน แต่พื้นที่ผิว 34 กับ 24', 7)
+  ]; };
+
+/* ⑩ ปริมาตรของปริซึม */
+const cyG10 = () => { const u = cyU(), w = cyR(2, 8), l = cyR(3, 12), hh = cyR(2, 9), t = cyP([[3, 4], [6, 8], [5, 12], [4, 6], [6, 10]]), h = cyR(5, 15), tr = cyP([[8, 4, 3], [10, 6, 4], [12, 8, 5], [9, 5, 4]]), L = cyR(5, 12), ba = cyP([24, 30, 36, 42, 50]), bh = cyR(4, 12), lt = cyP([[10, 10, 10], [20, 10, 5], [25, 8, 5], [40, 25, 10]]);
+  return [
+    cyNum('box', { q: `ทรงสี่เหลี่ยมมุมฉากกว้าง ${w} ยาว ${l} สูง ${hh} ${u} มีปริมาตรเท่าใด`, fig: cyPrism(cyRect(l, hh), w, { lab: [{ e: [0, 1], t: `${l}` }, { e: [1, 2], t: `${hh}`, side: 'right' }, { r: 2, t: `${w}` }], kd: .75 }), a: w * l * hh, unit: cyU3(u), hint: 'กว้าง × ยาว × สูง', sig: [w, l, hh].join(), diff: 1 }),
+    cyNum('tri', { q: 'จากรูป ปริซึมสามเหลี่ยมมีปริมาตรกี่ลูกบาศก์เซนติเมตร', fig: cyPrism(cyRT(t[1], t[0]), h, { lab: [{ e: [0, 1], t: `${t[1]}` }, { e: [2, 0], t: `${t[0]}` }, { r: 1, t: `${h}` }], ra: 0 }), a: t[0] * t[1] / 2 * h, unit: 'ลบ.ซม.', hint: 'พื้นที่ฐาน (½ × ฐาน × สูงของสามเหลี่ยม) × ความยาวปริซึม', sig: t.join() + h, diff: 3 }),
+    cyNum('base', { q: `ปริซึมมีพื้นที่ฐาน ${ba} ตร.ซม. สูง ${bh} ซม. มีปริมาตรกี่ลูกบาศก์เซนติเมตร`, a: ba * bh, unit: 'ลบ.ซม.', hint: 'พื้นที่ฐาน × ความสูง', sig: ba + ',' + bh, diff: 2 }),
+    cyNum('trap', { q: 'จากรูป ปริซึมฐานสี่เหลี่ยมคางหมูมีปริมาตรกี่ลูกบาศก์เซนติเมตร', fig: cyPrism(cyRTrap(tr[0], tr[1], tr[2]), L, { lab: [{ e: [0, 1], t: `${tr[0]}` }, { e: [2, 3], t: `${tr[1]}` }, { e: [3, 0], t: `${tr[2]}` }, { r: 1, t: `${L}` }], ra: 0 }), a: (tr[0] + tr[1]) * tr[2] / 2 * L, unit: 'ลบ.ซม.', hint: 'พื้นที่คางหมู = ½ × (ผลบวกด้านคู่ขนาน) × สูง', sig: tr.join() + L, diff: 5 }),
+    cyNum('liter', { q: `ตู้ปลากว้าง ${lt[1]} ซม. ยาว ${lt[0]} ซม. สูง ${lt[2]} ซม. จุน้ำได้กี่ลิตร (1 ลิตร = 1,000 ลบ.ซม.)`, a: lt[0] * lt[1] * lt[2] / 1000, unit: 'ลิตร', hint: 'หาปริมาตรเป็น ลบ.ซม. แล้วหารด้วย 1,000', sig: lt.join(), diff: 6 }),
+    cyOpt('f', { q: 'ปริมาตรของปริซึมใด ๆ หาได้จากข้อใด', opts: ['พื้นที่ฐาน × ความสูง', 'ความยาวรอบฐาน × ความสูง', '½ × พื้นที่ฐาน × ความสูง'], right: 'พื้นที่ฐาน × ความสูง', hint: 'เติมลูกบาศก์ทีละชั้น ชั้นละเท่าพื้นที่ฐาน', sig: 'f', diff: 2 }),
+    cyOpt('mist', { q: `หาปริมาตรปริซึมสามเหลี่ยมมุมฉาก ฐานมีด้านประกอบมุมฉาก ${t[0]} และ ${t[1]} ซม. ยาว ${h} ซม. ได้ ${t[0] * t[1] * h} ลบ.ซม. ผิดเพราะอะไร`, opts: ['ลืมคูณ ½ ตอนหาพื้นที่ฐาน', 'ใช้ความยาวรอบฐาน', 'ลืมคูณความยาว'], right: 'ลืมคูณ ½ ตอนหาพื้นที่ฐาน', hint: 'ฐานเป็นสามเหลี่ยม', sig: 'm' + t.join() + h, diff: 6 }),
+    cyNum('hex', { story: 'แท่งดินสอเป็นปริซึมหกเหลี่ยม พื้นที่หน้าตัดประมาณ 0.5 ตร.ซม. ยาว 18 ซม.', q: 'แท่งดินสอมีปริมาตรประมาณกี่ลูกบาศก์เซนติเมตร', a: 9, unit: 'ลบ.ซม.', hint: 'พื้นที่หน้าตัด × ความยาว', sig: 'hx', diff: 4 })
+  ]; };
+
+/* ⑪ หาค่าที่ไม่ทราบจากปริมาตร */
+const cyG11 = () => { const w = cyR(2, 8), l = cyR(3, 12), hh = cyR(2, 9), t = cyP([[3, 4], [6, 8], [4, 6], [6, 10]]), h = cyR(5, 15), s = cyR(2, 9), a = cyR(2, 6), b = cyR(3, 8), x = cyR(2, 7), ba = cyP([12, 15, 20, 24, 30]);
+  return [
+    cyNum('h', { q: `กล่องฐานกว้าง ${w} ยาว ${l} ซม. มีปริมาตร ${w * l * hh} ลบ.ซม. สูงกี่เซนติเมตร`, a: hh, unit: 'ซม.', hint: 'ความสูง = ปริมาตร ÷ พื้นที่ฐาน', sig: [w, l, hh].join(), diff: 2 }),
+    cyNum('ba', { q: `ปริซึมสูง ${h} ซม. มีปริมาตร ${ba * h} ลบ.ซม. พื้นที่ฐานกี่ตารางเซนติเมตร`, a: ba, unit: 'ตร.ซม.', hint: 'พื้นที่ฐาน = ปริมาตร ÷ ความสูง', sig: ba + ',' + h, diff: 3 }),
+    cyNum('cube', { q: `ลูกบาศก์มีปริมาตร ${s ** 3} ลบ.ซม. ยาวด้านละกี่เซนติเมตร`, a: s, unit: 'ซม.', hint: 'ด้าน = ∛ปริมาตร', sig: s, diff: 3 }),
+    cyNum('triL', { q: `ปริซึมสามเหลี่ยมมุมฉาก ฐานมีด้านประกอบมุมฉาก ${t[0]} และ ${t[1]} ซม. มีปริมาตร ${t[0] * t[1] / 2 * h} ลบ.ซม. ปริซึมยาวกี่เซนติเมตร`, a: h, unit: 'ซม.', hint: `พื้นที่ฐาน = ½ × ${t[0]} × ${t[1]} แล้วนำไปหาร`, sig: t.join() + h, diff: 5 }),
+    cyNum('side', { q: `กล่องสูง ${a} ซม. กว้าง ${b} ซม. มีปริมาตร ${a * b * x} ลบ.ซม. ยาวกี่เซนติเมตร`, a: x, unit: 'ซม.', hint: 'ยาว = ปริมาตร ÷ (กว้าง × สูง)', sig: [a, b, x].join(), diff: 4 }),
+    cyNum('x', { q: `ปริซึมฐานสี่เหลี่ยมจัตุรัสยาวด้านละ x ซม. สูง ${h} ซม. มีปริมาตร ${x * x * h} ลบ.ซม. หาค่า x`, a: x, unit: 'ซม.', hint: `x² × ${h} = ปริมาตร`, sig: 'x' + x + h, diff: 6 }),
+    cyNum('box1L', { story: 'กล่องน้ำผลไม้ทรงสี่เหลี่ยมมุมฉากจุ 1 ลิตร (1,000 ลบ.ซม.) ฐานยาว 10 ซม. กว้าง 6.25 ซม.', q: 'กล่องสูงกี่เซนติเมตร', a: 16, unit: 'ซม.', hint: '1,000 ÷ (10 × 6.25)', sig: 'jb', diff: 7 }),
+    cyNum('water', { story: `ตู้ปลาฐานกว้าง 30 ซม. ยาว 50 ซม. ใส่ก้อนหินลงไป น้ำสูงขึ้น ${x} ซม.`, q: 'ก้อนหินมีปริมาตรกี่ลูกบาศก์เซนติเมตร', a: 1500 * x, unit: 'ลบ.ซม.', hint: 'ปริมาตรหิน = ปริมาตรน้ำที่สูงขึ้น = ฐาน × ระดับที่เพิ่ม', sig: 'w' + x, diff: 7 })
+  ]; };
+
+/* ⑫ พื้นที่ผิวด้านข้างของทรงกระบอก */
+const CY_R = [7, 14, 21, 3.5, 10.5];
+const cyG12 = () => { const r = cyP([7, 14, 21]), h = cyR(4, 15), r2 = cyP(CY_R.filter(x => x !== r)), h2 = cyR(5, 20), d = cyP([14, 28, 42]), lab = cyP([[7, 10], [14, 12], [3.5, 8]]);
+  return [
+    cyNum('circ', { q: `วงกลมรัศมี ${r} ซม. มีเส้นรอบวงยาวกี่เซนติเมตร ${CY_PI}`, a: 2 * 22 / 7 * r, unit: 'ซม.', hint: 'เส้นรอบวง = 2πr', sig: r, diff: 1 }),
+    cyNum('circD', { q: `วงกลมเส้นผ่านศูนย์กลาง ${d} ซม. มีเส้นรอบวงยาวกี่เซนติเมตร ${CY_PI}`, a: 22 / 7 * d, unit: 'ซม.', hint: 'เส้นรอบวง = πd', sig: 'd' + d, diff: 2 }),
+    cyOpt('rect', { q: 'คลี่ผิวข้างของทรงกระบอกออกเป็นรูปสี่เหลี่ยมผืนผ้า ด้านยาวของรูปสี่เหลี่ยมเท่ากับข้อใด', opts: ['เส้นรอบวงของฐาน', 'รัศมีของฐาน', 'ความสูง'], right: 'เส้นรอบวงของฐาน', hint: 'ผิวข้างพันรอบฐานพอดี 1 รอบ', sig: 'r', diff: 2 }),
+    cyNum('lsa', { q: `จากรูป ทรงกระบอกมีพื้นที่ผิวด้านข้างกี่ตารางเซนติเมตร ${CY_PI}`, fig: cyCyl(r, h * 1, { r: `${r} ซม.`, h: `${h} ซม.` }), a: 2 * 22 / 7 * r * h, unit: 'ตร.ซม.', hint: 'พื้นที่ผิวด้านข้าง = 2πrh', sig: r + ',' + h, diff: 3 }),
+    cyNum('lsaD', { q: `ทรงกระบอกมีเส้นผ่านศูนย์กลาง ${2 * r2} ซม. สูง ${h2} ซม. มีพื้นที่ผิวด้านข้างกี่ตารางเซนติเมตร ${CY_PI}`, a: Math.round(22 / 7 * 2 * r2 * h2 * 100) / 100, unit: 'ตร.ซม.', hint: 'ใช้รัศมี = ครึ่งหนึ่งของเส้นผ่านศูนย์กลาง', sig: 'd' + r2 + h2, diff: 5 }),
+    cyNum('label', { story: `กระป๋องทรงกระบอกรัศมี ${lab[0]} ซม. สูง ${lab[1]} ซม. ติดฉลากรอบกระป๋องพอดี`, q: `ฉลากมีพื้นที่กี่ตารางเซนติเมตร ${CY_PI}`, a: Math.round(2 * 22 / 7 * lab[0] * lab[1] * 100) / 100, unit: 'ตร.ซม.', hint: 'ฉลาก = ผิวข้าง = 2πrh', sig: 'l' + lab.join(), diff: 4 }),
+    cyNum('netW', { q: `จากรูปคลี่ของผิวข้าง ความยาวของรูปสี่เหลี่ยมผืนผ้าเท่ากับกี่เซนติเมตร ${CY_PI}`, fig: cyCylNet(r, h, { r: `${r} ซม.`, h: `${h} ซม.`, w: '?' }), a: 2 * 22 / 7 * r, unit: 'ซม.', hint: 'เท่ากับเส้นรอบวงของฐาน', sig: 'n' + r + h, diff: 4 }),
+    cyTF('ถ้ารัศมีเท่าเดิม ความสูงเพิ่มเป็น 2 เท่า พื้นที่ผิวด้านข้างเพิ่มเป็น 2 เท่า', true, '2πrh เพิ่มตาม h', 5),
+    cyOpt('mist', { q: `หาพื้นที่ผิวด้านข้างของทรงกระบอกรัศมี 7 ซม. สูง 10 ซม. ได้ 1,540 ตร.ซม. ผิดเพราะอะไร`, opts: ['ใช้ πr²h ซึ่งเป็นสูตรปริมาตร', 'ลืมคูณ 2', 'ใช้เส้นผ่านศูนย์กลางแทนรัศมี'], right: 'ใช้ πr²h ซึ่งเป็นสูตรปริมาตร', hint: '22/7 × 7 × 7 × 10 = 1,540', sig: 'm', diff: 6 })
+  ]; };
+
+/* ⑬ พื้นที่ผิวทั้งหมดของทรงกระบอก */
+const cyG13 = () => { const r = cyP([7, 14]), h = cyR(5, 20), r2 = cyP([7, 14, 21]), h2 = cyR(10, 30), r3 = cyP([3.5, 7]), h3 = cyR(4, 12);
+  const tsa = (r0, h0) => 2 * 22 / 7 * r0 * r0 + 2 * 22 / 7 * r0 * h0;
+  return [
+    cyNum('base', { q: `ฐานวงกลมรัศมี ${r} ซม. มีพื้นที่กี่ตารางเซนติเมตร ${CY_PI}`, a: 22 / 7 * r * r, unit: 'ตร.ซม.', hint: 'พื้นที่วงกลม = πr²', sig: r, diff: 1 }),
+    cyNum('tsa', { q: `จากรูป ทรงกระบอกมีพื้นที่ผิวทั้งหมดกี่ตารางเซนติเมตร ${CY_PI}`, fig: cyCyl(r, h, { r: `${r} ซม.`, h: `${h} ซม.` }), a: tsa(r, h), unit: 'ตร.ซม.', hint: 'ฐาน 2 วง (2πr²) + ผิวข้าง (2πrh)', sig: r + ',' + h, diff: 4 }),
+    cyNum('tsaD', { q: `ทรงกระบอกเส้นผ่านศูนย์กลาง ${2 * r2} ซม. สูง ${h2} ซม. มีพื้นที่ผิวทั้งหมดกี่ตารางเซนติเมตร ${CY_PI}`, fig: cyCyl(r2, h2, { d: `${2 * r2} ซม.`, h: `${h2} ซม.` }), a: tsa(r2, h2), unit: 'ตร.ซม.', hint: 'ใช้รัศมี = ครึ่งหนึ่งของเส้นผ่านศูนย์กลาง', sig: 'd' + r2 + h2, diff: 5 }),
+    cyNum('open', { story: `ถังน้ำทรงกระบอกไม่มีฝา รัศมี ${r3} ม. สูง ${h3} ม.`, q: `ทาสีด้านนอกทั้งผิวข้างและก้นถัง ต้องทาพื้นที่กี่ตารางเมตร ${CY_PI}`, a: Math.round((22 / 7 * r3 * r3 + 2 * 22 / 7 * r3 * h3) * 100) / 100, unit: 'ตร.ม.', hint: 'ไม่มีฝา: ฐาน 1 วง + ผิวข้าง', sig: 'o' + r3 + h3, diff: 6 }),
+    cyOpt('f', { q: 'พื้นที่ผิวทั้งหมดของทรงกระบอกคือข้อใด', opts: ['2πr² + 2πrh', 'πr²h', 'πr² + πrh'], right: '2πr² + 2πrh', hint: 'ฐาน 2 วง + ผิวข้าง', sig: 'f', diff: 2 }),
+    cyOpt('dr', { q: `ทรงกระบอกเส้นผ่านศูนย์กลาง ${2 * r} ซม. ในสูตร 2πr² + 2πrh ต้องใช้ r เท่าใด`, opts: [`${r}`, `${2 * r}`, `${r / 2}`], right: `${r}`, hint: 'r คือรัศมี', sig: 'r' + r, diff: 3 }),
+    cyTF('ทรงกระบอกที่มีฝาและก้น มีพื้นที่ผิวทั้งหมด = ผิวข้าง + ฐาน 1 วง', false, 'มีฝาและก้น ต้องนับฐาน 2 วง', 4),
+    cyNum('pipe', { story: 'ท่อทรงกระบอกเปิดหัวท้าย รัศมี 7 ซม. ยาว 50 ซม.', q: `ทาสีด้านนอกของท่อ ต้องทาพื้นที่กี่ตารางเซนติเมตร ${CY_PI}`, a: 2 * 22 / 7 * 7 * 50, unit: 'ตร.ซม.', hint: 'ท่อเปิดหัวท้าย มีแต่ผิวข้าง', sig: 'pp', diff: 6 })
+  ]; };
+
+/* ⑭ ปริมาตรทรงกระบอก */
+const cyG14 = () => { const r = cyP([7, 14]), h = cyR(3, 12), B = cyP([154, 616, 38.5]), h2 = cyR(5, 20), d = cyP([14, 28]), h3 = cyR(10, 30), cn = cyP([[7, 10], [3.5, 12], [7, 20]]);
+  const V = (r0, h0) => Math.round(22 / 7 * r0 * r0 * h0 * 100) / 100;
+  return [
+    cyNum('v', { q: `จากรูป ทรงกระบอกมีปริมาตรกี่ลูกบาศก์เซนติเมตร ${CY_PI}`, fig: cyCyl(r, h, { r: `${r} ซม.`, h: `${h} ซม.` }), a: V(r, h), unit: 'ลบ.ซม.', hint: 'ปริมาตร = พื้นที่ฐาน × สูง = πr²h', sig: r + ',' + h, diff: 2 }),
+    cyNum('base', { q: `ทรงกระบอกมีพื้นที่ฐาน ${B} ตร.ซม. สูง ${h2} ซม. มีปริมาตรกี่ลูกบาศก์เซนติเมตร`, a: Math.round(B * h2 * 100) / 100, unit: 'ลบ.ซม.', hint: 'พื้นที่ฐาน × ความสูง', sig: 'b' + B + h2, diff: 1 }),
+    cyNum('vd', { q: `ทรงกระบอกเส้นผ่านศูนย์กลาง ${d} ซม. สูง ${h3} ซม. มีปริมาตรกี่ลูกบาศก์เซนติเมตร ${CY_PI}`, fig: cyCyl(d / 2, h3, { d: `${d} ซม.`, h: `${h3} ซม.` }), a: V(d / 2, h3), unit: 'ลบ.ซม.', hint: 'รัศมี = ครึ่งหนึ่งของเส้นผ่านศูนย์กลาง', sig: 'd' + d + h3, diff: 4 }),
+    cyNum('can', { story: `กระป๋องน้ำผลไม้ทรงกระบอก รัศมีภายใน ${cn[0]} ซม. สูง ${cn[1]} ซม.`, q: `จุน้ำผลไม้ได้กี่ลูกบาศก์เซนติเมตร ${CY_PI}`, a: V(cn[0], cn[1]), unit: 'ลบ.ซม.', hint: 'πr²h', sig: 'c' + cn.join(), diff: 3 }),
+    cyNum('liter', { story: `ถังน้ำทรงกระบอก รัศมีภายใน 70 ซม. สูง 100 ซม.`, q: `จุน้ำได้กี่ลิตร ${CY_PI} (1 ลิตร = 1,000 ลบ.ซม.)`, a: 1540, unit: 'ลิตร', hint: '22/7 × 70 × 70 × 100 แล้วหาร 1,000', sig: 'lt', diff: 6 }),
+    cyOpt('f', { q: 'ปริมาตรของทรงกระบอกหาได้จากข้อใด', opts: ['πr²h', '2πrh', '2πr² + 2πrh'], right: 'πr²h', hint: 'พื้นที่ฐาน (πr²) × ความสูง', sig: 'f', diff: 2 }),
+    cyOpt('double', { q: 'ถ้ารัศมีเพิ่มเป็น 2 เท่า (ความสูงเท่าเดิม) ปริมาตรเพิ่มเป็นกี่เท่า', opts: ['4 เท่า', '2 เท่า', '8 เท่า'], right: '4 เท่า', hint: 'r ยกกำลังสอง: 2² = 4', sig: 'd2', diff: 6 }),
+    cyNum('tube', { story: 'ท่อกลวงยาว 20 ซม. รัศมีภายนอก 14 ซม. รัศมีภายใน 7 ซม.', q: `เนื้อท่อมีปริมาตรกี่ลูกบาศก์เซนติเมตร ${CY_PI}`, a: V(14, 20) - V(7, 20), unit: 'ลบ.ซม.', hint: 'ปริมาตรทรงกระบอกนอก − ทรงกระบอกใน', sig: 'tb', diff: 7 })
+  ]; };
+
+/* ⑮ ทรงกระบอก หาค่าที่ไม่ทราบ */
+const cyG15 = () => { const r = cyP([7, 14]), h = cyR(3, 15), r2 = cyP([7, 14, 21]), h2 = cyP([2, 4, 5, 10]), r3 = cyP([7, 14]), h3 = cyR(5, 12);
+  const V = (r0, h0) => 22 / 7 * r0 * r0 * h0;
+  return [
+    cyNum('h', { q: `ทรงกระบอกรัศมี ${r} ซม. มีปริมาตร ${V(r, h).toLocaleString('en-US')} ลบ.ซม. สูงกี่เซนติเมตร ${CY_PI}`, a: h, unit: 'ซม.', hint: 'ความสูง = ปริมาตร ÷ พื้นที่ฐาน (πr²)', sig: r + ',' + h, diff: 3 }),
+    cyNum('r', { q: `ทรงกระบอกสูง ${h2} ซม. มีปริมาตร ${V(r2, h2).toLocaleString('en-US')} ลบ.ซม. รัศมีของฐานยาวกี่เซนติเมตร ${CY_PI}`, a: r2, unit: 'ซม.', hint: 'r² = ปริมาตร ÷ (π × h) แล้วถอดรากที่สอง', sig: 'r' + r2 + h2, diff: 6 }),
+    cyNum('lsaH', { q: `ทรงกระบอกรัศมี ${r3} ซม. มีพื้นที่ผิวด้านข้าง ${(2 * 22 / 7 * r3 * h3).toLocaleString('en-US')} ตร.ซม. สูงกี่เซนติเมตร ${CY_PI}`, a: h3, unit: 'ซม.', hint: 'h = พื้นที่ผิวด้านข้าง ÷ 2πr', sig: 'l' + r3 + h3, diff: 5 }),
+    cyNum('baseR', { q: `ฐานของทรงกระบอกมีพื้นที่ ${(22 / 7 * r2 * r2).toLocaleString('en-US')} ตร.ซม. รัศมียาวกี่เซนติเมตร ${CY_PI}`, a: r2, unit: 'ซม.', hint: 'r² = พื้นที่ ÷ π', sig: 'b' + r2, diff: 4 }),
+    cyNum('circR', { q: `ฐานของทรงกระบอกมีเส้นรอบวง ${2 * 22 / 7 * r3} ซม. สูง ${h3} ซม. มีปริมาตรกี่ลูกบาศก์เซนติเมตร ${CY_PI}`, a: V(r3, h3), unit: 'ลบ.ซม.', hint: 'หารัศมีจากเส้นรอบวงก่อน (2πr)', sig: 'c' + r3 + h3, diff: 7 }),
+    cyNum('fill', { story: `เทน้ำจากกล่องทรงสี่เหลี่ยมมุมฉากที่มีน้ำ ${V(7, h3).toLocaleString('en-US')} ลบ.ซม. ลงในแก้วทรงกระบอกรัศมี 7 ซม.`, q: `น้ำในแก้วสูงกี่เซนติเมตร ${CY_PI}`, a: h3, unit: 'ซม.', hint: 'ความสูง = ปริมาตร ÷ πr²', sig: 'f' + h3, diff: 6 }),
+    cyNum('x', { q: `ทรงกระบอกรัศมี 7 ซม. สูง x ซม. มีพื้นที่ผิวทั้งหมด ${(2 * 22 / 7 * 49 + 2 * 22 / 7 * 7 * h).toLocaleString('en-US')} ตร.ซม. หาค่า x ${CY_PI}`, a: h, unit: 'ซม.', hint: 'ลบพื้นที่ฐาน 2 วง (308) ออกก่อน แล้วหารด้วย 2πr (44)', sig: 'x' + h, diff: 8 }),
+    cyOpt('back', { q: 'รู้ปริมาตรและรัศมีของทรงกระบอก จะหาความสูงอย่างไร', opts: ['ปริมาตร ÷ πr²', 'ปริมาตร ÷ 2πr', 'ปริมาตร × πr²'], right: 'ปริมาตร ÷ πr²', hint: 'ย้อนกลับจาก πr² × h', sig: 'bk', diff: 2 })
+  ]; };
+
+/* ⑯ พิชิตปริซึมและทรงกระบอก */
+const CY_TOOL = ['หาพื้นที่ผิว', 'หาปริมาตร'];
+const cyG16 = () => { const sc = [['ทาสีรอบถังน้ำทรงกระบอก', 0], ['เติมน้ำให้เต็มถัง', 1], ['ห่อกล่องของขวัญ', 0], ['เทปูนลงแบบหล่อเสา', 1], ['ติดฉลากรอบกระป๋อง', 0], ['บรรจุทรายลงกล่อง', 1]], pick2 = shuffle(sc).slice(0, 3);
+  const tool = pick2.map(([t, k], i) => cyOpt('tool', { q: `สถานการณ์ "${t}" ต้องหาอะไร`, opts: [...CY_TOOL, 'หาความยาวรอบรูป'], right: CY_TOOL[k], hint: 'ด้านนอก = พื้นที่ผิว · ข้างใน = ปริมาตร', sig: t, diff: 2 }));
+  const mix = [cyG6, cyG7, cyG8, cyG10, cyG11, cyG12, cyG13, cyG14, cyG15].flatMap(g => shuffle(g().filter(q => (q.__diff || 0) >= 3)).slice(0, 1));
+  return [...tool, ...mix.map(q => Object.assign(q, { __diff: Math.max(3, q.__diff) })), cyOpt('cmp2', { story: 'กล่อง A กว้าง 2 ยาว 3 สูง 4 ซม. · กล่อง B กว้าง 2 ยาว 2 สูง 6 ซม.', q: 'ข้อใดถูกต้อง', opts: ['ปริมาตรเท่ากัน แต่พื้นที่ผิวไม่เท่ากัน', 'ปริมาตรและพื้นที่ผิวเท่ากัน', 'ปริมาตรไม่เท่ากัน'], right: 'ปริมาตรเท่ากัน แต่พื้นที่ผิวไม่เท่ากัน', hint: 'ปริมาตร A = B = 24 · พื้นที่ผิว A = 52 · B = 56', sig: 'cmp2', diff: 7 })]; };
+
+/* =========================================================
+   lessons (teach pages come from m2cd.js)
+   ========================================================= */
+const LC2 = (no, place, title, short, goal, game) => ({ id: 8300 + no, no, place, title, short, tone: TONES5[(no + 1) % 6], goal, teach: [T(`<b>${title}</b>`, title, el => el.append(fNote(goal)))], game, gameN: 10 });
+const LESSONS_M2C3 = [
+  LC2(1, 'โกดังรูปทรง', 'รู้จักรูปเรขาคณิตสามมิติ', 'รูปทรงสามมิติ', 'แยกรูปสองมิติกับสามมิติ บอกชื่อรูปทรง หน้าตัด จำนวนหน้า สัน จุดยอด และจำแนกจากหน้าและฐาน', cyG1),
+  LC2(2, 'ห้องปริซึม', 'ทำความรู้จักปริซึม', 'ปริซึม', 'บอกลักษณะของปริซึม ฐาน หน้าข้าง ความสูง ปริซึมตรงกับปริซึมเอียง และเรียกชื่อปริซึมตามรูปฐาน', cyG2),
+  LC2(3, 'ห้องกระบอก', 'ทำความรู้จักทรงกระบอก', 'ทรงกระบอก', 'บอกลักษณะของทรงกระบอก ฐานวงกลม รัศมี เส้นผ่านศูนย์กลาง ความสูง ผิวข้าง และความต่างจากปริซึม', cyG3),
+  LC2(4, 'โต๊ะวัดพื้นที่', 'ทบทวนพื้นที่รูปสองมิติ', 'พื้นที่ 2 มิติ', 'หาพื้นที่และความยาวรอบรูปของสามเหลี่ยม สี่เหลี่ยม และรูปหลายเหลี่ยมที่ใช้เป็นฐานของปริซึม', cyG4),
+  LC2(5, 'ห้องคลี่กล่อง', 'รูปคลี่ของปริซึม', 'รูปคลี่', 'เชื่อมรูปทรงสามมิติกับรูปคลี่ บอกว่าหน้าใดเป็นฐาน หน้าใดเป็นหน้าข้าง และเห็นว่าแถบหน้าข้างยาวเท่ารอบฐาน', cyG5),
+  LC2(6, 'ห้องทาสีรอบด้าน', 'พื้นที่ผิวด้านข้างของปริซึม', 'ผิวด้านข้าง', 'หาพื้นที่ผิวด้านข้างของปริซึม = ความยาวรอบฐาน × ความสูง จากรูปและรูปคลี่', cyG6),
+  LC2(7, 'ห้องห่อของขวัญ', 'พื้นที่ผิวทั้งหมดของปริซึม', 'ผิวทั้งหมด', 'หาพื้นที่ผิวทั้งหมดของปริซึม = 2 × พื้นที่ฐาน + พื้นที่ผิวด้านข้าง ของปริซึมหลายแบบ', cyG7),
+  LC2(8, 'ห้องย้อนรอยผิว', 'โจทย์พื้นที่ผิวปริซึมแบบหาค่าที่ไม่ทราบ', 'ย้อนหาจากผิว', 'กำหนดพื้นที่ผิวแล้วย้อนหาความสูง ความยาวด้าน หรือค่าตัวแปร และแก้โจทย์วัสดุหุ้ม ทาสี', cyG8),
+  LC2(9, 'ห้องลูกบาศก์หน่วย', 'ความหมายของปริมาตร', 'ปริมาตรคืออะไร', 'เข้าใจปริมาตรเป็นจำนวนลูกบาศก์หน่วยที่บรรจุได้ = พื้นที่ฐาน × ความสูง และแยกพื้นที่ผิวกับปริมาตร', cyG9),
+  LC2(10, 'ห้องเติมเต็ม', 'ปริมาตรของปริซึม', 'ปริมาตรปริซึม', 'หาปริมาตรของปริซึม = พื้นที่ฐาน × ความสูง ทั้งฐานสามเหลี่ยม สี่เหลี่ยม คางหมู และเปลี่ยนหน่วยเป็นลิตร', cyG10),
+  LC2(11, 'ห้องย้อนรอยปริมาตร', 'โจทย์ปริมาตรปริซึมแบบหาค่าที่ไม่ทราบ', 'ย้อนหาจากปริมาตร', 'กำหนดปริมาตรแล้วย้อนหาความสูง พื้นที่ฐาน หรือความยาวด้าน รวมโจทย์ระดับน้ำ', cyG11),
+  LC2(12, 'โรงงานฉลาก', 'พื้นที่ผิวด้านข้างของทรงกระบอก', 'ผิวข้างทรงกระบอก', 'คลี่ผิวข้างของทรงกระบอกเป็นสี่เหลี่ยมผืนผ้ายาวเท่าเส้นรอบวง กว้างเท่าความสูง และหา 2πrh', cyG12),
+  LC2(13, 'ห้องทาสีถัง', 'พื้นที่ผิวทั้งหมดของทรงกระบอก', 'ผิวทั้งหมดทรงกระบอก', 'หาพื้นที่ผิวทั้งหมดของทรงกระบอก = 2πr² + 2πrh เลือกใช้รัศมีหรือเส้นผ่านศูนย์กลางให้ถูก', cyG13),
+  LC2(14, 'ห้องเติมน้ำ', 'ปริมาตรของทรงกระบอก', 'ปริมาตรทรงกระบอก', 'หาปริมาตรของทรงกระบอก = πr²h และเปลี่ยนหน่วยเป็นลิตร', cyG14),
+  LC2(15, 'ห้องย้อนรอยกระบอก', 'โจทย์ทรงกระบอกแบบหาค่าที่ไม่ทราบ', 'ย้อนหาทรงกระบอก', 'กำหนดปริมาตรหรือพื้นที่ผิวแล้วย้อนหารัศมี ความสูง และแก้โจทย์หลายขั้นตอน', cyG15),
+  LC2(16, 'สำนักงานนักสืบรูปทรง', 'พิชิตปริซึมและทรงกระบอก', 'พิชิตรูปทรง', 'แยกว่าโจทย์ต้องการพื้นที่ผิวหรือปริมาตร เลือกสูตรให้ถูก และแก้โจทย์บรรจุภัณฑ์ ทาสี ความจุ', cyG16)
+];
+
+/* ---------- บอส: 20 ข้อ (แต่งใหม่ทั้งหมด) ---------- */
+const cyBX = html => `<div class="xfig">${html}</div>`;
+const EXAM_M2C3 = xrot([
+  { q: 'ปริซึมหกเหลี่ยมมีสันทั้งหมดกี่สัน', opts: ['18', '12', '8', '24'], a: 0 },
+  { q: 'ข้อใดเป็นลักษณะของปริซึม', opts: ['มีฐาน 2 ฐานเท่ากันทุกประการและขนานกัน', 'มีฐานเดียวและยอดแหลม', 'มีผิวโค้งทั้งหมด', 'ฐานเป็นวงกลม'], a: 0 },
+  { q: 'ทรงกระบอกมีเส้นผ่านศูนย์กลาง 28 ซม. รัศมียาวเท่าใด', opts: ['14 ซม.', '56 ซม.', '7 ซม.', '28 ซม.'], a: 0 },
+  { q: 'รูปคลี่นี้พับแล้วได้รูปใด' + cyBX(s9netSVG(s9netPrism(5), { W: 360, H: 240 })), opts: ['ปริซึมห้าเหลี่ยม', 'พีระมิดฐานห้าเหลี่ยม', 'ปริซึมหกเหลี่ยม', 'ทรงกระบอก'], a: 0 },
+  { q: 'กล่องกว้าง 4 ซม. ยาว 6 ซม. สูง 5 ซม. มีพื้นที่ผิวด้านข้างเท่าใด', opts: ['100 ตร.ซม.', '120 ตร.ซม.', '148 ตร.ซม.', '24 ตร.ซม.'], a: 0 },
+  { q: 'กล่องกว้าง 4 ซม. ยาว 6 ซม. สูง 5 ซม. มีพื้นที่ผิวทั้งหมดเท่าใด', opts: ['148 ตร.ซม.', '124 ตร.ซม.', '120 ตร.ซม.', '100 ตร.ซม.'], a: 0 },
+  { q: 'จากรูป ปริซึมสามเหลี่ยมมีพื้นที่ผิวทั้งหมดเท่าใด' + cyBX(cyPrism(cyRT(8, 6), 10, { lab: [{ e: [0, 1], t: '8' }, { e: [2, 0], t: '6' }, { e: [1, 2], t: '10' }, { r: 1, t: '10' }], ra: 0, W: 360, H: 220 })), opts: ['288 ตร.ซม.', '240 ตร.ซม.', '264 ตร.ซม.', '480 ตร.ซม.'], a: 0 },
+  { q: 'ลูกบาศก์มีพื้นที่ผิวทั้งหมด 150 ตร.ซม. ยาวด้านละเท่าใด', opts: ['5 ซม.', '25 ซม.', '6 ซม.', '12.5 ซม.'], a: 0 },
+  { q: 'กล่องบรรจุลูกบาศก์ 1 ลบ.ซม. ได้ชั้นละ 12 ลูก จำนวน 5 ชั้น กล่องมีปริมาตรเท่าใด', opts: ['60 ลบ.ซม.', '17 ลบ.ซม.', '120 ลบ.ซม.', '60 ตร.ซม.'], a: 0 },
+  { q: 'จากรูป ปริซึมสามเหลี่ยมมีปริมาตรเท่าใด' + cyBX(cyPrism(cyRT(8, 6), 10, { lab: [{ e: [0, 1], t: '8' }, { e: [2, 0], t: '6' }, { r: 1, t: '10' }], ra: 0, W: 360, H: 220 })), opts: ['240 ลบ.ซม.', '480 ลบ.ซม.', '288 ลบ.ซม.', '120 ลบ.ซม.'], a: 0 },
+  { q: 'ตู้ปลากว้าง 25 ซม. ยาว 40 ซม. สูง 30 ซม. จุน้ำได้กี่ลิตร', opts: ['30 ลิตร', '300 ลิตร', '3 ลิตร', '30,000 ลิตร'], a: 0 },
+  { q: 'กล่องปริมาตร 360 ลบ.ซม. ฐานกว้าง 6 ซม. ยาว 10 ซม. กล่องสูงเท่าใด', opts: ['6 ซม.', '36 ซม.', '60 ซม.', '3.6 ซม.'], a: 0 },
+  { q: 'คลี่ผิวข้างของทรงกระบอกรัศมี 7 ซม. ได้รูปสี่เหลี่ยมผืนผ้ายาวเท่าใด (π ≈ 22/7)', opts: ['44 ซม.', '22 ซม.', '154 ซม.', '14 ซม.'], a: 0 },
+  { q: 'ทรงกระบอกรัศมี 7 ซม. สูง 10 ซม. มีพื้นที่ผิวด้านข้างเท่าใด (π ≈ 22/7)', opts: ['440 ตร.ซม.', '1,540 ตร.ซม.', '748 ตร.ซม.', '220 ตร.ซม.'], a: 0 },
+  { q: 'ทรงกระบอกรัศมี 7 ซม. สูง 10 ซม. มีพื้นที่ผิวทั้งหมดเท่าใด (π ≈ 22/7)', opts: ['748 ตร.ซม.', '440 ตร.ซม.', '594 ตร.ซม.', '1,540 ตร.ซม.'], a: 0 },
+  { q: 'ทรงกระบอกรัศมี 7 ซม. สูง 10 ซม. มีปริมาตรเท่าใด (π ≈ 22/7)', opts: ['1,540 ลบ.ซม.', '440 ลบ.ซม.', '748 ลบ.ซม.', '3,080 ลบ.ซม.'], a: 0 },
+  { q: 'ถังน้ำทรงกระบอกรัศมีภายใน 70 ซม. สูง 50 ซม. จุน้ำได้กี่ลิตร (π ≈ 22/7)', opts: ['770 ลิตร', '7,700 ลิตร', '77 ลิตร', '770,000 ลิตร'], a: 0 },
+  { q: 'ทรงกระบอกรัศมี 14 ซม. มีปริมาตร 6,160 ลบ.ซม. สูงเท่าใด (π ≈ 22/7)', opts: ['10 ซม.', '20 ซม.', '5 ซม.', '70 ซม.'], a: 0 },
+  { q: 'ถ้ารัศมีของทรงกระบอกเพิ่มเป็น 3 เท่า ความสูงเท่าเดิม ปริมาตรเพิ่มเป็นกี่เท่า', opts: ['9 เท่า', '3 เท่า', '6 เท่า', '27 เท่า'], a: 0 },
+  { q: 'สถานการณ์ใดต้องหาพื้นที่ผิว', opts: ['ทาสีถังน้ำทั้งใบ', 'เติมน้ำให้เต็มถัง', 'เทปูนลงแบบหล่อ', 'บรรจุทรายลงกล่อง'], a: 0 }
+].map(x => ({ ...x })), 3);
+LESSONS_M2C3.push({ id: 8319, boss: true, place: 'รังจอมโจรรูปทรง', title: 'ด่านบอส: ม.2 บทที่ 3 ปริซึมและทรงกระบอก', short: 'ด่านบอส · ข้อสอบ', tone: 'yellow',
+  goal: 'ตอบคำถามเรื่องปริซึมและทรงกระบอก พื้นที่ผิวและปริมาตร 20 ข้อ ตอบถูก 16 ข้อขึ้นไปเพื่อจับจอมโจรรูปทรง',
+  exam: EXAM_M2C3, pass: 16, bossName: 'จอมโจรรูปทรง', bossPal: 'yellow', emblem: 'V', bossKind: 'owlthief',
+  winLine: 'จับจอมโจรรูปทรงได้แล้ว! แยกพื้นที่ผิวกับปริมาตรได้แม่นเหมือนนักสืบตัวจริง', loseLine: 'จอมโจรรูปทรงยังหนีไปได้ ลองทวนพื้นที่ผิวกับปริมาตรอีกนิดแล้วมาไล่จับใหม่นะ!' });
+
 'use strict';
 /* =========================================================
    Each lesson = { id, title, goal, video, icon, color,
@@ -45313,6 +45692,9 @@ const CITIES = [
   /* v334 (ผู้ใช้ขอ): ม.2 บทที่ 2 ความรู้เบื้องต้นเกี่ยวกับจำนวนจริง — 16 ด่าน 8201–8216 + บอส 8219 (m2r.js เกม/บอส · m2rd.js หน้าสอน) */
   { id: 104, grade: 8, name: 'เมืองนักสืบจำนวนจริง', chapter: 'บทที่ 2 ความรู้เบื้องต้นเกี่ยวกับจำนวนจริง', lessons: LESSONS_M2C2,
     theme: { detect: true, hills: ['#DFF0E6', '#D0E8DA', '#F2E6DA'], far: '#EDF6F0', edge: ['dthouse', 'dtboard', 'dtoffice', 'dtlamp'], small: ['dtbook', 'dtprints', 'dtmagnify', 'dtbox', 'dthydrant', 'dtbench'] } },
+  /* v335 (ผู้ใช้ขอ): ม.2 บทที่ 3 ปริซึมและทรงกระบอก — 16 ด่าน 8301–8316 + บอส 8319 (m2c.js เกม/บอส · m2cd.js หน้าสอน) */
+  { id: 105, grade: 8, name: 'เมืองนักสืบรูปทรง', chapter: 'บทที่ 3 ปริซึมและทรงกระบอก', lessons: LESSONS_M2C3,
+    theme: { detect: true, hills: ['#F6EBD5', '#EEDFC2', '#F2E6DA'], far: '#FAF3E6', edge: ['dtoffice', 'dthouse', 'dtlamp', 'dtboard'], small: ['dtbox', 'dtbook', 'dtmagnify', 'dtprints', 'dtbench', 'dthydrant'] } },
   /* v248 (ผู้ใช้ขอ): ม.2 บทที่ 5 สมบัติของเลขยกกำลัง — 18 ด่าน 8501–8518 + บอส 8519 (ความยากเท่าแบบฝึกหัดที่ผู้ใช้ส่งมา) */
   { id: 98, grade: 8, name: 'เมืองนักสืบเลขยกกำลัง', chapter: 'บทที่ 5 สมบัติของเลขยกกำลัง', lessons: LESSONS_M2C5,
     theme: { detect: true, hills: ['#DDE4F6', '#D1DAF0', '#EFE6DA'], far: '#ECF0FA', edge: ['dtoffice', 'dtlamp', 'dthouse', 'dtboard'], small: ['dtbook', 'dtmagnify', 'dtbox', 'dtprints', 'dtbench', 'dthydrant'] } },
@@ -52106,6 +52488,263 @@ const RJD_TEACH = {
     pgdTry(L, 'พิชิตจำนวนจริง', 5)]
 };
 LESSONS_M2C2.forEach(L => { const f = RJD_TEACH[L.id]; if (!f || L.boss) return; L.teach = f(L).filter(Boolean); L.__pracDone = 1; L.learned = true; });
+
+/* =========================================================
+   ม.2 บทที่ 3 ปริซึมและทรงกระบอก — หน้าสอน (v335 · ผู้ใช้ขอ) · prefix cyd · วางท้าย order.txt
+   ประเด็นละหน้า: ① ดูภาพ (กระดานครู) → ลงมือเอง → ② ทำให้ดู → ③ ลองทำ
+   ลงมือเองที่ผู้ใช้ขอ: คลี่ปริซึมแล้วระบายฐาน/หน้าข้าง (cydNetSim) · เติมลูกบาศก์หน่วยแล้วเปลี่ยน กว้าง ยาว สูง (cydBoxSim) ·
+   คลี่ฉลากทรงกระบอกให้เห็นว่ายาวเท่าเส้นรอบวง (cydUnroll) · เลือกพื้นที่ผิวหรือปริมาตรจากสถานการณ์ (rjdPick)
+   ใช้ h6dB r4dShow f6dEq q5dChip g5dTry tgScene tgMission และ pgdTry pgdWrap pgdHandle pgdGrab pgdAt (m2pd.js) rjdPick (m2rd.js)
+   ========================================================= */
+const cydT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => h6dT(x, y, t, col, cls, anc);
+const cydIn = s => String(s).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+const cydAt = (x, y, svg, k = 1) => pgdAt(x, y, cydIn(svg), k);
+const CYD = { base: '#F7A1BE', side: '#9EDDBB', none: '#FFF0CF' };
+/* a flat polygon (y up) placed at (x, y) with scale k — for the 2D-area boards */
+const cydPoly = (pts, x, y, k, fill = H6C.sky) => `<path d="M${pts.map(p => `${a4n(x + p[0] * k)} ${a4n(y - p[1] * k)}`).join(' L')} Z" fill="${fill}" stroke="${H6C.ink}" stroke-width="2.4" stroke-linejoin="round"/>`;
+
+/* ---------- ลงมือเอง ①: ลากคลี่ปริซึมออกเป็นรูปคลี่ แล้วแตะระบายฐาน (ชมพู) กับหน้าข้าง (เขียว) · พับกลับได้ สีติดไปด้วย ---------- */
+function cydNetSim() {
+  const wrap = pgdWrap(), fig = h('div', { class: 'tg-board ia cy-net' }), out = fNote2(), tabs = h('div', { class: 'cy-tabs ia' }), W = 460, H = 260;
+  const mis = tgMission([['ลากคลี่ปริซึมออกจนแบน', s => s.flat], ['แตะ<b>ฐาน</b> 2 หน้า', s => s.nb === 2], ['แตะ<b>หน้าข้าง</b>ให้ครบ', s => s.ns === s.n && s.n > 0]], wrap);
+  let n = 3, t = 0, col = {}, items = [], drag = null, net, fitN;
+  const setN = m => { n = m; t = 0; col = {}; net = s9netPrism(n, 1.25, 1.7); const fit = P => { const c = s9mean(P); let R0 = .01; P.forEach(p => R0 = Math.max(R0, Math.hypot(...s9sub(p, c)))); return [c, Math.min(W, H) / 1.8 / R0]; }; fitN = fit(s9fold(net, 1).flatMap(f => f.P));
+    tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.n === n)); draw(); };
+  const isBase = i => i === 0 || i === n + 1, nb = () => [0, n + 1].filter(i => col[i]).length, ns = () => Array.from({ length: n }, (_, i) => i + 1).filter(i => col[i]).length;
+  const draw = () => { const F = s9fold(net, t), e = t * t * (3 - 2 * t), pitch = .5 + .85 * e, yaw = .85 * (1 - e) + .15 * e, L = [-.3, .8, .5], c0 = s9mean(F.flatMap(f => f.P));
+    const R = F.map(f => f.P.map(p => s9rot(s9sub(p, c0), yaw, pitch))), xy = R.flat(), x0 = Math.min(...xy.map(q => q[0])), x1 = Math.max(...xy.map(q => q[0])), y0 = Math.min(...xy.map(q => q[1])), y1 = Math.max(...xy.map(q => q[1]));
+    const k = Math.min((W - 40) / (x1 - x0 || 1), (H - 30) / (y1 - y0 || 1), fitN[1] * 2.4), mx = (x0 + x1) / 2, my = (y0 + y1) / 2; /* พอดีกรอบทุกจังหวะ */
+    items = R.map((Q, i) => { const nn = s9newell(Q), nl = Math.hypot(...nn) || 1, lum = .9 + .14 * Math.abs(s9dot(nn, L) / nl / Math.hypot(...L));
+      return { i, z: s9mean(Q)[2], S: Q.map(q => [W / 2 + (q[0] - mx) * k, H / 2 - (q[1] - my) * k]), lum }; }).sort((a, b) => a.z - b.z);
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="tg-scene cy-netsv" aria-hidden="true">${items.map(it => `<path data-i="${it.i}" d="M${it.S.map(p => `${a4n(p[0])} ${a4n(p[1])}`).join(' L')} Z" fill="${s9shade(col[it.i] ? (isBase(it.i) ? CYD.base : CYD.side) : CYD.none, it.lum)}" stroke="#2B2550" stroke-width="2" stroke-linejoin="round"/>`).join('')}`
+      + (t < .98 ? cydT(W - 16, H - 14, 'ลากไปทางขวา → คลี่ออก', '#8E86B0', 'r4d-sm', 'end') : cydT(W - 16, H - 14, '← ลากกลับ = พับ', '#8E86B0', 'r4d-sm', 'end')) + '</svg>';
+    const b = nb(), s = ns(), flat = t >= .98;
+    out.innerHTML = !flat && !b && !s ? `ปริซึม${CY_TH[n]}: ลากบนรูปไปทางขวาเพื่อคลี่ออก` : !flat ? `พับอยู่ ${Math.round(t * 100)}% — สีที่ระบายติดไปกับหน้าด้วย` : b < 2 ? `คลี่แบนแล้ว แตะ<b>ฐาน</b> (รูป${CY_TH[n]} 2 รูปที่เท่ากัน) ${b}/2` : s < n ? `แตะ<b>หน้าข้าง</b> (สี่เหลี่ยมมุมฉาก) ${s}/${n}`
+      : `ครบ: ฐาน 2 + หน้าข้าง ${n} = <b>${n + 2} หน้า</b> — หน้าข้างทั้ง ${n} หน้าต่อกันยาวเท่า<b>ความยาวรอบฐาน</b> ลองลากกลับพับดู`;
+    mis.check({ flat, nb: b, ns: s, n }); };
+  const pt = e => { const s = fig.querySelector('svg'), m = s.getScreenCTM().inverse(), q = s.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; const r = q.matrixTransform(m); return [r.x, r.y]; };
+  const inPoly = (p, S) => { let c = false; for (let a = 0, b = S.length - 1; a < S.length; b = a++) if ((S[a][1] > p[1]) !== (S[b][1] > p[1]) && p[0] < (S[b][0] - S[a][0]) * (p[1] - S[a][1]) / (S[b][1] - S[a][1]) + S[a][0]) c = !c; return c; };
+  const tap = p => { if (t < .98) { sfx.no(); out.innerHTML = 'คลี่ให้แบนก่อน (ลากไปทางขวาจนสุด) แล้วค่อยแตะระบาย'; return; } const it = [...items].reverse().find(q => inPoly(p, q.S)); if (!it) return; const i = it.i;
+    if (col[i]) return; if (nb() < 2 && !isBase(i)) { sfx.no(); out.innerHTML = `หน้านี้เป็น<b>หน้าข้าง</b> (สี่เหลี่ยมมุมฉาก) — ฐานคือรูป${CY_TH[n]}ที่มี 2 รูปเท่ากัน`; return; }
+    col[i] = 1; sfx.pop(nb() + ns() + 2); draw(); };
+  fig.addEventListener('pointerdown', e => { if (drag || (e.pointerType === 'mouse' && e.button !== 0)) return; e.preventDefault(); const p = pt(e); drag = { id: e.pointerId, x0: p[0], t0: t, moved: false }; try { fig.setPointerCapture(e.pointerId); } catch (_) { } });
+  fig.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; e.preventDefault(); const p = pt(e), dx = p[0] - drag.x0; if (!drag.moved && Math.abs(dx) < 8) return; drag.moved = true;
+    const nt = Math.max(0, Math.min(1, drag.t0 + dx / 260)); t = nt > .97 ? 1 : nt; draw(); });
+  ['pointerup', 'pointercancel'].forEach(ty => fig.addEventListener(ty, e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (ty === 'pointerup' && !d.moved) tap(pt(e)); }));
+  [3, 4, 5, 6].forEach(m => tabs.append(h('button', { class: 'btn cy-tab', 'data-n': m, onclick: e => { e.stopPropagation(); setN(m); } }, `ปริซึม${CY_TH[m]}`)));
+  wrap.append(h('div', { class: 'cap', html: 'ลากบนรูปไปทางขวาเพื่อ<b>คลี่ปริซึม</b> แล้วแตะระบาย <b style="color:#C2185B">ฐาน</b> กับ <b style="color:#1B8862">หน้าข้าง</b> (เปลี่ยนชนิดปริซึมได้)' }), mis.el, tabs, fig, out); setN(3); return wrap; }
+
+/* ---------- ลงมือเอง ②: กล่องลูกบาศก์หน่วย — ลากจุด 3 จุดเปลี่ยน ยาว กว้าง สูง ดูจำนวนลูกบาศก์ ---------- */
+function cydBoxSim() { const U = 36, ox = 50, oy = 262, dz = [U * .55, -U * .42], W = 480, H = 300, P = (x, y, z) => [ox + x * U + z * dz[0], oy - y * U + z * dz[1]], f = p => `${a4n(p[0])} ${a4n(p[1])}`;
+  const quad = (a, b, c, d, fill) => `<path d="M${f(a)} L${f(b)} L${f(c)} L${f(d)} Z" fill="${fill}" stroke="#2B2550" stroke-width="1.3" stroke-linejoin="round"/>`;
+  const hs = st => ({ l: P(st.nl, 0, 0), h: P(0, st.nh, 0), w: P(st.nl, 0, st.nw) }), dl = Math.hypot(...dz);
+  let first = null;
+  return tgScene({ W, H, st: { nl: 3, nw: 2, nh: 1 } /* st.h, st.t ใช้โดย pgdGrab */, cap: 'ลาก<b>จุดสีส้ม</b> 3 จุด เปลี่ยน <b>ยาว</b> <b>กว้าง</b> และ<b>สูง</b> ของกล่อง แล้วนับลูกบาศก์หน่วยที่บรรจุได้',
+    svg: st => { let s = '';
+      for (let z = st.nw - 1; z >= 0; z--) for (let y = 0; y < st.nh; y++) for (let x = 0; x < st.nl; x++) { const c = y === 0 ? ['#FFD49A', '#FFE7C4', '#F4B567'] : ['#9FD0F0', '#D3ECFB', '#79B6E0'];
+        s += quad(P(x, y, z), P(x + 1, y, z), P(x + 1, y + 1, z), P(x, y + 1, z), c[0]) + quad(P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1), c[1]) + quad(P(x + 1, y, z), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x + 1, y + 1, z), c[2]); }
+      const a = P(0, 0, 0), b = P(st.nl, 0, 0), t = P(0, st.nh, 0), d = P(st.nl, 0, st.nw);
+      s += cydT((a[0] + b[0]) / 2, a[1] + 30, `ยาว ${st.nl}`, H6C.o) + cydT(a[0] - 12, (a[1] + t[1]) / 2 + 6, `สูง ${st.nh}`, H6C.p, 'r4d-tx', 'end') + cydT((b[0] + d[0]) / 2 + 16, (b[1] + d[1]) / 2 + 22, `กว้าง ${st.nw}`, H6C.g, 'r4d-tx', 'start');
+      const H3 = hs(st); return s + pgdHandle(H3.l[0], H3.l[1]) + pgdHandle(H3.h[0], H3.h[1]) + pgdHandle(H3.w[0], H3.w[1]); },
+    drag: (p, st) => { const g = pgdGrab(st, p, hs(st)), n = { ...st, ...g };
+      if (g.h === 'l') n.nl = Math.max(1, Math.min(6, Math.round((p[0] - ox) / U)));
+      if (g.h === 'h') n.nh = Math.max(1, Math.min(4, Math.round((oy - p[1]) / U)));
+      if (g.h === 'w') { const b = P(st.nl, 0, 0), v = ((p[0] - b[0]) * dz[0] + (p[1] - b[1]) * dz[1]) / dl / dl; n.nw = Math.max(1, Math.min(4, Math.round(v))); } return n; },
+    info: st => `ชั้นละ ${st.nl} × ${st.nw} = <b>${st.nl * st.nw}</b> ลูก (ชั้นล่างสีส้ม) ซ้อน ${st.nh} ชั้น → ปริมาตร = ${st.nl * st.nw} × ${st.nh} = <b>${st.nl * st.nw * st.nh}</b> ลูกบาศก์หน่วย`,
+    missions: [['ทำกล่องปริมาตร 12 ลูกบาศก์หน่วย', st => st.nl * st.nw * st.nh === 12], ['ปริมาตร 12 อีกแบบ (ขนาดไม่เหมือนเดิม)', st => { if (st.nl * st.nw * st.nh !== 12) return false; const k = [st.nl, st.nw, st.nh].join(); if (first == null) { first = k; return false; } return k !== first; }],
+      ['ทำกล่องปริมาตร 48 ลูกบาศก์หน่วย', st => st.nl * st.nw * st.nh === 48]] }); }
+
+/* ---------- ลงมือเอง ③: ลอกฉลากทรงกระบอกออกมาเป็นสี่เหลี่ยมผืนผ้า — ยาวเท่าเส้นรอบวง (ลากปลายแผ่น / ลากรัศมี) ---------- */
+function cydUnroll() { const s = 5, Hc = 20, cx = 110, yT = 56, Hp = Hc * s, yB = yT + Hp, W = 510, H = 230, C = r => 2 * 22 / 7 * r;
+  const hs = st => { const R = st.r * s; return { e: [cx + R + st.u * C(st.r) * s, (yT + yB) / 2], r: [cx + R, yT] }; };
+  return tgScene({ W, H, st: { r: 7, u: 0, seen: [] }, cap: 'ลาก<b>จุดสีส้ม</b> ที่ปลายฉลาก ลอกฉลากรอบกระป๋องออกมา · ลาก<b>จุดสีฟ้า</b> เปลี่ยนรัศมี (สูง 20 ซม. เสมอ)',
+    svg: st => { const R = st.r * s, ry = R * .3, x0 = cx + R, w = st.u * C(st.r) * s; let g = '';
+      g += `<path d="M${a4n(cx - R)} ${yT} V${yB} A${a4n(R)} ${a4n(ry)} 0 0 0 ${a4n(cx + R)} ${yB} V${yT} Z" fill="#E8E4F4" stroke="#2B2550" stroke-width="2.4"/>`;
+      g += `<path d="M${a4n(cx - R)} ${yT} V${yB} A${a4n(R)} ${a4n(ry)} 0 0 0 ${a4n(cx + R)} ${yB} V${yT} Z" fill="${CYD.side}" fill-opacity="${a4n(1 - st.u)}" stroke="none"/>`;
+      g += `<ellipse cx="${cx}" cy="${yT}" rx="${a4n(R)}" ry="${a4n(ry)}" fill="#FBC7D8" stroke="#2B2550" stroke-width="2.4"/><path d="M${cx} ${yT} H${a4n(cx + R)}" stroke="${H6C.b}" stroke-width="3"/>` + cydT(cx + R / 2, yT - ry - 10, `r = ${st.r}`, H6C.b, 'r4d-sm');
+      if (w > .5) g += `<rect x="${a4n(x0)}" y="${yT}" width="${a4n(w)}" height="${Hp}" fill="${CYD.side}" stroke="#1B8862" stroke-width="2.4"/>` + `<path d="M${a4n(x0)} ${yB + 18} H${a4n(x0 + w)} M${a4n(x0)} ${yB + 11} v14 M${a4n(x0 + w)} ${yB + 11} v14" stroke="${H6C.o}" stroke-width="2.2"/>`
+        + cydT(x0 + w / 2, yB + 46, `${Math.round(st.u * C(st.r) * 10) / 10} ซม.`, H6C.o) + cydT(cx - R - 10, yT + Hp / 2 + 6, 'สูง 20', '#1B8862', 'r4d-sm', 'end');
+      if (st.u === 1) g += cydT(x0 + w / 2, yT - 22, `= เส้นรอบวง 2πr`, H6C.p);
+      const P2 = hs(st); return g + pgdHandle(P2.e[0], P2.e[1]) + pgdHandle(P2.r[0], P2.r[1], H6C.b); },
+    drag: (p, st) => { const g = pgdGrab(st, p, hs(st)), n = { ...st, ...g };
+      if (g.h === 'r') { const r = Math.max(3.5, Math.min(10.5, Math.round((p[0] - cx) / s / 3.5) * 3.5)); if (r !== st.r) { n.r = r; n.u = 0; } }
+      if (g.h === 'e') { const x0 = cx + st.r * s, v = Math.max(0, Math.min(1, (p[0] - x0) / (C(st.r) * s))); n.u = v > .97 ? 1 : Math.round(v * 100) / 100; if (n.u === 1 && !st.seen.includes(st.r)) n.seen = [...st.seen, st.r]; }
+      return n; },
+    info: st => st.u < 1 ? `ลอกออกมาแล้วยาว ${Math.round(st.u * C(st.r) * 10) / 10} ซม. (รัศมี ${st.r} ซม.) — ลอกต่อจนหมดรอบกระป๋อง`
+      : `แผ่นยาว = เส้นรอบวง = 2 × 22/7 × ${st.r} = <b>${C(st.r)}</b> ซม. กว้าง = สูง 20 ซม. → พื้นที่ผิวข้าง = ${C(st.r)} × 20 = <b>${C(st.r) * 20}</b> ตร.ซม.`,
+    missions: [['ลอกฉลากออกจนหมด', st => st.u === 1], ['เปลี่ยนรัศมีแล้วลอกจนหมดอีกครั้ง', st => st.seen.length >= 2], ['ทำแผ่นที่ยาว 66 ซม.', st => st.r === 10.5 && st.u === 1]] }); }
+
+/* =========================================================
+   หน้าสอนของแต่ละด่าน
+   ========================================================= */
+const cydSol = (kind, n, x, y, k = .55, o = {}) => cydAt(x, y, s9solFig(kind, n, { W: 220, H: 180, pad: 14, yaw: .5, ...o }), k);
+const cydBoxF = (l, w, hh, o = {}) => cyPrism(cyRect(l, hh), w, { lab: [{ e: [0, 1], t: o.l ?? `${l}` }, { e: [1, 2], t: o.h ?? `${hh}`, side: 'right' }, { r: 2, t: o.w ?? `${w}` }], kd: .75, W: o.W || 360, H: o.H || 240 });
+const CYD_TEACH = {
+  8301: L => [
+    h6dB('สองมิติกับสามมิติ', [[cydPoly(cyRect(3, 2), 40, 120, 34, H6C.sky) + cydT(91, 150, 'สองมิติ: แบน', H6C.b), '<b>รูปสองมิติ</b> มีแค่ความยาวกับความกว้าง วาดบนกระดาษแบน ๆ'],
+      [cydAt(220, 20, cyCubes(1, 1, 1, { W: 200, H: 150, pad: 24 })) + cydT(320, 172, 'สามมิติ: มีความหนา', H6C.g), '<b>รูปสามมิติ</b> มีความยาว ความกว้าง และ<b>ความสูง</b> จับต้องได้'],
+      [cydT(220, 210, 'ปริซึม · ทรงกระบอก · พีระมิด · กรวย · ทรงกลม', H6C.p), 'รูปเรขาคณิตสามมิติที่พบบ่อย']], 'สามมิติ = ยาว กว้าง สูง', { W: 440, H: 230 }),
+    h6dB('หน้า สัน จุดยอด', [[cydAt(0, 0, cyPrism(cyTri(4, 3.4), 5, { W: 230, H: 190, pad: 30 })), 'ปริซึมสามเหลี่ยม'], [cydT(320, 50, 'หน้า 5 หน้า', H6C.b, 'r4d-big'), '<b>หน้า</b> คือผิวแบนแต่ละแผ่น: ฐาน 2 + หน้าข้าง 3 = 5'],
+      [cydT(320, 100, 'สัน 9 สัน', H6C.o, 'r4d-big'), '<b>สัน</b> คือเส้นที่หน้าสองหน้ามาชนกัน: ฐานละ 3 + ข้าง 3 = 9'], [cydT(320, 150, 'จุดยอด 6 จุด', H6C.p, 'r4d-big'), '<b>จุดยอด</b> คือมุมแหลมที่สันมาพบกัน: ฐานละ 3 = 6'],
+      [cydT(220, 205, 'ฐาน n เหลี่ยม: n + 2 หน้า  3n สัน  2n จุดยอด', H6C.g), 'ใช้ได้กับปริซึมทุกชนิด']], 'n + 2 หน้า 3n สัน 2n จุดยอด', { W: 440, H: 225 }),
+    q5dChip('นับหน้า สัน จุดยอด', 'แตะเลือกปริซึม ดูจำนวนหน้า สัน จุดยอด (ลองให้ครบ 3 ชนิด)', [3, 4, 5, 6, 8], n => `ฐาน ${n} เหลี่ยม`, n => n == null ? { s: cydT(200, 100, 'แตะปริซึมด้านล่าง', '#8E86B0'), H: 200 } : {
+      s: cydSol('prism', n, 0, 6, .9) + cydT(300, 50, `หน้า ${n} + 2 = ${n + 2}`, H6C.b) + cydT(300, 100, `สัน 3 × ${n} = ${3 * n}`, H6C.o) + cydT(300, 150, `จุดยอด 2 × ${n} = ${2 * n}`, H6C.p), H: 200, note: `ปริซึม${CY_TH[n]} มี <b>${n + 2}</b> หน้า <b>${3 * n}</b> สัน <b>${2 * n}</b> จุดยอด` }),
+    h6dOld('แตะเลือก ฐาน 2 ฐาน หรือ ฐานเดียว', el => el.append(rjdPick('รูปเรขาคณิตสามมิติแต่ละรูปมีฐานกี่ฐาน', [['ปริซึมสามเหลี่ยม', 0], ['พีระมิดฐานสี่เหลี่ยม', 1], ['ทรงกระบอก', 0], ['กรวย', 1], ['ลูกบาศก์', 0], ['ปริซึมหกเหลี่ยม', 0]], ['ฐาน 2 ฐาน', 'ฐานเดียว'],
+      i => ['ปริซึมมีฐาน 2 ฐานที่เท่ากันและขนานกัน', 'พีระมิดมีฐานเดียว มียอดแหลม', 'ทรงกระบอกมีฐานวงกลม 2 ฐาน', 'กรวยมีฐานวงกลมฐานเดียว มียอดแหลม', 'ลูกบาศก์เป็นปริซึม ฐานบนกับฐานล่าง', 'ปริซึมทุกชนิดมีฐาน 2 ฐาน'][i]))),
+    pgdShow('หาชนิดของปริซึมจากจำนวนสัน', { W: 360, H: 200, fig: cydSol('prism', 6, 70, 10, .95), q: 'ปริซึมรูปหนึ่งมี 18 สัน มีกี่หน้า',
+      steps: [{ w: 'ปริซึมฐาน n เหลี่ยมมี 3n สัน', n: '' }, { w: '3n = 18 จึงได้ n = 6', n: 'ฐานเป็นหกเหลี่ยม' }, { w: 'จำนวนหน้า = 6 + 2 = 8 หน้า', n: '', ans: 1 }], fin: 'ปริซึมหกเหลี่ยมมี 8 หน้า', say: 'ปริซึมหกเหลี่ยมมีแปดหน้า' }),
+    pgdTry(L, 'รูปเรขาคณิตสามมิติ', 4)],
+
+  8302: L => { const fp = cyPrism(cyTri(5, 3.5, .35), 6, { hl: 'base', W: 400, H: 250 });
+    return [
+      h6dB('ส่วนประกอบของปริซึม', [[cydAt(0, 0, fp, .9), 'ปริซึมสามเหลี่ยม'], [cydT(380, 60, 'ฐาน', '#C2185B', 'r4d-big'), '<b>ฐาน</b> 2 ฐาน (สีชมพูอยู่หน้า อีกฐานอยู่หลัง) เท่ากันทุกประการ และขนานกัน'],
+        [cydT(380, 120, 'หน้าข้าง', '#C27A1A', 'r4d-big'), '<b>หน้าข้าง</b> ต่อระหว่างฐานทั้งสอง ในปริซึมตรงเป็นรูปสี่เหลี่ยมมุมฉาก'], [cydT(380, 180, 'ความสูง', H6C.g, 'r4d-big'), '<b>ความสูง</b> คือระยะห่างระหว่างฐานทั้งสอง (ยาวเท่าสันข้าง)']], 'ฐาน 2 ฐาน + หน้าข้าง', { W: 450, H: 230 }),
+      q5dChip('เรียกชื่อตามรูปฐาน', 'แตะเลือกรูปฐาน ดูชื่อปริซึม (ลองให้ครบ 3 แบบ)', [['สามเหลี่ยม', cyTri(4, 3, .4)], ['สี่เหลี่ยมผืนผ้า', cyRect(4, 2.6)], ['คางหมู', cyTrap(5, 2.6, 2.6)], ['ห้าเหลี่ยม', cyPent(2.4)], ['หกเหลี่ยม', cyHex(1.8)]], v => v[0], v => v == null ? { s: cydT(200, 100, 'แตะรูปฐานด้านล่าง', '#8E86B0'), H: 200 } : (() => {
+        const nm = v[1].length === 4 ? 'สี่เหลี่ยม' : CY_TH[v[1].length]; return { s: cydAt(0, 0, cyPrism(v[1], 5, { hl: 'base', W: 240, H: 200, pad: 30 })) + cydT(320, 85, `ฐานเป็น${v[0]}`, '#C2185B') + cydT(320, 125, `ปริซึม${nm}`, H6C.ink), H: 200,
+          note: v[0] === 'คางหมู' || v[0] === 'สี่เหลี่ยมผืนผ้า' ? `ฐานเป็นรูปสี่เหลี่ยม (${v[0]}) จึงเรียกว่า <b>ปริซึมสี่เหลี่ยม</b>` : `เรียกชื่อปริซึมตามรูปฐาน: <b>ปริซึม${nm}</b>` }; })()),
+      h6dOld('แตะเลือก เป็นปริซึม หรือ ไม่เป็น', el => el.append(rjdPick('รูปใดเป็นปริซึม', [['กล่องนม', 0], ['ยอดพีระมิดอียิปต์', 1], ['แท่งดินสอหกเหลี่ยม', 0], ['ลูกฟุตบอล', 1], ['เต็นท์หน้าจั่ว', 0], ['กรวยไอศกรีม', 1]], ['เป็นปริซึม', 'ไม่เป็น'],
+        i => ['ฐานบนล่างเป็นสี่เหลี่ยมเท่ากัน', 'พีระมิดมีฐานเดียว', 'ฐานหกเหลี่ยม 2 ฐานเท่ากัน', 'ทรงกลมไม่มีฐาน', 'ฐานเป็นสามเหลี่ยม 2 ฐาน (หน้าจั่ว)', 'กรวยมีฐานเดียว'][i]))),
+      pgdShow('ปริซึมตรงกับปริซึมเอียง', { W: 400, H: 210, fig: cydAt(0, 0, cyPrism(cyRect(3, 3), 5, { W: 200, H: 200, pad: 26 })) + `<path d="M230 170 L330 170 L370 60 L270 60 Z" fill="#FFD6A5" stroke="#2B2550" stroke-width="2.4"/>`, q: 'ปริซึมสองรูปนี้ต่างกันอย่างไร',
+        steps: [{ w: 'ซ้าย: หน้าข้างตั้งฉากกับฐาน', n: 'ปริซึมตรง หน้าข้างเป็นสี่เหลี่ยมมุมฉาก' }, { w: 'ขวา: หน้าข้างเอียง ไม่ตั้งฉากกับฐาน', n: 'ปริซึมเอียง หน้าข้างเป็นสี่เหลี่ยมด้านขนาน' }, { w: 'ในบทนี้ใช้ปริซึมตรง', n: '', ans: 1 }], fin: 'ปริซึมตรงมีหน้าข้างเป็นสี่เหลี่ยมมุมฉาก', say: 'ปริซึมตรงมีหน้าข้างเป็นรูปสี่เหลี่ยมมุมฉาก' }),
+      pgdTry(L, 'ปริซึม', 4)]; },
+
+  8303: L => [
+    h6dB('ส่วนประกอบของทรงกระบอก', [[cydAt(0, 0, cyCyl(3, 5, { W: 260, H: 230 })), 'ทรงกระบอก'], [cydT(350, 50, 'ฐาน = วงกลม 2 ฐาน', '#C2185B'), '<b>ฐาน</b> เป็นวงกลม 2 วงเท่ากันและขนานกัน'],
+      [`<path d="M120 47 H176" stroke="${H6C.b}" stroke-width="3"/>` + cydT(350, 95, 'รัศมี r', H6C.b), '<b>รัศมี</b> จากจุดศูนย์กลางถึงขอบวงกลม เส้นผ่านศูนย์กลาง d = 2r'], [cydT(350, 140, 'ผิวข้าง (โค้ง)', H6C.g), '<b>ผิวข้าง</b> เป็นผิวโค้งรอบทรงกระบอก'],
+      [cydT(350, 185, 'ความสูง h', H6C.o), '<b>ความสูง</b> คือระยะห่างระหว่างฐานทั้งสอง']], 'ฐานวงกลม 2 ฐาน + ผิวข้างโค้ง', { W: 450, H: 230 }),
+    h6dOld('แตะเลือก ปริซึม หรือ ทรงกระบอก', el => el.append(rjdPick('ลักษณะนี้เป็นของรูปใด', [['ฐานเป็นวงกลม', 1], ['ฐานเป็นรูปหลายเหลี่ยม', 0], ['มีหน้าข้างแบนหลายหน้า', 0], ['ผิวข้างเป็นผิวโค้ง', 1], ['มีสันที่เป็นเส้นตรง', 0], ['คลี่ผิวข้างได้สี่เหลี่ยมผืนผ้ารูปเดียว', 1]], ['ปริซึม', 'ทรงกระบอก'],
+      i => ['วงกลมคือฐานของทรงกระบอก', 'ฐานหลายเหลี่ยมเป็นของปริซึม', 'หน้าข้างแบนเป็นของปริซึม', 'ทรงกระบอกมีผิวข้างโค้ง', 'สันตรงเกิดจากหน้าแบนสองหน้ามาชนกัน', 'ผิวโค้งคลี่ออกได้แผ่นเดียว'][i]))),
+    pgdShow('รัศมีกับเส้นผ่านศูนย์กลาง', { W: 300, H: 220, fig: cydAt(0, 0, cyCyl(7, 10, { d: '14 ซม.', h: '10 ซม.', W: 300, H: 220 })), q: 'กระป๋องทรงกระบอกเส้นผ่านศูนย์กลาง 14 ซม. สูง 10 ซม. รัศมียาวเท่าใด',
+      steps: [{ w: 'เส้นผ่านศูนย์กลาง = 2 × รัศมี', n: '' }, { w: 'รัศมี = 14 ÷ 2 = 7 ซม.', n: '', ans: 1 }], fin: 'รัศมีเท่ากับครึ่งหนึ่งของเส้นผ่านศูนย์กลาง', say: 'รัศมียาวเจ็ดเซนติเมตร' }),
+    pgdTry(L, 'ทรงกระบอก', 4)],
+
+  8304: L => [
+    h6dB('พื้นที่รูปที่ใช้เป็นฐาน', [[cydPoly(cyRect(3, 2), 20, 90, 26) + cydT(59, 115, 'กว้าง × ยาว', H6C.b, 'r4d-sm'), '<b>สี่เหลี่ยมผืนผ้า</b> = กว้าง × ยาว'],
+      [cydPoly(cyTri(3.4, 2.4, .3), 160, 90, 26, H6C.m) + cydT(204, 115, '½ × ฐาน × สูง', H6C.p, 'r4d-sm'), '<b>สามเหลี่ยม</b> = ½ × ฐาน × สูง'],
+      [cydPoly(cyTrap(3.6, 2, 2.2), 310, 90, 26, H6C.mint) + cydT(357, 115, '½ × (a + b) × สูง', H6C.g, 'r4d-sm'), '<b>สี่เหลี่ยมคางหมู</b> = ½ × ผลบวกด้านคู่ขนาน × สูง'],
+      [cydT(210, 170, 'ความยาวรอบรูป = ผลบวกความยาวทุกด้าน', H6C.o), '<b>ความยาวรอบรูป</b> ใช้หาพื้นที่ผิวด้านข้าง · <b>พื้นที่</b> ใช้หาพื้นที่ฐาน']], 'พื้นที่ฐานและความยาวรอบฐาน', { W: 420, H: 200 }),
+    q5dChip('พื้นที่และความยาวรอบรูป', 'แตะเลือกรูป ดูพื้นที่และความยาวรอบรูป (ลองให้ครบ 3 รูป)', [0, 1, 2, 3], i => ['สามเหลี่ยมมุมฉาก', 'สี่เหลี่ยมผืนผ้า', 'คางหมู', 'หกเหลี่ยมด้านเท่า'][i], i => i == null ? { s: cydT(200, 100, 'แตะรูปด้านล่าง', '#8E86B0'), H: 200 } : [
+      { s: cydPoly(cyRT(8, 6), 30, 170, 18, H6C.m) + `<path d="M30 156 h14 v14" fill="none" stroke="#2B2550" stroke-width="2"/>` + cydT(102, 190, '8', H6C.ink, 'r4d-sm') + cydT(18, 120, '6', H6C.ink, 'r4d-sm') + cydT(118, 110, '10', H6C.ink, 'r4d-sm') + cydT(272, 70, 'พื้นที่ = ½ × 8 × 6 = 24', H6C.p, 'r4d-sm') + cydT(272, 120, 'รอบรูป = 6 + 8 + 10 = 24', H6C.o, 'r4d-sm'), H: 200, note: 'สามเหลี่ยมมุมฉาก ใช้ด้านประกอบมุมฉากเป็นฐานกับสูง' },
+      { s: cydPoly(cyRect(7, 4), 30, 160, 18) + cydT(93, 186, '7', H6C.ink, 'r4d-sm') + cydT(18, 128, '4', H6C.ink, 'r4d-sm') + cydT(272, 70, 'พื้นที่ = 7 × 4 = 28', H6C.p, 'r4d-sm') + cydT(272, 120, 'รอบรูป = 2 × (7 + 4) = 22', H6C.o, 'r4d-sm'), H: 200, note: 'สี่เหลี่ยมผืนผ้า: พื้นที่ = กว้าง × ยาว' },
+      { s: cydPoly(cyTrap(10, 4, 4), 20, 160, 15, H6C.mint) + cydT(95, 186, '10', H6C.ink, 'r4d-sm') + cydT(95, 92, '4', H6C.ink, 'r4d-sm') + cydT(36, 130, '5', H6C.ink, 'r4d-sm') + cydT(272, 60, 'สูง 4 ด้านเอียง 5', H6C.ink, 'r4d-sm') + cydT(272, 100, 'พื้นที่ = ½ × (10 + 4) × 4 = 28', H6C.p, 'r4d-sm') + cydT(272, 140, 'รอบรูป = 10 + 4 + 5 + 5 = 24', H6C.o, 'r4d-sm'), H: 200, note: 'คางหมู: ใช้ความสูงหาพื้นที่ ใช้ด้านเอียงหาความยาวรอบรูป' },
+      { s: cydPoly(cyHex(2.6), 90, 100, 26, '#E3DAFB') + cydT(90, 104, 'ด้าน 3', H6C.ink, 'r4d-sm') + cydT(272, 90, 'รอบรูป = 6 × 3 = 18', H6C.o) + cydT(272, 135, '(พื้นที่: โจทย์จะบอกมาให้)', '#8E86B0', 'r4d-sm'), H: 200, note: 'หกเหลี่ยมด้านเท่ามี 6 ด้านยาวเท่ากัน' }][i]),
+    pgdShow('รอบรูปของฐานสามเหลี่ยมมุมฉาก', { W: 300, H: 200, fig: cydPoly(cyRT(12, 5), 40, 170, 18, H6C.m) + `<path d="M40 156 h14 v14" fill="none" stroke="#2B2550" stroke-width="2"/>` + cydT(148, 194, '12', H6C.ink) + cydT(24, 130, '5', H6C.ink) + cydT(170, 115, '?', H6C.p, 'r4d-big'), q: 'ฐานเป็นสามเหลี่ยมมุมฉาก ด้านประกอบมุมฉากยาว 5 และ 12 ซม. หาความยาวรอบรูปและพื้นที่',
+      steps: [{ w: 'ด้านที่สาม = √(25 + 144) = 13', n: 'ทฤษฎีบทพีทาโกรัส' }, { w: 'รอบรูป = 5 + 12 + 13 = 30 ซม.', n: '', ans: 1 }, { w: 'พื้นที่ = ½ × 5 × 12 = 30 ตร.ซม.', n: '', ans: 1 }], fin: 'หาด้านที่ขาดก่อน แล้วรวมความยาวทุกด้าน', say: 'ความยาวรอบรูปสามสิบเซนติเมตร พื้นที่สามสิบตารางเซนติเมตร' }),
+    pgdTry(L, 'พื้นที่รูปสองมิติ', 4)],
+
+  8305: L => { const N = cyNet(cyRT(4, 3), 6, { W: 440, H: 260 });
+    return [
+      h6dB('รูปคลี่ของปริซึม', [[cydAt(0, 30, cyPrism(cyRT(4, 3), 6, { W: 200, H: 200, pad: 30 })), 'ปริซึมสามเหลี่ยม'], [cydAt(200, 0, N.svg, .55), 'ตัดตามสันแล้วคลี่ออก ได้<b>รูปคลี่</b>'],
+        [cydT(320, 172, 'ฐาน 2 รูป (ชมพู)', '#C2185B'), 'ฐานสามเหลี่ยม 2 รูปเท่ากัน'], [cydT(320, 202, 'หน้าข้าง 3 รูป (เขียว)', H6C.g), 'หน้าข้างเรียงต่อกันเป็นแถบยาว เท่ากับความยาวรอบฐาน']], 'รูปคลี่ = ฐาน 2 รูป + หน้าข้าง', { W: 440, H: 220 }),
+      h6dOld('คลี่ปริซึมแล้วระบายฐานกับหน้าข้าง', el => el.append(cydNetSim())),
+      pgdShow('นับรูปในรูปคลี่', { W: 360, H: 220, fig: cydIn(s9netSVG(s9netPrism(6), { W: 360, H: 220 })), q: 'รูปคลี่ของปริซึมหกเหลี่ยมประกอบด้วยรูปอะไรบ้าง กี่รูป',
+        steps: [{ w: 'ฐาน: รูปหกเหลี่ยม 2 รูป', n: '' }, { w: 'หน้าข้าง: สี่เหลี่ยมมุมฉาก 6 รูป', n: 'เท่ากับจำนวนด้านของฐาน' }, { w: 'รวม 2 + 6 = 8 รูป', n: '', ans: 1 }], fin: 'ปริซึมฐาน n เหลี่ยม มีรูปคลี่ n + 2 รูป', say: 'รวมแปดรูป' }),
+      pgdTry(L, 'รูปคลี่', 4)]; },
+
+  8306: L => { const N = cyNet(cyRect(4, 3), 6, { W: 440, H: 236, lab: { sides: ['4', '3', '4', '3'], h: '6' } });
+    return [
+      h6dB('พื้นที่ผิวด้านข้าง = รอบฐาน × สูง', [[cydAt(0, 30, N.svg), 'รูปคลี่ของปริซึมสี่เหลี่ยม ฐาน 4 × 3 สูง 6'], [cydT(220, 22, 'แถบหน้าข้างยาว 4 + 3 + 4 + 3 = 14', H6C.o), 'หน้าข้างทั้ง 4 หน้าต่อกันยาวเท่า<b>ความยาวรอบฐาน</b>'],
+        [cydT(220, 290, 'พื้นที่ผิวด้านข้าง = 14 × 6 = 84 ตร.หน่วย', H6C.g, 'r4d-big'), 'แถบเป็นสี่เหลี่ยมผืนผ้า ยาว 14 กว้าง 6 (ความสูง)']], 'พื้นที่ผิวด้านข้าง = ความยาวรอบฐาน × ความสูง', { W: 440, H: 305 }),
+      q5dChip('คลี่หน้าข้างของปริซึมหลายแบบ', 'แตะเลือกปริซึม (สูง 5) ดูแถบหน้าข้าง (ลองให้ครบ 3 แบบ)', [0, 1, 2], i => ['ฐานสามเหลี่ยม 3, 4, 5', 'ฐานสี่เหลี่ยม 6 × 2', 'ฐานหกเหลี่ยม ด้าน 2'][i], i => { if (i == null) return { s: cydT(200, 100, 'แตะปริซึมด้านล่าง', '#8E86B0'), H: 200 };
+        const B = [cyRT(4, 3), cyRect(6, 2), cyHex(2)][i], sd = [['4', '5', '3'], ['6', '2', '6', '2'], ['2', '2', '2', '2', '2', '2']][i], P = [12, 16, 12][i], N2 = cyNet(B, 5, { W: 400, H: 200, lab: { sides: sd, h: '5' } });
+        return { s: cydIn(N2.svg), H: 200, note: `รอบฐาน = ${sd.join(' + ')} = ${P} · พื้นที่ผิวด้านข้าง = ${P} × 5 = <b>${P * 5}</b> ตร.หน่วย` }; }),
+      pgdShow('ทาสีรอบเสาหกเหลี่ยม', { W: 300, H: 230, fig: cydAt(0, 0, cyPrism(cyHex(1.4), 8, { W: 300, H: 230, kd: .9, lab: [{ e: [0, 1], t: '0.5 ม.' }, { r: 1, t: '4 ม.' }] })), q: 'เสาหกเหลี่ยมด้านเท่า ยาวด้านละ 0.5 ม. สูง 4 ม. ทาสีรอบเสา (ไม่ทาฐาน) ต้องทาพื้นที่เท่าใด',
+        steps: [{ w: 'รอบฐาน = 6 × 0.5 = 3 ม.', n: '' }, { w: 'พื้นที่ผิวด้านข้าง = 3 × 4 = 12 ตร.ม.', n: '', ans: 1 }], fin: 'ทาสีรอบเสา = พื้นที่ผิวด้านข้าง', say: 'ต้องทาสิบสองตารางเมตร' }),
+      pgdTry(L, 'พื้นที่ผิวด้านข้าง', 5)]; },
+
+  8307: L => { const N = cyNet(cyRect(4, 3), 6, { W: 440, H: 236, lab: { sides: ['4', '3', '4', '3'], h: '6' } });
+    return [
+      h6dB('พื้นที่ผิวทั้งหมด = ฐาน 2 + ผิวข้าง', [[cydAt(0, 30, N.svg), 'รูปคลี่ปริซึมสี่เหลี่ยม 4 × 3 สูง 6'], [cydT(80, 22, 'ฐาน 2 × (4 × 3) = 24', '#C2185B'), 'ฐาน 2 รูป (ชมพู) รูปละ 4 × 3 = 12'],
+        [cydT(330, 22, 'ผิวข้าง 14 × 6 = 84', H6C.g), 'หน้าข้าง (เขียว) = รอบฐาน × สูง'], [cydT(220, 290, 'พื้นที่ผิวทั้งหมด = 24 + 84 = 108', H6C.ink, 'r4d-big'), 'รวมทุกหน้าของรูปคลี่']], 'พื้นที่ผิวทั้งหมด = 2 × พื้นที่ฐาน + พื้นที่ผิวด้านข้าง', { W: 440, H: 305 }),
+      q5dChip('กล่องหลายขนาด', 'แตะเลือกขนาดกล่อง ดูพื้นที่ผิวทั้งหมด (ลองให้ครบ 3 กล่อง)', [[4, 3, 2], [5, 2, 3], [6, 4, 1], [3, 3, 3]], v => `${v[1]} × ${v[0]} × ${v[2]}`, v => { if (v == null) return { s: cydT(200, 100, 'แตะขนาดกล่องด้านล่าง', '#8E86B0'), H: 200 };
+        const [l, w, hh] = v, B = l * w, LS = 2 * (l + w) * hh; return { s: cydAt(0, 0, cydBoxF(l, w, hh, { W: 220, H: 200 })) + cydT(310, 60, `ฐาน 2 × ${B} = ${2 * B}`, '#C2185B') + cydT(310, 105, `ผิวข้าง ${2 * (l + w)} × ${hh} = ${LS}`, H6C.g) + cydT(310, 150, `รวม ${2 * B + LS}`, H6C.ink, 'r4d-big'), H: 200, note: `พื้นที่ผิวทั้งหมด = ${2 * B} + ${LS} = <b>${2 * B + LS}</b> ตร.หน่วย` }; }),
+      pgdShow('ปริซึมสามเหลี่ยม', { W: 340, H: 220, fig: cydAt(0, 0, cyPrism(cyRT(8, 6), 12, { W: 340, H: 220, ra: 0, lab: [{ e: [0, 1], t: '8' }, { e: [2, 0], t: '6' }, { e: [1, 2], t: '10' }, { r: 1, t: '12' }] })), q: 'ปริซึมสามเหลี่ยมมุมฉาก ฐานมีด้าน 6, 8, 10 ซม. ยาว 12 ซม. มีพื้นที่ผิวทั้งหมดเท่าใด',
+        steps: [{ w: 'ฐาน 2 รูป = 2 × (½ × 6 × 8) = 48', n: '' }, { w: 'ผิวข้าง = (6 + 8 + 10) × 12 = 288', n: '' }, { w: 'รวม = 48 + 288 = 336 ตร.ซม.', n: '', ans: 1 }], fin: 'อย่าลืมนับฐาน 2 รูป', say: 'สามร้อยสามสิบหกตารางเซนติเมตร' }),
+      pgdTry(L, 'พื้นที่ผิวทั้งหมด', 5)]; },
+
+  8308: L => [
+    f6dEq('ย้อนหาด้านของลูกบาศก์', [{ e: '6 × ด้าน² = 96' }, { e: 'ด้าน² = 96 ÷ 6 = 16', w: 'ลูกบาศก์มี 6 หน้าเท่ากัน', n: '' }, { e: 'ด้าน = √16 = *4', w: 'ถอดรากที่สอง', n: '', ans: 1 }], { q: 'ลูกบาศก์มีพื้นที่ผิวทั้งหมด 96 ตร.ซม. ยาวด้านละเท่าใด', fin: 'หารด้วย 6 แล้วถอดรากที่สอง', say: 'ยาวด้านละสี่เซนติเมตร' }),
+    q5dChip('พื้นที่ผิวของลูกบาศก์กับความยาวด้าน', 'แตะเลือกพื้นที่ผิว ดูความยาวด้าน (ลองให้ครบ 3 ค่า)', [24, 54, 150, 216, 600], v => `${v}`, v => v == null ? { s: cydT(200, 100, 'แตะพื้นที่ผิวด้านล่าง', '#8E86B0'), H: 200 } : (() => { const a = Math.sqrt(v / 6);
+      return { s: cydAt(10, 10, cyCubes(1, 1, 1, { W: 180, H: 180, pad: 30 })) + cydT(290, 60, `1 หน้า = ${v} ÷ 6 = ${v / 6}`, H6C.b) + cydT(290, 110, `ด้าน = √${v / 6} = ${a}`, H6C.p, 'r4d-big'), H: 200, note: `พื้นที่ผิว ${v} → ด้านยาว <b>${a}</b> หน่วย` }; })()),
+    pgdShow('ย้อนหาความสูงของกล่อง', { W: 300, H: 220, fig: cydAt(0, 0, cydBoxF(5, 4, 3.4, { h: 'h', W: 300, H: 220 })), q: 'กล่องฐานกว้าง 4 ซม. ยาว 5 ซม. มีพื้นที่ผิวทั้งหมด 148 ตร.ซม. กล่องสูงเท่าใด',
+      steps: [{ w: 'ฐาน 2 รูป = 2 × 20 = 40', n: '' }, { w: 'ผิวข้าง = 148 − 40 = 108', n: 'ลบฐานออกก่อน' }, { w: 'รอบฐาน = 2 × (4 + 5) = 18', n: '' }, { w: 'h = 108 ÷ 18 = 6 ซม.', n: '', ans: 1 }], fin: 'ลบฐานออก แล้วหารด้วยความยาวรอบฐาน', say: 'กล่องสูงหกเซนติเมตร' }),
+    pgdShow('ทาสีผนังห้อง', { W: 300, H: 220, fig: cydAt(0, 0, cydBoxF(5, 4, 3, { l: '5 ม.', w: '4 ม.', h: '3 ม.', W: 300, H: 220 })), q: 'ทาสีผนังด้านนอกห้องกว้าง 4 ม. ยาว 5 ม. สูง 3 ม. (ไม่ทาหลังคา) สี 1 ลิตรทาได้ 9 ตร.ม. ต้องใช้สีกี่ลิตร',
+      steps: [{ w: 'ผนัง = รอบฐาน × สูง = 18 × 3 = 54 ตร.ม.', n: 'ผนังคือผิวด้านข้าง' }, { w: 'สี = 54 ÷ 9 = 6 ลิตร', n: '', ans: 1 }], fin: 'ทาผนัง ใช้พื้นที่ผิวด้านข้าง', say: 'ต้องใช้สีหกลิตร' }),
+    pgdTry(L, 'ย้อนหาจากพื้นที่ผิว', 6)],
+
+  8309: L => [
+    h6dB('ปริมาตรคืออะไร', [[cydAt(10, 10, cyCubes(1, 1, 1, { W: 150, H: 140, pad: 30 })) + cydT(85, 168, '1 ลูกบาศก์หน่วย', H6C.b, 'r4d-sm'), 'ลูกบาศก์ยาวด้านละ 1 หน่วย คือ <b>1 ลูกบาศก์หน่วย</b>'],
+      [cydAt(170, 0, cyCubes(3, 2, 2, { W: 260, H: 180, pad: 30 })), 'กล่องนี้บรรจุลูกบาศก์ได้ 3 × 2 × 2 = 12 ลูก'], [cydT(220, 205, 'ปริมาตร = 12 ลูกบาศก์หน่วย', H6C.p, 'r4d-big'), '<b>ปริมาตร</b> คือจำนวนลูกบาศก์หน่วยที่บรรจุได้เต็ม (ที่ว่างข้างใน)']], 'ปริมาตร = จำนวนลูกบาศก์หน่วย', { W: 440, H: 225 }),
+    h6dOld('เติมลูกบาศก์หน่วยลงกล่อง', el => el.append(cydBoxSim())),
+    h6dOld('แตะเลือก พื้นที่ผิว หรือ ปริมาตร', el => el.append(rjdPick('สถานการณ์นี้ต้องหาอะไร', [['ห่อกล่องด้วยกระดาษ', 0], ['เทข้าวสารใส่กล่องให้เต็ม', 1], ['ทาสีรอบกล่อง', 0], ['นับลูกเต๋าที่ใส่กล่องได้', 1]], ['พื้นที่ผิว', 'ปริมาตร'],
+      i => ['กระดาษห่ออยู่ด้านนอก = พื้นที่ผิว', 'ข้าวสารอยู่ข้างใน = ปริมาตร', 'สีอยู่ด้านนอก = พื้นที่ผิว', 'ลูกเต๋าอยู่ข้างใน = ปริมาตร'][i]))),
+    pgdShow('ปริมาตรเท่ากัน รูปร่างต่างกัน', { W: 400, H: 200, fig: cydAt(0, 10, cyCubes(4, 1, 2, { W: 200, H: 180, pad: 26 })) + cydAt(200, 10, cyCubes(2, 2, 2, { W: 200, H: 180, pad: 26 })), q: 'กล่องสองใบนี้มีปริมาตรเท่ากันหรือไม่',
+      steps: [{ w: 'ซ้าย: 4 × 1 × 2 = 8', n: '' }, { w: 'ขวา: 2 × 2 × 2 = 8', n: '' }, { w: 'ปริมาตรเท่ากัน = 8 ลูกบาศก์หน่วย', n: 'แม้รูปร่างต่างกัน', ans: 1 }], fin: 'รูปร่างต่างกันก็มีปริมาตรเท่ากันได้', say: 'ปริมาตรเท่ากัน แปดลูกบาศก์หน่วย' }),
+    pgdTry(L, 'ความหมายของปริมาตร', 4)],
+
+  8310: L => [
+    h6dB('ปริมาตรปริซึม = พื้นที่ฐาน × สูง', [[cydAt(0, 0, cyCubes(3, 2, 1, { W: 220, H: 140, pad: 26 })), 'ชั้นล่าง 1 ชั้น มีลูกบาศก์เท่ากับ<b>พื้นที่ฐาน</b> = 6'], [cydAt(220, 0, cyCubes(3, 2, 4, { W: 220, H: 200, pad: 26 })), 'ซ้อน 4 ชั้น = 6 × 4 = 24'],
+      [cydT(220, 215, 'ปริมาตร = พื้นที่ฐาน × ความสูง', H6C.p, 'r4d-big'), 'ใช้ได้กับปริซึมทุกชนิด: หาพื้นที่ฐานก่อน แล้วคูณความสูง']], 'V = พื้นที่ฐาน × ความสูง', { W: 440, H: 230 }),
+    q5dChip('ปริมาตรของปริซึมหลายแบบ', 'แตะเลือกปริซึม (ยาว 10) ดูพื้นที่ฐานและปริมาตร (ลองให้ครบ 3 แบบ)', [0, 1, 2], i => ['ฐานสามเหลี่ยมมุมฉาก', 'ฐานสี่เหลี่ยมผืนผ้า', 'ฐานคางหมู'][i], i => { if (i == null) return { s: cydT(200, 100, 'แตะปริซึมด้านล่าง', '#8E86B0'), H: 200 };
+      const D = [[cyRT(6, 4), [{ e: [0, 1], t: '6' }, { e: [2, 0], t: '4' }], '½ × 6 × 4 = 12', 12], [cyRect(5, 3), [{ e: [0, 1], t: '5' }, { e: [1, 2], t: '3', side: 'right' }], '5 × 3 = 15', 15], [cyRTrap(6, 3, 4), [{ e: [0, 1], t: '6' }, { e: [2, 3], t: '3' }, { e: [3, 0], t: '4' }], '½ × (6 + 3) × 4 = 18', 18]][i];
+      return { s: cydAt(0, 0, cyPrism(D[0], 10, { W: 230, H: 200, pad: 30, ra: i === 1 ? null : 0, lab: [...D[1], { r: 1, t: '10' }], hl: 'base' })) + cydT(310, 70, `ฐาน = ${D[2]}`, '#C2185B', 'r4d-sm') + cydT(310, 125, `V = ${D[3]} × 10 = ${D[3] * 10}`, H6C.p), H: 200, note: `ปริมาตร = พื้นที่ฐาน × ความยาว = <b>${D[3] * 10}</b> ลูกบาศก์หน่วย` }; }),
+    pgdShow('ปริมาตรปริซึมสามเหลี่ยม', { W: 340, H: 220, fig: cydAt(0, 0, cyPrism(cyRT(8, 6), 10, { W: 340, H: 220, ra: 0, lab: [{ e: [0, 1], t: '8' }, { e: [2, 0], t: '6' }, { r: 1, t: '10' }] })), q: 'หาปริมาตรของปริซึมสามเหลี่ยมมุมฉากนี้ (หน่วย ซม.)',
+      steps: [{ w: 'พื้นที่ฐาน = ½ × 8 × 6 = 24 ตร.ซม.', n: 'อย่าลืม ½' }, { w: 'V = 24 × 10 = 240 ลบ.ซม.', n: '', ans: 1 }], fin: 'หาพื้นที่ฐานให้ถูกก่อน แล้วคูณความยาว', say: 'สองร้อยสี่สิบลูกบาศก์เซนติเมตร' }),
+    f6dEq('ตู้ปลาจุน้ำกี่ลิตร', [{ e: 'V = 40 × 25 × 30' }, { e: 'V = 30,000 ลบ.ซม.', w: 'ยาว × กว้าง × สูง', n: '' }, { e: '30,000 ÷ 1,000 = *30 ลิตร', w: '1 ลิตร = 1,000 ลบ.ซม.', n: '', ans: 1 }], { q: 'ตู้ปลายาว 40 ซม. กว้าง 25 ซม. สูง 30 ซม. จุน้ำได้กี่ลิตร', fin: 'ลบ.ซม. หาร 1,000 ได้ลิตร', say: 'จุน้ำได้สามสิบลิตร' }),
+    pgdTry(L, 'ปริมาตรปริซึม', 5)],
+
+  8311: L => [
+    f6dEq('ย้อนหาความสูงของกล่อง', [{ e: '6 × 10 × h = 360' }, { e: '60 × h = 360', w: 'พื้นที่ฐาน = 60', n: '' }, { e: 'h = 360 ÷ 60 = *6', w: 'ความสูง = ปริมาตร ÷ พื้นที่ฐาน', n: '', ans: 1 }], { q: 'กล่องปริมาตร 360 ลบ.ซม. ฐานกว้าง 6 ซม. ยาว 10 ซม. สูงเท่าใด', fin: 'ความสูง = ปริมาตร ÷ พื้นที่ฐาน', say: 'กล่องสูงหกเซนติเมตร' }),
+    q5dChip('ปริมาตรลูกบาศก์กับความยาวด้าน', 'แตะเลือกปริมาตร ดูความยาวด้าน (ลองให้ครบ 3 ค่า)', [8, 27, 64, 125, 216], v => `${v}`, v => v == null ? { s: cydT(200, 100, 'แตะปริมาตรด้านล่าง', '#8E86B0'), H: 200 } : (() => { const a = Math.round(Math.cbrt(v));
+      return { s: cydAt(0, 10, cyCubes(a, a, a, { W: 200, H: 180, pad: 20 })) + cydT(300, 80, `${a} × ${a} × ${a} = ${v}`, H6C.b) + cydT(300, 130, `ด้าน = ∛${v} = ${a}`, H6C.p, 'r4d-big'), H: 200, note: `ปริมาตร ${v} → ด้านยาว <b>${a}</b> หน่วย` }; })()),
+    pgdShow('หินในตู้ปลา', { W: 320, H: 220, fig: cydAt(0, 0, cydBoxF(5, 3, 3, { l: '50', w: '30', h: '+2', W: 320, H: 220 })), q: 'ตู้ปลาฐานยาว 50 ซม. กว้าง 30 ซม. ใส่หินลงไปแล้วน้ำสูงขึ้น 2 ซม. หินมีปริมาตรเท่าใด',
+      steps: [{ w: 'ปริมาตรหิน = ปริมาตรน้ำที่สูงขึ้น', n: 'หินดันน้ำขึ้นมา' }, { w: '= 50 × 30 × 2', n: 'พื้นที่ฐาน × ระดับที่เพิ่ม' }, { w: '= 3,000 ลบ.ซม.', n: '', ans: 1 }], fin: 'น้ำที่สูงขึ้นมีปริมาตรเท่ากับวัตถุที่จม', say: 'หินมีปริมาตรสามพันลูกบาศก์เซนติเมตร' }),
+    pgdTry(L, 'ย้อนหาจากปริมาตร', 6)],
+
+  8312: L => [
+    h6dB('คลี่ผิวข้างทรงกระบอก', [[cydAt(0, 30, cyCyl(7, 10, { r: 'r', h: 'h', W: 170, H: 200, pad: 26 })), 'ทรงกระบอกรัศมี r สูง h'], [cydAt(170, 10, cyCylNet(7, 10, { W: 270, H: 220, w: '2πr', h: 'h' })), 'ตัดผิวข้างตามแนวตั้งแล้วคลี่ ได้<b>สี่เหลี่ยมผืนผ้า</b>'],
+      [cydT(305, 226, 'ยาว = เส้นรอบวง = 2πr', H6C.p), 'ด้านยาวพันรอบฐานพอดี 1 รอบ จึงยาวเท่าเส้นรอบวง'], [cydT(220, 270, 'พื้นที่ผิวข้าง = 2πr × h = 2πrh', H6C.g, 'r4d-big'), 'กว้าง = ความสูง h']], 'พื้นที่ผิวด้านข้าง = 2πrh', { W: 440, H: 285 }),
+    h6dOld('ลอกฉลากกระป๋อง', el => el.append(cydUnroll())),
+    f6dEq('หาพื้นที่ผิวด้านข้าง', [{ e: '2πrh = 2 × {22|7} × 7 × 10' }, { e: '= 44 × 10', w: 'เส้นรอบวง = 2 × 22/7 × 7 = 44', n: '' }, { e: '= *440 ตร.ซม.', w: '', n: '', ans: 1 }], { q: 'ทรงกระบอกรัศมี 7 ซม. สูง 10 ซม. มีพื้นที่ผิวด้านข้างเท่าใด (π ≈ 22/7)', fin: 'หาเส้นรอบวงก่อน แล้วคูณความสูง', say: 'สี่ร้อยสี่สิบตารางเซนติเมตร' }),
+    pgdTry(L, 'ผิวข้างทรงกระบอก', 5)],
+
+  8313: L => [
+    h6dB('พื้นที่ผิวทั้งหมดของทรงกระบอก', [[cydAt(60, 0, cyCylNet(7, 10, { W: 320, H: 230 })), 'รูปคลี่: วงกลม 2 วง + สี่เหลี่ยมผืนผ้า'], [cydT(80, 60, 'ฐาน 2 วง = 2πr²', '#C2185B'), 'วงกลมละ πr²'],
+      [cydT(220, 122, 'ผิวข้าง = 2πrh', H6C.g), 'สี่เหลี่ยมยาว 2πr กว้าง h'], [cydT(220, 250, 'พื้นที่ผิวทั้งหมด = 2πr² + 2πrh', H6C.p, 'r4d-big'), 'รวมทุกส่วนของรูปคลี่']], 'พื้นที่ผิวทั้งหมด = 2πr² + 2πrh', { W: 440, H: 265 }),
+    q5dChip('ปิดหรือเปิด นับฐานกี่วง', 'แตะเลือกสิ่งของ (รัศมี 7 สูง 10) ดูว่านับส่วนใดบ้าง (ลองให้ครบ 3 แบบ)', [0, 1, 2], i => ['กระป๋องปิด', 'ถังไม่มีฝา', 'ท่อเปิดหัวท้าย'][i], i => { if (i == null) return { s: cydT(200, 100, 'แตะสิ่งของด้านล่าง', '#8E86B0'), H: 200 };
+      const nb = [2, 1, 0][i], tot = nb * 154 + 440; return { s: cydAt(0, 0, cyCyl(7, 10, { W: 200, H: 200, pad: 28, col: i === 2 ? '#C9C3E6' : undefined })) + cydT(300, 60, `ฐาน ${nb} วง = ${nb * 154}`, '#C2185B') + cydT(300, 105, 'ผิวข้าง = 440', H6C.g) + cydT(300, 150, `รวม ${tot}`, H6C.ink, 'r4d-big'), H: 200, note: `${['กระป๋องปิดมีฐาน 2 วง', 'ถังไม่มีฝามีก้น 1 วง', 'ท่อเปิดหัวท้ายมีแต่ผิวข้าง'][i]} → <b>${tot}</b> ตร.ซม.` }; }),
+    pgdShow('ทรงกระบอกที่บอกเส้นผ่านศูนย์กลาง', { W: 300, H: 230, fig: cydAt(0, 0, cyCyl(7, 10, { d: '14 ซม.', h: '10 ซม.', W: 300, H: 230 })), q: 'ทรงกระบอกเส้นผ่านศูนย์กลาง 14 ซม. สูง 10 ซม. มีพื้นที่ผิวทั้งหมดเท่าใด (π ≈ 22/7)',
+      steps: [{ w: 'r = 14 ÷ 2 = 7 ซม.', n: 'ใช้รัศมี ไม่ใช่เส้นผ่านศูนย์กลาง' }, { w: 'ฐาน 2 วง = 2 × 22/7 × 7 × 7 = 308', n: '' }, { w: 'ผิวข้าง = 2 × 22/7 × 7 × 10 = 440', n: '' }, { w: 'รวม = 748 ตร.ซม.', n: '', ans: 1 }], fin: 'ระวังรัศมีกับเส้นผ่านศูนย์กลาง', say: 'เจ็ดร้อยสี่สิบแปดตารางเซนติเมตร' }),
+    pgdTry(L, 'ผิวทั้งหมดทรงกระบอก', 5)],
+
+  8314: L => [
+    h6dB('ปริมาตรทรงกระบอก', [[cydAt(0, 10, cyPrism(cyHex(1.3), 4, { W: 180, H: 180, pad: 24 })), 'ปริซึม: V = พื้นที่ฐาน × สูง'], [cydAt(220, 10, cyCyl(4, 5, { W: 200, H: 180, pad: 26 })), 'ทรงกระบอกก็หาแบบเดียวกัน ฐานเป็นวงกลม'],
+      [cydT(220, 210, 'V = πr² × h = πr²h', H6C.p, 'r4d-big'), 'พื้นที่ฐาน = πr² แล้วคูณความสูง']], 'V = πr²h', { W: 440, H: 230 }),
+    q5dChip('รัศมีเพิ่ม ปริมาตรเพิ่มเท่าใด', 'แตะเลือกรัศมี (สูง 10 เท่าเดิม) ดูปริมาตร (ลองให้ครบ 3 ค่า)', [3.5, 7, 14, 21], r => `r = ${r}`, r => r == null ? { s: cydT(200, 100, 'แตะรัศมีด้านล่าง', '#8E86B0'), H: 200 } : (() => { const V = 22 / 7 * r * r * 10;
+      return { s: cydAt(0, 0, cyCyl(r, 10, { W: 200, H: 200, pad: 22 })) + cydT(300, 70, `πr² = ${22 / 7 * r * r}`, '#C2185B') + cydT(300, 120, `V = ${V.toLocaleString('en-US')}`, H6C.p, 'r4d-big'), H: 200, note: `รัศมี ${r} → ปริมาตร <b>${V.toLocaleString('en-US')}</b> ลบ.หน่วย (รัศมีเพิ่ม 2 เท่า ปริมาตรเพิ่ม 4 เท่า)` }; })()),
+    pgdShow('ถังน้ำจุกี่ลิตร', { W: 300, H: 230, fig: cydAt(0, 0, cyCyl(7, 10, { r: '70 ซม.', h: '100 ซม.', W: 300, H: 230 })), q: 'ถังน้ำทรงกระบอก รัศมีภายใน 70 ซม. สูง 100 ซม. จุน้ำได้กี่ลิตร (π ≈ 22/7)',
+      steps: [{ w: 'พื้นที่ฐาน = 22/7 × 70 × 70 = 15,400', n: '' }, { w: 'V = 15,400 × 100 = 1,540,000 ลบ.ซม.', n: '' }, { w: '= 1,540 ลิตร', n: 'หาร 1,000', ans: 1 }], fin: 'ลบ.ซม. หาร 1,000 ได้ลิตร', say: 'จุน้ำได้หนึ่งพันห้าร้อยสี่สิบลิตร' }),
+    f6dEq('ท่อกลวง', [{ e: 'V = πR²h − πr²h' }, { e: '= {22|7} × 14² × 20 − {22|7} × 7² × 20', w: 'ทรงกระบอกนอก − ทรงกระบอกใน', n: '' }, { e: '= 12,320 − 3,080', w: '', n: '' }, { e: '= *9,240 ลบ.ซม.', w: '', n: '', ans: 1 }], { q: 'ท่อยาว 20 ซม. รัศมีนอก 14 ซม. รัศมีใน 7 ซม. เนื้อท่อมีปริมาตรเท่าใด (π ≈ 22/7)', fin: 'ปริมาตรเนื้อท่อ = นอก − ใน', say: 'เก้าพันสองร้อยสี่สิบลูกบาศก์เซนติเมตร' }),
+    pgdTry(L, 'ปริมาตรทรงกระบอก', 5)],
+
+  8315: L => [
+    f6dEq('ย้อนหาความสูง', [{ e: '{22|7} × 14 × 14 × h = 6,160' }, { e: '616 × h = 6,160', w: 'พื้นที่ฐาน πr² = 616', n: '' }, { e: 'h = 6,160 ÷ 616 = *10', w: '', n: '', ans: 1 }], { q: 'ทรงกระบอกรัศมี 14 ซม. ปริมาตร 6,160 ลบ.ซม. สูงเท่าใด (π ≈ 22/7)', fin: 'ความสูง = ปริมาตร ÷ πr²', say: 'สูงสิบเซนติเมตร' }),
+    f6dEq('ย้อนหารัศมี', [{ e: '{22|7} × r² × 10 = 1,540' }, { e: 'r² = 1,540 × 7 ÷ 220 = 49', w: 'หาร π × 10 ทั้งสองข้าง', n: '' }, { e: 'r = √49 = *7', w: 'ถอดรากที่สอง', n: '', ans: 1 }], { q: 'ทรงกระบอกสูง 10 ซม. ปริมาตร 1,540 ลบ.ซม. รัศมียาวเท่าใด (π ≈ 22/7)', fin: 'หา r² ก่อน แล้วถอดรากที่สอง', say: 'รัศมียาวเจ็ดเซนติเมตร' }),
+    pgdShow('เทน้ำจากกล่องลงแก้ว', { W: 400, H: 200, fig: cydAt(0, 10, cydBoxF(5, 4, 3, { l: '', w: '', h: '', W: 200, H: 180 })) + cydT(205, 100, '→', H6C.ink, 'r4d-big') + cydAt(220, 0, cyCyl(4, 6, { r: '7', h: 'h', W: 180, H: 200, pad: 26 })), q: 'เทน้ำ 1,540 ลบ.ซม. จากกล่องลงแก้วทรงกระบอกรัศมี 7 ซม. น้ำในแก้วสูงเท่าใด (π ≈ 22/7)',
+      steps: [{ w: 'ปริมาตรน้ำเท่าเดิม = 1,540', n: '' }, { w: 'พื้นที่ก้นแก้ว = 22/7 × 7 × 7 = 154', n: '' }, { w: 'h = 1,540 ÷ 154 = 10 ซม.', n: '', ans: 1 }], fin: 'เปลี่ยนภาชนะ ปริมาตรน้ำไม่เปลี่ยน', say: 'น้ำสูงสิบเซนติเมตร' }),
+    pgdTry(L, 'ย้อนหาทรงกระบอก', 6)],
+
+  8316: L => [
+    h6dB('ด้านนอก หรือ ข้างใน', [[`<rect x="12" y="12" width="200" height="150" rx="14" fill="${H6C.mint}"/>` + cydT(112, 50, 'ด้านนอก', H6C.g, 'r4d-big') + cydT(112, 90, 'ทาสี ห่อ ติดฉลาก หุ้ม', H6C.g, 'r4d-sm') + cydT(112, 130, '→ พื้นที่ผิว (ตร.หน่วย)', H6C.g), 'สิ่งที่อยู่<b>รอบนอก</b> ใช้พื้นที่ผิว หน่วยเป็นตารางหน่วย'],
+      [`<rect x="228" y="12" width="200" height="150" rx="14" fill="${H6C.sky}"/>` + cydT(328, 50, 'ข้างใน', H6C.b, 'r4d-big') + cydT(328, 90, 'เติม บรรจุ จุ เท', H6C.b, 'r4d-sm') + cydT(328, 130, '→ ปริมาตร (ลบ.หน่วย)', H6C.b), 'สิ่งที่อยู่<b>ข้างใน</b> ใช้ปริมาตร หน่วยเป็นลูกบาศก์หน่วย'],
+      [cydT(220, 200, 'อ่านโจทย์ → เลือกเครื่องมือ → เลือกสูตร', H6C.p), 'ตัดสินใจก่อนว่าต้องหาอะไร แล้วจึงเลือกสูตร']], 'ด้านนอก = พื้นที่ผิว ข้างใน = ปริมาตร', { W: 440, H: 220 }),
+    h6dOld('เลือกเครื่องมือจากสถานการณ์', el => el.append(rjdPick('สถานการณ์นี้ต้องหาพื้นที่ผิวหรือปริมาตร', [['ทาสีถังน้ำทรงกระบอก', 0], ['เติมน้ำให้เต็มถัง', 1], ['ห่อกล่องของขวัญ', 0], ['เทปูนลงแบบหล่อเสา', 1], ['ติดฉลากรอบกระป๋อง', 0], ['บรรจุทรายลงกล่อง', 1]], ['พื้นที่ผิว', 'ปริมาตร'],
+      i => ['สีทาอยู่รอบนอก', 'น้ำอยู่ข้างใน', 'กระดาษห่ออยู่ด้านนอก', 'ปูนเต็มข้างในแบบหล่อ', 'ฉลากพันรอบผิวข้าง', 'ทรายอยู่ข้างในกล่อง'][i]))),
+    pgdShow('บรรจุภัณฑ์ประหยัดกระดาษ', { W: 400, H: 200, fig: cydAt(0, 0, cydBoxF(3, 2, 4, { W: 200, H: 200 })) + cydAt(200, 0, cydBoxF(2, 2, 6, { W: 200, H: 200 })) + cydT(30, 30, 'A', H6C.ink, 'r4d-big') + cydT(230, 30, 'B', H6C.ink, 'r4d-big'), q: 'กล่อง A (2 × 3 × 4) กับกล่อง B (2 × 2 × 6) ซม. จุเท่ากันไหม ใบใดใช้กระดาษห่อน้อยกว่า',
+      steps: [{ w: 'V: A = 24, B = 24 จุเท่ากัน', n: 'ปริมาตร = ข้างใน' }, { w: 'พื้นที่ผิว A = 2(6 + 8 + 12) = 52', n: 'พื้นที่ผิว = ด้านนอก' }, { w: 'พื้นที่ผิว B = 2(4 + 12 + 12) = 56', n: '' }, { w: 'A ใช้กระดาษน้อยกว่า', n: '', ans: 1 }], fin: 'ปริมาตรเท่ากัน พื้นที่ผิวอาจไม่เท่ากัน', say: 'กล่อง เอ ใช้กระดาษน้อยกว่า' }),
+    pgdTry(L, 'พิชิตปริซึมและทรงกระบอก', 6)]
+};
+LESSONS_M2C3.forEach(L => { const f = CYD_TEACH[L.id]; if (!f || L.boss) return; L.teach = f(L).filter(Boolean); L.__pracDone = 1; L.learned = true; });
 
 /* =========================================================
    v322 (ผู้ใช้ขอ): รูปบนกระดาน / ดินสอ / ชิป (svg.r4d-svg) ดูเป็น 3 มิติ — prefix dp3
