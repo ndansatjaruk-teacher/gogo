@@ -3003,6 +3003,9 @@ const CITIES = [
   /* v340 (ผู้ใช้ขอ): ม.2 บทที่ 10 การให้เหตุผลทางเรขาคณิต — 18 ด่าน 9001–9018 + บอส 9019 (m2h.js เกม/บอส · m2hd.js หน้าสอน) */
   { id: 110, grade: 8, name: 'เมืองนักสืบตรรกะ', chapter: 'บทที่ 10 การให้เหตุผลทางเรขาคณิต', lessons: LESSONS_M2C10,
     theme: { detect: true, hills: ['#E8E0F7', '#DCD2F2', '#EEE8FA'], far: '#F5F1FC', edge: ['dtboard', 'dtoffice', 'dtlamp', 'dthouse'], small: ['dtbook', 'dtmagnify', 'dtprints', 'dtbox', 'dtbench', 'dthydrant'] } },
+  /* v341 (ผู้ใช้ขอ): ม.2 บทที่ 11 การแยกตัวประกอบของพหุนามดีกรีสอง — 18 ด่าน 9101–9118 + บอส 9119 (m2f.js เกม/บอส · m2fd.js หน้าสอน) */
+  { id: 111, grade: 8, name: 'เมืองนักสืบตัวประกอบ', chapter: 'บทที่ 11 การแยกตัวประกอบของพหุนามดีกรีสอง', lessons: LESSONS_M2C11,
+    theme: { detect: true, hills: ['#FBE6D6', '#F6D9C4', '#FCEBDF'], far: '#FEF5EE', edge: ['dthouse', 'dtlamp', 'dtoffice', 'dtboard'], small: ['dtprints', 'dtbook', 'dtbox', 'dtmagnify', 'dthydrant', 'dtbench'] } },
   { id: 93, grade: 9, name: 'ขั้วโลกสถิติ', chapter: 'บทที่ 6 สถิติ (3)', lessons: LESSONS_M3C6,
     theme: { polar: true, hills: ['#E4F2FC', '#D6ECFA', '#EAF0FD'], far: '#F2F8FE', edge: ['igloo', 'snowman', 'iceberg', 'sled'], small: ['icecrys', 'snowpile', 'plflag', 'icecrys', 'snowpile', 'plpengs'] } },
   /* v240 (ผู้ใช้ขอ): ม.3 บทที่ 11 อัตราส่วนตรีโกณมิติ (หนังสือ สสวท. เล่ม 2 บทที่ 5 — ผู้ใช้นับต่อเนื่องเป็นบทที่ 11) */

@@ -5123,3 +5123,13 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .grd-list:empty{display:none}
 .grd-proof{color:#2B2550;font-size:17px}
 .grd-proof li{margin:2px 0}
+/* v341 ม.2 บทที่ 11 การแยกตัวประกอบ (m2f.js / m2fd.js) */
+.fcd-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px}
+.fcd-pr{min-width:84px}
+.fcd-pr.no{border-color:#F3B9CC;background:#FDECF2;opacity:1}
+.fcd-pr.ok{border-color:#9FDCBF;background:#E9F8F0}
+.fcd-log{display:flex;flex-direction:column;gap:4px;min-height:30px;max-height:120px;overflow:hidden;font:700 18px var(--font-num);color:#6B6390}
+.fcd-row.ok{color:#1B8862}
+.pnd-line .fcd-f{display:inline-flex;min-width:40px;justify-content:center;padding:4px 10px;border-radius:12px;background:#fff;border:2px solid #E4DDF6;font:800 22px var(--font-num)}
+.pnd-line .fcd-f.ok{border-color:#9FDCBF;background:#E9F8F0;color:#1B8862}
+.tg-board.fcd-tiles .tg-scene{max-height:min(40vh,320px)}

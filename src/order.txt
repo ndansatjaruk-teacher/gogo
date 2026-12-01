@@ -127,6 +127,7 @@ grades/m2/m2n.js
 grades/m2/m2g.js
 grades/m2/m2k.js
 grades/m2/m2h.js
+grades/m2/m2f.js
 app/lessons.js
 app/seeboard.js
 app/learn.js
@@ -191,5 +192,6 @@ grades/m2/m2nd.js
 grades/m2/m2gd.js
 grades/m2/m2kd.js
 grades/m2/m2hd.js
+grades/m2/m2fd.js
 app/depth3d.js
 app/app.js
