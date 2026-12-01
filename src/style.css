@@ -5018,3 +5018,17 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .cy-net svg{touch-action:none}
 .cy-net{width:min(520px,62cqw)}
 .tg-board .tg-scene.cy-netsv{width:auto;height:min(330px,42vh);max-height:none;max-width:64cqw;overflow:hidden}
+/* v336 ม.2 บทที่ 4 การแปลงทางเรขาคณิต (m2t.js / m2td.js) */
+.tx-lb{font-size:19px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.tx-big{font-size:22px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.pgq .tg-fig .tx-fig{width:min(460px,46cqw);max-height:min(56cqh,380px)}
+.pgq .colstack > .tg-fig .tx-fig{width:min(520px,58cqw);max-height:min(50cqh,340px)}
+.xfig .tx-fig{max-height:210px}
+.txplot .k1brd{width:min(600px,60cqw)}
+.txplot .k1brd svg{max-height:min(62cqh,440px)}
+.cy-tabs{flex-shrink:0}
+.cy-tabs .cy-tab{min-height:46px!important;height:auto}
+.tx-sim .tg-scene .k1n,.tx-puz .k1n{font-size:16px}
+.tx-nw{white-space:nowrap}
+.tx-sim .tg-board .tg-scene{width:auto;height:min(380px,46vh);max-height:none;max-width:60cqw}
+.tx-sim.tx-tabs .tg-board .tg-scene{height:min(320px,39vh)}

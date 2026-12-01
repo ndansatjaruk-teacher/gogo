@@ -2983,6 +2983,9 @@ const CITIES = [
   /* v335 (ผู้ใช้ขอ): ม.2 บทที่ 3 ปริซึมและทรงกระบอก — 16 ด่าน 8301–8316 + บอส 8319 (m2c.js เกม/บอส · m2cd.js หน้าสอน) */
   { id: 105, grade: 8, name: 'เมืองนักสืบรูปทรง', chapter: 'บทที่ 3 ปริซึมและทรงกระบอก', lessons: LESSONS_M2C3,
     theme: { detect: true, hills: ['#F6EBD5', '#EEDFC2', '#F2E6DA'], far: '#FAF3E6', edge: ['dtoffice', 'dthouse', 'dtlamp', 'dtboard'], small: ['dtbox', 'dtbook', 'dtmagnify', 'dtprints', 'dtbench', 'dthydrant'] } },
+  /* v336 (ผู้ใช้ขอ): ม.2 บทที่ 4 การแปลงทางเรขาคณิต — 15 ด่าน 8401–8415 + บอส 8419 (m2t.js เกม/บอส · m2td.js หน้าสอน) */
+  { id: 106, grade: 8, name: 'เมืองนักสืบเงากระจก', chapter: 'บทที่ 4 การแปลงทางเรขาคณิต', lessons: LESSONS_M2C4,
+    theme: { detect: true, hills: ['#EDE6FA', '#E2D8F5', '#EAE2F2'], far: '#F6F2FC', edge: ['dtoffice', 'dthouse', 'dtlamp', 'dtboard'], small: ['dtbox', 'dtbook', 'dtmagnify', 'dtprints', 'dtbench', 'dthydrant'] } },
   /* v248 (ผู้ใช้ขอ): ม.2 บทที่ 5 สมบัติของเลขยกกำลัง — 18 ด่าน 8501–8518 + บอส 8519 (ความยากเท่าแบบฝึกหัดที่ผู้ใช้ส่งมา) */
   { id: 98, grade: 8, name: 'เมืองนักสืบเลขยกกำลัง', chapter: 'บทที่ 5 สมบัติของเลขยกกำลัง', lessons: LESSONS_M2C5,
     theme: { detect: true, hills: ['#DDE4F6', '#D1DAF0', '#EFE6DA'], far: '#ECF0FA', edge: ['dtoffice', 'dtlamp', 'dthouse', 'dtboard'], small: ['dtbook', 'dtmagnify', 'dtbox', 'dtprints', 'dtbench', 'dthydrant'] } },
