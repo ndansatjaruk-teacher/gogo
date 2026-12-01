@@ -5069,6 +5069,10 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .pnd-cell{min-width:110px;min-height:54px;font:800 22px var(--font-num);background:#fff;border:2px dashed #C9BEEA;border-radius:12px}
 .pnd-cell[disabled]{border-style:solid;opacity:1;color:#2B2550}
 .pnq .tg-fig .pn-sticks{width:min(480px,48cqw)!important;max-height:none!important}
+/* v337: ป้าย r4d-* ในหน้าลงมือเอง (tgScene) ใช้ขนาดเดียวกับกระดาน */
+.tg-scene .r4d-tx{font:800 19px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tg-scene .r4d-sm{font:800 15px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.tg-scene .r4d-big{font:900 26px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -53853,14 +53857,14 @@ function pndMinus(rounds) {
 
 /* ---------- ③ โมเดลพื้นที่ (x + a)(x + b): ลากขอบขวา (a) และขอบล่าง (b) ---------- */
 function pndArea(missions) { return txdBig(pndArea0(missions)); }
-function pndArea0(missions) { const O = [70, 46], X = 150, U = 26, W = 470, H = 370;
+function pndArea0(missions) { const O = [70, 46], X = 190, U = 30, W = 520, H = 440;
   const hs = st => ({ a: [O[0] + X + st.a * U, O[1] + (X + st.b * U) / 2], b: [O[0] + (X + st.a * U) / 2, O[1] + X + st.b * U] });
   return tgScene({ W, H, st: { a: 2, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> ที่ขอบขวาและขอบล่าง เปลี่ยนตัวเลขในวงเล็บ ดูพื้นที่ทั้ง 4 ส่วนของ (x + a)(x + b)',
     svg: st => { const a = st.a, b = st.b, x1 = O[0] + X, y1 = O[1] + X, x2 = x1 + a * U, y2 = y1 + b * U; let s = '';
       s += `<rect x="${O[0]}" y="${O[1]}" width="${X}" height="${X}" fill="#CFE3F7" stroke="#2B2550" stroke-width="2"/>` + `<rect x="${x1}" y="${O[1]}" width="${a * U}" height="${X}" fill="#CDEEDD" stroke="#2B2550" stroke-width="2"/>` + `<rect x="${O[0]}" y="${y1}" width="${X}" height="${b * U}" fill="#CDEEDD" stroke="#2B2550" stroke-width="2"/>` + `<rect x="${x1}" y="${y1}" width="${a * U}" height="${b * U}" fill="#FFE3B8" stroke="#2B2550" stroke-width="2"/>`;
       for (let i = 1; i < a; i++) s += `<path d="M${x1 + i * U} ${O[1]} V${y2}" stroke="#2B2550" stroke-width=".8" opacity=".5"/>`; for (let j = 1; j < b; j++) s += `<path d="M${O[0]} ${y1 + j * U} H${x2}" stroke="#2B2550" stroke-width=".8" opacity=".5"/>`;
-      s += pndT(O[0] + X / 2, O[1] + X / 2 + 8, 'x²', H6C.b, 'r4d-big') + pndT(x1 + a * U / 2, O[1] + X / 2 + 6, `${a > 1 ? a : ''}x`, H6C.g) + pndT(O[0] + X / 2, y1 + b * U / 2 + 6, `${b > 1 ? b : ''}x`, H6C.g) + pndT(x1 + a * U / 2, y1 + b * U / 2 + 6, `${a * b}`, H6C.o);
-      s += pndT(O[0] + X / 2, O[1] - 12, 'x', H6C.ink) + pndT(x1 + a * U / 2, O[1] - 12, `${a}`, H6C.ink) + pndT(O[0] - 14, O[1] + X / 2 + 6, 'x', H6C.ink, 'r4d-tx', 'end') + pndT(O[0] - 14, y1 + b * U / 2 + 6, `${b}`, H6C.ink, 'r4d-tx', 'end');
+      s += pndT(O[0] + X / 2, O[1] + X / 2 + 8, 'x²', H6C.b, 'r4d-big') + pndT(x1 + a * U / 2, O[1] + X / 2 + 8, `${a > 1 ? a : ''}x`, H6C.g, 'r4d-big') + pndT(O[0] + X / 2, y1 + b * U / 2 + 8, `${b > 1 ? b : ''}x`, H6C.g, 'r4d-big') + pndT(x1 + a * U / 2, y1 + b * U / 2 + 8, `${a * b}`, H6C.o, 'r4d-big');
+      s += pndT(O[0] + X / 2, O[1] - 12, 'x', H6C.ink, 'r4d-big') + pndT(x1 + a * U / 2, O[1] - 12, `${a}`, H6C.ink, 'r4d-big') + pndT(O[0] - 14, O[1] + X / 2 + 8, 'x', H6C.ink, 'r4d-big', 'end') + pndT(O[0] - 14, y1 + b * U / 2 + 8, `${b}`, H6C.ink, 'r4d-big', 'end');
       const P = hs(st); return s + pgdHandle(...P.a) + pgdHandle(...P.b); },
     drag: (p, st) => { const g = pgdGrab(st, p, hs(st)), n = { ...st, ...g }; if (g.h === 'a') n.a = Math.max(1, Math.min(6, Math.round((p[0] - O[0] - X) / U))); if (g.h === 'b') n.b = Math.max(1, Math.min(6, Math.round((p[1] - O[1] - X) / U))); return n; },
     info: st => `(x + ${st.a})(x + ${st.b}) = x² + ${st.a > 1 ? st.a : ''}x + ${st.b > 1 ? st.b : ''}x + ${st.a * st.b} = <b>${pnNw(pnStr(pnMul(pnLin(1, st.a), pnLin(1, st.b))))}</b>`, missions }); }
