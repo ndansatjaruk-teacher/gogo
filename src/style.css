@@ -5110,3 +5110,16 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .xfig .ln-fig{max-height:210px}
 .lnd-tap{touch-action:none;cursor:pointer}
 .lnd-q{font-size:18px}
+/* v340 ม.2 บทที่ 10 การให้เหตุผลทางเรขาคณิต (m2h.js / m2hd.js) */
+.pgq .tg-fig .gr-fig{width:min(440px,44cqw)}
+.grd-row{display:flex;gap:16px;align-items:center;justify-content:center;width:100%}
+.grd-row .grd-con{flex:0 1 400px}
+.grd-row .grd-con .tg-scene{width:100%;height:auto;max-height:min(42vh,300px)}
+.grd-side{display:flex;flex-direction:column;gap:8px;flex:1 1 420px;max-width:520px}
+.grd-cards{display:flex;flex-direction:column;gap:8px}
+.grd-card{min-height:48px;padding:8px 14px;font-size:16px;line-height:1.35;text-align:left;background:#fff;border:2px solid #E4DDF6;border-radius:14px}
+.grd-card.ok{display:none}
+.grd-list{margin:0;padding-left:26px;font-size:16px;line-height:1.4;color:#1B8862;font-weight:700}
+.grd-list:empty{display:none}
+.grd-proof{color:#2B2550;font-size:17px}
+.grd-proof li{margin:2px 0}
