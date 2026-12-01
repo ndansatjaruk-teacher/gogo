@@ -118,9 +118,9 @@ def run():
     check('box14', 8614, 'ตารางช่องคูณ', lambda: taps('.pnd-cell', 2200)); check('box15', 8615, 'ตารางช่องหลาย', lambda: taps('.pnd-cell', 2200))
     check('div17', 8617, 'หารทีละพจน์', lambda: taps('.pnd-line.ia .pnd-tile', 2400))
     def area():
-        drag((171, 222), (171, 274))
+        drag((195, 266), (195, 326))
         if not locked(): raise Exception('unlocked after one mission')
-        drag((171, 274), (171, 300)); drag((272, 173), (298, 173))
+        drag((195, 326), (195, 356)); drag((320, 201), (350, 201))
     check('area14', 8614, 'โมเดลพื้นที่', area)
     for lid, word in ((8601, 'แทนค่า'), (8602, 'คูณเลขยกกำลัง'), (8607, 'ดีกรีของพหุนาม'), (8610, 'รูปที่ n'), (8612, 'คิดเลขเร็ว'), (8613, 'คูณกระจาย'), (8616, 'ตัด x')): check(f'chip{lid - 8600}', lid, word, chips)
     # the polynomial engine: products / quotients agree with substitution

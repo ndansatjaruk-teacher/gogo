@@ -5062,3 +5062,7 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .pnd-cell{min-width:110px;min-height:54px;font:800 22px var(--font-num);background:#fff;border:2px dashed #C9BEEA;border-radius:12px}
 .pnd-cell[disabled]{border-style:solid;opacity:1;color:#2B2550}
 .pnq .tg-fig .pn-sticks{width:min(480px,48cqw)!important;max-height:none!important}
+/* v337: ป้าย r4d-* ในหน้าลงมือเอง (tgScene) ใช้ขนาดเดียวกับกระดาน */
+.tg-scene .r4d-tx{font:800 19px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tg-scene .r4d-sm{font:800 15px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.tg-scene .r4d-big{font:900 26px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
