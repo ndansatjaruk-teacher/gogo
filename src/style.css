@@ -5066,3 +5066,35 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .tg-scene .r4d-tx{font:800 19px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .tg-scene .r4d-sm{font:800 15px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .tg-scene .r4d-big{font:900 26px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+/* v338 ม.2 บทที่ 8 ความเท่ากันทุกประการ (m2g.js / m2gd.js) */
+.cg-nw{white-space:nowrap}
+.cg-lb{font-size:21px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.cg-sv{font-size:19px;font-weight:800;fill:#2B2550;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.cg-sm{font-size:16px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.pgq .tg-fig .cg-fig{width:min(460px,46cqw);max-height:min(56cqh,360px)}
+.pgq .colstack > .tg-fig .cg-fig{width:min(520px,58cqw);max-height:min(46cqh,300px)}
+.xfig .cg-fig{max-height:210px}
+.cgq .tg-left .tg-fig .cg-fig,.cgq .tg-left > .tg-fig .cg-fig{width:min(470px,44cqw);max-height:min(50cqh,330px)}
+.cgq .tg-left{flex:1 1 440px;max-width:560px}
+.cgd-fig{width:440px;max-width:100%;margin:0 auto}
+.cgd-fig svg{max-height:236px}
+.cgd-slot{display:inline-flex;min-width:38px;justify-content:center;border-bottom:3px dashed #C2185B;color:#C2185B;margin:0 2px}
+.cgd-slot.ok{border-bottom-style:solid;color:#2B2550}
+.cgd-fin{font-size:20px;min-height:30px}
+.cgd-pf{display:flex;gap:18px;align-items:center;justify-content:center;width:100%;flex-wrap:nowrap}
+.cgd-pl{display:flex;flex-direction:column;gap:8px;align-items:center;flex:0 1 360px}
+.cgd-pl .cgd-fig{width:min(340px,30cqw)}
+.cgd-gv{font-size:17px;line-height:1.5;text-align:center;color:#2B2550}
+.cgd-pr{display:flex;flex-direction:column;gap:10px;align-items:center;flex:1 1 460px;max-width:560px}
+.cgd-tb{border-collapse:separate;border-spacing:0 5px;width:100%;font:700 19px var(--font-num);color:#2B2550}
+.cgd-tb th{font-size:15px;color:#6B6390;text-align:left;padding:0 10px}
+.cgd-tb td{background:#fff;padding:6px 12px;border:2px solid #EEE8FA;white-space:nowrap}
+.cgd-tb td:first-child{border-radius:12px 0 0 12px;border-right:0}
+.cgd-tb td.cgd-why{border-radius:0 12px 12px 0;color:#7A7299;min-width:150px}
+.cgd-tb td.cgd-why.cur{border-color:#F0B53C;background:#FFF6D6;color:#8A5A00}
+.cgd-tb td.cgd-why.ok{color:#1B8862;background:#E9F8F0;border-color:#9FDCBF}
+.cgd-rs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cgd-rs .cgd-r{min-height:46px;font-size:17px;padding:4px 12px}
+.cgd-trace{touch-action:none;cursor:grab}
+.cy-tabs .cgd-no{border-color:#F3B9CC;color:#C2185B}
+.tx-sim.tx-tabs .tg-board.cgd-trace .tg-scene{height:min(300px,36vh)}

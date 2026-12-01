@@ -2994,6 +2994,9 @@ const CITIES = [
     theme: { detect: true, hills: ['#FBE3EC', '#F5D4E1', '#F7E2EA'], far: '#FDF2F6', edge: ['dtoffice', 'dthouse', 'dtlamp', 'dtboard'], small: ['dtbox', 'dtbook', 'dtmagnify', 'dtprints', 'dtbench', 'dthydrant'] } },
   { id: 94, grade: 8, name: 'เมืองนักสืบข้อมูล', chapter: 'บทที่ 7 สถิติ (2)', lessons: LESSONS_M2C7,
     theme: { detect: true, hills: ['#E6DDF6', '#DCD1F0', '#F2E6DA'], far: '#F1ECFA', edge: ['dtlamp', 'dthouse', 'dtboard', 'dtoffice'], small: ['dtmagnify', 'dtbook', 'dtprints', 'dthydrant', 'dtbench', 'dtbox'] } },
+  /* v338 (ผู้ใช้ขอ): ม.2 บทที่ 8 ความเท่ากันทุกประการ — 16 ด่าน 8801–8816 + บอส 8819 (m2g.js เกม/บอส · m2gd.js หน้าสอน) */
+  { id: 108, grade: 8, name: 'เมืองนักสืบฝาแฝด', chapter: 'บทที่ 8 ความเท่ากันทุกประการ', lessons: LESSONS_M2C8,
+    theme: { detect: true, hills: ['#DDF3EA', '#CDEBDF', '#E2F2EC'], far: '#F1FAF6', edge: ['dtoffice', 'dthouse', 'dtlamp', 'dtboard'], small: ['dtbox', 'dtbook', 'dtmagnify', 'dtprints', 'dtbench', 'dthydrant'] } },
   { id: 93, grade: 9, name: 'ขั้วโลกสถิติ', chapter: 'บทที่ 6 สถิติ (3)', lessons: LESSONS_M3C6,
     theme: { polar: true, hills: ['#E4F2FC', '#D6ECFA', '#EAF0FD'], far: '#F2F8FE', edge: ['igloo', 'snowman', 'iceberg', 'sled'], small: ['icecrys', 'snowpile', 'plflag', 'icecrys', 'snowpile', 'plpengs'] } },
   /* v240 (ผู้ใช้ขอ): ม.3 บทที่ 11 อัตราส่วนตรีโกณมิติ (หนังสือ สสวท. เล่ม 2 บทที่ 5 — ผู้ใช้นับต่อเนื่องเป็นบทที่ 11) */
