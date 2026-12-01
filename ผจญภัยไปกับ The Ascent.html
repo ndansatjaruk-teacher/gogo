@@ -5025,6 +5025,20 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .cy-net svg{touch-action:none}
 .cy-net{width:min(520px,62cqw)}
 .tg-board .tg-scene.cy-netsv{width:auto;height:min(330px,42vh);max-height:none;max-width:64cqw;overflow:hidden}
+/* v336 ม.2 บทที่ 4 การแปลงทางเรขาคณิต (m2t.js / m2td.js) */
+.tx-lb{font-size:19px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.tx-big{font-size:22px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.pgq .tg-fig .tx-fig{width:min(460px,46cqw);max-height:min(56cqh,380px)}
+.pgq .colstack > .tg-fig .tx-fig{width:min(520px,58cqw);max-height:min(50cqh,340px)}
+.xfig .tx-fig{max-height:210px}
+.txplot .k1brd{width:min(600px,60cqw)}
+.txplot .k1brd svg{max-height:min(62cqh,440px)}
+.cy-tabs{flex-shrink:0}
+.cy-tabs .cy-tab{min-height:46px!important;height:auto}
+.tx-sim .tg-scene .k1n,.tx-puz .k1n{font-size:16px}
+.tx-nw{white-space:nowrap}
+.tx-sim .tg-board .tg-scene{width:auto;height:min(380px,46vh);max-height:none;max-width:60cqw}
+.tx-sim.tx-tabs .tg-board .tg-scene{height:min(320px,39vh)}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -42710,6 +42724,387 @@ LESSONS_M2C3.push({ id: 8319, boss: true, place: 'รังจอมโจรร
   exam: EXAM_M2C3, pass: 16, bossName: 'จอมโจรรูปทรง', bossPal: 'yellow', emblem: 'V', bossKind: 'owlthief',
   winLine: 'จับจอมโจรรูปทรงได้แล้ว! แยกพื้นที่ผิวกับปริมาตรได้แม่นเหมือนนักสืบตัวจริง', loseLine: 'จอมโจรรูปทรงยังหนีไปได้ ลองทวนพื้นที่ผิวกับปริมาตรอีกนิดแล้วมาไล่จับใหม่นะ!' });
 
+/* =========================================================
+   ม.2 บทที่ 4 การแปลงทางเรขาคณิต — ด่าน 8401–8415 + บอส 8419 (v336 · ผู้ใช้ขอ) · prefix tx · เมือง 106
+   ตามแผน 15 ด่านของผู้ใช้: พื้นฐาน (1–2) · เลื่อนขนาน (3–5) · สะท้อน (6–8) · หมุน (9–12) · เปรียบเทียบ/หลายขั้น/พิชิต (13–15)
+   ผู้ใช้ขอ: เห็นภาพก่อนสูตร — ด่าน “เข้าใจหลักการ” ใช้รูปบนตาราง (ไม่มีแกน) ด่าน “บนระนาบพิกัด” จึงใช้พิกัด
+   ใช้ระนาบพิกัดของ ม.1 บทที่ 8 (k1Plane k1Plot) · ไฟล์นี้: รูปบนตาราง รูปบนระนาบ ชนิดข้อ เกม บอส · หน้าสอนอยู่ใน m2td.js
+   ========================================================= */
+const txR = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const txP = a => a[Math.floor(Math.random() * a.length)];
+const txNz = (a, b) => { let v = 0; while (!v) v = txR(a, b); return v; };
+const TXC = { a: '#2F7BC0', af: '#CFE3F7', b: '#E5487A', bf: '#FBD3E0', c: '#1B8862', cf: '#CDEEDD', ink: '#2B2550', line: '#7C5CE0', fade: '#B7AED3' };
+const txN = n => k1N(n), txPt = (x, y) => k1P(x, y), txPq = p => k1P(p[0], p[1]);
+/* the transformations (x, y) → (x′, y′) */
+const TX = {
+  tr: (a, b) => p => [p[0] + a, p[1] + b],
+  rx: () => p => [p[0], -p[1]], ry: () => p => [-p[0], p[1]], rd: () => p => [p[1], p[0]], rn: () => p => [-p[1], -p[0]],
+  vx: k => p => [2 * k - p[0], p[1]] /* สะท้อนข้ามเส้น x = k */, hy: k => p => [p[0], 2 * k - p[1]] /* ข้ามเส้น y = k */,
+  ccw: (c = [0, 0]) => p => [c[0] - (p[1] - c[1]), c[1] + (p[0] - c[0])], cw: (c = [0, 0]) => p => [c[0] + (p[1] - c[1]), c[1] - (p[0] - c[0])], h: (c = [0, 0]) => p => [2 * c[0] - p[0], 2 * c[1] - p[1]]
+};
+const txLab = (t, k = 1) => t + '′'.repeat(k);
+
+/* ---------- a plane with shapes: o = { r (half range), W, H } ---------- */
+const txPl = (o = {}) => { const r = o.r || 6; return k1Plane({ W: o.W || 380, H: o.H || 380, xr: o.xr || [-r, r], yr: o.yr || [-r, r] }); };
+const txT = (x, y, t, col = TXC.ink, cls = 'tx-lb', anc = 'middle') => `<text x="${a4n(x)}" y="${a4n(y)}" text-anchor="${anc}" class="${cls}" style="fill:${col}">${t}</text>`;
+/* a closed polygon on the plane with vertex labels pushed away from its centre */
+function txPoly(P, pts, col = TXC.a, fill = TXC.af, labs, o = {}) {
+  const c = pts.reduce((s, p) => [s[0] + p[0] / pts.length, s[1] + p[1] / pts.length], [0, 0]), X = p => P.X(p[0]), Y = p => P.Y(p[1]);
+  let s = `<path d="M${pts.map(p => `${a4n(X(p))} ${a4n(Y(p))}`).join(' L')}${pts.length > 2 ? ' Z' : ''}" fill="${pts.length > 2 ? fill : 'none'}" fill-opacity="${o.op ?? .55}" stroke="${col}" stroke-width="2.8" stroke-linejoin="round"${o.dash ? ' stroke-dasharray="7 5"' : ''}/>`;
+  pts.forEach((p, i) => { s += `<circle cx="${a4n(X(p))}" cy="${a4n(Y(p))}" r="4.2" fill="${col}"/>`; if (labs && labs[i]) { let dx = X(p) - P.X(c[0]), dy = Y(p) - P.Y(c[1]); const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; const q = txOffAx(P, X(p) + dx * 16, Y(p) + dy * 16); s += txT(q[0], q[1] + 6, labs[i], col); } });
+  return s; }
+/* a label centre too close to an axis (where the axis numbers sit) is pushed off it */
+const txOffAx = (P, x, y) => { const ax = P.X(0), ay = P.Y(0); if (y > ay - 15 && y < ay + 26) y = y < ay + 5 ? ay - 15 : ay + 32; /* ตัวเลขแกน X อยู่ใต้แกน */ if (x > ax - 30 && x < ax + 14) x = x < ax - 8 ? ax - 34 : ax + 16; /* ตัวเลขแกน Y อยู่ซ้ายแกน */ return [x, y]; };
+const txDot = (P, p, col = TXC.a, lab = '', dir) => { const d = dir || [p[0] >= 0 ? 1 : -1, p[1] >= 0 ? -1 : 1], q = lab ? txOffAx(P, P.X(p[0]) + d[0] * 14, P.Y(p[1]) + d[1] * (d[0] ? 14 : 22)) : [0, 0]; return `<circle cx="${a4n(P.X(p[0]))}" cy="${a4n(P.Y(p[1]))}" r="6" fill="${col}" stroke="#fff" stroke-width="2"/>` + (lab ? txT(q[0], q[1] + 6, lab, col, 'tx-lb', d[0] > 0 ? 'start' : d[0] < 0 ? 'end' : 'middle') : ''); };
+/* a line drawn across the plane: kind 'x' (x = k), 'y' (y = k), 'd' (y = x), 'n' (y = −x) */
+const txLine = (P, kind, k = 0, lab) => { const [a, b] = P.xr, [c, d] = P.yr, seg = { x: [[k, c], [k, d]], y: [[a, k], [b, k]], d: [[Math.max(a, c), Math.max(a, c)], [Math.min(b, d), Math.min(b, d)]], n: [[Math.max(a, -d), -Math.max(a, -d)], [Math.min(b, -c), -Math.min(b, -c)]] }[kind];
+  const s = `<path d="M${a4n(P.X(seg[0][0]))} ${a4n(P.Y(seg[0][1]))} L${a4n(P.X(seg[1][0]))} ${a4n(P.Y(seg[1][1]))}" stroke="${TXC.line}" stroke-width="3" stroke-dasharray="9 6" stroke-linecap="round"/>`;
+  return s + (lab ? txT(P.X(seg[1][0]) + (kind === 'x' ? 8 : kind === 'y' ? -4 : 6), P.Y(seg[1][1]) + (kind === 'y' ? -8 : 16), lab, TXC.line, 'tx-lb', kind === 'y' ? 'end' : 'start') : ''); };
+const txArrow = (P, p, q, col = TXC.c) => { const x1 = P.X(p[0]), y1 = P.Y(p[1]), x2 = P.X(q[0]), y2 = P.Y(q[1]), a = Math.atan2(y2 - y1, x2 - x1);
+  return `<path d="M${a4n(x1)} ${a4n(y1)} L${a4n(x2 - 9 * Math.cos(a))} ${a4n(y2 - 9 * Math.sin(a))}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><path d="M${a4n(x2)} ${a4n(y2)} l${a4n(-14 * Math.cos(a - .4))} ${a4n(-14 * Math.sin(a - .4))} l${a4n(14 * Math.cos(a - .4) - 14 * Math.cos(a + .4))} ${a4n(14 * Math.sin(a - .4) - 14 * Math.sin(a + .4))} Z" fill="${col}"/>`; };
+const txSvg = (P, inner) => k1Svg(P, inner, 'k1fig tx-fig');
+
+/* ---------- pictures on a plain grid (no axes) — for “เข้าใจหลักการ” levels ---------- */
+const TX_F = [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [1, 2], [1, 3], [3, 3], [3, 4], [0, 4]]; /* รูปธงตัว F — เห็นทิศทางชัด */
+const TX_FLAG = [[0, 0], [1, 0], [1, 2], [3, 3], [1, 4], [0, 4]]; /* ธงสามเหลี่ยม */
+function txGrid(cols, rows, o = {}) { const U = o.U || 28, pad = o.pad ?? 16, W = cols * U + 2 * pad, H = rows * U + 2 * pad, X = x => pad + x * U, Y = y => H - pad - y * U;
+  let s = `<rect x="${pad}" y="${pad}" width="${cols * U}" height="${rows * U}" fill="#fff" stroke="#D9D2EE"/>`;
+  for (let i = 1; i < cols; i++) s += `<path d="M${X(i)} ${pad} V${H - pad}" stroke="#E8E3F5"/>`; for (let j = 1; j < rows; j++) s += `<path d="M${pad} ${Y(j)} H${W - pad}" stroke="#E8E3F5"/>`;
+  return { s, X, Y, U, W, H, xr: [0, cols], yr: [0, rows] }; }
+const txShape = (G, pts, col = TXC.a, fill = TXC.af, lab, o = {}) => { const c = pts.reduce((s, p) => [s[0] + p[0] / pts.length, s[1] + p[1] / pts.length], [0, 0]);
+  return `<path d="M${pts.map(p => `${a4n(G.X(p[0]))} ${a4n(G.Y(p[1]))}`).join(' L')} Z" fill="${fill}" fill-opacity="${o.op ?? .75}" stroke="${col}" stroke-width="2.6" stroke-linejoin="round"${o.dash ? ' stroke-dasharray="7 5"' : ''}/>` + (lab ? txT(G.X(c[0]) + (o.lx || 0), G.Y(c[1]) + 7 + (o.ly || 0), lab, col, 'tx-big') : ''); };
+const txGSvg = (G, inner) => `<svg viewBox="0 0 ${G.W} ${G.H}" class="t6-svg tx-fig tx-grid" aria-hidden="true">${G.s}${inner}</svg>`;
+const txMove = (pts, f) => pts.map(f);
+/* original F at (ox, oy) and its image by kind on a 15 × 9 grid */
+function txPair(kind, o = {}) { const G = txGrid(o.cols || 15, o.rows || 9), sh = o.shape || TX_F, rot = kind === 'rot', A = sh.map(p => [p[0] + (o.ox ?? (rot ? 1 : 2)), p[1] + (o.oy ?? (rot ? 1 : 2))]); let B, extra = ''; /* หมุน: F อยู่ที่ (1, 1) จุดหมุน (6, 5) ทวน · (6, 4) ตาม — ภาพอยู่ในตารางพอดี */
+  if (kind === 'tr') B = A.map(TX.tr(o.dx ?? 8, o.dy ?? 1));
+  if (kind === 'ref') { const m = o.m ?? 7; B = A.map(TX.vx(m)); if (o.line) extra = `<path d="M${G.X(m)} ${G.Y(0)} V${G.Y(G.yr[1])}" stroke="${TXC.line}" stroke-width="3" stroke-dasharray="9 6"/>`; }
+  if (kind === 'refh') { const m = o.m ?? 4.5; B = A.map(TX.hy(m)); }
+  if (kind === 'rot') { const c = o.c || (o.cw ? [6, 4] : [6, 5]); B = A.map(o.cw ? TX.cw(c) : TX.ccw(c)); if (o.dot !== false) extra = `<circle cx="${G.X(c[0])}" cy="${G.Y(c[1])}" r="6" fill="${TXC.ink}"/>`; }
+  if (kind === 'h') { const c = o.c || [7, 4.5]; B = A.map(TX.h(c)); }
+  return { G, A, B, svg: txGSvg(G, txShape(G, A, TXC.a, TXC.af, o.la ?? 'ต้นแบบ', { ly: -2 * G.U - 4 }) + txShape(G, B, TXC.b, TXC.bf, o.lb ?? '') + extra + (o.more || '')) }; }
+
+/* ---------- question types (picture left, answer right) ---------- */
+const txSay = t => miSay(String(t).replace(/<[^>]+>/g, ' ').replace(/′′/g, ' ไพรม์ไพรม์ ').replace(/′/g, ' ไพรม์ ').replace(/°/g, ' องศา ').replace(/y = x/g, 'วาย เท่ากับ เอ็กซ์').replace(/y = −x/g, 'วาย เท่ากับ ลบเอ็กซ์'));
+const txK = (q, kind, sig, diff, say, keep) => { const m0 = q.mount; return Object.assign(q, { __sig: `tx${kind} ${sig}`, __kind: 'tx' + kind, __diff: diff, __tier: 0, say, mount(bd, ctx) { bd.classList.add('pgq', 'txq'); const r = m0.call(this, bd, ctx);
+  if (keep) bd.querySelectorAll('.opts').forEach(w => [...w.children].sort((a, b) => keep.indexOf(a.textContent.trim()) - keep.indexOf(b.textContent.trim())).forEach(b => w.append(b))); /* keep: ตัวเลือกเรียงตามลำดับเดิม (ก ข ค · จตุภาค 1–4) */ return r; } }); };
+const txNum = (kind, o) => txK(Q.tgNum({ q: o.q, fig: o.fig, a: o.a, unit: o.unit, hint: o.hint, sig: 'tx' + kind + (o.sig ?? o.q) }), kind, o.sig ?? o.q, o.diff ?? 5, txSay(o.q));
+const txOpt = (kind, o) => { const opts = [...new Set(o.opts.map(String))].slice(0, o.max || 3), r = String(o.right), op = opts.includes(r) ? opts : [r, ...opts.slice(0, -1)];
+  return txK(Q.tgOpt({ q: o.q, fig: o.fig, opts: op, right: r, hint: o.hint, sig: 'tx' + kind + (o.sig ?? o.q) }), kind, o.sig ?? o.q, o.diff ?? 5, txSay(o.q), o.keep ? op.map(x => String(x).replace(/<[^>]+>/g, '').trim()) : null); };
+/* coordinate choices: the right point + common mistakes (unique, never the right one twice) */
+const txNw = t => `<span class="tx-nw">${t}</span>`; /* พิกัดไม่แยกบรรทัด */
+const txPOpt = (kind, o) => { const r = txPq(o.right), w = o.wrong.map(txPq).filter(t => t !== r); return txOpt(kind, { ...o, right: txNw(r), opts: [r, ...new Set(w)].slice(0, 3).map(txNw) }); };
+const txTF = (text, ok, why, diff = 3) => txK({ ...Q.hTF({ text, ok, why }) }, 'tf', text, diff, txSay(text + ' ถูกต้องหรือไม่'));
+/* tap the point(s) on the plane (from ม.1 บทที่ 8) */
+const txPlot = (kind, o) => { const P = o.P || txPl({ r: o.r || 6 }), q0 = k1Plot(o.q, P, o.want, 'tx' + kind + o.sig, o.diff, o.hint, { inner: o.inner(P) });
+  const m0 = q0.mount; return Object.assign(q0, { __sig: `tx${kind} ${o.sig}`, __kind: 'tx' + kind, __diff: o.diff, __tier: 0, say: txSay(o.q), mount(bd, ctx) { bd.classList.add('txq', 'txplot'); return m0.call(this, bd, ctx); } }); };
+const txRandPt = (r = 5) => [txNz(-r, r), txNz(-r, r)];
+/* a random triangle with whole-number vertices inside ±r, not too thin */
+const txTri = (r = 4, ok = () => true) => { for (let t = 0; t < 200; t++) { const T = [txRandPt(r), txRandPt(r), txRandPt(r)], ar = Math.abs((T[1][0] - T[0][0]) * (T[2][1] - T[0][1]) - (T[2][0] - T[0][0]) * (T[1][1] - T[0][1]));
+  if (ar >= 6 && ok(T) && new Set(T.map(p => p.join())).size === 3) return T; } return [[1, 1], [4, 1], [2, 4]]; };
+const txIn = (pts, r = 6) => pts.every(p => Math.abs(p[0]) <= r && Math.abs(p[1]) <= r);
+const TX_KIND = ['การเลื่อนขนาน', 'การสะท้อน', 'การหมุน'];
+
+/* =========================================================
+   games ① … ⑮
+   ========================================================= */
+/* ① รู้จักการแปลงทางเรขาคณิต */
+const txKindPic = k => k === 0 ? txPair('tr', { dx: txR(6, 8), dy: txR(-1, 1), la: '', lb: '' }) : k === 1 ? txPair('ref', { m: 6.5, la: '', lb: '' }) : txPair('rot', { dot: false, la: '', lb: '' });
+const txG1 = () => { const k = txR(0, 2), k2 = (k + txR(1, 2)) % 3, len = txR(3, 9), ang = txP([35, 40, 55, 70, 110]);
+  const real = txP([['การเคลื่อนที่ของเข็มนาฬิกา', 2], ['เงาของต้นไม้ในน้ำนิ่ง', 1], ['ลิฟต์ที่เลื่อนขึ้นตรง ๆ', 0], ['บานประตูที่เปิดออก', 2], ['ภาพในกระจกเงา', 1], ['ลิ้นชักที่ดึงออกมา', 0]]);
+  const T = [[2, 1], [5, 1], [3, 4]], P = txPl({ r: 6, W: 360, H: 360 });
+  return [
+    txOpt('kind', { q: 'รูปสีชมพูได้จากการแปลงรูปสีฟ้าแบบใด', fig: txKindPic(k).svg, opts: TX_KIND, right: TX_KIND[k], hint: 'เลื่อนขนาน: ทิศเดิม · สะท้อน: กลับด้าน · หมุน: หันไปคนละทิศ', sig: 'k' + k, diff: 1, keep: 1 }),
+    txOpt('kind2', { q: 'รูปสีชมพูได้จากการแปลงรูปสีฟ้าแบบใด', fig: txKindPic(k2).svg, opts: TX_KIND, right: TX_KIND[k2], hint: 'ดูว่ารูปหันไปทางเดิม กลับด้าน หรือหมุนไป', sig: 'k2' + k2, diff: 2 }),
+    txOpt('real', { q: `"${real[0]}" เป็นการแปลงแบบใด`, opts: TX_KIND, right: TX_KIND[real[1]], hint: 'เลื่อนตรงไปทางเดียว = เลื่อนขนาน · กลับด้านเหมือนกระจก = สะท้อน · วนรอบจุด = หมุน', sig: real[0], diff: 2 }),
+    txTF('ภาพที่ได้จากการเลื่อนขนาน การสะท้อน และการหมุน มีขนาดและรูปร่างเท่ากับรูปต้นแบบ', true, 'ทั้งสามแบบเปลี่ยนแค่ตำแหน่งหรือทิศทาง รูปต้นแบบกับภาพจึงเท่ากันทุกประการ', 2),
+    txNum('len', { q: `ด้าน AB ของรูปต้นแบบยาว ${len} ซม. เมื่อหมุนรูปนี้ ด้าน A′B′ ยาวกี่เซนติเมตร`, a: len, unit: 'ซม.', hint: 'การหมุนไม่เปลี่ยนความยาวด้าน', sig: len, diff: 3 }),
+    txNum('ang', { q: `มุม B ของรูปต้นแบบกาง ${ang}° เมื่อสะท้อนรูปนี้ มุม B′ กางกี่องศา`, a: ang, unit: 'องศา', hint: 'การสะท้อนไม่เปลี่ยนขนาดของมุม', sig: ang, diff: 3 }),
+    txOpt('corr', { q: 'สามเหลี่ยม A′B′C′ เป็นภาพของสามเหลี่ยม ABC ด้านใดสมนัยกับด้าน BC', fig: txSvg(P, txPoly(P, T, TXC.a, TXC.af, ['A', 'B', 'C']) + txPoly(P, T.map(TX.ry()), TXC.b, TXC.bf, ['A′', 'B′', 'C′'])), opts: ['B′C′', 'A′B′', 'A′C′'], right: 'B′C′', hint: 'จุด B สมนัยกับ B′ และจุด C สมนัยกับ C′', sig: 'c', diff: 3 }),
+    txOpt('flip', { q: 'การแปลงใดทำให้รูป "กลับด้าน" เหมือนมองในกระจกเงา', opts: TX_KIND, right: 'การสะท้อน', hint: 'นึกถึงมือขวาในกระจกที่กลายเป็นมือซ้าย', sig: 'f', diff: 3 }),
+    txTF('การหมุนทำให้รูปกลับด้านซ้ายเป็นขวา', false, 'การหมุนแค่หันรูปไปคนละทิศ ไม่กลับด้าน (การสะท้อนจึงกลับด้าน)', 4),
+    txOpt('size', { q: 'ข้อใดไม่ใช่การแปลงที่เรียนในบทนี้ เพราะทำให้ขนาดของรูปเปลี่ยน', opts: ['การขยายรูปให้ใหญ่ขึ้น', 'การเลื่อนขนาน', 'การหมุน'], right: 'การขยายรูปให้ใหญ่ขึ้น', hint: 'เลื่อนขนาน สะท้อน หมุน ไม่เปลี่ยนขนาด', sig: 's', diff: 4 }),
+    txTF('จุดแต่ละจุดบนรูปต้นแบบ มีจุดที่สมนัยกันบนภาพเพียงจุดเดียว', true, 'การแปลงจับคู่จุดต่อจุด', 5)
+  ]; };
+
+/* ② ทบทวนระนาบพิกัดฉาก */
+const txG2 = () => { const A = txRandPt(5), Bq = [txNz(-5, -1), txNz(1, 5)], q = txR(0, 3), sg = [[1, 1], [-1, 1], [-1, -1], [1, -1]][q], Qp = [sg[0] * txR(1, 5), sg[1] * txR(1, 5)], T = txTri(4), y0 = txNz(-4, 4), xa = txR(-5, -1), xb = txR(1, 5), x0 = txNz(-4, 4), ya = txR(-5, -1), yb = txR(1, 5), Pl = txRandPt(5), R0 = [txR(-4, -1), txR(-4, -1)], rw = txR(3, 6), rh = txR(2, 4), P = txPl();
+  return [
+    txPOpt('read', { q: 'จุด A มีพิกัดเท่าใด', fig: txSvg(P, txDot(P, A, TXC.b, 'A')), right: A, wrong: [[A[1], A[0]], [-A[0], A[1]], [A[0], -A[1]]], hint: 'อ่านค่า x (ซ้าย–ขวา) ก่อน แล้วจึงค่า y (ขึ้น–ลง)', sig: A.join(), diff: 1 }),
+    txOpt('quad', { q: `จุด ${txPq(Qp)} อยู่ในจตุภาคใด`, opts: K1_Q, right: K1_Q[q], max: 4, keep: 1, hint: 'จตุภาคที่ 1 (+, +) แล้วนับทวนเข็มนาฬิกา', sig: Qp.join(), diff: 2 }),
+    txPlot('plot', { q: `แตะวางจุด ${txPq(Pl)} บนระนาบ`, want: Pl, inner: () => '', hint: 'เดินตามแกน X ไป x หน่วย แล้วขึ้นหรือลง y หน่วย', sig: Pl.join(), diff: 2 }),
+    txNum('axis', { q: 'จุดทุกจุดบนแกน Y มีพิกัด x เท่ากับเท่าใด', a: 0, hint: 'แกน Y อยู่ตรง x = 0', sig: 'ax', diff: 2 }),
+    txPOpt('vert', { q: 'จุดยอด B ของสามเหลี่ยมมีพิกัดเท่าใด', fig: txSvg(P, txPoly(P, T, TXC.a, TXC.af, ['A', 'B', 'C'])), right: T[1], wrong: [[T[1][1], T[1][0]], [-T[1][0], T[1][1]], [T[1][0], -T[1][1]]], hint: 'อ่านค่า x ก่อน แล้วจึงค่า y', sig: T.join(), diff: 3 }),
+    txNum('dh', { q: `จุด ${txPt(xa, y0)} กับจุด ${txPt(xb, y0)} อยู่ห่างกันกี่หน่วย`, a: xb - xa, unit: 'หน่วย', hint: 'อยู่ในแนวนอนเดียวกัน: นับจาก x หนึ่งไปอีก x หนึ่ง (ข้าม 0 ด้วย)', sig: [xa, xb, y0].join(), diff: 3 }),
+    txNum('dv', { q: `จุด ${txPt(x0, ya)} กับจุด ${txPt(x0, yb)} อยู่ห่างกันกี่หน่วย`, a: yb - ya, unit: 'หน่วย', hint: 'อยู่ในแนวตั้งเดียวกัน: ผลต่างของค่า y', sig: [x0, ya, yb].join(), diff: 4 }),
+    txOpt('sign', { q: 'จุดในจตุภาคที่ 3 มีพิกัดเป็นแบบใด', opts: ['(ลบ, ลบ)', '(ลบ, บวก)', '(บวก, ลบ)'], right: '(ลบ, ลบ)', hint: 'จตุภาคที่ 3 อยู่ซ้ายล่าง', sig: 'q3', diff: 3 }),
+    txPlot('tri', { q: `แตะวางจุดยอดทั้งสามของสามเหลี่ยม A${txPq(T[0])} B${txPq(T[1])} C${txPq(T[2])}`, want: T, inner: () => '', hint: 'วางทีละจุด อ่าน x ก่อนแล้วจึง y', sig: 't' + T.join(), diff: 5 }),
+    txPOpt('rect', { q: `สี่เหลี่ยมผืนผ้า ABCD มี A${txPq(R0)} B${txPt(R0[0] + rw, R0[1])} C${txPt(R0[0] + rw, R0[1] + rh)} จุด D มีพิกัดเท่าใด`, right: [R0[0], R0[1] + rh], wrong: [[R0[0] + rh, R0[1]], [R0[1] + rh, R0[0]], [R0[0], R0[1] + rw]], hint: 'D อยู่ตรงขึ้นไปจาก A และอยู่ระดับเดียวกับ C', sig: [R0, rw, rh].join(), diff: 6 })
+  ]; };
+
+/* ③ เข้าใจหลักการเลื่อนขนาน (บนตาราง ไม่มีแกน) */
+const TX_DIR = (dx, dy) => [dx ? `${dx > 0 ? 'ขวา' : 'ซ้าย'} ${Math.abs(dx)}` : '', dy ? `${dy > 0 ? 'ขึ้น' : 'ลง'} ${Math.abs(dy)}` : ''].filter(Boolean).join(' ') + ' หน่วย';
+const txG3 = () => { const dx = txR(5, 8), dy = txNz(-2, 2), d2 = txR(2, 6), d3 = txR(2, 6), a = txR(3, 6), b = txR(2, 5);
+  const p = txPair('tr', { dx, dy, la: '', lb: '' });
+  const G = txGrid(19, 7), F0 = TX_F.map(q => [q[0] + 1, q[1] + 2]), base = [TX_F, TX_F.map(q => [3 - q[0], q[1]]), TX_F.map(q => [3 - q[0], 4 - q[1]])], ord = shuffle([0, 1, 2]), names = ['ก', 'ข', 'ค'];
+  const C3 = txGSvg(G, txShape(G, F0, TXC.a, TXC.af, 'ต้นแบบ', { ly: 70 }) + ord.map((k, i) => txShape(G, base[k].map(q => [q[0] + 6 + 4.5 * i, q[1] + 2]), TXC.b, TXC.bf, names[i], { ly: 70 })).join(''));
+  return [
+    txOpt('desc', { q: 'รูปสีชมพูได้จากการเลื่อนรูปสีฟ้าอย่างไร', fig: p.svg, opts: [TX_DIR(dx, dy), TX_DIR(dx, -dy), TX_DIR(dx + 1, dy)], right: TX_DIR(dx, dy), hint: 'เลือกมุมเดียวกันของสองรูป แล้วนับช่องแนวนอนกับแนวตั้ง', sig: dx + ',' + dy, diff: 2 }),
+    txTF('การเลื่อนขนานทำให้รูปหันไปทางอื่น', false, 'เลื่อนขนาน: ทุกจุดเลื่อนไปทางเดียวกัน ระยะเท่ากัน รูปจึงหันทางเดิม', 1),
+    txOpt('which', { q: 'รูปใดได้จากการเลื่อนขนานรูปต้นแบบ', fig: C3, opts: names, right: names[ord.indexOf(0)], keep: 1, hint: 'ภาพจากการเลื่อนขนานหันไปทางเดียวกับรูปต้นแบบทุกส่วน', sig: ord.join(), diff: 2 }),
+    txNum('same', { q: `เลื่อนขนานรูปสามเหลี่ยม ABC ไป จุด A เลื่อนไป ${a} หน่วย จุด C เลื่อนไปกี่หน่วย`, a, unit: 'หน่วย', hint: 'ทุกจุดเลื่อนไประยะเท่ากัน', sig: a, diff: 3 }),
+    txTF('ส่วนของเส้นตรงที่เชื่อมจุดที่สมนัยกันทุกคู่ ขนานกันและยาวเท่ากัน', true, 'AA′ BB′ CC′ ขนานกัน และยาวเท่ากับระยะที่เลื่อน', 3),
+    txNum('add', { q: `เลื่อนรูปไปทางขวา ${d2} หน่วย แล้วเลื่อนไปทางขวาอีก ${d3} หน่วย รวมแล้วเลื่อนไปทางขวากี่หน่วย`, a: d2 + d3, unit: 'หน่วย', hint: 'เลื่อนทางเดียวกัน นำระยะมาบวกกัน', sig: d2 + ',' + d3, diff: 3 }),
+    txOpt('net', { q: `เลื่อนรูปไปทางขวา ${a} หน่วย แล้วเลื่อนไปทางซ้าย ${a + b} หน่วย ได้ผลเหมือนเลื่อนครั้งเดียวอย่างไร`, opts: [`ซ้าย ${b} หน่วย`, `ขวา ${b} หน่วย`, `ซ้าย ${2 * a + b} หน่วย`], right: `ซ้าย ${b} หน่วย`, hint: 'ขวาเป็นบวก ซ้ายเป็นลบ แล้วรวมกัน', sig: a + ',' + b, diff: 5 }),
+    txArrowQ(),
+    txNum('hz', { q: `เลื่อนรูปไปทางซ้าย ${a} หน่วย และขึ้น ${b} หน่วย จุดยอดแต่ละจุดเลื่อนไปในแนวตั้งกี่หน่วย`, a: b, unit: 'หน่วย', hint: 'แนวตั้ง = ขึ้นหรือลง', sig: 'v' + a + b, diff: 2 }),
+    txOpt('keep', { q: 'ข้อใดเป็นสมบัติของการเลื่อนขนาน', opts: ['รูปต้นแบบกับภาพเท่ากันทุกประการ และหันทางเดียวกัน', 'ภาพมีขนาดใหญ่ขึ้น', 'ภาพกลับด้านซ้ายเป็นขวา'], right: 'รูปต้นแบบกับภาพเท่ากันทุกประการ และหันทางเดียวกัน', hint: 'เลื่อนขนานไม่เปลี่ยนขนาด และไม่หมุนรูป', sig: 'k', diff: 4 })
+  ]; };
+/* the arrow item builds its own picture so the options match the drawn vector */
+const txArrowQ = () => { const G2 = txGrid(10, 7), u = [txNz(-5, 5), txNz(-3, 3)], s0 = [u[0] > 0 ? 2 : 8, 3.5 - u[1] / 2];
+  const fig = txGSvg(G2, `<path d="M${G2.X(s0[0])} ${G2.Y(s0[1])} L${G2.X(s0[0] + u[0])} ${G2.Y(s0[1] + u[1])}" stroke="${TXC.c}" stroke-width="4" stroke-linecap="round"/>` + `<circle cx="${G2.X(s0[0])}" cy="${G2.Y(s0[1])}" r="5" fill="${TXC.c}"/>` + (() => { const x2 = G2.X(s0[0] + u[0]), y2 = G2.Y(s0[1] + u[1]), a = Math.atan2(y2 - G2.Y(s0[1]), x2 - G2.X(s0[0])); return `<path d="M${a4n(x2 + 6 * Math.cos(a))} ${a4n(y2 + 6 * Math.sin(a))} l${a4n(-18 * Math.cos(a - .45))} ${a4n(-18 * Math.sin(a - .45))} l${a4n(18 * Math.cos(a - .45) - 18 * Math.cos(a + .45))} ${a4n(18 * Math.sin(a - .45) - 18 * Math.sin(a + .45))} Z" fill="${TXC.c}"/>`; })());
+  return txOpt('arrow', { q: 'ลูกศรสีเขียวบอกการเลื่อนขนานอย่างไร', fig, opts: [TX_DIR(u[0], u[1]), TX_DIR(-u[0], u[1]), TX_DIR(u[0], -u[1])], right: TX_DIR(u[0], u[1]), hint: 'นับช่องจากโคนลูกศรไปปลายลูกศร: แนวนอนก่อน แล้วแนวตั้ง', sig: u.join(), diff: 4 }); };
+
+/* ④ การเลื่อนขนานบนระนาบพิกัด */
+const txG4 = () => { const A = txRandPt(4), a = txNz(-4, 4), b = txNz(-4, 4), A2 = txRandPt(4), h = txR(1, 4), v = txR(1, 4);
+  let T, u; do { T = txTri(3); u = [txNz(-3, 3), txNz(-3, 3)]; } while (!txIn(T.map(TX.tr(...u)), 6));
+  let T2, u2; do { T2 = txTri(3); u2 = [txNz(-3, 3), txNz(-3, 3)]; } while (!txIn(T2.map(TX.tr(...u2)), 6));
+  let Pp, pv; do { Pp = txRandPt(4); pv = [txNz(-4, 4), txNz(-4, 4)]; } while (!txIn([TX.tr(...pv)(Pp)], 6));
+  const P = txPl();
+  return [
+    txPOpt('right', { q: `เลื่อนจุด A${txPq(A)} ไปทางขวา ${h} หน่วย ได้จุด A′ พิกัดเท่าใด`, right: [A[0] + h, A[1]], wrong: [[A[0], A[1] + h], [A[0] - h, A[1]], [A[0] + h, A[1] + h]], hint: 'ไปทางขวา: บวกค่า x · ค่า y เท่าเดิม', sig: A.join() + 'r' + h, diff: 1 }),
+    txPOpt('down', { q: `เลื่อนจุด B${txPq(A2)} ลงข้างล่าง ${v} หน่วย ได้จุด B′ พิกัดเท่าใด`, right: [A2[0], A2[1] - v], wrong: [[A2[0] - v, A2[1]], [A2[0], A2[1] + v], [A2[0] - v, A2[1] - v]], hint: 'ลง: ลบค่า y · ค่า x เท่าเดิม', sig: A2.join() + 'd' + v, diff: 2 }),
+    txTF(`เลื่อนจุดด้วยเวกเตอร์ (${txN(a)}, ${txN(b)}) คือเลื่อนไป${TX_DIR(a, b)}`, true, 'ตัวหน้าบอกซ้าย–ขวา (บวก = ขวา) ตัวหลังบอกขึ้น–ลง (บวก = ขึ้น)', 2),
+    txPlot('pt', { q: `เลื่อนจุด P${txPq(Pp)} ด้วย (${txN(pv[0])}, ${txN(pv[1])}) แตะวางจุด P′`, want: TX.tr(...pv)(Pp), inner: Pl => txDot(Pl, Pp, TXC.a, 'P'), hint: 'จาก P เดินซ้าย–ขวาตามตัวหน้า แล้วขึ้น–ลงตามตัวหลัง', sig: Pp.join() + pv.join(), diff: 3 }),
+    txPOpt('rule', { q: `เลื่อนจุด (${txN(A[0])}, ${txN(A[1])}) ด้วย (${txN(a)}, ${txN(b)}) ได้จุดใด`, right: [A[0] + a, A[1] + b], wrong: [[A[0] - a, A[1] - b], [A[0] + b, A[1] + a], [A[0] + a, A[1] - b]], hint: '(x, y) → (x + a, y + b)', sig: 'u' + A.join() + a + b, diff: 3 }),
+    txNum('x', { q: `เลื่อนจุด C${txPq(A2)} ด้วย (${txN(a)}, ${txN(b)}) ได้ C′ พิกัด x ของ C′ เท่ากับเท่าใด`, a: A2[0] + a, hint: 'x′ = x + a', sig: 'x' + A2.join() + a, diff: 4 }),
+    txPOpt('tri', { q: `เลื่อนสามเหลี่ยม ABC ด้วย (${txN(u[0])}, ${txN(u[1])}) จุด B′ มีพิกัดเท่าใด`, fig: txSvg(P, txPoly(P, T, TXC.a, TXC.af, ['A', 'B', 'C'])), right: TX.tr(...u)(T[1]), wrong: [TX.tr(-u[0], -u[1])(T[1]), TX.tr(u[1], u[0])(T[1]), TX.tr(u[0], -u[1])(T[1])], hint: 'อ่านพิกัดของ B ก่อน แล้วบวกเวกเตอร์', sig: T.join() + u.join(), diff: 4 }),
+    txOpt('words', { q: `การเลื่อนขนานด้วย (${txN(a)}, ${txN(b)}) หมายถึงข้อใด`, opts: [TX_DIR(a, b), TX_DIR(b, a), TX_DIR(-a, -b)], right: TX_DIR(a, b), hint: 'ตัวหน้า = แนวนอน (แกน X) ตัวหลัง = แนวตั้ง (แกน Y)', sig: 'w' + a + b, diff: 3 }),
+    txNum('y', { q: `เลื่อนจุด D${txPq(A)} ด้วย (${txN(b)}, ${txN(a)}) พิกัด y ของ D′ เท่ากับเท่าใด`, a: A[1] + a, hint: 'y′ = y + ตัวหลังของเวกเตอร์', sig: 'y' + A.join() + a + b, diff: 5 }),
+    txPlot('tri3', { q: `เลื่อนสามเหลี่ยม ABC ด้วย (${txN(u2[0])}, ${txN(u2[1])}) แตะวางจุด A′ B′ C′`, want: T2.map(TX.tr(...u2)), inner: Pl => txPoly(Pl, T2, TXC.a, TXC.af, ['A', 'B', 'C']), hint: 'เลื่อนทีละจุด ทุกจุดใช้เวกเตอร์เดียวกัน', sig: 'T' + T2.join() + u2.join(), diff: 7 })
+  ]; };
+
+/* ⑤ การเลื่อนขนานแบบหาค่าที่ไม่ทราบ */
+const txG5 = () => { const A = txRandPt(4), u = [txNz(-4, 4), txNz(-4, 4)], A1 = TX.tr(...u)(A), B = txRandPt(4), w = [txNz(-4, 4), txNz(-4, 4)], B1 = TX.tr(...w)(B), k = txNz(-5, 5), m = txR(2, 5), v1 = [txNz(-4, 4), txNz(-4, 4)], v2 = [txNz(-4, 4), txNz(-4, 4)], v3 = [txNz(-3, 3), txNz(-3, 3)], C = txRandPt(3), x = txR(-4, 6);
+  return [
+    txPOpt('vec', { q: `จุด A${txPq(A)} เลื่อนขนานไปที่ A′${txPq(A1)} เลื่อนด้วยเวกเตอร์ใด`, right: u, wrong: [[-u[0], -u[1]], [u[1], u[0]], [u[0], -u[1]]], hint: 'เวกเตอร์ = (x′ − x, y′ − y)', sig: A.join() + u.join(), diff: 2 }),
+    txPOpt('orig', { q: `A′${txPq(B1)} ได้จากการเลื่อนจุด A ด้วย (${txN(w[0])}, ${txN(w[1])}) จุด A มีพิกัดเท่าใด`, right: B, wrong: [TX.tr(...w)(B1), [B1[0] - w[0], B1[1] + w[1]], [B1[0] + w[0], B1[1] - w[1]]], hint: 'ย้อนกลับ: ลบเวกเตอร์ออก', sig: 'o' + B.join() + w.join(), diff: 3 }),
+    txNum('k', { q: `เลื่อนจุด (2, k) ด้วย (3, ${txN(-m)}) ได้จุด (5, ${txN(k - m)}) ค่า k เท่ากับเท่าใด`, a: k, hint: `k − ${m} = ${txN(k - m)}`, sig: k + ',' + m, diff: 4 }),
+    txNum('x', { q: `เลื่อนจุด (x, 3) ด้วย (${txN(-m)}, 1) ได้จุด (${txN(x - m)}, 4) ค่า x เท่ากับเท่าใด`, a: x, hint: `x − ${m} = ${txN(x - m)}`, sig: 'x' + x + m, diff: 4 }),
+    txPOpt('chain', { q: `เลื่อนด้วย (${txN(v1[0])}, ${txN(v1[1])}) แล้วเลื่อนต่อด้วย (${txN(v2[0])}, ${txN(v2[1])}) ได้ผลเหมือนเลื่อนครั้งเดียวด้วยเวกเตอร์ใด`, right: [v1[0] + v2[0], v1[1] + v2[1]], wrong: [[v1[0] - v2[0], v1[1] - v2[1]], [v1[0] + v2[1], v1[1] + v2[0]], [v1[0] * v2[0], v1[1] * v2[1]]], hint: 'บวกตัวหน้ากับตัวหน้า ตัวหลังกับตัวหลัง', sig: v1.join() + v2.join(), diff: 5 }),
+    txPOpt('other', { q: `เลื่อนขนานรูปหนึ่ง จุด A${txPq(A)} ไปที่ A′${txPq(A1)} แล้วจุด B${txPq(C)} ไปที่ใด`, right: TX.tr(...u)(C), wrong: [TX.tr(-u[0], -u[1])(C), A1, TX.tr(u[1], u[0])(C)], hint: 'หาเวกเตอร์จาก A ไป A′ ก่อน แล้วใช้กับ B', sig: 'b' + A.join() + u.join() + C.join(), diff: 6 }),
+    txTF(`เลื่อนจุด A ด้วย (${txN(u[0])}, ${txN(u[1])}) ได้ A′ แล้วเลื่อน A′ ด้วย (${txN(-u[0])}, ${txN(-u[1])}) จะได้จุด A คืนมา`, true, 'เวกเตอร์ตรงข้ามกันหักล้างกัน', 4),
+    txNum('m', { q: `เลื่อนจุด (2m, 5) ด้วย (3, −1) ได้จุด (${2 * m + 3}, 4) ค่า m เท่ากับเท่าใด`, a: m, hint: `2m + 3 = ${2 * m + 3}`, sig: 'm' + m, diff: 7 }),
+    txPOpt('chain3', { q: `เลื่อนจุด ${txPq(C)} ด้วย (${txN(v1[0])}, ${txN(v1[1])}) แล้ว (${txN(v2[0])}, ${txN(v2[1])}) แล้ว (${txN(v3[0])}, ${txN(v3[1])}) ได้จุดใด`, right: [C[0] + v1[0] + v2[0] + v3[0], C[1] + v1[1] + v2[1] + v3[1]], wrong: [[C[0] + v1[0] + v2[0], C[1] + v1[1] + v2[1]], [C[0] + v1[0] - v2[0] + v3[0], C[1] + v1[1] - v2[1] + v3[1]], [C[1] + v1[0] + v2[0] + v3[0], C[0] + v1[1] + v2[1] + v3[1]]], hint: 'รวมเวกเตอร์ทั้งสามก่อน แล้วบวกกับจุด', sig: 'c3' + C.join() + v1.join() + v2.join() + v3.join(), diff: 7 }),
+    txNum('dist', { q: `จุด ${txPq(A)} เลื่อนไปที่ ${txPt(A[0] + u[0], A[1])} เลื่อนไปกี่หน่วย`, a: Math.abs(u[0]), unit: 'หน่วย', hint: 'ค่า y เท่าเดิม ดูผลต่างของค่า x', sig: 'd' + A.join() + u[0], diff: 3 })
+  ]; };
+
+/* ⑥ เข้าใจหลักการสะท้อน (บนตาราง) */
+const txG6 = () => { const d = txR(2, 5), m = txP([6, 6.5, 7]), L = [m - 1.5, m, m + 1.5], ord = shuffle([0, 1, 2]), names = ['ก', 'ข', 'ค'], Gq = txPair('ref', { m, ox: 1, la: '', lb: '' });
+  const linesSvg = Gq.svg.replace('</svg>', ord.map((k, i) => `<path d="M${Gq.G.X(L[k])} ${Gq.G.Y(0)} V${Gq.G.Y(9)}" stroke="${[TXC.line, TXC.c, TXC.ink][i]}" stroke-width="2.6" stroke-dasharray="8 6"/>` + txT(Gq.G.X(L[k]), Gq.G.Y(9) + 22, names[i], [TXC.line, TXC.c, TXC.ink][i], 'tx-lb')).join('') + '</svg>');
+  const P = txPl({ r: 6, W: 360, H: 360 }), k = txNz(-3, 3), A = [k + txNz(-3, 3), txNz(-5, 5)];
+  const Ad = txRandPt(4).map(v => v), Ad2 = Ad[0] === Ad[1] ? [Ad[0], -Ad[1] || 2] : Ad;
+  return [
+    txTF('การสะท้อนทำให้รูปกลับด้าน เหมือนมองในกระจกเงา', true, 'ภาพจากการสะท้อนกลับด้านซ้าย–ขวา (หรือบน–ล่าง)', 1),
+    txNum('dist', { q: `จุด A อยู่ห่างจากเส้นสะท้อน ${d} หน่วย จุด A′ อยู่ห่างจากเส้นสะท้อนกี่หน่วย`, a: d, unit: 'หน่วย', hint: 'จุดต้นแบบกับภาพอยู่ห่างจากเส้นสะท้อนเท่ากัน', sig: d, diff: 2 }),
+    txNum('aa', { q: `จุด A อยู่ห่างจากเส้นสะท้อน ${d} หน่วย ส่วนของเส้นตรง AA′ ยาวกี่หน่วย`, a: 2 * d, unit: 'หน่วย', hint: 'AA′ = ระยะของ A + ระยะของ A′', sig: 'a' + d, diff: 3 }),
+    txNum('perp', { q: 'ส่วนของเส้นตรง AA′ ตัดกับเส้นสะท้อนเป็นมุมกี่องศา', a: 90, unit: 'องศา', hint: 'เส้นสะท้อนแบ่งครึ่งและตั้งฉากกับ AA′', sig: 'p', diff: 3 }),
+    txOpt('line', { q: 'เส้นใดเป็นเส้นสะท้อนของรูปสีฟ้ากับรูปสีชมพู', fig: linesSvg, opts: names, right: names[ord.indexOf(1)], keep: 1, hint: 'เส้นสะท้อนอยู่กึ่งกลางระหว่างจุดที่สมนัยกัน', sig: m + ord.join(), diff: 3 }),
+    txTF('จุดที่อยู่บนเส้นสะท้อน มีภาพเป็นจุดเดิม', true, 'ระยะจากเส้นสะท้อนเป็น 0 จึงอยู่ที่เดิม', 4),
+    txPlot('v', { q: `สะท้อนจุด A ข้ามเส้นสีม่วง (เส้นตั้ง x = ${txN(k)}) แตะวางจุด A′`, P, want: TX.vx(k)(A), inner: Pl => txLine(Pl, 'x', k) + txDot(Pl, A, TXC.a, 'A'), hint: 'นับช่องจาก A ไปถึงเส้น แล้วนับต่อไปอีกฝั่งเท่ากัน', sig: k + A.join(), diff: 4 }),
+    txOpt('letter', { q: 'ตัวอักษรใดเมื่อสะท้อนข้ามเส้นแนวตั้งที่ผ่านกลางตัวอักษร แล้วได้รูปเดิม', opts: ['A', 'F', 'R'], right: 'A', keep: 1, hint: 'ตัวอักษรนั้นต้องซ้าย–ขวาเหมือนกัน', sig: 'l', diff: 3 }),
+    txPlot('d', { q: 'สะท้อนจุด A ข้ามเส้นทแยงสีม่วง (y = x) แตะวางจุด A′', P, want: TX.rd()(Ad2), inner: Pl => txLine(Pl, 'd', 0) + txDot(Pl, Ad2, TXC.a, 'A'), hint: 'AA′ ต้องตั้งฉากกับเส้นทแยง และ A กับ A′ ห่างจากเส้นเท่ากัน', sig: 'd' + Ad2.join(), diff: 6 }),
+    txOpt('horiz', { q: 'รูปสีชมพูได้จากการสะท้อนรูปสีฟ้าข้ามเส้นแนวใด', fig: txPair('refh', { m: 4.5, oy: 0, cols: 9, rows: 9, ox: 3, la: '', lb: '' }).svg, opts: ['เส้นแนวนอน', 'เส้นแนวตั้ง', 'เส้นทแยง'], right: 'เส้นแนวนอน', hint: 'รูปกลับหัว บน–ล่าง', sig: 'h', diff: 4 })
+  ]; };
+
+/* ⑦ การสะท้อนบนระนาบพิกัด */
+const TX_RL = { x: ['แกน X', TX.rx], y: ['แกน Y', TX.ry], d: ['เส้นตรง y = x', TX.rd], n: ['เส้นตรง y = −x', TX.rn] };
+const txRefOpt = (kind, k, A, nm, diff) => { const f = TX_RL[k][1](), oth = Object.keys(TX_RL).filter(j => j !== k).map(j => TX_RL[j][1]()(A));
+  return txPOpt(kind, { q: `สะท้อนจุด ${nm}${txPq(A)} ข้าม${TX_RL[k][0]} ได้จุด ${nm}′ พิกัดเท่าใด`, right: f(A), wrong: [...oth, [-A[0], -A[1]]], hint: { x: 'ข้ามแกน X: x เท่าเดิม y เปลี่ยนเครื่องหมาย', y: 'ข้ามแกน Y: y เท่าเดิม x เปลี่ยนเครื่องหมาย', d: 'ข้าม y = x: สลับ x กับ y', n: 'ข้าม y = −x: สลับที่ แล้วเปลี่ยนเครื่องหมายทั้งคู่' }[k], sig: k + A.join(), diff }); };
+const txG7 = () => { const pts = () => { let A; do A = txRandPt(5); while (Math.abs(A[0]) === Math.abs(A[1])); return A; }, T = txTri(4), T2 = txTri(4), P = txPl();
+  return [
+    txRefOpt('rx', 'x', pts(), 'A', 1), txRefOpt('ry', 'y', pts(), 'B', 2),
+    txPlot('py', { q: 'สะท้อนจุด A ข้ามแกน Y แตะวางจุด A′', want: TX.ry()(T[0]), inner: Pl => txDot(Pl, T[0], TXC.a, 'A'), hint: 'A กับ A′ ห่างจากแกน Y เท่ากัน อยู่คนละฝั่ง', sig: 'py' + T[0].join(), diff: 2 }),
+    txTF('สะท้อนจุดข้ามแกน X แล้ว พิกัด x ไม่เปลี่ยน', true, '(x, y) → (x, −y)', 2),
+    txRefOpt('rd', 'd', pts(), 'C', 4), txRefOpt('rn', 'n', pts(), 'D', 6),
+    txPOpt('tri', { q: 'สะท้อนสามเหลี่ยม ABC ข้ามแกน X จุด C′ มีพิกัดเท่าใด', fig: txSvg(P, txPoly(P, T, TXC.a, TXC.af, ['A', 'B', 'C'])), right: TX.rx()(T[2]), wrong: [TX.ry()(T[2]), [-T[2][0], -T[2][1]], TX.rd()(T[2])], hint: 'อ่านพิกัดของ C ก่อน แล้วเปลี่ยนเครื่องหมายของ y', sig: 't' + T.join(), diff: 3 }),
+    txNum('yv', { q: `สะท้อนจุด ${txPq(T2[0])} ข้ามแกน X พิกัด y ของภาพเท่ากับเท่าใด`, a: -T2[0][1], hint: 'y เปลี่ยนเครื่องหมาย', sig: 'y' + T2[0].join(), diff: 3 }),
+    txPlot('ptri', { q: 'สะท้อนสามเหลี่ยม ABC ข้ามแกน Y แตะวางจุด A′ B′ C′', want: T2.map(TX.ry()), inner: Pl => txPoly(Pl, T2, TXC.a, TXC.af, ['A', 'B', 'C']), hint: 'สะท้อนทีละจุด: x เปลี่ยนเครื่องหมาย y เท่าเดิม', sig: 'pt' + T2.join(), diff: 6 }),
+    txOpt('rule', { q: 'สะท้อนจุด (x, y) ข้ามเส้นตรง y = x ได้จุดใด', opts: ['(y, x)', '(−x, y)', '(−y, −x)'], right: '(y, x)', hint: 'ลองกับจุด (1, 3) ดูบนกราฟ', sig: 'r', diff: 4 })
+  ]; };
+
+/* ⑧ การสะท้อนแบบหาค่าที่ไม่ทราบ */
+const txG8 = () => { const y0 = txNz(-4, 4), x1 = txR(-5, 0), x2 = x1 + 2 * txR(1, 4), xm = (x1 + x2) / 2, x0 = txNz(-4, 4), y1 = txR(-5, 0), y2 = y1 + 2 * txR(1, 4), ym = (y1 + y2) / 2, A = txRandPt(4), k = txNz(-3, 3), m = txNz(-5, 5), Bd = (() => { let q; do q = [txNz(-4, 4), txNz(-4, 4)]; while (Math.abs(q[0]) === Math.abs(q[1])); return q; })(), l1 = txR(-2, 1), l2 = l1 + txR(1, 3);
+  return [
+    txOpt('vline', { q: `จุด ${txPt(x1, y0)} สะท้อนได้ ${txPt(x2, y0)} เส้นสะท้อนคือเส้นใด`, opts: [`x = ${txN(xm)}`, `y = ${txN(xm)}`, `x = ${txN(x1 + x2)}`], right: `x = ${txN(xm)}`, hint: 'เส้นสะท้อนผ่านจุดกึ่งกลาง: x = (x₁ + x₂) ÷ 2', sig: [x1, x2, y0].join(), diff: 3 }),
+    txOpt('hline', { q: `จุด ${txPt(x0, y1)} สะท้อนได้ ${txPt(x0, y2)} เส้นสะท้อนคือเส้นใด`, opts: [`y = ${txN(ym)}`, `x = ${txN(ym)}`, `y = ${txN(y2 - y1)}`], right: `y = ${txN(ym)}`, hint: 'x เท่าเดิม แสดงว่าเส้นสะท้อนเป็นแนวนอน ผ่านกึ่งกลางของค่า y', sig: [x0, y1, y2].join(), diff: 3 }),
+    txPOpt('orig', { q: `สะท้อนจุด A ข้ามแกน Y ได้ A′${txPq(A)} จุด A มีพิกัดเท่าใด`, right: TX.ry()(A), wrong: [A, TX.rx()(A), [-A[0], -A[1]]], hint: 'สะท้อนย้อนกลับข้ามแกน Y อีกครั้ง', sig: 'o' + A.join(), diff: 2 }),
+    txNum('m', { q: `สะท้อนจุด (3, m) ข้ามแกน X ได้จุด (3, ${txN(-m)}) ค่า m เท่ากับเท่าใด`, a: m, hint: 'ข้ามแกน X: y เปลี่ยนเครื่องหมาย', sig: 'm' + m, diff: 3 }),
+    txPOpt('xk', { q: `สะท้อนจุด ${txPq(A)} ข้ามเส้นตรง x = ${txN(k)} ได้จุดใด`, right: TX.vx(k)(A), wrong: [TX.ry()(A), [A[0] + 2 * k, A[1]], [A[0], 2 * k - A[1]]], hint: 'นับระยะจาก x ของจุดถึงเส้น x = k แล้วข้ามไปอีกเท่ากัน', sig: 'xk' + A.join() + k, diff: 5 }),
+    txPOpt('yk', { q: `สะท้อนจุด ${txPq(Bd)} ข้ามเส้นตรง y = ${txN(k)} ได้จุดใด`, right: TX.hy(k)(Bd), wrong: [TX.rx()(Bd), [Bd[0], Bd[1] + 2 * k], [2 * k - Bd[0], Bd[1]]], hint: 'x เท่าเดิม · y′ = 2k − y', sig: 'yk' + Bd.join() + k, diff: 6 }),
+    txOpt('diag', { q: `จุด ${txPq(Bd)} สะท้อนได้จุด ${txPt(Bd[1], Bd[0])} เส้นสะท้อนคือเส้นใด`, opts: ['y = x', 'y = −x', 'แกน Y'], right: 'y = x', hint: 'พิกัดสลับที่กัน', sig: 'dg' + Bd.join(), diff: 4 }),
+    txPOpt('two', { q: `สะท้อนจุด ${txPq(A)} ข้ามแกน X แล้วสะท้อนภาพที่ได้ข้ามแกน Y ได้จุดใด`, right: [-A[0], -A[1]], wrong: [TX.rx()(A), TX.ry()(A), [A[1], A[0]]], hint: 'ทำทีละขั้น: (x, y) → (x, −y) → (−x, −y)', sig: 'tw' + A.join(), diff: 5 }),
+    txNum('par', { q: `สะท้อนจุด (0, 2) ข้ามเส้นตรง x = ${l1} แล้วสะท้อนภาพข้ามเส้นตรง x = ${l2} พิกัด x ของภาพสุดท้ายเท่ากับเท่าใด`, a: 2 * l2 - (2 * l1 - 0), hint: `ครั้งแรกได้ x = ${2 * l1} แล้วสะท้อนข้าม x = ${l2} อีกครั้ง`, sig: 'pr' + l1 + l2, diff: 8 }),
+    txTF('สะท้อนข้ามเส้นสะท้อนเดิมสองครั้ง จะได้จุดเดิมกลับมา', true, 'ครั้งที่สองพากลับไปที่เดิม', 4)
+  ]; };
+
+/* ⑨ เข้าใจหลักการหมุน (บนตาราง) */
+const txG9 = () => { const r = txR(3, 8), cw = txR(0, 1), ang = txP([30, 45, 60, 120]);
+  const pic = txPair('rot', { cw: !!cw, la: '', lb: '' }), ord = shuffle([0, 1, 2]), names = ['ก', 'ข', 'ค'], C = [[6, 5], [3.5, 7], [9, 6]];
+  const cs = txPair('rot', { c: C[0], dot: false, la: '', lb: '' }), cfig = cs.svg.replace('</svg>', ord.map((k, i) => `<circle cx="${cs.G.X(C[k][0])}" cy="${cs.G.Y(C[k][1])}" r="7" fill="${[TXC.ink, TXC.c, TXC.line][i]}"/>` + txT(cs.G.X(C[k][0]) + 14, cs.G.Y(C[k][1]) - 8, names[i], [TXC.ink, TXC.c, TXC.line][i], 'tx-lb', 'start')).join('') + '</svg>');
+  return [
+    txNum('clock', { q: 'เข็มนาฬิกาหมุนจากเลข 12 ไปเลข 3 ตามเข็มนาฬิกา หมุนไปกี่องศา', a: 90, unit: 'องศา', hint: 'หนึ่งรอบ 360° แบ่งเป็น 4 ส่วน', sig: 'c', diff: 1 }),
+    txNum('dist', { q: `จุด A อยู่ห่างจากจุดหมุน O ${r} หน่วย หมุนแล้วได้ A′ จุด A′ อยู่ห่างจาก O กี่หน่วย`, a: r, unit: 'หน่วย', hint: 'OA = OA′ เสมอ (จุดเคลื่อนไปบนวงกลม)', sig: r, diff: 2 }),
+    txOpt('dir', { q: 'รูปสีชมพูได้จากการหมุนรูปสีฟ้ารอบจุดสีดำอย่างไร', fig: pic.svg, opts: ['90° ตามเข็มนาฬิกา', '90° ทวนเข็มนาฬิกา', '180°'], right: cw ? '90° ตามเข็มนาฬิกา' : '90° ทวนเข็มนาฬิกา', keep: 1, hint: 'ดูเสาของตัว F ว่าหันไปทางไหนหลังหมุน', sig: 'd' + cw, diff: 3 }),
+    txTF('หมุน 90° ตามเข็มนาฬิกา ได้ภาพเดียวกับหมุน 270° ทวนเข็มนาฬิกา', true, '90 + 270 = 360 (ครบหนึ่งรอบ)', 4),
+    txNum('conv', { q: 'หมุน 90° ทวนเข็มนาฬิกา ได้ภาพเดียวกับหมุนตามเข็มนาฬิกากี่องศา', a: 270, unit: 'องศา', hint: '360 − 90', sig: 'cv', diff: 4 }),
+    txOpt('centre', { q: 'จุดใดเป็นจุดศูนย์กลางของการหมุนรูปสีฟ้าไปเป็นรูปสีชมพู', fig: cfig, opts: names, right: names[ord.indexOf(0)], keep: 1, hint: 'จุดหมุนอยู่ห่างจากจุดที่สมนัยกันแต่ละคู่เท่ากัน', sig: 'ct' + ord.join(), diff: 5 }),
+    txTF('จุดศูนย์กลางของการหมุนเปลี่ยนตำแหน่งหลังการหมุน', false, 'จุดหมุนอยู่กับที่ ทุกจุดอื่นหมุนรอบมัน', 3),
+    txNum('min', { q: 'เข็มยาว (เข็มนาที) เดิน 20 นาที หมุนไปกี่องศา', a: 120, unit: 'องศา', hint: '60 นาที = 360° จึง 1 นาที = 6°', sig: 'm', diff: 5 }),
+    txNum('ang', { q: `หมุนรูปรอบจุด O ทวนเข็มนาฬิกา ${ang}° มุม AOA′ มีขนาดกี่องศา`, a: ang, unit: 'องศา', hint: 'มุมระหว่าง OA กับ OA′ = มุมที่ใช้หมุน', sig: 'a' + ang, diff: 3 }),
+    txOpt('half', { q: 'รูปสีชมพูได้จากการหมุนรูปสีฟ้าอย่างไร', fig: txPair('h', { c: [7, 4.5], la: '', lb: '' }).svg, opts: ['180°', '90° ตามเข็มนาฬิกา', 'สะท้อน'], right: '180°', keep: 1, hint: 'หมุนครึ่งรอบ รูปกลับหัวทั้งซ้าย–ขวาและบน–ล่าง', sig: 'h', diff: 6 })
+  ]; };
+
+/* ⑩ การหมุนรอบจุดกำเนิด */
+const TX_RO = { ccw: ['90° ทวนเข็มนาฬิกา', TX.ccw], cw: ['90° ตามเข็มนาฬิกา', TX.cw], h: ['180°', TX.h] };
+const txRotOpt = (kind, k, A, nm, diff, word) => txPOpt(kind, { q: `หมุนจุด ${nm}${txPq(A)} รอบจุดกำเนิด ${word || TX_RO[k][0]} ได้จุด ${nm}′ พิกัดเท่าใด`, right: TX_RO[k][1]()(A), wrong: [...Object.keys(TX_RO).filter(j => j !== k).map(j => TX_RO[j][1]()(A)), [A[1], A[0]], [-A[0], A[1]]],
+  hint: { ccw: '90° ทวนเข็ม: (x, y) → (−y, x)', cw: '90° ตามเข็ม: (x, y) → (y, −x)', h: '180°: (x, y) → (−x, −y)' }[k], sig: k + A.join() + (word || ''), diff });
+const txG10 = () => { const pt = () => { let A; do A = txRandPt(5); while (Math.abs(A[0]) === Math.abs(A[1])); return A; }, T = txTri(4), T2 = txTri(4), A = pt(), P = txPl();
+  return [
+    txRotOpt('h', 'h', pt(), 'A', 1),
+    txPlot('ph', { q: 'หมุนจุด A รอบจุดกำเนิด 180° แตะวางจุด A′', want: TX.h()(A), inner: Pl => txDot(Pl, A, TXC.a, 'A') + txDot(Pl, [0, 0], TXC.ink), hint: 'A′ อยู่ตรงข้ามกับ A ผ่านจุดกำเนิด ระยะเท่ากัน', sig: 'ph' + A.join(), diff: 2 }),
+    txRotOpt('ccw', 'ccw', pt(), 'B', 3), txRotOpt('cw', 'cw', pt(), 'C', 3),
+    txOpt('rule', { q: 'หมุนจุด (x, y) รอบจุดกำเนิด 90° ทวนเข็มนาฬิกา ได้จุดใด', opts: ['(−y, x)', '(y, −x)', '(−x, −y)'], right: '(−y, x)', hint: 'ลองกับจุด (3, 0): หมุนทวนเข็ม 90° ไปอยู่ที่ (0, 3)', sig: 'r', diff: 3 }),
+    txRotOpt('t270', 'cw', pt(), 'D', 5, '270° ทวนเข็มนาฬิกา'),
+    txNum('x', { q: `หมุนจุด ${txPq(T[0])} รอบจุดกำเนิด 90° ตามเข็มนาฬิกา พิกัด x ของภาพเท่ากับเท่าใด`, a: TX.cw()(T[0])[0], hint: '(x, y) → (y, −x)', sig: 'x' + T[0].join(), diff: 4 }),
+    txPOpt('tri', { q: 'หมุนสามเหลี่ยม ABC รอบจุดกำเนิด 90° ทวนเข็มนาฬิกา จุด B′ มีพิกัดเท่าใด', fig: txSvg(P, txPoly(P, T, TXC.a, TXC.af, ['A', 'B', 'C'])), right: TX.ccw()(T[1]), wrong: [TX.cw()(T[1]), TX.h()(T[1]), [T[1][1], T[1][0]]], hint: 'อ่านพิกัด B แล้วใช้ (x, y) → (−y, x)', sig: 't' + T.join(), diff: 5 }),
+    txPlot('ptri', { q: 'หมุนสามเหลี่ยม ABC รอบจุดกำเนิด 180° แตะวางจุด A′ B′ C′', want: T2.map(TX.h()), inner: Pl => txPoly(Pl, T2, TXC.a, TXC.af, ['A', 'B', 'C']), hint: 'ทุกจุดเปลี่ยนเครื่องหมายทั้ง x และ y', sig: 'pt' + T2.join(), diff: 7 }),
+    txTF('หมุนจุด (x, y) รอบจุดกำเนิด 180° ตามเข็มนาฬิกา หรือทวนเข็มนาฬิกา ได้จุดเดียวกัน', true, 'ครึ่งรอบไปทางไหนก็ถึงที่เดียวกัน: (−x, −y)', 4)
+  ]; };
+
+/* ⑪ การหมุนรอบจุดอื่น */
+const txG11 = () => { let C, A, A2, T, cc; do { C = [txNz(-2, 2), txNz(-2, 2)]; A = [C[0] + txNz(-3, 3), C[1] + txNz(-3, 3)]; } while (!txIn([A, TX.ccw(C)(A), TX.cw(C)(A), TX.h(C)(A)], 6));
+  do { cc = [txNz(-2, 2), txNz(-2, 2)]; A2 = [cc[0] + txNz(-3, 3), cc[1] + txNz(-3, 3)]; } while (!txIn([A2, TX.ccw(cc)(A2), TX.h(cc)(A2), TX.cw(cc)(A2)], 6) || Math.abs(A2[0] - cc[0]) === Math.abs(A2[1] - cc[1]));
+  do { T = txTri(2).map(p => [p[0] + C[0], p[1] + C[1]]); } while (!txIn([...T, ...T.map(TX.h(C))], 6));
+  return [
+    txPlot('ph', { q: `หมุนจุด A รอบจุด O${txPq(C)} 180° แตะวางจุด A′`, want: TX.h(C)(A), inner: Pl => txDot(Pl, C, TXC.ink, 'O') + txDot(Pl, A, TXC.a, 'A'), hint: 'จาก A ไป O เท่าไร ก็เดินจาก O ต่อไปทางเดิมเท่านั้น', sig: 'ph' + C.join() + A.join(), diff: 2 }),
+    txPOpt('h', { q: `หมุนจุด ${txPq(A2)} รอบจุด ${txPq(cc)} 180° ได้จุดใด`, right: TX.h(cc)(A2), wrong: [TX.h()(A2), [A2[0] + 2 * cc[0], A2[1] + 2 * cc[1]], TX.ccw(cc)(A2)], hint: 'จุดหมุนเป็นจุดกึ่งกลางของ A กับ A′: A′ = (2a − x, 2b − y)', sig: 'h' + A2.join() + cc.join(), diff: 4 }),
+    txPlot('pccw', { q: `หมุนจุด A รอบจุด O${txPq(C)} 90° ทวนเข็มนาฬิกา แตะวางจุด A′`, want: TX.ccw(C)(A), inner: Pl => txDot(Pl, C, TXC.ink, 'O') + txDot(Pl, A, TXC.a, 'A'), hint: 'ดูว่าจาก O ไป A ไปขวา/ซ้าย ขึ้น/ลง เท่าไร แล้วหมุนการเดินนั้นไป 90°', sig: 'pc' + C.join() + A.join(), diff: 5 }),
+    txPOpt('ccw', { q: `หมุนจุด ${txPq(A2)} รอบจุด ${txPq(cc)} 90° ทวนเข็มนาฬิกา ได้จุดใด`, right: TX.ccw(cc)(A2), wrong: [TX.ccw()(A2), TX.cw(cc)(A2), TX.h(cc)(A2)], hint: 'เทียบกับจุดหมุนก่อน (x − a, y − b) แล้วหมุน แล้วบวก (a, b) กลับ', sig: 'cc' + A2.join() + cc.join(), diff: 6 }),
+    txOpt('step', { q: 'การหมุนจุดรอบจุดที่ไม่ใช่จุดกำเนิด ขั้นแรกควรทำอะไร', opts: ['ดูว่าจุดอยู่ห่างจากจุดหมุนไปทางไหน เท่าไร', 'สลับพิกัด x กับ y ทันที', 'เปลี่ยนเครื่องหมายทุกพิกัด'], right: 'ดูว่าจุดอยู่ห่างจากจุดหมุนไปทางไหน เท่าไร', hint: 'คิดเหมือนจุดหมุนเป็นจุดกำเนิดชั่วคราว', sig: 's', diff: 3 }),
+    txNum('y', { q: `หมุนจุด ${txPq(A2)} รอบจุด ${txPq(cc)} 90° ทวนเข็มนาฬิกา พิกัด y ของภาพเท่ากับเท่าใด`, a: TX.ccw(cc)(A2)[1], hint: 'เทียบกับจุดหมุน: (dx, dy) หมุนทวนเข็มเป็น (−dy, dx) แล้วบวกจุดหมุนกลับ', sig: 'y' + A2.join() + cc.join(), diff: 7 }),
+    txPOpt('cw', { q: `หมุนจุด ${txPq(A2)} รอบจุด ${txPq(cc)} 90° ตามเข็มนาฬิกา ได้จุดใด`, right: TX.cw(cc)(A2), wrong: [TX.cw()(A2), TX.ccw(cc)(A2), TX.h(cc)(A2)], hint: 'เทียบกับจุดหมุน แล้วใช้ (x, y) → (y, −x)', sig: 'cw' + A2.join() + cc.join(), diff: 6 }),
+    txPlot('ptri', { q: `หมุนสามเหลี่ยม ABC รอบจุด O${txPq(C)} 180° แตะวางจุด A′ B′ C′`, want: T.map(TX.h(C)), inner: Pl => txPoly(Pl, T, TXC.a, TXC.af, ['A', 'B', 'C']) + txDot(Pl, C, TXC.ink, 'O'), hint: 'แต่ละจุดผ่าน O ไปอีกฝั่ง ระยะเท่าเดิม', sig: 'pt' + T.join() + C.join(), diff: 8 }),
+    (() => { const n = txR(2, 5), d = txP([['ขวา', 'ขึ้น', 'ลง'], ['ซ้าย', 'ลง', 'ขึ้น'], ['ขึ้น', 'ซ้าย', 'ขวา'], ['ลง', 'ขวา', 'ซ้าย']]); return txOpt('walk', { q: `จากจุดหมุน O เดินไปทาง${d[0]} ${n} หน่วยถึงจุด A ถ้าหมุน A รอบ O 90° ทวนเข็มนาฬิกา จาก O ต้องเดินไปทางใดจึงถึง A′`, opts: [`${d[1]} ${n} หน่วย`, `${d[2]} ${n} หน่วย`, `${d[0]} ${n} หน่วย`], right: `${d[1]} ${n} หน่วย`, hint: 'หมุนทิศการเดินไป 90° ทวนเข็มนาฬิกา: ขวา → ขึ้น → ซ้าย → ลง', sig: d[0] + n, diff: 3 }); })(),
+    txTF('หมุนรอบจุดที่ไม่ใช่จุดกำเนิด ใช้สูตร (−y, x) กับพิกัดเดิมได้ทันที', false, 'สูตรนั้นใช้เมื่อหมุนรอบจุดกำเนิดเท่านั้น', 4)
+  ]; };
+
+/* ⑫ การหมุนแบบหาค่าที่ไม่ทราบ */
+const txG12 = () => { const pt = () => { let A; do A = txRandPt(5); while (Math.abs(A[0]) === Math.abs(A[1])); return A; }, A = pt(), B = pt(), D = pt(), a = txNz(-5, 5), M = [txNz(-3, 3), txNz(-3, 3)], d = [txNz(-2, 2), txNz(-2, 2)], k = txR(1, 3), big = txP([[270, 150], [300, 120], [200, 250], [240, 200]]);
+  const kind = txP(['ccw', 'cw', 'h']), K2 = { ccw: '90° ทวนเข็มนาฬิกา', cw: '90° ตามเข็มนาฬิกา', h: '180°' };
+  return [
+    txOpt('ang', { q: `หมุนจุด ${txPq(B)} รอบจุดกำเนิด ได้จุด ${txPq(TX_RO[kind][1]()(B))} หมุนอย่างไร`, opts: Object.values(K2), right: K2[kind], keep: 1, hint: '90° ทวน: (−y, x) · 90° ตาม: (y, −x) · 180°: (−x, −y)', sig: kind + B.join(), diff: 3 }),
+    txPOpt('orig', { q: `หมุนจุด A รอบจุดกำเนิด 90° ทวนเข็มนาฬิกา ได้ A′${txPq(A)} จุด A มีพิกัดเท่าใด`, right: TX.cw()(A), wrong: [TX.ccw()(A), TX.h()(A), [A[1], A[0]]], hint: 'ย้อนกลับ = หมุน 90° ตามเข็มนาฬิกา', sig: 'o' + A.join(), diff: 4 }),
+    txNum('a', { q: `หมุนจุด (${txN(a)}, 4) รอบจุดกำเนิด 180° ได้จุด (p, −4) ค่า p เท่ากับเท่าใด`, a: -a, hint: '180°: x เปลี่ยนเครื่องหมาย', sig: 'a' + a, diff: 3 }),
+    txPOpt('ctr', { q: `หมุนจุด ${txPt(M[0] - d[0], M[1] - d[1])} 180° ได้จุด ${txPt(M[0] + d[0], M[1] + d[1])} จุดหมุนอยู่ที่ใด`, right: M, wrong: [[0, 0], [2 * d[0], 2 * d[1]], [M[0] + d[0], M[1] - d[1]]], hint: 'หมุน 180° จุดหมุนคือจุดกึ่งกลางของจุดทั้งสอง', sig: 'c' + M.join() + d.join(), diff: 5 }),
+    txOpt('rep', { q: 'หมุนรูป 90° ทวนเข็มนาฬิกา 3 ครั้ง ได้ผลเหมือนหมุนครั้งเดียวอย่างไร', opts: ['90° ตามเข็มนาฬิกา', '270° ตามเข็มนาฬิกา', '180°'], right: '90° ตามเข็มนาฬิกา', hint: '3 × 90° = 270° ทวน = 90° ตาม', sig: 'r', diff: 5 }),
+    txNum('sum', { q: `หมุนรูปรอบจุดเดิม ทวนเข็มนาฬิกา ${big[0]}° แล้วหมุนทวนเข็มนาฬิกาต่ออีก ${big[1]}° ได้ผลเหมือนหมุนทวนเข็มนาฬิกากี่องศา (น้อยกว่า 360°)`, a: big[0] + big[1] - 360, unit: 'องศา', hint: `รวมกันได้ ${big[0] + big[1]}° แล้วลบหนึ่งรอบ 360°`, sig: big.join(), diff: 6 }),
+    txPOpt('two', { q: `หมุนจุด ${txPq(D)} รอบจุดกำเนิด 90° ทวนเข็มนาฬิกา แล้วหมุนต่อ 180° ได้จุดใด`, right: TX.cw()(D), wrong: [TX.ccw()(D), TX.h()(D), D], hint: 'รวมเป็น 270° ทวนเข็ม = 90° ตามเข็ม', sig: 't' + D.join(), diff: 6 }),
+    txNum('k', { q: `หมุนรูป 90° ตามเข็มนาฬิกาซ้ำกันกี่ครั้งน้อยที่สุด จึงกลับมาที่เดิม`, a: 4, unit: 'ครั้ง', hint: '360 ÷ 90', sig: 'k', diff: 3 }),
+    txTF(`หมุนจุด ${txPq(A)} รอบจุดกำเนิด 180° แล้วได้ภาพเดียวกับการสะท้อนข้ามแกน X แล้วข้ามแกน Y`, true, 'ทั้งสองแบบได้ (−x, −y)', 6),
+    txPOpt('back', { q: `หมุนจุด P รอบจุดกำเนิด 90° ตามเข็มนาฬิกา ได้ P′${txPq(B)} จุด P มีพิกัดเท่าใด`, right: TX.ccw()(B), wrong: [TX.cw()(B), TX.h()(B), [-B[0], B[1]]], hint: 'ย้อนกลับ = หมุน 90° ทวนเข็มนาฬิกา', sig: 'b' + B.join(), diff: 7 })
+  ]; };
+
+/* ⑬ เปรียบเทียบการแปลงทั้งสามแบบ */
+const txG13 = () => { const a = txNz(-4, 4), b = txNz(-4, 4), T = txTri(4, T => T.every(p => p[0] >= 1 && p[1] >= 1)), P = txPl(), k = txR(0, 2), f = [TX.tr(-6, txNz(-2, 2)), TX.ry(), TX.h()][k], T2 = T.map(f); /* รูปต้นแบบอยู่จตุภาคที่ 1 ภาพจึงไม่ทับกัน */
+  return [
+    txOpt('rule1', { q: `การแปลง (x, y) → (x ${a > 0 ? '+' : '−'} ${Math.abs(a)}, y ${b > 0 ? '+' : '−'} ${Math.abs(b)}) คือการแปลงแบบใด`, opts: TX_KIND, right: 'การเลื่อนขนาน', keep: 1, hint: 'บวกค่าคงที่เข้าไปทุกจุด = เลื่อนไปเท่ากันทุกจุด', sig: 'r1', diff: 2 }),
+    txOpt('rule2', { q: 'การแปลง (x, y) → (−x, y) คือการแปลงแบบใด', opts: ['การสะท้อนข้ามแกน Y', 'การสะท้อนข้ามแกน X', 'การหมุน 180°'], right: 'การสะท้อนข้ามแกน Y', hint: 'y เท่าเดิม x กลับเครื่องหมาย', sig: 'r2', diff: 3 }),
+    txOpt('rule3', { q: 'การแปลง (x, y) → (−y, x) คือการแปลงแบบใด', opts: ['หมุน 90° ทวนเข็มนาฬิการอบจุดกำเนิด', 'สะท้อนข้ามเส้นตรง y = x', 'หมุน 90° ตามเข็มนาฬิการอบจุดกำเนิด'], right: 'หมุน 90° ทวนเข็มนาฬิการอบจุดกำเนิด', hint: 'ลองกับ (1, 0) → (0, 1)', sig: 'r3', diff: 4 }),
+    txOpt('pic', { q: 'สามเหลี่ยมสีชมพูได้จากการแปลงสามเหลี่ยมสีฟ้าแบบใด', fig: txSvg(P, txPoly(P, T, TXC.a, TXC.af, ['A', 'B', 'C']) + txPoly(P, T2, TXC.b, TXC.bf, ['A′', 'B′', 'C′'])), opts: ['การเลื่อนขนาน', 'การสะท้อนข้ามแกน Y', 'การหมุน 180° รอบจุดกำเนิด'], right: ['การเลื่อนขนาน', 'การสะท้อนข้ามแกน Y', 'การหมุน 180° รอบจุดกำเนิด'][k], keep: 1, hint: 'เทียบพิกัดของ A กับ A′', sig: k + T.join(), diff: 4 }),
+    txOpt('flip', { q: 'การแปลงใดที่ภาพ "กลับด้าน" จากรูปต้นแบบ', opts: TX_KIND, right: 'การสะท้อน', keep: 1, hint: 'อ่านชื่อจุด A B C ตามเข็มนาฬิกา ในภาพจะกลายเป็นทวนเข็ม', sig: 'f', diff: 3 }),
+    txOpt('fix', { q: 'การแปลงใดที่มีจุดหนึ่งอยู่กับที่เสมอ (จุดเดียว)', opts: TX_KIND, right: 'การหมุน', keep: 1, hint: 'จุดศูนย์กลางของการหมุนไม่เคลื่อนที่', sig: 'x', diff: 4 }),
+    txTF('การเลื่อนขนาน การสะท้อน และการหมุน ไม่เปลี่ยนความยาวด้านและขนาดของมุม', true, 'ทั้งสามแบบได้ภาพที่เท่ากันทุกประการกับรูปต้นแบบ', 2),
+    txOpt('same', { q: 'การสะท้อนข้ามแกน X แล้วข้ามแกน Y ได้ผลเหมือนการแปลงใด', opts: ['การหมุน 180° รอบจุดกำเนิด', 'การเลื่อนขนาน', 'การสะท้อนข้ามเส้นตรง y = x'], right: 'การหมุน 180° รอบจุดกำเนิด', hint: '(x, y) → (x, −y) → (−x, −y)', sig: 's', diff: 6 }),
+    txOpt('par', { q: 'การสะท้อนข้ามเส้นตรงสองเส้นที่ขนานกัน ได้ผลเหมือนการแปลงใด', opts: ['การเลื่อนขนาน', 'การหมุน 90°', 'การสะท้อนครั้งเดียว'], right: 'การเลื่อนขนาน', hint: 'สะท้อนสองครั้ง รูปกลับด้านสองครั้งจึงหันทางเดิม', sig: 'p', diff: 7 }),
+    txOpt('rule4', { q: 'การแปลง (x, y) → (y, x) คือการแปลงแบบใด', opts: ['สะท้อนข้ามเส้นตรง y = x', 'หมุน 90° ทวนเข็มนาฬิกา', 'สะท้อนข้ามเส้นตรง y = −x'], right: 'สะท้อนข้ามเส้นตรง y = x', hint: 'สลับพิกัดเฉย ๆ = สะท้อนข้าม y = x', sig: 'r4', diff: 5 })
+  ]; };
+
+/* ⑭ การแปลงหลายขั้นตอน */
+const txG14 = () => { const pt = () => txRandPt(4), A = pt(), B = pt(), C = pt(), D = pt(), E = pt(), u = [txNz(-3, 3), txNz(-3, 3)], v = [txNz(-3, 3), txNz(-3, 3)];
+  return [
+    txPOpt('ts', { q: `เลื่อนจุด ${txPq(A)} ด้วย (${txN(u[0])}, ${txN(u[1])}) แล้วสะท้อนภาพข้ามแกน X ได้จุดใด`, right: TX.rx()(TX.tr(...u)(A)), wrong: [TX.tr(...u)(TX.rx()(A)), TX.tr(...u)(A), TX.ry()(TX.tr(...u)(A))], hint: 'ทำตามลำดับ: เลื่อนก่อน แล้วจึงสะท้อน', sig: 'ts' + A.join() + u.join(), diff: 3 }),
+    txPOpt('tr', { q: `เลื่อนจุด ${txPq(B)} ด้วย (${txN(u[0])}, ${txN(u[1])}) แล้วหมุนภาพรอบจุดกำเนิด 180° ได้จุดใด`, right: TX.h()(TX.tr(...u)(B)), wrong: [TX.tr(...u)(TX.h()(B)), TX.h()(B), TX.tr(-u[0], -u[1])(B)], hint: 'เลื่อนก่อน แล้วเปลี่ยนเครื่องหมายทั้งคู่', sig: 'tr' + B.join() + u.join(), diff: 4 }),
+    txPOpt('sr', { q: `สะท้อนจุด ${txPq(C)} ข้ามแกน Y แล้วหมุนภาพรอบจุดกำเนิด 90° ทวนเข็มนาฬิกา ได้จุดใด`, right: TX.ccw()(TX.ry()(C)), wrong: [TX.ry()(TX.ccw()(C)), TX.ccw()(C), TX.cw()(TX.ry()(C))], hint: 'ครั้งแรก (−x, y) แล้วใช้ (x, y) → (−y, x) กับจุดใหม่', sig: 'sr' + C.join(), diff: 5 }),
+    txOpt('order', { q: 'เลื่อนแล้วสะท้อน กับ สะท้อนแล้วเลื่อน ได้ผลเหมือนกันเสมอหรือไม่', opts: ['ไม่เสมอไป ลำดับมีผล', 'เหมือนกันเสมอ', 'ไม่มีทางเหมือนกัน'], right: 'ไม่เสมอไป ลำดับมีผล', hint: 'ลองเลื่อนขึ้น 2 แล้วสะท้อนข้ามแกน X เทียบกับทำกลับกัน', sig: 'o', diff: 4 }),
+    txPOpt('three', { q: `เลื่อนจุด ${txPq(D)} ด้วย (${txN(u[0])}, ${txN(u[1])}) สะท้อนข้ามแกน Y แล้วเลื่อนด้วย (${txN(v[0])}, ${txN(v[1])}) ได้จุดใด`, right: TX.tr(...v)(TX.ry()(TX.tr(...u)(D))), wrong: [TX.ry()(TX.tr(u[0] + v[0], u[1] + v[1])(D)), TX.tr(...v)(TX.tr(...u)(TX.ry()(D))), TX.tr(...v)(TX.rx()(TX.tr(...u)(D)))], hint: 'ทำทีละขั้นตามลำดับ จดผลแต่ละขั้น', sig: '3' + D.join() + u.join() + v.join(), diff: 7 }),
+    txPOpt('back', { q: `เลื่อนจุด P ด้วย (${txN(u[0])}, ${txN(u[1])}) แล้วสะท้อนข้ามแกน X ได้ ${txPq(E)} จุด P มีพิกัดเท่าใด`, right: TX.tr(-u[0], -u[1])(TX.rx()(E)), wrong: [TX.rx()(TX.tr(-u[0], -u[1])(E)), TX.tr(...u)(TX.rx()(E)), TX.tr(-u[0], -u[1])(E)], hint: 'ย้อนกลับจากขั้นสุดท้าย: สะท้อนกลับก่อน แล้วเลื่อนกลับ', sig: 'bk' + E.join() + u.join(), diff: 8 }),
+    txNum('x', { q: `สะท้อนจุด ${txPq(A)} ข้ามแกน X แล้วเลื่อนด้วย (${txN(u[0])}, ${txN(u[1])}) พิกัด y ของภาพสุดท้ายเท่ากับเท่าใด`, a: -A[1] + u[1], hint: `−(${txN(A[1])}) + (${txN(u[1])})`, sig: 'y' + A.join() + u.join(), diff: 5 }),
+    txPOpt('rr', { q: `หมุนจุด ${txPq(B)} รอบจุดกำเนิด 90° ตามเข็มนาฬิกา แล้วสะท้อนข้ามแกน Y ได้จุดใด`, right: TX.ry()(TX.cw()(B)), wrong: [TX.cw()(TX.ry()(B)), TX.cw()(B), TX.rx()(TX.cw()(B))], hint: '(x, y) → (y, −x) แล้ว x เปลี่ยนเครื่องหมาย', sig: 'rr' + B.join(), diff: 6 }),
+    txPOpt('rs', { q: `สะท้อนจุด ${txPq(D)} ข้ามเส้นตรง y = x แล้วเลื่อนด้วย (${txN(v[0])}, ${txN(v[1])}) ได้จุดใด`, right: TX.tr(...v)(TX.rd()(D)), wrong: [TX.rd()(TX.tr(...v)(D)), TX.tr(...v)(D), TX.tr(...v)(TX.rn()(D))], hint: 'สลับ x กับ y ก่อน แล้วจึงบวกเวกเตอร์', sig: 'rs' + D.join() + v.join(), diff: 5 }),
+    txTF('ไม่ว่าแปลงกี่ขั้น ด้วยการเลื่อนขนาน การสะท้อน และการหมุน ภาพสุดท้ายยังเท่ากันทุกประการกับรูปต้นแบบ', true, 'แต่ละขั้นรักษาความยาวและมุมไว้', 3)
+  ]; };
+
+/* ⑮ พิชิตการแปลงทางเรขาคณิต */
+const TX_SYM = [['สี่เหลี่ยมจัตุรัส', 4], ['สี่เหลี่ยมผืนผ้า', 2], ['สามเหลี่ยมด้านเท่า', 3], ['หกเหลี่ยมด้านเท่า', 6], ['สามเหลี่ยมหน้าจั่ว', 1], ['วงกลม (นับไม่ได้ ตอบ 0)', 0]];
+const txG15 = () => { const sy = txP(TX_SYM.slice(0, 5)), mix = [txG4, txG5, txG7, txG8, txG10, txG11, txG12, txG14].flatMap(g => shuffle(g().filter(q => (q.__diff || 0) >= 4 && q.__kind !== 'txtf')).slice(0, 1));
+  return [
+    txNum('sym', { q: `${sy[0]}มีแกนสมมาตร (เส้นที่สะท้อนแล้วได้รูปเดิม) กี่แกน`, a: sy[1], unit: 'แกน', hint: 'ลองพับรูปให้สองข้างทับกันพอดี', sig: sy[0], diff: 3 }),
+    txOpt('pat', { q: 'ลวดลายกังหันที่มีใบพัดเหมือนกัน 4 ใบ รอบจุดกลาง เกิดจากการแปลงใด', opts: ['การหมุนครั้งละ 90°', 'การเลื่อนขนาน', 'การสะท้อนครั้งเดียว'], right: 'การหมุนครั้งละ 90°', hint: '4 ใบ รอบหนึ่ง 360°', sig: 'p', diff: 3 }),
+    txOpt('tile', { q: 'ลายกระเบื้องที่รูปเดิมเรียงซ้ำเป็นแถว หันทางเดียวกันหมด เกิดจากการแปลงใด', opts: ['การเลื่อนขนาน', 'การหมุน', 'การสะท้อน'], right: 'การเลื่อนขนาน', keep: 1, hint: 'หันทางเดียวกัน ระยะห่างเท่ากัน', sig: 't', diff: 3 }),
+    ...mix.map(q => Object.assign(q, { __diff: Math.max(4, q.__diff) }))]; };
+
+/* =========================================================
+   lessons (teach pages come from m2td.js)
+   ========================================================= */
+const LT4 = (no, place, title, short, goal, game) => ({ id: 8400 + no, no, place, title, short, tone: TONES5[(no + 2) % 6], goal, teach: [T(`<b>${title}</b>`, title, el => el.append(fNote(goal)))], game, gameN: 10 });
+const LESSONS_M2C4 = [
+  LT4(1, 'ห้องกระจกปริศนา', 'รู้จักการแปลงทางเรขาคณิต', 'การแปลงคืออะไร', 'รู้จักรูปต้นแบบกับภาพ จุดที่สมนัยกัน การเลื่อน สะท้อน หมุน และสิ่งที่คงเดิมหลังการแปลง เช่น ความยาวด้านและขนาดมุม', txG1),
+  LT4(2, 'แผนที่พิกัด', 'ทบทวนระนาบพิกัดฉาก', 'ระนาบพิกัด', 'อ่านและวางจุดบนระนาบพิกัด แกน X แกน Y จตุภาคทั้งสี่ และหาพิกัดของจุดยอดของรูป', txG2),
+  LT4(3, 'ทางเลื่อนลับ', 'เข้าใจหลักการเลื่อนขนาน', 'หลักการเลื่อน', 'เห็นว่าการเลื่อนขนานพาทุกจุดไปทางเดียวกัน ระยะเท่ากัน รูปไม่เปลี่ยนขนาดและไม่หันไปทางอื่น', txG3),
+  LT4(4, 'ห้องเลื่อนพิกัด', 'การเลื่อนขนานบนระนาบพิกัด', 'เลื่อนบนพิกัด', 'เลื่อนจุดและรูปบนระนาบพิกัด (x, y) → (x + a, y + b) ตามแนวแกน X แกน Y และแนวทแยง', txG4),
+  LT4(5, 'ห้องย้อนรอยเลื่อน', 'การเลื่อนขนานแบบหาค่าที่ไม่ทราบ', 'ย้อนหาการเลื่อน', 'หาเวกเตอร์ของการเลื่อน หาจุดต้นแบบจากภาพ หาค่าตัวแปร และรวมการเลื่อนหลายครั้ง', txG5),
+  LT4(6, 'ห้องกระจกเงา', 'เข้าใจหลักการสะท้อน', 'หลักการสะท้อน', 'เห็นว่าการสะท้อนทำให้รูปกลับด้าน จุดต้นแบบกับภาพห่างจากเส้นสะท้อนเท่ากัน และ AA′ ตั้งฉากกับเส้นสะท้อน', txG6),
+  LT4(7, 'สระสะท้อนพิกัด', 'การสะท้อนบนระนาบพิกัด', 'สะท้อนบนพิกัด', 'สะท้อนจุดและรูปข้ามแกน X แกน Y เส้นตรง y = x และ y = −x แล้วหาพิกัดของภาพ', txG7),
+  LT4(8, 'ห้องย้อนรอยเงา', 'การสะท้อนแบบหาค่าที่ไม่ทราบ', 'ย้อนหาการสะท้อน', 'หาเส้นสะท้อนจากจุดคู่ หาจุดต้นแบบ หาค่าตัวแปร สะท้อนข้ามเส้น x = k, y = k และสะท้อนหลายครั้ง', txG8),
+  LT4(9, 'หอนาฬิกา', 'เข้าใจหลักการหมุน', 'หลักการหมุน', 'รู้จักจุดศูนย์กลาง ทิศตามและทวนเข็มนาฬิกา ขนาดมุม 90° 180° 270° และระยะจากจุดหมุนที่คงเดิม', txG9),
+  LT4(10, 'วงล้อจุดกำเนิด', 'การหมุนรอบจุดกำเนิด', 'หมุนรอบ (0, 0)', 'หมุนจุดและรูปรอบจุดกำเนิด 90° ทั้งสองทิศ 180° และ 270° แล้วหาพิกัดของภาพ', txG10),
+  LT4(11, 'วงล้อเคลื่อนที่', 'การหมุนรอบจุดอื่นที่ไม่ใช่จุดกำเนิด', 'หมุนรอบจุดอื่น', 'หมุนจุดและรูปรอบจุดที่กำหนด โดยดูตำแหน่งเทียบกับจุดหมุนก่อน', txG11),
+  LT4(12, 'ห้องย้อนรอยหมุน', 'การหมุนแบบหาค่าที่ไม่ทราบ', 'ย้อนหาการหมุน', 'หามุมและทิศของการหมุน หาจุดหมุน หาจุดต้นแบบ และรวมการหมุนหลายครั้ง', txG12),
+  LT4(13, 'ห้องแยกร่าง', 'เปรียบเทียบการแปลงทั้งสามแบบ', 'แยกการแปลง', 'แยกว่าภาพได้จากการเลื่อน สะท้อน หรือหมุน จากรูปและจากกฎของพิกัด', txG13),
+  LT4(14, 'ทางลับหลายชั้น', 'การแปลงทางเรขาคณิตหลายขั้นตอน', 'แปลงหลายขั้น', 'แปลงต่อเนื่อง 2–3 ขั้นตามลำดับ หาพิกัดของภาพสุดท้าย และย้อนกลับไปหารูปต้นแบบ', txG14),
+  LT4(15, 'สำนักงานนักสืบเงา', 'พิชิตการแปลงทางเรขาคณิต', 'พิชิตการแปลง', 'วิเคราะห์การแปลงจากภาพ หาพิกัด หาค่าที่ไม่ทราบ แก้โจทย์หลายขั้นตอน และลวดลายกับสมมาตร', txG15)
+];
+
+/* ---------- บอส: 20 ข้อ (แต่งใหม่ทั้งหมด) ---------- */
+const txBP = (...pts) => pts.map(p => txPq(p));
+const EXAM_M2C4 = xrot([
+  { q: 'ข้อใดเป็นการเลื่อนขนาน', opts: ['ลิ้นชักที่ถูกดึงออกมาตรง ๆ', 'เข็มนาฬิกาที่เดิน', 'เงาในกระจก', 'ใบพัดลมที่หมุน'], a: 0 },
+  { q: 'หลังการสะท้อน สิ่งใดเปลี่ยนไป', opts: ['ด้านซ้าย–ขวาของรูปกลับกัน', 'ความยาวของด้าน', 'ขนาดของมุม', 'พื้นที่ของรูป'], a: 0 },
+  { q: 'จุด (−3, 5) อยู่ในจตุภาคใด', opts: ['จตุภาคที่ 2', 'จตุภาคที่ 1', 'จตุภาคที่ 3', 'จตุภาคที่ 4'], a: 0 },
+  { q: 'เลื่อนจุด (2, −1) ด้วย (−5, 3) ได้จุดใด', opts: txBP([-3, 2], [7, -4], [-3, -4], [1, -6]), a: 0 },
+  { q: 'จุด A(4, 1) เลื่อนไปที่ A′(1, 3) เลื่อนด้วยเวกเตอร์ใด', opts: txBP([-3, 2], [3, -2], [5, 4], [2, -3]), a: 0 },
+  { q: 'เลื่อนด้วย (3, −2) แล้วเลื่อนด้วย (−1, 5) เท่ากับเลื่อนครั้งเดียวด้วยเวกเตอร์ใด', opts: txBP([2, 3], [4, -7], [2, -7], [-3, 10]), a: 0 },
+  { q: 'จุด A อยู่ห่างจากเส้นสะท้อน 4 หน่วย ส่วนของเส้นตรง AA′ ยาวเท่าใด', opts: ['8 หน่วย', '4 หน่วย', '2 หน่วย', '16 หน่วย'], a: 0 },
+  { q: 'สะท้อนจุด (5, −2) ข้ามแกน X ได้จุดใด', opts: txBP([5, 2], [-5, -2], [-5, 2], [-2, 5]), a: 0 },
+  { q: 'สะท้อนจุด (−4, 3) ข้ามแกน Y ได้จุดใด', opts: txBP([4, 3], [-4, -3], [4, -3], [3, -4]), a: 0 },
+  { q: 'สะท้อนจุด (2, −6) ข้ามเส้นตรง y = x ได้จุดใด', opts: txBP([-6, 2], [6, -2], [-2, 6], [2, 6]), a: 0 },
+  { q: 'จุด (−1, 3) สะท้อนได้จุด (7, 3) เส้นสะท้อนคือเส้นใด', opts: ['x = 3', 'y = 3', 'x = 4', 'x = 6'], a: 0 },
+  { q: 'สะท้อนจุด (1, 4) ข้ามเส้นตรง x = 3 ได้จุดใด', opts: txBP([5, 4], [-1, 4], [1, 2], [7, 4]), a: 0 },
+  { q: 'เข็มนาทีเดิน 45 นาที หมุนไปกี่องศา', opts: ['270°', '45°', '90°', '180°'], a: 0 },
+  { q: 'หมุนจุด (3, −5) รอบจุดกำเนิด 180° ได้จุดใด', opts: txBP([-3, 5], [5, 3], [-3, -5], [-5, -3]), a: 0 },
+  { q: 'หมุนจุด (4, 1) รอบจุดกำเนิด 90° ทวนเข็มนาฬิกา ได้จุดใด', opts: txBP([-1, 4], [1, -4], [-4, -1], [1, 4]), a: 0 },
+  { q: 'หมุนจุด (−2, 5) รอบจุดกำเนิด 90° ตามเข็มนาฬิกา ได้จุดใด', opts: txBP([5, 2], [-5, -2], [2, -5], [5, -2]), a: 0 },
+  { q: 'หมุนจุด (5, 3) รอบจุด (2, 1) 180° ได้จุดใด', opts: txBP([-1, -1], [-5, -3], [9, 5], [-3, -2]), a: 0 },
+  { q: 'การแปลง (x, y) → (−y, x) คือการแปลงใด', opts: ['หมุน 90° ทวนเข็มนาฬิการอบจุดกำเนิด', 'หมุน 90° ตามเข็มนาฬิการอบจุดกำเนิด', 'สะท้อนข้ามเส้นตรง y = x', 'สะท้อนข้ามแกน Y'], a: 0 },
+  { q: 'เลื่อนจุด (1, 2) ด้วย (2, −3) แล้วสะท้อนภาพข้ามแกน Y ได้จุดใด', opts: txBP([-3, -1], [3, -1], [1, -1], [-3, 1]), a: 0 },
+  { q: 'สะท้อนข้ามแกน X แล้วข้ามแกน Y ได้ผลเหมือนการแปลงใด', opts: ['หมุน 180° รอบจุดกำเนิด', 'เลื่อนขนาน', 'สะท้อนข้ามเส้นตรง y = x', 'หมุน 90° ตามเข็มนาฬิกา'], a: 0 }
+].map(x => ({ ...x })), 3);
+LESSONS_M2C4.push({ id: 8419, boss: true, place: 'รังจอมโจรเงากระจก', title: 'ด่านบอส: ม.2 บทที่ 4 การแปลงทางเรขาคณิต', short: 'ด่านบอส · ข้อสอบ', tone: 'violet',
+  goal: 'ตอบคำถามเรื่องการเลื่อนขนาน การสะท้อน และการหมุน 20 ข้อ ตอบถูก 16 ข้อขึ้นไปเพื่อจับจอมโจรเงากระจก',
+  exam: EXAM_M2C4, pass: 16, bossName: 'จอมโจรเงากระจก', bossPal: 'violet', emblem: '↻', bossKind: 'owlthief',
+  winLine: 'จับจอมโจรเงากระจกได้แล้ว! เลื่อน สะท้อน หมุน เราตามรอยได้ทุกทาง', loseLine: 'จอมโจรเงากระจกยังหนีไปได้ ลองทวนการเลื่อน สะท้อน หมุนอีกนิดแล้วมาไล่จับใหม่นะ!' });
+
 'use strict';
 /* =========================================================
    Each lesson = { id, title, goal, video, icon, color,
@@ -45695,6 +46090,9 @@ const CITIES = [
   /* v335 (ผู้ใช้ขอ): ม.2 บทที่ 3 ปริซึมและทรงกระบอก — 16 ด่าน 8301–8316 + บอส 8319 (m2c.js เกม/บอส · m2cd.js หน้าสอน) */
   { id: 105, grade: 8, name: 'เมืองนักสืบรูปทรง', chapter: 'บทที่ 3 ปริซึมและทรงกระบอก', lessons: LESSONS_M2C3,
     theme: { detect: true, hills: ['#F6EBD5', '#EEDFC2', '#F2E6DA'], far: '#FAF3E6', edge: ['dtoffice', 'dthouse', 'dtlamp', 'dtboard'], small: ['dtbox', 'dtbook', 'dtmagnify', 'dtprints', 'dtbench', 'dthydrant'] } },
+  /* v336 (ผู้ใช้ขอ): ม.2 บทที่ 4 การแปลงทางเรขาคณิต — 15 ด่าน 8401–8415 + บอส 8419 (m2t.js เกม/บอส · m2td.js หน้าสอน) */
+  { id: 106, grade: 8, name: 'เมืองนักสืบเงากระจก', chapter: 'บทที่ 4 การแปลงทางเรขาคณิต', lessons: LESSONS_M2C4,
+    theme: { detect: true, hills: ['#EDE6FA', '#E2D8F5', '#EAE2F2'], far: '#F6F2FC', edge: ['dtoffice', 'dthouse', 'dtlamp', 'dtboard'], small: ['dtbox', 'dtbook', 'dtmagnify', 'dtprints', 'dtbench', 'dthydrant'] } },
   /* v248 (ผู้ใช้ขอ): ม.2 บทที่ 5 สมบัติของเลขยกกำลัง — 18 ด่าน 8501–8518 + บอส 8519 (ความยากเท่าแบบฝึกหัดที่ผู้ใช้ส่งมา) */
   { id: 98, grade: 8, name: 'เมืองนักสืบเลขยกกำลัง', chapter: 'บทที่ 5 สมบัติของเลขยกกำลัง', lessons: LESSONS_M2C5,
     theme: { detect: true, hills: ['#DDE4F6', '#D1DAF0', '#EFE6DA'], far: '#ECF0FA', edge: ['dtoffice', 'dtlamp', 'dthouse', 'dtboard'], small: ['dtbook', 'dtmagnify', 'dtbox', 'dtprints', 'dtbench', 'dthydrant'] } },
@@ -52745,6 +53143,231 @@ const CYD_TEACH = {
     pgdTry(L, 'พิชิตปริซึมและทรงกระบอก', 6)]
 };
 LESSONS_M2C3.forEach(L => { const f = CYD_TEACH[L.id]; if (!f || L.boss) return; L.teach = f(L).filter(Boolean); L.__pracDone = 1; L.learned = true; });
+
+/* =========================================================
+   ม.2 บทที่ 4 การแปลงทางเรขาคณิต — หน้าสอน (v336 · ผู้ใช้ขอ) · prefix txd · วางท้าย order.txt
+   ลำดับตามที่ผู้ใช้ขอ: เห็นภาพ → ลงมือลาก/หมุน/สะท้อนเอง → สังเกตความสัมพันธ์ของจุด → สรุปเป็นกฎ → ฝึกหาพิกัด → โจทย์ผสม
+   ลงมือเองที่ผู้ใช้ขอ: txdSlide (Translation Playground ลากรูป เห็นพิกัดทุกจุดทันที) · txdMirror (ลากเส้นกระจก เห็นระยะจากเส้น) ·
+   txdSpin (Rotation Machine ลากจุดหมุน เลือกมุม/ทิศ เห็นเส้นทางการหมุน) · txdPuzzle (Transformation Challenge พารูปไปทับเงาเป้าหมาย)
+   ใช้ h6dB r4dShow f6dEq q5dChip g5dTry tgScene tgMission tgDrag และ pgdTry pgdWrap pgdHandle pgdGrab pgdAt rjdPick
+   ========================================================= */
+const txdT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => h6dT(x, y, t, col, cls, anc);
+const txdIn = s => String(s).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+const txdAt = (x, y, svg, k = 1) => pgdAt(x, y, txdIn(svg), k);
+const txdPl = (r = 5, W = 260, H = 260) => k1Plane({ W, H, xr: [-r, r], yr: [-r, r], xl: 2, yl: 2 }); /* ตัวเลขแกนทุก 2 หน่วย — ไม่เบียดป้ายจุด */
+const txdLabs = (pts, k = 1) => pts.map((_, i) => txLab('ABCD'[i], k));
+const txdPts = (pts, k = 1) => pts.map((p, i) => `${txLab('ABCD'[i], k)}${txPq(p)}`).join(' ');
+const txdBig = w => (w.classList.add('tx-sim'), w); /* ระนาบในหน้าลงมือเองใหญ่ขึ้น */
+const txdEq = (a, b) => a.length === b.length && a.every((p, i) => p[0] === b[i][0] && p[1] === b[i][1]);
+const txdSvgPt = (fig, e) => { const s = fig.querySelector('svg'), m = s.getScreenCTM().inverse(), q = s.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; const r = q.matrixTransform(m); return [r.x, r.y]; };
+
+/* ---------- ลงมือเอง ①: Translation Playground — ลากจุดสีส้ม (A′) พาสามเหลี่ยมไป เห็นเวกเตอร์และพิกัดทุกจุดทันที ---------- */
+function txdSlide(missions, cap) { return txdBig(txdSlide0(missions, cap)); }
+function txdSlide0(missions, cap) { const T0 = [[-4, -3], [-1, -3], [-3, 0]], r = 6;
+  const P = k1Plane({ W: 400, H: 400, xr: [-r, r], yr: [-r, r], xl: 2, yl: 2 }), img = v => T0.map(TX.tr(...v)), fits = v => txIn(img(v), r);
+  return tgScene({ W: 400, H: 400, st: { v: [0, 0] }, cap: cap || 'ลาก<b>จุดสีส้ม</b> (จุด A′) พาสามเหลี่ยมไปที่ใดก็ได้ ดูพิกัดของทุกจุดที่เปลี่ยนไป',
+    svg: st => { const I = img(st.v); let s = P.s + txPoly(P, T0, TXC.a, TXC.af, ['A', 'B', 'C'], { op: .35 });
+      if (st.v[0] || st.v[1]) s += T0.map((p, i) => txArrow(P, p, I[i], TXC.c)).join('');
+      if (st.v[0] || st.v[1]) s += txPoly(P, I, TXC.b, TXC.bf, ['A′', 'B′', 'C′']); return s + pgdHandle(P.X(I[0][0]), P.Y(I[0][1])); },
+    drag: (p, st) => { const q = P.snap(...p), v = [q[0] - T0[0][0], q[1] - T0[0][1]]; return fits(v) ? { ...st, ...pgdGrab(st, p, { a: [0, 0] }), v } : null; },
+    info: st => { const I = img(st.v); return `เลื่อนด้วย (${txN(st.v[0])}, ${txN(st.v[1])})${st.v[0] || st.v[1] ? ' = ' + TX_DIR(...st.v) : ''}&emsp;${txdPts(I)}`; }, missions }); }
+
+/* ---------- ลงมือเอง ②: Reflection Mirror — ลากเส้นกระจก (ทีละครึ่งหน่วย) เห็นภาพและระยะของแต่ละจุดจากเส้น ---------- */
+function txdMirror(...a) { return txdBig(txdMirror0(...a)); }
+function txdMirror0(dir = 'v', missions, T0 = [[-5, 1], [-2, 1], [-4, 4]]) { const r = 6, P = k1Plane({ W: 400, H: 400, xr: [-r, r], yr: [-r, r], xl: 2, yl: 2 }), f = k => dir === 'v' ? TX.vx(k) : TX.hy(k);
+  const hpos = k => dir === 'v' ? [P.X(k), P.Y(r - .5)] : [P.X(r - .5), P.Y(k)];
+  return tgScene({ W: 400, H: 400, st: { k: dir === 'v' ? -.5 : -1 }, cap: `ลาก<b>จุดสีส้ม</b> เลื่อน<b>เส้นกระจก</b> (เส้นสีม่วง ${dir === 'v' ? 'แนวตั้ง' : 'แนวนอน'}) ดูภาพที่ได้ และระยะของแต่ละจุดจากเส้นกระจก`,
+    svg: st => { const I = T0.map(f(st.k)); let s = P.s + txLine(P, dir === 'v' ? 'x' : 'y', st.k);
+      T0.forEach((p, i) => { const q = I[i], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], d = Math.abs(dir === 'v' ? p[0] - st.k : p[1] - st.k);
+        if (d) { s += `<path d="M${a4n(P.X(p[0]))} ${a4n(P.Y(p[1]))} L${a4n(P.X(q[0]))} ${a4n(P.Y(q[1]))}" stroke="${TXC.c}" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+          if (i < 2 && d >= 1) s += txT(P.X((p[0] + m[0]) / 2), P.Y((p[1] + m[1]) / 2) - 6, txN(d), TXC.c, 'tx-lb') + txT(P.X((q[0] + m[0]) / 2), P.Y((q[1] + m[1]) / 2) - 6, txN(d), TXC.c, 'tx-lb'); } });
+      s += txPoly(P, T0, TXC.a, TXC.af, ['A', 'B', 'C']) + txPoly(P, I, TXC.b, TXC.bf, ['A′', 'B′', 'C′']); const h0 = hpos(st.k); return s + pgdHandle(h0[0], h0[1]); },
+    drag: (p, st) => { const k = Math.max(-r + 1, Math.min(r - 1, Math.round(((dir === 'v' ? (p[0] - P.X(0)) / P.ux : (P.Y(0) - p[1]) / P.uy)) * 2) / 2)); return txIn(T0.map(f(k)), r) ? { ...st, ...pgdGrab(st, p, { k: hpos(st.k) }), k } : null; },
+    info: st => `เส้นกระจก ${dir === 'v' ? 'x' : 'y'} = ${txN(st.k)}&emsp;${txdPts(T0.map(f(st.k)))}&emsp;จุดคู่กันห่างจากเส้นเท่ากันเสมอ`, missions }); }
+
+/* ---------- ลงมือเอง ③: Rotation Machine — ลากจุดหมุน เลือกมุมและทิศ ดูเส้นทางการหมุน (หมุนให้ดูทีละนิด) ---------- */
+function txdSpin(missions, o = {}) { const T0 = o.T0 || [[1, 1], [4, 1], [1, 3]], r = 6, W = 400, H = 400, P = k1Plane({ W, H, xr: [-r, r], yr: [-r, r], xl: 2, yl: 2 });
+  const wrap = txdBig(pgdWrap()), fig = h('div', { class: 'tg-board ia' }), out = fNote2(), _t = wrap.classList.add('tx-tabs'), mis = tgMission(missions, wrap), row = h('div', { class: 'cy-tabs ia' });
+  let st = { c: o.c || [0, 0], ang: 0, dir: 1, show: 0 }, raf = 0, drag = false;
+  const rot = (p, c, deg) => { const t = deg * Math.PI / 180, dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(t) - dy * Math.sin(t), c[1] + dx * Math.sin(t) + dy * Math.cos(t)]; };
+  const full = () => T0.map(p => rot(p, st.c, st.dir * st.ang).map(v => Math.round(v * 1e6) / 1e6));
+  const draw = () => { const deg = st.dir * st.show, I = T0.map(p => rot(p, st.c, deg)); let s = P.s + txPoly(P, T0, TXC.a, TXC.af, ['A', 'B', 'C'], { op: .35 });
+    if (st.show) T0.forEach(p => { const R = Math.hypot(p[0] - st.c[0], p[1] - st.c[1]); if (R < 1e-9) return; const a0 = Math.atan2(p[1] - st.c[1], p[0] - st.c[0]), n = 24; let d = '';
+      for (let i = 0; i <= n; i++) { const a = a0 + deg * Math.PI / 180 * i / n; d += (i ? 'L' : 'M') + a4n(P.X(st.c[0] + R * Math.cos(a))) + ' ' + a4n(P.Y(st.c[1] + R * Math.sin(a))); }
+      s += `<path d="${d}" fill="none" stroke="${TXC.c}" stroke-width="2" stroke-dasharray="5 4"/>`; });
+    s += `<path d="M${T0.map(p => a4n(P.X(st.c[0])) + ' ' + a4n(P.Y(st.c[1])) + ' L' + a4n(P.X(p[0])) + ' ' + a4n(P.Y(p[1]))).join(' M')}" stroke="${TXC.fade}" stroke-width="1.4"/>`;
+    if (st.show) s += txPoly(P, I, TXC.b, TXC.bf, st.show === st.ang ? ['A′', 'B′', 'C′'] : null);
+    s += pgdHandle(P.X(st.c[0]), P.Y(st.c[1]), H6C.v) + txT(P.X(st.c[0]) - 14, P.Y(st.c[1]) - 14, 'O', TXC.ink, 'tx-lb', 'end');
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="tg-scene" aria-hidden="true">${s}</svg>`;
+    out.innerHTML = `จุดหมุน O${txPq(st.c)}&emsp;${st.ang ? `หมุน ${st.ang === 180 ? '180°' : `${st.ang}° ${st.dir > 0 ? 'ทวน' : 'ตาม'}เข็มนาฬิกา`}&emsp;${txdPts(full())}&emsp;OA = OA′` : 'แตะเลือกมุมและทิศด้านล่าง เพื่อหมุน'}`; };
+  const go = () => { cancelAnimationFrame(raf); const t0 = performance.now(), end = st.ang; st.show = 0; const step = now => { const k = Math.min(1, (now - t0) / 700); st.show = end * k; draw(); if (k < 1) raf = requestAnimationFrame(step); else { st.show = end; draw(); mis.check({ ...st, img: full() }); } }; raf = requestAnimationFrame(step); };
+  [['90° ทวนเข็ม', 90, 1], ['90° ตามเข็ม', 90, -1], ['180°', 180, 1], ['270° ทวนเข็ม', 270, 1]].forEach(([t, a, d]) => row.append(h('button', { class: 'btn cy-tab', 'data-a': a, 'data-d': d, onclick: e => { e.stopPropagation(); st.ang = a; st.dir = d; row.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.currentTarget)); sfx.pop(3); go(); } }, t)));
+  tgDrag(fig, p => { const q = P.snap(...p), c = [Math.max(-3, Math.min(3, q[0])), Math.max(-3, Math.min(3, q[1]))]; if (c[0] === st.c[0] && c[1] === st.c[1]) return; st.c = c; st.show = st.ang; draw(); mis.check({ ...st, img: full() }); });
+  wrap.append(h('div', { class: 'cap', html: o.cap || 'ลาก<b>จุดสีม่วง O</b> (จุดหมุน) ไปวางที่ใดก็ได้ แล้วแตะเลือกมุมและทิศ ดูเส้นทางที่แต่ละจุดหมุนไป' }), mis.el, row, fig, out); draw(); return wrap; }
+
+/* ---------- ลงมือเอง ④: Transformation Challenge — พาธงไปทับเงาเป้าหมาย ด้วยการลาก (เลื่อน) ปุ่มสะท้อน และปุ่มหมุน ---------- */
+const TXD_PUZ = (() => { const S = TX_FLAG.map(p => [p[0] + 1, p[1] + 1]);
+  return [{ S, G: S.map(TX.ry()), hint: 'สะท้อนครั้งเดียว' }, { S, G: S.map(TX.h()), hint: 'หมุนครึ่งรอบ หรือสะท้อนสองครั้ง' }, { S, G: S.map(TX.ccw()).map(TX.tr(0, -5)), hint: 'หมุนก่อน แล้วลากเลื่อน' },
+    { S, G: S.map(TX.rx()).map(TX.tr(-6, 0)), hint: 'สะท้อนแล้วเลื่อน' }]; })();
+function txdPuzzle(list = TXD_PUZ.slice(0, 3)) { const r = 6, W = 400, H = 400, P = k1Plane({ W, H, xr: [-r, r], yr: [-r, r], xl: 2, yl: 2 });
+  const wrap = txdBig(pgdWrap()), _t = wrap.classList.add('tx-tabs'), fig = h('div', { class: 'tg-board ia tx-puz' }), out = fNote2(), row = h('div', { class: 'cy-tabs ia' }), tag = h('div', { class: 'tg-mis' }, ...list.map((_, i) => h('span', { class: 'tg-mi', html: `ด่านย่อย ${i + 1}` })));
+  let k = 0, cur, log, drag = null;
+  const draw = () => { const Pz = list[k]; fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="tg-scene" aria-hidden="true">${P.s}${txPoly(P, Pz.G, TXC.c, TXC.cf, null, { op: .35, dash: 1 })}${txPoly(P, cur, TXC.b, TXC.bf, null, { op: .8 })}${txDot(P, cur[0], TXC.ink)}</svg>`;
+    out.innerHTML = log.length ? `ทำแล้ว: ${log.join(' → ')}` : `พาธงสีชมพูไปทับ<b>เงาสีเขียว</b> (ด่านย่อย ${k + 1}/${list.length}) — ลากธงเพื่อเลื่อน หรือแตะปุ่มสะท้อน/หมุน`; };
+  const start = () => { cur = list[k].S.map(p => [...p]); log = []; draw(); };
+  const after = () => { if (!txdEq(cur, list[k].G)) { draw(); return; } tag.children[k].classList.add('ok'); sfx.ok(); out.innerHTML = `ทับพอดี ✓ ใช้ ${log.join(' → ')}`;
+    if (++k === list.length) { teachDone(wrap); out.innerHTML += ' — ผ่านครบทุกด่านย่อยแล้ว'; return; } const sv = fig.querySelector('svg'); setTimeout(start, 1100); };
+  const act = (name, f) => { cur = cur.map(f); log.push(name); sfx.pop(log.length + 2); after(); };
+  [['สะท้อนข้ามแกน X', TX.rx()], ['สะท้อนข้ามแกน Y', TX.ry()], ['หมุน 90° ทวนเข็ม', TX.ccw()], ['หมุน 180°', TX.h()]].forEach(([t, f]) => row.append(h('button', { class: 'btn cy-tab', onclick: e => { e.stopPropagation(); if (k >= list.length) return; act(t, f); } }, t)));
+  row.append(h('button', { class: 'btn cy-tab tx-reset', onclick: e => { e.stopPropagation(); if (k < list.length) { sfx.tap(); start(); } } }, 'เริ่มข้อนี้ใหม่'));
+  fig.addEventListener('pointerdown', e => { if (drag || k >= list.length || (e.pointerType === 'mouse' && e.button !== 0)) return; e.preventDefault(); drag = { id: e.pointerId, p0: P.snap(...txdSvgPt(fig, e)), base: cur.map(p => [...p]), v: [0, 0] }; try { fig.setPointerCapture(e.pointerId); } catch (_) { } });
+  fig.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; e.preventDefault(); const q = P.snap(...txdSvgPt(fig, e)), v = [q[0] - drag.p0[0], q[1] - drag.p0[1]], nx = drag.base.map(TX.tr(...v));
+    if (txIn(nx, r) && (v[0] !== drag.v[0] || v[1] !== drag.v[1])) { drag.v = v; cur = nx; draw(); } });
+  ['pointerup', 'pointercancel'].forEach(t => fig.addEventListener(t, e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (d.v[0] || d.v[1]) { log.push(`เลื่อน (${txN(d.v[0])}, ${txN(d.v[1])})`); sfx.pop(log.length + 2); after(); } }));
+  wrap.append(h('div', { class: 'cap', html: 'พาธงสีชมพูไปทับเงาสีเขียวให้พอดี: <b>ลากธง</b> = เลื่อนขนาน · ปุ่ม = สะท้อนหรือหมุนรอบจุดกำเนิด (จุดดำบนธงช่วยดูว่าหันถูกทาง)' }), tag, row, fig, out); start(); return wrap; }
+
+/* =========================================================
+   หน้าสอนของแต่ละด่าน
+   ========================================================= */
+const txdPair = (kind, x, y, k, o) => txdAt(x, y, txPair(kind, { la: '', lb: '', ...o }).svg, k);
+const txdPlane = (r, W, H, f) => { const P = txdPl(r, W, H); return { P, s: P.s + (f ? f(P) : '') }; };
+const TXD_TEACH = {
+  8401: L => { const T = [[2, 1], [4, 2], [3, 4]], Pq = txdPl(5, 250, 250);
+    return [
+      h6dB('รูปต้นแบบกับภาพ', [[txdPair('tr', 0, 0, .6, { dx: 7, dy: 0 }), 'เลื่อนรูปสีฟ้าไปทางขวา ได้รูปสีชมพู'], [txdT(60, 196, 'รูปต้นแบบ', TXC.a) + txdT(200, 196, 'ภาพ', TXC.b), 'รูปก่อนแปลงเรียก<b>รูปต้นแบบ</b> รูปหลังแปลงเรียก<b>ภาพ</b>'],
+        [txdT(360, 60, 'จุด A คู่กับ A′', H6C.p) + txdT(360, 100, 'ด้าน AB คู่กับ A′B′', H6C.p), 'จุดคู่กันเรียกว่า<b>จุดที่สมนัยกัน</b> ด้านคู่กันเรียกว่าด้านที่สมนัยกัน'], [txdT(220, 236, 'ความยาวด้านและขนาดมุมเท่าเดิม', H6C.g, 'r4d-big'), 'การแปลงในบทนี้ไม่เปลี่ยนขนาดและรูปร่าง']], 'รูปต้นแบบ → ภาพ (ขนาดเท่าเดิม)', { W: 440, H: 250 }),
+      h6dB('การแปลง 3 แบบ', [[txdPair('tr', 0, 10, .31, { dx: 7, dy: 0 }) + txdT(70, 120, 'เลื่อนขนาน', TXC.a), '<b>เลื่อนขนาน</b>: ทุกจุดไปทางเดียวกัน ระยะเท่ากัน รูปหันทางเดิม'], [txdPair('ref', 148, 10, .31, { m: 6.5, line: 1 }) + txdT(218, 120, 'สะท้อน', H6C.v), '<b>สะท้อน</b>: กลับด้านเหมือนกระจกเงา'],
+        [txdPair('rot', 296, 10, .31) + txdT(366, 120, 'หมุน', TXC.b), '<b>หมุน</b>: หันไปรอบจุดหนึ่ง'], [txdT(220, 170, 'ทั้งสามแบบ: ภาพเท่ากันทุกประการกับรูปต้นแบบ', H6C.g), 'เปลี่ยนแค่ตำแหน่งหรือทิศทาง']], 'เลื่อนขนาน สะท้อน หมุน', { W: 440, H: 190 }),
+      h6dOld('แตะเลือกชนิดของการแปลง', el => el.append(rjdPick('สิ่งที่เห็นในชีวิตจริงเป็นการแปลงแบบใด', [['ลิ้นชักที่ดึงออกมา', 0], ['เงาของภูเขาในทะเลสาบ', 1], ['ใบพัดลมที่หมุน', 2], ['ลิฟต์ที่ขึ้นลง', 0], ['ภาพในกระจกเงา', 1], ['เข็มนาฬิกาที่เดิน', 2]], ['เลื่อน', 'สะท้อน', 'หมุน'],
+        i => ['ลิ้นชักเลื่อนตรงไปทางเดียว', 'เงาในน้ำกลับหัว เหมือนกระจก', 'ใบพัดหมุนรอบแกนกลาง', 'ลิฟต์เลื่อนขึ้นลงตรง ๆ', 'กระจกกลับซ้าย–ขวา', 'เข็มหมุนรอบจุดกลางหน้าปัด'][i]))),
+      pgdShow('สิ่งที่คงเดิมหลังการแปลง', { W: 280, H: 260, fig: Pq.s + txPoly(Pq, T, TXC.a, TXC.af, ['A', 'B', 'C']) + txPoly(Pq, T.map(TX.ry()), TXC.b, TXC.bf, ['A′', 'B′', 'C′']), q: 'สะท้อนสามเหลี่ยม ABC ได้ A′B′C′ ถ้า AB = 3 หน่วย และมุม B = 34° แล้ว A′B′ และมุม B′ เป็นเท่าใด',
+        steps: [{ w: 'การสะท้อนไม่เปลี่ยนความยาวด้าน', n: '' }, { w: 'A′B′ = AB = 3 หน่วย', n: '', ans: 1 }, { w: 'มุม B′ = มุม B = 34°', n: 'ขนาดมุมเท่าเดิม', ans: 1 }], fin: 'ภาพเท่ากันทุกประการกับรูปต้นแบบ', say: 'เอบีไพรม์ยาวสามหน่วย มุมบีไพรม์สามสิบสี่องศา' }),
+      pgdTry(L, 'การแปลงทางเรขาคณิต', 3)]; },
+
+  8402: L => { const Pq = txdPl(5, 260, 260), T = [[-3, 1], [2, 3], [1, -2]];
+    return [
+      h6dB('ระนาบพิกัดฉาก', [[Pq.s, 'แกน X แนวนอน แกน Y แนวตั้ง ตัดกันที่จุดกำเนิด (0, 0)'], [txT(Pq.X(2.5), Pq.Y(4), 'จตุภาค 1', H6C.g, 'r4d-sm') + txT(Pq.X(-2.5), Pq.Y(4), 'จตุภาค 2', H6C.b, 'r4d-sm') + txT(Pq.X(-2.5), Pq.Y(-4), 'จตุภาค 3', H6C.v, 'r4d-sm') + txT(Pq.X(2.5), Pq.Y(-4), 'จตุภาค 4', H6C.o, 'r4d-sm'), 'จตุภาคนับทวนเข็มนาฬิกา เริ่มที่มุมขวาบน'],
+        [txDot(Pq, [3, 2], TXC.b, 'P(3, 2)') + k1Proj(Pq, 3, 2, TXC.b) + txdT(360, 80, '(x, y)', H6C.ink, 'r4d-big'), 'พิกัด (x, y): x บอกซ้าย–ขวา y บอกขึ้น–ลง'], [txdT(360, 150, 'จตุภาค 1: (+, +)', H6C.g, 'r4d-sm') + txdT(360, 180, 'จตุภาค 2: (−, +)', H6C.b, 'r4d-sm') + txdT(360, 210, 'จตุภาค 3: (−, −)', H6C.v, 'r4d-sm') + txdT(360, 240, 'จตุภาค 4: (+, −)', H6C.o, 'r4d-sm'), 'เครื่องหมายบอกจตุภาค']], 'อ่าน x ก่อน แล้วจึง y', { W: 460, H: 260 }),
+      q5dChip('วางจุดบนระนาบ', 'แตะเลือกจุด ดูตำแหน่งบนระนาบ (ลองให้ครบ 3 จุด)', [[3, 2], [-4, 1], [-2, -3], [4, -4], [0, 3]], p => txPq(p), p => { const P2 = txdPl(5, 200, 200); if (p == null) return { s: txdAt(0, 0, `<svg viewBox="0 0 200 200">${P2.s}</svg>`), H: 200 };
+        const q = p[0] && p[1] ? K1_Q[k1Quad(...p)] : p[0] ? 'บนแกน X' : 'บนแกน Y'; return { s: txdAt(0, 0, `<svg viewBox="0 0 200 200">${P2.s}${k1Proj(P2, p[0], p[1], TXC.b)}${txDot(P2, p, TXC.b)}</svg>`) + txdT(300, 80, txPq(p), TXC.b, 'r4d-big') + txdT(300, 130, q, H6C.g), H: 200, note: `${txPq(p)}: ${p[0] > 0 ? 'ขวา' : p[0] < 0 ? 'ซ้าย' : 'ไม่ไปซ้ายขวา'} ${Math.abs(p[0]) || ''} ${p[1] > 0 ? 'ขึ้น' : p[1] < 0 ? 'ลง' : 'ไม่ขึ้นลง'} ${Math.abs(p[1]) || ''} → ${q}` }; }),
+      pgdShow('อ่านพิกัดจุดยอดของรูป', { W: 280, H: 260, fig: Pq.s + txPoly(Pq, T, TXC.a, TXC.af, ['A', 'B', 'C']), q: 'อ่านพิกัดของจุดยอดทั้งสามของสามเหลี่ยม ABC',
+        steps: [{ w: 'A: ซ้าย 3 ขึ้น 1 → A(−3, 1)', n: '' }, { w: 'B: ขวา 2 ขึ้น 3 → B(2, 3)', n: '' }, { w: 'C: ขวา 1 ลง 2 → C(1, −2)', n: '', ans: 1 }], fin: 'เดินตามแกน X ก่อน แล้วขึ้นหรือลง', say: 'เอ ลบสาม หนึ่ง บี สอง สาม ซี หนึ่ง ลบสอง' }),
+      pgdTry(L, 'ระนาบพิกัด', 4)]; },
+
+  8403: L => [
+    h6dB('การเลื่อนขนาน', [[txdPair('tr', 0, 0, .62, { dx: 6, dy: 2 }), 'เลื่อนรูป F ไปทางขวา 6 ขึ้น 2'], [(() => { const G = txGrid(15, 9); const k = .62, A = [[2, 2], [5, 6], [2, 6]]; return A.map(p => `<path d="M${a4n(G.X(p[0]) * k)} ${a4n(G.Y(p[1]) * k)} L${a4n(G.X(p[0] + 6) * k)} ${a4n(G.Y(p[1] + 2) * k)}" stroke="${TXC.c}" stroke-width="2.6" stroke-dasharray="6 4"/>`).join(''); })(), 'ลากเส้นเชื่อมจุดที่สมนัยกัน: <b>ขนานกันทุกเส้น และยาวเท่ากัน</b>'],
+      [txdT(360, 80, 'ทิศเดียวกัน', TXC.c) + txdT(360, 115, 'ระยะเท่ากัน', TXC.c), 'ทุกจุดเลื่อนไปทิศเดียวกัน ระยะเท่ากัน'], [txdT(220, 230, 'ภาพหันทางเดิม ขนาดเท่าเดิม', H6C.p, 'r4d-big'), 'การเลื่อนขนานไม่หมุนและไม่กลับด้าน']], 'ทุกจุดเลื่อนไปทางเดียวกัน ระยะเท่ากัน', { W: 440, H: 250 }),
+    h6dOld('ลากเลื่อนสามเหลี่ยม', el => el.append(txdSlide([['เลื่อนไปทางขวา 5 หน่วย', st => st.v[0] === 5 && st.v[1] === 0], ['ไปทางซ้าย 1 ขึ้น 4 หน่วย', st => st.v[0] === -1 && st.v[1] === 4], ['ไปทางขวา 6 ลง 3 หน่วย', st => st.v[0] === 6 && st.v[1] === -3]]))),
+    pgdShow('เลื่อนสองครั้ง', { W: 300, H: 120, fig: txdT(150, 40, 'ขวา 4 แล้ว ซ้าย 7', H6C.ink, 'r4d-big') + txdT(150, 90, '+4 + (−7) = −3', H6C.b), q: 'เลื่อนรูปไปทางขวา 4 หน่วย แล้วไปทางซ้าย 7 หน่วย ได้ผลเหมือนเลื่อนครั้งเดียวอย่างไร',
+      steps: [{ w: 'ให้ขวาเป็นบวก ซ้ายเป็นลบ', n: '' }, { w: '4 + (−7) = −3', n: '' }, { w: 'เลื่อนไปทางซ้าย 3 หน่วย', n: '', ans: 1 }], fin: 'รวมการเลื่อนได้ด้วยการบวกจำนวน', say: 'เลื่อนไปทางซ้ายสามหน่วย' }),
+    pgdTry(L, 'หลักการเลื่อนขนาน', 4)],
+
+  8404: L => { const Pq = txdPl(5, 260, 260), A = [-3, -2], v = [5, 3], T = [[-4, -1], [-1, -1], [-3, 2]];
+    return [
+      h6dB('เลื่อนบนระนาบพิกัด', [[Pq.s + txDot(Pq, A, TXC.a, 'A', [-1, 1]), 'จุด A(−3, −2)'], [txArrow(Pq, A, [A[0] + 5, A[1]], TXC.c) + txdT(370, 70, 'ขวา 5: x + 5', TXC.c), 'ไปทางขวา 5: บวกค่า x'], [txArrow(Pq, [A[0] + 5, A[1]], [2, 1], TXC.o) + txDot(Pq, [2, 1], TXC.b, 'A′(2, 1)') + txdT(370, 110, 'ขึ้น 3: y + 3', H6C.o), 'ขึ้น 3: บวกค่า y'],
+        [txdT(370, 170, '(x + a, y + b)', H6C.p, 'r4d-big'), 'เลื่อนด้วยเวกเตอร์ (a, b): (x, y) → (x + a, y + b)'], [txdT(370, 215, '(−3 + 5, −2 + 3) = (2, 1)', H6C.ink, 'r4d-sm'), 'ซ้าย/ลง ใช้ค่าลบ']], '(x, y) → (x + a, y + b)', { W: 470, H: 260 }),
+      h6dOld('Translation Playground', el => el.append(txdSlide([['ทำให้ A′ อยู่ที่ (2, 1)', st => st.v[0] === 6 && st.v[1] === 4], ['เลื่อนด้วย (−1, 5)', st => st.v[0] === -1 && st.v[1] === 5], ['ทำให้ C′ อยู่ที่ (4, −2)', st => st.v[0] === 7 && st.v[1] === -2]]))),
+      f6dEq('เลื่อนสามเหลี่ยมทั้งรูป', [{ e: 'A(−4, −1) → (−4 + 5, −1 + 3) = (1, 2)' }, { e: 'B(−1, −1) → (−1 + 5, −1 + 3) = (4, 2)', w: 'ทุกจุดใช้เวกเตอร์เดียวกัน', n: '' }, { e: 'C(−3, 2) → (−3 + 5, 2 + 3) = *(2, 5)', w: '', n: '', ans: 1 }], { q: 'เลื่อนสามเหลี่ยม A(−4, −1) B(−1, −1) C(−3, 2) ด้วย (5, 3)', fin: 'บวกเวกเตอร์ทีละจุด', say: 'ได้ หนึ่งสอง สี่สอง และ สองห้า' }),
+      pgdTry(L, 'เลื่อนบนระนาบพิกัด', 5)]; },
+
+  8405: L => [
+    f6dEq('หาเวกเตอร์ของการเลื่อน', [{ e: 'A(4, −1) → A′(1, 3)' }, { e: 'a = 1 − 4 = −3', w: 'ผลต่างของ x', n: '' }, { e: 'b = 3 − (−1) = 4', w: 'ผลต่างของ y', n: '' }, { e: 'เวกเตอร์ = *(−3, 4)', w: 'ซ้าย 3 ขึ้น 4', n: '', ans: 1 }], { q: 'จุด A(4, −1) เลื่อนไปที่ A′(1, 3) เลื่อนด้วยเวกเตอร์ใด', fin: 'เวกเตอร์ = (x′ − x, y′ − y)', say: 'เลื่อนด้วย ลบสาม สี่' }),
+    f6dEq('ย้อนหาจุดต้นแบบ', [{ e: 'A + (2, −5) = A′(−1, 3)' }, { e: 'A = (−1 − 2, 3 − (−5))', w: 'ลบเวกเตอร์ออก', n: '' }, { e: 'A = *(−3, 8)', w: '', n: '', ans: 1 }], { q: 'A′(−1, 3) ได้จากการเลื่อนจุด A ด้วย (2, −5) จุด A คือจุดใด', fin: 'ย้อนกลับ = เลื่อนด้วยเวกเตอร์ตรงข้าม', say: 'จุด เอ คือ ลบสาม แปด' }),
+    q5dChip('รวมการเลื่อนหลายครั้ง', 'แตะเลือกคู่การเลื่อน ดูผลรวม (ลองให้ครบ 3 คู่)', [[[3, 1], [-5, 2]], [[2, -4], [1, 3]], [[-2, -2], [-3, 4]], [[4, 0], [0, -3]]], v => `(${txN(v[0][0])}, ${txN(v[0][1])}) + (${txN(v[1][0])}, ${txN(v[1][1])})`, v => { const P2 = txdPl(6, 200, 200); if (v == null) return { s: txdT(200, 100, 'แตะคู่การเลื่อนด้านล่าง', '#8E86B0'), H: 200 };
+      const m = [v[0][0], v[0][1]], e = [m[0] + v[1][0], m[1] + v[1][1]]; return { s: txdAt(0, 0, `<svg viewBox="0 0 200 200">${P2.s}${txArrow(P2, [0, 0], m, TXC.c)}${txArrow(P2, m, e, H6C.o)}${txArrow(P2, [0, 0], e, H6C.p)}</svg>`) + txdT(300, 90, `= (${txN(e[0])}, ${txN(e[1])})`, H6C.p, 'r4d-big'), H: 200, note: `เลื่อนสองครั้ง = เลื่อนครั้งเดียวด้วย <b>(${txN(e[0])}, ${txN(e[1])})</b> (ลูกศรสีชมพู)` }; }),
+    pgdShow('หาค่าตัวแปร', { W: 300, H: 110, fig: txdT(150, 60, '(x, 3) + (−2, 1) = (4, 4)', H6C.ink, 'r4d-big'), q: 'เลื่อนจุด (x, 3) ด้วย (−2, 1) ได้จุด (4, 4) หาค่า x',
+      steps: [{ w: 'พิกัด x: x + (−2) = 4', n: '' }, { w: 'x = 4 + 2 = 6', n: '', ans: 1 }], fin: 'เขียนสมการทีละพิกัด', say: 'เอ็กซ์เท่ากับหก' }),
+    pgdTry(L, 'ย้อนหาการเลื่อน', 6)],
+
+  8406: L => { const G = txPair('ref', { m: 6.5, line: 1, la: '', lb: '' });
+    return [
+      h6dB('การสะท้อน', [[txdAt(0, 0, G.svg, .62), 'สะท้อนรูป F ข้ามเส้นสีม่วง (เส้นสะท้อน)'], [(() => { const k = .62, p = [3, 5], q = [10, 5]; return `<path d="M${a4n(G.G.X(p[0]) * k)} ${a4n(G.G.Y(p[1]) * k)} L${a4n(G.G.X(q[0]) * k)} ${a4n(G.G.Y(q[1]) * k)}" stroke="${TXC.c}" stroke-width="2.6" stroke-dasharray="6 4"/>` + txdT(G.G.X(4.75) * k, G.G.Y(5) * k - 8, '3.5', TXC.c, 'r4d-sm') + txdT(G.G.X(8.25) * k, G.G.Y(5) * k - 8, '3.5', TXC.c, 'r4d-sm'); })(), 'จุดต้นแบบกับจุดภาพ<b>ห่างจากเส้นสะท้อนเท่ากัน</b>'],
+        [txdT(360, 80, 'AA′ ⊥ เส้นสะท้อน', TXC.line), 'เส้นเชื่อมจุดคู่กัน<b>ตั้งฉาก</b>กับเส้นสะท้อน และถูกแบ่งครึ่งพอดี'], [txdT(220, 232, 'ภาพกลับด้าน เหมือนกระจกเงา', H6C.p, 'r4d-big'), 'ตัว F ในภาพหันไปทางซ้าย']], 'ห่างจากเส้นเท่ากัน และตั้งฉากกับเส้น', { W: 440, H: 250 }),
+      h6dOld('เลื่อนเส้นกระจก', el => el.append(txdMirror('v', [['ให้แกน Y เป็นเส้นกระจก', st => st.k === 0], ['ให้จุด B อยู่บนเส้นกระจก (B′ = B)', st => st.k === -2], ['ทำให้ A′ อยู่ที่ (3, 1)', st => st.k === -1]]))),
+      pgdShow('หาเส้นสะท้อน', { W: 300, H: 130, fig: txdT(150, 40, 'A(−2, 4)  A′(6, 4)', H6C.ink, 'r4d-big') + txdT(150, 95, 'กึ่งกลาง x = (−2 + 6) ÷ 2', H6C.b), q: 'สะท้อนจุด A(−2, 4) ได้ A′(6, 4) เส้นสะท้อนคือเส้นใด',
+        steps: [{ w: 'ค่า y เท่ากัน → เส้นสะท้อนเป็นแนวตั้ง', n: '' }, { w: 'กึ่งกลาง x = (−2 + 6) ÷ 2 = 2', n: '' }, { w: 'เส้นสะท้อนคือ x = 2', n: '', ans: 1 }], fin: 'เส้นสะท้อนผ่านจุดกึ่งกลางของ AA′', say: 'เส้นสะท้อนคือ เอ็กซ์เท่ากับสอง' }),
+      pgdTry(L, 'หลักการสะท้อน', 4)]; },
+
+  8407: L => { const Pq = txdPl(5, 260, 260), A = [3, 2];
+    return [
+      h6dB('สะท้อนข้ามแกนบนระนาบ', [[Pq.s + txDot(Pq, A, TXC.a, 'A', [1, -1]), 'จุด A(3, 2)'], [txDot(Pq, [3, -2], TXC.b, 'P', [1, 1]) + `<path d="M${Pq.X(3)} ${Pq.Y(2)} V${Pq.Y(-2)}" stroke="${TXC.c}" stroke-dasharray="5 4" stroke-width="2"/>` + txdT(370, 60, 'ข้ามแกน X: P(3, −2)', H6C.b), 'ข้ามแกน X: x เท่าเดิม y เปลี่ยนเครื่องหมาย'],
+        [txDot(Pq, [-3, 2], H6C.v, 'Q', [-1, -1]) + `<path d="M${Pq.X(3)} ${Pq.Y(2)} H${Pq.X(-3)}" stroke="${TXC.c}" stroke-dasharray="5 4" stroke-width="2"/>` + txdT(370, 100, 'ข้ามแกน Y: Q(−3, 2)', H6C.v), 'ข้ามแกน Y: y เท่าเดิม x เปลี่ยนเครื่องหมาย'],
+        [txLine(Pq, 'd') + txDot(Pq, [2, 3], H6C.g, 'R', [-1, -1]) + txdT(370, 140, 'ข้าม y = x: R(2, 3)', H6C.g), 'ข้ามเส้น y = x: สลับ x กับ y'], [txdT(370, 180, 'ข้าม y = −x: (−y, −x)', H6C.o), 'ข้ามเส้น y = −x: สลับแล้วเปลี่ยนเครื่องหมายทั้งคู่']], 'ดูว่าพิกัดใดคงเดิม พิกัดใดเปลี่ยน', { W: 470, H: 260 }),
+      q5dChip('เลือกเส้นสะท้อน', 'แตะเลือกเส้นสะท้อน ดูภาพของสามเหลี่ยม (ลองให้ครบ 3 เส้น)', ['x', 'y', 'd', 'n'], k => ({ x: 'แกน X', y: 'แกน Y', d: 'y = x', n: 'y = −x' })[k], k => { const P2 = txdPl(5, 200, 200), T = [[1, 2], [4, 1], [3, 4]]; if (k == null) return { s: txdAt(0, 0, `<svg viewBox="0 0 200 200">${P2.s}${txPoly(P2, T, TXC.a, TXC.af)}</svg>`), H: 200 };
+        const f = TX_RL[k][1](), I = T.map(f), ln = { x: txLine(P2, 'y', 0), y: txLine(P2, 'x', 0), d: txLine(P2, 'd'), n: txLine(P2, 'n') }[k], rule = { x: '(x, −y)', y: '(−x, y)', d: '(y, x)', n: '(−y, −x)' }[k];
+        return { s: txdAt(0, 0, `<svg viewBox="0 0 200 200">${P2.s}${ln}${txPoly(P2, T, TXC.a, TXC.af)}${txPoly(P2, I, TXC.b, TXC.bf)}</svg>`) + txdT(300, 70, `(x, y) → ${rule}`, H6C.p) + txdT(300, 115, `(1, 2) → ${txPq(f([1, 2]))}`, H6C.ink, 'r4d-sm'), H: 200, note: `สะท้อนข้าม${TX_RL[k][0]}: (x, y) → <b>${rule}</b>` }; }),
+      h6dOld('สะท้อนข้ามเส้นแนวนอน', el => el.append(txdMirror('h', [['ให้แกน X เป็นเส้นกระจก', st => st.k === 0], ['ทำให้ C′ อยู่ที่ (−4, −1)', st => st.k === 1], ['ให้เส้นกระจกเป็น y = 2.5', st => st.k === 2.5]], [[-5, 1], [-2, 1], [-4, 3]]))),
+      f6dEq('สะท้อนรูปข้ามแกน Y', [{ e: 'P(−6, 2) → (6, 2)' }, { e: 'Q(4, 2) → (−4, 2)', w: 'x เปลี่ยนเครื่องหมาย', n: '' }, { e: 'R(1, 5) → *(−1, 5)', w: 'y เท่าเดิม', n: '', ans: 1 }], { q: 'สะท้อนสามเหลี่ยม P(−6, 2) Q(4, 2) R(1, 5) ข้ามแกน Y', fin: 'ข้ามแกน Y: (x, y) → (−x, y)', say: 'ได้ หกสอง ลบสี่สอง และ ลบหนึ่งห้า' }),
+      pgdTry(L, 'สะท้อนบนระนาบพิกัด', 5)]; },
+
+  8408: L => [
+    pgdShow('หาเส้นสะท้อนจากจุดคู่', { W: 300, H: 120, fig: txdT(150, 45, 'P(3, −5) → P′(3, 1)', H6C.ink, 'r4d-big') + txdT(150, 95, 'y = (−5 + 1) ÷ 2', H6C.b), q: 'สะท้อนจุด P(3, −5) ได้ P′(3, 1) เส้นสะท้อนคือเส้นใด',
+      steps: [{ w: 'x เท่ากัน → เส้นสะท้อนเป็นแนวนอน', n: '' }, { w: 'y = (−5 + 1) ÷ 2 = −2', n: 'กึ่งกลาง' }, { w: 'เส้นสะท้อนคือ y = −2', n: '', ans: 1 }], fin: 'หาจุดกึ่งกลางของจุดคู่กัน', say: 'เส้นสะท้อนคือ วายเท่ากับลบสอง' }),
+    f6dEq('สะท้อนข้ามเส้น x = k', [{ e: 'K(−4, 6) ข้ามเส้น x = 4' }, { e: 'ระยะจาก K ถึงเส้น = 4 − (−4) = 8', w: '', n: '' }, { e: 'x′ = 4 + 8 = 12', w: 'ข้ามไปอีก 8', n: '' }, { e: 'K′ = *(12, 6)', w: 'หรือ x′ = 2k − x', n: '', ans: 1 }], { q: 'สะท้อนจุด K(−4, 6) ข้ามเส้นตรง x = 4', fin: 'ข้ามเส้น x = k: x′ = 2k − x', say: 'ได้ สิบสอง หก' }),
+    pgdShow('สะท้อนสองครั้งข้ามเส้นขนาน', { W: 300, H: 230, fig: (() => { const P2 = txdPl(5, 300, 230); return P2.s + txLine(P2, 'x', 1) + txLine(P2, 'x', 3) + txDot(P2, [-2, 2], TXC.a, 'A', [-1, -1]) + txDot(P2, [4, 2], H6C.o, 'A′') + txDot(P2, [2, 2], TXC.b, 'A″', [-1, 1]); })(), q: 'สะท้อนจุด A(−2, 2) ข้ามเส้น x = 1 แล้วสะท้อนภาพข้ามเส้น x = 3 ได้จุดใด',
+      steps: [{ w: 'ข้าม x = 1: x′ = 2 − (−2) = 4 → A′(4, 2)', n: '' }, { w: 'ข้าม x = 3: x″ = 6 − 4 = 2 → A″(2, 2)', n: '' }, { w: 'A″ = A เลื่อนไปทางขวา 4', n: 'สองเท่าของระยะระหว่างเส้น', ans: 1 }], fin: 'สะท้อนข้ามเส้นขนานสองครั้ง = เลื่อนขนาน', say: 'ได้จุด สอง สอง' }),
+    pgdTry(L, 'ย้อนหาการสะท้อน', 6)],
+
+  8409: L => { const G = txPair('rot', { la: '', lb: '' });
+    return [
+      h6dB('การหมุน', [[txdAt(0, 0, G.svg, .62), 'หมุนรูป F รอบจุดสีดำ 90° ทวนเข็มนาฬิกา'], [txdT(360, 60, 'จุดหมุน O อยู่กับที่', TXC.ink), '<b>จุดศูนย์กลางการหมุน</b> ไม่เคลื่อนที่'], [txdT(360, 100, 'OA = OA′', TXC.c), 'แต่ละจุดเคลื่อนไปบนวงกลมรอบ O ระยะจาก O เท่าเดิม'],
+        [txdT(355, 140, 'ทวนเข็ม ↺ ตามเข็ม ↻', H6C.p, 'r4d-sm'), 'บอกทิศและขนาดของมุมเสมอ'], [txdT(220, 232, '90° · 180° · 270°', H6C.v, 'r4d-big'), 'มุมที่ใช้บ่อย: หนึ่งในสี่รอบ ครึ่งรอบ สามในสี่รอบ']], 'จุดหมุน + มุม + ทิศ', { W: 440, H: 250 }),
+      h6dOld('Rotation Machine', el => el.append(txdSpin([['หมุน 90° ทวนเข็มนาฬิกา', st => st.ang === 90 && st.dir === 1], ['หมุน 180°', st => st.ang === 180], ['ย้ายจุดหมุนไปที่จุด A(1, 1) แล้วหมุน', st => st.c[0] === 1 && st.c[1] === 1 && st.ang > 0]]))),
+      h6dOld('แตะเลือก ตามเข็ม หรือ ทวนเข็ม', el => el.append(rjdPick('การหมุนแต่ละแบบไปทางใด', [['เข็มนาฬิกาเดิน', 0], ['เปิดฝาขวดน้ำ', 1], ['ขันน็อตให้แน่น', 0], ['นักวิ่งวิ่งรอบสนาม', 1]], ['ตามเข็ม', 'ทวนเข็ม'],
+        i => ['เข็มนาฬิกาเดินตามเข็มนาฬิกาเสมอ', 'เปิดฝาขวดหมุนทวนเข็มนาฬิกา', 'ขันน็อตให้แน่นหมุนตามเข็มนาฬิกา', 'ลู่วิ่งกรีฑาวิ่งทวนเข็มนาฬิกา'][i]))),
+      pgdTry(L, 'หลักการหมุน', 4)]; },
+
+  8410: L => { const Pq = txdPl(5, 260, 260), A = [3, 1];
+    return [
+      h6dB('หมุนรอบจุดกำเนิด', [[Pq.s + txDot(Pq, A, TXC.a, 'A(3, 1)') + txDot(Pq, [0, 0], TXC.ink), 'จุด A(3, 1)'], [txDot(Pq, [-1, 3], TXC.b, '(−1, 3)', [-1, -1]) + txdT(375, 60, '90° ทวน: (−y, x)', TXC.b), '90° ทวนเข็มนาฬิกา: (x, y) → (−y, x)'],
+        [txDot(Pq, [1, -3], H6C.v, '(1, −3)') + txdT(375, 100, '90° ตาม: (y, −x)', H6C.v), '90° ตามเข็มนาฬิกา: (x, y) → (y, −x)'], [txDot(Pq, [-3, -1], H6C.g, '(−3, −1)', [0, 1]) + txdT(375, 140, '180°: (−x, −y)', H6C.g), '180°: (x, y) → (−x, −y)'],
+        [txdT(375, 190, '270° ทวน = 90° ตาม', H6C.o, 'r4d-sm'), 'หมุนครบรอบ 360° กลับที่เดิม']], 'ใช้กฎเมื่อหมุนรอบ (0, 0) เท่านั้น', { W: 480, H: 260 }),
+      q5dChip('เลือกการหมุน', 'แตะเลือกการหมุน ดูภาพของสามเหลี่ยม (ลองให้ครบ 3 แบบ)', ['ccw', 'cw', 'h'], k => TX_RO[k][0], k => { const P2 = txdPl(5, 200, 200), T = [[1, 1], [4, 1], [1, 3]]; if (k == null) return { s: txdAt(0, 0, `<svg viewBox="0 0 200 200">${P2.s}${txPoly(P2, T, TXC.a, TXC.af)}</svg>`), H: 200 };
+        const I = T.map(TX_RO[k][1]()), rule = { ccw: '(−y, x)', cw: '(y, −x)', h: '(−x, −y)' }[k]; return { s: txdAt(0, 0, `<svg viewBox="0 0 200 200">${P2.s}${txPoly(P2, T, TXC.a, TXC.af)}${txPoly(P2, I, TXC.b, TXC.bf)}${txDot(P2, [0, 0], TXC.ink)}</svg>`) + txdT(300, 70, `(x, y) → ${rule}`, H6C.p) + txdT(300, 115, `(4, 1) → ${txPq(TX_RO[k][1]()([4, 1]))}`, H6C.ink, 'r4d-sm'), H: 200, note: `หมุน ${TX_RO[k][0]} รอบจุดกำเนิด: (x, y) → <b>${rule}</b>` }; }),
+      f6dEq('หมุนจุดรอบจุดกำเนิด', [{ e: 'A(−2, 3) หมุน 90° ตามเข็ม' }, { e: '(x, y) → (y, −x)', w: 'กฎ 90° ตามเข็มนาฬิกา', n: '' }, { e: '(−2, 3) → (3, −(−2))', w: '', n: '' }, { e: 'A′ = *(3, 2)', w: '', n: '', ans: 1 }], { q: 'หมุนจุด A(−2, 3) รอบจุดกำเนิด 90° ตามเข็มนาฬิกา', fin: 'แทนค่าในกฎอย่างระวังเครื่องหมาย', say: 'ได้ สาม สอง' }),
+      pgdTry(L, 'หมุนรอบจุดกำเนิด', 5)]; },
+
+  8411: L => { const Pq = txdPl(5, 260, 260), C = [1, 1], A = [4, 2];
+    return [
+      h6dB('หมุนรอบจุดอื่น', [[Pq.s + txDot(Pq, C, TXC.ink, 'O(1, 1)', [-1, 1]) + txDot(Pq, A, TXC.a, 'A(4, 2)'), 'หมุน A รอบ O(1, 1) 90° ทวนเข็มนาฬิกา'], [txArrow(Pq, C, [4, 1], TXC.c) + txArrow(Pq, [4, 1], A, TXC.c) + txdT(375, 60, 'จาก O: ขวา 3 ขึ้น 1', TXC.c), 'ขั้นที่ 1: ดูการเดินจาก O ไป A'],
+        [txArrow(Pq, C, [1, 4], H6C.o) + txArrow(Pq, [1, 4], [0, 4], H6C.o) + txdT(375, 100, 'หมุน: ขึ้น 3 ซ้าย 1', H6C.o), 'ขั้นที่ 2: หมุนการเดินไป 90° (ขวา → ขึ้น, ขึ้น → ซ้าย)'], [txDot(Pq, [0, 4], TXC.b, 'A′(0, 4)', [-1, -1]) + txdT(375, 150, 'A′ = (0, 4)', TXC.b, 'r4d-big'), 'ขั้นที่ 3: เดินจาก O ตามการเดินใหม่']], 'ดูการเดินจากจุดหมุน แล้วหมุนการเดินนั้น', { W: 480, H: 260 }),
+      h6dOld('หมุนรอบจุดที่เลือกเอง', el => el.append(txdSpin([['หมุนรอบจุด (2, 0) 90° ตามเข็มนาฬิกา', st => st.c[0] === 2 && st.c[1] === 0 && st.ang === 90 && st.dir === -1], ['หมุนรอบจุด (−1, 1) 180°', st => st.c[0] === -1 && st.c[1] === 1 && st.ang === 180], ['ทำให้ A′ อยู่ที่ (5, 1)', st => st.ang > 0 && st.img && st.img[0][0] === 5 && st.img[0][1] === 1]], { c: [0, 0] }))),
+      pgdShow('หมุน 180° รอบจุดอื่น', { W: 300, H: 120, fig: txdT(150, 45, 'A(5, 3) รอบ O(2, 1) 180°', H6C.ink, 'r4d-big') + txdT(150, 95, 'O เป็นจุดกึ่งกลางของ AA′', H6C.b), q: 'หมุนจุด A(5, 3) รอบจุด O(2, 1) 180°',
+        steps: [{ w: 'จาก A ไป O: ซ้าย 3 ลง 2', n: '' }, { w: 'เดินจาก O ต่อไปทางเดิม: ซ้าย 3 ลง 2', n: 'ครึ่งรอบ = ไปต่อตรง ๆ' }, { w: 'A′ = (2 − 3, 1 − 2) = (−1, −1)', n: '', ans: 1 }], fin: 'หมุน 180°: จุดหมุนอยู่กึ่งกลางของ A กับ A′', say: 'ได้ ลบหนึ่ง ลบหนึ่ง' }),
+      pgdTry(L, 'หมุนรอบจุดอื่น', 6)]; },
+
+  8412: L => [
+    pgdShow('หามุมและทิศของการหมุน', { W: 300, H: 120, fig: txdT(150, 45, '(4, 1) → (−1, 4)', H6C.ink, 'r4d-big') + txdT(150, 95, '(x, y) → (−y, x) ?', H6C.b), q: 'หมุนจุด (4, 1) รอบจุดกำเนิดได้ (−1, 4) หมุนอย่างไร',
+      steps: [{ w: 'ลองกฎ 90° ทวน: (−y, x) = (−1, 4)', n: 'ตรงกัน' }, { w: 'หมุน 90° ทวนเข็มนาฬิกา', n: '', ans: 1 }], fin: 'ลองเทียบกับกฎทีละแบบ', say: 'หมุนเก้าสิบองศาทวนเข็มนาฬิกา' }),
+    pgdShow('หาจุดหมุน (หมุน 180°)', { W: 300, H: 120, fig: txdT(150, 45, 'A(−3, 2) → A′(5, −4)', H6C.ink, 'r4d-big') + txdT(150, 95, 'จุดหมุน = จุดกึ่งกลาง', H6C.b), q: 'หมุนจุด A(−3, 2) 180° ได้ A′(5, −4) จุดหมุนอยู่ที่ใด',
+      steps: [{ w: 'x = (−3 + 5) ÷ 2 = 1', n: '' }, { w: 'y = (2 + (−4)) ÷ 2 = −1', n: '' }, { w: 'จุดหมุน (1, −1)', n: '', ans: 1 }], fin: 'หมุน 180°: จุดหมุนคือจุดกึ่งกลาง', say: 'จุดหมุนคือ หนึ่ง ลบหนึ่ง' }),
+    f6dEq('รวมการหมุน', [{ e: '90° ทวน + 90° ทวน + 90° ทวน' }, { e: '= 270° ทวนเข็มนาฬิกา', w: 'รอบจุดเดิม บวกมุมกัน', n: '' }, { e: '= 360° − 270° = *90° ตามเข็มนาฬิกา', w: 'ไปอีกทางสั้นกว่า', n: '', ans: 1 }], { q: 'หมุนรูป 90° ทวนเข็มนาฬิกา 3 ครั้ง (รอบจุดเดิม) ได้ผลเหมือนหมุนครั้งเดียวอย่างไร', fin: 'ทวน 270° = ตาม 90°', say: 'เหมือนหมุนเก้าสิบองศาตามเข็มนาฬิกา' }),
+    pgdTry(L, 'ย้อนหาการหมุน', 6)],
+
+  8413: L => [
+    h6dB('แยกการแปลงสามแบบ', [[txdPair('tr', 0, 0, .3, { dx: 7, dy: 0 }) + txdT(70, 112, 'เลื่อนขนาน', TXC.a), 'หันทางเดิม'], [txdPair('ref', 148, 0, .3, { m: 6.5, line: 1 }) + txdT(218, 112, 'สะท้อน', H6C.v), 'กลับด้าน'], [txdPair('rot', 296, 0, .3) + txdT(366, 112, 'หมุน', TXC.b), 'หันไปคนละทิศ ไม่กลับด้าน'],
+      [txdT(70, 150, '(x + a, y + b)', TXC.a, 'r4d-sm') + txdT(218, 150, '(−x, y) (x, −y) (y, x)', H6C.v, 'r4d-sm') + txdT(366, 150, '(−y, x) (y, −x) (−x, −y)', TXC.b, 'r4d-sm'), 'กฎของพิกัดในแต่ละแบบ'],
+      [txdT(220, 196, 'ถามตัวเอง: หันทางเดิมไหม? กลับด้านไหม?', H6C.p), 'ใช้ทิศทางของรูปช่วยตัดสิน']], 'ดูทิศทางของรูปก่อน แล้วจึงดูพิกัด', { W: 440, H: 210 }),
+    h6dOld('แตะเลือกชนิดจากกฎของพิกัด', el => el.append(rjdPick('กฎแต่ละข้อเป็นการแปลงแบบใด', [['(x, y) → (x + 3, y − 1)', 0], ['(x, y) → (−x, y)', 1], ['(x, y) → (−y, x)', 2], ['(x, y) → (y, x)', 1], ['(x, y) → (−x, −y)', 2], ['(x, y) → (x − 5, y)', 0]], ['เลื่อน', 'สะท้อน', 'หมุน'],
+      i => ['บวกค่าคงที่ = เลื่อน 3 ไปทางขวา ลง 1', 'สะท้อนข้ามแกน Y', 'หมุน 90° ทวนเข็มนาฬิกา', 'สะท้อนข้ามเส้น y = x', 'หมุน 180° รอบจุดกำเนิด', 'เลื่อนไปทางซ้าย 5'][i]))),
+    pgdTry(L, 'แยกการแปลง', 5)],
+
+  8414: L => [
+    h6dB('แปลงหลายขั้น', [[(() => { const P2 = txdPl(5, 260, 260); return P2.s + txDot(P2, [1, 2], TXC.a, 'A(1, 2)'); })(), 'จุด A(1, 2)'], [(() => { const P2 = txdPl(5, 260, 260); return txArrow(P2, [1, 2], [3, -1], TXC.c) + txDot(P2, [3, -1], TXC.c, 'A′(3, −1)', [1, 1]); })() + txdT(375, 70, 'ขั้น 1: เลื่อน (2, −3)', TXC.c), 'ขั้นที่ 1: เลื่อนด้วย (2, −3)'],
+      [(() => { const P2 = txdPl(5, 260, 260); return txDot(P2, [-3, -1], TXC.b, 'A″(−3, −1)', [0, 1]); })() + txdT(375, 120, 'ขั้น 2: สะท้อนข้ามแกน Y', TXC.b), 'ขั้นที่ 2: สะท้อน A′ ข้ามแกน Y'], [txdT(375, 180, 'ทำตามลำดับ ทีละขั้น', H6C.p), 'ลำดับต่างกัน ผลอาจต่างกัน']], 'ทำทีละขั้นตามลำดับ', { W: 480, H: 260 }),
+    h6dOld('Transformation Challenge', el => el.append(txdPuzzle())),
+    pgdShow('ย้อนกลับไปหารูปต้นแบบ', { W: 300, H: 120, fig: txdT(150, 40, 'P → เลื่อน (3, 1) → สะท้อนแกน X', H6C.ink) + txdT(150, 90, '→ (5, −4)', H6C.b, 'r4d-big'), q: 'เลื่อนจุด P ด้วย (3, 1) แล้วสะท้อนข้ามแกน X ได้ (5, −4) จุด P คือจุดใด',
+      steps: [{ w: 'สะท้อนกลับข้ามแกน X → (5, 4)', n: 'ย้อนขั้นสุดท้ายก่อน' }, { w: 'ย้อนการเลื่อน: (5 − 3, 4 − 1) = (2, 3)', n: '' }, { w: 'P = (2, 3)', n: '', ans: 1 }], fin: 'ย้อนกลับจากขั้นสุดท้าย', say: 'จุดพี คือ สอง สาม' }),
+    pgdTry(L, 'แปลงหลายขั้น', 6)],
+
+  8415: L => [
+    h6dB('ลวดลายกับสมมาตร', [[`<rect x="30" y="40" width="90" height="90" fill="${H6C.sky}" stroke="${H6C.ink}" stroke-width="2.4"/>` + [[75, 30, 75, 140], [20, 85, 130, 85], [25, 35, 125, 135], [125, 35, 25, 135]].map(l => `<path d="M${l[0]} ${l[1]} L${l[2]} ${l[3]}" stroke="${TXC.line}" stroke-width="2" stroke-dasharray="6 4"/>`).join('') + txdT(75, 168, 'สี่เหลี่ยมจัตุรัส 4 แกน', TXC.line, 'r4d-sm'), '<b>แกนสมมาตร</b> คือเส้นสะท้อนที่สะท้อนแล้วได้รูปเดิม'],
+      [(() => { let s = ''; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; s += `<path d="M220 90 L${a4n(220 + 50 * Math.cos(a))} ${a4n(90 - 50 * Math.sin(a))} L${a4n(220 + 40 * Math.cos(a + .6))} ${a4n(90 - 40 * Math.sin(a + .6))} Z" fill="${TXC.bf}" stroke="${TXC.b}" stroke-width="2"/>`; } return s + txdT(220, 168, 'กังหัน: หมุนทีละ 90°', TXC.b, 'r4d-sm'); })(), 'ลายกังหันเกิดจากการ<b>หมุน</b>'],
+      [[0, 1, 2].map(i => `<path d="M${320 + i * 36} 70 l14 0 l0 14 l14 0 l0 14 l-28 0 Z" fill="${TXC.cf}" stroke="${TXC.c}" stroke-width="2"/>`).join('') + txdT(370, 168, 'ลายเรียงซ้ำ: เลื่อน', TXC.c, 'r4d-sm'), 'ลายเรียงเป็นแถวหันทางเดียวกันเกิดจากการ<b>เลื่อนขนาน</b>']], 'ลวดลายเกิดจากการแปลง', { W: 440, H: 190 }),
+    h6dOld('Challenge รอบใหญ่', el => el.append(txdPuzzle([TXD_PUZ[1], TXD_PUZ[2], TXD_PUZ[3]]))),
+    pgdTry(L, 'พิชิตการแปลง', 6)]
+};
+LESSONS_M2C4.forEach(L => { const f = TXD_TEACH[L.id]; if (!f || L.boss) return; L.teach = f(L).filter(Boolean); L.__pracDone = 1; L.learned = true; });
 
 /* =========================================================
    v322 (ผู้ใช้ขอ): รูปบนกระดาน / ดินสอ / ชิป (svg.r4d-svg) ดูเป็น 3 มิติ — prefix dp3
