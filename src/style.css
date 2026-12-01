@@ -5006,3 +5006,15 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .rj-sort.rj-c3{grid-template-columns:repeat(3,1fr)}
 .rj-sort .rj-ct{font-size:clamp(20px,2.4cqw,26px)}
 .rj-sort .pg-cb .btn{min-height:46px}
+
+/* v335 ม.2 บทที่ 3 ปริซึมและทรงกระบอก (m2c.js / m2cd.js) */
+.cy-lb{font-size:21px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.pgq .tg-fig .cy-fig{width:min(480px,48cqw);max-height:min(56cqh,370px)}
+.pgq .colstack > .tg-fig .cy-fig{width:min(520px,58cqw);max-height:min(50cqh,340px)}
+.xfig .cy-fig{max-height:210px}
+.cy-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cy-tabs .cy-tab{min-height:44px;padding:6px 14px;font-size:16px;border-radius:12px;background:#fff;border:2px solid #E4DDF6}
+.cy-tabs .cy-tab.on{background:#FFE7A8;border-color:#F0B53C}
+.cy-net svg{touch-action:none}
+.cy-net{width:min(520px,62cqw)}
+.tg-board .tg-scene.cy-netsv{width:auto;height:min(330px,42vh);max-height:none;max-width:64cqw;overflow:hidden}

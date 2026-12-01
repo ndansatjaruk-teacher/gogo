@@ -134,9 +134,10 @@ function s9solid(boxes, o = {}) {
   const k = Math.min((W - 2 * pad) / bw, (H - 2 * pad) / bh), ox = W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * k, oy = H / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * k;
   const pr = p => { const q = P2(p); return [ox + q[0] * k, oy + q[1] * k]; }, f2 = p => `${s9r1(p[0])} ${s9r1(p[1])}`;
   let g = '';
-  faces.forEach(f => { const c = s9shade(o.split ? (boxes[f.bi][6] || [S9C.a, S9C.b, S9C.c, S9C.d][f.bi % 4]) : col, SH[f.ax]), Q = f.quad.map(pr); g += `<path d="M${Q.map(f2).join(' L')} Z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`;
+  const tint = o.split && o.split !== 'grid'; /* v335: o.split 'grid' = สีเดียว เส้นบางทึบตรงรอยต่อ (ลูกบาศก์หน่วยในกล่อง) */
+  faces.forEach(f => { const c = s9shade(tint ? (boxes[f.bi][6] || [S9C.a, S9C.b, S9C.c, S9C.d][f.bi % 4]) : col, SH[f.ax]), Q = f.quad.map(pr); g += `<path d="M${Q.map(f2).join(' L')} Z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`;
     f.sides.forEach(([a, b]) => { g += `<path d="M${f2(pr(a))} L${f2(pr(b))}" stroke="#2B2550" stroke-width="2.4" stroke-linecap="round"/>`; });
-    f.seams.forEach(([a, b]) => { g += `<path d="M${f2(pr(a))} L${f2(pr(b))}" stroke="#2B2550" stroke-width="1.8" stroke-dasharray="6 5"/>`; }); });
+    f.seams.forEach(([a, b]) => { g += o.split === 'grid' ? `<path d="M${f2(pr(a))} L${f2(pr(b))}" stroke="#2B2550" stroke-width="1.1" opacity=".55"/>` : `<path d="M${f2(pr(a))} L${f2(pr(b))}" stroke="#2B2550" stroke-width="1.8" stroke-dasharray="6 5"/>`; }); });
   const cen = [W / 2, H / 2];
   (o.labels || []).forEach(([a, b, t, side]) => { const A = pr(a), B = pr(b), M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], ex = B[0] - A[0], ey = B[1] - A[1], el = Math.hypot(ex, ey) || 1; let nx = -ey / el, ny = ex / el;
     if ((M[0] - cen[0]) * nx + (M[1] - cen[1]) * ny < 0) { nx = -nx; ny = -ny; } const SD = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[side]; if (SD) { nx = SD[0]; ny = SD[1]; }
