@@ -67,7 +67,9 @@ const txOpt = (kind, o) => { const opts = [...new Set(o.opts.map(String))].slice
   return txK(Q.tgOpt({ q: o.q, fig: o.fig, opts: op, right: r, hint: o.hint, sig: 'tx' + kind + (o.sig ?? o.q) }), kind, o.sig ?? o.q, o.diff ?? 5, txSay(o.q), o.keep ? op.map(x => String(x).replace(/<[^>]+>/g, '').trim()) : null); };
 /* coordinate choices: the right point + common mistakes (unique, never the right one twice) */
 const txNw = t => `<span class="tx-nw">${t}</span>`; /* พิกัดไม่แยกบรรทัด */
-const txPOpt = (kind, o) => { const r = txPq(o.right), w = o.wrong.map(txPq).filter(t => t !== r); return txOpt(kind, { ...o, right: txNw(r), opts: [r, ...new Set(w)].slice(0, 3).map(txNw) }); };
+const txPOpt = (kind, o) => { const r = txPq(o.right), R = o.right, w = [...new Set(o.wrong.map(txPq).filter(t => t !== r))];
+  [[R[0], -R[1]], [-R[0], R[1]], [R[1], R[0]], [R[0] + 1, R[1]], [R[0], R[1] - 1]].map(txPq).forEach(t => { if (w.length < 2 && t !== r && !w.includes(t)) w.push(t); }); /* ตัวลวงสำรอง: ผิดเครื่องหมาย สลับพิกัด */
+  return txOpt(kind, { ...o, right: txNw(r), opts: [r, ...w].slice(0, 3).map(txNw) }); };
 const txTF = (text, ok, why, diff = 3) => txK({ ...Q.hTF({ text, ok, why }) }, 'tf', text, diff, txSay(text + ' ถูกต้องหรือไม่'));
 /* tap the point(s) on the plane (from ม.1 บทที่ 8) */
 const txPlot = (kind, o) => { const P = o.P || txPl({ r: o.r || 6 }), q0 = k1Plot(o.q, P, o.want, 'tx' + kind + o.sig, o.diff, o.hint, { inner: o.inner(P) });
@@ -153,7 +155,7 @@ const txG4 = () => { const A = txRandPt(4), a = txNz(-4, 4), b = txNz(-4, 4), A2
     txPOpt('rule', { q: `เลื่อนจุด (${txN(A[0])}, ${txN(A[1])}) ด้วย (${txN(a)}, ${txN(b)}) ได้จุดใด`, right: [A[0] + a, A[1] + b], wrong: [[A[0] - a, A[1] - b], [A[0] + b, A[1] + a], [A[0] + a, A[1] - b]], hint: '(x, y) → (x + a, y + b)', sig: 'u' + A.join() + a + b, diff: 3 }),
     txNum('x', { q: `เลื่อนจุด C${txPq(A2)} ด้วย (${txN(a)}, ${txN(b)}) ได้ C′ พิกัด x ของ C′ เท่ากับเท่าใด`, a: A2[0] + a, hint: 'x′ = x + a', sig: 'x' + A2.join() + a, diff: 4 }),
     txPOpt('tri', { q: `เลื่อนสามเหลี่ยม ABC ด้วย (${txN(u[0])}, ${txN(u[1])}) จุด B′ มีพิกัดเท่าใด`, fig: txSvg(P, txPoly(P, T, TXC.a, TXC.af, ['A', 'B', 'C'])), right: TX.tr(...u)(T[1]), wrong: [TX.tr(-u[0], -u[1])(T[1]), TX.tr(u[1], u[0])(T[1]), TX.tr(u[0], -u[1])(T[1])], hint: 'อ่านพิกัดของ B ก่อน แล้วบวกเวกเตอร์', sig: T.join() + u.join(), diff: 4 }),
-    txOpt('words', { q: `การเลื่อนขนานด้วย (${txN(a)}, ${txN(b)}) หมายถึงข้อใด`, opts: [TX_DIR(a, b), TX_DIR(b, a), TX_DIR(-a, -b)], right: TX_DIR(a, b), hint: 'ตัวหน้า = แนวนอน (แกน X) ตัวหลัง = แนวตั้ง (แกน Y)', sig: 'w' + a + b, diff: 3 }),
+    txOpt('words', { q: `การเลื่อนขนานด้วย (${txN(a)}, ${txN(b)}) หมายถึงข้อใด`, opts: [TX_DIR(a, b), TX_DIR(b, a), TX_DIR(-a, -b), TX_DIR(a, -b)], right: TX_DIR(a, b), hint: 'ตัวหน้า = แนวนอน (แกน X) ตัวหลัง = แนวตั้ง (แกน Y)', sig: 'w' + a + b, diff: 3 }),
     txNum('y', { q: `เลื่อนจุด D${txPq(A)} ด้วย (${txN(b)}, ${txN(a)}) พิกัด y ของ D′ เท่ากับเท่าใด`, a: A[1] + a, hint: 'y′ = y + ตัวหลังของเวกเตอร์', sig: 'y' + A.join() + a + b, diff: 5 }),
     txPlot('tri3', { q: `เลื่อนสามเหลี่ยม ABC ด้วย (${txN(u2[0])}, ${txN(u2[1])}) แตะวางจุด A′ B′ C′`, want: T2.map(TX.tr(...u2)), inner: Pl => txPoly(Pl, T2, TXC.a, TXC.af, ['A', 'B', 'C']), hint: 'เลื่อนทีละจุด ทุกจุดใช้เวกเตอร์เดียวกัน', sig: 'T' + T2.join() + u2.join(), diff: 7 })
   ]; };
@@ -210,8 +212,8 @@ const txG7 = () => { const pts = () => { let A; do A = txRandPt(5); while (Math.
 /* ⑧ การสะท้อนแบบหาค่าที่ไม่ทราบ */
 const txG8 = () => { const y0 = txNz(-4, 4), x1 = txR(-5, 0), x2 = x1 + 2 * txR(1, 4), xm = (x1 + x2) / 2, x0 = txNz(-4, 4), y1 = txR(-5, 0), y2 = y1 + 2 * txR(1, 4), ym = (y1 + y2) / 2, A = txRandPt(4), k = txNz(-3, 3), m = txNz(-5, 5), Bd = (() => { let q; do q = [txNz(-4, 4), txNz(-4, 4)]; while (Math.abs(q[0]) === Math.abs(q[1])); return q; })(), l1 = txR(-2, 1), l2 = l1 + txR(1, 3);
   return [
-    txOpt('vline', { q: `จุด ${txPt(x1, y0)} สะท้อนได้ ${txPt(x2, y0)} เส้นสะท้อนคือเส้นใด`, opts: [`x = ${txN(xm)}`, `y = ${txN(xm)}`, `x = ${txN(x1 + x2)}`], right: `x = ${txN(xm)}`, hint: 'เส้นสะท้อนผ่านจุดกึ่งกลาง: x = (x₁ + x₂) ÷ 2', sig: [x1, x2, y0].join(), diff: 3 }),
-    txOpt('hline', { q: `จุด ${txPt(x0, y1)} สะท้อนได้ ${txPt(x0, y2)} เส้นสะท้อนคือเส้นใด`, opts: [`y = ${txN(ym)}`, `x = ${txN(ym)}`, `y = ${txN(y2 - y1)}`], right: `y = ${txN(ym)}`, hint: 'x เท่าเดิม แสดงว่าเส้นสะท้อนเป็นแนวนอน ผ่านกึ่งกลางของค่า y', sig: [x0, y1, y2].join(), diff: 3 }),
+    txOpt('vline', { q: `จุด ${txPt(x1, y0)} สะท้อนได้ ${txPt(x2, y0)} เส้นสะท้อนคือเส้นใด`, opts: [`x = ${txN(xm)}`, `y = ${txN(xm)}`, `x = ${txN(x1 + x2)}`, `x = ${txN(x2 - x1)}`], right: `x = ${txN(xm)}`, hint: 'เส้นสะท้อนผ่านจุดกึ่งกลาง: x = (x₁ + x₂) ÷ 2', sig: [x1, x2, y0].join(), diff: 3 }),
+    txOpt('hline', { q: `จุด ${txPt(x0, y1)} สะท้อนได้ ${txPt(x0, y2)} เส้นสะท้อนคือเส้นใด`, opts: [`y = ${txN(ym)}`, `x = ${txN(ym)}`, `y = ${txN(y2 - y1)}`, `y = ${txN(y1 + y2)}`], right: `y = ${txN(ym)}`, hint: 'x เท่าเดิม แสดงว่าเส้นสะท้อนเป็นแนวนอน ผ่านกึ่งกลางของค่า y', sig: [x0, y1, y2].join(), diff: 3 }),
     txPOpt('orig', { q: `สะท้อนจุด A ข้ามแกน Y ได้ A′${txPq(A)} จุด A มีพิกัดเท่าใด`, right: TX.ry()(A), wrong: [A, TX.rx()(A), [-A[0], -A[1]]], hint: 'สะท้อนย้อนกลับข้ามแกน Y อีกครั้ง', sig: 'o' + A.join(), diff: 2 }),
     txNum('m', { q: `สะท้อนจุด (3, m) ข้ามแกน X ได้จุด (3, ${txN(-m)}) ค่า m เท่ากับเท่าใด`, a: m, hint: 'ข้ามแกน X: y เปลี่ยนเครื่องหมาย', sig: 'm' + m, diff: 3 }),
     txPOpt('xk', { q: `สะท้อนจุด ${txPq(A)} ข้ามเส้นตรง x = ${txN(k)} ได้จุดใด`, right: TX.vx(k)(A), wrong: [TX.ry()(A), [A[0] + 2 * k, A[1]], [A[0], 2 * k - A[1]]], hint: 'นับระยะจาก x ของจุดถึงเส้น x = k แล้วข้ามไปอีกเท่ากัน', sig: 'xk' + A.join() + k, diff: 5 }),
