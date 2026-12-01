@@ -5098,3 +5098,15 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .cgd-trace{touch-action:none;cursor:grab}
 .cy-tabs .cgd-no{border-color:#F3B9CC;color:#C2185B}
 .tx-sim.tx-tabs .tg-board.cgd-trace .tg-scene{height:min(300px,36vh)}
+/* v339 ม.2 บทที่ 9 เส้นขนาน (m2k.js / m2kd.js) */
+.ln-nw{white-space:nowrap}
+.ln-lb{font-size:19px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.ln-num{font-size:17px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.ln-nm{font-size:19px;font-weight:800;font-style:italic;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.pgq .tg-fig .ln-fig{width:min(460px,46cqw);max-height:min(56cqh,360px)}
+.pgq .colstack > .tg-fig .ln-fig{width:min(520px,58cqw);max-height:min(46cqh,300px)}
+.lnq .tg-left .tg-fig .ln-fig,.lnq .tg-left > .tg-fig .ln-fig{width:min(470px,44cqw);max-height:min(50cqh,330px)}
+.lnq .tg-left{flex:1 1 440px;max-width:560px}
+.xfig .ln-fig{max-height:210px}
+.lnd-tap{touch-action:none;cursor:pointer}
+.lnd-q{font-size:18px}

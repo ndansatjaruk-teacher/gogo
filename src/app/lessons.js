@@ -2997,6 +2997,9 @@ const CITIES = [
   /* v338 (ผู้ใช้ขอ): ม.2 บทที่ 8 ความเท่ากันทุกประการ — 16 ด่าน 8801–8816 + บอส 8819 (m2g.js เกม/บอส · m2gd.js หน้าสอน) */
   { id: 108, grade: 8, name: 'เมืองนักสืบฝาแฝด', chapter: 'บทที่ 8 ความเท่ากันทุกประการ', lessons: LESSONS_M2C8,
     theme: { detect: true, hills: ['#DDF3EA', '#CDEBDF', '#E2F2EC'], far: '#F1FAF6', edge: ['dtoffice', 'dthouse', 'dtlamp', 'dtboard'], small: ['dtbox', 'dtbook', 'dtmagnify', 'dtprints', 'dtbench', 'dthydrant'] } },
+  /* v339 (ผู้ใช้ขอ): ม.2 บทที่ 9 เส้นขนาน — 16 ด่าน 8901–8916 + บอส 8919 (m2k.js เกม/บอส · m2kd.js หน้าสอน) */
+  { id: 109, grade: 8, name: 'เมืองนักสืบรางคู่', chapter: 'บทที่ 9 เส้นขนาน', lessons: LESSONS_M2C9,
+    theme: { detect: true, hills: ['#DCEAF8', '#CFE0F4', '#E4EEF9'], far: '#F1F6FD', edge: ['dtlamp', 'dtoffice', 'dthouse', 'dtboard'], small: ['dtbench', 'dtbox', 'dtmagnify', 'dtprints', 'dtbook', 'dthydrant'] } },
   { id: 93, grade: 9, name: 'ขั้วโลกสถิติ', chapter: 'บทที่ 6 สถิติ (3)', lessons: LESSONS_M3C6,
     theme: { polar: true, hills: ['#E4F2FC', '#D6ECFA', '#EAF0FD'], far: '#F2F8FE', edge: ['igloo', 'snowman', 'iceberg', 'sled'], small: ['icecrys', 'snowpile', 'plflag', 'icecrys', 'snowpile', 'plpengs'] } },
   /* v240 (ผู้ใช้ขอ): ม.3 บทที่ 11 อัตราส่วนตรีโกณมิติ (หนังสือ สสวท. เล่ม 2 บทที่ 5 — ผู้ใช้นับต่อเนื่องเป็นบทที่ 11) */
