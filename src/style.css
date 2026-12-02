@@ -5153,3 +5153,19 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .iqd-w{font:600 15px var(--font-th, inherit);color:#8E86B0}
 .iqd-ops{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px}
 .iqd-ops .iqd-op{font-size:18px;padding:8px 14px}
+
+/* v343 (ผู้ใช้เลือกแบบ D): การ์ดสูตรคูณ/การหาร ฟ้าเจลลี่มันวาว 3D — แสงเงาด้านบน คำตอบในเม็ดกลมสีขาว · การ์ดพลิก: ด้านคำถามม่วงอ่อน ด้านคำตอบฟ้า */
+.mtcard:not(.flip){position:relative}
+.mtcard:not(.flip),.mtc-f{overflow:hidden;border:2px solid #9ED0F6;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#E3F3FF 45%,#B8DEFF 100%);box-shadow:0 7px 0 #7DB5E4,0 14px 20px rgba(47,123,192,.22);color:#1B5A90}
+.mtcard:not(.flip){transform:translateY(-4px);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.mtcard:not(.flip):active{transform:translateY(2px);box-shadow:0 1px 0 #7DB5E4,0 4px 8px rgba(47,123,192,.2)}
+.mtcard:not(.flip)::before,.mtc-f::before{content:'';position:absolute;left:8%;right:8%;top:6%;height:38%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
+.mtcard .mtcf,.mtc-f > *{position:relative}
+.mtcard b{display:inline-grid;place-items:center;min-width:1.8em;height:1.5em;padding:0 .15em;border-radius:999px;background:#fff;color:#0A6FD0;box-shadow:inset 0 -3px 0 #CFE6FA,0 2px 4px rgba(47,123,192,.2)}
+.mtcard.on:not(.flip){border-color:#F2C94C;background:radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#FFF6CC 45%,#FFDF7A 100%);box-shadow:0 7px 0 #E0AE34,0 0 0 5px rgba(255,214,90,.35),0 14px 22px rgba(224,178,60,.3)}
+.mtcard.on b{color:#C2560E}
+.mtcard.flip{overflow:visible}
+.mtc-q{border-color:#C9B8F0;background:radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#F1EBFF 45%,#D9CCFA 100%);box-shadow:0 7px 0 #A993E6,0 14px 20px rgba(107,72,200,.18);color:#4A3A86}
+.mtc-q .mtq{display:inline-grid;place-items:center;min-width:1.8em;height:1.5em;border-radius:999px;background:#fff;color:#6B48C8;box-shadow:inset 0 -3px 0 #E2D8FA,0 2px 4px rgba(107,72,200,.2)}
+.mtc-a{transform:rotateY(180deg)}
+.mtcards{padding-bottom:8px}
