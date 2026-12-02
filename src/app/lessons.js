@@ -3006,6 +3006,9 @@ const CITIES = [
   /* v341 (ผู้ใช้ขอ): ม.2 บทที่ 11 การแยกตัวประกอบของพหุนามดีกรีสอง — 18 ด่าน 9101–9118 + บอส 9119 (m2f.js เกม/บอส · m2fd.js หน้าสอน) */
   { id: 111, grade: 8, name: 'เมืองนักสืบตัวประกอบ', chapter: 'บทที่ 11 การแยกตัวประกอบของพหุนามดีกรีสอง', lessons: LESSONS_M2C11,
     theme: { detect: true, hills: ['#FBE6D6', '#F6D9C4', '#FCEBDF'], far: '#FEF5EE', edge: ['dthouse', 'dtlamp', 'dtoffice', 'dtboard'], small: ['dtprints', 'dtbook', 'dtbox', 'dtmagnify', 'dthydrant', 'dtbench'] } },
+  /* v342 (ผู้ใช้ขอ): ม.3 บทที่ 1 อสมการเชิงเส้นตัวแปรเดียว — 18 ด่าน 3101–3118 + บอส 3119 (m3i.js เกม/บอส · m3id.js หน้าสอน) */
+  { id: 120, grade: 9, name: 'ขั้วโลกอสมการ', chapter: 'บทที่ 1 อสมการเชิงเส้นตัวแปรเดียว', lessons: LESSONS_M3C1,
+    theme: { polar: true, hills: ['#E8EEFC', '#DCE4FA', '#EEF2FD'], far: '#F4F7FE', edge: ['snowman', 'igloo', 'sled', 'iceberg'], small: ['icecrys', 'plpengs', 'snowpile', 'plflag', 'icecrys', 'seal'] } },
   { id: 93, grade: 9, name: 'ขั้วโลกสถิติ', chapter: 'บทที่ 6 สถิติ (3)', lessons: LESSONS_M3C6,
     theme: { polar: true, hills: ['#E4F2FC', '#D6ECFA', '#EAF0FD'], far: '#F2F8FE', edge: ['igloo', 'snowman', 'iceberg', 'sled'], small: ['icecrys', 'snowpile', 'plflag', 'icecrys', 'snowpile', 'plpengs'] } },
   /* v240 (ผู้ใช้ขอ): ม.3 บทที่ 11 อัตราส่วนตรีโกณมิติ (หนังสือ สสวท. เล่ม 2 บทที่ 5 — ผู้ใช้นับต่อเนื่องเป็นบทที่ 11) */

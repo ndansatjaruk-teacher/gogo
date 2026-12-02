@@ -5133,3 +5133,22 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .pnd-line .fcd-f{display:inline-flex;min-width:40px;justify-content:center;padding:4px 10px;border-radius:12px;background:#fff;border:2px solid #E4DDF6;font:800 22px var(--font-num)}
 .pnd-line .fcd-f.ok{border-color:#9FDCBF;background:#E9F8F0;color:#1B8862}
 .tg-board.fcd-tiles .tg-scene{max-height:min(40vh,320px)}
+
+/* v342 ม.3 บทที่ 1 อสมการเชิงเส้นตัวแปรเดียว (m3i.js / m3id.js) */
+.iq-nl .iq-tk{font:700 15px var(--font-num)}
+.iq-nl .iq-pt{font:800 17px var(--font-num)}
+.tg-fig:has(> .iq-nl){width:min(520px,46cqw);max-width:none}
+.tg-fig .iq-nl{width:100%;max-width:520px}
+.tg-board.iqd-fig{width:100%}
+.tg-board.iqd-fig .tg-scene{width:min(640px,64cqw);max-height:min(30cqh,200px)}
+.iqd-fig .iqd-tk{cursor:pointer}
+.iqd-c{min-width:76px}
+.iqd-c.no,.iqd-op.no{border-color:#F3B9CC;background:#FDECF2;opacity:1}
+.iqd-c.ok,.iqd-sym.ok{border-color:#9FDCBF;background:#E9F8F0}
+.iqd-log{max-height:96px}
+.iqd-lines{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:60px}
+.iqd-ln{font:800 24px var(--font-num);color:#2B2550;display:flex;align-items:baseline;gap:14px}
+.iqd-ln.fin{color:#1B8862}
+.iqd-w{font:600 15px var(--font-th, inherit);color:#8E86B0}
+.iqd-ops{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px}
+.iqd-ops .iqd-op{font-size:18px;padding:8px 14px}
