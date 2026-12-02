@@ -20,13 +20,13 @@ const fcdTileSvg = (p, q, opt = {}) => { const X = 110, U = 20, x0 = 30, y0 = 30
   return { s, W: x0 + W + 20, H: y0 + H + 16 }; };
 function fcdTiles(rounds) {
   const wrap = pgdWrap(), out = fNote2(), cap = h('div', { class: 'cap' }), fig = h('div', { class: 'tg-board fcd-tiles' }), row = h('div', { class: 'cy-tabs ia' }), tag = h('div', { class: 'tg-mis' }, ...rounds.map((_, i) => h('span', { class: 'tg-mi', html: `ข้อ ${i + 1}` }))); let r = 0, lock = false;
-  const show = (p, q) => { const T = fcdTileSvg(p, q); fig.innerHTML = `<svg viewBox="0 0 400 400" class="tg-scene" aria-hidden="true">${T.s}</svg>`; };
+  const show = (p, q) => { const T = fcdTileSvg(p, q); fig.innerHTML = `<svg viewBox="0 0 ${Math.max(T.W, 200)} ${T.H}" class="tg-scene" aria-hidden="true">${T.s}</svg>`; };
   const play = () => { const { b, c } = rounds[r]; lock = false; cap.innerHTML = `ต่อแผ่น x² + ${b}x + ${c} ให้เป็นสี่เหลี่ยมผืนผ้า: แตะคู่จำนวนที่คูณได้ ${c} (ข้อ ${r + 1}/${rounds.length})`;
     let pile = `<rect x="30" y="30" width="110" height="110" fill="${FCD_C.x2}" stroke="${FCD_C.ink}" stroke-width="2"/>` + fcdT(85, 93, 'x²', H6C.b, 'r4d-big');
     for (let i = 0; i < b; i++) pile += `<rect x="${160 + i * 26}" y="30" width="20" height="110" fill="${FCD_C.x}" stroke="${FCD_C.ink}" stroke-width="1.5"/>`;
     for (let i = 0; i < c; i++) pile += `<rect x="${30 + i * 28}" y="170" width="20" height="20" fill="${FCD_C.u}" stroke="${FCD_C.ink}" stroke-width="1.2"/>`;
     pile += fcdT(85, 160, 'x² 1 แผ่น', H6C.b, 'r4d-sm') + fcdT(160 + b * 13, 160, `แถบ x ${b} แผ่น`, H6C.g, 'r4d-sm') + fcdT(30 + c * 14, 214, `แผ่นหน่วย ${c} แผ่น`, H6C.o, 'r4d-sm') + fcdT(200, 270, 'จะต่อเป็นสี่เหลี่ยมผืนผ้าได้อย่างไร?', H6C.p);
-    fig.innerHTML = `<svg viewBox="0 0 400 400" class="tg-scene" aria-hidden="true">${pile}</svg>`;
+    fig.innerHTML = `<svg viewBox="0 0 ${Math.max(400, 40 + c * 28, 180 + b * 26)} 290" class="tg-scene" aria-hidden="true">${pile}</svg>`;
     out.innerHTML = `แผ่นหน่วย ${c} แผ่นต้องเรียงเป็นมุมสี่เหลี่ยม p × q`;
     row.replaceChildren(...fcPairs(c).filter(([x]) => x > 0).map(([p, q]) => h('button', { class: 'btn cy-tab', onclick: e => { e.stopPropagation(); if (lock) return; show(p, q);
       if (p + q !== b) { sfx.no(); out.innerHTML = `ได้สี่เหลี่ยม (x + ${p})(x + ${q}) แต่ใช้แถบ x ไป ${p + q} แผ่น — ต้องใช้ ${b} แผ่น`; return; }

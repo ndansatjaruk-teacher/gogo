@@ -5132,7 +5132,8 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .fcd-row.ok{color:#1B8862}
 .pnd-line .fcd-f{display:inline-flex;min-width:40px;justify-content:center;padding:4px 10px;border-radius:12px;background:#fff;border:2px solid #E4DDF6;font:800 22px var(--font-num)}
 .pnd-line .fcd-f.ok{border-color:#9FDCBF;background:#E9F8F0;color:#1B8862}
-.tg-board.fcd-tiles .tg-scene{max-height:min(40vh,320px)}
+.tg-board.fcd-tiles{width:100%}
+.tg-board.fcd-tiles .tg-scene{width:min(460px,44cqw);max-height:min(44cqh,330px)}
 
 /* v342 ม.3 บทที่ 1 อสมการเชิงเส้นตัวแปรเดียว (m3i.js / m3id.js) */
 .iq-nl .iq-tk{font:700 15px var(--font-num)}
