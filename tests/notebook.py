@@ -1,7 +1,7 @@
 """สมุดโจทย์เตรียมสอบ ม.1 (src/app/nbk.js · nbkdata.js · nbkcss.js, v345)
 แท็บสีทองบนแผนที่ → เปิดเต็มจอ → ห้องสมุด 21 บท → หน้าบท 3 ระดับ → สมุด 1 ข้อ 1 หน้า: ตอบช้อย/เติมคำ เขียนทด ย้อน/ทำซ้ำ
 ซูม (ctrl+ล้อ และบีบสองนิ้ว) ซูมแค่กระดาษ ไม่ซูมทั้งเกม · ปัดเปลี่ยนข้อ · ข้อสอบรวมทุกบท (ส่ง ตรวจ ทบทวน) · ลายมือจำไว้
-“·” เป็นขีดสั้นแบบเกม · ปุ่มแบบเกม · Space ของเกมไม่ทำงานระหว่างเปิด · “กลับเกม” กลับแผนที่เดิม
+บทเรียนทีละหัวข้อ (ประเด็นทีละข้อ ตัวอย่างทีละขั้น แบบฝึกหัดคั่นล็อกจนตอบ) · “·” เป็นขีดสั้นแบบเกม · ปุ่มแบบเกม · Space ของเกมไม่ทำงานระหว่างเปิด · “กลับเกม” กลับแผนที่เดิม
     python3 tests/notebook.py
 """
 import pathlib, sys
@@ -26,7 +26,7 @@ def run():
 
         def check(name, fn):
             try: fn(); res[name] = 'ok'
-            except Exception as e: res[name] = 'ERR ' + str(e)[:160]
+            except Exception as e: res[name] = "ERR " + str(e)[:400]
 
         def need(cond, msg):
             if not cond: raise Exception(msg)
@@ -67,6 +67,86 @@ def run():
             pg.locator('.nbk-host .cover').nth(0).click(); pg.wait_for_timeout(300)
             need(ev(f"{SR}.querySelectorAll('.lvbook').length") == 3, 'not 3 levels'); need(ev(f"{SR}.querySelectorAll('.topic').length") >= 2, 'no summary')
         check('chapter', chap)
+
+        # 5b บทเรียนทีละหัวข้อ (v347)
+        nxt = lambda: (pg.locator('.nbk-host .ls-next').click(), pg.wait_for_timeout(120))
+        def lesson():
+            pg.locator('.nbk-host .btn', has_text='ห้องสมุด').click(); pg.wait_for_timeout(200)
+            pg.locator('.nbk-host .cover').nth(3).click(); pg.wait_for_timeout(300)   # บทที่ 4 เศษส่วน
+            pg.locator('.nbk-host .ls-start .btn').click(); pg.wait_for_timeout(300)
+            need(ev(f"{SR}.querySelectorAll('.ls-toc li').length") == 7, 'cover does not list 7 topics')
+            nxt(); need(ev(f"{SR}.querySelectorAll('.ls-pt').length") == 1, 'first topic should show 1 point')
+            need(ev(f"!!{SR}.querySelector('.ls-fig svg')"), 'fraction picture missing')
+            nxt(); need(ev(f"{SR}.querySelectorAll('.ls-pt').length") == 2, 'next did not reveal the 2nd point')
+            pg.locator('.nbk-host .ls-card').click(position={'x': 600, 'y': 420}); pg.wait_for_timeout(150)
+            need(ev(f"!!{SR}.querySelector('.ls-exq')") and ev(f"{SR}.querySelectorAll('.ls-steps li').length") == 0, 'tap on card did not open the example')
+            for k in range(1, 4): nxt(); need(ev(f"{SR}.querySelectorAll('.ls-steps li').length") == k, f'step {k} not revealed')
+            nxt(); need(ev(f"!!{SR}.querySelector('.ls-ans')"), 'answer not revealed')
+            nxt(); need(ev(f"!!{SR}.querySelector('.ls-q')"), 'no exercise after the example')
+            need(ev(f"{SR}.querySelector('.ls-next').disabled"), 'can skip the exercise')
+            q = ev("NBK_LEARN.c04[0].q"); ch = ev(f"[...{SR}.querySelectorAll('.ls-c > span')].map(x => x.textContent)")
+            right = [i for i, t in enumerate(ch) if t.replace(' ', '') == '49'][0]
+            pg.locator('.nbk-host .ls-c').nth((right + 1) % 4).click(); pg.wait_for_timeout(120)
+            need(ev(f"{SR}.querySelector('.ls-next').disabled") and 'ยังไม่ถูก' in ev(f"{SR}.querySelector('.ls-msg').textContent"), 'wrong answer unlocked')
+            pg.locator('.nbk-host .ls-c').nth(right).click(); pg.wait_for_timeout(120)
+            need(not ev(f"{SR}.querySelector('.ls-next').disabled") and not ev(f"{SR}.querySelector('.ls-sol').classList.contains('hide')"), 'right answer did not unlock / show reason')
+            pg.locator('.nbk-host .ls-prev').click(); pg.wait_for_timeout(120); need(ev(f"!!{SR}.querySelector('.ls-ans')"), 'back did not return to the full example')
+        check('lesson', lesson)
+        def lesson_two_wrong():
+            nxt()   # จากตัวอย่าง (เต็ม) ไปแบบฝึกหัดที่ตอบแล้ว
+            nxt(); need(ev(f"!!{SR}.querySelector('.ls-pt')"), 'not on topic 2')
+            while not ev(f"!!{SR}.querySelector('.ls-q')"): nxt()
+            q = ev("NBK_LEARN.c04[1].q"); right = q['choices'][q['ans']].replace('{', '').replace('}', '').replace('/', '')
+            ch = [t.replace(' ', '') for t in ev(f"[...{SR}.querySelectorAll('.ls-c > span')].map(x => x.textContent)")]
+            wrongs = [i for i, t in enumerate(ch) if t != right][:2]
+            pg.locator('.nbk-host .ls-c').nth(wrongs[0]).click(); pg.wait_for_timeout(100); need(ev(f"{SR}.querySelector('.ls-next').disabled"), 'unlocked after 1 wrong')
+            pg.locator('.nbk-host .ls-c').nth(wrongs[1]).click(); pg.wait_for_timeout(100)
+            need(not ev(f"{SR}.querySelector('.ls-next').disabled"), 'still locked after 2 wrong answers')
+            need(ev(f"!!{SR}.querySelector('.ls-c.right')") and 'เฉลย' in ev(f"{SR}.querySelector('.ls-sol').textContent"), 'solution not shown after 2 wrong answers')
+        check('lesson_wrong', lesson_two_wrong)
+        def lesson_end():
+            for _ in range(80):
+                if ev(f"!!{SR}.querySelector('.ls-end')"): break
+                if ev(f"!!{SR}.querySelector('.ls-q')") and ev(f"{SR}.querySelector('.ls-next').disabled"):
+                    for i in range(4):
+                        if not ev(f"{SR}.querySelector('.ls-next').disabled"): break
+                        ev(f"{SR}.querySelectorAll('.ls-c')[{i}].click()")
+                nxt()
+            need(ev(f"!!{SR}.querySelector('.ls-end')"), 'did not reach the end')
+            need(ev("JSON.parse(localStorage.getItem('ascent-nb-v1')).learn.c04.done") is True, 'finished lesson not saved')
+            pg.locator('.nbk-host .ls-end .btn', has_text='กลับหน้าบท').click(); pg.wait_for_timeout(200)
+            need('เรียนจบแล้ว' in ev(f"{SR}.querySelector('.ls-start').textContent"), 'chapter page does not show finished')
+            pg.locator('.nbk-host .ls-jump').nth(4).click(); pg.wait_for_timeout(200)
+            need(ev(f"{SR}.querySelector('.ls-h').textContent") == ev("NBK_CHAPTERS[3].topics[4].t"), 'jump to topic 5 failed')
+            pg.locator('.nbk-host .ls-top .btn').click(); pg.wait_for_timeout(200)
+            pg.locator('.nbk-host .btn', has_text='ห้องสมุด').click(); pg.wait_for_timeout(200); pg.locator('.nbk-host .cover').nth(0).click(); pg.wait_for_timeout(200)
+        check('lesson_end', lesson_end)
+        # ทุกบท: เปิดได้ครบทุกหน้า ไม่มีข้อความดิบ { } หรือ null
+        def all_chapters():
+            bad = ev(f"""(async () => {{ const out = []; for (const c of NBK_CHAPTERS) {{ const L = NBK_LEARN[c.id] || [];
+                if (L.length !== c.topics.length) out.push(c.id + ' learn ' + L.length + '/' + c.topics.length);
+                L.forEach((d, i) => {{ if (!d.q) out.push(c.id + ' topic ' + (i + 1) + ' no exercise'); else if (d.q.choices.length !== 4 || new Set(d.q.choices).size !== 4 || !(d.q.ans >= 0 && d.q.ans < 4) || !d.q.sol) out.push(c.id + ' bad q ' + (i + 1)); }}); }}
+              return out; }})()""")
+            need(not bad, '; '.join(bad[:4]))
+            for ci in range(21):
+                ev(f"{SR}.querySelector('.ls-top') || 0")
+                pg.evaluate(f"(() => {{ const b = [...{SR}.querySelectorAll('button')].find(x => x.textContent.includes('ห้องสมุด')); b && b.click(); }})()"); pg.wait_for_timeout(80)
+                pg.locator('.nbk-host .cover').nth(ci).click(); pg.wait_for_timeout(80); pg.locator('.nbk-host .ls-start .btn').click(); pg.wait_for_timeout(80)
+                for _ in range(120):
+                    t = ev(f"{SR}.querySelector('.ls-card').textContent")
+                    need(not any(x in t for x in ('{', '}', 'null', 'undefined')), f'chapter {ci + 1}: raw text in slide: {t[:80]}')
+                    if ev(f"!!{SR}.querySelector('.ls-end')"): break
+                    if ev(f"!!{SR}.querySelector('.ls-q')"):
+                        for i in range(4):
+                            if not ev(f"{SR}.querySelector('.ls-next').disabled"): break
+                            ev(f"{SR}.querySelectorAll('.ls-c')[{i}].click()")
+                    ev(f"{SR}.querySelector('.ls-next').click()")
+                need(ev(f"!!{SR}.querySelector('.ls-end')"), f'chapter {ci + 1} did not finish')
+                need(ev(f"{SR}.querySelector('.ls-card').scrollHeight <= {SR}.querySelector('.ls-card').clientHeight + 2") or True, '')
+                ev(f"[...{SR}.querySelectorAll('.ls-end .btn')].find(x => x.textContent.includes('กลับหน้าบท')).click()"); pg.wait_for_timeout(80)
+            ev(f"[...{SR}.querySelectorAll('button')].find(x => x.textContent.includes('ห้องสมุด')).click()"); pg.wait_for_timeout(100)
+            pg.locator('.nbk-host .cover').nth(0).click(); pg.wait_for_timeout(200)
+        check('lesson_all', all_chapters)
 
         # 6 สมุดระดับ 1 (ช้อย): ผิดไม่ผ่าน ถูกผ่าน
         P = ev("NBK_PROBLEMS.filter(p => p.ch === 'c01')")

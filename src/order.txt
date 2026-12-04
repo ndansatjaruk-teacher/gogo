@@ -197,6 +197,7 @@ grades/m2/m2fd.js
 grades/m3/m3id.js
 app/depth3d.js
 app/nbkdata.js
+app/nbklearn.js
 app/nbkcss.js
 app/nbk.js
 app/app.js

@@ -341,7 +341,7 @@ class Ink {
    ========================================================= */
 let root = null;
 const KEY = 'ascent-nb-v1';
-const S = Object.assign({ ans: {}, exams: [], pos: {}, finger: false }, store.get(KEY, {}));
+const S = Object.assign({ ans: {}, exams: [], pos: {}, finger: false, learn: {} }, store.get(KEY, {}));
 const save = () => store.set(KEY, S);
 const TH = ['ก', 'ข', 'ค', 'ง'];
 const chOf = id => NBK_CHAPTERS.find(c => c.id === id);
@@ -427,8 +427,10 @@ function renderChapter(id) {
     h('div', h('button.btn.sm', { onclick: renderHome }, ic(IC.back), 'ห้องสมุด')),
     h('section.ch-hero', h('div.cv-n', c.n), h('div', h('div', { style: { opacity: .9, fontWeight: 700 } }, `บทที่ ${c.n}`), h('h1', c.title))),
     h('div.ch-body',
-      h('section.topics', h('h2.nb-sec', { style: { margin: '0 2px' } }, 'สรุปเนื้อหา'), c.topics.map((t, i) => h('article.topic',
-        h('h3', h('span.num', `${c.n}.${i + 1}`), t.t), h('ul', t.pts.map(x => rich(h('li'), x)))))),
+      h('section.topics', h('div.ls-start', h('div.grow', h('b', 'เรียนเนื้อหาทีละหัวข้อ'), h('small', `${c.topics.length} หัวข้อ · มีตัวอย่างและแบบฝึกหัดคั่น` + (S.learn[id]?.done ? ` · เรียนจบแล้ว ✓ (ลองทำถูก ${S.learn[id].score}/${S.learn[id].total})` : ''))),
+          h('button.btn.lg.primary', { onclick: () => openLesson(id) }, S.learn[id]?.done ? 'เรียนอีกครั้ง' : 'เริ่มเรียน')),
+        h('h2.nb-sec', { style: { margin: '0 2px' } }, 'สรุปเนื้อหา'), c.topics.map((t, i) => h('article.topic',
+        h('h3', h('span.num', `${c.n}.${i + 1}`), t.t, h('button.btn.sm.ls-jump', { onclick: () => openLesson(id, i) }, 'เรียนหัวข้อนี้')), h('ul', t.pts.map(x => rich(h('li'), x)))))),
       h('aside.levels', h('h2.nb-sec', { style: { margin: '0 2px' } }, 'ฝึกทำโจทย์'), NBK_LEVELS.map(L => {
         const ps = probsOf(id, L.lv), ok = ps.filter(p => S.ans[p.id]?.ok).length, sample = ps.length && ps.every(p => p.sample);
         return h('button.lvbook', { style: { '--lc': L.color }, disabled: !ps.length, onclick: () => openNotebook({ title: `บทที่ ${c.n} ${c.title}`, sub: `${L.name} · ${L.sub}`, pids: ps.map(p => p.id), ctx: `p:${id}:${L.lv}`, mode: 'practice' }) },
@@ -436,6 +438,81 @@ function renderChapter(id) {
           h('span.btn.sm' + (ps.length ? '.primary' : ''), ps.length ? 'เปิดสมุด' : '—'));
       }), h('p.hint', 'โจทย์ที่มีป้าย "ตัวอย่าง" แต่งขึ้นเพื่อทดลองระบบ ครูจะเพิ่มโจทย์จริงของแต่ละบทภายหลัง')))));
 }
+
+
+/* ================= บทเรียนทีละหัวข้อ (v347 ผู้ใช้ขอ: สรุปเนื้อหาเป็นการนำเสนอทีละประเด็น ทีละหน้า มีแบบฝึกหัดคั่น) =================
+   ปก → [หัวข้อ: เปิดทีละประเด็น → ตัวอย่าง: เปิดทีละขั้น → ลองทำ: ต้องตอบถูกหรือดูเฉลยก่อนไปต่อ] × ทุกหัวข้อ → จบบท
+   เนื้อหาหัวข้อจาก NBK_CHAPTERS[].topics · ตัวอย่างและแบบฝึกหัดจาก NBK_LEARN (nbklearn.js) */
+const LFIG = {
+  frac: () => { const bar = (y, n, d, col) => Array.from({ length: d }, (_, i) => `<rect x="${20 + i * 320 / d}" y="${y}" width="${320 / d}" height="44" fill="${i < n ? col : '#fff'}" stroke="#2B2550" stroke-width="2.5"/>`).join('');
+    return `<svg viewBox="0 0 400 190" font-family="Nunito,sans-serif" font-weight="800" font-size="22" fill="#2B2550">${bar(20, 3, 4, '#FF9AA6')}<text x="350" y="50">3/4</text>${bar(110, 6, 8, '#7FC4F5')}<text x="350" y="140">6/8</text><text x="200" y="185" text-anchor="middle" font-size="17" font-weight="700">ส่วนที่ระบายยาวเท่ากัน</text></svg>`; },
+  cmp: () => { const bar = (y, n, d, col) => Array.from({ length: d }, (_, i) => `<rect x="${20 + i * 312 / d}" y="${y}" width="${312 / d}" height="40" fill="${i < n ? col : '#fff'}" stroke="#2B2550" stroke-width="2"/>`).join('');
+    return `<svg viewBox="0 0 400 140" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="#2B2550">${bar(16, 5, 8, '#FF9AA6')}<text x="342" y="44">5/8</text>${bar(80, 7, 12, '#7FC4F5')}<text x="342" y="108">7/12</text></svg>`; },
+  angles: () => { const A = (x, deg, lab) => { const r = 54, a = deg * Math.PI / 180, ex = x + r * Math.cos(a), ey = 92 - r * Math.sin(a); return `<g stroke="#2B2550" stroke-width="3" stroke-linecap="round"><line x1="${x}" y1="92" x2="${x + 62}" y2="92"/><line x1="${x}" y1="92" x2="${ex}" y2="${ey}"/></g><path d="M${x + 20} 92 A20 20 0 ${deg > 180 ? 1 : 0} 0 ${x + 20 * Math.cos(a)} ${92 - 20 * Math.sin(a)}" fill="none" stroke="#E5487A" stroke-width="3"/><text x="${x + 10}" y="140" text-anchor="middle" font-size="15" fill="#2B2550">${lab}</text>`; };
+    return `<svg viewBox="0 0 420 150" font-family="IBM Plex Sans Thai Looped,sans-serif" font-weight="700">${A(30, 50, 'แหลม')}${A(120, 90, 'ฉาก')}${A(210, 135, 'ป้าน')}${A(300, 180, 'ตรง')}${A(380, 250, 'กลับ')}</svg>`; },
+  circle: () => `<svg viewBox="0 0 300 220" font-family="IBM Plex Sans Thai Looped,sans-serif" font-weight="700" font-size="16"><circle cx="130" cy="110" r="90" fill="#EAF4FF" stroke="#2B2550" stroke-width="3"/><circle cx="130" cy="110" r="4" fill="#2B2550"/><line x1="130" y1="110" x2="220" y2="110" stroke="#E5487A" stroke-width="3.5"/><text x="175" y="102" text-anchor="middle" fill="#E5487A">รัศมี r</text><line x1="66" y1="46" x2="194" y2="174" stroke="#2F7BD0" stroke-width="3.5"/><text x="90" y="160" fill="#2F7BD0">เส้นผ่านศูนย์กลาง = 2r</text></svg>`
+};
+function lessonSlides(c) { const L = NBK_LEARN[c.id] || [], out = [{ k: 'cover' }];
+  c.topics.forEach((t, i) => { const d = L[i] || {}; out.push({ k: 'topic', i, n: t.pts.length }); if (d.ex) out.push({ k: 'ex', i, n: d.ex.steps.length + 2 }); if (d.q) out.push({ k: 'q', i, perm: shuffle(d.q.choices.map((_, j) => j)) }); });
+  out.push({ k: 'end' }); return out; }
+function openLesson(id, from = 0) {
+  closeAll(); HOST && (HOST.scrollTop = 0);
+  const c = chOf(id), L = NBK_LEARN[id] || [], SL = lessonSlides(c), nq = SL.filter(x => x.k === 'q').length;
+  let k = Math.max(0, SL.findIndex(x => x.k === 'topic' && x.i === from)); if (!from) k = 0;
+  let rev = 1; const passed = new Set(), first = new Set(), tries = {};
+  const card = h('section.ls-card'), bar = h('div.ls-bar'), cnt = h('div.ls-cnt');
+  const prevB = h('button.btn.lg.ls-prev', { onclick: () => go(-1) }, ic(IC.back), 'ย้อน');
+  const nextB = h('button.btn.lg.primary.ls-next', { onclick: () => go(1) }, 'ถัดไป', ic(IC.next));
+  const tag = (t, cls = '') => h('div.ls-tag' + cls, t), put = (...a) => card.replaceChildren(...a.filter(Boolean));
+  const full = x => x.k === 'topic' || x.k === 'ex' ? x.n : 1;
+  const canNext = () => { const x = SL[k]; if (x.k === 'q' && !passed.has(k)) return false; return k < SL.length - 1 || rev < full(x); };
+  function draw() {
+    const x = SL[k], t = c.topics[x.i], d = L[x.i] || {};
+    bar.replaceChildren(...c.topics.map((_, i) => h('i' + (x.i === i ? '.cur' : '') + ((x.k === 'end' || (x.i != null && i < x.i)) ? '.on' : ''))));
+    cnt.textContent = x.k === 'cover' ? 'เริ่มบทเรียน' : x.k === 'end' ? 'จบบท' : `หัวข้อ ${x.i + 1}/${c.topics.length}`;
+    if (x.k === 'cover') put(tag(`บทที่ ${c.n}`), h('h1.ls-h', c.title), h('p.ls-lead', 'ในบทนี้เราจะเรียนทีละหัวข้อ แต่ละหัวข้อมีตัวอย่างและแบบฝึกหัดให้ลองทำ'),
+      h('ol.ls-toc', c.topics.map((tp, i) => h('li', { onclick: e => { e.stopPropagation(); k = SL.findIndex(y => y.k === 'topic' && y.i === i); rev = 1; draw(); } }, h('b', `${c.n}.${i + 1}`), tp.t))));
+    else if (x.k === 'topic') { const pts = h('ul.ls-pts', t.pts.slice(0, rev).map((p, j) => rich(h('li.ls-pt' + (j === rev - 1 ? '.new' : '')), p)));
+      put(tag(`${c.n}.${x.i + 1} · ประเด็น ${rev}/${x.n}`), h('h2.ls-h', t.t), d.fig ? h('div.ls-row', pts, h('div.ls-fig', { html: LFIG[d.fig]() })) : pts,
+        rev < x.n ? h('div.ls-more', 'แตะเพื่อดูประเด็นถัดไป') : null); }
+    else if (x.k === 'ex') { const e = d.ex, shown = Math.min(rev - 1, e.steps.length);
+      put(tag(`${c.n}.${x.i + 1} · ตัวอย่าง`, '.ex'), rich(h('div.ls-exq'), e.q),
+        h('ol.ls-steps', e.steps.slice(0, shown).map((p, j) => rich(h('li' + (j === shown - 1 ? '.new' : '')), p))),
+        rev > e.steps.length + 1 ? rich(h('div.ls-ans.new'), 'ตอบ ' + e.ans) : h('div.ls-more', shown ? 'แตะเพื่อดูขั้นต่อไป' : 'ลองคิดเองก่อน แล้วแตะเพื่อดูวิธีทำทีละขั้น')); }
+    else if (x.k === 'q') { const q = d.q, done = passed.has(k), sol = h('div.ls-sol' + (done ? '' : '.hide'));
+      if (done) rich(sol, (first.has(k) ? 'ถูกต้อง! ' : 'เฉลย: ') + q.sol);
+      const msg = h('div.ls-msg');
+      const btns = x.perm.map((j, pos) => { const b = h('button.ls-c', { onclick: ev => { ev.stopPropagation(); pick(j, b); } }, h('b', TH[pos]), rich(h('span'), q.choices[j]));
+        if (done && j === q.ans) b.classList.add('right'); return b; });
+      const pick = (j, b) => { if (passed.has(k) || b.disabled) return; tries[k] = (tries[k] || 0) + 1;
+        if (j === q.ans) { b.classList.add('right'); passed.add(k); if (tries[k] === 1) first.add(k); sfx.pop(6); rich(sol, 'ถูกต้อง! ' + q.sol); sol.classList.remove('hide'); msg.textContent = ''; btns.forEach(x2 => x2.disabled = true); paint(); return; }
+        b.classList.add('wrong'); b.disabled = true; sfx.no && sfx.no();
+        if (tries[k] >= 2) { passed.add(k); btns[x.perm.indexOf(q.ans)].classList.add('right'); btns.forEach(x2 => x2.disabled = true); rich(sol, 'เฉลย: ' + q.sol); sol.classList.remove('hide'); msg.textContent = ''; paint(); }
+        else msg.textContent = 'ยังไม่ถูก ลองอีกครั้งนะ'; };
+      if (done) btns.forEach(b => b.disabled = true);
+      put(tag(`${c.n}.${x.i + 1} · ลองทำ`, '.q'), rich(h('div.ls-q'), q.q), h('div.ls-ch', btns), msg, sol); }
+    else { const sc = first.size; S.learn[id] = { done: true, score: sc, total: nq, at: Date.now() }; save();
+      const l1 = probsOf(id, 1);
+      put(h('div.ls-end', h('div.ls-mas', { html: mascotSVG(sc >= nq * .7 ? 'wow' : 'happy') }), h('h1.ls-h', `เรียนจบบทที่ ${c.n} ${c.title}`),
+        h('p.ls-lead', `แบบฝึกหัดคั่น ตอบถูกในครั้งแรก ${sc} จาก ${nq} ข้อ`),
+        h('div.ls-endb', l1.length ? h('button.btn.lg.primary', { onclick: e => { e.stopPropagation(); openNotebook({ title: `บทที่ ${c.n} ${c.title}`, sub: `${LV(1).name} · ${LV(1).sub}`, pids: l1.map(p => p.id), ctx: `p:${id}:1`, mode: 'practice' }); } }, 'ทำโจทย์ระดับ 1 ต่อ') : null,
+          h('button.btn.lg', { onclick: e => { e.stopPropagation(); renderChapter(id); } }, 'กลับหน้าบท'),
+          h('button.btn.lg', { onclick: e => { e.stopPropagation(); passed.clear(); first.clear(); Object.keys(tries).forEach(q => delete tries[q]); k = 0; rev = 1; draw(); } }, 'เรียนอีกครั้ง'))));
+      if (sc >= nq * .7) nbConfetti(80); }
+    paint(); }
+  function paint() { prevB.disabled = k === 0 && rev <= 1; nextB.disabled = !canNext(); nextB.classList.toggle('hidden', SL[k].k === 'end'); nextB.firstChild.textContent = SL[k].k === 'q' && !passed.has(k) ? 'ตอบก่อน' : 'ถัดไป'; }
+  function go(dir) {
+    const x = SL[k];
+    if (dir > 0) { if (!canNext()) return; if (rev < full(x)) { rev++; sfx.pop && sfx.pop(Math.min(8, rev + 2)); } else { k++; rev = 1; sfx.page && sfx.page(); } }
+    else { if (rev > 1 && x.k !== 'q') { rev--; } else if (k > 0) { k--; rev = full(SL[k]); } }
+    draw(); }
+  card.addEventListener('click', e => { const t = e.composedPath()[0]; if (t.closest && t.closest('button,li[onclick],.ls-toc li')) return; go(1); });
+  const onKey = e => { if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } };
+  addEventListener('keydown', onKey); NBV = { close() { removeEventListener('keydown', onKey); } };
+  root.replaceChildren(h('main.ls.fade-in', { style: { '--cc': c.color } },
+    h('header.ls-top', h('button.btn.sm', { onclick: () => renderChapter(id) }, ic(IC.back), 'หน้าบท'), h('div.ls-title', h('b', `บทที่ ${c.n} ${c.title}`), h('small', 'เรียนทีละหัวข้อ')), cnt),
+    bar, card, h('footer.ls-foot', prevB, h('div.grow.ls-tip', 'แตะการ์ด หรือกด → เพื่อไปต่อ'), nextB)));
+  draw(); }
 
 /* ================= สมุด ================= */
 let NBV = null;
