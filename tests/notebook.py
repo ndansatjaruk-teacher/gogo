@@ -75,9 +75,13 @@ def run():
             pg.locator('.nbk-host .cover').nth(3).click(); pg.wait_for_timeout(300)   # บทที่ 4 เศษส่วน
             pg.locator('.nbk-host .ls-start .btn').click(); pg.wait_for_timeout(300)
             need(ev(f"{SR}.querySelectorAll('.ls-toc li').length") == 7, 'cover does not list 7 topics')
-            nxt(); need(ev(f"{SR}.querySelectorAll('.ls-pt').length") == 1, 'first topic should show 1 point')
-            need(ev(f"!!{SR}.querySelector('.ls-fig svg')"), 'fraction picture missing')
-            nxt(); need(ev(f"{SR}.querySelectorAll('.ls-pt').length") == 2, 'next did not reveal the 2nd point')
+            n = ev("NBK_VIS.c04[0].length")
+            nxt(); need(ev(f"!!{SR}.querySelector('.ls-vis svg')"), 'v348: point page has no picture')
+            need(ev(f"{SR}.querySelectorAll('.ls-dots i').length") == n and ev(f"[...{SR}.querySelectorAll('.ls-dots i')].findIndex(x => x.classList.contains('cur'))") == 0, 'dots do not show point 1 of n')
+            need(len(ev(f"{SR}.querySelector('.ls-cap').textContent")) <= 70, 'caption too long (v348: short text)')
+            c1 = ev(f"{SR}.querySelector('.ls-cap').textContent")
+            nxt(); need(ev(f"[...{SR}.querySelectorAll('.ls-dots i')].findIndex(x => x.classList.contains('cur'))") == 1 and ev(f"{SR}.querySelector('.ls-cap').textContent") != c1, 'next did not show point 2 on its own page')
+            for _ in range(n - 2): nxt()
             pg.locator('.nbk-host .ls-card').click(position={'x': 600, 'y': 420}); pg.wait_for_timeout(150)
             need(ev(f"!!{SR}.querySelector('.ls-exq')") and ev(f"{SR}.querySelectorAll('.ls-steps li').length") == 0, 'tap on card did not open the example')
             for k in range(1, 4): nxt(); need(ev(f"{SR}.querySelectorAll('.ls-steps li').length") == k, f'step {k} not revealed')
@@ -94,7 +98,7 @@ def run():
         check('lesson', lesson)
         def lesson_two_wrong():
             nxt()   # จากตัวอย่าง (เต็ม) ไปแบบฝึกหัดที่ตอบแล้ว
-            nxt(); need(ev(f"!!{SR}.querySelector('.ls-pt')"), 'not on topic 2')
+            nxt(); need(ev(f"!!{SR}.querySelector('.ls-vis')"), 'not on topic 2')
             while not ev(f"!!{SR}.querySelector('.ls-q')"): nxt()
             q = ev("NBK_LEARN.c04[1].q"); right = q['choices'][q['ans']].replace('{', '').replace('}', '').replace('/', '')
             ch = [t.replace(' ', '') for t in ev(f"[...{SR}.querySelectorAll('.ls-c > span')].map(x => x.textContent)")]
@@ -134,6 +138,7 @@ def run():
                 pg.locator('.nbk-host .cover').nth(ci).click(); pg.wait_for_timeout(80); pg.locator('.nbk-host .ls-start .btn').click(); pg.wait_for_timeout(80)
                 for _ in range(120):
                     t = ev(f"{SR}.querySelector('.ls-card').textContent")
+                    if ev(f"!!{SR}.querySelector('.ls-vis')"): need(ev(f"(() => {{ const c = {SR}.querySelector('.ls-card'), r = c.getBoundingClientRect(); return [...c.querySelectorAll('.ls-vis, .ls-cap')].every(e => e.getBoundingClientRect().bottom <= r.bottom + 1) && c.scrollHeight <= c.clientHeight + 2; }})()"), f'chapter {ci + 1}: point page does not fit: {t[:60]}')
                     need(not any(x in t for x in ('{', '}', 'null', 'undefined')), f'chapter {ci + 1}: raw text in slide: {t[:80]}')
                     if ev(f"!!{SR}.querySelector('.ls-end')"): break
                     if ev(f"!!{SR}.querySelector('.ls-q')"):

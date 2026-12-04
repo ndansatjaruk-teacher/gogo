@@ -420,4 +420,17 @@ h2.nb-sec{margin:8px 2px 0;font-size:21px}
 .ls-jump{margin-left:auto;flex:none}
 @keyframes lsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (max-width:760px){.ls-ch{grid-template-columns:1fr}.ls-row{flex-direction:column}.ls-fig{width:100%}}
+
+/* v348 บทเรียนแบบภาพนำ: 1 ประเด็น = 1 หน้า */
+.ls-vhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ls-vhead .ls-h{flex:1;min-width:0;font-size:clamp(24px,2.8vw,32px)}
+.ls-dots{display:flex;gap:6px}.ls-dots i{width:12px;height:12px;border-radius:50%;background:var(--well)}.ls-dots i.on{background:var(--cc);opacity:.45}.ls-dots i.cur{background:var(--cc);transform:scale(1.25)}
+.ls-vis{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:var(--r-lg);background:linear-gradient(180deg,#fff,var(--bg));box-shadow:inset 0 0 0 2px var(--well)}
+.ls-svg{width:100%;height:100%;max-height:52vh;display:block}
+.ls-cap{font-size:clamp(22px,2.5vw,30px);font-weight:700;line-height:1.45;text-align:center;color:var(--ink);padding:4px 10px}
+.ls-vis.new,.ls-cap.new{animation:lsIn .4s var(--spring)}
+.ls-c{min-height:96px;font-size:clamp(24px,2.6vw,30px);font-weight:700;justify-content:flex-start;padding:12px 22px}
+.ls-c .fr,.ls-q .fr{font-size:1.05em}
+.ls-steps li{font-size:clamp(22px,2.5vw,28px)}
+.ls-exq{font-size:clamp(24px,2.7vw,32px)}
 `;

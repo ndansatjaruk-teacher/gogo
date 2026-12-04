@@ -453,7 +453,7 @@ const LFIG = {
   circle: () => `<svg viewBox="0 0 300 220" font-family="IBM Plex Sans Thai Looped,sans-serif" font-weight="700" font-size="16"><circle cx="130" cy="110" r="90" fill="#EAF4FF" stroke="#2B2550" stroke-width="3"/><circle cx="130" cy="110" r="4" fill="#2B2550"/><line x1="130" y1="110" x2="220" y2="110" stroke="#E5487A" stroke-width="3.5"/><text x="175" y="102" text-anchor="middle" fill="#E5487A">รัศมี r</text><line x1="66" y1="46" x2="194" y2="174" stroke="#2F7BD0" stroke-width="3.5"/><text x="90" y="160" fill="#2F7BD0">เส้นผ่านศูนย์กลาง = 2r</text></svg>`
 };
 function lessonSlides(c) { const L = NBK_LEARN[c.id] || [], out = [{ k: 'cover' }];
-  c.topics.forEach((t, i) => { const d = L[i] || {}; out.push({ k: 'topic', i, n: t.pts.length }); if (d.ex) out.push({ k: 'ex', i, n: d.ex.steps.length + 2 }); if (d.q) out.push({ k: 'q', i, perm: shuffle(d.q.choices.map((_, j) => j)) }); });
+  c.topics.forEach((t, i) => { const d = L[i] || {}; out.push({ k: 'topic', i, n: ((NBK_VIS[c.id] || [])[i] || t.pts).length }); if (d.ex) out.push({ k: 'ex', i, n: d.ex.steps.length + 2 }); if (d.q) out.push({ k: 'q', i, perm: shuffle(d.q.choices.map((_, j) => j)) }); });
   out.push({ k: 'end' }); return out; }
 function openLesson(id, from = 0) {
   closeAll(); HOST && (HOST.scrollTop = 0);
@@ -472,6 +472,10 @@ function openLesson(id, from = 0) {
     cnt.textContent = x.k === 'cover' ? 'เริ่มบทเรียน' : x.k === 'end' ? 'จบบท' : `หัวข้อ ${x.i + 1}/${c.topics.length}`;
     if (x.k === 'cover') put(tag(`บทที่ ${c.n}`), h('h1.ls-h', c.title), h('p.ls-lead', 'ในบทนี้เราจะเรียนทีละหัวข้อ แต่ละหัวข้อมีตัวอย่างและแบบฝึกหัดให้ลองทำ'),
       h('ol.ls-toc', c.topics.map((tp, i) => h('li', { onclick: e => { e.stopPropagation(); k = SL.findIndex(y => y.k === 'topic' && y.i === i); rev = 1; draw(); } }, h('b', `${c.n}.${i + 1}`), tp.t))));
+    else if (x.k === 'topic' && (NBK_VIS[id] || [])[x.i]) { const vs = NBK_VIS[id][x.i], v = vs[Math.min(rev, vs.length) - 1];   /* v348: 1 ประเด็น = 1 หน้า ภาพใหญ่ + ข้อความสั้น */
+      put(h('div.ls-vhead', tag(`${c.n}.${x.i + 1}`), h('h2.ls-h', t.t), h('div.ls-dots', vs.map((_, j) => h('i' + (j === rev - 1 ? '.cur' : j < rev ? '.on' : ''))))),
+        h('div.ls-vis.new', { html: `<svg viewBox="0 0 640 300" class="ls-svg" role="img" aria-label="${esc(v.c)}">${v.f()}</svg>` }), rich(h('div.ls-cap.new'), v.c),
+        rev < x.n ? h('div.ls-more', 'แตะเพื่อดูประเด็นถัดไป') : null); }
     else if (x.k === 'topic') { const pts = h('ul.ls-pts', t.pts.slice(0, rev).map((p, j) => rich(h('li.ls-pt' + (j === rev - 1 ? '.new' : '')), p)));
       put(tag(`${c.n}.${x.i + 1} · ประเด็น ${rev}/${x.n}`), h('h2.ls-h', t.t), d.fig ? h('div.ls-row', pts, h('div.ls-fig', { html: LFIG[d.fig]() })) : pts,
         rev < x.n ? h('div.ls-more', 'แตะเพื่อดูประเด็นถัดไป') : null); }
