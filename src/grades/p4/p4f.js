@@ -100,18 +100,18 @@ function f4Plan(expr, o = {}) { const [A, op, B] = expr.split(/ ([+−]) /), a =
   if (R && (g > 1 || R >= L)) S.push({ lab: R % L === 0 ? 'เขียนเป็น<b>จำนวนนับ</b>' : R > L ? 'เขียนเป็น<b>จำนวนคละ</b> (เศษส่วนอย่างต่ำ)' : 'ทำเป็น<b>เศษส่วนอย่างต่ำ</b>', html: `${f4H(0, R, L)} = ?`, fin: Rr(R, L), whole: R % L === 0 ? R / L : null,
     hint: R >= L ? `${R} ÷ ${L} ได้ ${Math.floor(R / L)} เศษ ${R % L}${gcdN(R % L, L) > 1 ? ` แล้วทำเศษส่วนให้อย่างต่ำ (หารด้วย ${gcdN(R % L, L)})` : ''}` : `หารทั้งตัวเศษและตัวส่วนด้วย ${g}` });
   return { S, a, b, op, L }; }
-/* v163 ป.5: คูณ/หารเศษส่วน จำนวนคละ ทีละขั้น — ① คละ → เศษเกิน ② (หาร) ส่วนกลับของตัวหาร ③ เศษคูณเศษ (ส่วนคูณส่วนให้เห็น) ④ ทำอย่างต่ำ/คละ */
+/* v163 ป.5: คูณ/หารเศษส่วน จำนวนคละ ทีละขั้น — ① คละ → เศษเกิน ② (หาร) ส่วนกลับของตัวหาร ③ เศษคูณเศษ ส่วนคูณส่วน ตอบอย่างต่ำ/คละเลย (v346 ตัดทอนก่อนได้) */
 function f5Plan(expr) { const [A, op, B] = expr.split(/ ([×÷]) /), a = f4lit(A), b = f4lit(B), S = [];
   const F = (n, d) => d === 1 ? `<b class="num">${n}</b>` : f4H(0, n, d);
   if (a.w && a.n) S.push({ lab: `เปลี่ยน ${f4H(a.w, a.n, a.d)} เป็น<b>เศษเกิน</b>`, html: `${f4H(a.w, a.n, a.d)} = ${f4H(0, '□', a.d)}`, ans: a.w * a.d + a.n, hint: `${a.w} × ${a.d} + ${a.n}` });
   if (b.w && b.n) S.push({ lab: `เปลี่ยน ${f4H(b.w, b.n, b.d)} เป็น<b>เศษเกิน</b>`, html: `${f4H(b.w, b.n, b.d)} = ${f4H(0, '□', b.d)}`, ans: b.w * b.d + b.n, hint: `${b.w} × ${b.d} + ${b.n}` });
   const X = { n: a.w * a.d + a.n, d: a.d }; let Y = { n: b.w * b.d + b.n, d: b.d };
   if (op === '÷') { const R = Rr(Y.d, Y.n); S.push({ lab: 'หารด้วยเศษส่วน = คูณด้วย<b>ส่วนกลับ</b>ของตัวหาร', html: `ส่วนกลับของ ${F(Y.n, Y.d)} = ?`, fin: R, imp: true, whole: R.d === 1 ? R.n : null, hint: 'สลับตัวเศษกับตัวส่วน (จำนวนนับ n = n/1)' }); Y = { n: R.n, d: R.d }; }
-  const N = X.n * Y.n, D = X.d * Y.d;
-  S.push({ lab: '<b>เศษคูณเศษ</b> ส่วนคูณส่วน', html: `${F(X.n, X.d)} <b class="fop">×</b> ${F(Y.n, Y.d)} = ${D === 1 ? P4BOX : f4H(0, '□', D)}`, ans: N, hint: `${X.n} × ${Y.n}` });
-  const g = gcdN(N, D);
-  if (D > 1 && (g > 1 || N >= D)) S.push({ lab: N % D === 0 ? 'เขียนเป็น<b>จำนวนนับ</b>' : N > D ? 'เขียนเป็น<b>จำนวนคละ</b> (เศษส่วนอย่างต่ำ)' : 'ทำเป็น<b>เศษส่วนอย่างต่ำ</b>', html: `${f4H(0, N, D)} = ?`, fin: Rr(N, D), whole: N % D === 0 ? N / D : null,
-    hint: N >= D ? `${N} ÷ ${D} ได้ ${Math.floor(N / D)} เศษ ${N % D}${gcdN(N % D, D) > 1 ? ` แล้วทำเศษส่วนให้อย่างต่ำ (หารด้วย ${gcdN(N % D, D)})` : ''}` : `หารทั้งตัวเศษและตัวส่วนด้วย ${g}` });
+  /* v346 (ผู้ใช้ขอ): ไม่บังคับ “คูณก่อนแล้วค่อยทอน” — ขั้นเดียว ตอบเป็นเศษส่วนอย่างต่ำ/จำนวนคละ เด็กตัดทอนก่อนคูณเองได้ · คำใบ้บอกคู่ที่ตัดทอนได้ */
+  const N = X.n * Y.n, D = X.d * Y.d, cut = [[X.n, Y.d], [Y.n, X.d], [X.n, X.d], [Y.n, Y.d]].filter(([u, v]) => v > 1 && gcdN(u, v) > 1).filter((x, k, A) => A.findIndex(y => y[0] === x[0] && y[1] === x[1]) === k);
+  const R = Rr(N, D), lab = D === 1 || N % D === 0 ? 'เขียนเป็น<b>จำนวนนับ</b>' : N > D ? 'ตอบเป็น<b>จำนวนคละ</b> (เศษส่วนอย่างต่ำ)' : 'ตอบเป็น<b>เศษส่วนอย่างต่ำ</b>';
+  S.push({ lab: `<b>เศษคูณเศษ</b> ส่วนคูณส่วน แล้ว${lab} — ตัดทอนก่อนคูณได้`, html: `${F(X.n, X.d)} <b class="fop">×</b> ${F(Y.n, Y.d)} = ?`, fin: R, whole: N % D === 0 ? N / D : null,
+    hint: cut.length ? 'ตัดทอนได้: ' + cut.map(([u, v]) => `${u} กับ ${v} (หารด้วย ${gcdN(u, v)})`).join(', ') + ' แล้วจึงคูณ' : `${X.n} × ${Y.n} = ${N}, ${X.d} × ${Y.d} = ${D}` + (gcdN(N, D) > 1 || N >= D ? ' แล้วทำเป็นอย่างต่ำ' : '') });
   return { S, a, b, op }; }
 function f4Work(expr, ctx, o = {}) { const P = /[×÷]/.test(expr) ? f5Plan(expr) : f4Plan(expr, o), S = P.S; let k = 0;
   const rows = h('div', { class: 'colstack f4wrows' }), lab = h('div', { class: 'p4steplab' }), slot = h('div', { class: 'colstack f4wslot' });
