@@ -191,7 +191,9 @@ function showMap(cityId) {
   const items = LESSONS.map((L, i) => ({ L, i })).filter(x => x.L.city === city.id), n = items.length;
   const total = Object.values(SAVE.stars).reduce((a, b) => a + b, 0), max = LESSONS.length * 3;
   const starCount = h('b', { class: 'num' }, total, h('small', null, ' / ' + max));
-  const gradeTabs = h('div', { class: 'gradebar' }, GRADES.map(g => h('button', { class: 'gtab' + (g.id === city.grade ? ' on' : '') + (g.cls ? ' ' + g.cls : ''), onclick: () => { if (g.id === city.grade) return; sfx.page(); const c0 = CITIES.filter(c => c.grade === g.id); const target = c0.find(c => c.id === SAVE['lastCity' + g.id]) || c0[0]; goCity(target.id); } }, h('b', null, g.name))));
+  const gradeTabs = h('div', { class: 'gradebar' }, GRADES.map(g => h('button', { class: 'gtab' + (g.id === city.grade ? ' on' : '') + (g.cls ? ' ' + g.cls : ''), onclick: () => { if (g.id === city.grade) return; sfx.page(); const c0 = CITIES.filter(c => c.grade === g.id); const target = c0.find(c => c.id === SAVE['lastCity' + g.id]) || c0[0]; goCity(target.id); } }, h('b', null, g.name))),
+    /* v345 (ผู้ใช้ขอ): สมุดโจทย์เตรียมสอบเข้า ม.1 — เปิดเต็มจอทับเกม ปุ่ม “กลับเกม” พากลับมาหน้านี้ */
+    h('button', { class: 'gtab nbk-tab', onclick: e => { e.stopPropagation(); nbkOpen(); } }, h('b', null, 'เตรียมสอบ ม.1')));
   const tabs = h('div', { class: 'citybar' }, CITIES.filter(c => c.grade === city.grade && cityShown(c)).flatMap((c, ci, arr) => { const open = cityOpen(c);
     const sep = (c.term || 1) !== ((arr[ci - 1] && arr[ci - 1].term) || 1) ? [h('span', { class: 'termsep' }, `ภาคเรียนที่ ${c.term}`)] : [];
     return [...sep, h('button', { class: 'ctab' + (c.id === city.id ? ' on' : '') + (open ? '' : ' locked'), onclick: () => { if (!open) { sfx.no(); say('ชนะด่านบอสของเมืองก่อนหน้าก่อนนะ', true); return; } if (c.id !== city.id) { sfx.page(); goCity(c.id); } } },
@@ -535,22 +537,22 @@ function zoomBtn() {
     if (any && !rb) { rb = h('button', { class: 'btn sm fz-reset', onclick: e => { e.stopPropagation(); sfx.tap(); document.querySelectorAll('.fz-on').forEach(n => figSet(n, { s: 1, tx: 0, ty: 0 })); } }, icon('replay'), h('span', null, 'รูปขนาดเดิม')); document.body.append(rb); }
     else if (!any && rb) rb.remove(); };
   addEventListener('pointerdown', () => { const rb = document.querySelector('.fz-reset'); if (rb && ![...document.querySelectorAll('.fz-on')].some(n => n.isConnected)) rb.remove(); }, true);
-  addEventListener('touchstart', e => { if (e.touches.length === 2 && !Scratch.on) { const m = mid(e.touches), f = figAt(m[0], m[1]);
+  addEventListener('touchstart', e => { if (window.NBK_ON) { pz = fz = null; return; } /* v345: บีบในสมุดเตรียมสอบ ซูมแค่หน้ากระดาษ */ if (e.touches.length === 2 && !Scratch.on) { const m = mid(e.touches), f = figAt(m[0], m[1]);
       if (f) { const z = f.__fz || { s: 1, tx: 0, ty: 0 }, r = f.getBoundingClientRect(), k = r.width / ((f.offsetWidth || f.clientWidth || r.width) * z.s) || 1, B = [r.left - z.tx * k, r.top - z.ty * k];
         fz = { f, k, B, d0: dist(e.touches) || 1, s0: z.s, p: [((m[0] - B[0]) / k - z.tx) / z.s, ((m[1] - B[1]) / k - z.ty) / z.s] }; pz = null; }
       else { fz = null; pz = { d0: dist(e.touches) || 1, z0: zoomNow() }; } }
     else if (e.touches.length !== 2) { pz = null; fz = null; } }, { passive: true });
-  addEventListener('touchmove', e => { if (e.touches.length !== 2) return;
+  addEventListener('touchmove', e => { if (e.touches.length !== 2 || window.NBK_ON) return;
     if (fz) { if (e.cancelable) e.preventDefault(); const m = mid(e.touches), s = Math.max(1, Math.min(4, fz.s0 * dist(e.touches) / fz.d0));
       figSet(fz.f, s <= 1.02 ? { s: 1, tx: 0, ty: 0 } : { s, tx: (m[0] - fz.B[0]) / fz.k - s * fz.p[0], ty: (m[1] - fz.B[1]) / fz.k - s * fz.p[1] }); return; }
     if (pz) { if (e.cancelable) e.preventDefault(); setZoom(pz.z0 * dist(e.touches) / pz.d0); } }, { passive: false });
   addEventListener('touchend', e => { if (e.touches.length < 2) { pz = null; if (fz && fz.f.__fz && fz.f.__fz.s < 1.05) figSet(fz.f, { s: 1, tx: 0, ty: 0 }); fz = null; } }, { passive: true });
-  addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); setZoom(zoomNow() * Math.exp(-e.deltaY * .0025)); }, { passive: false });
+  addEventListener('wheel', e => { if ((!e.ctrlKey && !e.metaKey) || window.NBK_ON) return; e.preventDefault(); setZoom(zoomNow() * Math.exp(-e.deltaY * .0025)); }, { passive: false });
   let gz = 1; // Safari: block page zoom; desktop trackpad pinch → app zoom
   addEventListener('gesturestart', e => { e.preventDefault(); gz = zoomNow(); });
-  addEventListener('gesturechange', e => { e.preventDefault(); if (!touch) setZoom(gz * e.scale); });
+  addEventListener('gesturechange', e => { e.preventDefault(); if (!touch && !window.NBK_ON) setZoom(gz * e.scale); });
   /* v129 (ผู้ใช้ขอ): กด Spacebar = ไปขั้นถัดไป ทุกเกม — ลำดับ: ① ปุ่ม “ข้อต่อไป / ดูผล” หลังตอบ ② ปุ่มขั้นในหน้า (ขั้นต่อไป · ขั้นที่ n) ③ ปุ่ม “ถัดไป” ของหน้าเรียน (ถ้าไม่ล็อก) */
-  addEventListener('keydown', e => { if (e.key !== ' ' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return; if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  addEventListener('keydown', e => { if (e.key !== ' ' || e.ctrlKey || e.metaKey || e.altKey || e.repeat || window.NBK_ON) return; if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
     const vis = b => b.isConnected && !b.disabled && b.offsetParent !== null && getComputedStyle(b).visibility !== 'hidden' && !b.closest('[hidden],.ia-off');
     const btns = [...document.querySelectorAll('button')].filter(vis), txt = b => b.textContent.replace(/\s+/g, ' ').trim();
     const go = btns.find(b => /^(ข้อต่อไป|ดูผล)/.test(txt(b)))
@@ -558,7 +560,7 @@ function zoomBtn() {
       || (() => { const g = window.__gate, b = g && !g.isDone() && g.next && g.next(); return b && vis(b) && document.querySelector('.screen.teach') && !/ตรวจ|ส่ง|ตอบ/.test(txt(b)) && !b.closest('.keypad, .opts, .ans') ? b : null; })() /* ไม่กด “ตรวจคำตอบ” แทนเด็ก (เคยทำให้ข้อฝึกถูกนับว่าผิดจนเฉลย) */ /* v134: ปุ่มลำดับขั้นของตัวอย่างทุกแบบ (เช่น “ดูแถวต่อไป” “เพิ่มทีละ 100,000”) */
       || btns.find(b => b.closest('.bottombar') && /ถัดไป|เล่นเกม|เริ่มเกม|ไปเล่น/.test(txt(b)) && !b.classList.contains('waiting'));
     e.preventDefault(); if (go) go.click(); }, true);
-  addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const k = e.key;
+  addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) || e.altKey || window.NBK_ON) return; const k = e.key;
     if (k === '=' || k === '+') { e.preventDefault(); setZoom(zoomNow() + .1); } else if (k === '-' || k === '_') { e.preventDefault(); setZoom(zoomNow() - .1); } else if (k === '0') { e.preventDefault(); setZoom(1); } });
   applyZoom();
 })();
@@ -1478,5 +1480,5 @@ if (!SAVE.seen) { SAVE.seen = LESSONS.filter((L, i) => unlocked(i)).map(L => L.i
       const parts = n.nodeValue.split(/\s*·\s*/), frag = document.createDocumentFragment();
       parts.forEach((t, k) => { if (k) frag.append(h('i', { class: 'dsep', 'aria-hidden': 'true' })); if (t) frag.append(document.createTextNode(t)); }); n.replaceWith(frag); }); };
   new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(fix); if (m.type === 'characterData') fix(m.target); })).observe(document.body, { childList: true, subtree: true, characterData: true });
-  fix(document.body);
+  fix(document.body); window.sepFix = fix;   /* v345: สมุดเตรียมสอบ (shadow DOM) ใช้ตัวเดียวกัน */
 })();
