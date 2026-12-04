@@ -196,4 +196,5 @@ grades/m2/m2hd.js
 grades/m2/m2fd.js
 grades/m3/m3id.js
 app/depth3d.js
+app/brain.js
 app/app.js

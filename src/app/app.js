@@ -1132,6 +1132,7 @@ function startGame(li) {
     const ratio = firstTry / qs.length, stars = ratio >= .85 ? 3 : ratio >= .55 ? 2 : 1;
     const prev = SAVE.stars[L.id] || 0; SAVE.stars[L.id] = Math.max(prev, stars);
     if (stars > prev) SAVE.lastEarned = { id: L.id, stars };
+    bkTick(L);
     persist();
     stage.innerHTML = ''; sfx.win(); confetti(56);
     let nextIdx = li + 1 < LESSONS.length ? li + 1 : -1; while (nextIdx >= 0 && !cityShown(cityOf(LESSONS[nextIdx]))) nextIdx = nextIdx + 1 < LESSONS.length ? nextIdx + 1 : -1;
@@ -1407,7 +1408,7 @@ function startBoss(li, opt = {}) {
     if (over && !timedOut) return; $('.sheet')?.remove(); over = true; clearInterval(timer); clearInterval(tick); const used = Math.round((Date.now() - T0) / 1000);
     const pass = score >= L.pass, s2 = Math.min(N, Math.max(L.pass + 1, Math.ceil(N * .9 - 1e-9))), s3 = Math.min(N, Math.max(s2 + 1, N - 1)), stars = !pass ? 0 : score >= s3 ? 3 : score >= s2 ? 2 : 1; /* v186: ผ่าน 80% = 1 ดาว · ≥90% = 2 ดาว · เกือบเต็ม/เต็ม = 3 ดาว */
     const prev = SAVE.stars[L.id] || 0;
-    if (pass) { SAVE.stars[L.id] = Math.max(prev, stars); if (stars > prev) SAVE.lastEarned = { id: L.id, stars }; persist(); }
+    if (pass) { SAVE.stars[L.id] = Math.max(prev, stars); if (stars > prev) SAVE.lastEarned = { id: L.id, stars }; bkTick(L, 3200); persist(); }
     stage.innerHTML = ''; pbar.firstChild.style.width = '100%'; cnt.textContent = `ได้ ${score} จาก ${N} ข้อ`;
     const nc0 = nextShownCity(cityOf(L)), nextCity = nc0 && nc0.grade === cityOf(L).grade ? nc0 : null;
     const msg = pass ? (L.winLine || `ชนะ${L.bossName}แล้ว!`) : (L.loseLine || 'ยังไม่ผ่าน สู้ใหม่อีกครั้งนะ');
