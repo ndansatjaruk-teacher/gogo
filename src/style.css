@@ -5311,3 +5311,15 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .ad1-done .ad1-train{transform:translateX(640px)}
 .ad1-done .ad1-rocket{transform:translateY(-420px)}
 .pw1-o.ad1-sent{width:auto;min-width:150px;padding:0 16px;font-size:26px}
+
+/* v355 ป.1 แบบฝึกหัดเสริม ดู 3 มิติขึ้น: เงาตกกระทบของที่แตะได้ + ปุ่มเจลลี่มันวาว */
+.sk1-scene .sk1-it:not(.sk1-fl),.ad1-tap,.ad1-new,.cm1-chest svg>*{filter:url(#hfx-sh)} /* ของที่ลอยไปมา (บอลลูน) ไม่ใส่เงา กันกระตุกบน iPad */
+.sk1-scene,.hd1-scene,.pw1-scene,.bp1-sky{filter:drop-shadow(0 6px 14px rgba(60,40,120,.16))}
+.sk1-n,.pw1-o:not(.fruit){background:linear-gradient(180deg,#FFFDF7 0%,#FFF1D6 55%,#FBE3B8 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(214,170,100,.35),0 4px 0 #E2C595,0 7px 12px rgba(120,80,20,.18);position:relative}
+.sk1-n.on,.pw1-o.on{background:linear-gradient(180deg,#6FDBA4 0%,#2BB673 60%,#1F9A5E 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 4px 0 #17794A,0 7px 12px rgba(30,120,70,.3)!important}
+.pw1-o.fruit{background-image:radial-gradient(circle at 35% 28%,rgba(255,255,255,.65) 0 14%,rgba(255,255,255,0) 40%),linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.12))}
+.sk1-row,.hd1-row,.cw1-card,.pw1-ask,.cm1-order{background:linear-gradient(180deg,#FFFFFF 0%,#FBF9FF 100%);box-shadow:inset 0 2px 0 #fff,0 3px 0 #E7E1F3,0 8px 16px rgba(60,40,120,.08)}
+.hd1-big{background:linear-gradient(180deg,#F4F0FF,#DCD3FF);box-shadow:inset 0 2px 0 #fff,0 3px 0 #C9BDF7}
+.hd1-mag{background:linear-gradient(180deg,#F4F0FF,#DCD3FF);box-shadow:inset 0 2px 0 #fff,0 4px 0 #BFB1F5,0 7px 12px rgba(106,85,214,.18)}
+.cw1-board{box-shadow:inset 0 3px 10px rgba(60,40,120,.08),0 4px 0 #E7E1F3}
+.cm1-order b,.pw1-ask b{background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(0,0,0,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}

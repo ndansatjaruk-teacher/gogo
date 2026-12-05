@@ -32,7 +32,7 @@
 | `Q.b3Story` | `{ text, expr, wrong = [], unit = '' }` | [`grades/p3/p3b.js:23`](../src/grades/p3/p3b.js#L23) |
 | `Q.b3Unk` | `st` | [`grades/p3/p3b.js:28`](../src/grades/p3/p3b.js#L28) |
 | `Q.balanceCmp` | `{ a, b, rel }` | [`engine/questions.js:1056`](../src/engine/questions.js#L1056) |
-| `Q.balloonCount` | `{ min = 6, max = 10, colors = 3 } = {}` | [`grades/p1/p1sk.js:227`](../src/grades/p1/p1sk.js#L227) |
+| `Q.balloonCount` | `{ min = 6, max = 10, colors = 3 } = {}` | [`grades/p1/p1sk.js:248`](../src/grades/p1/p1sk.js#L248) |
 | `Q.balloonPop` | `{ rounds = 3, lo = 0, hi = 10 } = {}` | [`grades/p1/p1cm.js:57`](../src/grades/p1/p1cm.js#L57) |
 | `Q.basketCount` | `{ e, name, n, unit = 'ผล' }` | [`engine/questions.js:1299`](../src/engine/questions.js#L1299) |
 | `Q.between` | `{ lo, hi }` | [`engine/questions.js:787`](../src/engine/questions.js#L787) |
@@ -365,7 +365,7 @@
 | `Q.sameSum` | `{ a, b }` | [`engine/questions.js:353`](../src/engine/questions.js#L353) |
 | `Q.scalesCmp` | `{ a, b, va, vb, unit = 'kg', diff = false }` | [`engine/questions.js:1088`](../src/engine/questions.js#L1088) |
 | `Q.scalesExtreme` | `{ items, unit = 'kg', which = 'max' }` | [`engine/questions.js:1098`](../src/engine/questions.js#L1098) |
-| `Q.seekCount` | `{ tpl, max = 5 } = {}` | [`grades/p1/p1sk.js:217`](../src/grades/p1/p1sk.js#L217) |
+| `Q.seekCount` | `{ tpl, max = 5 } = {}` | [`grades/p1/p1sk.js:238`](../src/grades/p1/p1sk.js#L238) |
 | `Q.seqBlank` | `{ vals, blank }` | [`engine/questions.js:1337`](../src/engine/questions.js#L1337) |
 | `Q.seqFill` | `{ vals, blank, step }` | [`engine/questions.js:794`](../src/engine/questions.js#L794) |
 | `Q.seqRule` | `{ vals }` | [`engine/questions.js:799`](../src/engine/questions.js#L799) |
