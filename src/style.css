@@ -5261,3 +5261,28 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .cw1-msg{text-align:center;font-weight:800;color:#6A55D6;font-size:18px;min-height:24px}
 .cw1 .pad-tools{justify-content:center}
 @media (max-aspect-ratio: 1/1) { .cw1{flex-direction:column} .cw1-left{flex:0 0 auto;flex-direction:row;flex-wrap:wrap} .cw1-card{min-height:0;flex:1} .cw1-right{flex:1} }
+
+/* v352 ป.1 ภารกิจล่าสมบัติ · นักล่าบอลลูนตัวเลข (p1cm.js) */
+.cm1{display:flex;flex-direction:column;gap:10px;width:100%;height:100%;min-height:0;align-items:center}
+.cm1-top{display:flex;align-items:center;gap:18px;justify-content:center;flex-wrap:wrap}
+.cm1-order{font-size:26px;font-weight:800;color:#2B2550;background:#fff;border:2px solid #EDE8F7;border-radius:99px;padding:6px 22px;display:flex;align-items:center;gap:8px}
+.cm1-order b{padding:2px 14px;border-radius:99px;color:#fff}.cm1-order b.more{background:#2BB673}.cm1-order b.less{background:#F28C28}
+.cm1-num{font-family:var(--font-num);font-size:34px;color:#6A55D6;background:#ECE7FF;border-radius:14px;padding:0 14px}
+.cm1-chests{display:flex;gap:40px;justify-content:center;flex:1;min-height:0;align-items:center}
+.cm1-slot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cm1-lab{font-weight:800;color:#8E86B5;font-size:17px}
+.cm1-chest{width:300px;height:282px;cursor:pointer;border-radius:22px;transition:transform .15s}
+.cm1-chest:active{transform:scale(.97)}.cm1-chest svg{width:100%;height:100%;display:block}
+.cm1-chest.open{filter:drop-shadow(0 0 10px #FFE07A)}
+.cm1-chest.win{animation:sk1hop .45s ease-in-out 2;filter:drop-shadow(0 0 14px #2BB673)}
+.cm1-chest.bad{animation:sk1bad .45s}
+.cm1-pick{min-width:180px}
+.cm1-msg{font-size:19px;font-weight:800;color:#6A55D6;min-height:26px;text-align:center}
+.bp1-left{font-size:18px;font-weight:800;color:#E5487A;background:#FFF1F4;border-radius:99px;padding:6px 16px}
+.bp1-sky{flex:1;min-height:0;width:100%;max-width:880px;border-radius:22px;touch-action:manipulation}
+.bp1-sky .bp1-bg{pointer-events:none}.bp1-b{cursor:pointer}
+.bp1-b.bad{animation:bp1no .4s}
+@keyframes bp1no{25%,75%{opacity:.4}50%{opacity:1}}
+.bp1-b.right{filter:drop-shadow(0 0 8px #2BB673)}.bp1-b.dim{opacity:.35}
+.bp1-burst>g{animation:bp1st .65s ease-out forwards}
+@keyframes bp1st{to{transform:translate(var(--tx),var(--ty)) scale(.3);opacity:0}}

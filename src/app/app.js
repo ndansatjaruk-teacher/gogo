@@ -837,7 +837,7 @@ function qLayout(body) {
   let wait = 0; const run0 = () => { raf = 0; if (!body.isConnected) { if (wait++ < 90) raf = requestAnimationFrame(run); else mo.disconnect(); return; } /* v331: ข้อลองทำสร้างก่อนติดหน้า — รอจนติดหน้าแล้วจัดวางเหมือนในเกม (เดิมเลิกเลย จัดวางไม่เหมือนเกม) */
     body.querySelectorAll('.rowstack > .ans + .cap').forEach(cap => { const an = cap.previousElementSibling, sl = an.querySelector(':scope > .ans-slot'); if (!sl) return; // keep the unit beside its answer slot (v331: ก่อนทุกแบบ รวมแบบรูปซ้าย-ตอบขวา g4sd ที่เดิมหน่วยหล่นไปใต้แป้น)
       const row = h('div', { class: 'ans-urow' }); sl.replaceWith(row); row.append(sl, cap); });
-    if (body.querySelector('.g4sd, .cw1')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
+    if (body.querySelector('.g4sd, .cw1, .cm1')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
     if (body.closest('.pzprac')) { if (body.querySelector('.ql-grid')) reset(); return; }
     if (body.querySelector('.feq-row')) { if (body.querySelector('.ql-grid')) reset(); return; } // ป.5: own row (fraction with the ? box left · keys right) // own fixed grid (pie-chart practice)
     const kp = [...body.querySelectorAll('.keypad, canvas.pad')].find(k => k.offsetParent !== null), root = body.firstElementChild;

@@ -210,6 +210,9 @@ LESSONS_CH1.find(L => L.id === 2).extra = () => [Q.balloonCount({ min: 6, max: 1
 /* v351 (ผู้ใช้ขอ): ด่าน 6 (เขียน 6 และ 7) · ด่าน 7 (เขียน 8 9 10) จับเวลาเขียน “เมฆกินกระดาน” (p1cw.js) */
 LESSONS_CH1.find(L => L.id === 6).extra = () => [Q.cloudWrite({ nums: [6, 7], rounds: 6 })];
 LESSONS_CH1.find(L => L.id === 7).extra = () => [Q.cloudWrite({ nums: [8, 9, 10], rounds: 7 })];
+/* v352 (ผู้ใช้ขอ): ด่าน 8 ภารกิจล่าสมบัติ · ด่าน 9 นักล่าบอลลูนตัวเลข (p1cm.js) */
+LESSONS_CH1.find(L => L.id === 8).extra = () => [Q.treasureChest({ rounds: 4 })];
+LESSONS_CH1.find(L => L.id === 9).extra = () => [Q.balloonPop({ rounds: 3 })];
 
 /* ---------- Chapter 1 boss: ข้อสอบท้ายหน่วย — แต่งใหม่ทั้งหมด (original items) ---------- */
 const P = (k, n) => ({ pic: [k, n] });
