@@ -202,6 +202,8 @@ const LESSONS_CH1 = [
     game: () => [Q.flash({ n: rnd(2, 5), ms: 1800 }), ...shuffle(range(3, 11)).slice(0, 8).map(n => Q.flashPick({ n })), Q.matchGroups({ nums: shuffle(range(2, 9)).slice(0, 3), flash: true }), Q.matchGroups({ nums: shuffle(range(2, 9)).slice(0, 3), flash: true })] /* v134: ≥ 8 ข้อ · v209: ป.1 ≥ 10 ข้อ */
   }
 ];
+LESSONS_CH1.splice(1, 0, SK1_LESSON); /* v349 (ผู้ใช้ขอ): ด่านพิเศษ “ส่องหา นับให้ครบ” หลังด่าน 1 — p1sk.js */
+LESSONS_CH1.filter(L => !L.bonus && !L.boss).forEach((L, k) => { L.no = k + 1; }); /* เลขด่านบนแผนที่ไม่นับด่านพิเศษ */
 
 /* ---------- Chapter 1 boss: ข้อสอบท้ายหน่วย — แต่งใหม่ทั้งหมด (original items) ---------- */
 const P = (k, n) => ({ pic: [k, n] });
