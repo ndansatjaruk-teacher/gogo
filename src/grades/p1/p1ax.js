@@ -103,14 +103,16 @@ function ad1Story(story, q, a, b, mode, scene, P, what) {
     draw: st => (st.help || st.done ? `<g opacity="${st.done ? 1 : .9}">${scene(st)}</g>` : sk1R(40, 40, 520, 260, '#FFFDF6', '#E0D9EE', 22, 3) + ad1T(300, 130, story, { s: 24, th: 1 }) + ad1T(300, 190, q, { s: 26, c: '#2F7BD0', th: 1 }) + ad1T(300, 258, 'ลองคิดเองก่อน ตอบผิดจะมีภาพช่วย', { s: 15, c: '#8E86B5', th: 1 })) + (st.done ? ad1Bubble(300, 40, 220, `${a} + ${b} = ${s}`) : ''),
     steps: [{ ans: s }], dots: () => P }; }
 function ad1Opts(ans, hi = 10) { const o = new Set([ans]); [ans + 1, ans - 1, ans + 2, ans - 2].forEach(v => { if (o.size < 4 && v >= 0 && v <= hi) o.add(v); }); for (let v = 0; o.size < 4; v++) o.add(v); return [...o].sort((x, y) => x - y); }
+const AD1_GEN = {}; /* v356: เกมของไฟล์อื่น (p1sx.js) ลงทะเบียนตัวสุ่มเลข: AD1_GEN[kind] = i => [a, b, lv] */
 function ad1Rounds(kinds, N) { const out = [], seen = new Set(); for (let i = 0; i < N; i++) { const kind = kinds[i % kinds.length]; let a, b, t = 0;
+    if (AD1_GEN[kind]) { let v; do { v = AD1_GEN[kind](i); } while (++t < 40 && seen.has(kind + v.join())); seen.add(kind + v.join()); out.push({ kind, a: v[0], b: v[1], lv: v[2] }); continue; }
     do { if (kind === 'rocket') { a = rnd(1, 9); b = 10 - a; } else if (kind === 'towerMiss') { a = rnd(5, 10); b = rnd(1, a - 1); } else if (kind === 'towerSwap') { a = rnd(1, 7); b = rnd(1, 10 - a); if (a === b) continue; } else if (kind === 'bakery') { a = rnd(1, 4); b = rnd(1, Math.min(3, 7 - a)); } else if (kind === 'train') { a = rnd(1, 5); b = rnd(1, Math.min(5, 10 - a)); }
       else if (kind === 'chest' || kind === 'tower') { a = rnd(1, 6); b = i === 2 ? 0 : rnd(1, 10 - a); } /* ข้อที่ 3 บวกศูนย์ */ else { a = rnd(2, 6); b = rnd(1, 10 - a); } } while (++t < 40 && (seen.has(kind + a + ',' + b) || (kind === 'towerSwap' && a === b)));
     seen.add(kind + a + ',' + b); out.push({ kind, a, b }); } return out; }
 
 Object.assign(Q, {
-  addPlay({ kinds = ['bakery', 'train'], rounds = 4, mode } = {}) {
-    const R = ad1Rounds(kinds, rounds), prompt = 'แบบฝึกหัดเสริม: ' + ({ bakery: 'ร้านขนมและรถไฟ รวมของสองกลุ่ม', chest: 'นักล่าสมบัติและหอคอยบล็อก เขียนประโยคการบวก', rocket: 'เติมเชื้อเพลิงจรวดให้ครบ 10', towerMiss: 'หอคอยซ่อนบล็อก', towerSwap: 'หอคอยกลับหัว', fish: mode === 'story' ? 'อ่านเรื่อง แล้วตอบ' : 'ดูภาพ เลือกประโยคการบวก' }[kinds[0]] || 'การบวก');
+  addPlay({ kinds = ['bakery', 'train'], rounds = 4, mode, title } = {}) {
+    const R = ad1Rounds(kinds, rounds), prompt = 'แบบฝึกหัดเสริม: ' + (title || { bakery: 'ร้านขนมและรถไฟ รวมของสองกลุ่ม', chest: 'นักล่าสมบัติและหอคอยบล็อก เขียนประโยคการบวก', rocket: 'เติมเชื้อเพลิงจรวดให้ครบ 10', towerMiss: 'หอคอยซ่อนบล็อก', towerSwap: 'หอคอยกลับหัว', fish: mode === 'story' ? 'อ่านเรื่อง แล้วตอบ' : 'ดูภาพ เลือกประโยคการบวก' }[kinds[0]] || 'การบวก');
     return { prompt, say: prompt.replace('แบบฝึกหัดเสริม: ', ''), __kind: 'addPlay', __ad: R, __sig: 'addPlay ' + R.map(r => r.kind + r.a + r.b).join() + Math.random().toString(36).slice(2, 7),
       mount(bd, ctx) {
         const wrap = h('div', { class: 'cm1 pw1 ad1 ia' }), top = h('div', { class: 'cm1-top' }), dots = h('div', { class: 'cw1-dots' }), ask = h('div', { class: 'pw1-ask rvl' });
@@ -122,14 +124,14 @@ Object.assign(Q, {
           ask.textContent = g.ask(st); dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join(''); };
         function choices() { opts.innerHTML = ''; if (!g.ready && !st.ready) return; const sp = g.steps[st.step]; if (!sp) return;
           (sp.opts || ad1Opts(sp.ans)).forEach(v => opts.append(h('button', { class: 'pw1-o' + (sp.opts ? ' ad1-sent' : ''), 'data-v': v, onclick: e => { e.stopPropagation(); answer(v, e.currentTarget); } }, String(v)))); }
-        function round() { const r = R[k]; g = AD1_GAMES[r.kind](r.a, r.b, mode); st = { step: 0, ready: g.ready, done: false, help: false }; busy = false; msg.textContent = ''; paint(); choices(); say(g.ask(st)); }
+        function round() { const r = R[k]; g = AD1_GAMES[r.kind](r.a, r.b, mode, r); st = { step: 0, ready: g.ready, done: false, help: false }; g.init && g.init(st); busy = false; msg.textContent = ''; paint(); choices(); say(g.ask(st)); }
         function answer(v, btn) {
           if (busy) return; const sp = g.steps[st.step];
-          if (String(v) !== String(sp.ans)) { btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad'); st.help = true; paint(); ctx.check(false, g.hint); return; }
+          if (String(v) !== String(sp.ans)) { btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad'); st.help = true; st.wrong = (st.wrong || 0) + 1; paint(); ctx.check(false, typeof g.hint === 'function' ? g.hint(st) : g.hint); return; }
           sfx.ok && sfx.ok(); st.step++; st.help = false;
           if (st.step < g.steps.length) { paint(); choices(); return; }
           busy = true; st.done = true; paint(); btn.classList.add('on'); opts.querySelectorAll('button').forEach(b => b !== btn && (b.disabled = true)); requestAnimationFrame(() => svg.classList.add('ad1-done'));
-          const r = R[k]; msg.textContent = r.kind === 'rocket' ? `ถูกต้อง! ${r.a} + ${r.b} = 10` : r.kind === 'towerMiss' ? `ถูกต้อง! ใต้ผ้ามี ${g.steps[0].ans} ชิ้น` : `ถูกต้อง! ${r.a} + ${r.b} = ${r.a + r.b}`;
+          const r = R[k]; msg.textContent = g.doneMsg ? g.doneMsg(st) : r.kind === 'rocket' ? `ถูกต้อง! ${r.a} + ${r.b} = 10` : r.kind === 'towerMiss' ? `ถูกต้อง! ใต้ผ้ามี ${g.steps[0].ans} ชิ้น` : `ถูกต้อง! ${r.a} + ${r.b} = ${r.a + r.b}`;
           setTimeout(() => { svg.classList.remove('ad1-done'); k++; if (k >= R.length) { k = R.length - 1; ctx.check(true); return; } round(); }, 1600);
         }
         svg.addEventListener('click', e => { e.stopPropagation(); if (busy || !g.tap) return; const t = e.target.closest('[data-t]'); if (!t) return; const was = st.ready, w = g.tap(t.dataset.t, st);
