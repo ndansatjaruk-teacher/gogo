@@ -207,6 +207,9 @@ LESSONS_CH1.find(L => L.id === 1).extra = () => [Q.seekCount({ max: 5 })];
 LESSONS_CH1.find(L => L.id === 2).extra = () => [Q.balloonCount({ min: 6, max: 10, colors: 3 })];
 /* v350 (ผู้ใช้ขอ): ด่าน 3–5 ตามหาเลขซ่อนในภาพ (p1hd.js) — 1 และ 2 · 3 และ 4 · 5 และ 0 */
 [[3, [1, 2]], [4, [3, 4]], [5, [5, 0]]].forEach(([id, targets]) => { LESSONS_CH1.find(L => L.id === id).extra = () => [Q.hideDigit({ targets })]; });
+/* v351 (ผู้ใช้ขอ): ด่าน 6 (เขียน 6 และ 7) · ด่าน 7 (เขียน 8 9 10) จับเวลาเขียน “เมฆกินกระดาน” (p1cw.js) */
+LESSONS_CH1.find(L => L.id === 6).extra = () => [Q.cloudWrite({ nums: [6, 7], rounds: 6 })];
+LESSONS_CH1.find(L => L.id === 7).extra = () => [Q.cloudWrite({ nums: [8, 9, 10], rounds: 7 })];
 
 /* ---------- Chapter 1 boss: ข้อสอบท้ายหน่วย — แต่งใหม่ทั้งหมด (original items) ---------- */
 const P = (k, n) => ({ pic: [k, n] });
