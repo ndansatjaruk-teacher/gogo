@@ -5181,6 +5181,45 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .gtab.nbk-tab{margin-left:6px;color:#5A3D00;background:linear-gradient(135deg,#FFE08A,#F5B52E);box-shadow:0 3px 0 #D99A14,var(--rim)}
 .gtab.nbk-tab:active{transform:translateY(2px);box-shadow:0 1px 0 #D99A14}
 .nbk-host{position:fixed;inset:0;z-index:300;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg);touch-action:pan-x pan-y}
+
+/* v349 ป.1 ด่านพิเศษ ส่องหา นับให้ครบ (p1sk.js) */
+.sk1{display:flex;gap:14px;width:100%;height:100%;min-height:0;align-items:stretch}
+.sk1-pane{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.sk1-scene{width:100%;height:auto;max-height:100%;aspect-ratio:700/520;display:block;touch-action:manipulation}
+.sk1-scene *{pointer-events:none}
+.sk1-scene .sk1-it,.sk1-scene .sk1-it *{pointer-events:auto}
+.sk1-it{cursor:pointer} /* ของที่ซ่อนหลังพุ่ม/เมฆ แตะทับของบังได้เลย */
+.sk1-it.on{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #2BB673)}
+.sk1-it.peek{animation:sk1peek 1s ease-in-out infinite}
+@keyframes sk1peek{50%{filter:drop-shadow(0 0 6px #FFD84D) drop-shadow(0 0 10px #F28C28)}}
+.sk1-tag{pointer-events:none;animation:sk1tag .25s ease-out}
+@keyframes sk1tag{from{opacity:0;transform:translateY(6px)}}
+.sk1-win .sk1-it{animation:sk1hop .5s ease-in-out 2}
+@keyframes sk1hop{50%{transform:translateY(-6px)}}
+.sk1-tip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(234,247,239,.94);color:#1E9C70;font-weight:800;border-radius:99px;padding:5px 16px;font-size:16px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(30,156,112,.18);transition:opacity .4s}
+.sk1-tip.gone{opacity:0}
+.sk1-rows{flex:0 0 418px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.sk1-row{flex:1 1 0;max-height:104px;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #EDE8F7;border-radius:18px;padding:4px 10px;position:relative;min-height:0}
+.sk1-row.ok{background:#F1FBF5;border-color:#BFE8D2}
+.sk1-row.shown{background:#FFF6E6;border-color:#F2D49A}
+.sk1-ic{flex:0 0 44px;height:48px;display:grid;place-items:center}
+.sk1-ic svg{max-width:44px;max-height:48px}
+.sk1-q{flex:0 0 70px;display:flex;flex-direction:column;line-height:1.15}
+.sk1-q b{font-size:18px;color:#2B2550;white-space:nowrap}
+.sk1-q b.lg{font-size:15px}
+.sk1-q span{font-size:15px;color:#8E86B5;font-weight:700}
+.sk1-nums{display:grid;grid-template-columns:repeat(6,42px);gap:3px}
+.sk1-nums.two{grid-template-columns:repeat(6,40px)}
+.sk1-n{all:unset;box-sizing:border-box;width:42px;height:44px;border-radius:12px;background:#FFF6E6;box-shadow:0 3px 0 #EBD9B8;text-align:center;font-weight:800;font-size:21px;line-height:44px;color:#2B2550;cursor:pointer;font-family:var(--font-num)}
+.sk1-n:active{transform:translateY(2px);box-shadow:0 1px 0 #EBD9B8}
+.sk1-n.on{background:#2BB673;color:#fff;box-shadow:0 3px 0 #1C8A55}
+.sk1-n.bad{animation:sk1bad .45s}
+@keyframes sk1bad{20%,60%{transform:translateX(-4px);background:#FFD6DE}40%,80%{transform:translateX(4px);background:#FFD6DE}}
+.sk1-row.ok .sk1-n:not(.on){opacity:.35}
+.sk1-ck{position:absolute;top:5px;right:6px;width:20px;height:20px;border-radius:50%;border:2px dashed #DDD5EE;box-sizing:border-box}
+.sk1-row.ok .sk1-ck{border:0;background:#2BB673}
+.sk1-row.ok .sk1-ck::after{content:'✓';color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;height:100%;font-size:13px}
+@media (max-aspect-ratio: 1/1) { .sk1{flex-direction:column} .sk1-rows{flex:0 0 auto;align-self:center;width:min(100%,460px)} .sk1-row{flex:0 0 auto;height:84px} .sk1-pane{flex:1 1 0;min-height:0} }
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -45502,6 +45541,212 @@ LESSONS_M3C1.push({ id: 3119, boss: true, place: 'ถ้ำเยติอสม
   exam: EXAM_M3C1, pass: 16, bossName: 'เยติอสมการ', bossPal: 'lilac', emblem: '≥', bossKind: 'yeti',
   winLine: 'ชนะเยติอสมการแล้ว! อ่านเส้นจำนวนคล่อง และไม่ลืมกลับเครื่องหมายเมื่อคูณหารด้วยจำนวนลบ', loseLine: 'เยติอสมการยังเฝ้าถ้ำอยู่ ลองทวนเรื่องเส้นจำนวนและการกลับเครื่องหมายแล้วกลับมาใหม่' });
 
+/* =========================================================
+   v349 (ผู้ใช้ขอ): ด่านพิเศษ ป.1 บทที่ 1 หลังด่าน 1 — “ส่องหา นับให้ครบ”
+   ภาพฉากเดียว (ธีมเมืองตัวเลข) มีของหลายอย่าง บางชิ้นแอบอยู่ (หลังเมฆ ในหน้าต่าง หลังต้นไม้ ในพุ่ม หลังม้านั่ง ใต้น้ำ …)
+   เด็กแตะของในภาพเพื่อติดเลขนับ แล้วเลือกจำนวนของแต่ละอย่างเอง (0 ถึง max)
+   สุ่มใหม่ทุกครั้ง: ฉาก 3 แบบ (ถนนในเมือง / สวนสาธารณะ / ลานโรงเรียน) × ตำแหน่งเมฆ บ้าน ต้นไม้ พุ่ม บ่อน้ำ × ชนิดของ × จำนวน × จุดซ่อน
+   ไฟล์นี้อยู่ก่อน app/lessons.js (LESSONS_CH1 ใช้ SK1_LESSON)
+   ========================================================= */
+const SK1_INK = '#3A3366';
+const sk1C = (x, y, r, f, s = SK1_INK, w = 2.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const sk1R = (x, y, w, h, f, s = SK1_INK, r = 6, sw = 2.5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const sk1P = (pts, f, s = SK1_INK, w = 2.5) => `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const sk1E = (x, y, rx, ry, f, s = 'none', w = 0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+const sk1G = (x, y, k, inner) => `<g transform="translate(${x} ${y}) scale(${k})">${inner}</g>`;
+
+/* ---------- ของที่ให้นับ: วาดที่จุดล่างกลาง (0, 0) สูง H หน่วย · px = ขนาดจริงเมื่ออยู่ใกล้ ---------- */
+const SK1_IT = {
+  chick: { n: 'ลูกไก่', u: 'ตัว', H: 64, W: 60, px: 44, c: '#E09A12',
+    d: () => `<g transform="translate(0 -17)">` + sk1E(0, 14, 20, 5, 'rgba(0,0,0,.12)') + sk1C(0, -14, 24, '#FFD84D', '#C99A1E') + `<path d="M-4 -38 q4 -10 8 0" stroke="#C99A1E" stroke-width="2.5" fill="#FFD84D"/>` + sk1C(-8, -18, 3.4, '#2B2550', 'none', 0) + sk1C(8, -18, 3.4, '#2B2550', 'none', 0) + sk1P([[-6, -10], [6, -10], [0, -2]], '#F5A23C', '#C47A1E', 1.5) + sk1E(-15, -8, 5, 3, '#FFB3B3') + sk1E(15, -8, 5, 3, '#FFB3B3') + sk1P([[-8, 10], [-4, 10], [-6, 14]], '#F5A23C', 'none', 0) + sk1P([[4, 10], [8, 10], [6, 14]], '#F5A23C', 'none', 0) + '</g>' },
+  cat: { n: 'แมว', u: 'ตัว', H: 58, W: 66, px: 48, c: '#E5487A',
+    d: () => `<g transform="translate(0 -2)">` + `<path d="M14 -6 q22 -4 16 -26" stroke="${SK1_INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M14 -6 q22 -4 16 -26" stroke="#F6B65A" stroke-width="3.5" fill="none" stroke-linecap="round"/>` + sk1E(0, -14, 16, 16, '#F6B65A', SK1_INK, 2.5) + sk1P([[-15, -38], [-12, -56], [-3, -44]], '#F6B65A') + sk1P([[15, -38], [12, -56], [3, -44]], '#F6B65A') + sk1C(0, -38, 15, '#F6B65A') + sk1C(-5, -40, 2.6, '#2B2550', 'none', 0) + sk1C(5, -40, 2.6, '#2B2550', 'none', 0) + sk1P([[-2, -34], [2, -34], [0, -31]], '#F07A9A', 'none', 0) + `<path d="M-4 -31 l-12 -2 M-4 -29 l-12 2 M4 -31 l12 -2 M4 -29 l12 2" stroke="${SK1_INK}" stroke-width="1"/>` + '</g>' },
+  dog: { n: 'หมา', u: 'ตัว', H: 58, W: 66, px: 48, c: '#8A5A34',
+    d: () => `<path d="M18 -20 q16 -6 12 -22" stroke="${SK1_INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M18 -20 q16 -6 12 -22" stroke="#D9A066" stroke-width="3.5" fill="none" stroke-linecap="round"/>` + sk1R(-14, -10, 8, 10, '#D9A066', SK1_INK, 3, 2) + sk1R(8, -10, 8, 10, '#D9A066', SK1_INK, 3, 2) + sk1E(0, -18, 21, 14, '#D9A066', SK1_INK, 2.5) + sk1C(-6, -40, 16, '#E8B983') + sk1E(-20, -38, 6, 12, '#8A5A34', SK1_INK, 2) + sk1E(8, -38, 6, 12, '#8A5A34', SK1_INK, 2) + sk1C(-11, -43, 2.6, '#2B2550', 'none', 0) + sk1C(-1, -43, 2.6, '#2B2550', 'none', 0) + sk1E(-6, -34, 4.5, 3.5, '#2B2550') + `<path d="M-6 -31 q0 5 -5 5 M-6 -31 q0 5 5 5" stroke="${SK1_INK}" stroke-width="1.5" fill="none"/>` },
+  duck: { n: 'เป็ด', u: 'ตัว', H: 48, W: 64, px: 42, c: '#2F7BD0',
+    d: () => sk1E(0, -14, 23, 14, '#FFFFFF', SK1_INK, 2.5) + `<path d="M-16 -16 q10 -10 22 0" stroke="#C9C3DD" stroke-width="3" fill="none"/>` + sk1C(15, -34, 12, '#FFFFFF') + sk1P([[25, -36], [36, -32], [25, -29]], '#F5A23C', '#C47A1E', 1.5) + sk1C(18, -37, 2.4, '#2B2550', 'none', 0) + sk1P([[-23, -16], [-31, -24], [-27, -12]], '#FFFFFF') },
+  fish: { n: 'ปลา', u: 'ตัว', H: 26, W: 58, px: 26, c: '#E5487A',
+    d: () => sk1P([[-18, -13], [-30, -24], [-30, -2]], '#FF9F43') + sk1E(0, -13, 20, 12, '#FFB15C', SK1_INK, 2.5) + sk1C(10, -16, 2.6, '#2B2550', 'none', 0) + `<path d="M-2 -21 q4 8 0 16" stroke="#E07A1F" stroke-width="2" fill="none"/>` },
+  butterfly: { n: 'ผีเสื้อ', u: 'ตัว', H: 36, W: 48, px: 32, c: '#8E7CF0',
+    d: () => sk1E(-11, -24, 11, 10, '#C9B5FF', SK1_INK, 2) + sk1E(11, -24, 11, 10, '#C9B5FF', SK1_INK, 2) + sk1E(-8, -9, 8, 7, '#FFB3D1', SK1_INK, 2) + sk1E(8, -9, 8, 7, '#FFB3D1', SK1_INK, 2) + `<path d="M0 -32 L0 -3 M0 -31 q-5 -6 -8 -6 M0 -31 q5 -6 8 -6" stroke="${SK1_INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` },
+  balloon: { n: 'บอลลูน', u: 'ลูก', H: 106, W: 66, px: 78, c: '#E5487A',
+    d: (f = '#FF9CB5', g = '#FFD3DE') => `<g transform="translate(0 -69)">` + `<path d="M-30 0 C-30 -48 30 -48 30 0 C30 22 10 34 0 40 C-10 34 -30 22 -30 0Z" fill="${f}" stroke="${SK1_INK}" stroke-width="2.5"/>` + `<path d="M0 -36 C-12 -20 -12 20 0 40 C12 20 12 -20 0 -36Z" fill="${g}" stroke="${SK1_INK}" stroke-width="1.5"/>` + `<line x1="-8" y1="40" x2="-9" y2="54" stroke="${SK1_INK}" stroke-width="1.5"/><line x1="8" y1="40" x2="9" y2="54" stroke="${SK1_INK}" stroke-width="1.5"/>` + sk1R(-11, 54, 22, 15, '#C98F5A', SK1_INK, 3, 2) + '</g>' },
+  kite: { n: 'ว่าว', u: 'ตัว', H: 100, W: 64, px: 70, c: '#2F7BD0',
+    d: (f = '#7FB8F0') => sk1P([[0, -100], [28, -70], [0, -32], [-28, -70]], f) + `<path d="M0 -100 L0 -32 M-28 -70 L28 -70" stroke="${SK1_INK}" stroke-width="2"/>` + `<path d="M0 -32 q-10 10 0 18 q10 8 2 14" stroke="${SK1_INK}" stroke-width="2" fill="none"/>` + sk1P([[-7, -22], [0, -18], [-7, -14]], '#FF8FA3', SK1_INK, 1.5) + sk1P([[7, -12], [0, -8], [7, -4]], '#FFD45E', SK1_INK, 1.5) },
+  plane: { n: 'เครื่องบิน', u: 'ลำ', H: 66, W: 100, px: 46, c: '#2F7BD0',
+    d: () => `<g transform="translate(0 -33)">` + `<path d="M-40 0 Q-40 -10 -26 -10 L28 -10 Q42 -8 46 0 Q42 8 28 10 L-26 10 Q-40 10 -40 0Z" fill="#fff" stroke="${SK1_INK}" stroke-width="2.5"/>` + sk1P([[-4, -10], [10, -10], [-10, -32], [-18, -32]], '#8FC1F2') + sk1P([[-4, 10], [10, 10], [-10, 32], [-18, 32]], '#8FC1F2') + sk1P([[-36, -6], [-30, -6], [-40, -24], [-46, -24]], '#8FC1F2') + sk1C(20, -2, 3, '#BFE3FF', SK1_INK, 1.5) + sk1C(8, -2, 3, '#BFE3FF', SK1_INK, 1.5) + '</g>' },
+  car: { n: 'รถ', u: 'คัน', H: 48, W: 84, px: 40, c: '#1E9C70',
+    d: (f = '#7FB8F0') => `<g transform="translate(0 -11)">` + `<path d="M-36 0 L-36 -16 Q-34 -22 -26 -22 L-16 -22 L-8 -36 L16 -36 L26 -22 L32 -22 Q38 -20 38 -12 L38 0 Z" fill="${f}" stroke="${SK1_INK}" stroke-width="2.5" stroke-linejoin="round"/>` + sk1P([[-4, -32], [12, -32], [19, -22], [-10, -22]], '#DFF1FF', SK1_INK, 2) + sk1C(-20, 2, 9, '#4A4570') + sk1C(-20, 2, 3.5, '#DDD', 'none', 0) + sk1C(22, 2, 9, '#4A4570') + sk1C(22, 2, 3.5, '#DDD', 'none', 0) + sk1C(36, -12, 3, '#FFE9A8', 'none', 0) + '</g>' },
+  ball: { n: 'ลูกบอล', u: 'ลูก', H: 32, W: 36, px: 28, c: '#E5487A',
+    d: () => sk1C(0, -16, 15, '#FFFFFF') + `<path d="M0 -31 A15 15 0 0 1 13 -23 L0 -16 Z" fill="#FF6B8A"/><path d="M15 -16 A15 15 0 0 1 8 -3 L0 -16 Z" fill="#FFD45E"/><path d="M-6 -2 A15 15 0 0 1 -15 -14 L0 -16 Z" fill="#5AB1F0"/><path d="M-14 -22 A15 15 0 0 1 -6 -30 L0 -16 Z" fill="#7DD3A8"/>` + sk1C(0, -16, 15, 'none') }
+};
+const SK1_TINT = { car: ['#7FB8F0', '#FF8FA3', '#7DD3A8', '#FFC35C', '#B9A5F5'], balloon: [['#FF9CB5', '#FFD3DE'], ['#9FD4FF', '#D6EEFF'], ['#FFD45E', '#FFEAA6'], ['#B8A6FF', '#E4DCFF'], ['#8EE0B5', '#D2F5E2']], kite: ['#7FB8F0', '#FF8FA3', '#FFC35C', '#7DD3A8', '#B9A5F5'] };
+const sk1Draw = (k, i = 0) => { const T = SK1_TINT[k], t = T ? T[i % T.length] : null; return Array.isArray(t) ? SK1_IT[k].d(...t) : SK1_IT[k].d(t || undefined); };
+const sk1Icon = k => { const it = SK1_IT[k]; return `<svg viewBox="${-it.W / 2} ${-it.H - 4} ${it.W} ${it.H + 8}" aria-hidden="true">${sk1Draw(k)}</svg>`; };
+
+/* ---------- ของประกอบฉาก (ไม่ได้ให้นับ) ---------- */
+const sk1House = (x, y, k, wall, roof) => sk1G(x, y, k, sk1R(-44, -60, 88, 60, wall, SK1_INK, 4) + sk1P([[-54, -58], [0, -104], [54, -58]], roof) + sk1R(-12, -34, 24, 34, '#B98A5E', SK1_INK, 3, 2) + sk1R(-36, -48, 18, 16, '#BFE3FF', SK1_INK, 3, 2) + sk1R(18, -48, 18, 16, '#BFE3FF', SK1_INK, 3, 2));
+const sk1Win = (x, y, k, dx) => `<rect x="${x + (dx - 9) * k}" y="${y - 48 * k}" width="${18 * k}" height="${16 * k}" rx="3" fill="none" stroke="${SK1_INK}" stroke-width="2.3"/><line x1="${x + dx * k}" y1="${y - 48 * k}" x2="${x + dx * k}" y2="${y - 32 * k}" stroke="${SK1_INK}" stroke-width="1.5"/>`;
+const sk1Tree = (x, y, k = 1) => sk1G(x, y, k, sk1R(-7, -34, 14, 34, '#A9744A', SK1_INK, 3, 2) + sk1C(0, -62, 34, '#7CCB7A') + sk1C(-10, -72, 11, '#A6E09D', 'none', 0));
+const sk1Bush = (x, y, k = 1, f = '#8FD08A') => sk1G(x, y, k, sk1C(-24, -10, 20, f) + sk1C(24, -10, 20, f) + sk1C(0, -22, 24, f) + `<rect x="-40" y="-12" width="80" height="14" fill="${f}"/><path d="M-44 2 L44 2" stroke="${SK1_INK}" stroke-width="2.5"/>` + sk1C(-8, -28, 5, '#B8E6B2', 'none', 0) + sk1C(18, -16, 4, '#B8E6B2', 'none', 0));
+const sk1Cloud = (x, y, k = 1) => sk1G(x, y, k, sk1E(0, 0, 54, 22, '#fff') + sk1E(-20, -14, 30, 20, '#fff') + sk1E(16, -18, 26, 18, '#fff'));
+const sk1Sun = (x, y) => [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="${x + 34 * Math.cos(a * Math.PI / 180)}" y1="${y + 34 * Math.sin(a * Math.PI / 180)}" x2="${x + 46 * Math.cos(a * Math.PI / 180)}" y2="${y + 46 * Math.sin(a * Math.PI / 180)}" stroke="#F7B731" stroke-width="5" stroke-linecap="round"/>`).join('') + sk1C(x, y, 26, '#FFD84D', '#F2A71B', 3) + sk1C(x - 8, y - 4, 2.5, '#2B2550', 'none', 0) + sk1C(x + 8, y - 4, 2.5, '#2B2550', 'none', 0) + `<path d="M${x - 8} ${y + 6} q8 7 16 0" stroke="#2B2550" stroke-width="2" fill="none"/>`;
+const sk1Flower = (x, y, f) => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 14}" stroke="#5DAA5A" stroke-width="2.5"/>` + [0, 72, 144, 216, 288].map(a => sk1E(x + 5 * Math.cos(a * Math.PI / 180), y + 5 * Math.sin(a * Math.PI / 180), 4.5, 4.5, f)).join('') + sk1C(x, y, 3, '#FFE066', 'none', 0);
+const sk1Lamp = (x, y) => sk1R(x - 3, y - 92, 6, 92, '#8E86B5', SK1_INK, 2, 1.5) + `<path d="M${x} ${y - 92} q0 -14 16 -14" stroke="${SK1_INK}" stroke-width="4" fill="none"/>` + sk1R(x + 10, y - 110, 16, 12, '#FFE9A8', SK1_INK, 4, 2);
+const sk1Fence = (y, x0 = 0, x1 = 700) => { let f = `<rect x="${x0}" y="${y + 6}" width="${x1 - x0}" height="5" fill="#fff" stroke="#C9BFDF" stroke-width="1"/>`; for (let x = x0 + 8; x < x1; x += 22) f += sk1P([[x, y + 22], [x, y - 2], [x + 5, y - 8], [x + 10, y - 2], [x + 10, y + 22]], '#FFFFFF', '#C9BFDF', 1.5); return f; };
+const sk1Hills = () => `<path d="M0 262 Q120 214 250 244 Q380 274 500 230 Q610 196 700 236 L700 520 L0 520Z" fill="#E2F3D7"/><path d="M0 316 Q160 286 350 308 Q540 330 700 296 L700 520 L0 520Z" fill="#CBEAB9"/>`;
+const SK1_FL = ['#FF8FB1', '#B49CF5', '#FFB36B', '#7FB8F0'];
+
+/* ช่องวาง (slot): { x, y = จุดล่างกลาง, d = ระยะ (1 ใกล้ · น้อยกว่า 1 ไกล/เล็ก), t = ชนิดที่วางได้, w = ที่ซ่อน (ไม่มี = มองเห็นชัด) }
+   ของที่วางในช่องจะถูกวาด “ตรงตำแหน่งนั้นในลำดับการวาด” — สิ่งที่วาดต่อจากช่อง (เมฆ พุ่ม กรอบหน้าต่าง ต้นไม้ …) จึงบังของชิ้นนั้น */
+const SK1_SKY0 = ['balloon', 'kite', 'plane'], SK1_SKY1 = ['balloon', 'kite', 'plane', 'butterfly'];
+function sk1Sky(S) {
+  S.push(`<rect width="700" height="520" fill="url(#sk1sky)"/>`);
+  const cols = [70, 185, 300, 415, 530, 640], rows = [70, 162], sunL = Math.random() < .5, pts = [];
+  rows.forEach((y, r) => cols.forEach((x, c) => { if (r === 0 && c === (sunL ? 0 : 5)) return; pts.push({ x: x + rnd(-12, 12), y, r }); }));
+  S.push(sk1Sun(sunL ? 64 : 636, 56));
+  const cl = shuffle(pts.map((_, i) => i)).slice(0, 3);
+  pts.forEach((p, i) => { const t = p.r ? SK1_SKY1 : SK1_SKY0;
+    if (cl.includes(i)) { S.push({ x: p.x, y: p.y + 36, d: .85, t, w: 'หลังเมฆ' }); S.push(sk1Cloud(p.x + 30, p.y - 14, 1)); }
+    else S.push({ x: p.x, y: p.y + 36, d: p.r ? .85 : .7, t }); });
+}
+function sk1Ground(S, xs, y, bushes, t, flowers = true) {
+  const bz = shuffle(xs.map((_, i) => i)).slice(0, bushes);
+  xs.forEach((x, i) => { if (bz.includes(i)) { S.push({ x, y: y - 4, d: .9, t, w: 'ในพุ่มไม้' }); S.push(sk1Bush(x - 6, y + 14, .9)); } else S.push({ x, y, d: 1, t }); });
+  if (flowers) xs.slice(0, -1).forEach((x, i) => { const fx = (x + xs[i + 1]) / 2; if (Math.random() < .7) S.push(sk1Flower(fx - 8, y - 30, pick(SK1_FL)) + sk1Flower(fx + 10, y - 22, pick(SK1_FL))); if (Math.random() < .6) S.push({ x: fx, y: y - 24, d: .95, t: ['butterfly'] }); });
+}
+const SK1_TPL = {
+  street: { name: 'ถนนในเมือง', kinds: ['chick', 'cat', 'dog', 'car', 'balloon', 'kite', 'ball', 'butterfly', 'plane'], absent: ['duck', 'fish', 'plane'],
+    build(S) {
+      sk1Sky(S); S.push(sk1Hills());
+      const spots = [110, 255, 400, 545], tr = rnd(0, 3), walls = shuffle([['#FFD9E2', '#F0708F'], ['#D7EBFF', '#7A8CF0'], ['#FFF0C2', '#F2A03D'], ['#E2F6E6', '#3FAE7A']]);
+      S.push(sk1Tree(24, 324, .8) + sk1Tree(680, 326, .8));
+      spots.forEach((x, i) => { const y = 332;
+        if (i === tr) { S.push({ x: x + 12, y: y + 2, d: .7, t: ['chick', 'cat', 'dog'], w: 'หลังต้นไม้' }); S.push(sk1Tree(x, y + 4, 1.05)); return; }
+        const k = 1.05, [wl, rf] = walls[i]; S.push(sk1House(x, y, k, wl, rf));
+        [-27, 27].forEach(dx => { S.push({ x: x + dx * k, y: y - 33 * k, d: .46, t: ['chick', 'cat'], w: 'ในหน้าต่าง' }); S.push(sk1Win(x, y, k, dx)); });
+        S.push({ x: x + 24 * k, y: y - 82 * k, d: .62, t: ['cat', 'chick'] }); });
+      S.push(sk1Fence(338));
+      const fb = shuffle([70, 190, 330, 470, 610]).slice(0, 2);
+      fb.forEach(x => { S.push({ x, y: 368, d: .82, t: ['chick', 'cat', 'dog', 'ball', 'car'], w: 'หลังพุ่มไม้' }); S.push(sk1Bush(x, 374, 1)); });
+      S.push(`<rect x="0" y="378" width="700" height="86" fill="#DCD7EA"/><line x1="0" y1="421" x2="700" y2="421" stroke="#fff" stroke-width="5" stroke-dasharray="26 18"/>`);
+      S.push(sk1Lamp(pick([170, 200]), 380) + sk1Lamp(pick([500, 530]), 380));
+      [90, 260, 430, 600].forEach(x => S.push({ x, y: 420, d: 1, t: ['car'] })); [175, 345, 515].forEach(x => S.push({ x, y: 462, d: 1, t: ['car'] }));
+      S.push(`<rect x="0" y="462" width="700" height="58" fill="#BFE3A8"/>`);
+      sk1Ground(S, [55, 150, 245, 340, 435, 530, 625], 514, 2, ['chick', 'cat', 'dog', 'ball']);
+    } },
+  park: { name: 'สวนสาธารณะ', kinds: ['duck', 'fish', 'chick', 'cat', 'dog', 'ball', 'kite', 'butterfly', 'balloon'], absent: ['car', 'plane'],
+    build(S) {
+      sk1Sky(S); S.push(sk1Hills());
+      const pl = Math.random() < .5, px = pl ? 250 : 450, sp = shuffle(pl ? [530, 640] : [60, 175]);
+      /* ต้นไม้ใหญ่ 3 ต้น มีกิ่งให้แมว/ลูกไก่นั่ง และหลังลำต้นให้แอบ */
+      const tx = pl ? [60, 330, 470] : [240, 380, 640];
+      tx.forEach(x => { const y = 338, k = 1.2; S.push({ x: x + 14, y: y + 2, d: .66, t: ['chick', 'cat', 'dog'], w: 'หลังต้นไม้' }); S.push(sk1Tree(x, y, k));
+        S.push(`<path d="M${x + 4} ${y - 44 * k} q22 -4 ${40 * k} -14" stroke="#A9744A" stroke-width="7" stroke-linecap="round" fill="none"/>`); S.push({ x: x + 34 * k, y: y - 56 * k, d: .5, t: ['cat', 'chick'] }); });
+      /* สไลเดอร์ + ม้านั่ง */
+      const sx = sp[0], bx = sp[1];
+      S.push({ x: sx - 4, y: 420, d: .8, t: ['ball', 'dog', 'cat', 'chick'], w: 'ใต้สไลเดอร์' });
+      S.push(`<path d="M${sx - 40} 420 L${sx - 22} 346 L${sx + 6} 346 L${sx + 58} 420" stroke="${SK1_INK}" stroke-width="2.5" fill="none"/>` + sk1P([[sx + 2, 344], [sx + 12, 344], [sx + 66, 418], [sx + 52, 420]], '#FF8FA3') + sk1R(sx - 28, 338, 40, 10, '#FFC35C', SK1_INK, 3, 2) + [0, 1, 2, 3].map(i => `<line x1="${sx - 38 + i * 4.5}" y1="${412 - i * 18}" x2="${sx - 24 + i * 4.5}" y2="${412 - i * 18}" stroke="${SK1_INK}" stroke-width="2.5"/>`).join(''));
+      S.push({ x: sx - 8, y: 338, d: .6, t: ['chick', 'cat'] });
+      S.push({ x: bx, y: 442, d: .8, t: ['cat', 'dog', 'chick', 'ball'], w: 'หลังม้านั่ง' });
+      S.push(sk1R(bx - 50, 410, 100, 9, '#C98F5A', SK1_INK, 3, 2) + sk1R(bx - 50, 424, 100, 9, '#C98F5A', SK1_INK, 3, 2) + sk1R(bx - 54, 438, 108, 10, '#B07A48', SK1_INK, 3, 2) + sk1R(bx - 46, 446, 8, 20, '#8E86B5', SK1_INK, 2, 1.5) + sk1R(bx + 38, 446, 8, 20, '#8E86B5', SK1_INK, 2, 1.5));
+      /* บ่อน้ำ: เป็ดลอยน้ำ (เห็นชัด) · ปลาโผล่ครึ่งตัว (ครึ่งล่างจมน้ำ) */
+      S.push(sk1E(px, 428, 156, 54, '#C9C2B4') + sk1E(px, 428, 146, 46, '#9ED3F5') + sk1E(px - 60, 446, 18, 7, '#7CCB7A') + sk1E(px + 96, 416, 14, 6, '#7CCB7A'));
+      [[-92, 420], [-6, 452], [84, 432]].forEach(([dx, y]) => S.push({ x: px + dx, y, d: .9, t: ['duck'] }));
+      [[-40, 414], [42, 410], [100, 452]].forEach(([dx, y]) => { S.push({ x: px + dx, y: y + 6, d: 1, t: ['fish'], w: 'ในน้ำ' }); S.push(sk1E(px + dx, y + 2, 26, 7, '#9ED3F5') + `<path d="M${px + dx - 22} ${y - 2} q11 -6 22 0 q11 6 22 0" stroke="#fff" stroke-width="2" fill="none"/>`); });
+      sk1Ground(S, pl ? [430, 530, 630] : [60, 160, 260], 514, 1, ['chick', 'cat', 'dog', 'ball']);
+      (pl ? [40, 130] : [560, 650]).forEach(x => S.push({ x, y: 508, d: 1, t: ['chick', 'cat', 'dog', 'ball'] }));
+    } },
+  school: { name: 'ลานโรงเรียน', kinds: ['chick', 'cat', 'dog', 'ball', 'car', 'kite', 'balloon', 'butterfly', 'plane'], absent: ['duck', 'fish'],
+    build(S) {
+      sk1Sky(S); S.push(sk1Hills());
+      const bx = rnd(300, 380), bw = 300, by = 336;
+      S.push(sk1Tree(60, 340, 1.1)); S.push({ x: 72, y: 342, d: .66, t: ['chick', 'cat', 'dog'], w: 'หลังต้นไม้' }); S.push(sk1R(60 + 2 - 7 * 1.1, 340 - 34 * 1.1, 14 * 1.1, 34 * 1.1, '#A9744A', SK1_INK, 3, 2));
+      S.push(sk1Tree(660, 344, 1)); S.push({ x: 650, y: 346, d: .66, t: ['chick', 'cat', 'dog'], w: 'หลังต้นไม้' }); S.push(sk1R(660 - 7, 344 - 34, 14, 34, '#A9744A', SK1_INK, 3, 2));
+      S.push(sk1R(bx - bw / 2, by - 118, bw, 118, '#FFF3DD', SK1_INK, 4) + sk1P([[bx - bw / 2 - 12, by - 116], [bx, by - 160], [bx + bw / 2 + 12, by - 116]], '#E86A5C') + sk1R(bx - 22, by - 52, 44, 52, '#B98A5E', SK1_INK, 3, 2) + sk1R(bx - 46, by - 150, 92, 22, '#fff', SK1_INK, 8, 2) + `<text x="${bx}" y="${by - 134}" text-anchor="middle" font-size="14" font-weight="800" fill="#C47A1E">โรงเรียน</text>`);
+      [[-110, -98], [-55, -98], [55, -98], [110, -98], [-110, -52], [-55, -52], [55, -52], [110, -52]].forEach(([dx, dy]) => { const x = bx + dx, y = by + dy;
+        S.push(`<rect x="${x - 17}" y="${y - 14}" width="34" height="28" rx="3" fill="#BFE3FF" stroke="${SK1_INK}" stroke-width="2"/>`); S.push({ x, y: y + 13, d: .5, t: ['chick', 'cat'], w: 'ในหน้าต่าง' }); S.push(`<rect x="${x - 17}" y="${y - 14}" width="34" height="28" rx="3" fill="none" stroke="${SK1_INK}" stroke-width="2.3"/><line x1="${x}" y1="${y - 14}" x2="${x}" y2="${y + 14}" stroke="${SK1_INK}" stroke-width="1.5"/>`); });
+      S.push(`<rect x="0" y="${by}" width="700" height="${520 - by}" fill="#F3E6C8"/>`);
+      const fx = bx + bw / 2 + 40; S.push(`<line x1="${Math.min(fx, 600)}" y1="${by + 4}" x2="${Math.min(fx, 600)}" y2="${by - 170}" stroke="#8E86B5" stroke-width="5"/>` + sk1P([[Math.min(fx, 600) + 2, by - 168], [Math.min(fx, 600) + 50, by - 156], [Math.min(fx, 600) + 2, by - 144]], '#7FB8F0'));
+      shuffle([bx - 120, bx - 30, bx + 70]).slice(0, 2).forEach(x => { S.push({ x, y: by + 12, d: .8, t: ['chick', 'cat', 'dog', 'ball'], w: 'หลังพุ่มไม้' }); S.push(sk1Bush(x, by + 22, .85)); });
+      /* ลานจอดรถ (ซ้าย) · สนามฟุตบอล (ขวา) */
+      S.push(`<rect x="0" y="392" width="240" height="70" fill="#DCD7EA"/>` + [80, 160].map(x => `<line x1="${x}" y1="392" x2="${x}" y2="462" stroke="#fff" stroke-width="3"/>`).join(''));
+      [40, 120, 200].forEach(x => S.push({ x, y: 452, d: .95, t: ['car'] }));
+      S.push(`<rect x="270" y="388" width="420" height="120" rx="10" fill="#A9DE9A" stroke="#fff" stroke-width="3"/><line x1="480" y1="388" x2="480" y2="508" stroke="#fff" stroke-width="3"/><circle cx="480" cy="448" r="26" fill="none" stroke="#fff" stroke-width="3"/>` + sk1R(272, 426, 16, 44, 'none', '#fff', 2, 3) + sk1R(672, 426, 16, 44, 'none', '#fff', 2, 3));
+      [[320, 430], [400, 478], [540, 420], [600, 492], [660, 410], [450, 500]].forEach(([x, y]) => S.push({ x, y, d: 1, t: ['ball', 'dog', 'chick', 'cat'] }));
+      sk1Ground(S, [40, 120, 200], 512, 1, ['chick', 'cat', 'dog', 'ball'], false);
+      S.push(sk1Flower(240, 486, pick(SK1_FL)) + sk1Flower(256, 496, pick(SK1_FL))); S.push({ x: 248, y: 470, d: 1, t: ['butterfly'] });
+    } }
+};
+
+/* ---------- สร้างฉากสุ่ม: เลือกชนิด จำนวน และช่องวาง ---------- */
+function sk1Make(tplKey, max = 5) {
+  const T = SK1_TPL[tplKey], S = []; T.build(S);
+  const slots = S.filter(o => typeof o === 'object');
+  const ok = (s, k) => s.t.includes(k) && !s.k;
+  const usable = T.kinds.filter(k => slots.some(s => ok(s, k) && !s.w));
+  const zero = Math.random() < .6, nK = zero ? 4 : 5;
+  const SKY = ['balloon', 'kite', 'plane']; let kinds = []; shuffle(usable).forEach(k => { if (kinds.length < nK && !(SKY.includes(k) && kinds.filter(x => SKY.includes(x)).length >= 2)) kinds.push(k); }); /* ท้องฟ้าไม่เกิน 2 ชนิด ของบนพื้นจะได้เด่น */
+  kinds.sort((a, b) => slots.filter(s => s.t.includes(a)).length - slots.filter(s => s.t.includes(b)).length);
+  const counts = {}, used = new Set();
+  kinds.forEach(k => { let want = rnd(1, max); const vis = shuffle(slots.filter(s => ok(s, k) && !s.w)), hid = shuffle(slots.filter(s => ok(s, k) && s.w));
+    if (!vis.length) return; const take = [vis.shift()];
+    if (want >= 2 && hid.length) take.push(hid.shift());
+    const rest = shuffle([...vis, ...hid]); while (take.length < want && rest.length) take.push(rest.shift());
+    take.forEach((s, i) => { s.k = k; s.i = i; }); counts[k] = take.length; used.add(k); });
+  kinds = kinds.filter(k => counts[k]);
+  if (zero || kinds.length < 4) { const ab = shuffle(T.absent.filter(k => !used.has(k)))[0] || shuffle(Object.keys(SK1_IT).filter(k => !used.has(k)))[0]; counts[ab] = 0; kinds.push(ab); }
+  const items = [];
+  const svg = S.map(o => { if (typeof o === 'string') return o; if (!o.k) return ''; const it = SK1_IT[o.k], sc = it.px * o.d / it.H, n = items.length;
+    items.push({ k: o.k, x: o.x, y: o.y, top: o.y - it.H * sc, w: o.w || '' });
+    const hw = Math.max(it.W * sc, 40) / sc, hh = Math.max(it.H * sc, 40) / sc; /* พื้นที่แตะอย่างน้อย 40 หน่วย — ของเล็ก/ของที่แอบ แตะโดนง่าย */
+    return `<g class="sk1-it${o.w ? ' hid' : ''}" data-n="${n}" data-k="${o.k}">` + sk1G(o.x, o.y, +sc.toFixed(3), `<rect class="sk1-hit" x="${-hw / 2}" y="${-it.H / 2 - hh / 2}" width="${hw}" height="${hh}" fill="transparent"/>` + sk1Draw(o.k, o.i)) + '</g>'; }).join('');
+  return { tpl: tplKey, svg, items, counts, rows: shuffle(kinds) };
+}
+
+/* ---------- คำถาม: ภาพเดียว + แถวคำตอบของแต่ละอย่าง ---------- */
+Object.assign(Q, {
+  seekCount({ tpl, max = 5 } = {}) {
+    const sc = sk1Make(tpl || pick(Object.keys(SK1_TPL)), max), seed = Object.entries(sc.counts).map(([k, v]) => k + v).join(',');
+    const prompt = `ส่องหาให้ทั่ว${SK1_TPL[sc.tpl].name} แล้วนับว่ามีแต่ละอย่างกี่อัน`;
+    return { prompt, say: prompt + ' บางอย่างแอบซ่อนอยู่นะ', __sig: 'seekCount ' + sc.tpl + ' ' + seed + ' ' + Math.random().toString(36).slice(2, 7), __kind: 'seekCount', __seek: sc,
+      mount(b, ctx) {
+        const wrap = h('div', { class: 'sk1 ia' }), pane = h('div', { class: 'sk1-pane' }), list = h('div', { class: 'sk1-rows rvl' });
+        pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene" role="img" aria-label="ภาพ${SK1_TPL[sc.tpl].name}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="sk1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#sk1cl)">${sc.svg}<g class="sk1-tags"></g></g><rect width="700" height="520" rx="22" fill="none" stroke="#E5DFF2" stroke-width="3"/></svg>`;
+        const tip = h('div', { class: 'sk1-tip' }, 'แตะของในภาพ จะขึ้นเลขให้นับ'); pane.append(tip);
+        const svg = pane.querySelector('svg'), tagG = svg.querySelector('.sk1-tags'), tapped = {}, NS = 'http://www.w3.org/2000/svg';
+        const drawTags = () => { tagG.innerHTML = ''; Object.entries(tapped).forEach(([k, arr]) => arr.forEach((n, j) => { const it = sc.items[n], c = SK1_IT[k].c, y = Math.max(16, it.top - 4);
+          tagG.insertAdjacentHTML('beforeend', `<g class="sk1-tag"><circle cx="${it.x}" cy="${y}" r="14" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${it.x}" y="${y + 5.5}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${j + 1}</text></g>`); })); };
+        svg.addEventListener('click', e => { e.stopPropagation(); if (doneAll) return; const g = e.target.closest('.sk1-it'); if (!g) return; const n = +g.dataset.n, k = g.dataset.k, a = tapped[k] = tapped[k] || [];
+          tip.classList.add('gone'); const at = a.indexOf(n); if (at >= 0) a.splice(at, 1); else { a.push(n); sfx.pop && sfx.pop(a.length - 1); } g.classList.toggle('on', at < 0); drawTags(); });
+        let doneAll = false; const wrong = {}, left = new Set(sc.rows);
+        const rowEl = {};
+        sc.rows.forEach(k => { const it = SK1_IT[k], r = h('div', { class: 'sk1-row', 'data-k': k });
+          const ic = h('div', { class: 'sk1-ic' }); ic.innerHTML = sk1Icon(k);
+          const nums = h('div', { class: 'sk1-nums' + (max > 5 ? ' two' : '') });
+          for (let v = 0; v <= max; v++) nums.append(h('button', { class: 'sk1-n', 'data-v': v, 'aria-label': `${it.n} ${v} ${it.u}`, onclick: ev => { ev.stopPropagation(); answer(k, v, ev.currentTarget); } }, String(v)));
+          r.append(ic, h('div', { class: 'sk1-q' }, h('b', { class: it.n.length > 6 ? 'lg' : '' }, it.n), h('span', null, `กี่${it.u}?`)), nums, h('i', { class: 'sk1-ck' }));
+          list.append(r); rowEl[k] = r; });
+        const hintFor = k => { const it = SK1_IT[k], w = [...new Set(sc.items.filter(x => x.k === k && x.w).map(x => x.w))];
+          return w.length ? `${it.n}บาง${it.u}แอบอยู่${w.join(' ')} แตะทีละ${it.u}แล้วนับใหม่นะ` : `ลองมองหา${it.n}ให้ทั่วภาพ แตะทีละ${it.u} จะขึ้นเลขให้นับ`; };
+        function answer(k, v, btn) {
+          if (doneAll || !left.has(k)) return; const r = rowEl[k];
+          if (v === sc.counts[k]) { btn.classList.add('on'); r.classList.add('ok'); left.delete(k); sfx.pop && sfx.pop(3);
+            if (!left.size) { doneAll = true; svg.classList.add('sk1-win'); ctx.check(true); } else ctx.progress && ctx.progress(); return; }
+          wrong[k] = (wrong[k] || 0) + 1; btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad');
+          if (wrong[k] >= 2) svg.querySelectorAll(`.sk1-it.hid[data-k="${k}"]`).forEach(g => g.classList.add('peek'));
+          ctx.check(false, hintFor(k));
+        }
+        list.reveal = () => { doneAll = true; tip.classList.add('gone'); sc.rows.forEach(k => { const r = rowEl[k]; if (r.classList.contains('ok')) return; r.classList.add('ok', 'shown'); r.querySelector(`.sk1-n[data-v="${sc.counts[k]}"]`).classList.add('on'); });
+          sc.items.forEach((it, n) => { (tapped[it.k] = tapped[it.k] || []).includes(n) || tapped[it.k].push(n); }); svg.querySelectorAll('.sk1-it').forEach(g => g.classList.add('on')); svg.querySelectorAll('.sk1-it.hid').forEach(g => g.classList.add('peek')); drawTags(); };
+        wrap.append(pane, list); wrap.addEventListener('click', e => e.stopPropagation()); b.append(wrap);
+      } };
+  } });
+
+const SK1_LESSON = { id: 15, bonus: true, title: 'ด่านพิเศษ: ส่องหา นับให้ครบ', short: 'ส่องหานับของ', tone: 'orange', learned: true, noTeach: true, gameN: 3, gameMin: 3, /* 1 ภาพ = 4–5 คำถามย่อย รวม 15 คำตอบ */
+  goal: 'นับสิ่งต่าง ๆ ในภาพที่มีจำนวน 0 ถึง 5 ให้ครบ รวมทั้งชิ้นที่แอบซ่อนอยู่ (ภาพสุ่มใหม่ทุกครั้ง)', teach: [],
+  game: () => shuffle(Object.keys(SK1_TPL)).map(tpl => Q.seekCount({ tpl, max: 5 })) };
+
 'use strict';
 /* =========================================================
    Each lesson = { id, title, goal, video, icon, color,
@@ -45706,6 +45951,8 @@ const LESSONS_CH1 = [
     game: () => [Q.flash({ n: rnd(2, 5), ms: 1800 }), ...shuffle(range(3, 11)).slice(0, 8).map(n => Q.flashPick({ n })), Q.matchGroups({ nums: shuffle(range(2, 9)).slice(0, 3), flash: true }), Q.matchGroups({ nums: shuffle(range(2, 9)).slice(0, 3), flash: true })] /* v134: ≥ 8 ข้อ · v209: ป.1 ≥ 10 ข้อ */
   }
 ];
+LESSONS_CH1.splice(1, 0, SK1_LESSON); /* v349 (ผู้ใช้ขอ): ด่านพิเศษ “ส่องหา นับให้ครบ” หลังด่าน 1 — p1sk.js */
+LESSONS_CH1.filter(L => !L.bonus && !L.boss).forEach((L, k) => { L.no = k + 1; }); /* เลขด่านบนแผนที่ไม่นับด่านพิเศษ */
 
 /* ---------- Chapter 1 boss: ข้อสอบท้ายหน่วย — แต่งใหม่ทั้งหมด (original items) ---------- */
 const P = (k, n) => ({ pic: [k, n] });
@@ -59900,7 +60147,7 @@ function fitFigs(body) {
    unless the lesson's data pool is too small — then repeats are spread out, never back to back. */
 const GAME_N = 8, GAME_MIN = 8; // v108 (ผู้ใช้ขอ): อย่างน้อย 8 ข้อทุกด่าน
 /* v209 (ผู้ใช้ขอ): ป.1 อย่างน้อย 10 ข้อทุกเกม */
-const gameMin = L => { const g = (cityOf(L) || {}).grade; return g === 9 ? 8 : g === 1 || g >= 7 ? 10 : GAME_MIN; }; /* v232 ม.3: ด่านละ 8 ข้อ (ผู้ใช้ขอ) */ /* ป.1 (v209) และ ม.ต้น (v222) อย่างน้อย 10 ข้อ */
+const gameMin = L => { if (L.gameMin) return L.gameMin; /* v349: ด่านภาพส่องหา 1 ข้อ = 5 คำถามย่อย */ const g = (cityOf(L) || {}).grade; return g === 9 ? 8 : g === 1 || g >= 7 ? 10 : GAME_MIN; }; /* v232 ม.3: ด่านละ 8 ข้อ (ผู้ใช้ขอ) */ /* ป.1 (v209) และ ม.ต้น (v222) อย่างน้อย 10 ข้อ */
 /* text of a mounted question with a space between every text node — option buttons used to run together ("5 ซม.ลูกบาศก์ปริซึม…"),
    so the same question with shuffled options looked new and was asked again (ผู้ใช้เจอโจทย์ซ้ำ) */
 const qText = d => { const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), a = []; let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t) a.push(t); } return a.join(' '); };
