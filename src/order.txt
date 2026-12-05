@@ -130,6 +130,7 @@ grades/m2/m2h.js
 grades/m2/m2f.js
 grades/m3/m3i.js
 grades/p1/p1sk.js
+grades/p1/p1hd.js
 app/lessons.js
 app/seeboard.js
 app/learn.js

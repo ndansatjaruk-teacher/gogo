@@ -4,7 +4,7 @@
 
 ทุกชนิดคืนค่าเป็น object คำถาม `{ prompt, say, mount(bd, ctx) … }` ใช้ในฟังก์ชัน `game` ของด่าน · ก่อนสร้างชนิดใหม่ ให้หาในตารางนี้ก่อนว่ามีของเดิมใช้ได้ไหม
 
-467 types
+468 types
 
 | ชนิด | พารามิเตอร์ | ไฟล์ |
 |---|---|---|
@@ -40,7 +40,7 @@
 | `Q.c8Pick` | `{ fig, q, opts, right, hint, keep }` | [`grades/p6/p6o.js:138`](../src/grades/p6/p6o.js#L138) |
 | `Q.chartAsk` | `{ chart: c, ask, a = 0, b = 1, k = 3 }` | [`engine/questions.js:994`](../src/engine/questions.js#L994) |
 | `Q.cmp2` | `{ a, b: bb, blocks = false }` | [`engine/questions.js:1321`](../src/engine/questions.js#L1321) |
-| `Q.cmpDiff` | `{ a, b, unit = 'cm' }` | [`app/lessons.js:1812`](../src/app/lessons.js#L1812) |
+| `Q.cmpDiff` | `{ a, b, unit = 'cm' }` | [`app/lessons.js:1814`](../src/app/lessons.js#L1814) |
 | `Q.cnsQ` | `T, q` | [`grades/p5/p5q.js:571`](../src/grades/p5/p5q.js#L571) |
 | `Q.colW` | `{ nums, op, prompt, say, sig, plain, ...rest }` | [`engine/colw.js:91`](../src/engine/colw.js#L91) |
 | `Q.compare5` | `{ a, b: bb, ea, eb, eq = true }` | [`engine/questions.js:776`](../src/engine/questions.js#L776) |
@@ -150,6 +150,7 @@
 | `Q.hCommon` | `{ nums }` | [`grades/p6/p6h.js:365`](../src/grades/p6/p6h.js#L365) |
 | `Q.hFac` | `{ n }` | [`grades/p6/p6h.js:328`](../src/grades/p6/p6h.js#L328) |
 | `Q.hGcd` | `{ nums, how = 'cd' }` | [`grades/p6/p6h.js:355`](../src/grades/p6/p6h.js#L355) |
+| `Q.hideDigit` | `{ targets = [1, 2], theme } = {}` | [`grades/p1/p1hd.js:144`](../src/grades/p1/p1hd.js#L144) |
 | `Q.hKind` | `{ text, kind, why }` | [`grades/p6/p6h.js:383`](../src/grades/p6/p6h.js#L383) |
 | `Q.hLadder` | `{ nums, mode }` | [`grades/p6/p6h.js:322`](../src/grades/p6/p6h.js#L322) |
 | `Q.hLcm` | `{ nums, how = 'cm' }` | [`grades/p6/p6h.js:360`](../src/grades/p6/p6h.js#L360) |
@@ -188,7 +189,7 @@
 | `Q.lCls` | `{ k }` | [`grades/p5/p5g.js:187`](../src/grades/p5/p5g.js#L187) |
 | `Q.lenDiff` | `{ a, b, unit = 'cm', vis = 'none', word }` | [`engine/questions.js:1374`](../src/engine/questions.js#L1374) |
 | `Q.lenExtreme` | `{ items, ask, unit, vis = 'len', max }` | [`engine/questions.js:1356`](../src/engine/questions.js#L1356) |
-| `Q.lenGuess` | `{ e, name, cm, opts }` | [`app/lessons.js:1794`](../src/app/lessons.js#L1794) |
+| `Q.lenGuess` | `{ e, name, cm, opts }` | [`app/lessons.js:1796`](../src/app/lessons.js#L1796) |
 | `Q.lFig` | `{ q, figs, right, hint }` | [`grades/p5/p5g.js:210`](../src/grades/p5/p5g.js#L210) |
 | `Q.lFind` | `{ k, v, j }` | [`grades/p5/p5g.js:193`](../src/grades/p5/p5g.js#L193) |
 | `Q.lineAsk` | `{ names, ask, of, of2 }` | [`engine/questions.js:1115`](../src/engine/questions.js#L1115) |
@@ -247,7 +248,7 @@
 | `Q.miRead` | `{ n, lo = -10, hi = 10 }` | [`grades/m1/m1i.js:342`](../src/grades/m1/m1i.js#L342) |
 | `Q.miSignQ` | `{ expr }` | [`grades/m1/m1i.js:436`](../src/grades/m1/m1i.js#L436) |
 | `Q.miStory` | `{ text, expr, wrong, unit, hint }` | [`grades/m1/m1i.js:383`](../src/grades/m1/m1i.js#L383) |
-| `Q.mJudge` | `{ e, name, cm, ori }` | [`app/lessons.js:1807`](../src/app/lessons.js#L1807) |
+| `Q.mJudge` | `{ e, name, cm, ori }` | [`app/lessons.js:1809`](../src/app/lessons.js#L1809) |
 | `Q.mnCount` | `{ list }` | [`grades/p3/p3m.js:66`](../src/grades/p3/p3m.js#L66) |
 | `Q.mnExch` | `{ text, a, unit, fig }` | [`grades/p3/p3m.js:85`](../src/grades/p3/p3m.js#L85) |
 | `Q.mnFromDot` | `{ s, e }` | [`grades/p3/p3m.js:82`](../src/grades/p3/p3m.js#L82) |
@@ -268,7 +269,7 @@
 | `Q.mtSwap` | `{ a, b }` | [`grades/p2/p2x.js:210`](../src/grades/p2/p2x.js#L210) |
 | `Q.mtTens` | `{ a, t }` | [`grades/p2/p2x.js:263`](../src/grades/p2/p2x.js#L263) |
 | `Q.mtUnk` | `{ a, b, pos }` | [`grades/p2/p2x.js:277`](../src/grades/p2/p2x.js#L277) |
-| `Q.mUnit` | `{ e, name, cm, ori, m }` | [`app/lessons.js:1809`](../src/app/lessons.js#L1809) |
+| `Q.mUnit` | `{ e, name, cm, ori, m }` | [`app/lessons.js:1811`](../src/app/lessons.js#L1811) |
 | `Q.numToWord` | `{ n, from = 'digit' }` | [`engine/questions.js:607`](../src/engine/questions.js#L607) |
 | `Q.objSolid` | `{ obj, kind, name }` | [`engine/questions.js:1216`](../src/engine/questions.js#L1216) |
 | `Q.p2build` | `{ cm }` | [`grades/p2/p2l.js:308`](../src/grades/p2/p2l.js#L308) |
@@ -346,7 +347,7 @@
 | `Q.rpNum` | `{ story, q, fig, a, unit, hint, sig, base, cap, diff }` | [`grades/m1/m1r.js:78`](../src/grades/m1/m1r.js#L78) |
 | `Q.rpOpt` | `{ story, q, fig, opts, right, hint, sig, base, cap, diff }` | [`grades/m1/m1r.js:75`](../src/grades/m1/m1r.js#L75) |
 | `Q.rpRat` | `{ story, q, fig, a, mode, pre, hint, sig, base, cap, diff }` | [`grades/m1/m1r.js:80`](../src/grades/m1/m1r.js#L80) |
-| `Q.rulDraw` | `{ len, k = 'straw', col = 'mint', name = 'หลอด', max = 12 }` | [`app/lessons.js:1784`](../src/app/lessons.js#L1784) |
+| `Q.rulDraw` | `{ len, k = 'straw', col = 'mint', name = 'หลอด', max = 12 }` | [`app/lessons.js:1786`](../src/app/lessons.js#L1786) |
 | `Q.rulerSet` | `{ len, col = 'mint', kind = 'straw', max = 10 }` | [`engine/questions.js:1381`](../src/engine/questions.js#L1381) |
 | `Q.s2build` | `{ text, nums, res }` | [`grades/p2/p2m.js:47`](../src/grades/p2/p2m.js#L47) |
 | `Q.s2Num` | `{ q, fig, tiles, a, unit, hint, sig, base, diff }` | [`grades/m2/m2s.js:210`](../src/grades/m2/m2s.js#L210) |
@@ -415,8 +416,8 @@
 | `Q.tapKind` | `{ items, kind, mode = 'solid' }` | [`engine/questions.js:1193`](../src/engine/questions.js#L1193) |
 | `Q.tCan` | `{ text, can, why }` | [`grades/p5/p5r.js:146`](../src/grades/p5/p5r.js#L146) |
 | `Q.tCheaper` | `{ item, unit, A, B, nA = 'ร้านขายดี', nB = 'ร้านสะดวกซื้อ' }` | [`grades/p5/p5r.js:153`](../src/grades/p5/p5r.js#L153) |
-| `Q.teamRank` | `{ teams, ask, k, who }` | [`app/lessons.js:1210`](../src/app/lessons.js#L1210) |
-| `Q.teamSum` | `{ teams, i }` | [`app/lessons.js:1208`](../src/app/lessons.js#L1208) |
+| `Q.teamRank` | `{ teams, ask, k, who }` | [`app/lessons.js:1212`](../src/app/lessons.js#L1212) |
+| `Q.teamSum` | `{ teams, i }` | [`app/lessons.js:1210`](../src/app/lessons.js#L1210) |
 | `Q.tenEq` | `{ a, b }` | [`engine/questions.js:914`](../src/engine/questions.js#L914) |
 | `Q.tenSplit` | `{ a, b }` | [`engine/questions.js:904`](../src/engine/questions.js#L904) |
 | `Q.tensRead` | `{ n, ask = 'digit' }` | [`engine/questions.js:1291`](../src/engine/questions.js#L1291) |
@@ -443,7 +444,7 @@
 | `Q.tTable` | `{ k1, u1, k2, u2, a, b, c }` | [`grades/p5/p5r.js:129`](../src/grades/p5/p5r.js#L129) |
 | `Q.unitCount` | `{ item, unit, vis = 'len', max }` | [`engine/questions.js:1369`](../src/engine/questions.js#L1369) |
 | `Q.unitPick` | `{ name, e, m }` | [`engine/questions.js:1399`](../src/engine/questions.js#L1399) |
-| `Q.unk1` | `s` | [`app/lessons.js:2084`](../src/app/lessons.js#L2084) |
+| `Q.unk1` | `s` | [`app/lessons.js:2086`](../src/app/lessons.js#L2086) |
 | `Q.unknown20` | `{ t }` | [`engine/questions.js:960`](../src/engine/questions.js#L960) |
 | `Q.v3Conv` | `{ from, to }` | [`grades/p3/p3v.js:93`](../src/grades/p3/p3v.js#L93) |
 | `Q.v3Read` | `{ cap, ml, col = 'water', name, kind = 'jug' }` | [`grades/p3/p3v.js:78`](../src/grades/p3/p3v.js#L78) |

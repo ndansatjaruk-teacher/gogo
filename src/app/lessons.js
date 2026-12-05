@@ -205,6 +205,8 @@ const LESSONS_CH1 = [
 /* v349b (ผู้ใช้ขอ): แบบฝึกหัดเสริมท้ายเกมของแต่ละด่าน (ภาพสุ่มใหม่ทุกครั้ง เพื่อนช่วยไม่ได้) — p1sk.js · ด่านต่อ ๆ ไปจะมีแบบนี้ทุกด่าน */
 LESSONS_CH1.find(L => L.id === 1).extra = () => [Q.seekCount({ max: 5 })];
 LESSONS_CH1.find(L => L.id === 2).extra = () => [Q.balloonCount({ min: 6, max: 10, colors: 3 })];
+/* v350 (ผู้ใช้ขอ): ด่าน 3–5 ตามหาเลขซ่อนในภาพ (p1hd.js) — 1 และ 2 · 3 และ 4 · 5 และ 0 */
+[[3, [1, 2]], [4, [3, 4]], [5, [5, 0]]].forEach(([id, targets]) => { LESSONS_CH1.find(L => L.id === id).extra = () => [Q.hideDigit({ targets })]; });
 
 /* ---------- Chapter 1 boss: ข้อสอบท้ายหน่วย — แต่งใหม่ทั้งหมด (original items) ---------- */
 const P = (k, n) => ({ pic: [k, n] });

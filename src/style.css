@@ -5215,3 +5215,25 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .sk1-row.ok .sk1-ck{border:0;background:#2BB673}
 .sk1-row.ok .sk1-ck::after{content:'✓';color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;height:100%;font-size:13px}
 @media (max-aspect-ratio: 1/1) { .sk1{flex-direction:column} .sk1-rows{flex:0 0 auto;align-self:center;width:min(100%,460px)} .sk1-row{flex:0 0 auto;height:84px} .sk1-pane{flex:1 1 0;min-height:0} }
+
+/* v350 ป.1 ตามหาเลขซ่อนในภาพ (p1hd.js) — ใช้โครง .sk1 ร่วมกับภาพนับของ */
+.hd1-scene *{pointer-events:none}
+.hd1-scene .hd1-d,.hd1-scene .hd1-d *{pointer-events:auto}
+.hd1-d{cursor:pointer}
+.hd1-ok,.hd1-no{animation:sk1tag .25s ease-out}
+.hd1-zoom{animation:sk1peek 1s ease-in-out infinite}
+.hd1-side{flex:0 0 250px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.hd1-row{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #EDE8F7;border-radius:18px;padding:8px 12px}
+.hd1-big{width:62px;height:62px;border-radius:16px;background:#ECE7FF;color:#6A55D6;display:grid;place-items:center;font-size:42px;font-family:var(--font-num)}
+.hd1-row span{font-size:17px;font-weight:800;color:#2B2550}
+.hd1-dots{display:flex;gap:6px;margin-top:6px}
+.hd1-dots i{width:18px;height:18px;border-radius:50%;border:2.5px dashed #CFC7E6;box-sizing:border-box}
+.hd1-dots i.on{background:#2BB673;border:0}
+.hd1-warn{background:#FFF1F4;border-radius:14px;padding:8px 12px;font-size:16px;color:#7A2A44;font-weight:700;line-height:1.35}
+.hd1-warn b{color:#E5487A}
+.hd1-hearts{font-size:32px;letter-spacing:6px;text-align:center;color:#E0D9EE}
+.hd1-hearts i{font-style:normal}.hd1-hearts i.h{color:#F25C6B}
+.hd1-mag{all:unset;box-sizing:border-box;cursor:pointer;background:#ECE7FF;color:#6A55D6;border-radius:16px;padding:10px;font-weight:800;font-size:18px;text-align:center;min-height:56px}
+.hd1-mag small{display:block;font-size:14px;color:#8E86B5;font-weight:700}
+.hd1-mag:disabled{opacity:.45;cursor:default}
+@media (max-aspect-ratio: 1/1) { .hd1-side{flex:0 0 auto;flex-direction:row;flex-wrap:wrap;justify-content:center;width:100%} .hd1-row{flex:1 1 40%} }
