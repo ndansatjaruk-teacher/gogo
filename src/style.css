@@ -5299,3 +5299,15 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .pw1-o:active{transform:translateY(3px)}
 .pw1-o.on{background:#2BB673!important;color:#fff;box-shadow:0 4px 0 #1C8A55!important}
 .pw1-o.bad{animation:sk1bad .45s}
+
+/* v354 ป.1 บทที่ 2 การบวก (p1ax.js) */
+.ad1-scene .ad1-tap{cursor:pointer}
+.ad1-wiggle{animation:ad1wig 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ad1wig{50%{transform:translateX(-6px)}}
+.ad1-new{animation:sk1tag .3s ease-out}
+.ad1-no{animation:sk1bad .45s}
+.ad1-tag{pointer-events:none;animation:sk1tag .25s ease-out}
+.ad1-train,.ad1-rocket{transition:transform 1.3s ease-in}
+.ad1-done .ad1-train{transform:translateX(640px)}
+.ad1-done .ad1-rocket{transform:translateY(-420px)}
+.pw1-o.ad1-sent{width:auto;min-width:150px;padding:0 16px;font-size:26px}

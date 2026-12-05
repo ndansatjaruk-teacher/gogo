@@ -378,6 +378,8 @@ const LESSONS_CH2 = [
     game: () => shuffle(WORD_PROBLEMS).slice(0, 12).map(p => Q.story(p))
   }
 ];
+/* v354 (ผู้ใช้ขอ): ป.1 บทที่ 2 การบวก แบบฝึกหัดเสริมท้ายเกม (p1ax.js) */
+[[21, ['bakery', 'train']], [22, ['chest', 'tower']], [23, ['rocket']], [24, ['towerMiss']], [25, ['towerSwap'], 3], [26, ['fish', 'monkey'], 4, 'sent'], [27, ['fish', 'monkey'], 4, 'story']].forEach(([id, kinds, rounds = 4, mode]) => { LESSONS_CH2.find(L => L.id === id).extra = () => [Q.addPlay({ kinds, rounds, mode })]; });
 /* ---------- Chapter 2 boss: ข้อสอบท้ายหน่วย — แต่งใหม่ทั้งหมด (original items) ---------- */
 const EXAM_CH2 = xrot([
   { q: 'ข้อใด<b>ไม่ถูกต้อง</b>', opts: ['1 + 5 = 6', '3 + 4 = 8', '2 + 6 = 8'], a: 1 },
