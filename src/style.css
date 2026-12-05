@@ -5286,3 +5286,16 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .bp1-b.right{filter:drop-shadow(0 0 8px #2BB673)}.bp1-b.dim{opacity:.35}
 .bp1-burst>g{animation:bp1st .65s ease-out forwards}
 @keyframes bp1st{to{transform:translate(var(--tx),var(--ty)) scale(.3);opacity:0}}
+
+/* v353 ป.1 ส่วนย่อย ส่วนรวม (p1pw.js) */
+.pw1-ask{font-size:22px;font-weight:700;color:#2B2550;background:#fff;border:2px solid #EDE8F7;border-radius:18px;padding:8px 18px;max-width:900px;text-align:center}
+.pw1-ask b{color:#fff;background:#8E7CF0;border-radius:99px;padding:2px 12px;margin-right:6px;font-size:18px}
+.pw1-scene{flex:1;min-height:0;width:100%;max-width:720px}
+.pw1-scene.pop{animation:sk1hop .5s ease-in-out}
+.pw1-opts{display:flex;gap:14px;justify-content:center}
+.pw1-o{all:unset;box-sizing:border-box;cursor:pointer;width:76px;height:64px;border-radius:16px;background:#FFF6E6;box-shadow:0 4px 0 #EBD9B8;text-align:center;font-weight:800;font-size:32px;line-height:64px;color:#2B2550;font-family:var(--font-num)}
+.pw1-o.fruit{border-radius:50%;width:68px;height:68px;line-height:68px;color:#fff;background:#F25C6B;box-shadow:0 4px 0 #C83246}
+.pw1-o.fruit:nth-child(2){background:#FFB347;box-shadow:0 4px 0 #D98A1E}.pw1-o.fruit:nth-child(3){background:#4CC48A;box-shadow:0 4px 0 #1E9C70}.pw1-o.fruit:nth-child(4){background:#A77BF3;box-shadow:0 4px 0 #7652C9}
+.pw1-o:active{transform:translateY(3px)}
+.pw1-o.on{background:#2BB673!important;color:#fff;box-shadow:0 4px 0 #1C8A55!important}
+.pw1-o.bad{animation:sk1bad .45s}

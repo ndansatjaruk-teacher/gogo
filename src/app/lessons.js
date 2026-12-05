@@ -213,6 +213,9 @@ LESSONS_CH1.find(L => L.id === 7).extra = () => [Q.cloudWrite({ nums: [8, 9, 10]
 /* v352 (ผู้ใช้ขอ): ด่าน 8 ภารกิจล่าสมบัติ · ด่าน 9 นักล่าบอลลูนตัวเลข (p1cm.js) */
 LESSONS_CH1.find(L => L.id === 8).extra = () => [Q.treasureChest({ rounds: 4 })];
 LESSONS_CH1.find(L => L.id === 9).extra = () => [Q.balloonPop({ rounds: 3 })];
+/* v353 (ผู้ใช้ขอ): ด่าน 11–12 ส่วนย่อย ส่วนรวม ผสมเกม (p1pw.js) — ไม่มีการบวก */
+LESSONS_CH1.find(L => L.id === 11).extra = () => [Q.partWholePlay({ lo: 0, hi: 5, kinds: ['house', 'fist', 'tree'], rounds: 4 })];
+LESSONS_CH1.find(L => L.id === 12).extra = () => [Q.partWholePlay({ lo: 6, hi: 10, kinds: ['bus', 'cookie', 'tree'], rounds: 4 })];
 
 /* ---------- Chapter 1 boss: ข้อสอบท้ายหน่วย — แต่งใหม่ทั้งหมด (original items) ---------- */
 const P = (k, n) => ({ pic: [k, n] });
