@@ -1,9 +1,9 @@
 /* =========================================================
-   v349 (ผู้ใช้ขอ): ด่านพิเศษ ป.1 บทที่ 1 หลังด่าน 1 — “ส่องหา นับให้ครบ”
+   v349 (ผู้ใช้ขอ): แบบฝึกหัดเสริมท้ายเกมของแต่ละด่าน (L.extra) — ป.1 บทที่ 1 ด่าน 1 “ส่องหา นับให้ครบ” · ด่าน 2 “บอลลูนหลากสี” (นับ 6–10, บอลลูนลอยไปมา)
    ภาพฉากเดียว (ธีมเมืองตัวเลข) มีของหลายอย่าง บางชิ้นแอบอยู่ (หลังเมฆ ในหน้าต่าง หลังต้นไม้ ในพุ่ม หลังม้านั่ง ใต้น้ำ …)
    เด็กแตะของในภาพเพื่อติดเลขนับ แล้วเลือกจำนวนของแต่ละอย่างเอง (0 ถึง max)
    สุ่มใหม่ทุกครั้ง: ฉาก 3 แบบ (ถนนในเมือง / สวนสาธารณะ / ลานโรงเรียน) × ตำแหน่งเมฆ บ้าน ต้นไม้ พุ่ม บ่อน้ำ × ชนิดของ × จำนวน × จุดซ่อน
-   ไฟล์นี้อยู่ก่อน app/lessons.js (LESSONS_CH1 ใช้ SK1_LESSON)
+   ไฟล์นี้อยู่ก่อน app/lessons.js (lessons.js ตั้ง L.extra ของด่าน 1 และ 2)
    ========================================================= */
 const SK1_INK = '#3A3366';
 const sk1C = (x, y, r, f, s = SK1_INK, w = 2.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
@@ -161,45 +161,73 @@ function sk1Make(tplKey, max = 5) {
   return { tpl: tplKey, svg, items, counts, rows: shuffle(kinds) };
 }
 
-/* ---------- คำถาม: ภาพเดียว + แถวคำตอบของแต่ละอย่าง ---------- */
+/* ---------- บอลลูนหลากสี (ป.1 บทที่ 1 ด่าน 2 นับ 6–10): ฉากเมือง บอลลูนลอยไปมาเล็กน้อย นับบอลลูนแต่ละสี ---------- */
+const SK1_BCOL = [['แดง', '#F25C6B', '#FFC2C9', '#C83246'], ['เหลือง', '#FFD23F', '#FFF0B3', '#C99A00'], ['ฟ้า', '#5AAEF2', '#CFE8FF', '#2F7BD0'], ['เขียว', '#4CC48A', '#C8F0DC', '#1E9C70'], ['ม่วง', '#A77BF3', '#E4D8FF', '#7652C9']];
+const sk1City = () => { let s = ''; const cols = ['#FFE0E6', '#DCEBFF', '#FFF1C9', '#E3F5E5', '#ECE4FF'], ws = [];
+  for (let x = -10; x < 700;) { const w = rnd(70, 110), hh = rnd(70, 140); ws.push([x, w, hh]); x += w + rnd(4, 10); }
+  ws.forEach(([x, w, hh], i) => { const y = 520 - hh; s += sk1R(x, y, w, hh + 8, cols[i % 5], SK1_INK, 5, 2.5); for (let r = y + 14; r < 500; r += 26) for (let c = x + 12; c < x + w - 18; c += 24) s += `<rect x="${c}" y="${r}" width="12" height="14" rx="2" fill="#BFE3FF" stroke="${SK1_INK}" stroke-width="1.5"/>`; });
+  return s; };
+function sk1BalloonScene(min = 6, max = 10, nCol = 3) {
+  const cols = shuffle(SK1_BCOL).slice(0, nCol), vals = shuffle(range(min, max)).slice(0, nCol), counts = {}, info = {};
+  const pts = [], total = vals.reduce((a, b) => a + b, 0);
+  for (let t = 0; t < 6000 && pts.length < total; t++) { const x = 40 + Math.random() * 620, y = 96 + Math.random() * 300; if (pts.every(([a, b]) => Math.hypot(a - x, (b - y) * 1.1) > 58)) pts.push([x, y]); }
+  const kinds = []; cols.forEach((c, i) => { const k = 'b' + c[0]; counts[k] = vals[i]; info[k] = { n: 'สี' + c[0], u: 'ลูก', c: c[3], icon: `<svg viewBox="-34 -108 68 112" aria-hidden="true">${SK1_IT.balloon.d(c[1], c[2])}</svg>` }; for (let j = 0; j < vals[i]; j++) kinds.push([k, c]); });
+  shuffle(kinds); const items = [];
+  let svg = `<rect width="700" height="520" fill="url(#sk1sky)"/>` + sk1Sun(Math.random() < .5 ? 60 : 640, 50) + [0, 1, 2].map(() => sk1Cloud(rnd(60, 640), rnd(60, 320), .9)).join('') + sk1City();
+  kinds.forEach(([k, c], n) => { if (!pts[n]) return; const [x, y] = pts[n], sc = 62 / 106, dx = rnd(-9, 9) || 5, dy = rnd(-10, 10) || -6, du = (2.4 + Math.random() * 2.4).toFixed(2), de = (-Math.random() * 4).toFixed(2);
+    items.push({ k, x, y, top: y - 62, w: '' });
+    svg += `<g class="sk1-it sk1-fl" data-n="${n}" data-k="${k}" style="--dx:${dx}px;--dy:${dy}px;animation-duration:${du}s;animation-delay:${de}s">` + sk1G(x.toFixed(1), y.toFixed(1), sc.toFixed(3), `<rect x="-40" y="-100" width="80" height="104" fill="transparent"/>` + SK1_IT.balloon.d(c[1], c[2])) + '</g>'; });
+  Object.keys(counts).forEach(k => { counts[k] = items.filter(i => i.k === k).length; });
+  return { tpl: 'balloon', name: 'ท้องฟ้าเมืองตัวเลข', svg, items, counts, rows: Object.keys(counts), info, ride: true };
+}
+
+/* ---------- ส่วนเล่นร่วม: ภาพ (แตะติดเลข) + แถวคำตอบ 0..max ---------- */
+function sk1Mount(b, ctx, sc, max, lo = 0) { /* ปุ่มคำตอบ lo..max (บอลลูน 6–10 ตอบได้แค่ 6–10) */
+  const wrap = h('div', { class: 'sk1 ia' }), pane = h('div', { class: 'sk1-pane' }), list = h('div', { class: 'sk1-rows rvl' });
+  pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene" role="img" aria-label="ภาพ${sc.name}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="sk1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#sk1cl)">${sc.svg}<g class="sk1-tags"></g></g><rect width="700" height="520" rx="22" fill="none" stroke="#E5DFF2" stroke-width="3"/></svg>`;
+  const tip = h('div', { class: 'sk1-tip' }, 'แตะของในภาพ จะขึ้นเลขให้นับ'); pane.append(tip);
+  const svg = pane.querySelector('svg'), tapped = {}, info = k => sc.info[k];
+  const tagL = svg.querySelector('.sk1-tags'); /* ฉากนิ่ง: ป้ายเลขอยู่ชั้นบนสุด (ไม่ถูกพุ่ม/เมฆบัง) · บอลลูนลอย: ป้ายอยู่ในบอลลูน ลอยไปด้วยกัน */
+  const drawTags = () => { svg.querySelectorAll('.sk1-tag').forEach(t => t.remove()); Object.entries(tapped).forEach(([k, arr]) => arr.forEach((n, j) => { const it = sc.items[n], y = Math.max(16, it.top - 4), g = sc.ride ? svg.querySelector(`.sk1-it[data-n="${n}"]`) : tagL;
+    g && g.insertAdjacentHTML('beforeend', `<g class="sk1-tag"><circle cx="${it.x}" cy="${y}" r="14" fill="${info(k).c}" stroke="#fff" stroke-width="3"/><text x="${it.x}" y="${y + 5.5}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${j + 1}</text></g>`); })); };
+  let doneAll = false; const wrong = {}, left = new Set(sc.rows), rowEl = {};
+  svg.addEventListener('click', e => { e.stopPropagation(); if (doneAll) return; const g = e.target.closest('.sk1-it'); if (!g) return; const n = +g.dataset.n, k = g.dataset.k, a = tapped[k] = tapped[k] || [];
+    tip.classList.add('gone'); const at = a.indexOf(n); if (at >= 0) a.splice(at, 1); else { a.push(n); sfx.pop && sfx.pop(Math.min(a.length - 1, 9)); } g.classList.toggle('on', at < 0); if (sc.ride && at < 0) g.parentNode.append(g); /* บอลลูนที่แตะขึ้นมาอยู่หน้าสุด ป้ายเลขไม่ถูกบัง */ drawTags(); });
+  sc.rows.forEach(k => { const it = info(k), r = h('div', { class: 'sk1-row', 'data-k': k });
+    const ic = h('div', { class: 'sk1-ic' }); ic.innerHTML = it.icon;
+    const nums = h('div', { class: 'sk1-nums' + (max - lo > 5 ? ' two' : '') });
+    for (let v = lo; v <= max; v++) nums.append(h('button', { class: 'sk1-n', 'data-v': v, 'aria-label': `${it.n} ${v} ${it.u}`, onclick: ev => { ev.stopPropagation(); answer(k, v, ev.currentTarget); } }, String(v)));
+    r.append(ic, h('div', { class: 'sk1-q' }, h('b', { class: it.n.length > 6 ? 'lg' : '' }, it.n), h('span', null, `กี่${it.u}?`)), nums, h('i', { class: 'sk1-ck' }));
+    list.append(r); rowEl[k] = r; });
+  function answer(k, v, btn) {
+    if (doneAll || !left.has(k)) return; const r = rowEl[k];
+    if (v === sc.counts[k]) { btn.classList.add('on'); r.classList.add('ok'); left.delete(k); sfx.pop && sfx.pop(3);
+      if (!left.size) { doneAll = true; svg.classList.add('sk1-win'); ctx.check(true); } else ctx.progress && ctx.progress(); return; }
+    wrong[k] = (wrong[k] || 0) + 1; btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad');
+    if (wrong[k] >= 2) svg.querySelectorAll(`.sk1-it.hid[data-k="${k}"]`).forEach(g => g.classList.add('peek'));
+    ctx.check(false, sc.hint(k));
+  }
+  list.reveal = () => { doneAll = true; tip.classList.add('gone'); sc.rows.forEach(k => { const r = rowEl[k]; if (r.classList.contains('ok')) return; r.classList.add('ok', 'shown'); r.querySelector(`.sk1-n[data-v="${sc.counts[k]}"]`).classList.add('on'); });
+    sc.items.forEach((it, n) => { (tapped[it.k] = tapped[it.k] || []).includes(n) || tapped[it.k].push(n); }); svg.querySelectorAll('.sk1-it').forEach(g => g.classList.add('on')); svg.querySelectorAll('.sk1-it.hid').forEach(g => g.classList.add('peek')); drawTags(); };
+  wrap.append(pane, list); wrap.addEventListener('click', e => e.stopPropagation()); b.append(wrap);
+}
+
 Object.assign(Q, {
+  /* ภาพส่องหา (เมือง/สวน/โรงเรียน) นับของแต่ละอย่าง 0..max — บางชิ้นแอบอยู่ */
   seekCount({ tpl, max = 5 } = {}) {
     const sc = sk1Make(tpl || pick(Object.keys(SK1_TPL)), max), seed = Object.entries(sc.counts).map(([k, v]) => k + v).join(',');
-    const prompt = `ส่องหาให้ทั่ว${SK1_TPL[sc.tpl].name} แล้วนับว่ามีแต่ละอย่างกี่อัน`;
-    return { prompt, say: prompt + ' บางอย่างแอบซ่อนอยู่นะ', __sig: 'seekCount ' + sc.tpl + ' ' + seed + ' ' + Math.random().toString(36).slice(2, 7), __kind: 'seekCount', __seek: sc,
-      mount(b, ctx) {
-        const wrap = h('div', { class: 'sk1 ia' }), pane = h('div', { class: 'sk1-pane' }), list = h('div', { class: 'sk1-rows rvl' });
-        pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene" role="img" aria-label="ภาพ${SK1_TPL[sc.tpl].name}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="sk1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#sk1cl)">${sc.svg}<g class="sk1-tags"></g></g><rect width="700" height="520" rx="22" fill="none" stroke="#E5DFF2" stroke-width="3"/></svg>`;
-        const tip = h('div', { class: 'sk1-tip' }, 'แตะของในภาพ จะขึ้นเลขให้นับ'); pane.append(tip);
-        const svg = pane.querySelector('svg'), tagG = svg.querySelector('.sk1-tags'), tapped = {}, NS = 'http://www.w3.org/2000/svg';
-        const drawTags = () => { tagG.innerHTML = ''; Object.entries(tapped).forEach(([k, arr]) => arr.forEach((n, j) => { const it = sc.items[n], c = SK1_IT[k].c, y = Math.max(16, it.top - 4);
-          tagG.insertAdjacentHTML('beforeend', `<g class="sk1-tag"><circle cx="${it.x}" cy="${y}" r="14" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${it.x}" y="${y + 5.5}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${j + 1}</text></g>`); })); };
-        svg.addEventListener('click', e => { e.stopPropagation(); if (doneAll) return; const g = e.target.closest('.sk1-it'); if (!g) return; const n = +g.dataset.n, k = g.dataset.k, a = tapped[k] = tapped[k] || [];
-          tip.classList.add('gone'); const at = a.indexOf(n); if (at >= 0) a.splice(at, 1); else { a.push(n); sfx.pop && sfx.pop(a.length - 1); } g.classList.toggle('on', at < 0); drawTags(); });
-        let doneAll = false; const wrong = {}, left = new Set(sc.rows);
-        const rowEl = {};
-        sc.rows.forEach(k => { const it = SK1_IT[k], r = h('div', { class: 'sk1-row', 'data-k': k });
-          const ic = h('div', { class: 'sk1-ic' }); ic.innerHTML = sk1Icon(k);
-          const nums = h('div', { class: 'sk1-nums' + (max > 5 ? ' two' : '') });
-          for (let v = 0; v <= max; v++) nums.append(h('button', { class: 'sk1-n', 'data-v': v, 'aria-label': `${it.n} ${v} ${it.u}`, onclick: ev => { ev.stopPropagation(); answer(k, v, ev.currentTarget); } }, String(v)));
-          r.append(ic, h('div', { class: 'sk1-q' }, h('b', { class: it.n.length > 6 ? 'lg' : '' }, it.n), h('span', null, `กี่${it.u}?`)), nums, h('i', { class: 'sk1-ck' }));
-          list.append(r); rowEl[k] = r; });
-        const hintFor = k => { const it = SK1_IT[k], w = [...new Set(sc.items.filter(x => x.k === k && x.w).map(x => x.w))];
-          return w.length ? `${it.n}บาง${it.u}แอบอยู่${w.join(' ')} แตะทีละ${it.u}แล้วนับใหม่นะ` : `ลองมองหา${it.n}ให้ทั่วภาพ แตะทีละ${it.u} จะขึ้นเลขให้นับ`; };
-        function answer(k, v, btn) {
-          if (doneAll || !left.has(k)) return; const r = rowEl[k];
-          if (v === sc.counts[k]) { btn.classList.add('on'); r.classList.add('ok'); left.delete(k); sfx.pop && sfx.pop(3);
-            if (!left.size) { doneAll = true; svg.classList.add('sk1-win'); ctx.check(true); } else ctx.progress && ctx.progress(); return; }
-          wrong[k] = (wrong[k] || 0) + 1; btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad');
-          if (wrong[k] >= 2) svg.querySelectorAll(`.sk1-it.hid[data-k="${k}"]`).forEach(g => g.classList.add('peek'));
-          ctx.check(false, hintFor(k));
-        }
-        list.reveal = () => { doneAll = true; tip.classList.add('gone'); sc.rows.forEach(k => { const r = rowEl[k]; if (r.classList.contains('ok')) return; r.classList.add('ok', 'shown'); r.querySelector(`.sk1-n[data-v="${sc.counts[k]}"]`).classList.add('on'); });
-          sc.items.forEach((it, n) => { (tapped[it.k] = tapped[it.k] || []).includes(n) || tapped[it.k].push(n); }); svg.querySelectorAll('.sk1-it').forEach(g => g.classList.add('on')); svg.querySelectorAll('.sk1-it.hid').forEach(g => g.classList.add('peek')); drawTags(); };
-        wrap.append(pane, list); wrap.addEventListener('click', e => e.stopPropagation()); b.append(wrap);
-      } };
+    sc.name = SK1_TPL[sc.tpl].name; sc.info = {}; sc.rows.forEach(k => { const it = SK1_IT[k]; sc.info[k] = { n: it.n, u: it.u, c: it.c, icon: sk1Icon(k) }; });
+    sc.hint = k => { const it = SK1_IT[k], w = [...new Set(sc.items.filter(x => x.k === k && x.w).map(x => x.w))];
+      return w.length ? `${it.n}บาง${it.u}แอบอยู่${w.join(' ')} แตะทีละ${it.u}แล้วนับใหม่นะ` : `ลองมองหา${it.n}ให้ทั่วภาพ แตะทีละ${it.u} จะขึ้นเลขให้นับ`; };
+    const prompt = `แบบฝึกหัดเสริม: ส่องหาให้ทั่ว${sc.name} แล้วนับว่ามีแต่ละอย่างกี่อัน`;
+    return { prompt, say: prompt.replace('แบบฝึกหัดเสริม: ', '') + ' บางอย่างแอบซ่อนอยู่นะ', __sig: 'seekCount ' + sc.tpl + ' ' + seed + ' ' + Math.random().toString(36).slice(2, 7), __kind: 'seekCount', __seek: sc,
+      mount(b, ctx) { sk1Mount(b, ctx, sc, max); } };
+  },
+  /* บอลลูนหลากสีลอยไปมา นับบอลลูนแต่ละสี (แต่ละสี min..max ลูก ไม่ซ้ำกัน) */
+  balloonCount({ min = 6, max = 10, colors = 3 } = {}) {
+    const sc = sk1BalloonScene(min, max, colors), seed = Object.entries(sc.counts).map(([k, v]) => k + v).join(',');
+    sc.hint = k => `บอลลูน${sc.info[k].n}ลอยไปมา แตะทีละลูก จะขึ้นเลขให้นับ ลูกที่แตะแล้วจะมีเลขติดไปด้วย`;
+    const prompt = 'แบบฝึกหัดเสริม: บอลลูนลอยอยู่เหนือเมือง นับว่าบอลลูนแต่ละสีมีกี่ลูก';
+    return { prompt, say: 'บอลลูนลอยอยู่เหนือเมือง นับว่าบอลลูนแต่ละสีมีกี่ลูก บอลลูนขยับได้นะ ดูดี ๆ', __sig: 'balloonCount ' + seed + ' ' + Math.random().toString(36).slice(2, 7), __kind: 'balloonCount', __seek: sc,
+      mount(b, ctx) { sk1Mount(b, ctx, sc, max, min); } };
   } });
-
-const SK1_LESSON = { id: 15, bonus: true, title: 'ด่านพิเศษ: ส่องหา นับให้ครบ', short: 'ส่องหานับของ', tone: 'orange', learned: true, noTeach: true, gameN: 3, gameMin: 3, /* 1 ภาพ = 4–5 คำถามย่อย รวม 15 คำตอบ */
-  goal: 'นับสิ่งต่าง ๆ ในภาพที่มีจำนวน 0 ถึง 5 ให้ครบ รวมทั้งชิ้นที่แอบซ่อนอยู่ (ภาพสุ่มใหม่ทุกครั้ง)', teach: [],
-  game: () => shuffle(Object.keys(SK1_TPL)).map(tpl => Q.seekCount({ tpl, max: 5 })) };

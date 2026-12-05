@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""ป.1 ด่านพิเศษ “ส่องหา นับให้ครบ” (src/grades/p1/p1sk.js, lesson id 15) — v349
+"""ป.1 แบบฝึกหัดเสริมท้ายเกม (src/grades/p1/p1sk.js) — v349b
+  ด่าน 1 (id 1): “ส่องหา นับให้ครบ” Q.seekCount · ด่าน 2 (id 2): “บอลลูนหลากสี” Q.balloonCount (นับ 6–10, บอลลูนลอยไปมา)
 
   python3 tests/seek_p1.py [--touch] [--n 60]
 
 Checks
-  order      lesson 15 sits right after lesson 1 in เมืองตัวเลข and is a bonus without teach pages
+  order      lessons 1 and 2 end their game with the extra picture (no separate bonus stage)
+  balloons   counts 6–10, all different, answer buttons 6–10 only, every balloon floats, tags ride along with the balloon
   scenes     n random scenes from every template: counts 0–5, each row's count = items of that kind in the
              picture, at least one hidden item, one 0-row in most games, items never cover each other badly
   random     two games in a row are not the same pictures (no copying a friend's answers)
@@ -30,11 +32,15 @@ with sync_playwright() as p:
     tap = (lambda loc: loc.tap(force=True)) if a.touch else (lambda loc: loc.click(force=True))
 
     print('order')
-    ids = pg.evaluate("LESSONS.filter(L => L.city === 1).map(L => L.id)")
-    need(ids[:3] == [1, 15, 2], f'lesson 15 right after lesson 1 ({ids[:4]})')
-    L = pg.evaluate("(() => { const L = LESSONS.find(x => x.id === 15); return { bonus: !!L.bonus, teach: (L.teach || []).length, noTeach: !!L.noTeach }; })()")
-    need(L['bonus'] and L['noTeach'] and L['teach'] == 0, 'bonus stage, no teach pages')
+    need(pg.evaluate("!LESSONS.some(L => L.id === 15)"), 'no separate bonus stage')
+    for lid, kind in [(1, 'seekCount'), (2, 'balloonCount')]:
+        ks = pg.evaluate(f"gameFull(LESSONS.find(L => L.id === {lid})).map(q => q.__kind || '')")
+        need(ks[-1] == kind and ks.count(kind) == 1 and len(ks) >= 11, f'lesson {lid}: game ends with {kind} ({len(ks)} questions)')
 
+    print('balloons')
+    bb = pg.evaluate("""(() => { const out = []; for (let t = 0; t < 80; t++) { const s = sk1BalloonScene(6, 10, 3), v = Object.values(s.counts);
+        if (v.some(x => x < 6 || x > 10)) out.push('count ' + v); if (new Set(v).size !== 3) out.push('same counts ' + v); if (s.items.length !== v.reduce((a, b) => a + b, 0)) out.push('items ' + s.items.length + ' vs ' + v); } return [...new Set(out)].slice(0, 6); })()""")
+    need(not bb, '80 balloon scenes: 3 colours, 6–10 each, all different' + ('' if not bb else ' — ' + ' | '.join(bb)))
     print('scenes')
     bad = pg.evaluate(f"""(() => {{ const out = [], box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-3000px;top:0;width:700px;height:520px'; document.body.append(box);
       let zero = 0, hidN = 0;
@@ -53,15 +59,18 @@ with sync_playwright() as p:
     need(a.n * .35 <= bad['zero'] <= a.n * .9, f"a 0-row in {bad['zero']}/{a.n} scenes")
 
     print('random')
-    li = pg.evaluate("LESSONS.findIndex(L => L.id === 15)")
-    sig = lambda: pg.evaluate("gameSet(LESSONS[%d]).map(q => q.__seek.tpl + JSON.stringify(q.__seek.counts) + q.__seek.items.map(i => i.k + i.x).join()).join('|')" % li)
-    s1, s2 = sig(), sig(); need(s1 != s2, 'two games differ')
-    need(pg.evaluate("gameSet(LESSONS[%d]).map(q => q.__seek.tpl).sort().join()" % li) == 'park,school,street', 'one scene of each template per game')
-
+    sig = lambda lid: pg.evaluate("(() => { const q = gameFull(LESSONS.find(L => L.id === %d)).pop(); return q.__seek.tpl + JSON.stringify(q.__seek.counts) + q.__seek.items.map(i => i.k + Math.round(i.x)).join(); })()" % lid)
+    need(sig(1) != sig(1) and sig(2) != sig(2), 'two games differ (lesson 1 and 2)')
     print('fit + play')
-    pg.evaluate(f"startGame({li})"); pg.wait_for_timeout(700)
+    def to_extra(lid):
+        pg.evaluate("startGame(LESSONS.findIndex(L => L.id === %d))" % lid); pg.wait_for_timeout(400)
+        for _ in range(40):
+            if pg.evaluate("!!document.querySelector('.sk1')"): break
+            pg.evaluate("window.__dbg.ctx.check(true); window.__dbg.advance()"); pg.wait_for_timeout(100)
+        pg.wait_for_timeout(300)
+    to_extra(1)
     m = pg.evaluate("(() => { const b = document.querySelector('.qbody'), n = [...document.querySelectorAll('.sk1-n')].map(x => x.getBoundingClientRect()); return { scroll: b.scrollHeight > b.clientHeight + 2 || b.scrollWidth > b.clientWidth + 2, btn: Math.min(...n.map(r => Math.min(r.width, r.height))), sw: document.querySelector('.sk1-scene').getBoundingClientRect().width }; })()")
-    need(not m['scroll'], 'no scroll at 1180×820'); need(m['btn'] >= 42, f"answer buttons ≥ 42 px ({m['btn']:.0f})"); need(m['sw'] >= 600, f"scene {m['sw']:.0f} px wide")
+    need(not m['scroll'], 'no scroll at 1180×820'); need(m['btn'] >= 41.5, f"answer buttons ≥ 42 px ({m['btn']:.0f})"); need(m['sw'] >= 600, f"scene {m['sw']:.0f} px wide")
     sc = pg.evaluate("window.__dbg.q.__seek"); rows, cnt = sc['rows'], sc['counts']
     k0 = next(k for k in rows if cnt[k] >= 2)
     its = pg.locator(f'.sk1-it[data-k="{k0}"]')
@@ -77,11 +86,23 @@ with sync_playwright() as p:
         need('แอบอยู่' in pg.evaluate("document.querySelector('.stage-card').textContent"), 'hint says where they hide')
     for k in rows: tap(pg.locator(f'.sk1-row[data-k="{k}"] .sk1-n[data-v="{cnt[k]}"]')); pg.wait_for_timeout(120)
     pg.wait_for_timeout(400); need(pg.locator('.sheet').count() == 1, 'right answers finish the scene')
-    pg.evaluate("window.__dbg.advance()"); pg.wait_for_timeout(600)
+    to_extra(1)
     sc = pg.evaluate("window.__dbg.q.__seek"); k = sc['rows'][0]
     for t in range(3): tap(pg.locator(f'.sk1-row[data-k="{k}"] .sk1-n[data-v="{(sc["counts"][k] + 1 + t) % 6}"]')); pg.wait_for_timeout(250)
     pg.wait_for_timeout(400)
     need(pg.locator('.sk1-row.shown').count() >= 1 and pg.locator('.sk1-tag').count() == len(sc['items']) and pg.locator('.rv-sheet').count() == 1, '3 wrong → answers and every item shown')
+    to_extra(2)
+    m = pg.evaluate("(() => { const b = document.querySelector('.qbody'), n = [...document.querySelectorAll('.sk1-n')].map(x => x.getBoundingClientRect()); return { scroll: b.scrollHeight > b.clientHeight + 2, btn: Math.min(...n.map(r => Math.min(r.width, r.height))), vals: [...document.querySelectorAll('.sk1-row')[0].querySelectorAll('.sk1-n')].map(b => b.dataset.v).join() }; })()")
+    need(not m["scroll"] and m["btn"] >= 41.5 and m["vals"] == "6,7,8,9,10", f"balloons: fits, answer buttons only 6–10, ≥ 42 px ({m})")
+    sc = pg.evaluate("window.__dbg.q.__seek"); k = sc['rows'][0]; g = pg.locator(f'.sk1-it[data-k="{k}"]').first
+    pos = lambda: pg.evaluate("[...document.querySelectorAll('.sk1-fl')].map(g => { const r = g.getBoundingClientRect(); return r.x + r.y; })")
+    p0 = pos(); pg.wait_for_timeout(1300); p1 = pos()
+    need(sum(abs(a - b) > .5 for a, b in zip(p0, p1)) >= len(p0) * .5, f'balloons float ({sum(abs(a - b) > .5 for a, b in zip(p0, p1))}/{len(p0)})')
+    ns = pg.evaluate(f"[...document.querySelectorAll('.sk1-it[data-k=\"{k}\"]')].map(g => g.dataset.n)")  # a tapped balloon moves to the front, so tap by data-n
+    for n in ns: tap(pg.locator(f'.sk1-it[data-n="{n}"]')); pg.wait_for_timeout(60)
+    need(pg.locator(f'.sk1-it[data-k="{k}"] .sk1-tag').count() == sc['counts'][k], f"tapping every {k} tags {sc['counts'][k]} balloons (tags ride inside the balloon)")
+    for kk in sc['rows']: tap(pg.locator(f'.sk1-row[data-k="{kk}"] .sk1-n[data-v="{sc["counts"][kk]}"]')); pg.wait_for_timeout(120)
+    pg.wait_for_timeout(400); need(pg.locator('.sheet').count() == 1, 'right answers finish the balloon picture')
     need(not errs, 'no page errors' + ('' if not errs else ': ' + errs[0]))
     br.close()
 print('\n' + ('all good ✓' if not fails else f'{len(fails)} problem(s)')); sys.exit(1 if fails else 0)

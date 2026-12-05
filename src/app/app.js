@@ -902,7 +902,7 @@ function fitFigs(body) {
    unless the lesson's data pool is too small — then repeats are spread out, never back to back. */
 const GAME_N = 8, GAME_MIN = 8; // v108 (ผู้ใช้ขอ): อย่างน้อย 8 ข้อทุกด่าน
 /* v209 (ผู้ใช้ขอ): ป.1 อย่างน้อย 10 ข้อทุกเกม */
-const gameMin = L => { if (L.gameMin) return L.gameMin; /* v349: ด่านภาพส่องหา 1 ข้อ = 5 คำถามย่อย */ const g = (cityOf(L) || {}).grade; return g === 9 ? 8 : g === 1 || g >= 7 ? 10 : GAME_MIN; }; /* v232 ม.3: ด่านละ 8 ข้อ (ผู้ใช้ขอ) */ /* ป.1 (v209) และ ม.ต้น (v222) อย่างน้อย 10 ข้อ */
+const gameMin = L => { const g = (cityOf(L) || {}).grade; return g === 9 ? 8 : g === 1 || g >= 7 ? 10 : GAME_MIN; }; /* v232 ม.3: ด่านละ 8 ข้อ (ผู้ใช้ขอ) */ /* ป.1 (v209) และ ม.ต้น (v222) อย่างน้อย 10 ข้อ */
 /* text of a mounted question with a space between every text node — option buttons used to run together ("5 ซม.ลูกบาศก์ปริซึม…"),
    so the same question with shuffled options looked new and was asked again (ผู้ใช้เจอโจทย์ซ้ำ) */
 const qText = d => { const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), a = []; let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t) a.push(t); } return a.join(' '); };
@@ -1026,6 +1026,8 @@ function teachDup(L, q) {
   const seq = (a, b) => { for (let i = 0; i + b.length <= a.length; i++) if (b.every((x, j) => a[i + j] === x)) return true; return false; };
   const hit = K.some(k => (/\d/.test(cn) && cn.length >= 12 && k.norm.includes(cn)) || (nums.length >= 2 && seq(k.nums, nums) && (!ops.size || [...ops].every(o => k.ops.has(o))) && (ops.size || nums.length >= 3 || nums.some(x => +x >= 10))));
   return (q.__tdup = hit); }
+/* v349b: แบบฝึกหัดเสริมของด่าน (L.extra) ต่อท้ายเกมเสมอ ไม่ผ่านการคัดข้อ — ไม่ใช้ในบอส/ข้อสอบ */
+const gameFull = L => [...gameSet(L), ...(L.extra ? ixBundle(L.extra()) : [])];
 function gameSet(L, N0) {
   const K = L.bonus ? [] : bossKeys(L), out = [], seen = new Set(), spare = [], boss = [];
   const first = ixBundle(L.game()); first.forEach(qKind0);
@@ -1073,7 +1075,7 @@ function revealAll(root, ctx, q) { root.querySelectorAll('.ans, .opts, .rvl').fo
 let GAME_LID = 0; // lesson id of the running game (0 = teaching / practice)
 function startGame(li) {
   if (LESSONS[li].boss) return startBoss(li);
-  const L = LESSONS[li]; GAME_LID = L.id; const qs = gameSet(L); let i = 0, firstTry = 0; const missed = [];
+  const L = LESSONS[li]; GAME_LID = L.id; const qs = gameFull(L); let i = 0, firstTry = 0; const missed = [];
   const pbar = h('div', { class: 'pbar' }, h('b', { style: { width: '0%' } })), cnt = h('div');
   const review = h('button', { class: 'btn', 'aria-label': 'ทบทวนบทเรียน' }, icon('book'), h('span', { class: 'lbl-r' }, 'ทบทวน'));
   review.onclick = () => startTeach(li, 0, true); if (L.noTeach) review.style.visibility = 'hidden';
