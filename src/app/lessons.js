@@ -1120,6 +1120,9 @@ const LESSONS_CH7 = [
     ],
     game: () => [...WS7_STORY2.map(st => Q.story20(st)), Q.story20(pick(WS7_STORY1))] }
 ];
+/* v360 แบบฝึกหัดเสริม ป.1 บทที่ 7 เมืองตาชั่ง (p1wx.js) */
+LESSONS_CH7.find(L => L.id === 241).extra = () => [Q.addPlay({ kinds: ['c7Marble', 'c7Champ'], rounds: 4, title: 'ลูกแก้วถ่วงสมดุล และชิงแชมป์ตาชั่ง' })];
+[[242, 'c7Order', 3, 'ร้านผลไม้ชั่งตามสั่ง'], [243, 'c7Truck', 3, 'ขนของขึ้นรถบรรทุก'], [244, 'c7Fish', 4, 'นักตกปลาชั่งน้ำหนัก'], [245, 'c7Even', 3, 'เติมให้หนักเท่ากัน'], [246, 'c7Load', 3, 'ด่านชั่งรถบรรทุก โจทย์น้ำหนัก'], [247, 'c7Mystery', 3, 'กล่องปริศนาน้ำหนักเดิม']].forEach(([id, kind, rounds, title]) => { LESSONS_CH7.find(L => L.id === id).extra = () => [Q.addPlay({ kinds: [kind], rounds, title })]; });
 const EXAM_CH7 = [
   { q: 'จากเครื่องชั่ง ทุเรียน ... กล้วย', opts: ['หนักกว่า', 'เบากว่า', 'หนักเท่ากับ'], a: 0, bal: [['durian', 2], ['banana', 2], 1] },
   { q: 'จากเครื่องชั่ง มะเขือเทศ ... ชมพู่', opts: ['หนักเท่ากับ', 'หนักกว่า', 'เบากว่า'], a: 0, bal: [['tomato', 3], ['chompoo', 3], 0] },

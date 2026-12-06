@@ -5435,3 +5435,10 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .fv-away{animation:fvaway 1.3s ease-in forwards}
 @keyframes fvaway{to{transform:translate(150px,-70px);opacity:0}}
 @media (prefers-reduced-motion: reduce){.fv-rise,.fv-hop,.fv-wob,.fv-away{animation:none}}
+
+/* v360 ป.1 บทที่ 7 เมืองตาชั่ง (p1wx.js) */
+.c7-tilt{transform-box:view-box;animation:c7tilt .9s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes c7tilt{from{transform:rotate(var(--t0))}to{transform:rotate(var(--t1))}}
+.c7-go{transition:transform 1.6s ease-in}
+.ad1-done .c7-go{transform:translateX(340px)}
+@media (prefers-reduced-motion: reduce){.c7-tilt{animation:none;transform:rotate(var(--t1))}}
