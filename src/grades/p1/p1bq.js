@@ -28,14 +28,14 @@ const bqLine = (v0, v1, X, y, o = {}) => { let s = `<path d="M${X(v0) - 18} ${y}
   for (let v = v0; v <= v1; v++) { const x = X(v), big = v % 10 === 0, hot = o.hot === v;
     s += `<g data-t="n${v}" class="ad1-tap"><rect x="${x - 13}" y="${y - 22}" width="26" height="56" fill="#fff" opacity="0"/><path d="M${x} ${y - (big ? 12 : 8)} V${y + (big ? 12 : 8)}" stroke="#5E5883" stroke-width="${big ? 3 : 2}"/>`
       + (hot ? `<circle cx="${x}" cy="${y + 26}" r="15" fill="#FFF1C9" stroke="#F2AE2E" stroke-width="2.4"/>` : '') + ad1T(x, y + 32, v, { s: big ? 15 : 13, c: big ? '#2B2550' : '#5E5883' }) + '</g>'; } return s; };
-const bqArc = (x0, x1, y, lab, col = '#F08A24', dash = false, hh = 34) => `<path d="M${x0} ${y} Q${(x0 + x1) / 2} ${y - hh - Math.abs(x1 - x0) * .18} ${x1} ${y}" fill="none" stroke="${col}" stroke-width="3" ${dash ? 'stroke-dasharray="6 5"' : ''}/><path d="M${x1 - 7} ${y - 8} L${x1} ${y} L${x1 - 9} ${y + 2}" fill="none" stroke="${col}" stroke-width="3"/>` + (lab ? ad1T((x0 + x1) / 2, y - hh - Math.abs(x1 - x0) * .09 - 8, lab, { s: 14, c: col }) : '');
+const bqArc = (x0, x1, y, lab, col = '#F08A24', dash = false, hh = 34) => `<path d="M${x0} ${y} Q${(x0 + x1) / 2} ${y - hh - Math.abs(x1 - x0) * .18} ${x1} ${y}" fill="none" stroke="${col}" stroke-width="3" ${dash ? 'stroke-dasharray="6 5"' : ''}/><path d="M${x1 - 7 * Math.sign(x1 - x0 || 1)} ${y - 8} L${x1} ${y} L${x1 - 9 * Math.sign(x1 - x0 || 1)} ${y + 2}" fill="none" stroke="${col}" stroke-width="3"/>` + (lab ? ad1T((x0 + x1) / 2, y - hh - Math.abs(x1 - x0) * .09 - 8, lab, { s: 14, c: col }) : '');
 /* ตั้งบวก: ตัวเลขเรียงตามหลัก (x ของหลักสิบ หลักหน่วย) */
 const bqDig = (x, y, d, o = {}) => d === '' || d == null ? '' : ad1T(x, y, d, { s: o.s || 40, c: o.c || '#2B2550' });
 function bqVert(x0, y0, a, b, o = {}) { const XT = x0 + 70, XU = x0 + 120, dg = n => [n >= 10 ? Math.floor(n / 10) % 10 : '', n % 10];
   let s = '';
   if (o.col != null) s += `<rect x="${(o.col ? XU : XT) - 24}" y="${y0 - 38}" width="48" height="${o.res ? 166 : 120}" rx="10" fill="#FFF1C9" stroke="#F2AE2E" stroke-width="2.4"/>`;
   s += ad1T(XT, y0 - 46, 'สิบ', { s: 13, c: '#7E6ED6', th: 1 }) + ad1T(XU, y0 - 46, 'หน่วย', { s: 13, c: '#7E6ED6', th: 1 });
-  const [at, au] = dg(a), [bt, bu] = dg(b); s += bqDig(XT, y0, at) + bqDig(XU, y0, au) + bqDig(XT, y0 + 52, bt) + bqDig(XU, y0 + 52, bu) + ad1T(x0 + 22, y0 + 52, '+', { s: 36, c: '#5E5883' });
+  const [at, au] = dg(a), [bt, bu] = dg(b); s += bqDig(XT, y0, at) + bqDig(XU, y0, au) + bqDig(XT, y0 + 52, bt) + bqDig(XU, y0 + 52, bu) + ad1T(x0 + 22, y0 + 52, o.op || '+', { s: 36, c: '#5E5883' });
   if (o.carry) s += `<g class="${o.carryNew ? 'tx-pop' : ''}"><rect x="${XT - 13}" y="${y0 - 76}" width="26" height="26" rx="6" fill="#FDE4E7" stroke="#E5505E" stroke-width="2"/>${ad1T(XT, y0 - 56, '1', { s: 20, c: '#E5505E' })}</g>`;
   s += `<path d="M${x0 + 6} ${y0 + 70} H${XU + 32}" stroke="#2B2550" stroke-width="3"/>`;
   if (o.boxes) { [XT, XU].forEach((x, i) => { const v = i ? o.ru : o.rt; s += `<rect x="${x - 22}" y="${y0 + 82}" width="44" height="48" rx="8" fill="${v != null ? '#DDF5EA' : '#fff'}" stroke="${v != null ? '#2FBF8C' : '#C9C3DD'}" stroke-width="2" stroke-dasharray="${v != null ? '' : '5 4'}"/>` + (v != null ? bqDig(x, y0 + 121, v, { s: 34, c: '#1E9C70' }) : ad1T(x, y0 + 116, '?', { s: 24, c: '#C9C3DD' })); }); }

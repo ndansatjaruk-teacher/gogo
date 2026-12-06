@@ -35,7 +35,7 @@ function colWork(bd, ctx, o) {
   const span = n + 1 + (p ? 1 : 0) + (gp ? 1 : 0), row = (lead, f, pt = '') => { let x = lead; for (let i = n - 1; i >= 0; i--) { x += f(i); if (p && i === p) x += `<span class="pt">${pt}</span>`; if (gp && i === gp) x += '<span class="gp"></span>'; } return x; };
   const eq = o.eq || nums.map(s => cwFmt(cwInt(s, p), p)).join(` ${op} `), ans = o.ans || cwFmt(R, p);
   const paint = () => {
-    let x = cwGrp(o, n) + row('<span></span>', i => `<span class="pn">${(o.pv ? o.pv(i) : CW_PV[i - p]) || ''}</span>`);
+    let x = cwGrp(o, n) + row('<span></span>', i => { const t = (o.pv ? o.pv(i) : CW_PV[i - p]) || ''; return `<span class="pn${t.length && t.length <= 5 ? ' k' : ''}">${t}</span>`; });
     x += row('<span></span>', i => { if (o.plain) return '<span class="mk"></span>'; if (op === '−') return `<span class="mk">${i < shown(0) && S.cur[i] !== dg(V[0], i) ? S.cur[i] : ''}</span>`;
       return i >= 1 && i <= cTop ? `<span class="mk e4c-k${S.carry[i] ? ' on' : ''}" data-k="c:${i}">${S.carry[i] || ''}</span>` : '<span class="mk"></span>'; });
     nums.forEach((s, j) => { const last = j === nums.length - 1;
@@ -143,7 +143,7 @@ function colWalk(nums0, op, o = {}) {
   const fresh = () => ({ zf: new Set(), carry: {}, cur: cur0.slice(), res: Object.fromEntries(rows.map(k => [k, {}])), nw: new Set(), ok: false });
   let k = 0; const stateAt = m => { const S = fresh(); for (let j = 0; j < m; j++) { S.nw = new Set(); ST[j].f(S); } return S; };
   const paint = () => { const S = stateAt(k), st = k ? ST[k - 1] : null, hl = st ? st.hl : -1, hc = i => i === hl ? ' cw-hl' : '';
-    let x = cwGrp(o, n) + row('<span></span>', i => `<span class="pn${hc(i)}">${(o.pv ? o.pv(i) : CW_PV[i - p]) || ''}</span>`);
+    let x = cwGrp(o, n) + row('<span></span>', i => { const t = (o.pv ? o.pv(i) : CW_PV[i - p]) || ''; return `<span class="pn${hc(i)}${t.length && t.length <= 5 ? ' k' : ''}">${t}</span>`; });
     x += row('<span></span>', i => op === '−' ? `<span class="mk${hc(i)}${S.nw.has('b' + i) ? ' cw-new' : ''}">${i < shown(0) && S.cur[i] !== cur0[i] ? S.cur[i] : ''}</span>` : `<span class="mk cw-cm${hc(i)}${S.nw.has('c' + i) ? ' cw-new' : ''}">${S.carry[i] || ''}</span>`);
     nums.forEach((s, j) => { const last = j === nums.length - 1;
       x += row(last ? `<span class="sg">${op}</span>` : '<span></span>', i => { if (i >= shown(j)) return `<span class="dg${hc(i)}"></span>`; const pad = i < p - PL[j];
