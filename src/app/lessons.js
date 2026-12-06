@@ -1277,6 +1277,8 @@ const LESSONS_CH8 = [
       return [Q.rankAsk({ items: DL, unit: 'ตัว', ask: 'who', k: 1, pic: 'teddy' }), Q.rankAsk({ items: DL, unit: 'ตัว', ask: 'who', k: 2, pic: 'teddy' }), Q.rankAsk({ items: DL, unit: 'ตัว', ask: 'rank', who: pick(DL).name, pic: 'teddy' }),
         Q.teamSum({ teams: T, i: 0 }), Q.teamSum({ teams: T, i: 2 }), Q.teamRank({ teams: T, ask: 'who', k: 1 }), Q.teamRank({ teams: T, ask: 'who', k: 3 }), Q.teamRank({ teams: T, ask: 'rank', who: T[1].name })]; } /* v204: รวมคะแนนจากเป้าเอง แล้วจัดอันดับ (เดิมบอกคะแนนรวมให้) */ }
 ];
+/* v362 แบบฝึกหัดเสริม ป.1 บทที่ 8 เมืองตำแหน่ง (p1px.js) */
+[[251, 'c8Place', 2, 'ช่างภาพจัดฉาก'], [252, 'c8Queue', 3, 'แถวรถไอศกรีม'], [253, 'c8Find', 3, 'ใครถูกล้อม? ตามหาในชั้นวาง'], [254, 'c8Podium', 2, 'พิธีมอบเหรียญ']].forEach(([id, kind, rounds, title]) => { LESSONS_CH8.find(L => L.id === id).extra = () => [Q.addPlay({ kinds: [kind], rounds, title })]; });
 const EXAM_CH8 = [
   { q: 'ใครยืนอยู่ข้างขวาของแตงโม', line: WS8_LINE, opts: ['ณัฐ', 'สิงห์', 'ส้ม'], a: 0 },
   { q: 'ใครยืนอยู่ตรงกลาง', line: WS8_LINE, opts: ['แตงโม', 'ออย', 'ณัฐ'], a: 0 },
