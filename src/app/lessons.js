@@ -871,6 +871,9 @@ const LESSONS_CH5 = [
     ],
     game: () => { const mk = shuffle(WS5_MAKE); return [Q.story20(WS5_STORY[4]), Q.story20(WS5_STORY[5]), Q.pickStory(mk[0]), Q.story20(WS5_STORY[6]), Q.story20(WS5_STORY[7]), Q.pickStory(mk[1])]; } }
 ];
+/* v358 แบบฝึกหัดเสริม ป.1 บทที่ 5 การบวกลบไม่เกิน 20 (p1fv.js) — ต่อท้ายเกมของแต่ละด่าน มีการเคลื่อนไหว สุ่มใหม่ทุกครั้ง */
+[[211, 'c5Piggy', 4, 'กระปุกออมสิน นับต่อจากจำนวนที่มากกว่า'], [212, 'c5Lift', 4, 'ลิฟต์ตึก 20 ชั้น'], [213, 'c5Bus', 3, 'รถบัสครบสิบ'], [214, 'c5Cupcake', 3, 'ร้านคัพเค้ก ขีดฆ่าชิ้นที่กิน'], [215, 'c5Ball', 4, 'ลูกบอลกลิ้งถอยหลัง'],
+ [216, 'c5Turtle', 4, 'เต่าคลานนับต่อ'], [217, 'c5Scale', 3, 'ตาชั่งสมดุล'], [218, 'c5Market', 3, 'ตลาดน้ำ หาข้อมูลที่ใช้'], [219, 'c5Story', 3, 'นักแต่งโจทย์']].forEach(([id, kind, rounds, title]) => { LESSONS_CH5.find(L => L.id === id).extra = () => [Q.addPlay({ kinds: [kind], rounds, title })]; });
 const EXAM_CH5 = [
   { q: '9 + 4 = ☐', opts: ['13', '12', '14'], a: 0 },
   { q: '8 + 8 เท่ากับเท่าใด', opts: ['16', '18', '15'], a: 0 },

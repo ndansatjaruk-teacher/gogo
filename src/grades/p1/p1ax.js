@@ -128,7 +128,7 @@ Object.assign(Q, {
         function round() { const r = R[k]; g = AD1_GAMES[r.kind](r.a, r.b, mode, r); st = { step: 0, ready: g.ready, done: false, help: false, wrong: 0, pc: 0 }; g.init && g.init(st); busy = false; msg.textContent = ''; paint(); choices(); say(g.ask(st)); }
         function answer(v, btn) {
           if (busy) return; const sp = g.steps[st.step];
-          if (String(v) !== String(sp.ans)) { btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad'); st.help = true; st.wrong = (st.wrong || 0) + 1; paint(); ctx.check(false, typeof g.hint === 'function' ? g.hint(st) : g.hint); return; }
+          if (String(v) !== String(sp.ans)) { btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad'); st.help = true; st.wrong = (st.wrong || 0) + 1; g.onWrong && g.onWrong(v, st); paint(); ctx.check(false, typeof g.hint === 'function' ? g.hint(st) : g.hint); return; }
           sfx.ok && sfx.ok(); st.step++; st.help = false;
           if (st.step < g.steps.length) { paint(); choices(); g.onStep && g.onStep(st); return; }
           finish(btn);

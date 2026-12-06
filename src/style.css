@@ -5423,3 +5423,13 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .tx1-pic{display:grid;place-items:center}.tx1-pic svg{width:min(240px,100%);height:auto}
 .tx1-board{background:#FFF7EC}
 @media (prefers-reduced-motion: reduce){.tx-run,.tx-lay,.tx-drive,.tx-out,.tx-chomp{animation:none}}
+
+/* v358 ป.1 บทที่ 5 บวกลบไม่เกิน 20 (p1fv.js) */
+.fv-rise{animation:fvrise .35s ease-out}
+@keyframes fvrise{from{transform:translateY(14.2px)}}
+.fv-hop{animation:sk1hop .45s ease-in-out 3}
+.fv-wob{animation:fvwob .9s ease-out;transform-box:view-box;transform-origin:300px 110px}
+@keyframes fvwob{25%{transform:rotate(3deg)}55%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+.fv-away{animation:fvaway 1.3s ease-in forwards}
+@keyframes fvaway{to{transform:translate(150px,-70px);opacity:0}}
+@media (prefers-reduced-motion: reduce){.fv-rise,.fv-hop,.fv-wob,.fv-away{animation:none}}
