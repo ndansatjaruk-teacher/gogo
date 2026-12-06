@@ -1,7 +1,7 @@
 """ม.3 บทที่ 9 พีระมิด กรวย และทรงกลม (src/grades/m3/m3pcs.js เกม/รูป/บอส · m3pcsd.js หน้าสอน, v367): ทุกหน้าดูภาพเป็นกระดาน (ครบทุกจังหวะ)
 ทำให้ดู (ดินสอครบทุกขั้น) ลองทำ (มีข้อจากเกม) ปลดล็อกปุ่มถัดไป · หน้าลงมือเอง: หมุนพีระมิด/กรวยแล้วแตะดูส่วนประกอบ เปลี่ยนความสูงพีระมิด
 คลี่/พับพีระมิด เททราย/น้ำ (พีระมิด → ปริซึม, กรวย → ทรงกระบอก, ทรงกลม + กรวย → ทรงกระบอก) เลือก r h ของกรวย คลี่กรวยเป็นภาค
-ลากจุดบนทรงกลม ปอกเปลือกส้ม แตะจัดประเภท ชิป · เกมทุกด่าน ≥ 10 ข้อ เรียงง่าย → ยาก · ทุกข้อมีที่ตอบ · บอส 20 ข้อ
+ลากจุดบนทรงกลม ปอกเปลือกส้ม นับหน้า สัน จุดยอดบนรูป แตะจัดประเภท ชิป · เกมทุกด่าน ≥ 10 ข้อ เรียงง่าย → ยาก · ทุกข้อมีที่ตอบ · บอส 20 ข้อ
     python3 tests/pyramid_m3.py [--touch]
 """
 import os, sys, math, pathlib
@@ -39,7 +39,7 @@ def run():
         else: el.click()
         pg.wait_for_timeout(220)
     btn = lambda i: tap('.pcs-side .cy-tab', i)
-    def act(txt, wait=950):
+    def act(txt, wait=2150):
         el = pg.locator('#stage .pcs-side .pcs-act', has_text=txt).first
         if TOUCH: el.tap()
         else: el.click()
@@ -95,6 +95,11 @@ def run():
         if not locked(): raise Exception('unlocked before trying other bases')
         btn(0); btn(2)
     check('parts1', 3901, 'หมุนพีระมิด', parts1)
+    def count1():
+        btn(4); btn(5)
+        if not locked(): raise Exception('unlocked too early')
+        btn(6); btn(0); rot()
+    check('count1', 3901, 'นับหน้า สัน', count1)
     def height2():
         btn(0); btn(1)
         if not locked(): raise Exception('unlocked too early')
@@ -119,7 +124,7 @@ def run():
     def pour16():
         act('ทรงกลม'); act('กรวย')
         if not locked(): raise Exception('unlocked too early')
-        act('เทออก', 300); [act('กรวย') for _ in range(3)]
+        act('เทออก', 400); [act('กรวย') for _ in range(3)]
     check('pour16', 3916, 'ทรงกลมและกรวย', pour16)
     def cone7():
         rot()

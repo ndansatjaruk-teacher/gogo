@@ -5478,3 +5478,12 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .pcs-rl{font-weight:800;color:#5A5287;min-width:44px;font-size:17px}
 .pcs-acts .pcs-act{background:#E6F4FF;border-color:#9CCBF0}
 .xfig .pcs-fig{max-height:200px}
+.pcs-num{font-size:18px}
+.pcs-side.wide{max-width:none}.pcs-side.wide .cy-tabs{flex-wrap:nowrap}
+.pcs-row.wide{justify-content:flex-start;gap:clamp(10px,1.6cqw,20px)}
+.pcs-row.wide .tg-scene.pcs-sv{max-width:46cqw}
+/* เททราย/น้ำบนกระดาน: ภาชนะเคลื่อนไปเอียงเท (--tx --ty --rot) สายไหล ชั้นใหม่โตขึ้น */
+@keyframes pcsPM{0%{transform:none}20%,80%{transform:translate(var(--tx),var(--ty)) rotate(var(--rot))}100%{transform:none}}
+@keyframes pcsST{0%,22%{opacity:0}26%,76%{opacity:1}80%,100%{opacity:0}}
+@keyframes pcsPD{0%,26%{opacity:1}76%,92%{opacity:0}100%{opacity:1}}
+@keyframes pcsGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}

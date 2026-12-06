@@ -58,8 +58,20 @@ function pcsPyr(n, o = {}) {
   if (show.includes('l')) { x += pcsL(P(A), P(Mf), PCS.l, 3.6); if (lab.l) { const q = P([A[0] * .6 + Mf[0] * .4, A[1] * .6 + Mf[1] * .4, A[2] * .6 + Mf[2] * .4]); x += pcsT(q[0] + 12, q[1] + 4, lab.l, PCS.l, 'start'); } }
   if (show.includes('e')) { x += pcsL(P(A), P(E), PCS.e, 3.6); if (lab.e) { const q = P([A[0] * .3 + E[0] * .7, A[1] * .3 + E[1] * .7, A[2] * .3 + E[2] * .7]); x += pcsT(q[0] + 12, q[1] + 8, lab.e, PCS.e, 'start'); } }
   if (o.apex) x += pcsDot(P(A), PCS.r, 8);
+  /* o.bare: คืนเฉพาะสิ่งที่วาดทับ (ไม่มีตัวพีระมิด) — ให้กระดานใช้รูปเดิม แล้วเติมทีละอย่างลงบนรูปนั้น */
+  const poly = (vs, col, op = .5) => `<path d="M${vs.map(q => `${s9r1(P(q)[0])} ${s9r1(P(q)[1])}`).join(' L')} Z" fill="${col}" fill-opacity="${op}" stroke="none"/>`;
+  if (o.bare && o.hl === 'faces') x = M.F.slice(1).map((f, i) => fr[i + 1] ? poly([M.V[i], M.V[(i + 1) % m], A], PCS.hlF, .75) : '').join('') + x;
+  if (o.bare && o.hl === 'face') x = poly([M.V[fe], E, A], PCS.hlF, .8) + x;
+  if (o.bare && o.hl === 'base') x = poly(M.V.slice(0, m), PCS.base, fr[0] ? .7 : .45) + x;
+  /* o.num: ติดเลขนับบนรูป — 'faces' หน้า · 'edges' สัน · 'verts' จุดยอด (ที่อยู่ด้านหลังเป็นสีจาง) */
+  if (o.num) { const c2 = P(C3), out = (p, d) => { const v = [p[0] - c2[0], p[1] - c2[1]], L = Math.hypot(...v) || 1; return [p[0] + v[0] / L * d, p[1] + v[1] / L * d]; }, tag = (p, t, col, faint) => pcsT(p[0], p[1] + 7, t, faint ? PCS.fade : col, 'middle', 'cy-lb pcs-num');
+    if (o.num === 'faces') { for (let i = 0; i < m; i++) { const q = P(s9mean([M.V[i], M.V[(i + 1) % m], A])); x += tag([q[0], q[1] + 8], i + 1, '#1B6B4A', !fr[i + 1]); } const qb = P(s9mean(M.V.slice(0, m))); x += tag([qb[0], qb[1] + 4], o.numBase ?? 'ฐาน', '#C2185B', !fr[0]); }
+    if (o.num === 'edges') { let k = 0; for (let i = 0; i < m; i++) { const q = out(P(s9mean([M.V[i], M.V[(i + 1) % m]])), 16); x += tag(q, ++k, '#C2185B', !(fr[0] || fr[i + 1])); }
+      for (let i = 0; i < m; i++) { const q = P([A[0] * .45 + M.V[i][0] * .55, A[1] * .45 + M.V[i][1] * .55, A[2] * .45 + M.V[i][2] * .55]), o2 = out(q, 14); x += tag(o2, ++k, '#1B6B4A', !(fr[i ? i : m] || fr[i + 1])); } }
+    if (o.num === 'verts') { M.V.forEach((v, i) => { const q = P(v), vis = i === m || fr[i ? i : m] || fr[i + 1] || fr[0]; x += `<circle cx="${s9r1(q[0])}" cy="${s9r1(q[1])}" r="6.5" fill="${vis ? PCS.r : PCS.fade}" stroke="#fff" stroke-width="2"/>` + tag(i === m ? [q[0], q[1] - 24] : out(q, 20), i + 1, PCS.r, !vis); }); } }
   if (lab.a) { const q = P(Mf); x += pcsT(q[0], q[1] + 24, lab.a, PCS.ink); }
   if (lab.d && o.rect) { const q = P(s9mean([E, M.V[(fe + 2) % m]])); x += pcsT(q[0] + 14, q[1] + 14, lab.d, PCS.ink, 'start'); }
+  if (o.bare) return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg">${x}</svg>`;
   return s9render([M], { W, H, yaw, pitch, pad: o.pad ?? 34, hidden: true, extra: x }).replace('class="t6-svg s9-svg"', 'class="t6-svg s9-svg cy-fig pcs-fig"');
 }
 /* ---------- กรวยตรง: o = { r, h (ขนาดในรูป) · show ['h','l','r','d'] · lab · apex · hl: 'base' } ---------- */
@@ -68,11 +80,13 @@ function pcsCone(o = {}) {
   const { pr } = pcsFit([M], { W, H, yaw, pitch, pad: o.pad ?? 34 }), A = [0, hh / 2, 0], O = [0, -hh / 2, 0], E = [r * Math.cos(-yaw), -hh / 2, r * Math.sin(-yaw)], E2 = [-E[0], E[1], -E[2]];
   const P = q => pr(q); let x = '';
   if (show.includes('tri')) x += `<path d="M${[A, O, E].map(q => `${s9r1(P(q)[0])} ${s9r1(P(q)[1])}`).join(' L')} Z" fill="${PCS.h}" fill-opacity=".16" stroke="none"/>`;
-  if (show.includes('d')) x += pcsL(P(E2), P(E), PCS.l, 3.4) + (lab.d ? pcsT(P(O)[0], P(O)[1] + 24, lab.d, PCS.l) : '');
+  if (show.includes('d')) x += pcsL(P(E2), P(E), PCS.l, 3.4) + (lab.d ? pcsT(P(s9mean([O, E2]))[0], P(s9mean([O, E2]))[1] + 26, lab.d, PCS.l) : '');
   if (show.includes('r')) x += pcsL(P(O), P(E), PCS.r, 3.4) + `<circle cx="${s9r1(P(O)[0])}" cy="${s9r1(P(O)[1])}" r="3.5" fill="${PCS.ink}"/>` + (lab.r ? pcsT(P(s9mean([O, E]))[0], P(s9mean([O, E]))[1] + 22, lab.r, PCS.r) : '');
   if (show.includes('h')) x += pcsL(P(A), P(O), PCS.h, 3, '7 5') + pcsRA(pr, O, [0, 1, 0], [Math.cos(-yaw), 0, Math.sin(-yaw)], r * .16) + (lab.h ? pcsT(P(s9mean([A, O]))[0] - 10, P(s9mean([A, O]))[1] + 6, lab.h, PCS.h, 'end') : '');
   if (show.includes('l')) x += pcsL(P(A), P(E), PCS.e, 3.6) + (lab.l ? pcsT(P(s9mean([A, E]))[0] + 12, P(s9mean([A, E]))[1] + 4, lab.l, PCS.e, 'start') : '');
   if (o.apex) x += pcsDot(P(A), PCS.r, 8);
+  if (o.bare && o.hl === 'base') x = `<path d="M${Array.from({ length: 48 }, (_, i) => { const t = i / 48 * 2 * Math.PI, q = P([r * Math.cos(t), -hh / 2, r * Math.sin(t)]); return `${s9r1(q[0])} ${s9r1(q[1])}`; }).join(' L')} Z" fill="${PCS.base}" fill-opacity=".6" stroke="#C2185B" stroke-width="3.5"/>` + x;
+  if (o.bare) return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg">${x}</svg>`;
   return s9render([M], { W, H, yaw, pitch, pad: o.pad ?? 34, hidden: true, extra: x }).replace('class="t6-svg s9-svg"', 'class="t6-svg s9-svg cy-fig pcs-fig"');
 }
 /* ---------- ทรงกระบอก (ใช้เทียบ) ---------- */
@@ -91,6 +105,7 @@ function pcsSph(o = {}) {
   s += `<ellipse cx="${cx + 6}" cy="${(o.half ? cy : cy + R) + 6}" rx="${R * .9}" ry="${R * .16}" fill="#2B2550" fill-opacity=".08"/>`;
   if (o.half) s += `<path d="M${cx - R} ${cy} A${R} ${R} 0 0 1 ${cx + R} ${cy} A${R} ${ry} 0 0 1 ${cx - R} ${cy} Z" fill="url(#${id})" stroke="${PCS.ink}" stroke-width="2.4"/><ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${ry}" fill="${s9shade(col, 1.05)}" fill-opacity=".55" stroke="${PCS.ink}" stroke-width="2"/>`;
   else s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${id})" stroke="${PCS.ink}" stroke-width="2.4"/><path d="M${cx - R} ${cy} A${R} ${ry} 0 0 0 ${cx + R} ${cy}" fill="none" stroke="${PCS.ink}" stroke-width="1.5"/><path d="M${cx - R} ${cy} A${R} ${ry} 0 0 1 ${cx + R} ${cy}" fill="none" stroke="${PCS.fade}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  if (o.bare) s = '';
   if (show.includes('gc')) s += `<ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${ry}" fill="${PCS.r}" fill-opacity=".22" stroke="${PCS.r}" stroke-width="3"/>`;
   if (show.includes('d')) s += pcsL([cx - R, cy], [cx + R, cy], PCS.l, 3.4) + (lab.d ? pcsT(cx, cy - 12, lab.d, PCS.l) : '');
   if (show.includes('r')) s += pcsL([cx, cy], [cx + R, cy], PCS.r, 3.4) + (lab.r ? pcsT(cx + R / 2, cy - 10, lab.r, PCS.r) : '');
@@ -104,20 +119,27 @@ function pcsNet(n, o = {}) {
   const T = B.map((p, i) => { const q = B[(i + 1) % n], mm = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], d = Math.hypot(...mm); return [p, q, [mm[0] + mm[0] / d * L, mm[1] + mm[1] / d * L], mm]; });
   const all = [...B, ...T.map(t => t[2])], xs = all.map(p => p[0]), ys = all.map(p => p[1]), k = Math.min((W - 30) / (Math.max(...xs) - Math.min(...xs)), (H - 30) / (Math.max(...ys) - Math.min(...ys)));
   const cx = W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * k, cy = H / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * k, X = p => [cx + p[0] * k, cy + p[1] * k], f = p => `${s9r1(X(p)[0])} ${s9r1(X(p)[1])}`;
-  let g = `<path d="M${B.map(f).join(' L')} Z" fill="${o.mono ? '#FFF3C4' : PCS.base}" stroke="${PCS.ink}" stroke-width="2.2"/>`;
-  T.forEach(t => { g += `<path d="M${t.slice(0, 3).map(f).join(' L')} Z" fill="${o.mono ? '#FFF3C4' : PCS.side}" stroke="${PCS.ink}" stroke-width="2.2"/>`; });
+  /* o.part: 'base' | 'tris' คืนเฉพาะส่วนนั้นเป็นสี (ใช้ระบายทับรูปคลี่สีเดียว o.mono บนกระดาน) */
+  let g = o.part === 'tris' ? '' : `<path d="M${B.map(f).join(' L')} Z" fill="${o.mono ? '#FFF3C4' : PCS.base}" stroke="${PCS.ink}" stroke-width="2.2"/>`;
+  if (o.part !== 'base') T.forEach(t => { g += `<path d="M${t.slice(0, 3).map(f).join(' L')} Z" fill="${o.mono ? '#FFF3C4' : PCS.side}" stroke="${PCS.ink}" stroke-width="2.2"/>`; });
+  if (o.part) return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg">${g}</svg>`;
   if (o.la) { const t = T[0], c = X(t[3]); g += pcsT(c[0], c[1] - 8, o.la); }
   if (o.ll) { const t = T[Math.floor(n / 2)], a = X(t[3]), b = X(t[2]); g += pcsL(a, b, PCS.l, 3, '6 4') + pcsT((a[0] + b[0]) / 2 + 10, (a[1] + b[1]) / 2 + 4, o.ll, PCS.l, 'start'); }
   return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig pcs-fig" aria-hidden="true">${g}</svg>`;
 }
 /* ---------- ผิวข้างกรวยคลี่ออก: รูปเสี้ยววงกลม (ภาค) รัศมี l + ฐานวงกลม (ด่าน 9–10) ---------- */
 function pcsSector(r, l, o = {}) {
-  const W = o.W || 340, H = o.H || 240, th = 2 * Math.PI * r / l, big = th > Math.PI, k = Math.min((H - 50) / (big ? 2 * l : l * 1.05), (W - 60) / (2 * l + (o.base ? 2.6 * r : 0))), L = l * k, Rb = r * k, cx = 26 + L, cy = big ? 24 + L : 26;
+  const W = o.W || 340, H = o.H || 240, th = 2 * Math.PI * r / l, big = th > Math.PI, k = Math.min((H - 50) / (big ? 2 * l : l * 1.05), (W - 60) / (2 * l + (o.base ? 2.6 * r : 0))), L = l * k, Rb = r * k, cx = o.base ? 26 + L : W / 2, cy = big ? 24 + L : 26;
   const a0 = Math.PI / 2 - th / 2, a1 = Math.PI / 2 + th / 2, p = a => [cx + L * Math.cos(a), cy + L * Math.sin(a)], P0 = p(a0), P1 = p(a1);
+  const bx = cx + L + Rb + 20, by = cy + L * .5, wrap = g => `<svg viewBox="0 0 ${W} ${H}" class="t6-svg">${g}</svg>`, mid = p(Math.PI / 2), cen = [cx + (mid[0] - cx) * .6, cy + (mid[1] - cy) * .6];
+  /* o.only: วาดเฉพาะชิ้นที่ต้องการทับรูปเดิม — 'circle' วงกลมรัศมี l ทั้งวง · 'arc' ส่วนโค้ง · 'labs' ป้ายพื้นที่ในภาคและในฐาน */
+  if (o.only === 'circle') return wrap(`<circle cx="${s9r1(cx)}" cy="${s9r1(cy)}" r="${s9r1(L)}" fill="none" stroke="${PCS.fade}" stroke-width="2.2" stroke-dasharray="7 6"/>` + (o.cl ? pcsT(cx - L * .72, cy - L * .72 + (big ? 0 : L), o.cl, PCS.fade, 'middle') : ''));
+  if (o.only === 'arc') return wrap(`<path d="M${s9r1(P0[0])} ${s9r1(P0[1])} A${s9r1(L)} ${s9r1(L)} 0 ${big ? 1 : 0} 1 ${s9r1(P1[0])} ${s9r1(P1[1])}" fill="none" stroke="${PCS.r}" stroke-width="5"/>` + (o.arc ? (() => { const t = a0 + th * .18, q = [cx + (L + 30) * Math.cos(t), cy + (L + 30) * Math.sin(t)]; return pcsT(q[0], q[1] + 7, o.arc, PCS.r, 'start'); })() : ''));
+  if (o.only === 'labs') return wrap((o.ls ? pcsT(cen[0], cen[1] + 7, o.ls, PCS.b || '#1F5F94') : '') + (o.rl ? pcsT(bx, by + 7, o.rl, '#A8104A') : ''));
   let s = `<path d="M${s9r1(cx)} ${s9r1(cy)} L${s9r1(P0[0])} ${s9r1(P0[1])} A${s9r1(L)} ${s9r1(L)} 0 ${big ? 1 : 0} 1 ${s9r1(P1[0])} ${s9r1(P1[1])} Z" fill="${PCS.cone}" stroke="${PCS.ink}" stroke-width="2.2"/>`;
   if (o.base) s += `<circle cx="${s9r1(cx + L + Rb + 20)}" cy="${s9r1(cy + L * .5)}" r="${s9r1(Rb)}" fill="${PCS.base}" stroke="${PCS.ink}" stroke-width="2.2"/>` + (o.rl ? pcsT(cx + L + Rb + 20, cy + L * .5 + 6, o.rl) : '');
   if (o.l) s += pcsL([cx, cy], P0, PCS.e, 3.2) + pcsT((cx + P0[0]) / 2 + 12, (cy + P0[1]) / 2, o.l, PCS.e, 'start');
-  if (o.arc) { const q = p(Math.PI / 2); s += `<path d="M${s9r1(P0[0])} ${s9r1(P0[1])} A${s9r1(L)} ${s9r1(L)} 0 ${big ? 1 : 0} 1 ${s9r1(P1[0])} ${s9r1(P1[1])}" fill="none" stroke="${PCS.r}" stroke-width="4.5"/>` + pcsT(q[0], q[1] + 24, o.arc, PCS.r); }
+  if (o.arc) { const q = p(Math.PI / 2); s += `<path d="M${s9r1(P0[0])} ${s9r1(P0[1])} A${s9r1(L)} ${s9r1(L)} 0 ${big ? 1 : 0} 1 ${s9r1(P1[0])} ${s9r1(P1[1])}" fill="none" stroke="${PCS.r}" stroke-width="4.5"/>` + (() => { const t = a0 + th * .18, q2 = [cx + (L + 30) * Math.cos(t), cy + (L + 30) * Math.sin(t)]; return pcsT(q2[0], q2[1] + 7, o.arc, PCS.r, 'start'); })(); }
   return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig pcs-fig" aria-hidden="true">${s}</svg>`;
 }
 
@@ -155,7 +177,12 @@ const pcsG1 = () => { const n = pcsP([3, 4, 5, 6]), m = pcsP([3, 4, 5, 6, 8]), w
     pcsOpt('bedge', { q: 'จากรูป เส้นสีชมพูเรียกว่าอะไร', fig: pcsF(4, { hl: 'bedge' }), opts: ['สันฐาน', 'สันข้าง', 'จุดยอด'], right: 'สันฐาน', hint: 'สันที่อยู่รอบฐาน', sig: 'be', diff: 2 }),
     pcsOpt('shape', { q: 'หน้าข้างของพีระมิดทุกชนิดเป็นรูปอะไร', opts: ['รูปสามเหลี่ยม', 'รูปสี่เหลี่ยมมุมฉาก', 'รูปเดียวกับฐาน'], right: 'รูปสามเหลี่ยม', hint: 'หน้าข้างทุกหน้ามีจุดยอดร่วมกัน', sig: 'sh', diff: 1 }),
     pcsTF('พีระมิดมีฐาน 2 ฐานที่เท่ากันทุกประการ', false, 'พีระมิดมีฐานเดียว ส่วนปริซึมมีฐาน 2 ฐาน', 2),
-    pcsNum('cnt', { q: `พีระมิดฐาน${PCS_TH[m]}มี${wt}ทั้งหมดกี่${w === 'verts' ? 'จุด' : wt}`, fig: pcsF(m), a: cnt, unit: w === 'verts' ? 'จุด' : wt, hint: 'ฐาน n เหลี่ยม: หน้า n + 1, สัน 2n, จุดยอด n + 1', sig: m + w, diff: 3 }),
+    pcsNum('cntF', { q: 'จากรูป พีระมิดนี้มีหน้าทั้งหมดกี่หน้า (นับฐานด้วย)', fig: pcsF(m), a: m + 1, unit: 'หน้า', hint: `ฐาน 1 หน้า + หน้าข้าง ${m} หน้า`, sig: 'f' + m, diff: 3 }),
+    pcsNum('cntE', { q: 'จากรูป พีระมิดนี้มีสันทั้งหมดกี่สัน', fig: pcsF(k), a: 2 * k, unit: 'สัน', hint: `สันฐาน ${k} สัน + สันข้าง ${k} สัน`, sig: 'e' + k, diff: 4 }),
+    pcsNum('cntV', { q: 'จากรูป พีระมิดนี้มีจุดยอดทั้งหมดกี่จุด', fig: pcsF(j), a: j + 1, unit: 'จุด', hint: `มุมของฐาน ${j} จุด + ยอดด้านบน 1 จุด`, sig: 'v' + j, diff: 3 }),
+    pcsNum('ledN', { q: `พีระมิดฐาน${PCS_TH[m]}มีสันข้างกี่สัน`, a: m, unit: 'สัน', hint: 'สันข้าง 1 สันต่อมุมของฐาน 1 มุม', sig: 'le' + m, diff: 2 }),
+    pcsNum('bedN', { q: `พีระมิดฐาน${PCS_TH[k]}มีสันฐานกี่สัน`, a: k, unit: 'สัน', hint: 'สันฐานคือด้านของรูปฐาน', sig: 'bn' + k, diff: 2 }),
+    pcsOpt('byAll', { q: `พีระมิดรูปหนึ่งมีสันทั้งหมด ${2 * j} สัน ฐานเป็นรูปอะไร`, opts: [j, ...[3, 4, 5, 6, 8].filter(x => x !== j && x !== 2 * j)].slice(0, 3).map(x => `รูป${PCS_TH[x]}`), right: `รูป${PCS_TH[j]}`, hint: 'สันทั้งหมด = 2 × จำนวนด้านของฐาน', sig: 'ba' + j, diff: 5 }),
     pcsNum('lat', { q: `พีระมิดฐาน${PCS_TH[j]}มีหน้าข้างกี่หน้า`, a: j, unit: 'หน้า', hint: 'ฐานมีกี่ด้าน ก็มีหน้าข้างเท่านั้น', sig: 'lt' + j, diff: 2 }),
     pcsOpt('byE', { q: `พีระมิดรูปหนึ่งมีสันข้าง ${k} สัน ฐานเป็นรูปอะไร`, opts: [k, ...[3, 4, 5, 6, 8].filter(x => x !== k).slice(0, 2)].map(x => `รูป${PCS_TH[x]}`), right: `รูป${PCS_TH[k]}`, hint: 'สันข้าง 1 เส้นต่อมุมของฐาน 1 มุม', sig: 'be' + k, diff: 4 }),
     pcsOpt('cmp', { q: 'ข้อใดเป็นข้อแตกต่างระหว่างปริซึมกับพีระมิด', opts: ['ปริซึมมีฐาน 2 ฐาน พีระมิดมีฐานเดียวและมีจุดยอด', 'ปริซึมมีหน้าข้างเป็นรูปสามเหลี่ยม', 'พีระมิดไม่มีสัน'], right: 'ปริซึมมีฐาน 2 ฐาน พีระมิดมีฐานเดียวและมีจุดยอด', hint: 'นึกถึงกล่องกับหลังคาแหลม', sig: 'c', diff: 3 }),
