@@ -5485,6 +5485,15 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .pcs-rl{font-weight:800;color:#5A5287;min-width:44px;font-size:17px}
 .pcs-acts .pcs-act{background:#E6F4FF;border-color:#9CCBF0}
 .xfig .pcs-fig{max-height:200px}
+.pcs-num{font-size:18px}
+.pcs-side.wide{max-width:none}.pcs-side.wide .cy-tabs{flex-wrap:nowrap}
+.pcs-row.wide{justify-content:flex-start;gap:clamp(10px,1.6cqw,20px)}
+.pcs-row.wide .tg-scene.pcs-sv{max-width:46cqw}
+/* เททราย/น้ำบนกระดาน: ภาชนะเคลื่อนไปเอียงเท (--tx --ty --rot) สายไหล ชั้นใหม่โตขึ้น */
+@keyframes pcsPM{0%{transform:none}20%,80%{transform:translate(var(--tx),var(--ty)) rotate(var(--rot))}100%{transform:none}}
+@keyframes pcsST{0%,22%{opacity:0}26%,76%{opacity:1}80%,100%{opacity:0}}
+@keyframes pcsPD{0%,26%{opacity:1}76%,92%{opacity:0}100%{opacity:1}}
+@keyframes pcsGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -45908,8 +45917,20 @@ function pcsPyr(n, o = {}) {
   if (show.includes('l')) { x += pcsL(P(A), P(Mf), PCS.l, 3.6); if (lab.l) { const q = P([A[0] * .6 + Mf[0] * .4, A[1] * .6 + Mf[1] * .4, A[2] * .6 + Mf[2] * .4]); x += pcsT(q[0] + 12, q[1] + 4, lab.l, PCS.l, 'start'); } }
   if (show.includes('e')) { x += pcsL(P(A), P(E), PCS.e, 3.6); if (lab.e) { const q = P([A[0] * .3 + E[0] * .7, A[1] * .3 + E[1] * .7, A[2] * .3 + E[2] * .7]); x += pcsT(q[0] + 12, q[1] + 8, lab.e, PCS.e, 'start'); } }
   if (o.apex) x += pcsDot(P(A), PCS.r, 8);
+  /* o.bare: คืนเฉพาะสิ่งที่วาดทับ (ไม่มีตัวพีระมิด) — ให้กระดานใช้รูปเดิม แล้วเติมทีละอย่างลงบนรูปนั้น */
+  const poly = (vs, col, op = .5) => `<path d="M${vs.map(q => `${s9r1(P(q)[0])} ${s9r1(P(q)[1])}`).join(' L')} Z" fill="${col}" fill-opacity="${op}" stroke="none"/>`;
+  if (o.bare && o.hl === 'faces') x = M.F.slice(1).map((f, i) => fr[i + 1] ? poly([M.V[i], M.V[(i + 1) % m], A], PCS.hlF, .75) : '').join('') + x;
+  if (o.bare && o.hl === 'face') x = poly([M.V[fe], E, A], PCS.hlF, .8) + x;
+  if (o.bare && o.hl === 'base') x = poly(M.V.slice(0, m), PCS.base, fr[0] ? .7 : .45) + x;
+  /* o.num: ติดเลขนับบนรูป — 'faces' หน้า · 'edges' สัน · 'verts' จุดยอด (ที่อยู่ด้านหลังเป็นสีจาง) */
+  if (o.num) { const c2 = P(C3), out = (p, d) => { const v = [p[0] - c2[0], p[1] - c2[1]], L = Math.hypot(...v) || 1; return [p[0] + v[0] / L * d, p[1] + v[1] / L * d]; }, tag = (p, t, col, faint) => pcsT(p[0], p[1] + 7, t, faint ? PCS.fade : col, 'middle', 'cy-lb pcs-num');
+    if (o.num === 'faces') { for (let i = 0; i < m; i++) { const q = P(s9mean([M.V[i], M.V[(i + 1) % m], A])); x += tag([q[0], q[1] + 8], i + 1, '#1B6B4A', !fr[i + 1]); } const qb = P(s9mean(M.V.slice(0, m))); x += tag([qb[0], qb[1] + 4], o.numBase ?? 'ฐาน', '#C2185B', !fr[0]); }
+    if (o.num === 'edges') { let k = 0; for (let i = 0; i < m; i++) { const q = out(P(s9mean([M.V[i], M.V[(i + 1) % m]])), 16); x += tag(q, ++k, '#C2185B', !(fr[0] || fr[i + 1])); }
+      for (let i = 0; i < m; i++) { const q = P([A[0] * .45 + M.V[i][0] * .55, A[1] * .45 + M.V[i][1] * .55, A[2] * .45 + M.V[i][2] * .55]), o2 = out(q, 14); x += tag(o2, ++k, '#1B6B4A', !(fr[i ? i : m] || fr[i + 1])); } }
+    if (o.num === 'verts') { M.V.forEach((v, i) => { const q = P(v), vis = i === m || fr[i ? i : m] || fr[i + 1] || fr[0]; x += `<circle cx="${s9r1(q[0])}" cy="${s9r1(q[1])}" r="6.5" fill="${vis ? PCS.r : PCS.fade}" stroke="#fff" stroke-width="2"/>` + tag(i === m ? [q[0], q[1] - 24] : out(q, 20), i + 1, PCS.r, !vis); }); } }
   if (lab.a) { const q = P(Mf); x += pcsT(q[0], q[1] + 24, lab.a, PCS.ink); }
   if (lab.d && o.rect) { const q = P(s9mean([E, M.V[(fe + 2) % m]])); x += pcsT(q[0] + 14, q[1] + 14, lab.d, PCS.ink, 'start'); }
+  if (o.bare) return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg">${x}</svg>`;
   return s9render([M], { W, H, yaw, pitch, pad: o.pad ?? 34, hidden: true, extra: x }).replace('class="t6-svg s9-svg"', 'class="t6-svg s9-svg cy-fig pcs-fig"');
 }
 /* ---------- กรวยตรง: o = { r, h (ขนาดในรูป) · show ['h','l','r','d'] · lab · apex · hl: 'base' } ---------- */
@@ -45918,11 +45939,13 @@ function pcsCone(o = {}) {
   const { pr } = pcsFit([M], { W, H, yaw, pitch, pad: o.pad ?? 34 }), A = [0, hh / 2, 0], O = [0, -hh / 2, 0], E = [r * Math.cos(-yaw), -hh / 2, r * Math.sin(-yaw)], E2 = [-E[0], E[1], -E[2]];
   const P = q => pr(q); let x = '';
   if (show.includes('tri')) x += `<path d="M${[A, O, E].map(q => `${s9r1(P(q)[0])} ${s9r1(P(q)[1])}`).join(' L')} Z" fill="${PCS.h}" fill-opacity=".16" stroke="none"/>`;
-  if (show.includes('d')) x += pcsL(P(E2), P(E), PCS.l, 3.4) + (lab.d ? pcsT(P(O)[0], P(O)[1] + 24, lab.d, PCS.l) : '');
+  if (show.includes('d')) x += pcsL(P(E2), P(E), PCS.l, 3.4) + (lab.d ? pcsT(P(s9mean([O, E2]))[0], P(s9mean([O, E2]))[1] + 26, lab.d, PCS.l) : '');
   if (show.includes('r')) x += pcsL(P(O), P(E), PCS.r, 3.4) + `<circle cx="${s9r1(P(O)[0])}" cy="${s9r1(P(O)[1])}" r="3.5" fill="${PCS.ink}"/>` + (lab.r ? pcsT(P(s9mean([O, E]))[0], P(s9mean([O, E]))[1] + 22, lab.r, PCS.r) : '');
   if (show.includes('h')) x += pcsL(P(A), P(O), PCS.h, 3, '7 5') + pcsRA(pr, O, [0, 1, 0], [Math.cos(-yaw), 0, Math.sin(-yaw)], r * .16) + (lab.h ? pcsT(P(s9mean([A, O]))[0] - 10, P(s9mean([A, O]))[1] + 6, lab.h, PCS.h, 'end') : '');
   if (show.includes('l')) x += pcsL(P(A), P(E), PCS.e, 3.6) + (lab.l ? pcsT(P(s9mean([A, E]))[0] + 12, P(s9mean([A, E]))[1] + 4, lab.l, PCS.e, 'start') : '');
   if (o.apex) x += pcsDot(P(A), PCS.r, 8);
+  if (o.bare && o.hl === 'base') x = `<path d="M${Array.from({ length: 48 }, (_, i) => { const t = i / 48 * 2 * Math.PI, q = P([r * Math.cos(t), -hh / 2, r * Math.sin(t)]); return `${s9r1(q[0])} ${s9r1(q[1])}`; }).join(' L')} Z" fill="${PCS.base}" fill-opacity=".6" stroke="#C2185B" stroke-width="3.5"/>` + x;
+  if (o.bare) return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg">${x}</svg>`;
   return s9render([M], { W, H, yaw, pitch, pad: o.pad ?? 34, hidden: true, extra: x }).replace('class="t6-svg s9-svg"', 'class="t6-svg s9-svg cy-fig pcs-fig"');
 }
 /* ---------- ทรงกระบอก (ใช้เทียบ) ---------- */
@@ -45941,6 +45964,7 @@ function pcsSph(o = {}) {
   s += `<ellipse cx="${cx + 6}" cy="${(o.half ? cy : cy + R) + 6}" rx="${R * .9}" ry="${R * .16}" fill="#2B2550" fill-opacity=".08"/>`;
   if (o.half) s += `<path d="M${cx - R} ${cy} A${R} ${R} 0 0 1 ${cx + R} ${cy} A${R} ${ry} 0 0 1 ${cx - R} ${cy} Z" fill="url(#${id})" stroke="${PCS.ink}" stroke-width="2.4"/><ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${ry}" fill="${s9shade(col, 1.05)}" fill-opacity=".55" stroke="${PCS.ink}" stroke-width="2"/>`;
   else s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${id})" stroke="${PCS.ink}" stroke-width="2.4"/><path d="M${cx - R} ${cy} A${R} ${ry} 0 0 0 ${cx + R} ${cy}" fill="none" stroke="${PCS.ink}" stroke-width="1.5"/><path d="M${cx - R} ${cy} A${R} ${ry} 0 0 1 ${cx + R} ${cy}" fill="none" stroke="${PCS.fade}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  if (o.bare) s = '';
   if (show.includes('gc')) s += `<ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${ry}" fill="${PCS.r}" fill-opacity=".22" stroke="${PCS.r}" stroke-width="3"/>`;
   if (show.includes('d')) s += pcsL([cx - R, cy], [cx + R, cy], PCS.l, 3.4) + (lab.d ? pcsT(cx, cy - 12, lab.d, PCS.l) : '');
   if (show.includes('r')) s += pcsL([cx, cy], [cx + R, cy], PCS.r, 3.4) + (lab.r ? pcsT(cx + R / 2, cy - 10, lab.r, PCS.r) : '');
@@ -45954,20 +45978,27 @@ function pcsNet(n, o = {}) {
   const T = B.map((p, i) => { const q = B[(i + 1) % n], mm = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], d = Math.hypot(...mm); return [p, q, [mm[0] + mm[0] / d * L, mm[1] + mm[1] / d * L], mm]; });
   const all = [...B, ...T.map(t => t[2])], xs = all.map(p => p[0]), ys = all.map(p => p[1]), k = Math.min((W - 30) / (Math.max(...xs) - Math.min(...xs)), (H - 30) / (Math.max(...ys) - Math.min(...ys)));
   const cx = W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * k, cy = H / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * k, X = p => [cx + p[0] * k, cy + p[1] * k], f = p => `${s9r1(X(p)[0])} ${s9r1(X(p)[1])}`;
-  let g = `<path d="M${B.map(f).join(' L')} Z" fill="${o.mono ? '#FFF3C4' : PCS.base}" stroke="${PCS.ink}" stroke-width="2.2"/>`;
-  T.forEach(t => { g += `<path d="M${t.slice(0, 3).map(f).join(' L')} Z" fill="${o.mono ? '#FFF3C4' : PCS.side}" stroke="${PCS.ink}" stroke-width="2.2"/>`; });
+  /* o.part: 'base' | 'tris' คืนเฉพาะส่วนนั้นเป็นสี (ใช้ระบายทับรูปคลี่สีเดียว o.mono บนกระดาน) */
+  let g = o.part === 'tris' ? '' : `<path d="M${B.map(f).join(' L')} Z" fill="${o.mono ? '#FFF3C4' : PCS.base}" stroke="${PCS.ink}" stroke-width="2.2"/>`;
+  if (o.part !== 'base') T.forEach(t => { g += `<path d="M${t.slice(0, 3).map(f).join(' L')} Z" fill="${o.mono ? '#FFF3C4' : PCS.side}" stroke="${PCS.ink}" stroke-width="2.2"/>`; });
+  if (o.part) return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg">${g}</svg>`;
   if (o.la) { const t = T[0], c = X(t[3]); g += pcsT(c[0], c[1] - 8, o.la); }
   if (o.ll) { const t = T[Math.floor(n / 2)], a = X(t[3]), b = X(t[2]); g += pcsL(a, b, PCS.l, 3, '6 4') + pcsT((a[0] + b[0]) / 2 + 10, (a[1] + b[1]) / 2 + 4, o.ll, PCS.l, 'start'); }
   return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig pcs-fig" aria-hidden="true">${g}</svg>`;
 }
 /* ---------- ผิวข้างกรวยคลี่ออก: รูปเสี้ยววงกลม (ภาค) รัศมี l + ฐานวงกลม (ด่าน 9–10) ---------- */
 function pcsSector(r, l, o = {}) {
-  const W = o.W || 340, H = o.H || 240, th = 2 * Math.PI * r / l, big = th > Math.PI, k = Math.min((H - 50) / (big ? 2 * l : l * 1.05), (W - 60) / (2 * l + (o.base ? 2.6 * r : 0))), L = l * k, Rb = r * k, cx = 26 + L, cy = big ? 24 + L : 26;
+  const W = o.W || 340, H = o.H || 240, th = 2 * Math.PI * r / l, big = th > Math.PI, k = Math.min((H - 50) / (big ? 2 * l : l * 1.05), (W - 60) / (2 * l + (o.base ? 2.6 * r : 0))), L = l * k, Rb = r * k, cx = o.base ? 26 + L : W / 2, cy = big ? 24 + L : 26;
   const a0 = Math.PI / 2 - th / 2, a1 = Math.PI / 2 + th / 2, p = a => [cx + L * Math.cos(a), cy + L * Math.sin(a)], P0 = p(a0), P1 = p(a1);
+  const bx = cx + L + Rb + 20, by = cy + L * .5, wrap = g => `<svg viewBox="0 0 ${W} ${H}" class="t6-svg">${g}</svg>`, mid = p(Math.PI / 2), cen = [cx + (mid[0] - cx) * .6, cy + (mid[1] - cy) * .6];
+  /* o.only: วาดเฉพาะชิ้นที่ต้องการทับรูปเดิม — 'circle' วงกลมรัศมี l ทั้งวง · 'arc' ส่วนโค้ง · 'labs' ป้ายพื้นที่ในภาคและในฐาน */
+  if (o.only === 'circle') return wrap(`<circle cx="${s9r1(cx)}" cy="${s9r1(cy)}" r="${s9r1(L)}" fill="none" stroke="${PCS.fade}" stroke-width="2.2" stroke-dasharray="7 6"/>` + (o.cl ? pcsT(cx - L * .72, cy - L * .72 + (big ? 0 : L), o.cl, PCS.fade, 'middle') : ''));
+  if (o.only === 'arc') return wrap(`<path d="M${s9r1(P0[0])} ${s9r1(P0[1])} A${s9r1(L)} ${s9r1(L)} 0 ${big ? 1 : 0} 1 ${s9r1(P1[0])} ${s9r1(P1[1])}" fill="none" stroke="${PCS.r}" stroke-width="5"/>` + (o.arc ? (() => { const t = a0 + th * .18, q = [cx + (L + 30) * Math.cos(t), cy + (L + 30) * Math.sin(t)]; return pcsT(q[0], q[1] + 7, o.arc, PCS.r, 'start'); })() : ''));
+  if (o.only === 'labs') return wrap((o.ls ? pcsT(cen[0], cen[1] + 7, o.ls, PCS.b || '#1F5F94') : '') + (o.rl ? pcsT(bx, by + 7, o.rl, '#A8104A') : ''));
   let s = `<path d="M${s9r1(cx)} ${s9r1(cy)} L${s9r1(P0[0])} ${s9r1(P0[1])} A${s9r1(L)} ${s9r1(L)} 0 ${big ? 1 : 0} 1 ${s9r1(P1[0])} ${s9r1(P1[1])} Z" fill="${PCS.cone}" stroke="${PCS.ink}" stroke-width="2.2"/>`;
   if (o.base) s += `<circle cx="${s9r1(cx + L + Rb + 20)}" cy="${s9r1(cy + L * .5)}" r="${s9r1(Rb)}" fill="${PCS.base}" stroke="${PCS.ink}" stroke-width="2.2"/>` + (o.rl ? pcsT(cx + L + Rb + 20, cy + L * .5 + 6, o.rl) : '');
   if (o.l) s += pcsL([cx, cy], P0, PCS.e, 3.2) + pcsT((cx + P0[0]) / 2 + 12, (cy + P0[1]) / 2, o.l, PCS.e, 'start');
-  if (o.arc) { const q = p(Math.PI / 2); s += `<path d="M${s9r1(P0[0])} ${s9r1(P0[1])} A${s9r1(L)} ${s9r1(L)} 0 ${big ? 1 : 0} 1 ${s9r1(P1[0])} ${s9r1(P1[1])}" fill="none" stroke="${PCS.r}" stroke-width="4.5"/>` + pcsT(q[0], q[1] + 24, o.arc, PCS.r); }
+  if (o.arc) { const q = p(Math.PI / 2); s += `<path d="M${s9r1(P0[0])} ${s9r1(P0[1])} A${s9r1(L)} ${s9r1(L)} 0 ${big ? 1 : 0} 1 ${s9r1(P1[0])} ${s9r1(P1[1])}" fill="none" stroke="${PCS.r}" stroke-width="4.5"/>` + (() => { const t = a0 + th * .18, q2 = [cx + (L + 30) * Math.cos(t), cy + (L + 30) * Math.sin(t)]; return pcsT(q2[0], q2[1] + 7, o.arc, PCS.r, 'start'); })(); }
   return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig pcs-fig" aria-hidden="true">${s}</svg>`;
 }
 
@@ -46005,7 +46036,12 @@ const pcsG1 = () => { const n = pcsP([3, 4, 5, 6]), m = pcsP([3, 4, 5, 6, 8]), w
     pcsOpt('bedge', { q: 'จากรูป เส้นสีชมพูเรียกว่าอะไร', fig: pcsF(4, { hl: 'bedge' }), opts: ['สันฐาน', 'สันข้าง', 'จุดยอด'], right: 'สันฐาน', hint: 'สันที่อยู่รอบฐาน', sig: 'be', diff: 2 }),
     pcsOpt('shape', { q: 'หน้าข้างของพีระมิดทุกชนิดเป็นรูปอะไร', opts: ['รูปสามเหลี่ยม', 'รูปสี่เหลี่ยมมุมฉาก', 'รูปเดียวกับฐาน'], right: 'รูปสามเหลี่ยม', hint: 'หน้าข้างทุกหน้ามีจุดยอดร่วมกัน', sig: 'sh', diff: 1 }),
     pcsTF('พีระมิดมีฐาน 2 ฐานที่เท่ากันทุกประการ', false, 'พีระมิดมีฐานเดียว ส่วนปริซึมมีฐาน 2 ฐาน', 2),
-    pcsNum('cnt', { q: `พีระมิดฐาน${PCS_TH[m]}มี${wt}ทั้งหมดกี่${w === 'verts' ? 'จุด' : wt}`, fig: pcsF(m), a: cnt, unit: w === 'verts' ? 'จุด' : wt, hint: 'ฐาน n เหลี่ยม: หน้า n + 1, สัน 2n, จุดยอด n + 1', sig: m + w, diff: 3 }),
+    pcsNum('cntF', { q: 'จากรูป พีระมิดนี้มีหน้าทั้งหมดกี่หน้า (นับฐานด้วย)', fig: pcsF(m), a: m + 1, unit: 'หน้า', hint: `ฐาน 1 หน้า + หน้าข้าง ${m} หน้า`, sig: 'f' + m, diff: 3 }),
+    pcsNum('cntE', { q: 'จากรูป พีระมิดนี้มีสันทั้งหมดกี่สัน', fig: pcsF(k), a: 2 * k, unit: 'สัน', hint: `สันฐาน ${k} สัน + สันข้าง ${k} สัน`, sig: 'e' + k, diff: 4 }),
+    pcsNum('cntV', { q: 'จากรูป พีระมิดนี้มีจุดยอดทั้งหมดกี่จุด', fig: pcsF(j), a: j + 1, unit: 'จุด', hint: `มุมของฐาน ${j} จุด + ยอดด้านบน 1 จุด`, sig: 'v' + j, diff: 3 }),
+    pcsNum('ledN', { q: `พีระมิดฐาน${PCS_TH[m]}มีสันข้างกี่สัน`, a: m, unit: 'สัน', hint: 'สันข้าง 1 สันต่อมุมของฐาน 1 มุม', sig: 'le' + m, diff: 2 }),
+    pcsNum('bedN', { q: `พีระมิดฐาน${PCS_TH[k]}มีสันฐานกี่สัน`, a: k, unit: 'สัน', hint: 'สันฐานคือด้านของรูปฐาน', sig: 'bn' + k, diff: 2 }),
+    pcsOpt('byAll', { q: `พีระมิดรูปหนึ่งมีสันทั้งหมด ${2 * j} สัน ฐานเป็นรูปอะไร`, opts: [j, ...[3, 4, 5, 6, 8].filter(x => x !== j && x !== 2 * j)].slice(0, 3).map(x => `รูป${PCS_TH[x]}`), right: `รูป${PCS_TH[j]}`, hint: 'สันทั้งหมด = 2 × จำนวนด้านของฐาน', sig: 'ba' + j, diff: 5 }),
     pcsNum('lat', { q: `พีระมิดฐาน${PCS_TH[j]}มีหน้าข้างกี่หน้า`, a: j, unit: 'หน้า', hint: 'ฐานมีกี่ด้าน ก็มีหน้าข้างเท่านั้น', sig: 'lt' + j, diff: 2 }),
     pcsOpt('byE', { q: `พีระมิดรูปหนึ่งมีสันข้าง ${k} สัน ฐานเป็นรูปอะไร`, opts: [k, ...[3, 4, 5, 6, 8].filter(x => x !== k).slice(0, 2)].map(x => `รูป${PCS_TH[x]}`), right: `รูป${PCS_TH[k]}`, hint: 'สันข้าง 1 เส้นต่อมุมของฐาน 1 มุม', sig: 'be' + k, diff: 4 }),
     pcsOpt('cmp', { q: 'ข้อใดเป็นข้อแตกต่างระหว่างปริซึมกับพีระมิด', opts: ['ปริซึมมีฐาน 2 ฐาน พีระมิดมีฐานเดียวและมีจุดยอด', 'ปริซึมมีหน้าข้างเป็นรูปสามเหลี่ยม', 'พีระมิดไม่มีสัน'], right: 'ปริซึมมีฐาน 2 ฐาน พีระมิดมีฐานเดียวและมีจุดยอด', hint: 'นึกถึงกล่องกับหลังคาแหลม', sig: 'c', diff: 3 }),
@@ -60769,18 +60805,25 @@ function pcsdLab(o) {
     fig.addEventListener('pointermove', e => { if (!d || e.pointerId !== d[4]) return; e.preventDefault(); const ny = d[2] + (e.clientX - d[0]) * .012, np = Math.max(o.pmin ?? -.9, Math.min(1.3, d[3] + (e.clientY - d[1]) * .01)); v.turn += Math.abs(ny - v.yaw) + Math.abs(np - v.pitch); v.yaw = ny; v.pitch = np; redraw(); });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => fig.addEventListener(t, e => { if (!d || e.pointerId !== d[4]) return; d = null; sfx.tap(); draw(); })); }
   if (o.drag) tgDrag(fig, p => { const n = o.drag(p, st); if (n) { Object.assign(st, n); redraw(); } });
-  const side = h('div', { class: 'pcs-side' }, ...rows, ...(acts ? [acts] : []));
-  wrap.append(h('div', { class: 'cap', html: o.cap }), mis.el, h('div', { class: 'tg-row pcs-row' }, fig, side), out); draw(); return wrap;
+  const side = h('div', { class: 'pcs-side' + (o.wide ? ' wide' : '') }, ...rows, ...(acts ? [acts] : []));
+  wrap.append(h('div', { class: 'cap', html: o.cap }), mis.el, h('div', { class: 'tg-row pcs-row' + (o.wide ? ' wide' : '') }, fig, side), out); draw(); return wrap;
 }
 const pcsdSv = (W, H, s) => `<svg viewBox="0 0 ${W} ${H}" class="tg-scene pcs-sv" aria-hidden="true">${s}</svg>`;
 
 /* ① หมุนพีระมิด เปลี่ยนฐาน แตะดูส่วนประกอบ */
 const PCSD_PART = { base: ['ฐาน', 'รูปหลายเหลี่ยม 1 รูป อยู่ด้านล่าง (หมุนขึ้นจะเห็นใต้ฐาน)'], apex: ['จุดยอด', 'จุดที่หน้าข้างทุกหน้ามาพบกัน ไม่อยู่บนระนาบของฐาน'], faces: ['หน้าข้าง', 'รูปสามเหลี่ยมที่มีจุดยอดร่วมกัน'], ledges: ['สันข้าง', 'เส้นจากมุมของฐานไปที่จุดยอด'], bedges: ['สันฐาน', 'ด้านของรูปฐาน'] };
-const pcsdPartsLab = () => pcsdLab({ rot: 1, cap: '<b>ลากบนรูป</b>เพื่อหมุนพีระมิด · แตะเลือกฐาน แล้วแตะชื่อส่วนประกอบเพื่อดูว่าอยู่ตรงไหน', st0: { n: 4, part: null, parts: [] },
+const pcsdPartsLab = () => pcsdLab({ rot: 1, wide: 1, cap: '<b>ลากบนรูป</b>เพื่อหมุนพีระมิด — แตะเลือกฐาน แล้วแตะชื่อส่วนประกอบเพื่อดูว่าอยู่ตรงไหน', st0: { n: 4, part: null, parts: [] },
   rows: [{ key: 'n', lab: 'ฐาน', opts: [3, 4, 5, 6].map(n => [`${PCS_TH[n]}`, n]) }, { key: 'part', lab: 'ดู', opts: Object.entries(PCSD_PART).map(([k, v]) => [v[0], k]), on: st => ({ parts: [...new Set([...st.parts, st.part])] }) }],
   svg: (st, v) => pcsdSv(440, 320, pcsdIn(pcsPyr(st.n, { W: 440, H: 320, yaw: v.yaw, pitch: v.pitch, hl: st.part === 'apex' ? null : st.part, apex: st.part === 'apex', pad: 40 }))),
-  info: st => { const n = st.n, c = { base: 1, apex: 1, faces: n, ledges: n, bedges: n }; return `พีระมิดฐาน${PCS_TH[n]}: หน้า <b>${n + 1}</b> (ฐาน 1 + หน้าข้าง ${n}) สัน <b>${2 * n}</b> จุดยอด <b>${n + 1}</b>` + (st.part ? ` — <b>${PCSD_PART[st.part][0]}</b> มี ${c[st.part]} ${st.part === 'faces' ? 'หน้า' : st.part === 'base' ? 'ฐาน' : st.part === 'apex' ? 'จุด' : 'สัน'} — ${PCSD_PART[st.part][1]}` : ''); },
+  info: st => st.part ? `<b>${PCSD_PART[st.part][0]}</b> — ${PCSD_PART[st.part][1]}` : `พีระมิดฐาน${PCS_TH[st.n]} — แตะชื่อส่วนประกอบด้านขวา`,
   missions: [['ลากหมุนพีระมิดดูรอบ ๆ', st => st.turn > 1.6], ['แตะดูส่วนประกอบให้ครบ 5 อย่าง', st => st.parts.length >= 5], ['ลองพีระมิดฐานอื่นอีก 2 แบบ', st => (st.seen.n?.size || 0) >= 2]] });
+/* ① (หน้าแยก) นับหน้า สัน จุดยอด — ติดเลขลงบนรูปที่หมุนได้ */
+const PCSD_CNT = { faces: ['หน้า', n => `หน้าข้าง ${n} + ฐาน 1 = <b>${n + 1} หน้า</b>`], edges: ['สัน', n => `สันฐาน ${n} (ชมพู) + สันข้าง ${n} (เขียว) = <b>${2 * n} สัน</b>`], verts: ['จุดยอด', n => `มุมของฐาน ${n} + ยอดด้านบน 1 = <b>${n + 1} จุด</b>`] };
+const pcsdCountLab = () => pcsdLab({ rot: 1, wide: 1, cap: 'แตะเลือกฐาน แล้วแตะ<b>นับ</b>ดูเลขบนรูป (เลขสีจางอยู่ด้านหลัง ลากหมุนดูได้)', st0: { n: 5, c: null, done: [] },
+  rows: [{ key: 'n', lab: 'ฐาน', opts: [3, 4, 5, 6].map(n => [`${PCS_TH[n]}`, n]), on: st => (st.c ? { done: [...new Set([...st.done, `${st.n}${st.c}`])] } : {}) }, { key: 'c', lab: 'นับ', opts: Object.entries(PCSD_CNT).map(([k, v]) => [v[0], k]), on: st => ({ done: [...new Set([...st.done, `${st.n}${st.c}`])] }) }],
+  svg: (st, v) => { const F = { W: 440, H: 320, yaw: v.yaw, pitch: v.pitch, pad: 46 }; return pcsdSv(440, 320, pcsdIn(pcsPyr(st.n, F)) + (st.c ? pcsdIn(pcsPyr(st.n, { ...F, bare: 1, num: st.c, hl: st.c === 'edges' ? 'bedges' : null })) + (st.c === 'edges' ? pcsdIn(pcsPyr(st.n, { ...F, bare: 1, hl: 'ledges' })) : '') : '')); },
+  info: st => st.c ? `พีระมิดฐาน${PCS_TH[st.n]}: ${PCSD_CNT[st.c][1](st.n)}` : `พีระมิดฐาน${PCS_TH[st.n]} — แตะ หน้า สัน หรือ จุดยอด เพื่อนับ`,
+  missions: [['นับหน้า สัน และจุดยอดให้ครบ', st => ['faces', 'edges', 'verts'].every(c => st.done.some(d => d.endsWith(c)))], ['นับของพีระมิดฐานอื่นอีกแบบ', st => new Set(st.done.map(d => d[0])).size >= 2], ['ลากหมุนดูด้านหลัง', st => st.turn > 1.2]] });
 
 /* ② เปลี่ยนความสูงของพีระมิด (ฐานจัตุรัสด้าน 6) ดู h l และสันข้าง */
 const pcsdHeightLab = () => pcsdLab({ rot: 1, pmin: -.1, cap: 'แตะเลือก<b>ความสูง h</b> ของพีระมิดฐานจัตุรัสยาวด้านละ 6 หน่วย ดูว่าความสูงเอียง l และสันข้างเปลี่ยนตามอย่างไร (ลากบนรูปเพื่อหมุน)', st0: { h: 6 },
@@ -60813,39 +60856,74 @@ function pcsdFold() {
   wrap.append(h('div', { class: 'cap', html: '<b>ลากจุดสีส้ม</b> (หรือลากบนรูป) ไปทางขวาเพื่อคลี่พีระมิดออก ลากกลับเพื่อพับ · แตะเลือกรูปของฐาน' }), mis.el, h('div', { class: 'tg-row pcs-row' }, fig, h('div', { class: 'pcs-side' }, tabs)), out); setN(4); return wrap;
 }
 
-/* ⑤ ⑪ ⑯ เทน้ำ/ทราย: ภาชนะต้นทางเทลงภาชนะปลายทาง (ภาพหน้าตรงแบบเฉียง) */
-const PCSD_W = '#7EC8F2';
-function pcsdPourSvg(o) { /* o = { box: 'prism' | 'cyl', src: 'pyr' | 'cone' | 'sph', lv, sf (น้ำในต้นทาง 0..1), hk (สัดส่วนความสูง), stream } */
-  const W = 520, H = 300, gy = 262, bw = 150, bh = (o.box === 'cyl' && o.src === 'sph') ? 150 : 190 * (o.hk || 1), dx = 46, dy = 26, bx = 330, sx = 70, ry = 18; let s = o.bg === false ? '' : `<rect width="${W}" height="${H}" fill="#fff"/>`;
-  const ell = (cx, cy, rx, r2, fill, op = 1, st = PCS.ink, dash = '') => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${r2}" fill="${fill}" fill-opacity="${op}" stroke="${st}" stroke-width="2.2"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
-  /* ต้นทาง */
-  if (o.src === 'pyr') { const A = [sx + bw / 2 + dx / 2, gy - bh - dy / 2], B = [[sx, gy], [sx + bw, gy], [sx + bw + dx, gy - dy], [sx + dx, gy - dy]], f = p => `${s9r1(p[0])} ${s9r1(p[1])}`;
-    s += `<path d="M${f(B[3])} L${f(A)} L${f(B[2])}" fill="none" stroke="${PCS.fade}" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M${f(B[0])} L${f(B[3])} L${f(B[2])}" fill="none" stroke="${PCS.fade}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
-    s += `<path d="M${f(B[0])} L${f(B[1])} L${f(A)} Z" fill="${o.sf ? '#F4C77A' : '#FFF6E3'}" stroke="${PCS.ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="M${f(B[1])} L${f(B[2])} L${f(A)} Z" fill="${o.sf ? '#E9B35E' : '#FCEFD6'}" stroke="${PCS.ink}" stroke-width="2.4" stroke-linejoin="round"/>`; }
-  if (o.src === 'cone') { const cx = sx + bw / 2, R = bw / 2; s += `<path d="M${cx - R} ${gy} L${cx} ${gy - bh} L${cx + R} ${gy} A${R} ${ry} 0 0 1 ${cx - R} ${gy} Z" fill="${o.sf ? PCSD_W : '#EEF7FD'}" stroke="${PCS.ink}" stroke-width="2.4"/>` + `<path d="M${cx - R} ${gy} A${R} ${ry} 0 0 1 ${cx + R} ${gy}" fill="none" stroke="${PCS.fade}" stroke-width="1.6" stroke-dasharray="5 4"/>`; }
-  if (o.src === 'sph') { const R = bw / 2, cx = sx + R, cy = gy - R; s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${o.sf ? PCSD_W : '#EEF7FD'}" stroke="${PCS.ink}" stroke-width="2.4"/><path d="M${cx - R} ${cy} A${R} ${R * .28} 0 0 0 ${cx + R} ${cy}" fill="none" stroke="${PCS.ink}" stroke-width="1.4"/>`; }
-  /* ปลายทาง */
-  const wl = Math.min(1, o.lv) * bh, wcol = o.src === 'pyr' ? '#F4C77A' : PCSD_W;
-  if (o.box === 'prism') { const f = (x, y) => `${s9r1(x)} ${s9r1(y)}`;
-    s += `<path d="M${f(bx, gy)} L${f(bx + dx, gy - dy)} L${f(bx + dx, gy - dy - bh)} M${f(bx + dx, gy - dy)} L${f(bx + bw + dx, gy - dy)}" fill="none" stroke="${PCS.fade}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
-    if (wl > .5) s += `<path d="M${f(bx, gy)} L${f(bx + bw, gy)} L${f(bx + bw + dx, gy - dy)} L${f(bx + bw + dx, gy - dy - wl)} L${f(bx + dx, gy - dy - wl)} L${f(bx, gy - wl)} Z" fill="${wcol}" fill-opacity=".85"/><path d="M${f(bx, gy - wl)} L${f(bx + bw, gy - wl)} L${f(bx + bw + dx, gy - dy - wl)} L${f(bx + dx, gy - dy - wl)} Z" fill="${s9shade(wcol, 1.08)}" stroke="${s9shade(wcol, .75)}" stroke-width="1.6"/>`;
-    s += `<path d="M${f(bx, gy)} L${f(bx + bw, gy)} L${f(bx + bw, gy - bh)} L${f(bx, gy - bh)} Z M${f(bx + bw, gy)} L${f(bx + bw + dx, gy - dy)} L${f(bx + bw + dx, gy - dy - bh)} L${f(bx + bw, gy - bh)} M${f(bx, gy - bh)} L${f(bx + dx, gy - dy - bh)} L${f(bx + bw + dx, gy - dy - bh)}" fill="none" stroke="${PCS.ink}" stroke-width="2.4" stroke-linejoin="round"/>`; }
-  if (o.box === 'cyl') { const cx = bx + bw / 2, R = bw / 2;
-    s += `<path d="M${cx - R} ${gy} A${R} ${ry} 0 0 1 ${cx + R} ${gy}" fill="none" stroke="${PCS.fade}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
-    if (wl > .5) s += `<path d="M${cx - R} ${gy} A${R} ${ry} 0 0 0 ${cx + R} ${gy} V${gy - wl} A${R} ${ry} 0 0 1 ${cx - R} ${gy - wl} Z" fill="${wcol}" fill-opacity=".85"/>` + ell(cx, gy - wl, R, ry, s9shade(wcol, 1.08), 1, s9shade(wcol, .75));
-    s += `<path d="M${cx - R} ${gy - bh} V${gy} A${R} ${ry} 0 0 0 ${cx + R} ${gy} V${gy - bh}" fill="none" stroke="${PCS.ink}" stroke-width="2.4"/>` + ell(cx, gy - bh, R, ry, 'none', 0);
-    if (o.src === 'sph') s += `<circle cx="${cx}" cy="${gy - R}" r="${R}" fill="none" stroke="${PCS.r}" stroke-width="1.8" stroke-dasharray="6 5"/>`; }
-  for (let i = 1; i < 3; i++) { const y = gy - bh * i / 3; s += `<path d="M${bx - 14} ${y} h10" stroke="${PCS.fade}" stroke-width="2"/>` + pcsT(bx - 18, y + 6, `${i}/3`, PCS.fade, 'end', 'cy-lb pcs-sm'); }
-  if (o.stream) s += `<path d="M${sx + bw / 2 + 30} ${gy - bh - 30} C${(sx + bx) / 2 + 60} ${gy - bh - 90}, ${bx + bw / 2} ${gy - bh - 70}, ${bx + bw / 2 + 10} ${gy - bh + 10}" fill="none" stroke="${wcol}" stroke-width="9" stroke-linecap="round" opacity=".85"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" class="tg-scene pcs-sv" aria-hidden="true">${s}</svg>`;
-}
-function pcsdPour(o) { /* o = { box, srcs: [[ชื่อปุ่ม, src, frac]], hk: [[ป้าย, ค่า]], missions, cap, done(st) } */
-  const lab = pcsdLab({ cap: o.cap, st0: { lv: 0, log: [], src: o.srcs[0][1], hk: o.hk ? o.hk[0][1] : 1, stream: 0, fulls: [], over: 0 },
-    rows: o.hk ? [{ key: 'hk', lab: 'ความสูง', opts: o.hk, on: () => ({ lv: 0, log: [] }) }] : [],
-    acts: [...o.srcs.map(([lb, src, fr]) => [lb, (st, redraw) => { if (st.lv + fr > 1 + 1e-6) { st.over = 1; return false; } st.src = src; st.over = 0; st.stream = 1; const from = st.lv, t0 = performance.now();
-      const step = () => { const u = Math.min(1, (performance.now() - t0) / 700); st.lv = from + fr * u; if (u < 1) { redraw(); requestAnimationFrame(step); } else { st.stream = 0; st.lv = Math.round((from + fr) * 12) / 12; st.log = [...st.log, src]; if (st.lv >= 1 - 1e-6) st.fulls = [...st.fulls, `${st.hk}|${st.log.join(',')}`]; redraw(); } };
-      requestAnimationFrame(step); }]), ['เทออกให้ว่าง', st => { st.lv = 0; st.log = []; st.over = 0; }]],
-    svg: st => pcsdPourSvg({ bg: false, box: o.box, src: st.src, lv: st.lv, sf: !st.stream, hk: st.hk, stream: st.stream }), info: o.info, missions: o.missions });
+/* ⑤ ⑪ ⑯ เทจริง: ยกภาชนะต้นทาง (พีระมิดหงาย กรวยหงาย ทรงกลมมีคอ) ไปเหนือปากภาชนะปลายทาง เอียงเท ทราย/น้ำไหลลงเป็นสาย ระดับในภาชนะค่อย ๆ สูงขึ้น แล้วยกกลับที่เดิม
+   v367 (ผู้ใช้ขอ: เทให้เหมือนจริง ไม่ใช่แค่ลากเส้น · ภาพเต็มกรอบ · ไปขั้นถัดไปไม่วาดรูปใหม่)
+   pcsdPG(o) เรขาคณิต · pcsdPourScene(o) ฉากทั้งหมด: o = { box: 'prism' | 'cyl', src: 'pyr' | 'cone' | 'sph', hk, slabs: [[ล่าง, บน]...], grow (ชั้นที่กำลังเพิ่ม), pose: 0..1 (ซิม) | css: true (กระดาน) } */
+const PCSD_MAT = { pyr: ['#E9B35E', '#D49A42', '#F6CF83'], cone: ['#7EC8F2', '#5DB1E3', '#B5E0F8'], sph: ['#7EC8F2', '#5DB1E3', '#B5E0F8'] };
+const pcsdPG = o => { const sph = o.src === 'sph', pr = o.box === 'prism', bw = 120, dx = pr ? 36 : 0, dy = pr ? 22 : 0, gy = 300, bh = sph ? 120 : Math.round(150 * (o.hk || 1)), x0 = pr ? 350 : 362, sx = 44, ry = 15;
+  const top = gy - bh, piv = o.src === 'pyr' ? [sx + bw, gy - 4 - bh + 11] : o.src === 'cone' ? [sx + bw, gy - 4 - bh] : [sx + 70, gy - 142], to = [x0 + 24, top - 14], rot = { pyr: 100, cone: 104, sph: 118 }[o.src];
+  return { sph, pr, bw, dx, dy, gy, bh, x0, sx, ry, top, piv, to, rot, mat: PCSD_MAT[o.src] }; };
+const pcsdP = pts => pts.map(p => `${s9r1(p[0])} ${s9r1(p[1])}`).join(' L');
+/* ภาชนะต้นทางที่ตำแหน่งพัก — fill: มีทราย/น้ำเต็ม (ห่อด้วย g ให้ซิมปรับความทึบได้) */
+function pcsdSrc(G, src, cont = 1, drainStyle = '') { const [c0, c1, c2] = G.mat, k = PCS.ink; let s = '';
+  if (src === 'pyr') { const yr = G.piv[1], B = [[G.sx, yr], [G.sx + G.bw, yr], [G.sx + G.bw + 36, yr - 22], [G.sx + 36, yr - 22]], A = [G.sx + G.bw / 2 + 18, yr - 11 + G.bh];
+    s += `<path d="M${pcsdP([B[3], A])}" fill="none" stroke="${PCS.fade}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    s += `<path d="M${pcsdP([B[0], B[1], A])} Z" fill="#FCEBD0" stroke="${k}" stroke-width="2.4" stroke-linejoin="round"/><path d="M${pcsdP([B[1], B[2], A])} Z" fill="#F1D9B0" stroke="${k}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    s += `<path d="M${pcsdP(B)} Z" fill="#6B5636" fill-opacity=".35" stroke="${k}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    s += `<g style="${drainStyle}" opacity="${cont}"><path d="M${pcsdP(B)} Z" fill="${c2}" stroke="${c1}" stroke-width="1.6"/></g>`; }
+  if (src === 'cone') { const cx = G.sx + G.bw / 2, yr = G.piv[1], R = G.bw / 2;
+    s += `<path d="M${cx - R} ${yr} L${cx} ${yr + G.bh} L${cx + R} ${yr} A${R} ${G.ry} 0 0 1 ${cx - R} ${yr} Z" fill="#E6F4FC" stroke="${k}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    s += `<ellipse cx="${cx}" cy="${yr}" rx="${R}" ry="${G.ry}" fill="#2F5D7A" fill-opacity=".25" stroke="${k}" stroke-width="2.4"/>`;
+    s += `<g style="${drainStyle}" opacity="${cont}"><ellipse cx="${cx}" cy="${yr}" rx="${R - 3}" ry="${G.ry - 2}" fill="${c2}" stroke="${c1}" stroke-width="1.6"/><path d="M${cx - R + 4} ${yr + 3} L${cx} ${yr + G.bh - 6} L${cx + R - 4} ${yr + 3} A${R - 4} ${G.ry - 2} 0 0 1 ${cx - R + 4} ${yr + 3} Z" fill="${c0}" fill-opacity=".7"/></g>`; }
+  if (src === 'sph') { const R = 60, cx = G.sx + 60, cy = G.gy - 4 - R;
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#E6F4FC" stroke="${k}" stroke-width="2.4"/><g style="${drainStyle}" opacity="${cont}"><circle cx="${cx}" cy="${cy}" r="${R - 4}" fill="${c0}" fill-opacity=".85"/><ellipse cx="${cx - 18}" cy="${cy - 22}" rx="14" ry="9" fill="#fff" fill-opacity=".55"/></g>`;
+    s += `<path d="M${cx - 10} ${cy - R + 2} V${cy - R - 18} H${cx + 10} V${cy - R + 2}" fill="#E6F4FC" stroke="${k}" stroke-width="2.4" stroke-linejoin="round"/>`; }
+  return s; }
+/* ทราย/น้ำในภาชนะปลายทาง ช่วง [a, b] (เศษส่วนของความสูง) */
+function pcsdSlab(G, a, b, src, style = '') { const [c0, c1, c2] = G.mat, ya = G.gy - a * G.bh, yb = G.gy - b * G.bh, x = G.x0, w = G.bw;
+  if (b - a < 1e-3) return '';
+  if (G.pr) return `<g style="${style}"><path d="M${pcsdP([[x, ya], [x + w, ya], [x + w, yb], [x, yb]])} Z" fill="${c0}"/><path d="M${pcsdP([[x + w, ya], [x + w + G.dx, ya - G.dy], [x + w + G.dx, yb - G.dy], [x + w, yb]])} Z" fill="${c1}"/><path d="M${pcsdP([[x, yb], [x + w, yb], [x + w + G.dx, yb - G.dy], [x + G.dx, yb - G.dy]])} Z" fill="${c2}"/></g>`;
+  const R = w / 2, cx = x + R; return `<g style="${style}"><path d="M${x} ${ya} A${R} ${G.ry} 0 0 0 ${x + w} ${ya} V${yb} A${R} ${G.ry} 0 0 1 ${x} ${yb} Z" fill="${c0}"/><ellipse cx="${cx}" cy="${yb}" rx="${R}" ry="${G.ry}" fill="${c2}"/></g>`; }
+/* ภาชนะปลายทาง: back = เส้นด้านหลัง (ก่อนทราย) · front = เส้นด้านหน้า (หลังทราย) */
+function pcsdBox(G, part) { const x = G.x0, w = G.bw, gy = G.gy, t = G.top, k = PCS.ink;
+  if (G.pr) return part === 'back' ? `<path d="M${pcsdP([[x, gy], [x + G.dx, gy - G.dy], [x + w + G.dx, gy - G.dy]])} M${x + G.dx} ${gy - G.dy} V${t - G.dy}" fill="none" stroke="${PCS.fade}" stroke-width="1.6" stroke-dasharray="5 4"/>`
+    : `<path d="M${pcsdP([[x, gy], [x + w, gy], [x + w, t], [x, t]])} Z M${pcsdP([[x + w, gy], [x + w + G.dx, gy - G.dy], [x + w + G.dx, t - G.dy], [x + w, t]])} M${pcsdP([[x, t], [x + G.dx, t - G.dy], [x + w + G.dx, t - G.dy]])}" fill="none" stroke="${k}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const R = w / 2, cx = x + R; return part === 'back' ? `<path d="M${x} ${gy} A${R} ${G.ry} 0 0 1 ${x + w} ${gy}" fill="none" stroke="${PCS.fade}" stroke-width="1.6" stroke-dasharray="5 4"/>` + (G.sph ? `<circle cx="${cx}" cy="${gy - R}" r="${R}" fill="none" stroke="${PCS.r}" stroke-width="1.8" stroke-dasharray="6 5"/>` : '')
+    : `<path d="M${x} ${t} V${gy} A${R} ${G.ry} 0 0 0 ${x + w} ${gy} V${t}" fill="none" stroke="${k}" stroke-width="2.4"/><ellipse cx="${cx}" cy="${t}" rx="${R}" ry="${G.ry}" fill="none" stroke="${k}" stroke-width="2.4"/>`; }
+/* สายทราย/น้ำที่ไหลจากปากภาชนะลงไปที่ผิว */
+function pcsdStream(G, lv, src, style = '', grains = null) { const [c0, c1] = G.mat, px = G.to[0] + 6, py = G.to[1] + 4, ys = G.gy - lv * G.bh - (G.pr ? G.dy / 2 : 0);
+  let s = `<path d="M${px - 3} ${py} C${px + 8} ${py + 4}, ${px + 14} ${py + 14}, ${px + 13} ${py + 30} L${px + 12} ${ys} L${px + 22} ${ys} L${px + 21} ${py + 30} C${px + 21} ${py + 12}, ${px + 12} ${py - 2}, ${px - 3} ${py - 6} Z" fill="${c0}" stroke="${c1}" stroke-width="1.2"/>`;
+  s += `<ellipse cx="${px + 17}" cy="${ys}" rx="20" ry="6" fill="${c1}" fill-opacity=".6"/>`;
+  if (grains) grains.forEach(g => { s += `<circle cx="${s9r1(px + 13 + g[0])}" cy="${s9r1(py + 30 + g[1] * (ys - py - 34))}" r="2.6" fill="${c1}"/>`; });
+  return `<g style="${style}">${s}</g>`; }
+const PCSD_PD = 3.4, PCSD_PDL = .3; /* กระดาน: เทนานกี่วินาที เริ่มหลังกี่วินาที */
+function pcsdPourScene(o) { const G = pcsdPG(o), sl = o.slabs || [], cur = sl.length ? sl[sl.length - 1][1] : 0; let s = '';
+  s += pcsdBox(G, 'back') + sl.map(([a, b]) => pcsdSlab(G, a, b, o.src)).join('');
+  if (o.grow) { const [a, b] = o.grow, ya = G.gy - a * G.bh;
+    s += pcsdSlab(G, a, o.css ? b : a + (b - a) * o.fill, o.src, o.css ? `transform-box:view-box;transform-origin:${G.x0}px ${s9r1(ya)}px;animation:pcsGrow ${PCSD_PD * .58}s ease-in-out ${PCSD_PDL + PCSD_PD * .23}s both` : ''); }
+  s += pcsdBox(G, 'front');
+  for (let i = 1; i < 3; i++) { const y = G.gy - G.bh * i / 3; s += `<path d="M${G.x0 - 16} ${s9r1(y)} h11" stroke="${PCS.fade}" stroke-width="2"/>` + pcsT(G.x0 - 20, y + 6, `${i}/3`, PCS.fade, 'end', 'cy-lb pcs-sm'); }
+  const [tx, ty] = [G.to[0] - G.piv[0], G.to[1] - G.piv[1]];
+  if (o.css && o.grow) { const anim = `--tx:${s9r1(tx)}px;--ty:${s9r1(ty)}px;--rot:${G.rot}deg;transform-box:view-box;transform-origin:${G.piv[0]}px ${s9r1(G.piv[1])}px;animation:pcsPM ${PCSD_PD}s ease-in-out ${PCSD_PDL}s both`;
+    s += pcsdStream(G, o.grow[0], o.src, `animation:pcsST ${PCSD_PD}s linear ${PCSD_PDL}s both`) + `<g style="${anim}">${pcsdSrc(G, o.src, 1, `animation:pcsPD ${PCSD_PD}s linear ${PCSD_PDL}s both`)}</g>`; }
+  else if (o.pose != null) { const u = o.pose, e = t => t * t * (3 - 2 * t), kk = u < .2 ? e(u / .2) : u > .8 ? e((1 - u) / .2) : 1, lvNow = o.grow ? o.grow[0] + (o.grow[1] - o.grow[0]) * o.fill : cur;
+    if (u > .22 && u < .8) s += pcsdStream(G, lvNow, o.src, `opacity:${s9r1(Math.min(1, (u - .22) / .05, (.8 - u) / .05))}`, o.grains);
+    s += `<g transform="translate(${s9r1(tx * kk)} ${s9r1(ty * kk)}) rotate(${s9r1(G.rot * kk)} ${G.piv[0]} ${s9r1(G.piv[1])})">${pcsdSrc(G, o.src, o.cont ?? 1)}</g>`; }
+  else s += `<g>${pcsdSrc(G, o.src, 1)}</g>`;
+  return s; }
+/* กระดาน: beat ของการเท 1 ครั้ง (clear: ชิ้นที่เหมือนเดิมอยู่กับที่ ชิ้นที่เพิ่มคือทรายชั้นใหม่กับสายทราย ภาชนะต้นทางเคลื่อนด้วย CSS) */
+const pcsdPourBeat = (o, slabs, grow, t) => ({ ink: pcsdPourScene({ ...o, slabs, grow, css: true }), t, clear: true });
+const pcsdPourStill = (o, slabs) => pcsdPourScene({ ...o, slabs });
+function pcsdPour(o) { /* o = { box, srcs: [[ชื่อปุ่ม, src, frac]], hk: [[ป้าย, ค่า]], missions, cap, info } */
+  const lab = pcsdLab({ cap: o.cap, st0: { slabs: [], log: [], src: o.srcs[0][1], hk: o.hk ? o.hk[0][1] : 1, busy: 0, fulls: [], over: 0, lv: 0, pose: null },
+    rows: o.hk ? [{ key: 'hk', lab: 'ความสูง', opts: o.hk, on: () => ({ slabs: [], log: [], lv: 0 }) }] : [],
+    acts: [...o.srcs.map(([lb, src, fr]) => [lb, (st, redraw) => { if (st.busy) return false; if (st.lv + fr > 1 + 1e-6) { st.over = 1; return false; } st.src = src; st.over = 0; st.busy = 1; const a = st.lv, b = Math.round((a + fr) * 12) / 12, t0 = performance.now(), D = 1900;
+      const step = () => { const u = Math.min(1, (performance.now() - t0) / D), g = Math.max(0, Math.min(1, (u - .25) / .52)), tt = performance.now() / 1000;
+        st.pose = u; st.grow = [a, b]; st.fill = g; st.cont = u > .92 ? 1 : 1 - Math.max(0, Math.min(1, (u - .26) / .5)); st.grains = [0, 1, 2, 3, 4].map(i => [Math.sin(i * 7 + tt * 9) * 3, (tt * 2.2 + i / 5) % 1]);
+        if (u < 1) { redraw(); requestAnimationFrame(step); } else { st.busy = 0; st.pose = null; st.grow = null; st.slabs = [...st.slabs, [a, b]]; st.lv = b; st.log = [...st.log, src]; if (b >= 1 - 1e-6) st.fulls = [...st.fulls, `${st.hk}|${st.log.join(',')}`]; redraw(); } };
+      requestAnimationFrame(step); }]), ['เทออกให้ว่าง', st => { if (st.busy) return false; st.slabs = []; st.lv = 0; st.log = []; st.over = 0; }]],
+    svg: st => pcsdSv(520, 310, pcsdPourScene({ box: o.box, src: st.src, hk: st.hk, slabs: st.slabs, grow: st.pose != null ? st.grow : null, fill: st.fill, pose: st.pose ?? null, cont: st.cont, grains: st.grains })),
+    info: st => st.busy ? `กำลังเท${o.srcs.find(s => s[1] === st.src)[0].replace('เท', '')}…` : o.info(st), missions: o.missions });
   return lab;
 }
 
@@ -60861,8 +60939,8 @@ const pcsdConeTri = () => pcsdLab({ cap: 'แตะเลือก<b>รัศ�
 
 /* ⑦ หมุนกรวย แตะดูส่วนประกอบ */
 const PCSD_CP = { base: ['ฐาน', 'วงกลม 1 วง', { hl: 'base' }], apex: ['จุดยอด', 'ยอดแหลม 1 จุด', { apex: 1 }], r: ['รัศมี', 'จากจุดศูนย์กลางของฐานถึงขอบ', { show: ['r'] }], d: ['เส้นผ่านศูนย์กลาง', 'ผ่านจุดศูนย์กลาง ยาว 2 เท่าของรัศมี', { show: ['d'] }], h: ['ความสูง', 'จากจุดยอดตั้งฉากกับฐาน (อยู่ข้างใน)', { show: ['h'] }], l: ['ความสูงเอียง', 'จากจุดยอดถึงขอบฐานตามผิวข้าง', { show: ['l'] }] };
-const pcsdConeParts = () => pcsdLab({ rot: 1, cap: '<b>ลากบนรูป</b>เพื่อหมุนกรวย แล้วแตะชื่อส่วนประกอบเพื่อดูว่าอยู่ตรงไหน', st0: { part: null, parts: [] },
-  rows: [{ key: 'part', lab: 'ดู', opts: Object.entries(PCSD_CP).map(([k, v]) => [v[0], k]), on: st => ({ parts: [...new Set([...st.parts, st.part])] }) }],
+const pcsdConeParts = () => pcsdLab({ rot: 1, wide: 1, cap: '<b>ลากบนรูป</b>เพื่อหมุนกรวย แล้วแตะชื่อส่วนประกอบเพื่อดูว่าอยู่ตรงไหน', st0: { part: null, parts: [] },
+  rows: [['ที่ฐาน', ['base', 'r', 'd']], ['ด้านบน', ['apex', 'h', 'l']]].map(([lab, ks]) => ({ key: 'part', lab, opts: ks.map(k => [PCSD_CP[k][0], k]), on: st => ({ parts: [...new Set([...st.parts, st.part])] }) })),
   svg: (st, v) => pcsdSv(440, 320, pcsdIn(pcsCone({ W: 440, H: 320, yaw: v.yaw, pitch: v.pitch, pad: 40, ...(st.part ? PCSD_CP[st.part][2] : {}) }))),
   info: st => st.part ? `<b>${PCSD_CP[st.part][0]}</b> — ${PCSD_CP[st.part][1]}` : 'กรวยมีฐานเป็นวงกลม จุดยอด 1 จุด และผิวข้างเป็นผิวโค้ง (ไม่มีสัน)',
   missions: [['ลากหมุนกรวยดูรอบ ๆ', st => st.turn > 1.4], ['แตะดูส่วนประกอบ 3 อย่าง', st => st.parts.length >= 3], ['แตะดูให้ครบทั้ง 6 อย่าง', st => st.parts.length >= 6]] });
@@ -60905,7 +60983,7 @@ function pcsdSphere() { const W = 470, H = 300, cx = 200, cy = 150, R = 120, P =
 /* ⑭ ปอกเปลือกส้มวางลงในวงกลมรัศมีเท่าส้ม */
 function pcsdPeelSvg(k, R, lab = true) { /* k = ชิ้นที่วางแล้ว 0..16 */
   const W = 520, H = 290, cx0 = 92, cy0 = 150; let s = '';
-  const left = 1 - k / 16; s = `<rect width="${W}" height="${H}" fill="#fff"/>` + (left > .01 ? `<g transform="translate(${cx0 - 92 * R} ${cy0 - 145 * R}) scale(${R})" opacity="${s9r1(.3 + .7 * left)}">${pcsdIn(pcsSph({ W: 184, H: 290, col: '#FFB347' }))}</g>` + (lab ? pcsT(cx0, 276, `เหลือเปลือก ${Math.round(left * 100)}%`, PCS.fade, 'middle', 'cy-lb pcs-sm') : '') : lab ? pcsT(cx0, cy0, 'ปอกหมดแล้ว', PCS.fade, 'middle', 'cy-lb pcs-sm') : '');
+  const left = 1 - k / 16; s = (lab ? `<rect width="${W}" height="${H}" fill="#fff" fill-opacity="0"/>` : '') + (left > .01 ? `<g transform="translate(${cx0 - 92 * R} ${cy0 - 145 * R}) scale(${R})" opacity="${s9r1(.3 + .7 * left)}">${pcsdIn(pcsSph({ W: 184, H: 290, col: '#FFB347' }))}</g>` + (lab ? pcsT(cx0, 276, `เหลือเปลือก ${Math.round(left * 100)}%`, PCS.fade, 'middle', 'cy-lb pcs-sm') : '') : lab ? pcsT(cx0, cy0, 'ปอกหมดแล้ว', PCS.fade, 'middle', 'cy-lb pcs-sm') : '');
   const rr = 52 * R; [[250, 82], [390, 82], [250, 218], [390, 218]].forEach(([x, y], c) => { s += `<circle cx="${x}" cy="${y}" r="${rr}" fill="#FFF6E9" stroke="${PCS.ink}" stroke-width="2.2"/>`;
     for (let q = 0; q < 4; q++) { const i = c * 4 + q; if (i >= k) break; const a0 = q * Math.PI / 2 - Math.PI / 2, a1 = a0 + Math.PI / 2, p = a => [x + rr * Math.cos(a), y + rr * Math.sin(a)], P0 = p(a0), P1 = p(a1);
       s += `<path d="M${x} ${y} L${s9r1(P0[0])} ${s9r1(P0[1])} A${rr} ${rr} 0 0 1 ${s9r1(P1[0])} ${s9r1(P1[1])} Z" fill="#FFB347" stroke="#D9822B" stroke-width="1.4"/>`; }
@@ -60931,34 +61009,47 @@ const pcsdPy = (n, x, y, o = {}) => pcsdAt(x, y, pcsPyr(n, { W: 220, H: 200, pad
 const pcsdCo = (x, y, o = {}) => pcsdAt(x, y, pcsCone({ W: 220, H: 200, pad: 30, ...o }));
 const pcsdSp = (x, y, o = {}) => pcsdAt(x, y, pcsSph({ W: 220, H: 200, ...o }));
 const pcsdTri2 = (x, y, b, hh, k, lb) => `<path d="M${x} ${y} L${x + b * k} ${y} L${x + b * k * .4} ${y - hh * k} Z" fill="${PCS.side}" stroke="${PCS.ink}" stroke-width="2.4" stroke-linejoin="round"/>` + pcsL([x + b * k * .4, y - hh * k], [x + b * k * .4, y], PCS.l, 3, '6 4') + `<path d="M${x + b * k * .4} ${y - 12} h12 v12" fill="none" stroke="${PCS.ink}" stroke-width="1.6"/>` + pcsT(x + b * k / 2, y + 24, lb[0]) + pcsT(x + b * k * .4 + 10, y - hh * k / 2, lb[1], PCS.l, 'start');
+/* กระดาน (ผู้ใช้ขอ): รูปเดียวตลอดทั้งกระดาน แล้วค่อยเติมทีละอย่างลงบนรูปนั้น — ดินสอจึงไปที่สิ่งที่กำลังพูดถึง
+   pcsdK พีระมิด · pcsdKc กรวย · pcsdKs ทรงกลม (ขนาดกรอบเดียวกัน ส่ง bare: 1 ได้เฉพาะสิ่งที่วาดทับ) · pcsdB(ink, คำอธิบาย, clear) clear = ชิ้นที่เหมือนเดิมอยู่กับที่ ชิ้นที่ไม่มีแล้วจางหาย */
+const pcsdB = (ink, t, clear) => ({ ink, t, clear: !!clear });
+const PCSD_F = { W: 440, H: 236, pad: 22 };
+const pcsdK = (n, o = {}) => pcsdIn(pcsPyr(n, { ...PCSD_F, ...o }));
+const pcsdKc = (o = {}) => pcsdIn(pcsCone({ ...PCSD_F, ...o }));
+const pcsdKs = (o = {}) => pcsdIn(pcsSph({ W: 440, H: 250, ...o }));
+const pcsdFoot = (t, col = H6C.p, y = 264, cls = 'r4d-tx') => pcsdT(220, y, t, col, cls);
 const PCSD_TEACH = {
   3901: L => [
-    h6dB('พีระมิดคืออะไร', [[pcsdPy(4, 0, 10), 'พีระมิดมี<b>ฐาน</b> 1 ฐาน เป็นรูปหลายเหลี่ยม และมี<b>จุดยอด</b> 1 จุดที่ไม่อยู่บนระนาบเดียวกับฐาน'],
-      [pcsdPy(4, 220, 10, { hl: 'faces' }), 'ลากเส้นจากทุกมุมของฐานไปที่จุดยอด ได้<b>หน้าข้าง</b>เป็นรูปสามเหลี่ยม'],
-      [pcsdT(220, 238, 'ชื่อ = พีระมิดฐาน + ชื่อรูปของฐาน', H6C.p), 'เรียกชื่อพีระมิดตามรูปของฐาน เช่น พีระมิดฐานสี่เหลี่ยม พีระมิดฐานห้าเหลี่ยม']], 'ฐาน 1 ฐาน จุดยอด 1 จุด หน้าข้างเป็นรูปสามเหลี่ยม', { W: 440, H: 250 }),
-    h6dB('หน้า สัน จุดยอด', [[pcsdPy(5, 0, 0, { hl: 'bedges' }) + pcsdT(110, 205, 'สันฐาน', PCS.r), '<b>สันฐาน</b> คือด้านของรูปฐาน'], [pcsdPy(5, 220, 0, { hl: 'ledges' }) + pcsdT(330, 205, 'สันข้าง', PCS.e), '<b>สันข้าง</b> ลากจากมุมของฐานไปที่จุดยอด'],
-      [pcsdT(220, 245, 'ฐาน n เหลี่ยม: หน้า n + 1   สัน 2n   จุดยอด n + 1', H6C.p), 'ฐานห้าเหลี่ยม: หน้า 6 สัน 10 จุดยอด 6']], 'นับส่วนประกอบได้จากจำนวนด้านของฐาน', { W: 440, H: 260 }),
+    h6dB('พีระมิดคืออะไร', [[pcsdK(4, { bare: 1, hl: 'base' }), 'เริ่มจาก<b>ฐาน</b> — รูปหลายเหลี่ยม 1 รูป (รูปนี้เป็นรูปสี่เหลี่ยม)'],
+      [pcsdK(4, { bare: 1, apex: 1 }), 'มี<b>จุดยอด</b> 1 จุดอยู่ด้านบน ไม่อยู่บนระนาบเดียวกับฐาน'], [pcsdK(4), 'ลากเส้นจากทุกมุมของฐานไปที่จุดยอด ได้รูปพีระมิด'],
+      [pcsdK(4, { bare: 1, hl: 'faces' }), '<b>หน้าข้าง</b>ทุกหน้าเป็นรูปสามเหลี่ยม มาพบกันที่จุดยอด'], [pcsdFoot('พีระมิดฐานสี่เหลี่ยม'), 'เรียกชื่อพีระมิดตามรูปของฐาน']], 'ชื่อ = พีระมิดฐาน + ชื่อรูปของฐาน', { W: 440, H: 278 }),
+    (() => { const F = { pitch: .42 }, S = pcsdK(5, F), be = pcsdK(5, { ...F, bare: 1, hl: 'bedges' }) + pcsdT(100, 262, 'สันฐาน 5', PCS.r), le = pcsdK(5, { ...F, bare: 1, hl: 'ledges' }) + pcsdT(340, 262, 'สันข้าง 5', PCS.e);
+      return h6dB('หน้า สัน จุดยอด', [pcsdB(S, 'พีระมิดฐานห้าเหลี่ยม'), pcsdB(S + pcsdK(5, { ...F, bare: 1, num: 'faces' }), 'นับ<b>หน้า</b>: หน้าข้าง 5 หน้า + ฐาน 1 หน้า = 6 หน้า (เลขสีจางอยู่ด้านหลัง)'),
+        pcsdB(S + be, '<b>สันฐาน</b> คือด้านของรูปฐาน มี 5 สัน', 1), pcsdB(S + be + le, '<b>สันข้าง</b> ลากจากมุมของฐานไปที่จุดยอด มี 5 สัน รวมเป็น 10 สัน', 1),
+        pcsdB(S + pcsdK(5, { ...F, bare: 1, num: 'verts' }), 'นับ<b>จุดยอด</b>: มุมของฐาน 5 จุด + ยอดด้านบน 1 จุด = 6 จุด', 1), pcsdB(S + pcsdFoot('ฐาน n เหลี่ยม: หน้า n + 1   สัน 2n   จุดยอด n + 1'), 'ใช้ได้กับพีระมิดทุกแบบ', 1)], 'นับส่วนประกอบได้จากจำนวนด้านของฐาน', { W: 440, H: 278 }); })(),
     h6dOld('หมุนพีระมิดแล้วแตะดูส่วนประกอบ', el => el.append(pcsdPartsLab())),
+    h6dOld('นับหน้า สัน จุดยอด', el => el.append(pcsdCountLab())),
     pgdShow('นับส่วนประกอบของพีระมิดฐานหกเหลี่ยม', { W: 300, H: 230, fig: pcsdAt(0, 0, pcsPyr(6, { W: 300, H: 230 })), q: 'พีระมิดฐานหกเหลี่ยมมีหน้า สัน และจุดยอดอย่างละเท่าใด',
-      steps: [{ w: 'หน้า = ฐาน 1 + หน้าข้าง 6 = 7 หน้า', n: '' }, { w: 'สัน = สันฐาน 6 + สันข้าง 6 = 12 สัน', n: '' }, { w: 'จุดยอด = มุมของฐาน 6 + ยอด 1 = 7 จุด', n: '', ans: 1 }], fin: 'นับแยกส่วนฐานกับส่วนที่ไปที่จุดยอด', say: 'เจ็ดหน้า สิบสองสัน เจ็ดจุดยอด' }),
+      steps: [{ w: 'หน้า = 1 + 6 = 7 หน้า', n: 'ฐาน 1 + หน้าข้าง 6', ink: pcsdIn(pcsPyr(6, { W: 300, H: 230, bare: 1, num: 'faces' })), tmp: 1 }, { w: 'สัน = 6 + 6 = 12 สัน', n: 'สันฐาน 6 + สันข้าง 6', ink: pcsdIn(pcsPyr(6, { W: 300, H: 230, bare: 1, hl: 'bedges' })) + pcsdIn(pcsPyr(6, { W: 300, H: 230, bare: 1, hl: 'ledges' })), tmp: 1 },
+        { w: 'จุดยอด = 6 + 1 = 7 จุด', n: 'มุมของฐาน 6 + ยอด 1', ink: pcsdIn(pcsPyr(6, { W: 300, H: 230, bare: 1, num: 'verts' })), ans: 1 }], fin: 'นับแยกส่วนฐานกับส่วนที่ไปที่จุดยอด', say: 'เจ็ดหน้า สิบสองสัน เจ็ดจุดยอด' }),
     pgdTry(L, 'รู้จักพีระมิด', 4)],
 
   3902: L => [
-    h6dB('ความสูง 2 แบบของพีระมิด', [[pcsdPy(4, 0, 0, { show: ['h'], lab: { h: 'h' } }), '<b>ความสูง (h)</b> ลากจากจุดยอด<b>ตั้งฉากกับฐาน</b> อยู่ข้างในพีระมิด'],
-      [pcsdPy(4, 220, 0, { show: ['l'], lab: { l: 'l' } }), '<b>ความสูงเอียง (l)</b> อยู่บนหน้าข้าง ลากจากจุดยอดตั้งฉากกับสันฐานที่จุดกึ่งกลาง'],
-      [pcsdT(110, 232, 'ใช้หาปริมาตร', PCS.h) + pcsdT(330, 232, 'ใช้หาพื้นที่หน้าข้าง', PCS.l), 'ต้องดูให้ดีว่าโจทย์ให้ความสูงแบบใด']], 'h ตั้งฉากกับฐาน l อยู่บนหน้าข้าง', { W: 440, H: 250 }),
-    h6dB('สามเส้นที่ออกจากจุดยอด', [[pcsdAt(0, 0, pcsPyr(4, { W: 240, H: 230, show: ['h', 'l', 'e'], lab: { h: 'h', l: 'l', e: 'สันข้าง' } })), 'จากจุดยอดมีเส้นสำคัญ 3 เส้น: ความสูง ความสูงเอียง สันข้าง'],
-      [pcsdT(340, 70, 'h ลงตรงกลางฐาน', PCS.h, 'r4d-sm') + pcsdT(340, 115, 'l ไปกึ่งกลางสันฐาน', PCS.l, 'r4d-sm') + pcsdT(340, 160, 'สันข้าง ไปมุมฐาน', PCS.e, 'r4d-sm'), 'ยิ่งปลายเส้นอยู่ไกลจากกลางฐาน เส้นยิ่งยาว'],
-      [pcsdT(220, 225, 'h < l < สันข้าง', H6C.p, 'r4d-big'), 'ความสูงสั้นที่สุด สันข้างยาวที่สุด']], 'ความสูงเอียงยาวกว่าความสูงเสมอ', { W: 440, H: 240 }),
+    h6dB('ความสูง 2 แบบของพีระมิด', [[pcsdK(4), 'พีระมิดฐานสี่เหลี่ยม'], [pcsdK(4, { bare: 1, show: ['h'], lab: { h: 'h' } }), '<b>ความสูง (h)</b> ลากจากจุดยอด<b>ตั้งฉากกับฐาน</b> อยู่ข้างในพีระมิด (เส้นประ)'],
+      [pcsdK(4, { bare: 1, show: ['l'], lab: { l: 'l' } }), '<b>ความสูงเอียง (l)</b> อยู่บนหน้าข้าง ลากจากจุดยอดตั้งฉากกับสันฐานที่จุดกึ่งกลาง'],
+      [pcsdFoot('h ใช้หาปริมาตร   l ใช้หาพื้นที่หน้าข้าง'), 'ต้องดูให้ดีว่าโจทย์ให้ความสูงแบบใด']], 'h ตั้งฉากกับฐาน l อยู่บนหน้าข้าง', { W: 440, H: 278 }),
+    h6dB('สามเส้นที่ออกจากจุดยอด', [[pcsdK(4), 'จากจุดยอดลากเส้นสำคัญได้ 3 เส้น'], [pcsdK(4, { bare: 1, show: ['h'], lab: { h: 'h' } }), '<b>h</b> ลงตรงกลางฐาน สั้นที่สุด'],
+      [pcsdK(4, { bare: 1, show: ['l'], lab: { l: 'l' } }), '<b>l</b> ไปที่กึ่งกลางสันฐาน ยาวกว่า h'], [pcsdK(4, { bare: 1, show: ['e'], lab: { e: 'สันข้าง' } }), '<b>สันข้าง</b> ไปถึงมุมของฐาน ยาวที่สุด'],
+      [pcsdFoot('h < l < สันข้าง', H6C.p, 266, 'r4d-big'), 'ยิ่งปลายเส้นอยู่ไกลจากกลางฐาน เส้นยิ่งยาว']], 'ความสูงเอียงยาวกว่าความสูงเสมอ', { W: 440, H: 280 }),
     h6dOld('เปลี่ยนความสูงของพีระมิด', el => el.append(pcsdHeightLab())),
     h6dOld('ใช้ความสูงแบบใด', el => el.append(rjdPick('งานนี้ต้องใช้ความสูงแบบใด', [['หาปริมาตรของพีระมิด', 0], ['หาพื้นที่หน้าข้าง 1 หน้า', 1], ['หาพื้นที่ผิวข้างทั้งหมด', 1], ['หาว่าบรรจุทรายได้เท่าใด', 0]], ['ความสูง h', 'ความสูงเอียง l'],
       i => ['ปริมาตรใช้ความสูงตั้งฉาก h', 'หน้าข้างเป็นสามเหลี่ยม สูงเท่ากับ l', 'ผิวข้าง = หน้าข้างหลายหน้า ใช้ l', 'บรรจุได้ = ปริมาตร ใช้ h'][i]))),
     pgdTry(L, 'ความสูง 2 แบบ', 4)],
 
   3903: L => [
-    h6dB('หน้าข้างคือรูปสามเหลี่ยม', [[pcsdTri2(20, 190, 8, 6, 20, ['ฐาน 8', 'สูง 6']), 'ทบทวน: พื้นที่สามเหลี่ยม = ½ × ฐาน × สูง = ½ × 8 × 6 = 24'],
-      [pcsdPy(4, 220, 0, { hl: 'face', show: ['l'], lab: { l: 'l', a: 'a' } }), 'หน้าข้างของพีระมิดเป็นสามเหลี่ยม ฐาน = สันฐาน a สูง = ความสูงเอียง l'],
-      [pcsdT(220, 245, 'หน้าข้าง 1 หน้า = ½ × a × l', H6C.g, 'r4d-big'), 'ใช้ความสูงเอียง ไม่ใช่ความสูงของพีระมิด']], 'หน้าข้าง 1 หน้า = ½ × สันฐาน × ความสูงเอียง', { W: 440, H: 260 }),
+    h6dB('หน้าข้างคือรูปสามเหลี่ยม', [[`<path d="M80 216 L360 216 L220 40 Z" fill="${PCS.side}" stroke="${PCS.ink}" stroke-width="2.6" stroke-linejoin="round"/>`, 'หน้าข้าง 1 หน้าของพีระมิด คือรูปสามเหลี่ยม'],
+      [pcsL([80, 216], [360, 216], PCS.r, 6) + pcsdT(220, 246, 'ฐาน = สันฐาน a', PCS.r), 'ฐานของสามเหลี่ยม คือสันฐานของพีระมิด (a)'],
+      [pcsL([220, 40], [220, 216], PCS.l, 3.4, '8 6') + `<path d="M220 202 h14 v14" fill="none" stroke="${PCS.ink}" stroke-width="2"/>` + pcsdT(232, 140, 'สูง = l', PCS.l, 'r4d-tx', 'start'), 'ความสูงของสามเหลี่ยม คือความสูงเอียง l'],
+      [pcsdFoot('หน้าข้าง 1 หน้า = ½ × a × l', H6C.g, 284, 'r4d-big'), 'พื้นที่สามเหลี่ยม = ½ × ฐาน × สูง — ใช้ความสูงเอียง ไม่ใช่ความสูงของพีระมิด']], 'หน้าข้าง 1 หน้า = ½ × สันฐาน × ความสูงเอียง', { W: 440, H: 298 }),
     q5dChip('พื้นที่ฐานหลายแบบ', 'แตะเลือกพีระมิด ดูพื้นที่ฐาน (ลองให้ครบ 3 แบบ)', [0, 1, 2, 3], i => ['ฐานจัตุรัส', 'ฐานผืนผ้า', 'ฐานสามเหลี่ยม', 'ฐานหกเหลี่ยม'][i], i => { if (i == null) return { s: pcsdT(200, 100, 'แตะพีระมิดด้านล่าง', '#8E86B0'), H: 200 };
       const D = [[4, {}, '6 × 6 = 36'], [4, { rect: [3, 1.8] }, '8 × 5 = 40'], [3, {}, '½ × 6 × 4 = 12'], [6, {}, '6 × 10 = 60']][i];
       return { s: pcsdAt(0, 0, pcsPyr(D[0], { W: 200, H: 200, hl: 'base', pitch: .7, pad: 26, ...D[1] })) + pcsdT(300, 80, ['ด้าน 6', 'ยาว 8 กว้าง 5', 'ฐาน 6 สูง 4', 'สามเหลี่ยม 6 รูป รูปละ 10'][i], H6C.ink, 'r4d-sm') + pcsdT(300, 130, D[2], '#C2185B', 'r4d-big'), H: 200, note: `พื้นที่ฐาน = ${D[2]} ตร.หน่วย ${i === 3 ? '(แบ่งหกเหลี่ยมด้านเท่าเป็นสามเหลี่ยม 6 รูป)' : ''}` }; }),
@@ -60969,9 +61060,8 @@ const PCSD_TEACH = {
     pgdTry(L, 'พื้นที่ฐานและหน้าข้าง', 5)],
 
   3904: L => [
-    h6dB('รูปคลี่ของพีระมิด', [[pcsdAt(0, 0, pcsNet(4, { W: 220, H: 220, la: 'a', ll: 'l' })), 'คลี่พีระมิดออก ได้<b>ฐาน 1 รูป</b> และ<b>สามเหลี่ยม</b>เท่าจำนวนด้านของฐาน'],
-      [pcsdT(330, 60, 'ผิวข้าง = สามเหลี่ยมทุกรูป', '#B07A00', 'r4d-sm'), '<b>พื้นที่ผิวข้าง</b> = หน้าข้างทุกหน้ารวมกัน (ไม่รวมฐาน)'], [pcsdT(330, 110, 'ผิวทั้งหมด = ฐาน + ผิวข้าง', H6C.p, 'r4d-sm'), '<b>พื้นที่ผิวทั้งหมด</b> = ทุกรูปในรูปคลี่'],
-      [pcsdT(220, 245, 'ผิวข้าง = ½ × รอบฐาน × l', H6C.g, 'r4d-big'), 'ฐานด้านเท่า: n × ½ × a × l = ½ × (n × a) × l']], 'ผิวข้าง = ½ × ความยาวรอบฐาน × ความสูงเอียง', { W: 440, H: 260 }),
+    h6dB('รูปคลี่ของพีระมิด', [[pcsdIn(pcsNet(4, { W: 440, H: 250, mono: 1 })), 'คลี่พีระมิดฐานสี่เหลี่ยมออก ได้รูปคลี่'], [pcsdIn(pcsNet(4, { W: 440, H: 250, part: 'tris' })), 'สามเหลี่ยม 4 รูป คือหน้าข้าง รวมกันเป็น<b>พื้นที่ผิวข้าง</b>'],
+      [pcsdIn(pcsNet(4, { W: 440, H: 250, part: 'base' })), 'สี่เหลี่ยมตรงกลางคือ<b>ฐาน</b> — พื้นที่ผิวทั้งหมด = ฐาน + ผิวข้าง'], [pcsdFoot('ผิวข้าง = ½ × รอบฐาน × l', H6C.g, 280, 'r4d-big'), 'ฐานด้านเท่า: n × ½ × a × l = ½ × (n × a) × l']], 'ผิวข้าง = ½ × ความยาวรอบฐาน × ความสูงเอียง', { W: 440, H: 294 }),
     h6dOld('คลี่และพับพีระมิด', el => el.append(pcsdFold())),
     pgdShow('พื้นที่ผิวทั้งหมดของพีระมิดฐานจัตุรัส', { W: 320, H: 230, fig: pcsdAt(0, 0, pcsNet(4, { W: 320, H: 230, la: '12', ll: '10' })), q: 'พีระมิดฐานจัตุรัสยาวด้านละ 12 ซม. ความสูงเอียง 10 ซม. มีพื้นที่ผิวทั้งหมดเท่าใด',
       steps: [{ w: 'ฐาน = 12 × 12 = 144', n: '' }, { w: 'ผิวข้าง = ½ × (4 × 12) × 10 = 240', n: 'รอบฐาน = 48' }, { w: 'ผิวทั้งหมด = 144 + 240 = 384 ตร.ซม.', n: '', ans: 1 }], fin: 'อย่าลืมบวกฐาน', say: 'สามร้อยแปดสิบสี่ตารางเซนติเมตร' }),
@@ -60979,9 +61069,9 @@ const PCSD_TEACH = {
     pgdTry(L, 'พื้นที่ผิวพีระมิด', 5)],
 
   3905: L => [
-    h6dB('เททรายจากพีระมิดลงปริซึม', [[pcsdIn(pcsdPourSvg({ box: 'prism', src: 'pyr', lv: 0, sf: 1 })), 'พีระมิดกับปริซึมมี<b>ฐานเท่ากัน</b>และ<b>สูงเท่ากัน</b>'],
-      [pcsdIn(pcsdPourSvg({ box: 'prism', src: 'pyr', lv: 1 / 3, sf: 1 })), 'เททรายเต็มพีระมิด 1 ครั้ง ได้ ⅓ ของปริซึม'], [pcsdIn(pcsdPourSvg({ box: 'prism', src: 'pyr', lv: 1, sf: 1 })), 'เท 3 ครั้งเต็มพอดี'],
-      [pcsdCard(110, 6, 300, 40, '#FFF6E3') + pcsdT(260, 34, 'V = ⅓ × พื้นที่ฐาน × สูง = ⅓Bh', H6C.p), 'ปริมาตรพีระมิด = ⅓ ของปริซึมที่ฐานและสูงเท่ากัน']], 'V = ⅓Bh', { W: 520, H: 300 }),
+    (() => { const O = { box: 'prism', src: 'pyr' }, a = [0, 1 / 3], b = [1 / 3, 2 / 3], c = [2 / 3, 1]; return h6dB('เททรายจากพีระมิดลงปริซึม', [pcsdB(pcsdPourStill(O, []), 'พีระมิด (หงายขึ้น ใส่ทรายเต็ม) กับปริซึม มี<b>ฐานเท่ากัน</b>และ<b>สูงเท่ากัน</b>'),
+      pcsdPourBeat(O, [], a, 'เททรายเต็มพีระมิดลงไป 1 ครั้ง ได้ ⅓ ของปริซึม'), pcsdPourBeat(O, [a], b, 'เทครั้งที่ 2 ได้ ⅔'), pcsdPourBeat(O, [a, b], c, 'เทครั้งที่ 3 เต็มพอดี'),
+      pcsdB(pcsdPourStill(O, [a, b, c]) + pcsdCard(110, 8, 300, 42, '#FFF6E3') + pcsdT(260, 37, 'V = ⅓ × พื้นที่ฐาน × สูง = ⅓Bh', H6C.p), 'ปริมาตรพีระมิด = ⅓ ของปริซึมที่ฐานและสูงเท่ากัน', 1)], 'V = ⅓Bh', { W: 520, H: 310 }); })(),
     h6dOld('เททรายพีระมิด → ปริซึม', el => el.append(pcsdPour({ box: 'prism', srcs: [['เททรายจากพีระมิด', 'pyr', 1 / 3]], hk: [['สูง', 1], ['เตี้ย', .66]],
       cap: 'แตะ<b>เททรายจากพีระมิด</b> ลงปริซึมที่ฐานเท่ากันและสูงเท่ากัน นับว่าเทกี่ครั้งจึงเต็ม แล้วเปลี่ยนความสูงลองใหม่',
       info: st => st.over ? 'เต็มแล้ว เทต่อจะล้น — แตะ “เทออกให้ว่าง” เพื่อลองใหม่' : st.lv >= 1 - 1e-6 ? `เต็มพอดีเมื่อเท <b>${st.log.length} ครั้ง</b> → พีระมิดจุได้ ⅓ ของปริซึม` : `เทแล้ว ${st.log.length} ครั้ง ทรายสูง ${pcsdN(st.lv * 3)}/3 ของปริซึม`,
@@ -61003,36 +61093,38 @@ const PCSD_TEACH = {
     pgdTry(L, 'ประยุกต์พีระมิด', 6)],
 
   3907: L => [
-    h6dB('จากพีระมิดสู่กรวย', [[pcsdPy(4, 0, 20, { W: 150, H: 170 }), 'พีระมิดฐานสี่เหลี่ยม'], [pcsdAt(150, 20, pcsPyr(10, { W: 150, H: 170, pad: 24 })), 'เพิ่มจำนวนด้านของฐานไปเรื่อย ๆ'],
-      [pcsdAt(300, 20, pcsCone({ W: 150, H: 170, pad: 24 })), 'ฐานกลายเป็น<b>วงกลม</b> ได้<b>กรวย</b> ผิวข้างเป็นผิวโค้ง'], [pcsdT(225, 228, 'กรวย: ฐานวงกลม 1 วง จุดยอด 1 จุด', H6C.p), 'กรวยไม่มีสัน']], 'กรวยมีฐานเป็นวงกลมและมีจุดยอด', { W: 450, H: 245 }),
-    h6dB('รัศมี ความสูง ความสูงเอียง', [[pcsdCo(0, 0, { show: ['r', 'd'], lab: { r: 'r', d: '' } }), '<b>รัศมี r</b> จากจุดศูนย์กลางของฐานถึงขอบ <b>เส้นผ่านศูนย์กลาง d = 2r</b>'],
-      [pcsdCo(220, 0, { show: ['h', 'l'], lab: { h: 'h', l: 'l' } }), '<b>ความสูง h</b> ตั้งฉากกับฐาน <b>ความสูงเอียง l</b> จากจุดยอดถึงขอบฐาน'], [pcsdT(220, 235, 'ความสูงเอียงทุกเส้นยาวเท่ากัน', H6C.p), 'วัดจากจุดยอดไปขอบฐานจุดใดก็ได้']], 'r ที่ฐาน h ข้างใน l บนผิวข้าง', { W: 440, H: 250 }),
+    h6dB('จากพีระมิดสู่กรวย', [pcsdB(pcsdK(4), 'พีระมิดฐานสี่เหลี่ยม'), pcsdB(pcsdK(10), 'เพิ่มจำนวนด้านของฐานเป็น 10 ด้าน ฐานเริ่มกลม', 1), pcsdB(pcsdKc(), 'เพิ่มไปเรื่อย ๆ ฐานกลายเป็น<b>วงกลม</b> ได้<b>กรวย</b> ผิวข้างเป็นผิวโค้ง', 1),
+      pcsdB(pcsdKc() + pcsdFoot('กรวย: ฐานวงกลม 1 วง จุดยอด 1 จุด ไม่มีสัน'), 'กรวยมีจุดยอดเหมือนพีระมิด แต่ไม่มีสัน', 1)], 'กรวยมีฐานเป็นวงกลมและมีจุดยอด', { W: 440, H: 278 }),
+    h6dB('รัศมี ความสูง ความสูงเอียง', [[pcsdKc(), 'กรวย'], [pcsdKc({ bare: 1, show: ['r'], lab: { r: 'r' } }), '<b>รัศมี r</b> จากจุดศูนย์กลางของฐานถึงขอบ'], [pcsdKc({ bare: 1, show: ['d'], lab: { d: 'd = 2r' } }), '<b>เส้นผ่านศูนย์กลาง d</b> ผ่านจุดศูนย์กลาง ยาว 2 เท่าของรัศมี'],
+      [pcsdKc({ bare: 1, show: ['h'], lab: { h: 'h' } }), '<b>ความสูง h</b> จากจุดยอดตั้งฉากกับฐาน (อยู่ข้างใน)'], [pcsdKc({ bare: 1, show: ['l'], lab: { l: 'l' } }), '<b>ความสูงเอียง l</b> จากจุดยอดถึงขอบฐานตามผิวข้าง'],
+      [pcsdFoot('ความสูงเอียงทุกเส้นยาวเท่ากัน'), 'วัดจากจุดยอดไปขอบฐานจุดใดก็ได้']], 'r ที่ฐาน h ข้างใน l บนผิวข้าง', { W: 440, H: 278 }),
     h6dOld('หมุนกรวยแล้วแตะดูส่วนประกอบ', el => el.append(pcsdConeParts())),
     pgdShow('อ่านส่วนประกอบของกรวย', { W: 300, H: 230, fig: pcsdAt(0, 0, pcsCone({ W: 300, H: 230, r: 1.25, h: 3, show: ['r', 'h', 'l'], lab: { r: '5', h: '12', l: '13' } })), q: 'จากรูป (หน่วยเป็นเซนติเมตร) กรวยมีรัศมี เส้นผ่านศูนย์กลาง ความสูง และความสูงเอียงเท่าใด',
       steps: [{ w: 'รัศมี = 5 ซม. เส้นผ่านศูนย์กลาง = 10 ซม.', n: 'd = 2r' }, { w: 'ความสูง = 12 ซม.', n: 'เส้นประตั้งฉากกับฐาน' }, { w: 'ความสูงเอียง = 13 ซม.', n: 'เส้นบนผิวข้าง', ans: 1 }], fin: 'ดูว่าเส้นใดอยู่ข้างใน เส้นใดอยู่บนผิว', say: 'รัศมีห้า ความสูงสิบสอง ความสูงเอียงสิบสาม' }),
     pgdTry(L, 'รู้จักกรวย', 4)],
 
   3908: L => [
-    h6dB('สามเหลี่ยมมุมฉากในกรวย', [[pcsdCo(0, 10, { show: ['tri', 'r', 'h', 'l'], lab: { r: 'r', h: 'h', l: 'l' } }), 'ตัดกรวยผ่านจุดยอดและจุดศูนย์กลาง ได้สามเหลี่ยมมุมฉาก'],
-      [`<path d="M260 190 L260 40 L360 190 Z" fill="${PCS.h}" fill-opacity=".12" stroke="none"/>` + pcsL([260, 190], [260, 40], PCS.h, 3.4) + pcsL([260, 190], [360, 190], PCS.r, 3.4) + pcsL([260, 40], [360, 190], PCS.e, 3.8) + `<path d="M260 176 h14 v14" fill="none" stroke="${PCS.ink}" stroke-width="2"/>` + pcsT(250, 120, 'h', PCS.h, 'end') + pcsT(310, 214, 'r', PCS.r) + pcsT(320, 108, 'l', PCS.e, 'start'), 'มุมฉากอยู่ที่จุดศูนย์กลางของฐาน l เป็นด้านตรงข้ามมุมฉาก'],
-      [pcsdT(220, 245, 'l² = r² + h²', H6C.p, 'r4d-big'), 'ทฤษฎีบทพีทาโกรัส']], 'l² = r² + h²', { W: 440, H: 260 }),
+    h6dB('สามเหลี่ยมมุมฉากในกรวย', [[pcsdKc(), 'กรวย'], [pcsdKc({ bare: 1, show: ['tri'] }), 'ตัดกรวยผ่านจุดยอดและจุดศูนย์กลางของฐาน ได้<b>สามเหลี่ยมมุมฉาก</b>'],
+      [pcsdKc({ bare: 1, show: ['r', 'h', 'l'], lab: { r: 'r', h: 'h', l: 'l' } }), 'ด้านของสามเหลี่ยมคือ r h และ l — มุมฉากอยู่ที่จุดศูนย์กลางของฐาน l อยู่ตรงข้ามมุมฉาก'],
+      [pcsdFoot('l² = r² + h²', H6C.p, 268, 'r4d-big'), 'ใช้ทฤษฎีบทพีทาโกรัส']], 'l² = r² + h²', { W: 440, H: 282 }),
     h6dOld('เลือก r และ h ดูความสูงเอียง', el => el.append(pcsdConeTri())),
     f6dEq('หาความสูงเอียง', [{ e: 'l² = 9² + 12²' }, { e: 'l² = 81 + 144 = 225', w: 'ยกกำลังสองแล้วบวก', n: '' }, { e: 'l = √225 = *15', w: 'ถอดรากที่สอง', n: '', ans: 1 }], { q: 'กรวยรัศมี 9 ซม. สูง 12 ซม. ความสูงเอียงยาวเท่าใด', fin: 'l² = r² + h²', say: 'ความสูงเอียงสิบห้าเซนติเมตร' }),
     f6dEq('หาความสูงของกรวย', [{ e: 'h² = 25² − 7²' }, { e: 'h² = 625 − 49 = 576', w: 'ด้านตั้งฉาก ใช้การลบ', n: '' }, { e: 'h = √576 = *24', w: '', n: '', ans: 1 }], { q: 'กรวยรัศมี 7 ซม. ความสูงเอียง 25 ซม. สูงเท่าใด', fin: 'h² = l² − r²', say: 'สูงยี่สิบสี่เซนติเมตร' }),
     pgdTry(L, 'l² = r² + h²', 5)],
 
   3909: L => [
-    h6dB('คลี่ผิวข้างของกรวย', [[pcsdCo(0, 20, { show: ['l'], lab: { l: 'l' } }), 'ตัดผิวข้างของกรวยตามแนวความสูงเอียง'], [pcsdAt(200, 0, pcsSector(3, 5, { W: 240, H: 200, l: 'l', arc: '2πr' })), 'คลี่ออกได้<b>รูปเสี้ยววงกลม</b> (ภาคของวงกลม)'],
-      [pcsdT(220, 230, 'รัศมีของภาค = l   ส่วนโค้ง = 2πr', H6C.p), 'ส่วนโค้งพันรอบฐานพอดี 1 รอบ']], 'ผิวข้างกรวยคลี่ได้ภาครัศมี l ส่วนโค้ง 2πr', { W: 440, H: 245 }),
+    h6dB('คลี่ผิวข้างของกรวย', [pcsdB(pcsdKc({ show: ['l'], lab: { l: 'l' } }), 'กรวยที่มีความสูงเอียง l'), pcsdB(pcsdIn(pcsSector(3, 5, { W: 440, H: 250, l: 'l' })), 'ตัดตามแนวความสูงเอียงแล้วคลี่ออก ได้<b>รูปเสี้ยววงกลม</b> (ภาค) รัศมีเท่ากับ l', 1),
+      pcsdB(pcsdIn(pcsSector(3, 5, { W: 440, H: 250, only: 'arc', arc: '2πr' })), 'ส่วนโค้งพันรอบฐานพอดี 1 รอบ จึงยาวเท่า<b>เส้นรอบฐาน 2πr</b>'),
+      [pcsdT(220, 272, 'รัศมีของภาค = l   ส่วนโค้ง = 2πr', H6C.p), 'จำไว้ใช้หาพื้นที่ผิวข้าง']], 'ผิวข้างกรวยคลี่ได้ภาครัศมี l ส่วนโค้ง 2πr', { W: 440, H: 284 }),
     h6dOld('คลี่กรวยออกเป็นภาค', el => el.append(pcsdUnroll())),
-    h6dB('ทำไมผิวข้าง = πrl', [[pcsdCard(10, 10, 420, 52, '#F7F4FF') + pcsdT(220, 44, 'วงกลมรัศมี l: พื้นที่ πl²  เส้นรอบวง 2πl', H6C.ink, 'r4d-sm'), 'ภาคเป็นส่วนหนึ่งของวงกลมรัศมี l'],
-      [pcsdT(220, 110, 'ภาค = 2πr ÷ 2πl = r/l ของวงกลม', H6C.b), 'ส่วนโค้งยาว 2πr จากทั้งหมด 2πl'], [pcsdT(220, 165, 'พื้นที่ภาค = r/l × πl² = πrl', H6C.p, 'r4d-big'), 'ตัด l ที่ซ้ำกันออก']], 'พื้นที่ผิวข้างกรวย = πrl', { W: 440, H: 190 }),
+    h6dB('ทำไมผิวข้าง = πrl', [[pcsdIn(pcsSector(3, 5, { W: 440, H: 250, l: 'l' })), 'ผิวข้างที่คลี่ออก: ภาครัศมี l'], [pcsdIn(pcsSector(3, 5, { W: 440, H: 250, only: 'circle' })), 'ภาคเป็นส่วนหนึ่งของ<b>วงกลมรัศมี l</b> ซึ่งมีพื้นที่ πl² และเส้นรอบวง 2πl'],
+      [pcsdIn(pcsSector(3, 5, { W: 440, H: 250, only: 'arc', arc: '2πr' })), 'ส่วนโค้งยาว 2πr จากทั้งวง 2πl จึงเป็น r/l ของวงกลม'], [pcsdT(220, 272, 'พื้นที่ภาค = r/l × πl² = πrl', H6C.p, 'r4d-big'), 'ตัด l ที่ซ้ำกันออก']], 'พื้นที่ผิวข้างกรวย = πrl', { W: 440, H: 286 }),
     f6dEq('หาพื้นที่ผิวข้างของกรวย', [{ e: 'πrl = {22|7} × 14 × 20' }, { e: '= 44 × 20', w: '22/7 × 14 = 44', n: '' }, { e: '= *880 ตร.ซม.', w: '', n: '', ans: 1 }], { q: 'กรวยรัศมี 14 ซม. ความสูงเอียง 20 ซม. มีพื้นที่ผิวข้างเท่าใด (π ≈ 22/7)', fin: 'ใช้รัศมีกับความสูงเอียง', say: 'แปดร้อยแปดสิบตารางเซนติเมตร' }),
     pgdTry(L, 'ผิวข้างกรวย', 5)],
 
   3910: L => [
-    h6dB('รูปคลี่ของกรวยทั้งหมด', [[pcsdAt(0, 0, pcsSector(3, 5, { W: 300, H: 200, base: 1, rl: 'πr²' })), 'รูปคลี่: ภาค (ผิวข้าง) + วงกลม (ฐาน)'],
-      [pcsdT(370, 60, 'ผิวข้าง πrl', H6C.b), 'ภาคมีพื้นที่ πrl'], [pcsdT(370, 110, 'ฐาน πr²', '#C2185B'), 'ฐานเป็นวงกลมรัศมี r'], [pcsdT(220, 235, 'ผิวทั้งหมด = πr² + πrl = πr(r + l)', H6C.p, 'r4d-big'), 'รวมทุกส่วนของรูปคลี่']], 'ผิวทั้งหมดกรวย = πr² + πrl', { W: 440, H: 250 }),
+    h6dB('รูปคลี่ของกรวยทั้งหมด', [[pcsdIn(pcsSector(3, 5, { W: 440, H: 236, base: 1 })), 'รูปคลี่ของกรวย: ภาค (ผิวข้าง) + วงกลม (ฐาน)'], [pcsdIn(pcsSector(3, 5, { W: 440, H: 236, base: 1, only: 'labs', ls: 'πrl' })), 'ภาคคือผิวข้าง มีพื้นที่ πrl'],
+      [pcsdIn(pcsSector(3, 5, { W: 440, H: 236, base: 1, only: 'labs', rl: 'πr²' })), 'วงกลมคือฐาน มีพื้นที่ πr²'], [pcsdT(220, 262, 'ผิวทั้งหมด = πr² + πrl = πr(r + l)', H6C.p, 'r4d-big'), 'รวมทุกส่วนของรูปคลี่']], 'ผิวทั้งหมดกรวย = πr² + πrl', { W: 440, H: 276 }),
     q5dChip('นับฐานด้วยหรือไม่', 'แตะเลือกสิ่งของทรงกรวย (r 7 ซม. l 25 ซม.) ดูว่าต้องนับส่วนใด (ลองให้ครบ 3 แบบ)', [0, 1, 2, 3], i => ['โคนไอศกรีม', 'หมวกปาร์ตี้', 'ที่ทับกระดาษตัน', 'กรวยตันทาสีทั้งชิ้น'][i], i => { if (i == null) return { s: pcsdT(200, 100, 'แตะสิ่งของด้านล่าง', '#8E86B0'), H: 200 };
       const b = i >= 2; return { s: pcsdAt(0, 0, pcsCone({ W: 200, H: 200, pad: 26, hl: b ? 'base' : null, pitch: .5 })) + pcsdT(300, 60, 'ผิวข้าง = 550', H6C.b) + pcsdT(300, 105, b ? 'ฐาน = 154' : 'ไม่มีฐาน', '#C2185B') + pcsdT(300, 155, `รวม ${b ? 704 : 550}`, H6C.ink, 'r4d-big'), H: 200, note: b ? 'ปิดทุกด้าน: ผิวข้าง + ฐาน = <b>704</b> ตร.ซม.' : 'ไม่มีฐาน: ใช้เฉพาะผิวข้าง = <b>550</b> ตร.ซม.' }; }),
     pgdShow('พื้นที่ผิวทั้งหมดของกรวย', { W: 300, H: 230, fig: pcsdAt(0, 0, pcsCone({ W: 300, H: 230, show: ['r', 'l'], lab: { r: '7', l: '10' } })), q: 'กรวยตันรัศมี 7 ซม. ความสูงเอียง 10 ซม. มีพื้นที่ผิวทั้งหมดเท่าใด (π ≈ 22/7)',
@@ -61042,9 +61134,9 @@ const PCSD_TEACH = {
     pgdTry(L, 'ผิวทั้งหมดกรวย', 6)],
 
   3911: L => [
-    h6dB('เทน้ำจากกรวยลงทรงกระบอก', [[pcsdIn(pcsdPourSvg({ box: 'cyl', src: 'cone', lv: 0, sf: 1 })), 'กรวยกับทรงกระบอกมี<b>รัศมีเท่ากัน</b>และ<b>สูงเท่ากัน</b>'],
-      [pcsdIn(pcsdPourSvg({ box: 'cyl', src: 'cone', lv: 1 / 3, sf: 1 })), 'เทน้ำเต็มกรวย 1 ครั้ง ได้ ⅓ ของทรงกระบอก'], [pcsdIn(pcsdPourSvg({ box: 'cyl', src: 'cone', lv: 1, sf: 1 })), 'เท 3 ครั้งเต็มพอดี'],
-      [pcsdCard(110, 6, 300, 40, '#EEF7FD') + pcsdT(260, 34, 'V = ⅓ × πr² × h = ⅓πr²h', H6C.p), 'ปริมาตรกรวย = ⅓ ของทรงกระบอกที่ฐานและสูงเท่ากัน']], 'V = ⅓πr²h', { W: 520, H: 300 }),
+    (() => { const O = { box: 'cyl', src: 'cone' }, a = [0, 1 / 3], b = [1 / 3, 2 / 3], c = [2 / 3, 1]; return h6dB('เทน้ำจากกรวยลงทรงกระบอก', [pcsdB(pcsdPourStill(O, []), 'กรวย (หงายขึ้น ใส่น้ำเต็ม) กับทรงกระบอก มี<b>รัศมีเท่ากัน</b>และ<b>สูงเท่ากัน</b>'),
+      pcsdPourBeat(O, [], a, 'เทน้ำเต็มกรวย 1 ครั้ง ได้ ⅓ ของทรงกระบอก'), pcsdPourBeat(O, [a], b, 'เทครั้งที่ 2 ได้ ⅔'), pcsdPourBeat(O, [a, b], c, 'เทครั้งที่ 3 เต็มพอดี'),
+      pcsdB(pcsdPourStill(O, [a, b, c]) + pcsdCard(110, 8, 300, 42, '#EEF7FD') + pcsdT(260, 37, 'V = ⅓ × πr² × h = ⅓πr²h', H6C.p), 'ปริมาตรกรวย = ⅓ ของทรงกระบอกที่ฐานและสูงเท่ากัน', 1)], 'V = ⅓πr²h', { W: 520, H: 310 }); })(),
     h6dOld('เทน้ำกรวย → ทรงกระบอก', el => el.append(pcsdPour({ box: 'cyl', srcs: [['เทน้ำจากกรวย', 'cone', 1 / 3]], hk: [['สูง', 1], ['เตี้ย', .66]],
       cap: 'แตะ<b>เทน้ำจากกรวย</b> ลงทรงกระบอกที่รัศมีเท่ากันและสูงเท่ากัน นับว่าเทกี่ครั้งจึงเต็ม',
       info: st => st.over ? 'เต็มแล้ว เทต่อจะล้น — แตะ “เทออกให้ว่าง” เพื่อลองใหม่' : st.lv >= 1 - 1e-6 ? `เต็มพอดีเมื่อเท <b>${st.log.length} ครั้ง</b> → กรวยจุได้ ⅓ ของทรงกระบอก` : `เทแล้ว ${st.log.length} ครั้ง น้ำสูง ${pcsdN(st.lv * 3)}/3 ของทรงกระบอก`,
@@ -61060,23 +61152,23 @@ const PCSD_TEACH = {
       i => ['หมวกไม่มีฐาน: ผิวข้าง πrl', 'ทาทุกด้านรวมฐาน: ผิวทั้งหมด', 'ทรายอยู่ข้างใน: ปริมาตร', 'ความจุ: ปริมาตร', 'ไม่มีฐาน: ผิวข้าง', 'ห่อทั้งชิ้น: ผิวทั้งหมด'][i]))),
     pgdShow('กองทรายทรงกรวย', { W: 300, H: 220, fig: pcsdAt(0, 0, pcsCone({ W: 300, H: 220, r: 2, h: 1.7, col: '#F4C77A', show: ['r', 'h'], lab: { r: '7 ม.', h: '6 ม.' } })), q: 'กองทรายทรงกรวยรัศมี 7 ม. สูง 6 ม. มีทรายกี่ลูกบาศก์เมตร (π ≈ 22/7)',
       steps: [{ w: 'πr² = 22/7 × 7 × 7 = 154', n: '' }, { w: 'V = ⅓ × 154 × 6 = 308 ลบ.ม.', n: '', ans: 1 }], fin: 'ทรายข้างใน = ปริมาตร', say: 'สามร้อยแปดลูกบาศก์เมตร' }),
-    pgdShow('เทกรวยลงทรงกระบอก', { W: 320, H: 210, fig: pcsdAt(0, 0, pcsdPourSvg({ box: 'cyl', src: 'cone', lv: 1 / 3, sf: 0 }), .62), q: 'เทน้ำเต็มกรวยรัศมี 7 ซม. สูง 18 ซม. ลงทรงกระบอกรัศมี 7 ซม. น้ำสูงเท่าใด',
+    pgdShow('เทกรวยลงทรงกระบอก', { W: 320, H: 200, fig: pcsdAt(0, 0, pcsdPourStill({ box: 'cyl', src: 'cone' }, [[0, 1 / 3]]), .62), q: 'เทน้ำเต็มกรวยรัศมี 7 ซม. สูง 18 ซม. ลงทรงกระบอกรัศมี 7 ซม. น้ำสูงเท่าใด',
       steps: [{ w: 'น้ำในกรวย = ⅓ × πr² × 18', n: '' }, { w: 'ในทรงกระบอก = πr² × h', n: 'ฐานเท่ากัน' }, { w: 'h = ⅓ × 18 = 6 ซม.', n: '', ans: 1 }], fin: 'ฐานเท่ากัน น้ำสูง ⅓ ของกรวย', say: 'น้ำสูงหกเซนติเมตร' }),
     pgdTry(L, 'ประยุกต์กรวย', 6)],
 
   3913: L => [
-    h6dB('ทรงกลมคืออะไร', [[pcsdSp(0, 10, { show: ['c'], lab: { c: 'O' } }), 'ทุกจุดบนผิวทรงกลมอยู่ห่างจาก<b>จุดศูนย์กลาง</b>เท่ากัน'], [pcsdSp(220, 10, { show: ['r'], lab: { r: 'r' } }), '<b>รัศมี r</b> จากจุดศูนย์กลางถึงผิว'],
-      [pcsdT(220, 238, 'ไม่มีฐาน ไม่มีสัน ไม่มีจุดยอด', H6C.p), 'ทรงกลมมีแต่ผิวโค้งเรียบ']], 'ทุกจุดบนผิวห่างจากจุดศูนย์กลางเท่ากัน', { W: 440, H: 250 }),
+    h6dB('ทรงกลมคืออะไร', [[pcsdKs(), 'ทรงกลม เช่น ลูกบอล'], [pcsdKs({ bare: 1, show: ['c'], lab: { c: 'O' } }), '<b>จุดศูนย์กลาง O</b> อยู่ตรงกลางพอดี'], [pcsdKs({ bare: 1, show: ['r'], lab: { r: 'r' } }), '<b>รัศมี r</b> จาก O ถึงผิว — ทุกจุดบนผิวห่างจาก O เท่ากัน'],
+      [pcsdFoot('ไม่มีฐาน ไม่มีสัน ไม่มีจุดยอด', H6C.p, 270), 'ทรงกลมมีแต่ผิวโค้งเรียบ']], 'ทุกจุดบนผิวห่างจากจุดศูนย์กลางเท่ากัน', { W: 440, H: 284 }),
     h6dOld('ลากจุดบนทรงกลม', el => el.append(pcsdSphere())),
-    h6dB('ตัดทรงกลม', [[pcsdSp(0, 10, { show: ['gc', 'd'], lab: { d: 'd = 2r' } }), 'ตัดผ่านจุดศูนย์กลาง ได้<b>วงกลมใหญ่</b> รัศมีเท่ากับทรงกลม'], [pcsdSp(220, 10, { half: 1 }), 'แต่ละส่วนเรียกว่า<b>ครึ่งทรงกลม</b>'],
-      [pcsdT(220, 238, 'เส้นผ่านศูนย์กลาง d = 2r', H6C.p), 'เส้นผ่านศูนย์กลางของวงกลมใหญ่ = เส้นผ่านศูนย์กลางของทรงกลม']], 'วงกลมใหญ่และครึ่งทรงกลม', { W: 440, H: 250 }),
+    h6dB('ตัดทรงกลม', [[pcsdKs(), 'ทรงกลม'], [pcsdKs({ bare: 1, show: ['gc'] }), 'ตัดผ่านจุดศูนย์กลาง ได้<b>วงกลมใหญ่</b> รัศมีเท่ากับทรงกลม'], [pcsdKs({ bare: 1, show: ['d'], lab: { d: 'd = 2r' } }), '<b>เส้นผ่านศูนย์กลาง</b> ของวงกลมใหญ่ = เส้นผ่านศูนย์กลางของทรงกลม'],
+      [pcsdFoot('แต่ละส่วนที่ตัดได้เรียกว่า ครึ่งทรงกลม', H6C.p, 270), 'เหมือนชามหรือโดม']], 'วงกลมใหญ่และครึ่งทรงกลม', { W: 440, H: 284 }),
     pgdShow('ลูกบอลในกล่อง', { W: 300, H: 220, fig: pcsdAt(40, 0, pcsSph({ W: 220, H: 220, show: ['d'], lab: { d: '18' } })), q: 'ลูกบอลใส่ในกล่องลูกบาศก์ยาวด้านละ 18 ซม. ได้พอดี ลูกบอลมีรัศมีเท่าใด',
       steps: [{ w: 'เส้นผ่านศูนย์กลาง = ด้านกล่อง = 18 ซม.', n: 'ลูกบอลแตะผนังทั้งสองข้าง' }, { w: 'r = 18 ÷ 2 = 9 ซม.', n: '', ans: 1 }], fin: 'r = d ÷ 2', say: 'รัศมีเก้าเซนติเมตร' }),
     pgdTry(L, 'รู้จักทรงกลม', 4)],
 
   3914: L => [
-    h6dB('ปอกเปลือกส้ม', [[pcsdIn(pcsdPeelSvg(0, 1, false)), 'ส้มรัศมี r กับวงกลมรัศมี r จำนวน 4 วง'], [pcsdIn(pcsdPeelSvg(8, 1, false)), 'ปอกเปลือกวางลงในวงกลมทีละชิ้น'], [pcsdIn(pcsdPeelSvg(16, 1, false)), 'เปลือกทั้งลูกเต็มพอดี <b>4 วง</b>'],
-      [pcsdCard(150, 4, 220, 36, '#FFF3E0') + pcsdT(260, 30, 'พื้นที่ผิว = 4πr²', H6C.p), 'พื้นที่ผิวทรงกลม = 4 เท่าของวงกลมรัศมีเท่ากัน']], 'พื้นที่ผิวทรงกลม = 4πr²', { W: 520, H: 290 }),
+    h6dB('ปอกเปลือกส้ม', [pcsdB(pcsdIn(pcsdPeelSvg(0, 1, false)), 'ส้มรัศมี r กับวงกลมรัศมี r จำนวน 4 วง'), pcsdB(pcsdIn(pcsdPeelSvg(8, 1, false)), 'ปอกเปลือกวางลงในวงกลมทีละชิ้น', 1), pcsdB(pcsdIn(pcsdPeelSvg(16, 1, false)), 'เปลือกทั้งลูกเต็มพอดี <b>4 วง</b>', 1),
+      pcsdB(pcsdIn(pcsdPeelSvg(16, 1, false)) + pcsdCard(150, 2, 220, 38, '#FFF3E0') + pcsdT(260, 29, 'พื้นที่ผิว = 4πr²', H6C.p), 'พื้นที่ผิวทรงกลม = 4 เท่าของวงกลมรัศมีเท่ากัน', 1)], 'พื้นที่ผิวทรงกลม = 4πr²', { W: 520, H: 290 }),
     h6dOld('ปอกเปลือกส้ม', el => el.append(pcsdPeel())),
     q5dChip('รัศมีเพิ่ม พื้นที่ผิวเพิ่มเท่าใด', 'แตะเลือกรัศมี ดูพื้นที่ผิวเทียบกับรัศมี 1 (ลองให้ครบ 3 ค่า)', [1, 2, 3], r => `r = ${r}`, r => r == null ? { s: pcsdT(200, 100, 'แตะรัศมีด้านล่าง', '#8E86B0'), H: 200 }
       : { s: pcsdAt(110 - 30 * r - 30, 100 - 30 * r - 30, pcsSph({ W: 60 * r + 60, H: 60 * r + 60 }), 1) + pcsdT(300, 70, `4π × ${r}² = ${4 * r * r}π`, H6C.b) + pcsdT(300, 125, `× ${r * r}`, H6C.p, 'r4d-big'), H: 200, note: `รัศมี ${r} เท่า → พื้นที่ผิว <b>${r * r} เท่า</b> (${r} × ${r})` }),
@@ -61094,10 +61186,10 @@ const PCSD_TEACH = {
     pgdTry(L, 'หาผิวทรงกลม', 6)],
 
   3916: L => [
-    h6dB('ทรงกลมในทรงกระบอกที่ครอบพอดี', [[pcsdIn(pcsdPourSvg({ box: 'cyl', src: 'sph', lv: 0, sf: 1 })), 'ทรงกระบอกรัศมี r สูง 2r ครอบทรงกลมรัศมี r ได้พอดี'],
-      [pcsdCard(100, 6, 320, 38, '#EEF7FD') + pcsdT(260, 32, 'ทรงกระบอก = πr² × 2r = 2πr³', H6C.b, 'r4d-sm'), 'ปริมาตรทรงกระบอก = 2πr³'],
-      [pcsdIn(pcsdPourSvg({ box: 'cyl', src: 'sph', lv: 2 / 3, sf: 1 })), 'เทน้ำเต็มทรงกลมลงไป ได้ <b>⅔</b> ของทรงกระบอก'],
-      [pcsdCard(100, 300, 320, 38, '#FDE2EA') + pcsdT(260, 326, 'ทรงกลม = ⅔ × 2πr³ = ⁴⁄₃πr³', H6C.p, 'r4d-sm'), 'V = ⁴⁄₃πr³']], 'ปริมาตรทรงกลม = ⁴⁄₃πr³', { W: 520, H: 342 }),
+    (() => { const O = { box: 'cyl', src: 'sph' }, c1 = pcsdCard(8, 6, 250, 40, '#EEF7FD') + pcsdT(133, 33, 'ทรงกระบอก = πr² × 2r = 2πr³', H6C.b, 'r4d-sm'), c2 = pcsdCard(266, 6, 246, 40, '#FDE2EA') + pcsdT(389, 33, 'ทรงกลม = ⅔ × 2πr³ = ⁴⁄₃πr³', H6C.p, 'r4d-sm');
+      return h6dB('ทรงกลมในทรงกระบอกที่ครอบพอดี', [pcsdB(pcsdPourStill(O, []), 'ทรงกระบอกรัศมี r สูง 2r ครอบทรงกลมรัศมี r ได้พอดี (เส้นประสีชมพู)'), pcsdB(c1, 'ปริมาตรทรงกระบอก = πr² × 2r = 2πr³'),
+        { ...pcsdPourBeat(O, [], [0, 2 / 3], 'เทน้ำเต็มทรงกลมลงไป ได้ <b>⅔</b> ของทรงกระบอก'), ink: c1 + pcsdPourScene({ ...O, slabs: [], grow: [0, 2 / 3], css: true }) },
+        pcsdB(c2, 'ปริมาตรทรงกลม = ⅔ × 2πr³ = ⁴⁄₃πr³')], 'ปริมาตรทรงกลม = ⁴⁄₃πr³', { W: 520, H: 310 }); })(),
     h6dOld('เททรงกลมและกรวยลงทรงกระบอก', el => el.append(pcsdPour({ box: 'cyl', srcs: [['เทจากทรงกลม', 'sph', 2 / 3], ['เทจากกรวย', 'cone', 1 / 3]],
       cap: 'ทรงกลม กรวย และทรงกระบอก มีรัศมี r เท่ากัน กรวยและทรงกระบอกสูง 2r · แตะเทน้ำลงทรงกระบอก ดูว่าได้เท่าใด',
       info: st => st.over ? 'เทต่อจะล้น — แตะ “เทออกให้ว่าง” เพื่อลองใหม่' : st.lv >= 1 - 1e-6 ? `เต็มพอดี: ${st.log.map(s => s === 'sph' ? 'ทรงกลม' : 'กรวย').join(' + ')} — กรวย : ทรงกลม : ทรงกระบอก = <b>1 : 2 : 3</b>` : `น้ำ ${pcsdN(st.lv * 3)}/3 ของทรงกระบอก ${st.log.includes('sph') ? '(ทรงกลม 1 ลูก = ⅔)' : ''}`,
