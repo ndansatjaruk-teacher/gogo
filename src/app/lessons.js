@@ -1507,6 +1507,8 @@ const LESSONS_CH9 = [
     game: () => [...shuffle([1, 3, 4]).slice(0, 2).map(i => Q.patMissing({ seq: WS9_MISS[i][0], blank: WS9_MISS[i][1] })), ...shuffle([6, 7, 8, 9, 10, 11]).slice(0, 2).map(i => Q.patMissing({ seq: WS9_MISS[i][0], blank: WS9_MISS[i][1] })), ...shuffle([12, 13, 14, 16, 17]).slice(0, 2).map(i => Q.patMissing({ seq: WS9_MISS[i][0], blank: WS9_MISS[i][1] })),
       Q.patMake({ unit: ['tri.sky', 'ci.sky', 'ci.sky'], palette: ['tri.sky', 'ci.sky', 'sq.sky'] }), Q.patMake({ unit: ['sq.coral', 'sq.yellow', 'sq.mint'], palette: ['sq.coral', 'sq.yellow', 'sq.mint', 'sq.sky'] }), Q.patMake({ unit: ['ci.lilac', 'ci.lilac.s'], reps: 3 })] }
 ];
+/* v364 แบบฝึกหัดเสริมท้ายด่าน (p1gx.js) */
+[[261, ['c9Belt', 'c9Bag'], 3, 'สายพานคัดรูปทรง และถุงปริศนา'], [262, ['c9Shop'], 2, 'ร้านค้าเมืองรูปทรง'], [263, ['c9Spy'], 3, 'นักสืบรูปทรง'], [264, ['c9Train'], 3, 'รถไฟเลียบขอบรูป'], [265, ['c9Stencil'], 2, 'ช่างฉลุลาย'], [266, ['c9Trace', 'c9Robot'], 3, 'ทาบของวาดรูป และโรงงานหุ่นยนต์'], [267, ['c9Wagon'], 3, 'รถไฟขนชุดที่ซ้ำ'], [268, ['c9Flags'], 3, 'ธงประดับงานวัด']].forEach(([id, kinds, rounds, title]) => { LESSONS_CH9.find(L => L.id === id).extra = () => [Q.addPlay({ kinds, rounds, title })]; });
 const EXAM_CH9 = [
   { q: 'รูปนี้คือรูปเรขาคณิตใด', solid: 'cone', opts: ['กรวย', 'ทรงกลม', 'ทรงกระบอก'], a: 0 },
   { q: 'รูปนี้คือรูปเรขาคณิตใด', solid: 'sphere', opts: ['ทรงกลม', 'วงกลม', 'ทรงกระบอก'], a: 0 },

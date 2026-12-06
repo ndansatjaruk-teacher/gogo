@@ -142,6 +142,7 @@ grades/p1/p1fv.js
 grades/p1/p1cx.js
 grades/p1/p1wx.js
 grades/p1/p1px.js
+grades/p1/p1gx.js
 app/lessons.js
 app/seeboard.js
 app/learn.js
