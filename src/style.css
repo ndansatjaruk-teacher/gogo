@@ -5463,3 +5463,7 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 @keyframes gxroll{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.gx-pulse,.gx-roll{animation:none}.gx-trace{animation-duration:.01s}}
 .cm1>.pw1-opts.pw1-opts.pw1-opts .pw1-o.gx-long.gx-long{font-size:18px;line-height:1.15;white-space:normal;display:flex;align-items:center;justify-content:center;padding:0 6px}
+/* v365 ป.1 บทที่ 10 เมืองร้อย (p1rh.js) */
+.rh-drive{animation:rhdrive 1.3s ease-in forwards}
+@keyframes rhdrive{to{transform:translateX(660px)}}
+@media (prefers-reduced-motion: reduce){.rh-drive{animation:none;opacity:0}}

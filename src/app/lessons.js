@@ -1665,6 +1665,8 @@ const LESSONS_CH10 = [
     ],
     game: () => { const p = shuffle(WS10_P10.filter(([v]) => v[0] !== 45 && v[0] !== 92)), pc = shuffle(WS10_PIECE); return [...p.slice(0, 4).map(([vals, b]) => Q.seqBlank({ vals, blank: b })), Q.patRule2({ vals: p[4][0].slice(0, 5) }), Q.hundredFill({ cells: pc[0][0], show: pc[0][1], q: pc[0][2] }), Q.hundredFill({ cells: pc[1][0], show: pc[1][1], q: pc[1][2] })]; } }
 ];
+/* v365 แบบฝึกหัดเสริมท้ายด่าน (p1rh.js) */
+[[271, ['c10Egg'], 3, 'ฟาร์มไข่ แผงละ 10 ฟอง'], [272, ['c10Post'], 2, 'บุรุษไปรษณีย์'], [273, ['c10Cinema'], 2, 'โรงภาพยนตร์'], [274, ['c10Bus'], 3, 'ป้ายรถเมล์'], [275, ['c10Blocks'], 3, 'โรงงานบล็อก หลักสิบ หลักหน่วย'], [276, ['c10Split'], 3, 'เครื่องแยกร่าง'], [277, ['c10Cards'], 2, 'ไพ่ประลอง'], [278, ['c10Shelf'], 2, 'จัดชั้นหนังสือ'], [279, ['c10Stones'], 3, 'กบข้ามลำธาร'], [280, ['c10Chart'], 3, 'ลิฟต์ตารางร้อย']].forEach(([id, kinds, rounds, title]) => { LESSONS_CH10.find(L => L.id === id).extra = () => [Q.addPlay({ kinds, rounds, title })]; });
 const EXAM_CH10 = [
   { q: 'ภาพนี้แสดงจำนวนเท่าไร', blocks: 40, opts: ['40', '4', '14'], a: 0 },
   { q: 'ภาพนี้แสดงจำนวนเท่าไร', blocks: 35, opts: ['35', '53', '8'], a: 0 },
