@@ -5442,3 +5442,13 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .c7-go{transition:transform 1.6s ease-in}
 .ad1-done .c7-go{transform:translateX(340px)}
 @media (prefers-reduced-motion: reduce){.c7-tilt{animation:none;transform:rotate(var(--t1))}}
+
+/* v363 ป.6 ห.ร.ม./ค.ร.น. บังคับวิธีของด่าน: ตารางเรียงตรงหลัก · แถวตัวประกอบ/พหุคูณที่ทำแล้ว */
+.h6al{border-collapse:separate;border-spacing:6px 4px;font-family:var(--font-num);font-weight:800;font-size:clamp(20px,2.6cqw,28px)}
+.h6al th{font-weight:700;text-align:right;padding-right:4px;white-space:nowrap}
+.h6al td{min-width:34px;height:38px;text-align:center;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--hair-2)}
+.h6al td.e{background:transparent;box-shadow:inset 0 0 0 1.5px var(--hair)}
+.h6al td.pick{background:var(--mint-soft);box-shadow:inset 0 0 0 2.5px var(--mint-2)}
+.h6-cdl{font-family:var(--font-num);font-weight:700;font-size:clamp(17px,2cqw,21px);color:var(--ink-2);text-align:center}
+.h6-cdl b.cm{color:var(--ink)}.h6-cdl b.cm.on{color:#fff;background:var(--mint);border-radius:8px;padding:0 6px}
+.h6cdw{gap:8px}

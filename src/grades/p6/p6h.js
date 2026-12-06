@@ -314,10 +314,49 @@ function h6PFWork(ctx, nums, mode) {
       got.push(p); sfx.pop(got.length); show(); if (prod() === n) { got.sort((a, b) => a - b); rows.append(h('div', { class: 'fbig h6-pfl h6pfdone', html: `${h6N(n)} = ${h6x(got)}` })); k++; factor(); } } }, String(p))));
     pad.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: e => { e.stopPropagation(); got.pop(); sfx.tap(); show(); } }, icon('left')));
     show(); slot.append(line, pad); };
-  const final = () => { const res = mode === 'hcf' ? h6gcd(nums) : h6lcm(nums);
-    lab.innerHTML = mode === 'hcf' ? `${M} = คูณตัวประกอบเฉพาะที่<b>มีร่วมกันทุกจำนวน</b>` : `${M} = คูณตัวประกอบเฉพาะ<b>ทุกตัว</b> (ตัวที่ซ้ำกันใช้ครั้งเดียว)`;
-    slot.append(answerBox(ctx, String(res), { hint: H6HOW[mode === 'hcf' ? 'pf' : 'lpf'] })); };
+  /* v363 (ผู้ใช้ขอ: บังคับให้ใช้วิธีของด่าน) — ขั้นสุดท้ายต้อง “เขียน ห.ร.ม./ค.ร.น. เป็นผลคูณของตัวประกอบเฉพาะ” จากตารางที่เรียงตรงหลักก่อน แล้วจึงบอกผลคูณ */
+  const final = () => { const res = mode === 'hcf' ? h6gcd(nums) : h6lcm(nums), want = h6pfList(res);
+    rows.innerHTML = ''; rows.append(h6Align(nums)); slot.innerHTML = '';
+    const value = () => { slot.innerHTML = ''; lab.innerHTML = `${M} = ${want.length ? h6x(want) : '1'} = ?`; slot.append(answerBox(ctx, String(res), { hint: want.length ? `คูณทีละคู่: ${h6x(want)}` : 'ไม่มีตัวประกอบเฉพาะร่วม ห.ร.ม. คือ 1' })); };
+    if (!want.length) { lab.innerHTML = 'ไม่มีหลักไหนที่มีตัวประกอบเฉพาะครบทุกจำนวน'; return value(); }
+    lab.innerHTML = mode === 'hcf' ? `เขียน ${M} เป็นผลคูณ: แตะตัวประกอบเฉพาะจาก<b>หลักที่มีครบทุกจำนวน</b>` : `เขียน ${M} เป็นผลคูณ: แตะตัวประกอบเฉพาะ<b>ทุกหลัก หลักละ 1 ตัว</b>`;
+    const got = [], line = h('div', { class: 'fbig h6-pfl' }), pad = h('div', { class: 'h6-prow ia' }), show = () => { line.innerHTML = `${M} = ${got.length ? h6x(got) : '<span class="fsign">?</span>'}`; };
+    [...new Set(nums.flatMap(h6pfList))].sort((a, b) => a - b).forEach(q => pad.append(h('button', { class: 'btn', onclick: e => { e.stopPropagation(); got.push(q); sfx.pop(got.length); show(); } }, String(q))));
+    pad.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: e => { e.stopPropagation(); got.pop(); sfx.tap(); show(); } }, icon('left')));
+    const chk = h('button', { class: 'btn primary ia', onclick: e => { e.stopPropagation(); const a = got.slice().sort((x, y) => x - y).join(), b = want.join();
+      if (a === b) { sfx.ok(); rows.querySelectorAll('.h6al td.f').forEach(td => td.classList.toggle('pick', mode === 'lcm' || rows.querySelectorAll(`.h6al td.f[data-c="${td.dataset.c}"]`).length === nums.length)); return value(); }
+      ctx.check(false, mode === 'hcf' ? 'เลือกเฉพาะหลักที่มีตัวประกอบครบทุกจำนวน หลักละ 1 ตัว' : 'ทุกหลักต้องใช้ 1 ตัว ตัวที่ซ้ำกันในหลักเดียวกันใช้ครั้งเดียว'); } }, icon('check'), 'ตรวจ');
+    show(); slot.append(line, pad, chk); };
   factor(); return h('div', { class: 'colstack h6pfw' }, rows, lab, slot); }
+/* v363 ตัวประกอบเฉพาะเรียงจากน้อยไปมาก · ตารางเรียงตรงหลัก (ตัวเดียวกันอยู่หลักเดียวกัน) */
+const h6pfList = n => { const a = []; let m = n; for (let q = 2; m > 1 && q <= m; q++) while (m % q === 0) { a.push(q); m /= q; } return a; };
+function h6Align(nums) { const P = nums.map(h6pfList), cols = []; [...new Set(P.flat())].sort((a, b) => a - b).forEach(q => { const k = Math.max(...P.map(L => L.filter(x => x === q).length)); for (let i = 0; i < k; i++) cols.push([q, i]); });
+  const t = h('table', { class: 'h6al' }); nums.forEach((n, r) => { const tr = h('tr'); tr.append(h('th', { html: `${h6N(n)} =` })); cols.forEach(([q, i], c) => { const has = P[r].filter(x => x === q).length > i; tr.append(h('td', { 'data-c': c, class: has ? 'f' : 'e' }, has ? String(q) : null)); }); t.append(tr); }); return t; }
+/* v363 ห.ร.ม. โดยการหาตัวหารร่วม: ① แตะตัวประกอบทั้งหมดของทุกจำนวน (ทีละจำนวน) ② แตะตัวประกอบร่วม ③ แตะตัวที่มากที่สุด */
+function h6CdWork(ctx, nums) {
+  const rows = h('div', { class: 'colstack h6pfrows' }), lab = h('div', { class: 'p4steplab' }), slot = h('div', { class: 'colstack' }), F = nums.map(h6fac), g = h6gcd(nums), C = F[0].filter(x => F.every(L => L.includes(x)));
+  const sub = f => ({ check: (ok, hn) => { if (!ok) return ctx.check(false, hn); f(); }, say: ctx.say }); let k = 0;
+  const step = () => { slot.innerHTML = ''; if (k < nums.length) { const n = nums[k], pool = range(2, n - 1).filter(x => n % x), extra = shuffle(pool).slice(0, Math.max(3, Math.min(pool.length, 11 - F[k].length)));
+      lab.innerHTML = `① แตะ<b>ตัวประกอบทั้งหมด</b>ของ ${h6N(n)} (จำนวนที่หาร ${fmt(n)} ลงตัว)`;
+      slot.append(h6multi(sub(() => { rows.append(h('div', { class: 'h6-cdl', html: `ตัวประกอบของ ${h6N(n)}: ${F[k].map(x => C.includes(x) ? `<b class="cm">${x}</b>` : x).join(', ')}` })); k++; step(); }), [...F[k], ...extra].sort((a, b) => a - b), F[k], `ลองหาร ${fmt(n)} ด้วยแต่ละจำนวน (อย่าลืม 1 และ ${fmt(n)})`)); return; }
+    if (k === nums.length) { lab.innerHTML = `② แตะ<b>ตัวประกอบร่วม</b> — มีอยู่ใน<b>ทุก</b>แถวด้านบน`; slot.append(h6multi(sub(() => { rows.querySelectorAll('.cm').forEach(b => b.classList.add('on')); k++; step(); }), [...new Set(F.flat())].sort((a, b) => a - b), C, 'ตัวประกอบร่วมต้องมีในทุกแถว')); return; }
+    lab.innerHTML = `③ ห.ร.ม. = ตัวประกอบร่วมที่<b>มากที่สุด</b> — แตะตัวนั้น`;
+    slot.append(h6multi({ check: (ok, hn) => { if (ok) { lab.innerHTML = `ห.ร.ม. ของ ${h6and(nums)} = <b class="h6n">${g}</b>`; } ctx.check(ok, ok ? '' : 'เลือกตัวประกอบร่วมที่มีค่ามากที่สุดเพียงตัวเดียว'); }, say: ctx.say }, C, [g], 'มากที่สุด')); };
+  step(); return h('div', { class: 'colstack h6cdw' }, rows, lab, slot);
+}
+/* v363 ค.ร.น. โดยการหาพหุคูณร่วม: ① แตะพหุคูณของแต่ละจำนวน (ไม่เกิน U) ② แตะพหุคูณร่วม ③ แตะตัวที่น้อยที่สุด */
+function h6CmWork(ctx, nums) {
+  const l = h6lcm(nums), U = l / Math.min(...nums) > 9 ? l : l + Math.max(...nums), rows = h('div', { class: 'colstack h6pfrows' }), lab = h('div', { class: 'p4steplab' }), slot = h('div', { class: 'colstack' });
+  const M = nums.map(n => range(1, Math.floor(U / n)).map(k => n * k)), C = M[0].filter(x => M.every(L => L.includes(x))), ALL = [...new Set(M.flat())].sort((a, b) => a - b), POOL = nums.length > 2 ? ALL.filter(x => M.filter(L => L.includes(x)).length > 1) : ALL; /* 3 จำนวน: ตัวเลือกเฉพาะที่อยู่ ≥ 2 แถว (ไม่ให้ปุ่มล้นจอ) */
+  const sub = f => ({ check: (ok, hn) => { if (!ok) return ctx.check(false, hn); f(); }, say: ctx.say }); let k = 0;
+  const step = () => { slot.innerHTML = ''; if (k < nums.length) { const n = nums[k], near = [...new Set(M[k].flatMap(x => [x + 1, x - 1, x + 2]).filter(x => x > 1 && x <= U && x % n))], extra = shuffle(near).slice(0, Math.min(6, Math.max(3, 14 - M[k].length)));
+      lab.innerHTML = `① แตะ<b>พหุคูณของ ${fmt(n)}</b> ทั้งหมดที่ไม่เกิน ${fmt(U)} (${fmt(n)} × 1, ${fmt(n)} × 2, …)`;
+      slot.append(h6multi(sub(() => { rows.append(h('div', { class: 'h6-cdl', html: `พหุคูณของ ${h6N(n)}: ${M[k].map(x => C.includes(x) ? `<b class="cm">${x}</b>` : x).join(', ')}` })); k++; step(); }), [...M[k], ...extra].sort((a, b) => a - b), M[k], `นับเพิ่มทีละ ${fmt(n)}: ${M[k].slice(0, 3).join(', ')} …`)); return; }
+    if (k === nums.length && C.length > 1) { lab.innerHTML = `② แตะ<b>พหุคูณร่วม</b> — มีอยู่ใน<b>ทุก</b>แถวด้านบน`; slot.append(h6multi(sub(() => { rows.querySelectorAll('.cm').forEach(b => b.classList.add('on')); k++; step(); }), POOL, C, 'พหุคูณร่วมต้องมีในทุกแถว')); return; }
+    lab.innerHTML = `${C.length > 1 ? '③' : '②'} ค.ร.น. = พหุคูณร่วมที่<b>น้อยที่สุด</b> — แตะตัวนั้น`;
+    slot.append(h6multi({ check: (ok, hn) => { if (ok) { rows.querySelectorAll('.cm').forEach(b => b.classList.add('on')); lab.innerHTML = `ค.ร.น. ของ ${h6and(nums)} = <b class="h6n">${l}</b>`; } ctx.check(ok, ok ? '' : 'หาจำนวนที่อยู่ในทุกแถว แล้วเลือกตัวที่น้อยที่สุด'); }, say: ctx.say }, C.length > 1 ? C : POOL, [l], 'ต้องอยู่ในทุกแถว และน้อยที่สุด')); };
+  step(); return h('div', { class: 'colstack h6cdw' }, rows, lab, slot);
+}
 Object.assign(Q, {
   hLadder({ nums, mode }) { const M = mode === 'hcf' ? 'ห.ร.ม.' : 'ค.ร.น.';
     return { prompt: `หา <span class="hl">${M}</span> ของ ${h6and(nums)} โดยการตั้งหารสั้น`, say: `หา ${mode === 'hcf' ? 'หอรอมอ' : 'คอรอนอ'} ของ ${nums.join(' และ ')} โดยการหาร`, __sig: `h6l ${mode} ${nums}`, mount(bd, ctx) { bd.append(h6Ladder(ctx, nums, mode)); } }; },
@@ -352,15 +391,18 @@ Object.assign(Q, {
         pad.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: e => { e.stopPropagation(); if (pad.dataset.done) return; got.pop(); sfx.tap(); show(); } }, icon('left')));
         show(); bd.append(h('div', { class: 'colstack' }, line, msg, pad)); } };
   },
+  /* v363 (ผู้ใช้ขอ: ถามธรรมดาเด็กใช้วิธีอื่นได้ → บังคับวิธีของด่าน) how: cd = หาตัวหารร่วม (h6CdWork) · pf = แยกตัวประกอบ (h6PFWork) · div = ตั้งหาร (h6Ladder) · อื่น ๆ = พิมพ์คำตอบ */
   hGcd({ nums, how = 'cd' }) {
-    const g = h6gcd(nums);
-    return { prompt: `หา <span class="hl">ห.ร.ม.</span> ของ ${h6and(nums)}`, say: `หา หอรอมอ ของ ${nums.join(' และ ')}`,
-      mount(bd, ctx) { h6num(ctx, bd, `ห.ร.ม. ของ ${nums.map(fmt).join(', ')} = <span class="fsign">?</span>`, g, H6HOW[how]); } };
+    const g = h6gcd(nums), W = { cd: 'โดยการหาตัวหารร่วม', pf: 'โดยการแยกตัวประกอบ', div: 'โดยการตั้งหารสั้น' }[how] || '';
+    return { prompt: `หา <span class="hl">ห.ร.ม.</span> ของ ${h6and(nums)} ${W}`, say: `หา หอรอมอ ของ ${nums.join(' และ ')} ${W}`, __sig: `h6g ${how} ${nums}`,
+      mount(bd, ctx) { if (how === 'cd') return bd.append(h6CdWork(ctx, nums)); if (how === 'pf') return bd.append(h6PFWork(ctx, nums, 'hcf')); if (how === 'div') return bd.append(h6Ladder(ctx, nums, 'hcf'));
+        h6num(ctx, bd, `ห.ร.ม. ของ ${nums.map(fmt).join(', ')} = <span class="fsign">?</span>`, g, H6HOW[how]); } };
   },
   hLcm({ nums, how = 'cm' }) {
-    const l = h6lcm(nums);
-    return { prompt: `หา <span class="hl">ค.ร.น.</span> ของ ${h6and(nums)}`, say: `หา คอรอนอ ของ ${nums.join(' และ ')}`,
-      mount(bd, ctx) { h6num(ctx, bd, `ค.ร.น. ของ ${nums.map(fmt).join(', ')} = <span class="fsign">?</span>`, l, H6HOW[how]); } };
+    const l = h6lcm(nums), W = { cm: 'โดยการหาพหุคูณร่วม', lpf: 'โดยการแยกตัวประกอบ', ldiv: 'โดยการตั้งหารสั้น' }[how] || '';
+    return { prompt: `หา <span class="hl">ค.ร.น.</span> ของ ${h6and(nums)} ${W}`, say: `หา คอรอนอ ของ ${nums.join(' และ ')} ${W}`, __sig: `h6m ${how} ${nums}`,
+      mount(bd, ctx) { if (how === 'cm') return bd.append(h6CmWork(ctx, nums)); if (how === 'lpf') return bd.append(h6PFWork(ctx, nums, 'lcm')); if (how === 'ldiv') return bd.append(h6Ladder(ctx, nums, 'lcm'));
+        h6num(ctx, bd, `ค.ร.น. ของ ${nums.map(fmt).join(', ')} = <span class="fsign">?</span>`, l, H6HOW[how]); } };
   },
   hCommon({ nums }) {
     const U = [...new Set(nums.flatMap(h6fac))].sort((a, b) => a - b), C = U.filter(x => nums.every(n => n % x === 0));
