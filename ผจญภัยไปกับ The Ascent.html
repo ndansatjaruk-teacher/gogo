@@ -3163,7 +3163,7 @@ svg.a4-ptov{pointer-events:none}svg.a4-ptov rect{fill:#000;fill-opacity:0}
 .tfl-r{background:var(--surface,#fff);border-radius:14px;padding:8px 10px 8px 16px;box-shadow:var(--e1);border:2px solid transparent;transition:border-color .15s}
 .tfl-t{font-size:clamp(16px,1.9vw,21px);line-height:1.45;text-align:left}
 .tfb{width:56px;height:52px;border-radius:14px;border:2px solid #D8D2E8;background:#fff;font:800 26px var(--font-num);color:#7F75A8;cursor:pointer;justify-self:center}
-.tfb.t.on{background:#2DBE7E;border-color:#1E9E6A;color:#fff}
+.tfb.t.on{background:#188A57;border-color:#136E46;color:#fff}
 .tfb.f.on{background:#F0545F;border-color:#D9434F;color:#fff}
 .tfl-r.bad{border-color:#F0545F;animation:shake .35s}.tfl-r.good{border-color:#2DBE7E}
 @media (max-width:520px){.tfl-h,.tfl-r{grid-template-columns:1fr 48px 48px;gap:6px}.tfb{width:46px;height:44px;font-size:22px}}
@@ -5016,6 +5016,11 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 
 /* v335 ม.2 บทที่ 3 ปริซึมและทรงกระบอก (m2c.js / m2cd.js) */
 .cy-lb{font-size:21px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+/* v370 ม.3 บทที่ 8 วงกลม (m3cr.js / m3crd.js) */
+.crc-pt{font:800 19px var(--font-num);fill:#2B2550;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.crcd-c{font:800 17px var(--font-num)}
+.crcd-r{font:800 16px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.crc-lb{font:800 18px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .pgq .tg-fig .cy-fig{width:min(480px,48cqw);max-height:min(56cqh,370px)}
 .pgq .colstack > .tg-fig .cy-fig{width:min(520px,58cqw);max-height:min(50cqh,340px)}
 .xfig .cy-fig{max-height:210px}
@@ -46434,6 +46439,514 @@ LESSONS_M3C9.push({ id: 3921, boss: true, place: 'ปราสาทน้ำแ
   winLine: 'ชนะยักษ์น้ำแข็งแล้ว! แยกความสูงกับความสูงเอียงได้ และเลือกสูตรพื้นที่ผิวกับปริมาตรได้ถูกต้อง', loseLine: 'ยักษ์น้ำแข็งยังยืนอยู่ — ทบทวนว่าโจทย์ให้ความสูงหรือความสูงเอียง แล้วลองใหม่' });
 
 /* =========================================================
+   ม.3 บทที่ 8 วงกลม — ด่าน 3801–3820 + บอส 3821 (v370 · ผู้ใช้ขอ · prefix crc · เมือง 122)
+   ตามแผน 20 ด่านของผู้ใช้ · แต่ละด่านมีเฉพาะเนื้อหาตามจุดประสงค์ของด่านนั้น · เน้นโจทย์หลายประเภทต่อด่าน และสมบัติต่าง ๆ
+     พื้นฐาน 1–3 (ส่วนประกอบ → คอร์ด → จำแนกในรูปซับซ้อน)
+     มุม 4–10 (มุมที่จุดศูนย์กลาง → มุมในส่วนโค้ง → 2 เท่า → ส่วนโค้งเดียวกัน → ครึ่งวงกลม → หลายขั้นตอน (รวมรูปสี่เหลี่ยมแนบในวงกลม) → ให้เหตุผล)
+     คอร์ด 11–15 (ตั้งฉากแบ่งครึ่ง → ยาวเท่ากันห่างเท่ากัน → ใกล้กว่ายาวกว่า → คำนวณ → ให้เหตุผล)
+     เส้นสัมผัส 16–20 (ความหมาย → ตั้งฉากกับรัศมี → จากจุดภายนอกยาวเท่ากัน → คำนวณ (รวมมุมระหว่างเส้นสัมผัสกับคอร์ด) → ผสม)
+   เอกสารที่ผู้ใช้ส่งมาใช้เป็นรายการหัวข้อเท่านั้น — โจทย์ ตัวเลข และสถานการณ์แต่งใหม่ (ข้อมูลสมมติ) · ความยาวจากพีทาโกรัสใช้ชุดจำนวนเต็ม
+   ไฟล์นี้: รูป (crcFig) ชนิดข้อ เกม 20 ด่าน และบอส · หน้าสอนอยู่ใน m3crd.js
+   ========================================================= */
+const crcR = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const crcP = a => a[Math.floor(Math.random() * a.length)];
+const crcE = (a, b) => 2 * crcR(Math.ceil(a / 2), Math.floor(b / 2)); /* จำนวนคู่ในช่วง */
+const CRC = { ink: '#2B2550', line: '#3A5FA8', fill: '#EEF5FF', r: '#E5487A', d: '#EC7F1E', ch: '#7C5CE0', arc: '#1B8862', ang: '#D98A00', t: '#1B8862', fade: '#8E86B0', red: '#E5505E' };
+const crcD = d => d * Math.PI / 180;
+/* จุดในหน่วยรัศมี: ตัวเลข = บนวงกลมที่มุม (องศา ทวนเข็ม 0° = ขวา) · [k, deg] = ห่างจากจุดศูนย์กลาง k เท่าของรัศมี · {x, y} = พิกัดหน่วยรัศมี (y ขึ้น) */
+const crcU = v => typeof v === 'number' ? [Math.cos(crcD(v)), Math.sin(crcD(v))] : Array.isArray(v) ? [v[0] * Math.cos(crcD(v[1])), v[0] * Math.sin(crcD(v[1]))] : [v.x, v.y];
+const crcFoot = (A, B) => { const ax = A[0], ay = A[1], bx = B[0], by = B[1], dx = bx - ax, dy = by - ay, t = -(ax * dx + ay * dy) / (dx * dx + dy * dy); return { x: ax + t * dx, y: ay + t * dy }; };
+/* เส้นสัมผัสจากจุดภายนอก P = [k, deg]: จุดสัมผัสที่มุม deg ± acos(1/k) */
+const crcTanPts = (k, deg) => { const a = Math.acos(1 / k) * 180 / Math.PI; return [deg + a, deg - a]; };
+/* crcFig(o): o = { W, H, pad, pts: { A: 30, P: [1.8, 0], M: {x, y} }, O: true (จุดศูนย์กลาง), segs: [[A, B, col, w, dash]], lines: [[A, B, col, ext]] (ต่อเลยปลาย), arcs: [[A, B, col]] (ทวนเข็มจาก A ไป B),
+   angs: [[P1, V, P2, label, col, r, big]] (big = มุมกลับ), rights: [[P1, V, P2]], ticks: [[A, B, n]], lab: true | { A: 'A' }, hide: ['M'] (ไม่ติดป้าย), circle: 'hl' (เน้นเส้นรอบวง), bare: 1 (ไม่วาดวงกลม — ใช้วาดทับ) } */
+function crcFig(o = {}) {
+  const W = o.W || 300, H = o.H || 260, pad = o.pad ?? 36, P0 = o.pts || {}, U = {};
+  Object.entries(P0).forEach(([k, v]) => { U[k] = crcU(v); }); U.O = [0, 0];
+  let x0 = -1, x1 = 1, y0 = -1, y1 = 1; Object.values(U).forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+  const R = o.R || Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0)), cx = o.cx ?? W / 2 - (x0 + x1) / 2 * R, cy = o.cy ?? H / 2 + (y0 + y1) / 2 * R;
+  const S = k => { const p = U[k]; return [cx + p[0] * R, cy - p[1] * R]; }, f = v => Math.round(v * 10) / 10, xy = p => `${f(p[0])} ${f(p[1])}`;
+  let s = ''; const obs = [], obp = [], seg = (A, B) => obs.push([A, B]);
+  if (o.bare && o.ring) s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="none" stroke="${o.ring}" stroke-width="6"/>`;
+  if (!o.bare) s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(R)}" fill="${CRC.fill}" stroke="${o.circle === 'hl' ? CRC.arc : CRC.line}" stroke-width="${o.circle === 'hl' ? 5 : 2.6}"/>`;
+  (o.arcs || []).forEach(([a, b, col = CRC.arc, w = 6]) => { const A = S(a), B = S(b), ta = Math.atan2(U[a][1], U[a][0]), tb = Math.atan2(U[b][1], U[b][0]); let d = tb - ta; while (d < 0) d += 2 * Math.PI; s += `<path d="M${xy(A)} A${f(R)} ${f(R)} 0 ${d > Math.PI ? 1 : 0} 0 ${xy(B)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity=".85"/>`; });
+  (o.fills || []).forEach(([ks, col = '#FFE7A8', op = .6]) => { s += `<path d="M${ks.map(k => xy(S(k))).join(' L')} Z" fill="${col}" fill-opacity="${op}" stroke="none"/>`; });
+  (o.lines || []).forEach(([a, b, col = CRC.t, ext = 40, w = 3]) => { const A = S(a), B = S(b), dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L; seg([A[0] - ux * ext, A[1] - uy * ext], [B[0] + ux * ext, B[1] + uy * ext]); s += `<path d="M${xy([A[0] - ux * ext, A[1] - uy * ext])} L${xy([B[0] + ux * ext, B[1] + uy * ext])}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`; });
+  (o.segs || []).forEach(([a, b, col = CRC.ink, w = 2.6, dash]) => { seg(S(a), S(b)); s += `<path d="M${xy(S(a))} L${xy(S(b))}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`; });
+  (o.ticks || []).forEach(([a, b, n = 1, col = CRC.ink]) => { const A = S(a), B = S(b), m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L; for (let i = 0; i < n; i++) { const c = [m[0] + ux * (i - (n - 1) / 2) * 6, m[1] + uy * (i - (n - 1) / 2) * 6]; s += `<path d="M${xy([c[0] - uy * 7, c[1] + ux * 7])} L${xy([c[0] + uy * 7, c[1] - ux * 7])}" stroke="${col}" stroke-width="2.4"/>`; } });
+  (o.rights || []).forEach(([a, v, b, col = CRC.ink]) => { const V = S(v), A = S(a), B = S(b), ua = [(A[0] - V[0]), (A[1] - V[1])], ub = [(B[0] - V[0]), (B[1] - V[1])], la = Math.hypot(...ua) || 1, lb = Math.hypot(...ub) || 1, k = 12;
+    const p1 = [V[0] + ua[0] / la * k, V[1] + ua[1] / la * k], p2 = [p1[0] + ub[0] / lb * k, p1[1] + ub[1] / lb * k], p3 = [V[0] + ub[0] / lb * k, V[1] + ub[1] / lb * k]; s += `<path d="M${xy(p1)} L${xy(p2)} L${xy(p3)}" fill="none" stroke="${col}" stroke-width="2"/>`; });
+  (o.angs || []).forEach(([a, v, b, lab, col = CRC.ang, rr = 22, big]) => { const V = S(v), A = S(a), B = S(b); let t1 = Math.atan2(-(A[1] - V[1]), A[0] - V[0]), t2 = Math.atan2(-(B[1] - V[1]), B[0] - V[0]), d = t2 - t1; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI; if (big) d = d > 0 ? d - 2 * Math.PI : d + 2 * Math.PI;
+    const p = t => [V[0] + rr * Math.cos(t), V[1] - rr * Math.sin(t)], e = p(t1 + d), st = p(t1), m = t1 + d / 2, q = [V[0] + (rr + 15) * Math.cos(m), V[1] - (rr + 15) * Math.sin(m) + 6]; obp.push([q[0], q[1] - 6], [V[0] + rr * .6 * Math.cos(m), V[1] - rr * .6 * Math.sin(m)]);
+    s += `<path d="M${xy(V)} L${xy(st)} A${rr} ${rr} 0 ${Math.abs(d) > Math.PI ? 1 : 0} ${d > 0 ? 0 : 1} ${xy(e)} Z" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="2"/>` + (lab ? `<text x="${f(q[0])}" y="${f(q[1])}" text-anchor="middle" class="crc-lb" style="fill:${col === CRC.ang ? '#9A5B00' : col}">${lab}</text>` : ''); });
+  const lab = o.lab === undefined ? true : o.lab, hide = new Set(o.hide || []);
+  Object.keys(U).forEach(k => { if (k === 'O' && !o.O) return; if (hide.has(k) || o.bare && !(o.only || []).includes(k)) return; const p = S(k), u = U[k], L = Math.hypot(...u);
+    s += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${k === 'O' ? 4.5 : 3.8}" fill="${CRC.ink}"/>`;
+    if (lab) { const t = lab === true ? k : lab[k]; if (t == null) return; const off = k === 'O' ? crcOfree(p, obs, obp, crcOoff(U), U) : L > .05 ? [u[0] / L * 18, -u[1] / L * 18 + 6] : [12, -8]; s += `<text x="${f(p[0] + off[0])}" y="${f(p[1] + off[1])}" text-anchor="middle" class="crc-pt">${t}</text>`; } });
+  (o.texts || []).forEach(([k, t, col = CRC.ink, dx = 0, dy = 0]) => { const p = Array.isArray(k) ? k : k.includes('-') ? (([a, b]) => [(S(a)[0] + S(b)[0]) / 2, (S(a)[1] + S(b)[1]) / 2])(k.split('-')) : S(k); s += `<text x="${f(p[0] + dx)}" y="${f(p[1] + dy)}" text-anchor="middle" class="crc-lb" style="fill:${col}">${t}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg cy-fig crc-fig" aria-hidden="true">${s}</svg>`;
+}
+/* ป้าย O: วางด้านตรงข้ามกับทิศเฉลี่ยของจุดอื่น เพื่อไม่ทับเส้นและมุมที่ O */
+const crcOoff = U => { let x = 0, y = 0; Object.entries(U).forEach(([k, p]) => { if (k === 'O') return; const L = Math.hypot(p[0], p[1]) || 1; x += p[0] / L; y += p[1] / L; }); const L = Math.hypot(x, y); return L < .35 ? [-14, 20] : [-x / L * 20, y / L * 20 + 6]; };
+/* ป้าย O: ลอง 8 ทิศ เลือกทิศที่ห่างจากเส้นและป้ายมุมมากที่สุด (เสมอกันใช้ทิศจาก crcOoff) */
+const crcSegD = (p, [A, B]) => { const dx = B[0] - A[0], dy = B[1] - A[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - A[0]) * dx + (p[1] - A[1]) * dy) / L)); return Math.hypot(p[0] - A[0] - t * dx, p[1] - A[1] - t * dy); };
+const crcOfree = (O, obs, obp, d0, U) => { const dirs = Object.entries(U || {}).filter(([k, p]) => k !== 'O' && Math.hypot(p[0], p[1]) > .2).map(([, p]) => Math.atan2(p[1], p[0])).sort((a, b) => a - b), cand = [];
+  if (dirs.length) { const gs = dirs.map((a, i) => { const b = i + 1 < dirs.length ? dirs[i + 1] : dirs[0] + 2 * Math.PI; return [b - a, (a + b) / 2]; }).sort((a, b) => b[0] - a[0]); gs.filter(g => g[0] >= gs[0][0] * .6).forEach(([, m]) => cand.push([24 * Math.cos(m), -24 * Math.sin(m) + 6])); }
+  if (!cand.length) cand.push(d0); let best = cand[0], bs = -1;
+  cand.forEach((d, i) => { const c = [O[0] + d[0], O[1] + d[1] - 6], sc = Math.min(30, ...obs.map(g => crcSegD(c, g)), ...obp.map(q => Math.hypot(c[0] - q[0], c[1] - q[1]) * .8)) - i * .5; if (sc > bs) { bs = sc; best = d; } }); return best; };
+/* จุดตัดของคอร์ด AC กับ BD (หน่วยรัศมี) */
+const crcX = (a, c, b, d) => { const p1 = crcU(a), p2 = crcU(c), p3 = crcU(b), p4 = crcU(d), q = (p1[0] - p2[0]) * (p3[1] - p4[1]) - (p1[1] - p2[1]) * (p3[0] - p4[0]), t = ((p1[0] - p3[0]) * (p3[1] - p4[1]) - (p1[1] - p3[1]) * (p3[0] - p4[0])) / q; return { x: p1[0] + t * (p2[0] - p1[0]), y: p1[1] + t * (p2[1] - p1[1]) }; };
+/* ตำแหน่งบนจอของจุด (ใช้ในหน้าสอนเพื่อวางของทับ) */
+function crcAt(o, k) { const W = o.W || 300, H = o.H || 260, pad = o.pad ?? 36, U = {}; Object.entries(o.pts || {}).forEach(([n, v]) => { U[n] = crcU(v); }); U.O = [0, 0];
+  let x0 = -1, x1 = 1, y0 = -1, y1 = 1; Object.values(U).forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+  const R = o.R || Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0)), cx = o.cx ?? W / 2 - (x0 + x1) / 2 * R, cy = o.cy ?? H / 2 + (y0 + y1) / 2 * R; return k ? [cx + U[k][0] * R, cy - U[k][1] * R] : { R, cx, cy }; }
+
+/* ---------- ชนิดข้อ ---------- */
+const crcSay = t => cySay(String(t).replace(/∠/g, ' มุม ').replace(/°/g, ' องศา ').replace(/⟂/g, ' ตั้งฉากกับ '));
+const crcK = (q, kind, sig, diff, say) => { const m0 = q.mount; return Object.assign(q, { __sig: `crc${kind} ${sig}`, __kind: 'crc' + kind, __diff: diff, __tier: 0, say, mount(bd, ctx) { bd.classList.add('pgq', 'cyq', 'crcq'); return m0.call(this, bd, ctx); } }); };
+const crcQ = o => o.story ? Object.assign({}, o, { q: o.story + ' ' + o.q, story: undefined, sig: o.sig ?? o.q }) : o;
+const crcNum = (kind, o) => (o = crcQ(o), crcK(Q.tgNum({ q: o.q, fig: o.fig, a: Math.round(o.a * 100) / 100, unit: o.unit ?? 'องศา', hint: o.hint, sig: 'crc' + kind + (o.sig ?? o.q) }), kind, o.sig ?? o.q, o.diff ?? 5, crcSay(o.q)));
+const crcOpt = (kind, o) => { o = crcQ(o); const opts = [...new Set(o.opts.map(String))].slice(0, o.max || 3), r = String(o.right), op = opts.includes(r) ? opts : [r, ...opts.slice(0, -1)];
+  return crcK(Q.tgOpt({ q: o.q, fig: o.fig, opts: op, right: r, hint: o.hint, sig: 'crc' + kind + (o.sig ?? o.q) }), kind, o.sig ?? o.q, o.diff ?? 5, crcSay(o.q)); };
+const crcTF = (text, ok, why, diff = 3) => crcK({ ...Q.hTF({ text, ok, why }) }, 'tf', text, diff, crcSay(text + ' ถูกต้องหรือไม่'));
+const crcF = o => crcFig({ W: 300, H: 260, ...o });
+const crcFr = (n, d) => { const g = (a, b) => b ? g(b, a % b) : a, k = g(n, d); return d / k === 1 ? String(n / k) : `${n / k}/${d / k}`; };
+/* เหตุผลที่ใช้ในโจทย์ให้เหตุผล */
+const CRC_RS = { same: 'มุมในส่วนโค้งเดียวกันเท่ากัน', twice: 'มุมที่จุดศูนย์กลางเป็น 2 เท่าของมุมในส่วนโค้ง', semi: 'มุมในครึ่งวงกลมเป็นมุมฉาก', rad: 'รัศมีของวงกลมเดียวกันยาวเท่ากัน', iso: 'มุมที่ฐานของสามเหลี่ยมหน้าจั่วเท่ากัน', tri: 'มุมภายในสามเหลี่ยมรวมกันเป็น 180°', cyc: 'มุมตรงข้ามของรูปสี่เหลี่ยมแนบในวงกลมรวมกันเป็น 180°', vert: 'มุมตรงข้ามจุดยอดเท่ากัน',
+  bis: 'เส้นจากจุดศูนย์กลางที่ตั้งฉากกับคอร์ดแบ่งครึ่งคอร์ด', mid: 'เส้นจากจุดศูนย์กลางไปจุดกึ่งกลางคอร์ดตั้งฉากกับคอร์ด', eqd: 'คอร์ดยาวเท่ากันอยู่ห่างจากจุดศูนย์กลางเท่ากัน', eqc: 'คอร์ดที่อยู่ห่างจากจุดศูนย์กลางเท่ากันยาวเท่ากัน', pyth: 'ทฤษฎีบทพีทาโกรัส', rhs: 'ฉาก-ด้าน-ด้าน (ฉ.ด.ด.)',
+  tan: 'เส้นสัมผัสตั้งฉากกับรัศมีที่จุดสัมผัส', ext: 'เส้นสัมผัสจากจุดภายนอกเดียวกันยาวเท่ากัน', tch: 'มุมระหว่างเส้นสัมผัสกับคอร์ด เท่ากับมุมในส่วนโค้งตรงข้าม' };
+const crcWhy = (kind, q, fig, key, pool, diff = 5) => crcOpt(kind, { q, fig: fig || undefined, opts: [CRC_RS[key], ...pool.filter(k => k !== key).sort(() => Math.random() - .5).slice(0, 2).map(k => CRC_RS[k])], right: CRC_RS[key], hint: 'ดูว่าข้อความนี้ได้มาจากสมบัติใดของวงกลม', sig: key + q, diff });
+/* ชุดตัวเลข */
+const CRC_TR = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25], [20, 21, 29], [9, 40, 41], [12, 35, 37]];
+
+/* =========================================================
+   หมวด 1 พื้นฐาน
+   ========================================================= */
+/* ① ส่วนประกอบของวงกลม (ยังไม่มีคอร์ด) */
+const crcG1 = () => { const r = crcR(3, 15), d = 2 * crcR(3, 15), a = crcR(10, 80), k = crcP(['in', 'on', 'out']), rr = crcR(6, 12), op = k === 'in' ? rr - crcR(1, 4) : k === 'on' ? rr : rr + crcR(1, 5), u = crcP(['ซม.', 'ม.']);
+  const base = { pts: { A: 200, B: 20, C: 110 }, O: true };
+  return [
+    crcOpt('pC', { q: 'จากรูป จุด O เรียกว่าอะไร', fig: crcF({ pts: { A: 30 }, O: true, segs: [] }), opts: ['จุดศูนย์กลาง', 'จุดบนเส้นรอบวง', 'รัศมี'], right: 'จุดศูนย์กลาง', hint: 'จุดที่อยู่ห่างจากทุกจุดบนวงกลมเท่ากัน', sig: 'c', diff: 1 }),
+    crcOpt('pR', { q: 'จากรูป ส่วนของเส้นตรง OA เรียกว่าอะไร', fig: crcF({ pts: { A: a }, O: true, segs: [['O', 'A', CRC.r, 4]] }), opts: ['รัศมี', 'เส้นผ่านศูนย์กลาง', 'เส้นรอบวง'], right: 'รัศมี', hint: 'จากจุดศูนย์กลางไปถึงจุดบนวงกลม', sig: 'r', diff: 1 }),
+    crcOpt('pD', { q: 'จากรูป ส่วนของเส้นตรง AB ที่ผ่านจุด O เรียกว่าอะไร', fig: crcF({ pts: { A: 180 + a, B: a }, O: true, segs: [['A', 'B', CRC.d, 4]] }), opts: ['เส้นผ่านศูนย์กลาง', 'รัศมี', 'ส่วนโค้ง'], right: 'เส้นผ่านศูนย์กลาง', hint: 'ผ่านจุดศูนย์กลาง ปลายทั้งสองอยู่บนวงกลม', sig: 'd', diff: 1 }),
+    crcOpt('pCirc', { q: 'จากรูป เส้นสีเขียวที่ล้อมรอบทั้งวงเรียกว่าอะไร', fig: crcF({ pts: {}, O: true, circle: 'hl' }), opts: ['เส้นรอบวง', 'รัศมี', 'เส้นผ่านศูนย์กลาง'], right: 'เส้นรอบวง', hint: 'เส้นโค้งปิดที่เป็นขอบของวงกลม', sig: 'cc', diff: 1 }),
+    crcOpt('pArc', { q: 'จากรูป ส่วนที่ระบายสีเขียวบนวงกลมระหว่าง A กับ B เรียกว่าอะไร', fig: crcF({ pts: { A: 20, B: 110 }, O: true, arcs: [['A', 'B']] }), opts: ['ส่วนโค้ง', 'เส้นผ่านศูนย์กลาง', 'รัศมี'], right: 'ส่วนโค้ง', hint: 'ส่วนหนึ่งของเส้นรอบวง', sig: 'arc', diff: 2 }),
+    crcNum('d', { q: `วงกลมมีรัศมี ${r} ${u} เส้นผ่านศูนย์กลางยาวกี่${u === 'ม.' ? 'เมตร' : 'เซนติเมตร'}`, a: 2 * r, unit: u, hint: 'เส้นผ่านศูนย์กลาง = 2 × รัศมี', sig: 'd' + r, diff: 1 }),
+    crcNum('r', { q: `วงกลมมีเส้นผ่านศูนย์กลาง ${d} ${u} รัศมียาวกี่${u === 'ม.' ? 'เมตร' : 'เซนติเมตร'}`, a: d / 2, unit: u, hint: 'รัศมี = เส้นผ่านศูนย์กลาง ÷ 2', sig: 'r' + d, diff: 1 }),
+    crcNum('eqR', { q: `จากรูป O เป็นจุดศูนย์กลาง ถ้า OA = ${r} ซม. แล้ว OC ยาวกี่เซนติเมตร`, fig: crcF({ ...base, segs: [['O', 'A', CRC.r, 3], ['O', 'C', CRC.r, 3]] }), a: r, unit: 'ซม.', hint: 'รัศมีทุกเส้นของวงกลมเดียวกันยาวเท่ากัน', sig: 'eq' + r, diff: 2 }),
+    crcNum('sum', { q: `จากรูป AB ผ่านจุดศูนย์กลาง O ถ้า OA = ${r} ซม. แล้ว AB ยาวกี่เซนติเมตร`, fig: crcF({ pts: { A: 200, B: 20 }, O: true, segs: [['A', 'B', CRC.d, 3]] }), a: 2 * r, unit: 'ซม.', hint: 'AB = OA + OB และ OB = OA', sig: 'sm' + r, diff: 2 }),
+    crcTF('รัศมีทุกเส้นของวงกลมเดียวกันยาวเท่ากัน', true, 'ทุกจุดบนวงกลมอยู่ห่างจากจุดศูนย์กลางเท่ากัน', 1),
+    crcOpt('pos', { q: `วงกลมมีรัศมี ${rr} ซม. จุด P อยู่ห่างจากจุดศูนย์กลาง ${op} ซม. จุด P อยู่ที่ใด`, opts: ['ภายในวงกลม', 'บนวงกลม', 'ภายนอกวงกลม'], right: { in: 'ภายในวงกลม', on: 'บนวงกลม', out: 'ภายนอกวงกลม' }[k], hint: 'เทียบระยะจากจุดศูนย์กลางกับรัศมี', sig: 'p' + k + op, diff: 3 }),
+    crcOpt('major', { q: 'จากรูป ส่วนโค้ง ADB (ผ่านจุด D) เป็นส่วนโค้งแบบใด', fig: crcF({ pts: { A: 30, B: 130, C: 80, D: 260 }, O: true, arcs: [['B', 'A', CRC.arc]] }), opts: ['ส่วนโค้งใหญ่', 'ส่วนโค้งน้อย', 'ครึ่งวงกลม'], right: 'ส่วนโค้งใหญ่', hint: 'ส่วนโค้งที่ยาวกว่าครึ่งวงกลมเรียกว่าส่วนโค้งใหญ่', sig: 'mj', diff: 3 }),
+    crcOpt('minor', { q: 'จากรูป ส่วนโค้ง ACB (ผ่านจุด C) เป็นส่วนโค้งแบบใด', fig: crcF({ pts: { A: 30, B: 130, C: 80, D: 260 }, O: true, arcs: [['A', 'B', CRC.arc]] }), opts: ['ส่วนโค้งน้อย', 'ส่วนโค้งใหญ่', 'ครึ่งวงกลม'], right: 'ส่วนโค้งน้อย', hint: 'ส่วนโค้งที่สั้นกว่าครึ่งวงกลม', sig: 'mn', diff: 3 }),
+    crcOpt('many', { q: 'วงกลมหนึ่งวงมีรัศมีได้กี่เส้น', opts: ['มากมายนับไม่ถ้วน', '1 เส้น', '4 เส้น'], right: 'มากมายนับไม่ถ้วน', hint: 'ลากจากจุดศูนย์กลางไปจุดใดก็ได้บนวงกลม', sig: 'mny', diff: 2 })
+  ]; };
+
+/* ② คอร์ดและเส้นผ่านศูนย์กลาง */
+const crcG2 = () => { const r = crcR(4, 15), n = crcP([3, 4]), D = 2 * crcR(6, 20), big = 2 * r + crcR(1, 6);
+  const pts4 = n === 3 ? { A: 90, B: 210, C: 330 } : { A: 45, B: 135, C: 225, D: 315 };
+  return [
+    crcOpt('ch', { q: 'จากรูป ส่วนของเส้นตรง CD เรียกว่าอะไร', fig: crcF({ pts: { C: 150, D: 40 }, O: true, segs: [['C', 'D', CRC.ch, 4]] }), opts: ['คอร์ด', 'รัศมี', 'เส้นผ่านศูนย์กลาง'], right: 'คอร์ด', hint: 'ปลายทั้งสองอยู่บนวงกลม แต่ไม่ผ่านจุดศูนย์กลาง', sig: 'ch', diff: 1 }),
+    crcOpt('def', { q: 'คอร์ดของวงกลมคืออะไร', opts: ['ส่วนของเส้นตรงที่มีปลายทั้งสองอยู่บนวงกลม', 'ส่วนของเส้นตรงจากจุดศูนย์กลางถึงวงกลม', 'ส่วนหนึ่งของเส้นรอบวง'], right: 'ส่วนของเส้นตรงที่มีปลายทั้งสองอยู่บนวงกลม', hint: 'ปลายทั้งสองข้างต้องอยู่บนวงกลม', sig: 'df', diff: 1 }),
+    crcTF('เส้นผ่านศูนย์กลางเป็นคอร์ดชนิดหนึ่ง', true, 'ปลายทั้งสองอยู่บนวงกลม จึงเป็นคอร์ด (คอร์ดที่ผ่านจุดศูนย์กลาง)', 2),
+    crcTF('รัศมีเป็นคอร์ดของวงกลม', false, 'รัศมีมีปลายข้างหนึ่งอยู่ที่จุดศูนย์กลาง ไม่ได้อยู่บนวงกลมทั้งสองปลาย', 2),
+    crcOpt('long', { q: 'คอร์ดที่ยาวที่สุดของวงกลมคือข้อใด', opts: ['เส้นผ่านศูนย์กลาง', 'รัศมี', 'คอร์ดที่อยู่ไกลจุดศูนย์กลางที่สุด'], right: 'เส้นผ่านศูนย์กลาง', hint: 'คอร์ดที่ผ่านจุดศูนย์กลาง', sig: 'lg', diff: 2 }),
+    crcNum('max', { q: `วงกลมรัศมี ${r} ซม. คอร์ดที่ยาวที่สุดยาวกี่เซนติเมตร`, a: 2 * r, unit: 'ซม.', hint: 'คอร์ดที่ยาวที่สุดคือเส้นผ่านศูนย์กลาง = 2r', sig: 'mx' + r, diff: 2 }),
+    crcOpt('which', { q: 'จากรูป คอร์ดใดยาวที่สุด', fig: crcF({ pts: { A: 200, B: 20, C: 130, D: 60, E: 300, F: 250 }, O: true, segs: [['A', 'B', CRC.ch, 3], ['C', 'D', CRC.ch, 3], ['E', 'F', CRC.ch, 3]] }), opts: ['AB', 'CD', 'EF'], right: 'AB', hint: 'คอร์ดที่ผ่านจุดศูนย์กลางยาวที่สุด', sig: 'wh', diff: 3 }),
+    crcTF(`คอร์ดยาว ${big} ซม. อยู่ในวงกลมรัศมี ${r} ซม. ได้`, false, `คอร์ดยาวได้ไม่เกินเส้นผ่านศูนย์กลาง ${2 * r} ซม.`, 4),
+    crcNum('half', { q: `AB เป็นเส้นผ่านศูนย์กลางยาว ${D} ซม. AO ยาวกี่เซนติเมตร`, fig: crcF({ pts: { A: 200, B: 20 }, O: true, segs: [['A', 'B', CRC.d, 3]] }), a: D / 2, unit: 'ซม.', hint: 'O เป็นจุดกึ่งกลางของเส้นผ่านศูนย์กลาง', sig: 'hf' + D, diff: 2 }),
+    crcNum('count', { q: 'จากรูป มีคอร์ดทั้งหมดกี่เส้น', fig: crcF({ pts: pts4, O: false, segs: Object.keys(pts4).flatMap((a, i, k) => k.slice(i + 1).map(b => [a, b, CRC.ch, 2.6])) }), a: n * (n - 1) / 2, unit: 'เส้น', hint: 'นับทุกส่วนของเส้นตรงที่เชื่อมจุดสองจุดบนวงกลม', sig: 'ct' + n, diff: 4 }),
+    crcOpt('thru', { q: 'คอร์ดที่ผ่านจุดศูนย์กลางของวงกลมเรียกว่าอะไร', opts: ['เส้นผ่านศูนย์กลาง', 'รัศมี', 'ส่วนโค้ง'], right: 'เส้นผ่านศูนย์กลาง', hint: 'ผ่านจุดศูนย์กลาง', sig: 'th', diff: 1 }),
+    crcTF('คอร์ดทุกเส้นผ่านจุดศูนย์กลางของวงกลม', false, 'มีเพียงเส้นผ่านศูนย์กลางเท่านั้นที่ผ่านจุดศูนย์กลาง', 2),
+    crcNum('r2', { q: `คอร์ดที่ยาวที่สุดของวงกลมยาว ${D} ซม. วงกลมนี้มีรัศมีกี่เซนติเมตร`, a: D / 2, unit: 'ซม.', hint: 'คอร์ดที่ยาวที่สุด = เส้นผ่านศูนย์กลาง', sig: 'r2' + D, diff: 3 })
+  ]; };
+
+/* ③ จำแนกส่วนต่าง ๆ ในรูปซับซ้อน */
+const crcG3 = () => { const fig = { pts: { A: 200, B: 20, C: 110, D: 300, E: 160 }, O: true, segs: [['A', 'B', CRC.ink, 2.6], ['O', 'C', CRC.ink, 2.6], ['C', 'D', CRC.ink, 2.6], ['B', 'C', CRC.ink, 2.6], ['O', 'D', CRC.ink, 2.6], ['C', 'E', CRC.ink, 2.6]] };
+  const Q3 = [['AB', 'เส้นผ่านศูนย์กลาง'], ['OC', 'รัศมี'], ['CD', 'คอร์ด'], ['BC', 'คอร์ด'], ['OD', 'รัศมี'], ['CE', 'คอร์ด'], ['OA', 'รัศมี']];
+  const its = Q3.map(([sg, t], i) => crcOpt('cls' + sg, { q: `จากรูป ${sg} เป็นส่วนใดของวงกลม`, fig: crcF({ ...fig, segs: fig.segs.map(s => (s[0] + s[1] === sg || (sg === 'OA' && s[0] + s[1] === 'AB')) ? [s[0], s[1], CRC.r, 4.4] : s) }), opts: ['รัศมี', 'คอร์ด', 'เส้นผ่านศูนย์กลาง'], right: t, hint: 'รัศมี: จาก O ถึงวงกลม · คอร์ด: ปลายทั้งสองบนวงกลม · เส้นผ่านศูนย์กลาง: คอร์ดที่ผ่าน O'.replace(/ · /g, ', '), sig: sg, diff: 2 + (i % 3) }));
+  return [...its,
+    crcNum('nR', { q: 'จากรูป มีรัศมีที่ลากไว้ทั้งหมดกี่เส้น (นับ OA และ OB ที่เป็นส่วนของเส้นผ่านศูนย์กลางด้วย)', fig: crcF(fig), a: 4, unit: 'เส้น', hint: 'OA, OB, OC, OD', sig: 'nr', diff: 5 }),
+    crcNum('nC', { q: 'จากรูป มีคอร์ดทั้งหมดกี่เส้น (นับเส้นผ่านศูนย์กลางด้วย)', fig: crcF(fig), a: 4, unit: 'เส้น', hint: 'AB, BC, CD, CE', sig: 'nc', diff: 5 }),
+    crcOpt('notC', { q: 'จากรูป ข้อใดไม่ใช่คอร์ด', fig: crcF(fig), opts: ['OC', 'CD', 'BC'], right: 'OC', hint: 'คอร์ดต้องมีปลายทั้งสองบนวงกลม', sig: 'nt', diff: 4 }),
+    crcOpt('arcN', { q: 'จากรูป ส่วนโค้งที่ระบายสีเขียวเขียนแทนด้วยข้อใด', fig: crcF({ ...fig, arcs: [['B', 'C']] }), opts: ['ส่วนโค้ง BC', 'ส่วนโค้ง BD', 'ส่วนโค้ง AC'], right: 'ส่วนโค้ง BC', hint: 'ดูจุดปลายของส่วนโค้ง', sig: 'an', diff: 3 }),
+    crcOpt('semi', { q: 'จากรูป ส่วนโค้ง ACB (ผ่าน C) มีลักษณะอย่างไร', fig: crcF({ ...fig, arcs: [['B', 'A']] }), opts: ['ครึ่งวงกลม', 'ส่วนโค้งใหญ่', 'ส่วนโค้งน้อย'], right: 'ครึ่งวงกลม', hint: 'AB เป็นเส้นผ่านศูนย์กลาง ส่วนโค้งที่ปลายอยู่ที่ A และ B จึงเป็นครึ่งวงกลม', sig: 'sm', diff: 5 })
+  ]; };
+
+/* =========================================================
+   หมวด 2 มุม
+   ========================================================= */
+/* ④ มุมที่จุดศูนย์กลาง */
+const crcG4 = () => { const kk = crcR(20, 40), x = crcE(40, 140), a0 = crcR(190, 230), y = crcR(25, 70), p = crcR(60, 130), q = crcR(60, 130), z = 360 - p - q, fr = crcP([[4, 90], [3, 120], [6, 60], [12, 30]]), circ = crcP([24, 36, 48, 60]), ang = crcP([30, 60, 90, 120, 150]), k = crcR(10, 30);
+  const F = (A, B, more = {}) => crcF({ pts: { A, B }, O: true, segs: [['O', 'A', CRC.r, 3], ['O', 'B', CRC.r, 3]], ...more });
+  return [
+    crcOpt('id', { q: 'มุมใดเป็นมุมที่จุดศูนย์กลาง', fig: crcF({ pts: { A: 200, B: 340, C: 90 }, O: true, segs: [['O', 'A'], ['O', 'B'], ['C', 'A'], ['C', 'B']] }), opts: ['∠AOB', '∠ACB', '∠OAB'], right: '∠AOB', hint: 'จุดยอดของมุมอยู่ที่จุดศูนย์กลาง O', sig: 'id', diff: 1 }),
+    crcNum('around', { q: 'จากรูป ∠AOB + ∠BOC + ∠COA รอบจุด O รวมกันเท่ากับกี่องศา และถ้า ∠AOB = ' + p + '° ∠BOC = ' + q + '° แล้ว ∠COA เท่ากับกี่องศา', fig: crcF({ pts: { A: 90, B: 90 + p, C: 90 + p + q }, O: true, segs: [['O', 'A'], ['O', 'B'], ['O', 'C']], angs: [['A', 'O', 'B', p + '°'], ['B', 'O', 'C', q + '°']] }), a: z, hint: 'มุมรอบจุดรวมกันเป็น 360°', sig: 'ar' + p + q, diff: 3 }),
+    crcNum('reflex', { q: `จากรูป ∠AOB = ${x}° มุมกลับ AOB เท่ากับกี่องศา`, fig: F(a0, a0 + x, { angs: [['A', 'O', 'B', x + '°'], ['A', 'O', 'B', '?', CRC.ch, 34, 1]] }), a: 360 - x, hint: 'มุมกลับ = 360° − มุมเดิม', sig: 'rf' + x, diff: 3 }),
+    crcNum('iso', { q: `จากรูป O เป็นจุดศูนย์กลาง ∠AOB = ${x}° ∠OAB เท่ากับกี่องศา`, fig: F(a0, a0 + x, { segs: [['O', 'A', CRC.r, 3], ['O', 'B', CRC.r, 3], ['A', 'B']], angs: [['A', 'O', 'B', x + '°'], ['O', 'A', 'B', '?', CRC.ch]] }), a: (180 - x) / 2, hint: 'OA = OB (รัศมี) สามเหลี่ยม OAB เป็นหน้าจั่ว มุมฐานเท่ากัน', sig: 'is' + x, diff: 4 }),
+    crcNum('iso2', { q: `จากรูป O เป็นจุดศูนย์กลาง ∠OAB = ${y}° ∠AOB เท่ากับกี่องศา`, fig: F(a0, a0 + 180 - 2 * y, { segs: [['O', 'A', CRC.r, 3], ['O', 'B', CRC.r, 3], ['A', 'B']], angs: [['O', 'A', 'B', y + '°'], ['A', 'O', 'B', '?', CRC.ch]] }), a: 180 - 2 * y, hint: `มุมฐานทั้งสอง = ${y}° แล้ว 180° − 2 × ${y}°`, sig: 'i2' + y, diff: 4 }),
+    crcNum('diam', { q: `จากรูป AB เป็นเส้นผ่านศูนย์กลาง ∠AOC = ${x}° ∠BOC เท่ากับกี่องศา`, fig: crcF({ pts: { A: 180, B: 0, C: 180 - x }, O: true, segs: [['A', 'B'], ['O', 'C']], angs: [['C', 'O', 'A', x + '°'], ['B', 'O', 'C', '?', CRC.ch]] }), a: 180 - x, hint: 'AOB เป็นเส้นตรง มุมบนเส้นตรงรวมกันเป็น 180°', sig: 'dm' + x, diff: 3 }),
+    crcNum('frac', { q: `ส่วนโค้ง AB ยาวเป็น 1/${fr[0]} ของเส้นรอบวง มุมที่จุดศูนย์กลางที่รองรับส่วนโค้ง AB เท่ากับกี่องศา`, a: fr[1], hint: `ทั้งวงคือ 360° → 360 ÷ ${fr[0]}`, sig: 'fr' + fr[0], diff: 3 }),
+    crcNum('arcL', { q: `วงกลมมีเส้นรอบวงยาว ${circ} ซม. ∠AOB = ${ang}° ส่วนโค้งน้อย AB ยาวกี่เซนติเมตร`, a: circ * ang / 360, unit: 'ซม.', hint: `ส่วนโค้งยาวเป็น ${ang}/360 ของเส้นรอบวง`, sig: 'al' + circ + ang, diff: 5 }),
+    crcTF('ในวงกลมเดียวกัน มุมที่จุดศูนย์กลางที่เท่ากัน รองรับส่วนโค้งที่ยาวเท่ากัน', true, 'มุมที่จุดศูนย์กลางกำหนดความยาวส่วนโค้ง', 3),
+    crcNum('eqC', { q: `จากรูป AB = CD (คอร์ดยาวเท่ากัน) ∠AOB = ${x}° ∠COD เท่ากับกี่องศา`, fig: crcF({ pts: { A: 100, B: 100 + x, C: 100 + x + (180 - x), D: 100 + 2 * x + (180 - x) }, O: true, segs: [['O', 'A'], ['O', 'B'], ['O', 'C'], ['O', 'D'], ['A', 'B', CRC.ch, 3], ['C', 'D', CRC.ch, 3]], ticks: [['A', 'B'], ['C', 'D']], angs: [['A', 'O', 'B', x + '°']] }), a: x, hint: 'คอร์ดที่ยาวเท่ากัน รองรับมุมที่จุดศูนย์กลางเท่ากัน', sig: 'ec' + x, diff: 4 }),
+    crcNum('alg', { q: `จากรูป AB เป็นเส้นผ่านศูนย์กลาง ∠AOC = (2k + ${k})° และ ∠COB = (k + ${180 - 3 * kk - k})° หา k`, fig: crcF({ pts: { A: 180, B: 0, C: 180 - 2 * kk - k }, O: true, segs: [['A', 'B'], ['O', 'C']] }), a: kk, unit: '', hint: 'มุมทั้งสองรวมกันเป็น 180° แล้วแก้สมการ', sig: 'al' + k + kk, diff: 6 }),
+    crcOpt('frac2', { q: `∠AOB = ${ang}° ส่วนโค้งน้อย AB ยาวเป็นเท่าใดของเส้นรอบวง`, opts: [crcFr(ang, 360), crcFr(ang, 180), `${ang}/100`], right: crcFr(ang, 360), hint: `${ang}/360 แล้วทำให้เป็นเศษส่วนอย่างต่ำ`, sig: 'f2' + ang, diff: 4 })
+  ]; };
+
+/* ⑤ มุมในส่วนโค้ง (ยังไม่ใช้ทฤษฎีบท 2 เท่า) */
+const crcG5 = () => { const x = crcR(40, 80), y = crcR(30, 70), z = 180 - x - y, p = crcR(20, 40), q2 = crcR(15, 35), n = crcP([2, 3, 4]);
+  return [
+    crcOpt('id', { q: 'มุมใดเป็นมุมในส่วนโค้งของวงกลม', fig: crcF({ pts: { A: 200, B: 340, C: 90, P: [.35, 250] }, O: true, segs: [['O', 'A'], ['O', 'B'], ['C', 'A'], ['C', 'B'], ['P', 'A', CRC.fade, 2, '5 4'], ['P', 'B', CRC.fade, 2, '5 4']] }), opts: ['∠ACB', '∠AOB', '∠APB'], right: '∠ACB', hint: 'จุดยอดอยู่บนเส้นรอบวง แขนทั้งสองเป็นคอร์ด', sig: 'id', diff: 1 }),
+    crcOpt('vtx', { q: 'มุมในส่วนโค้งของวงกลมมีจุดยอดอยู่ที่ใด', opts: ['บนเส้นรอบวง', 'ที่จุดศูนย์กลาง', 'ภายในวงกลม'], right: 'บนเส้นรอบวง', hint: 'ชื่อบอกว่า “ในส่วนโค้ง”', sig: 'vx', diff: 1 }),
+    crcOpt('sub', { q: 'จากรูป ∠ACB รองรับด้วยส่วนโค้งใด', fig: crcF({ pts: { A: 210, B: 330, C: 100 }, O: true, segs: [['C', 'A'], ['C', 'B']], arcs: [['A', 'B']], angs: [['A', 'C', 'B', '']] }), opts: ['ส่วนโค้ง AB ที่ไม่มีจุด C', 'ส่วนโค้ง AC', 'ส่วนโค้ง BC'], right: 'ส่วนโค้ง AB ที่ไม่มีจุด C', hint: 'ส่วนโค้งที่อยู่ระหว่างแขนของมุม ฝั่งตรงข้ามจุดยอด', sig: 'sb', diff: 2 }),
+    crcNum('tri', { q: `จากรูป ABC แนบในวงกลม ∠A = ${x}° ∠B = ${y}° ∠C เท่ากับกี่องศา`, fig: crcF({ pts: { A: 200, B: 200 + 2 * z, C: 200 + 2 * z + 2 * x }, O: false, segs: [['A', 'B'], ['B', 'C'], ['C', 'A']], angs: [['B', 'A', 'C', x + '°'], ['C', 'B', 'A', y + '°'], ['A', 'C', 'B', '?', CRC.ch]] }), a: z, hint: 'มุมภายในสามเหลี่ยมรวมกันเป็น 180°', sig: 'tr' + x + y, diff: 2 }),
+    crcNum('isoC', { q: `จากรูป O เป็นจุดศูนย์กลาง ∠OCA = ${p}° ∠OAC เท่ากับกี่องศา`, fig: crcF({ pts: { A: 210, B: 330, C: 90 }, O: true, segs: [['O', 'A', CRC.r], ['O', 'C', CRC.r], ['C', 'A']], angs: [['O', 'C', 'A', p + '°'], ['C', 'A', 'O', '?', CRC.ch]] }), a: p, hint: 'OA = OC (รัศมี) สามเหลี่ยม OAC เป็นหน้าจั่ว', sig: 'ic' + p, diff: 3 }),
+    crcTF('∠AOB ที่มีจุดยอดอยู่ที่จุดศูนย์กลาง เป็นมุมในส่วนโค้ง', false, 'มุมในส่วนโค้งต้องมีจุดยอดอยู่บนเส้นรอบวง', 2),
+    crcOpt('notIn', { q: 'จากรูป จุด P อยู่ภายในวงกลม ∠APB เป็นมุมในส่วนโค้งหรือไม่', fig: crcF({ pts: { A: 200, B: 340, P: [.4, 100] }, O: true, segs: [['P', 'A'], ['P', 'B']] }), opts: ['ไม่ใช่ เพราะ P ไม่อยู่บนเส้นรอบวง', 'ใช่ เพราะแขนทั้งสองถึงวงกลม', 'ใช่ เพราะ P อยู่ในวงกลม'], right: 'ไม่ใช่ เพราะ P ไม่อยู่บนเส้นรอบวง', hint: 'ตรวจตำแหน่งของจุดยอด', sig: 'ni', diff: 3 }),
+    crcNum('count', { q: 'จากรูป มุมในส่วนโค้งที่รองรับด้วยส่วนโค้ง AB (สีเขียว) มีกี่มุม', fig: crcF({ pts: Object.assign({ A: 220, B: 320 }, ...['C', 'D', 'E', 'F'].slice(0, n).map((k, i) => ({ [k]: 40 + i * 100 / (n - 1 || 1) }))), O: false, arcs: [['A', 'B']], segs: ['C', 'D', 'E', 'F'].slice(0, n).flatMap(k => [[k, 'A'], [k, 'B']]) }), a: n, unit: 'มุม', hint: 'นับจุดยอดบนวงกลมที่แขนไปที่ A และ B', sig: 'ct' + n, diff: 3 }),
+    crcOpt('which', { q: 'จากรูป มุมใดรองรับด้วยส่วนโค้ง BC', fig: crcF({ pts: { A: 100, B: 220, C: 320 }, O: false, segs: [['A', 'B'], ['B', 'C'], ['C', 'A']], arcs: [['B', 'C']] }), opts: ['∠BAC', '∠ABC', '∠ACB'], right: '∠BAC', hint: 'มุมที่มีแขนไปที่ B และ C', sig: 'wh', diff: 3 }),
+    crcNum('sum', { q: `จากรูป O เป็นจุดศูนย์กลาง ∠OAC = ${p}° ∠OBC = ${q2}° ∠ACB เท่ากับกี่องศา`, fig: crcF({ pts: { A: 205, B: 335, C: 90 }, O: true, segs: [['C', 'A'], ['C', 'B'], ['O', 'C', CRC.r], ['O', 'A', CRC.r], ['O', 'B', CRC.r]], angs: [['C', 'A', 'O', p + '°'], ['O', 'B', 'C', q2 + '°'], ['A', 'C', 'B', '?', CRC.ch, 30]] }), a: p + q2, hint: `OA = OC จึง ∠OCA = ${p}° และ OB = OC จึง ∠OCB = ${q2}° แล้วรวมกัน`, sig: 'sm' + p + q2, diff: 6 }),
+    crcTF('แขนทั้งสองของมุมในส่วนโค้งเป็นคอร์ดของวงกลม', true, 'แขนลากจากจุดบนวงกลมไปถึงจุดบนวงกลม', 2)
+  ]; };
+
+/* ⑥ มุมที่จุดศูนย์กลาง = 2 × มุมในส่วนโค้ง */
+const crcG6 = () => { const xx = crcR(20, 55), x = crcR(20, 75), c = crcE(40, 160), xo = crcR(100, 150), y = crcR(25, 60), k = crcR(10, 25), fr = crcP([[3, 120], [4, 90], [6, 60], [5, 72]]), a0 = crcR(200, 220);
+  const F = (cen, more = {}) => crcF({ pts: { A: a0, B: a0 + cen, C: a0 + cen + (360 - cen) / 2 }, O: true, segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r], ['C', 'A'], ['C', 'B']], ...more });
+  return [
+    crcNum('c2', { q: `จากรูป ∠ACB = ${x}° ∠AOB เท่ากับกี่องศา`, fig: F(2 * x, { angs: [['A', 'C', 'B', x + '°'], ['A', 'O', 'B', '?', CRC.ch]] }), a: 2 * x, hint: 'มุมที่จุดศูนย์กลาง = 2 × มุมในส่วนโค้งที่รองรับด้วยส่วนโค้งเดียวกัน', sig: 'c2' + x, diff: 2 }),
+    crcNum('h', { q: `จากรูป ∠AOB = ${c}° ∠ACB เท่ากับกี่องศา`, fig: F(c, { angs: [['A', 'O', 'B', c + '°'], ['A', 'C', 'B', '?', CRC.ch]] }), a: c / 2, hint: 'มุมในส่วนโค้ง = ครึ่งหนึ่งของมุมที่จุดศูนย์กลาง', sig: 'h' + c, diff: 2 }),
+    crcNum('rfx', { q: `จากรูป C อยู่บนส่วนโค้งน้อย AB และ ∠AOB = ${c}° ∠ACB เท่ากับกี่องศา`, fig: crcF({ pts: { A: a0, B: a0 + c, C: a0 + c / 2 }, O: true, segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r], ['C', 'A'], ['C', 'B']], angs: [['A', 'O', 'B', c + '°'], ['B', 'C', 'A', '?', CRC.ch]] }), a: (360 - c) / 2, hint: `∠ACB รองรับด้วยส่วนโค้งใหญ่ มุมที่จุดศูนย์กลางคือมุมกลับ 360° − ${c}°`, sig: 'rx' + c, diff: 5 }),
+    crcNum('obt', { q: `จากรูป ∠ACB = ${xo}° (C อยู่บนส่วนโค้งน้อย) ∠AOB (มุมที่ไม่ใช่มุมกลับ) เท่ากับกี่องศา`, fig: crcF({ pts: { A: a0, B: a0 + 360 - 2 * xo, C: a0 + (360 - 2 * xo) / 2 }, O: true, segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r], ['C', 'A'], ['C', 'B']], angs: [['B', 'C', 'A', xo + '°']] }), a: 360 - 2 * xo, hint: `มุมกลับ AOB = 2 × ${xo}° = ${2 * xo}° แล้ว 360° − ${2 * xo}°`, sig: 'ob' + xo, diff: 6 }),
+    crcNum('alg', { q: `∠AOB = (4k + ${2 * k})° และ ∠ACB = (k + ${2 * k})° รองรับด้วยส่วนโค้ง AB เดียวกัน หา k`, a: k, unit: '', hint: `4k + ${2 * k} = 2(k + ${2 * k})`, sig: 'al' + k, diff: 6 }),
+    crcNum('iso', { q: `จากรูป O เป็นจุดศูนย์กลาง ∠OAB = ${y}° ∠ACB เท่ากับกี่องศา`, fig: F(180 - 2 * y, { segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r], ['A', 'B'], ['C', 'A'], ['C', 'B']], angs: [['O', 'A', 'B', y + '°'], ['A', 'C', 'B', '?', CRC.ch]] }), a: 90 - y, hint: `∠AOB = 180° − 2 × ${y}° แล้วหารด้วย 2`, sig: 'is' + y, diff: 6 }),
+    crcTF('มุมที่จุดศูนย์กลางเท่ากับครึ่งหนึ่งของมุมในส่วนโค้งที่รองรับด้วยส่วนโค้งเดียวกัน', false, 'กลับกัน: มุมที่จุดศูนย์กลางเป็น 2 เท่าของมุมในส่วนโค้ง', 3),
+    crcOpt('rel', { q: 'ข้อใดถูกต้อง เมื่อ ∠AOB และ ∠ACB รองรับด้วยส่วนโค้ง AB เดียวกัน', fig: F(100), opts: ['∠AOB = 2∠ACB', '∠ACB = 2∠AOB', '∠AOB = ∠ACB'], right: '∠AOB = 2∠ACB', hint: 'มุมที่จุดศูนย์กลางใหญ่กว่า', sig: 'rl', diff: 2 }),
+    crcNum('frac', { q: `ส่วนโค้ง AB ยาว 1/${fr[0]} ของเส้นรอบวง C อยู่บนส่วนโค้งใหญ่ ∠ACB เท่ากับกี่องศา`, a: fr[1] / 2, hint: `∠AOB = ${fr[1]}° แล้วหาร 2`, sig: 'fr' + fr[0], diff: 5 }),
+    crcOpt('mist', { q: `นักเรียนคิดว่า ∠AOB = ${c}° แล้ว ∠ACB = ${2 * c}° ผิดตรงไหน`, opts: ['ต้องหาร 2: มุมในส่วนโค้งเป็นครึ่งหนึ่ง', 'ต้องลบ 180°', 'ถูกต้องแล้ว'], right: 'ต้องหาร 2: มุมในส่วนโค้งเป็นครึ่งหนึ่ง', hint: 'มุมในส่วนโค้งเล็กกว่ามุมที่จุดศูนย์กลาง', sig: 'ms' + c, diff: 4 }),
+    crcNum('x', { q: `จากรูป ∠AOB = ${2 * xx + 2 * k}° ∠ACB = (x + ${k})° หา x`, fig: F(2 * xx + 2 * k, { angs: [['A', 'O', 'B', (2 * xx + 2 * k) + '°'], ['A', 'C', 'B', `x + ${k}`, CRC.ch]] }), a: xx, unit: '', hint: `x + ${k} = ${xx + k}`, sig: 'x' + xx + k, diff: 5 }),
+    crcNum('twoC', { q: `จากรูป ∠ACB = ${x}° ∠ADB รองรับด้วยส่วนโค้ง AB เดียวกัน ∠AOB + ∠ADB เท่ากับกี่องศา`, fig: crcF({ pts: { A: a0, B: a0 + 2 * x, C: a0 + 2 * x + (360 - 2 * x) * .35, D: a0 + 2 * x + (360 - 2 * x) * .7 }, O: true, segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r], ['C', 'A'], ['C', 'B'], ['D', 'A'], ['D', 'B']], angs: [['A', 'C', 'B', x + '°']] }), a: 3 * x, hint: `∠AOB = ${2 * x}° และ ∠ADB = ∠ACB = ${x}°`, sig: 'tc' + x, diff: 6 })
+  ]; };
+
+/* ⑦ มุมในส่วนโค้งเดียวกันเท่ากัน */
+const crcG7 = () => { const x = crcR(25, 70), y = crcR(25, 65), k = crcR(12, 30), m = crcR(3, 8), a0 = crcR(200, 220);
+  const BT = (more = {}) => { const g = { pts: { A: 140, B: 220, C: 220 + 2 * x, D: 140 - 2 * y } }; const E = (() => { const p1 = crcU(g.pts.A), p2 = crcU(g.pts.C), p3 = crcU(g.pts.B), p4 = crcU(g.pts.D), d = (p1[0] - p2[0]) * (p3[1] - p4[1]) - (p1[1] - p2[1]) * (p3[0] - p4[0]), t = ((p1[0] - p3[0]) * (p3[1] - p4[1]) - (p1[1] - p3[1]) * (p3[0] - p4[0])) / d; return { x: p1[0] + t * (p2[0] - p1[0]), y: p1[1] + t * (p2[1] - p1[1]) }; })();
+    return crcF({ pts: { ...g.pts, E }, segs: [['A', 'C'], ['B', 'D'], ['A', 'B'], ['C', 'D']], ...more }); };
+  const F2 = (more = {}) => crcF({ pts: { A: a0, B: a0 + 2 * x, C: a0 + 2 * x + (360 - 2 * x) * .3, D: a0 + 2 * x + (360 - 2 * x) * .72 }, segs: [['C', 'A'], ['C', 'B'], ['D', 'A'], ['D', 'B']], ...more });
+  return [
+    crcNum('eq', { q: `จากรูป ∠ACB = ${x}° ∠ADB เท่ากับกี่องศา`, fig: F2({ angs: [['A', 'C', 'B', x + '°'], ['A', 'D', 'B', '?', CRC.ch]] }), a: x, hint: 'มุมในส่วนโค้งที่รองรับด้วยส่วนโค้งเดียวกันมีขนาดเท่ากัน', sig: 'eq' + x, diff: 1 }),
+    crcNum('bow', { q: `จากรูป คอร์ด AC กับ BD ตัดกันที่ E ∠BAC = ${x}° ∠BDC เท่ากับกี่องศา`, fig: BT({ angs: [['B', 'A', 'C', x + '°'], ['B', 'D', 'C', '?', CRC.ch]] }), a: x, hint: 'ทั้งสองมุมรองรับด้วยส่วนโค้ง BC', sig: 'bw' + x, diff: 3 }),
+    crcNum('bow2', { q: `จากรูป ∠ABD = ${y}° ∠ACD เท่ากับกี่องศา`, fig: BT({ angs: [['A', 'B', 'D', y + '°'], ['A', 'C', 'D', '?', CRC.ch]] }), a: y, hint: 'ทั้งสองมุมรองรับด้วยส่วนโค้ง AD', sig: 'b2' + y, diff: 3 }),
+    crcNum('bowE', { q: `จากรูป ∠BAC = ${x}° ∠ABD = ${y}° ∠AEB เท่ากับกี่องศา`, fig: BT({ angs: [['B', 'A', 'C', x + '°'], ['A', 'B', 'D', y + '°'], ['A', 'E', 'B', '?', CRC.ch]] }), a: 180 - x - y, hint: 'มุมภายในสามเหลี่ยม ABE รวมกันเป็น 180°', sig: 'be' + x + y, diff: 4 }),
+    crcNum('bowD', { q: `จากรูป ∠BAC = ${x}° ∠ABD = ${y}° ∠DEC เท่ากับกี่องศา`, fig: BT({ angs: [['B', 'A', 'C', x + '°'], ['A', 'B', 'D', y + '°']] }), a: 180 - x - y, hint: `∠BDC = ${x}° ∠ACD = ${y}° แล้วใช้สามเหลี่ยม DEC (หรือมุมตรงข้ามจุดยอดกับ ∠AEB)`, sig: 'bd' + x + y, diff: 6 }),
+    crcNum('alg', { q: `∠ACB = (3k − ${k})° และ ∠ADB = (2k + ${m})° รองรับด้วยส่วนโค้ง AB เดียวกัน หา k`, a: k + m, unit: '', hint: `3k − ${k} = 2k + ${m}`, sig: 'al' + k + m, diff: 5 }),
+    crcTF('มุมในส่วนโค้งที่รองรับด้วยส่วนโค้งเดียวกันมีขนาดเท่ากัน', true, 'ทุกมุมเท่ากับครึ่งหนึ่งของมุมที่จุดศูนย์กลางเดียวกัน', 1),
+    crcOpt('which', { q: 'จากรูป มุมใดเท่ากับ ∠ACB แน่นอน', fig: crcF({ pts: { A: a0, B: a0 + 100, C: a0 + 180, D: a0 + 250, F: a0 + 50 }, segs: [['C', 'A'], ['C', 'B'], ['D', 'A'], ['D', 'B'], ['F', 'A', CRC.fade, 2, '5 4'], ['F', 'B', CRC.fade, 2, '5 4']] }), opts: ['∠ADB', '∠AFB', '∠CAB'], right: '∠ADB', hint: 'D อยู่ด้านเดียวกับ C (บนส่วนโค้งเดียวกัน) ส่วน F อยู่อีกด้าน', sig: 'wh', diff: 4 }),
+    crcNum('three', { q: `จากรูป ∠ACB = ${x}° ∠ADB + ∠AEB เท่ากับกี่องศา (C D E อยู่บนส่วนโค้งเดียวกัน)`, fig: crcF({ pts: { A: a0, B: a0 + 2 * x, C: a0 + 2 * x + 60, D: a0 + 2 * x + (360 - 2 * x) / 2, E: a0 - 60 }, segs: [['C', 'A'], ['C', 'B'], ['D', 'A'], ['D', 'B'], ['E', 'A'], ['E', 'B']], angs: [['A', 'C', 'B', x + '°']] }), a: 2 * x, hint: 'ทุกมุมเท่ากับ ∠ACB', sig: 'th' + x, diff: 3 }),
+    crcTF('∠ACB = ∠ADB เสมอ แม้ C และ D จะอยู่คนละด้านของคอร์ด AB', false, 'ถ้าอยู่คนละด้าน มุมทั้งสองรองรับด้วยส่วนโค้งคนละส่วน', 4),
+    crcNum('arc', { q: `ส่วนโค้ง AB ยาวเท่ากับส่วนโค้ง CD ∠APB = ${y}° (P บนวงกลม) ∠CQD เท่ากับกี่องศา (Q บนวงกลม ไม่อยู่บนส่วนโค้ง CD)`, a: y, hint: 'ส่วนโค้งที่ยาวเท่ากันรองรับมุมในส่วนโค้งที่เท่ากัน', sig: 'ar' + y, diff: 5 }),
+    crcNum('bowA', { q: `จากรูป ∠BDC = ${x}° ∠ACD = ${y}° ∠BAC + ∠ABD เท่ากับกี่องศา`, fig: BT({ angs: [['B', 'D', 'C', x + '°'], ['A', 'C', 'D', y + '°']] }), a: x + y, hint: `∠BAC = ∠BDC = ${x}° และ ∠ABD = ∠ACD = ${y}°`, sig: 'ba' + x + y, diff: 5 })
+  ]; };
+
+/* ⑧ มุมในครึ่งวงกلม */
+const crcG8 = () => { const kq = crcR(10, 20), x = crcR(20, 70), [a, b, c] = crcP(CRC_TR), [a2, b2, c2] = crcP(CRC_TR), k = crcR(8, 18), r = c2 / 2, cen = crcE(40, 140);
+  const F = (ang, more = {}) => crcF({ pts: { A: 180, B: 0, C: 2 * ang }, O: true, segs: [['A', 'B'], ['C', 'A'], ['C', 'B']], rights: more.noR ? [] : [['A', 'C', 'B']], ...more });
+  return [
+    crcNum('90', { q: 'จากรูป AB เป็นเส้นผ่านศูนย์กลาง ∠ACB เท่ากับกี่องศา', fig: F(x, { rights: [], angs: [['A', 'C', 'B', '?', CRC.ch]] }), a: 90, hint: 'มุมในครึ่งวงกลมเป็นมุมฉาก', sig: '90', diff: 1 }),
+    crcNum('oth', { q: `จากรูป AB เป็นเส้นผ่านศูนย์กลาง ∠CAB = ${x}° ∠CBA เท่ากับกี่องศา`, fig: F(x, { angs: [['B', 'A', 'C', x + '°'], ['C', 'B', 'A', '?', CRC.ch]] }), a: 90 - x, hint: '∠ACB = 90° แล้วมุมในสามเหลี่ยมรวม 180°', sig: 'ot' + x, diff: 2 }),
+    crcNum('hyp', { q: `จากรูป AB เป็นเส้นผ่านศูนย์กลาง AC = ${a} ซม. BC = ${b} ซม. AB ยาวกี่เซนติเมตร`, fig: F(Math.atan2(b, a) * 180 / Math.PI, { texts: [] }), a: c, unit: 'ซม.', hint: `∠ACB = 90° ใช้พีทาโกรัส √(${a}² + ${b}²)`, sig: 'hy' + a, diff: 4 }),
+    crcNum('leg', { q: `AB เป็นเส้นผ่านศูนย์กลาง C อยู่บนวงกลม AB = ${c} ซม. AC = ${a} ซม. BC ยาวกี่เซนติเมตร`, fig: F(Math.atan2(b, a) * 180 / Math.PI), a: b, unit: 'ซม.', hint: `BC = √(${c}² − ${a}²)`, sig: 'lg' + a, diff: 4 }),
+    crcNum('rad', { q: `AB เป็นเส้นผ่านศูนย์กลาง C อยู่บนวงกลม AC = ${a2} ซม. BC = ${b2} ซม. วงกลมมีรัศมีกี่เซนติเมตร`, a: r, unit: 'ซม.', hint: `หา AB ก่อน = ${c2} แล้วหาร 2`, sig: 'rd' + a2, diff: 5 }),
+    crcNum('alg', { q: `AB เป็นเส้นผ่านศูนย์กลาง ∠CAB = (2k)° ∠CBA = (3k)° หา k`, a: 18, unit: '', hint: '2k + 3k = 90', sig: 'al', diff: 4 }),
+    crcNum('alg2', { q: `AB เป็นเส้นผ่านศูนย์กลาง C อยู่บนวงกลม ∠CAB = (k + ${k})° ∠CBA = (2k + ${90 - 3 * kq - k})° หา k`, a: kq, unit: '', hint: 'มุมทั้งสองรวมกันเป็น 90° (เพราะ ∠ACB = 90°)', sig: 'a2' + k + kq, diff: 6 }),
+    crcNum('isoR', { q: 'AB เป็นเส้นผ่านศูนย์กลาง C อยู่บนวงกลมโดย AC = BC ∠CAB เท่ากับกี่องศา', fig: F(45, { ticks: [['A', 'C'], ['B', 'C']] }), a: 45, hint: 'สามเหลี่ยมมุมฉากหน้าจั่ว มุมฐานเท่ากัน', sig: 'ir', diff: 3 }),
+    crcOpt('which', { q: 'จากรูป AB เป็นเส้นผ่านศูนย์กลาง มุมใดเป็นมุมฉาก', fig: F(x, { rights: [] }), opts: ['∠ACB', '∠CAB', '∠CBA'], right: '∠ACB', hint: 'มุมที่จุดยอดอยู่บนวงกลมและรองรับเส้นผ่านศูนย์กลาง', sig: 'wh', diff: 1 }),
+    crcTF('ถ้ามุมในส่วนโค้ง ∠ACB เป็นมุมฉาก แล้ว AB เป็นเส้นผ่านศูนย์กลาง', true, 'บทกลับของมุมในครึ่งวงกลม', 4),
+    crcNum('area', { q: `AB เป็นเส้นผ่านศูนย์กลาง AC = ${a} ซม. BC = ${b} ซม. สามเหลี่ยม ABC มีพื้นที่กี่ตารางเซนติเมตร`, a: a * b / 2, unit: 'ตร.ซม.', hint: 'มุม C เป็นมุมฉาก ใช้ ½ × AC × BC', sig: 'ar' + a, diff: 4 }),
+    crcNum('OC', { q: `AB เป็นเส้นผ่านศูนย์กลางยาว ${2 * k} ซม. C อยู่บนวงกลม OC ยาวกี่เซนติเมตร`, a: k, unit: 'ซม.', hint: 'OC เป็นรัศมี', sig: 'oc' + k, diff: 2 }),
+    crcNum('cen', { q: `จากรูป AB เป็นเส้นผ่านศูนย์กลาง ∠BOC = ${cen}° ∠CAB เท่ากับกี่องศา`, fig: crcF({ pts: { A: 180, B: 0, C: cen }, O: true, segs: [['A', 'B'], ['C', 'A'], ['C', 'B'], ['O', 'C', CRC.r]], angs: [['B', 'O', 'C', cen + '°']] }), a: cen / 2, hint: '∠CAB รองรับส่วนโค้ง BC เดียวกับ ∠BOC → ครึ่งหนึ่ง', sig: 'cn' + cen, diff: 5 })
+  ]; };
+
+/* ⑨ โจทย์หามุมหลายขั้นตอน (รวมรูปสี่เหลี่ยมแนบในวงกลม) */
+const crcG9 = () => { const x = crcR(55, 120), y = crcR(60, 115), e = crcR(60, 120), k = crcR(20, 35), c = crcE(80, 150), z = crcR(20, 50);
+  const Q4 = (A, more = {}) => { const B = 300, D = B + 2 * A, Cc = B + A; return crcF({ pts: { B, C: Cc, D, A: D + (360 - 2 * A) / 2 }, segs: [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A']], ...more }); };
+  return [
+    crcNum('cyc', { q: `จากรูป ABCD แนบในวงกลม ∠A = ${x}° ∠C เท่ากับกี่องศา`, fig: Q4(x, { angs: [['B', 'A', 'D', x + '°'], ['D', 'C', 'B', '?', CRC.ch]] }), a: 180 - x, hint: 'มุมตรงข้ามของรูปสี่เหลี่ยมแนบในวงกลมรวมกันเป็น 180°', sig: 'cy' + x, diff: 2 }),
+    crcNum('cyc2', { q: `ABCD แนบในวงกลม ∠B = ${y}° ∠D เท่ากับกี่องศา`, a: 180 - y, hint: '∠B + ∠D = 180°', sig: 'c2' + y, diff: 2 }),
+    crcNum('ext', { q: `ABCD แนบในวงกลม ต่อ BC ออกไปถึง E มุมภายนอก ∠DCE = ${e}° ∠A เท่ากับกี่องศา`, a: e, hint: `∠BCD = 180° − ${e}° และ ∠A = 180° − ∠BCD`, sig: 'ex' + e, diff: 4 }),
+    crcNum('alg', { q: `ABCD แนบในวงกลม ∠A = (2k + 10)° ∠C = (3k − 30)° หา k`, a: 40, unit: '', hint: '(2k + 10) + (3k − 30) = 180', sig: 'al', diff: 4 }),
+    crcNum('cenCyc', { q: `ABCD แนบในวงกลมจุดศูนย์กลาง O ∠BOD ที่รองรับส่วนโค้ง BCD (ผ่าน C) = ${c}° ∠BCD เท่ากับกี่องศา`, a: 180 - c / 2, hint: `∠BAD = ${c}° ÷ 2 = ${c / 2}° แล้ว ∠BCD = 180° − ${c / 2}°`, sig: 'cc' + c, diff: 6 }),
+    crcNum('isoSemi', { q: `AB เป็นเส้นผ่านศูนย์กลาง C อยู่บนวงกลม ∠OCA = ${z}° (O จุดศูนย์กลาง) ∠CBA เท่ากับกี่องศา`, fig: crcF({ pts: { A: 180, B: 0, C: 180 - (180 - 2 * z) }, O: true, segs: [['A', 'B'], ['C', 'A'], ['C', 'B'], ['O', 'C', CRC.r]], angs: [['O', 'C', 'A', z + '°'], ['C', 'B', 'A', '?', CRC.ch]] }), a: 90 - z, hint: `OA = OC → ∠OAC = ${z}° แล้ว ∠ACB = 90° ใช้สามเหลี่ยม ABC`, sig: 'is' + z, diff: 6 }),
+    crcNum('mix', { q: `วงกลมจุดศูนย์กลาง O ∠AOB = ${c}° C อยู่บนส่วนโค้งใหญ่ D อยู่บนส่วนโค้งน้อย AB ∠ADB เท่ากับกี่องศา`, a: 180 - c / 2, hint: `∠ACB = ${c / 2}° และ ACBD เป็นรูปสี่เหลี่ยมแนบในวงกลม`, sig: 'mx' + c, diff: 7 }),
+    crcTF('มุมตรงข้ามของรูปสี่เหลี่ยมแนบในวงกลมมีขนาดเท่ากัน', false, 'มุมตรงข้ามรวมกันเป็น 180° (ไม่จำเป็นต้องเท่ากัน)', 3),
+    crcNum('isoCen', { q: `วงกลมจุดศูนย์กลาง O ∠OAB = ${k}° C อยู่บนส่วนโค้งใหญ่ AB ∠ACB เท่ากับกี่องศา`, a: 90 - k, hint: `∠AOB = 180° − 2 × ${k}° แล้วหาร 2`, sig: 'ic' + k, diff: 5 }),
+    crcNum('rect', { q: 'รูปสี่เหลี่ยมด้านขนานแนบในวงกลมได้ มุมแต่ละมุมของรูปนั้นมีขนาดกี่องศา', a: 90, hint: 'มุมตรงข้ามเท่ากัน (ด้านขนาน) และรวมกันได้ 180° (แนบในวงกลม)', sig: 'rc', diff: 7 }),
+    crcNum('two', { q: `ABCD แนบในวงกลม ∠A = ${x}° ∠B = ${y}° ∠C + ∠D เท่ากับกี่องศา`, a: 360 - x - y, hint: `∠C = 180° − ${x}° ∠D = 180° − ${y}°`, sig: 'tw' + x + y, diff: 4 }),
+    crcNum('extS', { q: `ABCD แนบในวงกลม ∠BAD = ${y}° ต่อ DC ออกไปถึง F มุมภายนอก ∠BCF เท่ากับกี่องศา`, a: y, hint: `∠BCD = 180° − ${y}° แล้ว ∠BCF = 180° − ∠BCD`, sig: 'es' + y, diff: 6 })
+  ]; };
+
+/* ⑩ ให้เหตุผลเกี่ยวกับมุมในวงกลม */
+const crcG10 = () => { const pool = ['same', 'twice', 'semi', 'rad', 'iso', 'tri', 'cyc', 'vert'], a0 = 210;
+  const F1 = crcF({ pts: { A: a0, B: a0 + 100, C: a0 + 190, D: a0 + 260 }, segs: [['C', 'A'], ['C', 'B'], ['D', 'A'], ['D', 'B']] });
+  const F2 = crcF({ pts: { A: a0, B: a0 + 110, C: a0 + 240 }, O: true, segs: [['O', 'A'], ['O', 'B'], ['C', 'A'], ['C', 'B']] });
+  const F3 = crcF({ pts: { A: 180, B: 0, C: 120 }, O: true, segs: [['A', 'B'], ['C', 'A'], ['C', 'B']] });
+  const F4 = crcF({ pts: { A: 150, B: 230, C: 320, D: 60 }, segs: [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A']] });
+  const F5 = crcF({ pts: { A: a0, B: a0 + 120 }, O: true, segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r], ['A', 'B']] });
+  return [
+    crcWhy('w1', 'จากรูป ∠ACB = ∠ADB เพราะเหตุใด', F1, 'same', pool, 2),
+    crcWhy('w2', 'จากรูป ∠AOB = 2∠ACB เพราะเหตุใด', F2, 'twice', pool, 2),
+    crcWhy('w3', 'จากรูป AB เป็นเส้นผ่านศูนย์กลาง ∠ACB = 90° เพราะเหตุใด', F3, 'semi', pool, 2),
+    crcWhy('w4', 'จากรูป OA = OB เพราะเหตุใด', F5, 'rad', pool, 2),
+    crcWhy('w5', 'จากรูป ∠OAB = ∠OBA เพราะเหตุใด', F5, 'iso', pool, 4),
+    crcWhy('w6', 'จากรูป ∠A + ∠C = 180° เพราะเหตุใด', F4, 'cyc', pool, 3),
+    crcWhy('w7', 'คอร์ด AC กับ BD ตัดกันที่ E แล้ว ∠AEB = ∠CED เพราะเหตุใด', null, 'vert', pool, 4),
+    crcWhy('w8', 'ในสามเหลี่ยม ABC แนบในวงกลม ∠A + ∠B + ∠C = 180° เพราะเหตุใด', null, 'tri', pool, 3),
+    crcOpt('step', { q: 'พิสูจน์ว่า ∠OAB = 90° − ∠ACB (O จุดศูนย์กลาง C บนส่วนโค้งใหญ่) ขั้นแรกควรใช้ข้อใด', opts: ['OA = OB เพราะเป็นรัศมี จึงได้ ∠OAB = ∠OBA', '∠ACB = 90° เพราะเป็นมุมในครึ่งวงกลม', '∠OAB = ∠ACB เพราะรองรับส่วนโค้งเดียวกัน'], right: 'OA = OB เพราะเป็นรัศมี จึงได้ ∠OAB = ∠OBA', hint: 'เริ่มจากสามเหลี่ยมหน้าจั่ว OAB', sig: 'st', diff: 6 }),
+    crcOpt('concl', { q: 'ถ้ารู้ว่า ∠ACB และ ∠ADB รองรับด้วยส่วนโค้ง AB เดียวกัน สรุปได้ว่าอย่างไร', opts: ['∠ACB = ∠ADB', '∠ACB + ∠ADB = 180°', '∠ACB = 2∠ADB'], right: '∠ACB = ∠ADB', hint: 'มุมในส่วนโค้งเดียวกัน', sig: 'cn', diff: 3 }),
+    crcOpt('miss', { q: 'พิสูจน์: AB เป็นเส้นผ่านศูนย์กลาง → ∠ACB = 90° → ∠CAB + ∠CBA = ? ข้อความที่หายไปคือข้อใด', opts: ['90°', '180°', '45°'], right: '90°', hint: 'มุมในสามเหลี่ยมรวม 180° และมีมุมฉากแล้ว 1 มุม', sig: 'mi', diff: 4 }),
+    crcOpt('order', { q: 'เรียงลำดับเหตุผล: (1) ∠AOB = 2∠ACB (2) ∠AOB = 2∠ADB (3) จึงได้ ∠ACB = ∠ADB — ข้อสรุป (3) ได้จากอะไร', opts: ['(1) และ (2) มีค่าเท่ากัน หารด้วย 2', 'มุมตรงข้ามจุดยอด', 'มุมในครึ่งวงกลม'], right: '(1) และ (2) มีค่าเท่ากัน หารด้วย 2', hint: 'ทั้งสองมุมเป็นครึ่งหนึ่งของ ∠AOB', sig: 'or', diff: 6 })
+  ]; };
+
+/* =========================================================
+   หมวด 3 คอร์ด
+   ========================================================= */
+const crcChordFig = (r, d, more = {}) => { const k = Math.min(.72, Math.max(.3, d / r)), a = Math.acos(k) * 180 / Math.PI; return crcF({ pts: { A: 270 - a, B: 270 + a, M: { x: 0, y: -k } }, O: true, segs: [['A', 'B', CRC.ch, 3], ['O', 'M', CRC.r, 2.6, '6 4']], rights: [['O', 'M', 'B']], ...more }); };
+/* ⑪ เส้นจากจุดศูนย์กลางตั้งฉากกับคอร์ดแบ่งครึ่งคอร์ด */
+const crcG11 = () => { const c = crcE(8, 40), m = crcR(4, 20), [h1, d1, r1] = crcP(CRC_TR), [h2, d2, r2] = crcP(CRC_TR), [h3, d3, r3] = crcP(CRC_TR), x = crcR(25, 70);
+  return [
+    crcNum('half', { q: `จากรูป OM ⟂ AB AB = ${c} ซม. AM ยาวกี่เซนติเมตร`, fig: crcChordFig(5, 3, { texts: [] }), a: c / 2, unit: 'ซม.', hint: 'เส้นจากจุดศูนย์กลางที่ตั้งฉากกับคอร์ดแบ่งครึ่งคอร์ด', sig: 'hf' + c, diff: 1 }),
+    crcNum('full', { q: `จากรูป OM ⟂ AB AM = ${m} ซม. AB ยาวกี่เซนติเมตร`, fig: crcChordFig(5, 3), a: 2 * m, unit: 'ซม.', hint: 'AB = 2 × AM', sig: 'fl' + m, diff: 1 }),
+    crcNum('ang', { q: 'จากรูป M เป็นจุดกึ่งกลางของคอร์ด AB ∠OMA เท่ากับกี่องศา', fig: crcChordFig(5, 3, { rights: [], ticks: [['A', 'M'], ['M', 'B']] }), a: 90, hint: 'เส้นจากจุดศูนย์กลางไปจุดกึ่งกลางคอร์ดตั้งฉากกับคอร์ด', sig: 'an', diff: 2 }),
+    crcNum('OM', { q: `วงกลมรัศมี ${r1} ซม. คอร์ด AB ยาว ${2 * h1} ซม. คอร์ดนี้อยู่ห่างจากจุดศูนย์กลางกี่เซนติเมตร`, fig: crcChordFig(r1, d1), a: d1, unit: 'ซม.', hint: `AM = ${h1} แล้ว OM = √(${r1}² − ${h1}²)`, sig: 'om' + r1 + h1, diff: 4 }),
+    crcNum('AB', { q: `วงกลมรัศมี ${r2} ซม. คอร์ด AB อยู่ห่างจากจุดศูนย์กลาง ${d2} ซม. AB ยาวกี่เซนติเมตร`, fig: crcChordFig(r2, d2), a: 2 * h2, unit: 'ซม.', hint: `AM = √(${r2}² − ${d2}²) = ${h2} แล้วคูณ 2`, sig: 'ab' + r2 + d2, diff: 4 }),
+    crcNum('r', { q: `คอร์ด AB ยาว ${2 * h3} ซม. อยู่ห่างจากจุดศูนย์กลาง ${d3} ซม. วงกลมมีรัศมีกี่เซนติเมตร`, fig: crcChordFig(r3, d3), a: r3, unit: 'ซม.', hint: `OA = √(${h3}² + ${d3}²)`, sig: 'r' + h3 + d3, diff: 4 }),
+    crcTF('เส้นจากจุดศูนย์กลางที่ตั้งฉากกับคอร์ด จะแบ่งครึ่งคอร์ดนั้น', true, 'สามเหลี่ยม OAM กับ OBM เท่ากันทุกประการ (ฉ.ด.ด.)', 1),
+    crcTF('เส้นแบ่งครึ่งและตั้งฉากกับคอร์ด ผ่านจุดศูนย์กลางของวงกลม', true, 'ใช้หาจุดศูนย์กลางได้จากคอร์ดสองเส้น', 3),
+    crcOpt('eq', { q: 'จากรูป OM ⟂ AB ข้อใดถูกต้อง', fig: crcChordFig(5, 3), opts: ['AM = MB', 'OM = AM', 'OA = AB'], right: 'AM = MB', hint: 'M เป็นจุดกึ่งกลางของ AB', sig: 'eq', diff: 2 }),
+    crcNum('diam', { q: `CD เป็นเส้นผ่านศูนย์กลางตั้งฉากกับคอร์ด AB ที่ M AM = ${m} ซม. MB ยาวกี่เซนติเมตร`, a: m, unit: 'ซม.', hint: 'เส้นผ่านศูนย์กลางที่ตั้งฉากกับคอร์ดแบ่งครึ่งคอร์ด', sig: 'dm' + m, diff: 2 }),
+    crcNum('angAOB', { q: `จากรูป OM ⟂ AB ∠AOM = ${x}° ∠AOB เท่ากับกี่องศา`, fig: crcChordFig(5, 3, { segs: [['A', 'B', CRC.ch, 3], ['O', 'M', CRC.r, 2.6, '6 4'], ['O', 'A'], ['O', 'B']] }), a: 2 * x, hint: 'สามเหลี่ยม OAM กับ OBM เท่ากันทุกประการ ∠AOM = ∠BOM', sig: 'ao' + x, diff: 5 }),
+    crcOpt('why', { q: 'ทำไม AM = MB เมื่อ OM ⟂ AB', opts: ['สามเหลี่ยม OAM ≅ OBM แบบ ฉ.ด.ด. (OA = OB รัศมี OM ร่วม)', 'เพราะ OM ยาวเท่ากับ AM', 'เพราะ AB เป็นเส้นผ่านศูนย์กลาง'], right: 'สามเหลี่ยม OAM ≅ OBM แบบ ฉ.ด.ด. (OA = OB รัศมี OM ร่วม)', hint: 'มีมุมฉาก ด้านตรงข้ามมุมฉาก (รัศมี) และด้านร่วม', sig: 'wy', diff: 5 })
+  ]; };
+
+/* ⑫ คอร์ดยาวเท่ากัน ↔ อยู่ห่างจากจุดศูนย์กลางเท่ากัน */
+const crcG12 = () => { const d = crcR(3, 12), c = crcE(8, 30), [h, dd, r] = crcP(CRC_TR), x = crcR(40, 120), k = crcR(2, 6), j = crcR(3, 9);
+  const F = (more = {}) => { const a = Math.acos(.55) * 180 / Math.PI; return crcF({ pts: { A: 270 - a, B: 270 + a, C: 90 - a, D: 90 + a, M: { x: 0, y: -.55 }, N: { x: 0, y: .55 } }, O: true, segs: [['A', 'B', CRC.ch, 3], ['C', 'D', CRC.ch, 3], ['O', 'M', CRC.r, 2.4, '6 4'], ['O', 'N', CRC.r, 2.4, '6 4']], rights: [['O', 'M', 'B'], ['O', 'N', 'D']], ...more }); };
+  return [
+    crcNum('d', { q: `จากรูป AB = CD OM ⟂ AB ON ⟂ CD OM = ${d} ซม. ON ยาวกี่เซนติเมตร`, fig: F({ ticks: [['A', 'B'], ['C', 'D']] }), a: d, unit: 'ซม.', hint: 'คอร์ดยาวเท่ากันอยู่ห่างจากจุดศูนย์กลางเท่ากัน', sig: 'd' + d, diff: 1 }),
+    crcNum('c', { q: `จากรูป OM = ON AB = ${c} ซม. CD ยาวกี่เซนติเมตร`, fig: F({ ticks: [['O', 'M'], ['O', 'N']] }), a: c, unit: 'ซม.', hint: 'คอร์ดที่อยู่ห่างจากจุดศูนย์กลางเท่ากันยาวเท่ากัน', sig: 'c' + c, diff: 1 }),
+    crcNum('calc', { q: `วงกลมรัศมี ${r} ซม. AB = CD และ OM = ON = ${dd} ซม. CD ยาวกี่เซนติเมตร`, fig: F(), a: 2 * h, unit: 'ซม.', hint: `ครึ่งคอร์ด = √(${r}² − ${dd}²) = ${h}`, sig: 'cl' + r + dd, diff: 4 }),
+    crcTF('ในวงกลมเดียวกัน คอร์ดที่ยาวเท่ากันอยู่ห่างจากจุดศูนย์กลางเท่ากัน', true, 'ใช้สามเหลี่ยมมุมฉากที่มีด้านตรงข้ามมุมฉากเป็นรัศมี', 1),
+    crcTF('ถ้าคอร์ดสองเส้นอยู่ห่างจากจุดศูนย์กลางเท่ากัน แล้วคอร์ดทั้งสองยาวเท่ากัน', true, 'เป็นบทกลับที่เป็นจริงเช่นกัน', 2),
+    crcOpt('concl', { q: 'คอร์ด PQ และ RS อยู่ห่างจากจุดศูนย์กลางเท่ากัน สรุปได้ว่าอย่างไร', opts: ['PQ = RS', 'PQ ⟂ RS', 'PQ ขนานกับ RS'], right: 'PQ = RS', hint: 'ห่างเท่ากัน → ยาวเท่ากัน', sig: 'cn', diff: 2 }),
+    crcNum('halfC', { q: `AB = CD M และ N เป็นจุดกึ่งกลางของ AB และ CD AM = ${j} ซม. CN ยาวกี่เซนติเมตร`, a: j, unit: 'ซม.', hint: 'คอร์ดยาวเท่ากัน ครึ่งคอร์ดก็ยาวเท่ากัน', sig: 'hc' + j, diff: 2 }),
+    crcNum('cen', { q: `AB = CD ∠AOB = ${x}° ∠COD เท่ากับกี่องศา`, a: x, hint: 'คอร์ดยาวเท่ากันรองรับมุมที่จุดศูนย์กลางเท่ากัน', sig: 'ce' + x, diff: 3 }),
+    crcNum('alg', { q: `AB = CD OM = (2k + 1) ซม. ON = (k + ${k + 1}) ซม. หา k`, a: k, unit: '', hint: '2k + 1 = k + ' + (k + 1), sig: 'al' + k, diff: 4 }),
+    crcNum('alg2', { q: `OM = ON AB = (3k − 2) ซม. CD = (2k + ${j + 0}) ซม. AB ยาวกี่เซนติเมตร`, a: 3 * (j + 2) - 2, unit: 'ซม.', hint: `3k − 2 = 2k + ${j} → k = ${j + 2}`, sig: 'a2' + j, diff: 5 }),
+    crcTF('คอร์ดที่ยาวเท่ากันต้องขนานกันเสมอ', false, 'ยาวเท่ากันแต่วางทิศทางต่างกันได้', 3),
+    crcNum('per', { q: `AB = CD = ${c} ซม. และ OM = ON = ${d} ซม. ผลบวกของ AB + CD + OM + ON เท่ากับกี่เซนติเมตร`, a: 2 * c + 2 * d, unit: 'ซม.', hint: 'ใช้ค่าที่เท่ากัน', sig: 'pr' + c + d, diff: 2 })
+  ]; };
+
+/* ⑬ คอร์ดที่อยู่ใกล้จุดศูนย์กลางมากกว่ายาวกว่า */
+const crcG13 = () => { const d1 = crcR(2, 6), d2 = d1 + crcR(1, 5), d3 = d2 + crcR(1, 4), r = crcP([13, 25, 17]), pairs = { 13: [[5, 12], [12, 5]], 25: [[7, 24], [24, 7], [15, 20], [20, 15]], 17: [[8, 15], [15, 8]] }, pp = crcP(pairs[r]), qq = pairs[r].find(p => p[0] !== pp[0]) || pp;
+  const F = (dA0, dB0, more = {}) => { const dA = Math.min(.82, dA0), dB = Math.min(.82, dB0), a = Math.acos(dA) * 180 / Math.PI, b = Math.acos(dB) * 180 / Math.PI; return crcF({ pts: { A: 270 - a, B: 270 + a, C: 90 - b, D: 90 + b, M: { x: 0, y: -dA }, N: { x: 0, y: dB } }, O: true, segs: [['A', 'B', CRC.ch, 3], ['C', 'D', CRC.ch, 3], ['O', 'M', CRC.r, 2.4, '6 4'], ['O', 'N', CRC.r, 2.4, '6 4']], ...more }); };
+  return [
+    crcOpt('cmp', { q: `จากรูป OM = ${d1} ซม. ON = ${d2} ซม. คอร์ดใดยาวกว่า`, fig: F(.3, .62), opts: ['AB', 'CD', 'ยาวเท่ากัน'], right: 'AB', hint: 'คอร์ดที่อยู่ใกล้จุดศูนย์กลางมากกว่ายาวกว่า', sig: 'cp' + d1 + d2, diff: 1 }),
+    crcOpt('ord', { q: `คอร์ด AB CD EF อยู่ห่างจากจุดศูนย์กลาง ${d2} ${d1} และ ${d3} ซม. ตามลำดับ เรียงจากยาวไปสั้นได้อย่างไร`, opts: ['CD, AB, EF', 'EF, AB, CD', 'AB, CD, EF'], right: 'CD, AB, EF', hint: 'ยิ่งใกล้ยิ่งยาว', sig: 'or' + d1 + d2 + d3, diff: 3 }),
+    crcTF('คอร์ดที่อยู่ใกล้จุดศูนย์กลางมากกว่าจะยาวกว่า', true, 'ครึ่งคอร์ด = √(r² − d²) d น้อยครึ่งคอร์ดยิ่งมาก', 1),
+    crcTF('คอร์ดที่ยาวที่สุดคือคอร์ดที่ผ่านจุดศูนย์กลาง (ห่าง 0)', true, 'คือเส้นผ่านศูนย์กลาง', 2),
+    crcTF('คอร์ดที่อยู่ห่างจากจุดศูนย์กลางมากกว่าจะยาวกว่า', false, 'กลับกัน: ห่างมากกว่าสั้นกว่า', 2),
+    crcNum('diff', { q: `วงกลมรัศมี ${r} ซม. คอร์ด AB ห่างจากจุดศูนย์กลาง ${pp[0]} ซม. คอร์ด CD ห่าง ${qq[0]} ซม. AB กับ CD ยาวต่างกันกี่เซนติเมตร`, fig: F(pp[0] / r, qq[0] / r), a: Math.abs(2 * pp[1] - 2 * qq[1]), unit: 'ซม.', hint: `AB = 2√(${r}² − ${pp[0]}²) CD = 2√(${r}² − ${qq[0]}²)`, sig: 'df' + r + pp[0], diff: 6 }),
+    crcOpt('rev', { q: 'คอร์ด AB ยาวกว่าคอร์ด CD สรุปเรื่องระยะห่างจากจุดศูนย์กลางได้อย่างไร (OM ถึง AB, ON ถึง CD)', opts: ['OM < ON', 'OM > ON', 'OM = ON'], right: 'OM < ON', hint: 'ยาวกว่า → อยู่ใกล้กว่า', sig: 'rv', diff: 3 }),
+    crcNum('len', { q: `วงกลมรัศมี ${r} ซม. คอร์ดอยู่ห่างจากจุดศูนย์กลาง ${pp[0]} ซม. คอร์ดยาวกี่เซนติเมตร`, a: 2 * pp[1], unit: 'ซม.', hint: `2 × √(${r}² − ${pp[0]}²)`, sig: 'ln' + r + pp[0], diff: 4 }),
+    crcOpt('poss', { q: `AB ยาวกว่า CD และ CD ห่างจากจุดศูนย์กลาง ${d2} ซม. ระยะจากจุดศูนย์กลางถึง AB อาจเป็นเท่าใด`, opts: [`${d1} ซม.`, `${d2} ซม.`, `${d3} ซม.`], right: `${d1} ซม.`, hint: 'AB ยาวกว่าจึงต้องอยู่ใกล้กว่า', sig: 'ps' + d1 + d2, diff: 4 }),
+    crcNum('max', { q: `วงกลมรัศมี ${r} ซม. คอร์ดที่ยาวที่สุดยาวกี่เซนติเมตร`, a: 2 * r, unit: 'ซม.', hint: 'ห่าง 0 = เส้นผ่านศูนย์กลาง', sig: 'mx' + r, diff: 2 }),
+    crcOpt('short', { q: `คอร์ด 3 เส้นห่างจากจุดศูนย์กลาง ${d1} ${d3} และ ${d2} ซม. คอร์ดที่สั้นที่สุดห่างกี่เซนติเมตร`, opts: [`${d3} ซม.`, `${d1} ซม.`, `${d2} ซม.`], right: `${d3} ซม.`, hint: 'ไกลที่สุด สั้นที่สุด', sig: 'sh' + d3, diff: 3 }),
+    crcOpt('why', { q: 'ทำไมคอร์ดที่ใกล้จุดศูนย์กลางมากกว่าจึงยาวกว่า', opts: ['ครึ่งคอร์ด² = r² − d² เมื่อ d น้อยลง ครึ่งคอร์ดยาวขึ้น', 'เพราะคอร์ดนั้นผ่านจุดศูนย์กลางเสมอ', 'เพราะมุมที่จุดศูนย์กลางเล็กลง'], right: 'ครึ่งคอร์ด² = r² − d² เมื่อ d น้อยลง ครึ่งคอร์ดยาวขึ้น', hint: 'ใช้พีทาโกรัสในสามเหลี่ยม OAM', sig: 'wy', diff: 5 })
+  ]; };
+
+/* ⑭ ใช้สมบัติคอร์ดแก้โจทย์ (พีทาโกรัส) */
+const crcG14 = () => { const T = () => crcP(CRC_TR), [h1, d1, r1] = T(), [h2, d2, r2] = T(), [h3, d3, r3] = T(), A1 = crcP([[13, 5, 12], [25, 7, 24], [25, 15, 20], [17, 8, 15], [10, 6, 8]]), arch = crcP([[16, 4, 10], [24, 6, 15], [40, 10, 25], [48, 16, 26], [24, 8, 13]]), pipe = crcP([[13, 24, 5], [25, 48, 7], [10, 16, 6], [17, 30, 8]]);
+  const [R, dA, hA] = A1, dB = crcP([[13, 12, 5], [25, 24, 7], [25, 20, 15], [17, 15, 8], [10, 8, 6]].filter(t => t[0] === R)) || [R, hA, dA];
+  return [
+    crcNum('c', { q: `วงกลมรัศมี ${r1} ซม. คอร์ดอยู่ห่างจากจุดศูนย์กลาง ${d1} ซม. คอร์ดยาวกี่เซนติเมตร`, fig: crcChordFig(r1, d1), a: 2 * h1, unit: 'ซม.', hint: `ครึ่งคอร์ด = √(${r1}² − ${d1}²) = ${h1}`, sig: 'c' + r1 + d1, diff: 3 }),
+    crcNum('r', { q: `คอร์ดยาว ${2 * h2} ซม. อยู่ห่างจากจุดศูนย์กลาง ${d2} ซม. วงกลมมีรัศมีกี่เซนติเมตร`, fig: crcChordFig(r2, d2), a: r2, unit: 'ซม.', hint: `r = √(${h2}² + ${d2}²)`, sig: 'r' + h2 + d2, diff: 3 }),
+    crcNum('d', { q: `วงกลมรัศมี ${r3} ซม. มีคอร์ดยาว ${2 * h3} ซม. คอร์ดอยู่ห่างจากจุดศูนย์กลางกี่เซนติเมตร`, fig: crcChordFig(r3, d3), a: d3, unit: 'ซม.', hint: `d = √(${r3}² − ${h3}²)`, sig: 'd' + r3 + h3, diff: 3 }),
+    crcNum('same', { q: `วงกลมรัศมี ${R} ซม. มีคอร์ดขนานกันสองเส้นอยู่ด้านเดียวกันของจุดศูนย์กลาง ห่างจากจุดศูนย์กลาง ${dA} ซม. และ ${dB[1]} ซม. คอร์ดทั้งสองอยู่ห่างกันกี่เซนติเมตร`, a: Math.abs(dA - dB[1]), unit: 'ซม.', hint: 'ด้านเดียวกัน: ลบระยะ', sig: 'sm' + R + dA, diff: 4 }),
+    crcNum('opp', { q: `วงกลมรัศมี ${R} ซม. มีคอร์ดขนานกันสองเส้นอยู่คนละด้านของจุดศูนย์กลาง ห่างจากจุดศูนย์กลาง ${dA} ซม. และ ${dB[1]} ซม. คอร์ดทั้งสองอยู่ห่างกันกี่เซนติเมตร`, a: dA + dB[1], unit: 'ซม.', hint: 'คนละด้าน: บวกระยะ', sig: 'op' + R + dA, diff: 4 }),
+    crcNum('par', { q: `วงกลมรัศมี ${R} ซม. คอร์ดขนานยาว ${2 * hA} ซม. และ ${2 * dB[2]} ซม. อยู่ด้านเดียวกันของจุดศูนย์กลาง คอร์ดทั้งสองอยู่ห่างกันกี่เซนติเมตร`, a: Math.abs(dA - dB[1]), unit: 'ซม.', hint: `หาระยะของแต่ละคอร์ดด้วยพีทาโกรัส แล้วลบกัน`, sig: 'pa' + R + hA, diff: 7 }),
+    crcNum('arch', { story: `สะพานโค้งเป็นส่วนโค้งของวงกลม ช่วงกว้างของสะพาน (คอร์ด) ยาว ${arch[0]} ม. จุดสูงสุดของโค้งสูงจากคอร์ด ${arch[1]} ม.`, q: 'วงกลมนี้มีรัศมีกี่เมตร', a: arch[2], unit: 'ม.', hint: `ให้รัศมี r: r² = (r − ${arch[1]})² + ${arch[0] / 2}²`, sig: 'ac' + arch[0], diff: 8 }),
+    crcNum('pipe', { story: `ท่อน้ำรัศมีภายใน ${pipe[0]} ซม. มีน้ำอยู่ ผิวน้ำกว้าง ${pipe[1]} ซม. (น้ำไม่ถึงครึ่งท่อ)`, q: 'น้ำลึกกี่เซนติเมตร', a: pipe[0] - pipe[2], unit: 'ซม.', hint: `ผิวน้ำห่างจากจุดศูนย์กลาง √(${pipe[0]}² − ${pipe[1] / 2}²) = ${pipe[2]} แล้วความลึก = ${pipe[0]} − ${pipe[2]}`, sig: 'pp' + pipe[0], diff: 7 }),
+    crcNum('pipe2', { story: `ท่อน้ำรัศมีภายใน ${pipe[0]} ซม. มีน้ำเกินครึ่งท่อ ผิวน้ำกว้าง ${pipe[1]} ซม.`, q: 'น้ำลึกกี่เซนติเมตร', a: pipe[0] + pipe[2], unit: 'ซม.', hint: `ผิวน้ำอยู่เหนือจุดศูนย์กลาง ${pipe[2]} ซม. ความลึก = ${pipe[0]} + ${pipe[2]}`, sig: 'p2' + pipe[0], diff: 7 }),
+    crcNum('sign', { story: `ป้ายวงกลมเส้นผ่านศูนย์กลาง ${2 * r1} ซม. ติดแถบตรงยาว ${2 * h1} ซม. ปลายทั้งสองแตะขอบป้าย`, q: 'แถบอยู่ห่างจากจุดศูนย์กลางของป้ายกี่เซนติเมตร', a: d1, unit: 'ซม.', hint: `รัศมี ${r1} ครึ่งแถบ ${h1}`, sig: 'sg' + r1, diff: 5 }),
+    crcNum('area', { q: `วงกลมรัศมี ${r2} ซม. คอร์ด AB ห่างจากจุดศูนย์กลาง ${d2} ซม. สามเหลี่ยม OAB มีพื้นที่กี่ตารางเซนติเมตร`, a: h2 * d2, unit: 'ตร.ซม.', hint: `ฐาน AB = ${2 * h2} สูง OM = ${d2}`, sig: 'ar' + r2 + d2, diff: 5 }),
+    crcNum('half', { q: `วงกลมรัศมี ${r3} ซม. M เป็นจุดกึ่งกลางของคอร์ด AB และ OM = ${d3} ซม. AM ยาวกี่เซนติเมตร`, a: h3, unit: 'ซม.', hint: `OM ⟂ AB แล้ว AM = √(${r3}² − ${d3}²)`, sig: 'hf' + r3 + d3, diff: 3 })
+  ]; };
+
+/* ⑮ ให้เหตุผลเกี่ยวกับคอร์ด */
+const crcG15 = () => { const pool = ['bis', 'mid', 'eqd', 'eqc', 'rad', 'pyth', 'rhs'];
+  const F = crcChordFig(5, 3, { segs: [['A', 'B', CRC.ch, 3], ['O', 'M', CRC.r, 2.6, '6 4'], ['O', 'A'], ['O', 'B']] });
+  return [
+    crcWhy('w1', 'จากรูป OM ⟂ AB จึงได้ AM = MB เพราะเหตุใด', F, 'bis', pool, 2),
+    crcWhy('w2', 'M เป็นจุดกึ่งกลางของคอร์ด AB จึงได้ OM ⟂ AB เพราะเหตุใด', null, 'mid', pool, 3),
+    crcWhy('w3', 'AB = CD จึงได้ OM = ON เพราะเหตุใด (OM ON ตั้งฉากกับคอร์ด)', null, 'eqd', pool, 2),
+    crcWhy('w4', 'OM = ON จึงได้ AB = CD เพราะเหตุใด', null, 'eqc', pool, 3),
+    crcWhy('w5', 'จากรูป OA = OB เพราะเหตุใด', F, 'rad', pool, 1),
+    crcWhy('w6', 'จากรูป OA² = OM² + AM² เพราะเหตุใด', F, 'pyth', pool, 3),
+    crcWhy('w7', 'จากรูป △OAM ≅ △OBM เพราะเหตุใด', F, 'rhs', pool, 4),
+    crcOpt('need', { q: 'จะพิสูจน์ △OAM ≅ △OBM แบบ ฉ.ด.ด. ต้องใช้ข้อมูลใดบ้าง', opts: ['∠OMA = ∠OMB = 90° OA = OB และ OM ร่วม', 'AM = MB และ ∠AOB', 'OA = AB และ OM = MB'], right: '∠OMA = ∠OMB = 90° OA = OB และ OM ร่วม', hint: 'ฉาก (มุมฉาก) ด้าน (ด้านตรงข้ามมุมฉาก) ด้าน', sig: 'nd', diff: 5 }),
+    crcOpt('step', { q: 'พิสูจน์ว่า AM = MB เมื่อ OM ⟂ AB หลังจากได้ △OAM ≅ △OBM แล้ว ขั้นต่อไปคือข้อใด', opts: ['AM = MB เพราะเป็นด้านที่สมนัยกันของรูปที่เท่ากันทุกประการ', 'OA = OB เพราะเป็นรัศมี', '∠OMA = 90°'], right: 'AM = MB เพราะเป็นด้านที่สมนัยกันของรูปที่เท่ากันทุกประการ', hint: 'รูปที่เท่ากันทุกประการ ด้านที่สมนัยกันยาวเท่ากัน', sig: 'st', diff: 5 }),
+    crcOpt('ctr', { q: 'มีคอร์ด AB และ CD ที่ไม่ขนานกัน ลากเส้นแบ่งครึ่งตั้งฉากของทั้งสองคอร์ด จุดตัดของเส้นทั้งสองคืออะไร', opts: ['จุดศูนย์กลางของวงกลม', 'จุดกึ่งกลางของ AB', 'จุดบนเส้นรอบวง'], right: 'จุดศูนย์กลางของวงกลม', hint: 'เส้นแบ่งครึ่งตั้งฉากของคอร์ดทุกเส้นผ่านจุดศูนย์กลาง', sig: 'ct', diff: 6 }),
+    crcOpt('miss', { q: 'พิสูจน์: AB = CD → OM = ON → … ถ้า OM = 6 ซม. และ CD ห่างจาก O เท่ากับ ON ข้อความต่อไปที่ถูกต้องคือข้อใด', opts: ['ON = 6 ซม.', 'CD = 6 ซม.', 'ON = 12 ซม.'], right: 'ON = 6 ซม.', hint: 'ห่างเท่ากัน', sig: 'mi', diff: 3 })
+  ]; };
+
+/* =========================================================
+   หมวด 4 เส้นสัมผัส
+   ========================================================= */
+/* ⑯ ความหมายของเส้นสัมผัส */
+const crcG16 = () => { const r = crcR(5, 12), dd = crcR(1, 15), n = dd < r ? 2 : dd === r ? 1 : 0;
+  const L = (k, more = {}) => crcF({ pts: { P: { x: -1.6, y: k }, Q: { x: 1.6, y: k } }, O: true, segs: [['P', 'Q', CRC.t, 3.4]], hide: ['P', 'Q'], ...more });
+  return [
+    crcOpt('tan', { q: 'จากรูป เส้นตรงนี้กับวงกลมมีความสัมพันธ์แบบใด', fig: L(1), opts: ['เส้นสัมผัสวงกลม', 'เส้นตัดวงกลม', 'ไม่ตัดวงกลม'], right: 'เส้นสัมผัสวงกลม', hint: 'แตะวงกลมเพียงจุดเดียว', sig: 'tn', diff: 1 }),
+    crcOpt('sec', { q: 'จากรูป เส้นตรงนี้กับวงกลมมีความสัมพันธ์แบบใด', fig: L(.4), opts: ['เส้นตัดวงกลม', 'เส้นสัมผัสวงกลม', 'ไม่ตัดวงกลม'], right: 'เส้นตัดวงกลม', hint: 'ตัดวงกลมสองจุด', sig: 'sc', diff: 1 }),
+    crcOpt('none', { q: 'จากรูป เส้นตรงนี้กับวงกลมมีความสัมพันธ์แบบใด', fig: L(1.35), opts: ['ไม่ตัดวงกลม', 'เส้นสัมผัสวงกลม', 'เส้นตัดวงกลม'], right: 'ไม่ตัดวงกลม', hint: 'ไม่มีจุดร่วมกับวงกลม', sig: 'nn', diff: 1 }),
+    crcNum('pts', { q: 'เส้นสัมผัสวงกลมมีจุดร่วมกับวงกลมกี่จุด', a: 1, unit: 'จุด', hint: 'แตะเพียงจุดเดียว', sig: 'pt', diff: 1 }),
+    crcNum('dist', { q: `วงกลมรัศมี ${r} ซม. เส้นตรงอยู่ห่างจากจุดศูนย์กลาง ${dd} ซม. เส้นตรงนี้มีจุดร่วมกับวงกลมกี่จุด`, a: n, unit: 'จุด', hint: 'ห่างน้อยกว่ารัศมี: 2 จุด · เท่ากับรัศมี: 1 จุด · มากกว่ารัศมี: ไม่มี'.replace(/ · /g, ', '), sig: 'ds' + r + dd, diff: 3 }),
+    crcNum('d', { q: `เส้นตรงสัมผัสวงกลมรัศมี ${r} ซม. เส้นตรงนี้อยู่ห่างจากจุดศูนย์กลางกี่เซนติเมตร`, a: r, unit: 'ซม.', hint: 'เส้นสัมผัสอยู่ห่างจากจุดศูนย์กลางเท่ากับรัศมี', sig: 'd' + r, diff: 2 }),
+    crcNum('on', { q: 'ที่จุด P บนวงกลม ลากเส้นสัมผัสวงกลมได้กี่เส้น', a: 1, unit: 'เส้น', hint: 'ที่จุดบนวงกลมมีเส้นสัมผัสได้เส้นเดียว', sig: 'on', diff: 2 }),
+    crcNum('out', { q: 'จากจุด P ภายนอกวงกลม ลากเส้นสัมผัสวงกลมได้กี่เส้น', fig: crcF({ pts: { P: [2.1, 0], A: crcTanPts(2.1, 0)[0], B: crcTanPts(2.1, 0)[1] }, O: true, segs: [['P', 'A', CRC.t, 3], ['P', 'B', CRC.t, 3]] }), a: 2, unit: 'เส้น', hint: 'จากจุดภายนอกมีเส้นสัมผัสสองเส้น', sig: 'ou', diff: 2 }),
+    crcNum('in', { q: 'จากจุด P ภายในวงกลม ลากเส้นสัมผัสวงกลมได้กี่เส้น', a: 0, unit: 'เส้น', hint: 'เส้นตรงที่ผ่านจุดภายในตัดวงกลมสองจุดเสมอ', sig: 'in', diff: 3 }),
+    crcOpt('pt', { q: 'จุดที่เส้นสัมผัสแตะวงกลมเรียกว่าอะไร', opts: ['จุดสัมผัส', 'จุดศูนย์กลาง', 'จุดตัด'], right: 'จุดสัมผัส', hint: 'จุดที่เส้นสัมผัสแตะ', sig: 'tp', diff: 1 }),
+    crcTF('เส้นสัมผัสวงกลมผ่านภายในวงกลม', false, 'เส้นสัมผัสแตะวงกลมจุดเดียว ส่วนอื่นอยู่นอกวงกลมทั้งหมด', 2),
+    crcOpt('sec2', { q: 'เส้นตรงที่ตัดวงกลมสองจุดเรียกว่าอะไร', opts: ['เส้นตัดวงกลม', 'เส้นสัมผัสวงกลม', 'รัศมี'], right: 'เส้นตัดวงกลม', hint: 'ตัด = มีจุดร่วมสองจุด', sig: 's2', diff: 1 })
+  ]; };
+
+/* ⑰ รัศมีตั้งฉากกับเส้นสัมผัส */
+const crcG17 = () => { const x = crcR(25, 60), [t1, r1, o1] = crcP(CRC_TR), [t2, r2, o2] = crcP(CRC_TR), [t3, r3, o3] = crcP(CRC_TR), k = crcR(15, 25);
+  const F = (k0, more = {}) => { const k2 = Math.min(2.4, Math.max(1.12, k0)), a = Math.acos(1 / k2) * 180 / Math.PI; return crcF({ pts: { P: 90, T: [k2, 90 - a] }, O: true, segs: [['O', 'P', CRC.r, 3], ['O', 'T', CRC.ink, 2.4, '6 4']], lines: [['T', 'P', CRC.t, 40]], rights: [['O', 'P', 'T']], ...more }); };
+  return [
+    crcNum('90', { q: 'จากรูป เส้นตรง TP สัมผัสวงกลมที่ P ∠OPT เท่ากับกี่องศา', fig: F(1.8, { rights: [], angs: [['O', 'P', 'T', '?', CRC.ch]] }), a: 90, hint: 'เส้นสัมผัสตั้งฉากกับรัศมีที่จุดสัมผัส', sig: '90', diff: 1 }),
+    crcNum('ang', { q: `จากรูป TP สัมผัสวงกลมที่ P ∠POT = ${x}° ∠PTO เท่ากับกี่องศา`, fig: F(1 / Math.cos(crcD(x)), { angs: [['P', 'O', 'T', x + '°'], ['O', 'T', 'P', '?', CRC.ch]] }), a: 90 - x, hint: '∠OPT = 90° มุมในสามเหลี่ยมรวม 180°', sig: 'an' + x, diff: 2 }),
+    crcNum('OT', { q: `จากรูป TP สัมผัสวงกลมที่ P รัศมี OP = ${r1} ซม. PT = ${t1} ซม. OT ยาวกี่เซนติเมตร`, fig: F(o1 / r1), a: o1, unit: 'ซม.', hint: `OT = √(${r1}² + ${t1}²)`, sig: 'ot' + r1 + t1, diff: 3 }),
+    crcNum('PT', { q: `จากรูป TP สัมผัสวงกลมที่ P OP = ${r2} ซม. OT = ${o2} ซม. PT ยาวกี่เซนติเมตร`, fig: F(o2 / r2), a: t2, unit: 'ซม.', hint: `PT = √(${o2}² − ${r2}²)`, sig: 'pt' + r2 + o2, diff: 3 }),
+    crcNum('r', { q: `TP สัมผัสวงกลมที่ P OT = ${o3} ซม. PT = ${t3} ซม. วงกลมมีรัศมีกี่เซนติเมตร`, fig: F(o3 / r3), a: r3, unit: 'ซม.', hint: `OP = √(${o3}² − ${t3}²)`, sig: 'r' + o3 + t3, diff: 4 }),
+    crcTF('เส้นสัมผัสวงกลมตั้งฉากกับรัศมีที่ลากไปยังจุดสัมผัส', true, 'เป็นสมบัติสำคัญของเส้นสัมผัส', 1),
+    crcTF('เส้นตรงที่ตั้งฉากกับรัศมีที่ปลายบนวงกลม เป็นเส้นสัมผัสวงกลม', true, 'เป็นบทกลับที่เป็นจริง', 3),
+    crcOpt('which', { q: 'จากรูป มุมใดเป็นมุมฉาก', fig: F(1.8, { rights: [] }), opts: ['∠OPT', '∠POT', '∠PTO'], right: '∠OPT', hint: 'มุมระหว่างรัศมีกับเส้นสัมผัสที่จุดสัมผัส', sig: 'wh', diff: 1 }),
+    crcNum('alg', { q: `TP สัมผัสวงกลมที่ P ∠OPT = (3k + ${90 - 3 * k})° หา k`, a: k, unit: '', hint: `3k + ${90 - 3 * k} = 90`, sig: 'al' + k, diff: 4 }),
+    crcNum('near', { q: `จุด T อยู่ห่างจากจุดศูนย์กลาง ${o1} ซม. วงกลมรัศมี ${r1} ซม. T อยู่ห่างจากจุดบนวงกลมที่ใกล้ที่สุดกี่เซนติเมตร`, a: o1 - r1, unit: 'ซม.', hint: 'OT − รัศมี', sig: 'nr' + o1 + r1, diff: 4 }),
+    crcTF('เส้นสัมผัสที่ปลายทั้งสองของเส้นผ่านศูนย์กลางขนานกัน', true, 'ทั้งสองเส้นตั้งฉากกับเส้นผ่านศูนย์กลางเดียวกัน', 5),
+    crcNum('area', { q: `TP สัมผัสวงกลมที่ P OP = ${r2} ซม. PT = ${t2} ซม. สามเหลี่ยม OPT มีพื้นที่กี่ตารางเซนติเมตร`, a: r2 * t2 / 2, unit: 'ตร.ซม.', hint: '∠OPT = 90° ใช้ ½ × OP × PT', sig: 'ar' + r2, diff: 4 })
+  ]; };
+
+/* ⑱ เส้นสัมผัสจากจุดภายนอกยาวเท่ากัน */
+const crcG18 = () => { const t = crcR(5, 20), x = crcE(50, 120), [tt, r, d] = crcP(CRC_TR), k = crcR(2, 6), cen = crcE(80, 130);
+  const F = (k0 = 2, more = {}) => { const kk = Math.min(2.4, Math.max(1.12, k0)), [a, b] = crcTanPts(kk, 0); return crcF({ pts: { P: [kk, 0], A: a, B: b }, O: true, segs: [['P', 'A', CRC.t, 3], ['P', 'B', CRC.t, 3], ['O', 'A', CRC.r, 2.6], ['O', 'B', CRC.r, 2.6]], rights: [['O', 'A', 'P'], ['O', 'B', 'P']], ...more }); };
+  return [
+    crcNum('eq', { q: `จากรูป PA และ PB สัมผัสวงกลมที่ A และ B PA = ${t} ซม. PB ยาวกี่เซนติเมตร`, fig: F(2, { ticks: [['P', 'A'], ['P', 'B']] }), a: t, unit: 'ซม.', hint: 'เส้นสัมผัสจากจุดภายนอกเดียวกันยาวเท่ากัน', sig: 'eq' + t, diff: 1 }),
+    crcNum('aob', { q: `จากรูป ∠APB = ${x}° ∠AOB เท่ากับกี่องศา`, fig: F(1 / Math.sin(crcD(x / 2)), { angs: [['A', 'P', 'B', x + '°'], ['B', 'O', 'A', '?', CRC.ch]] }), a: 180 - x, hint: 'รูปสี่เหลี่ยม OAPB มีมุมฉากสองมุม มุมรวม 360°', sig: 'ao' + x, diff: 3 }),
+    crcNum('apb', { q: `จากรูป ∠AOB = ${cen}° ∠APB เท่ากับกี่องศา`, fig: F(1 / Math.cos(crcD(cen / 2)), { angs: [['B', 'O', 'A', cen + '°']] }), a: 180 - cen, hint: '∠APB + ∠AOB = 180°', sig: 'ap' + cen, diff: 3 }),
+    crcNum('bis', { q: `จากรูป ∠APB = ${x}° ∠APO เท่ากับกี่องศา`, fig: F(1 / Math.sin(crcD(x / 2)), { segs: [['P', 'A', CRC.t, 3], ['P', 'B', CRC.t, 3], ['O', 'A', CRC.r, 2.6], ['O', 'B', CRC.r, 2.6], ['O', 'P', CRC.ink, 2, '6 4']], angs: [['A', 'P', 'B', x + '°', CRC.ang, 30]] }), a: x / 2, hint: 'OP แบ่งครึ่งมุม APB (สามเหลี่ยม OAP ≅ OBP)', sig: 'bs' + x, diff: 4 }),
+    crcNum('base', { q: `PA และ PB สัมผัสวงกลมที่ A และ B ∠APB = ${x}° ∠PAB เท่ากับกี่องศา`, a: (180 - x) / 2, hint: 'PA = PB สามเหลี่ยม PAB เป็นหน้าจั่ว', sig: 'bs2' + x, diff: 4 }),
+    crcNum('len', { q: `จากรูป OA = ${r} ซม. OP = ${d} ซม. PA ยาวกี่เซนติเมตร`, fig: F(d / r), a: tt, unit: 'ซม.', hint: `∠OAP = 90° PA = √(${d}² − ${r}²)`, sig: 'ln' + r + d, diff: 4 }),
+    crcNum('alg', { q: `PA และ PB สัมผัสวงกลม PA = (2k + 3) ซม. PB = (5k − ${3 * k - 3}) ซม. หา k`, a: k, unit: '', hint: `2k + 3 = 5k − ${3 * k - 3}`, sig: 'al' + k, diff: 5 }),
+    crcTF('เส้นสัมผัสสองเส้นที่ลากจากจุดภายนอกเดียวกันยาวเท่ากัน', true, 'สามเหลี่ยม OAP ≅ OBP แบบ ฉ.ด.ด.', 1),
+    crcNum('quad', { q: 'จากรูป ∠OAP + ∠OBP เท่ากับกี่องศา', fig: F(2), a: 180, hint: 'แต่ละมุมเป็นมุมฉาก', sig: 'qd', diff: 2 }),
+    crcNum('sum', { q: `PA และ PB สัมผัสวงกลม PA = ${t} ซม. PA + PB เท่ากับกี่เซนติเมตร`, a: 2 * t, unit: 'ซม.', hint: 'PB = PA', sig: 'sm' + t, diff: 1 }),
+    crcOpt('eqAng', { q: 'จากรูป ข้อใดถูกต้อง', fig: F(2), opts: ['∠AOP = ∠BOP', '∠AOP = ∠APO', 'OA = PA'], right: '∠AOP = ∠BOP', hint: 'สามเหลี่ยม OAP ≅ OBP', sig: 'ea', diff: 3 }),
+    crcNum('kite', { q: `จากรูป OA = ${r} ซม. PA = ${tt} ซม. รูปสี่เหลี่ยม OAPB มีความยาวรอบรูปกี่เซนติเมตร`, fig: F(d / r), a: 2 * r + 2 * tt, unit: 'ซม.', hint: 'OA = OB และ PA = PB', sig: 'kt' + r, diff: 3 })
+  ]; };
+
+/* ⑲ โจทย์คำนวณเกี่ยวกับเส้นสัมผัส (รวมมุมระหว่างเส้นสัมผัสกับคอร์ด) */
+const crcG19 = () => { const [x, y, z] = crcP([[4, 6, 8], [3, 5, 7], [5, 6, 9], [2, 7, 8], [6, 4, 5]]), a = y + z, b = x + z, c = x + y, s = x + y + z, w = crcR(30, 75), [tt, r, d] = crcP(CRC_TR), q = crcP([[12, 9, 10], [15, 11, 8], [14, 10, 13]]), [AB, BC, CD] = q, DA = AB + CD - BC;
+  return [
+    crcNum('inc', { q: `วงกลมแนบในสามเหลี่ยม ABC สัมผัสด้าน AB AC ที่จุด D E โดย AB = ${c} ซม. AC = ${b} ซม. BC = ${a} ซม. AD ยาวกี่เซนติเมตร`, a: x, unit: 'ซม.', hint: `AD = AE และ BD + CE = BC → AD = (AB + AC − BC) ÷ 2`, sig: 'ic' + a + b + c, diff: 6 }),
+    crcNum('per', { q: `วงกลมแนบในสามเหลี่ยม ABC เส้นสัมผัสจาก A B C ยาว ${x} ${y} และ ${z} ซม. สามเหลี่ยมมีความยาวรอบรูปกี่เซนติเมตร`, a: 2 * s, unit: 'ซม.', hint: 'แต่ละความยาวนับสองครั้ง (ด้านละสองส่วน)', sig: 'pe' + x + y + z, diff: 4 }),
+    crcNum('side', { q: `วงกลมแนบในสามเหลี่ยม ABC เส้นสัมผัสจาก B ยาว ${y} ซม. จาก C ยาว ${z} ซม. ด้าน BC ยาวกี่เซนติเมตร`, a: y + z, unit: 'ซม.', hint: 'BC = ส่วนจาก B + ส่วนจาก C', sig: 'sd' + y + z, diff: 2 }),
+    crcNum('pitot', { q: `รูปสี่เหลี่ยม ABCD ล้อมรอบวงกลม (ทุกด้านสัมผัสวงกลม) AB = ${AB} BC = ${BC} CD = ${CD} ซม. DA ยาวกี่เซนติเมตร`, a: DA, unit: 'ซม.', hint: 'AB + CD = BC + DA (เส้นสัมผัสจากจุดเดียวกันยาวเท่ากัน)', sig: 'pt' + AB + BC + CD, diff: 7 }),
+    crcNum('tch', { q: `จากรูป TA สัมผัสวงกลมที่ A ∠TAB = ${w}° ∠ACB เท่ากับกี่องศา`, fig: crcF({ pts: { A: 270, B: 270 + 2 * w, C: 270 + 2 * w + (360 - 2 * w) / 2, T: { x: 1.2, y: -1 } }, segs: [['A', 'B'], ['C', 'A'], ['C', 'B']], lines: [['A', 'T', CRC.t, 30]], angs: [['T', 'A', 'B', w + '°'], ['A', 'C', 'B', '?', CRC.ch]] }), a: w, hint: 'มุมระหว่างเส้นสัมผัสกับคอร์ด เท่ากับมุมในส่วนโค้งที่อยู่ตรงข้าม', sig: 'tc' + w, diff: 5 }),
+    crcNum('tch2', { q: `TA สัมผัสวงกลมจุดศูนย์กลาง O ที่ A ∠TAB = ${w}° ∠AOB เท่ากับกี่องศา`, a: 2 * w, hint: `∠ACB = ${w}° แล้ว ∠AOB = 2 × ${w}° (หรือ ∠OAB = 90° − ${w}°)`, sig: 't2' + w, diff: 6 }),
+    crcNum('tch3', { q: `TA สัมผัสวงกลมจุดศูนย์กลาง O ที่ A ∠TAB = ${w}° ∠OAB เท่ากับกี่องศา`, a: 90 - w, hint: '∠OAT = 90°', sig: 't3' + w, diff: 4 }),
+    crcNum('kiteA', { q: `PA PB สัมผัสวงกลมรัศมี ${r} ซม. ที่ A B และ OP = ${d} ซม. รูป OAPB มีพื้นที่กี่ตารางเซนติเมตร`, a: r * tt, unit: 'ตร.ซม.', hint: `PA = ${tt} พื้นที่ = 2 × (½ × ${r} × ${tt})`, sig: 'ka' + r + d, diff: 6 }),
+    crcNum('far', { q: `จุด P อยู่ห่างจากจุดศูนย์กลาง ${d} ซม. ลากเส้นสัมผัสวงกลมรัศมี ${r} ซม. เส้นสัมผัสยาวกี่เซนติเมตร`, a: tt, unit: 'ซม.', hint: `√(${d}² − ${r}²)`, sig: 'fr' + r + d, diff: 4 }),
+    crcNum('diam', { q: `AB เป็นเส้นผ่านศูนย์กลาง เส้นสัมผัสที่ B ทำมุมกับคอร์ด BC เท่ากับ ${w}° ∠BAC เท่ากับกี่องศา`, a: w, hint: 'มุมระหว่างเส้นสัมผัสกับคอร์ด BC = มุมในส่วนโค้งตรงข้าม (∠BAC)', sig: 'dm' + w, diff: 6 }),
+    crcNum('incR', { q: `สามเหลี่ยมมุมฉากด้านประกอบมุมฉากยาว ${[6, 8, 10][0]} และ 8 ซม. ด้านตรงข้ามมุมฉาก 10 ซม. มีวงกลมแนบใน รัศมีวงกลมยาวกี่เซนติเมตร`, a: 2, unit: 'ซม.', hint: 'r = (ด้านประกอบ + ด้านประกอบ − ด้านตรงข้ามมุมฉาก) ÷ 2', sig: 'ir', diff: 8 }),
+    crcNum('ext2', { q: `PA PB สัมผัสวงกลมที่ A B ∠APB = ${2 * w > 160 ? 60 : 2 * w}° C อยู่บนส่วนโค้งใหญ่ AB ∠ACB เท่ากับกี่องศา`, a: (180 - (2 * w > 160 ? 60 : 2 * w)) / 2, hint: '∠AOB = 180° − ∠APB แล้ว ∠ACB = ครึ่งหนึ่งของ ∠AOB', sig: 'e2' + w, diff: 7 })
+  ]; };
+
+/* ⑳ โจทย์ประยุกต์และให้เหตุผลรวมทั้งบท */
+const crcG20 = () => { const pool = ['same', 'twice', 'semi', 'cyc', 'bis', 'eqd', 'tan', 'ext', 'tch'], x = crcR(25, 60), [h, d, r] = crcP(CRC_TR), [tt, rr, dd] = crcP(CRC_TR), c = crcE(80, 140);
+  return [
+    crcWhy('w1', 'TA สัมผัสวงกลมที่ A จึงได้ ∠OAT = 90° เพราะเหตุใด', null, 'tan', pool, 3),
+    crcWhy('w2', 'PA PB สัมผัสวงกลม จึงได้ PA = PB เพราะเหตุใด', null, 'ext', pool, 3),
+    crcWhy('w3', 'OM ⟂ คอร์ด AB จึงได้ AM = MB เพราะเหตุใด', null, 'bis', pool, 3),
+    crcWhy('w4', '∠TAB = ∠ACB เมื่อ TA เป็นเส้นสัมผัส เพราะเหตุใด', null, 'tch', pool, 5),
+    crcWhy('w5', 'ABCD แนบในวงกลม ∠B + ∠D = 180° เพราะเหตุใด', null, 'cyc', pool, 3),
+    crcNum('m1', { story: `สวนสาธารณะวงกลมรัศมี ${r} ม. มีทางเดินตรงยาว ${2 * h} ม. ปลายทั้งสองอยู่บนขอบสวน`, q: 'ทางเดินอยู่ห่างจากจุดศูนย์กลางของสวนกี่เมตร', a: d, unit: 'ม.', hint: `√(${r}² − ${h}²)`, sig: 'm1' + r, diff: 5 }),
+    crcNum('m2', { story: `จากจุด P นอกสระน้ำวงกลมรัศมี ${rr} ม. ซึ่งห่างจากจุดศูนย์กลาง ${dd} ม. ลากเชือกให้แตะขอบสระพอดี`, q: 'เชือกจาก P ถึงจุดที่แตะยาวกี่เมตร', a: tt, unit: 'ม.', hint: 'เชือกเป็นเส้นสัมผัส ตั้งฉากกับรัศมีที่จุดสัมผัส', sig: 'm2' + rr, diff: 5 }),
+    crcNum('m3', { q: `AB เป็นเส้นผ่านศูนย์กลาง C และ D อยู่บนวงกลม โดย D อยู่ด้านเดียวกับ A เมื่อเทียบกับคอร์ด BC ∠CAB = ${x}° ∠CDB เท่ากับกี่องศา`, a: x, hint: '∠CDB กับ ∠CAB รองรับด้วยส่วนโค้ง CB เดียวกัน', sig: 'm3' + x, diff: 5 }),
+    crcNum('m4', { q: `ABCD แนบในวงกลมจุดศูนย์กลาง O ∠BOD = ${c}° (ฝั่งที่มี C) ∠BCD เท่ากับกี่องศา`, a: 180 - c / 2, hint: `∠BAD = ${c / 2}° แล้วใช้มุมตรงข้ามรวม 180°`, sig: 'm4' + c, diff: 7 }),
+    crcNum('m5', { q: `TA สัมผัสวงกลมที่ A AB เป็นเส้นผ่านศูนย์กลาง C บนวงกลม ∠TAC = ${x}° ∠CAB เท่ากับกี่องศา`, a: 90 - x, hint: '∠TAB = 90° (เส้นสัมผัส ⟂ รัศมี)', sig: 'm5' + x, diff: 6 }),
+    crcNum('m6', { q: `PA PB สัมผัสวงกลมจุดศูนย์กลาง O ∠APB = ${2 * x}° C อยู่บนส่วนโค้งใหญ่ AB ∠ACB เท่ากับกี่องศา`, a: (180 - 2 * x) / 2, hint: '∠AOB = 180° − ∠APB → ∠ACB = ครึ่งหนึ่ง', sig: 'm6' + x, diff: 7 }),
+    crcOpt('m7', { q: 'ข้อใดไม่ใช่สมบัติของวงกลม', opts: ['มุมตรงข้ามของรูปสี่เหลี่ยมแนบในวงกลมเท่ากัน', 'มุมในครึ่งวงกลมเป็นมุมฉาก', 'เส้นสัมผัสตั้งฉากกับรัศมีที่จุดสัมผัส'], right: 'มุมตรงข้ามของรูปสี่เหลี่ยมแนบในวงกลมเท่ากัน', hint: 'มุมตรงข้ามรวมกันเป็น 180° ไม่ใช่เท่ากัน', sig: 'm7', diff: 4 })
+  ]; };
+
+/* =========================================================
+   lessons (หน้าสอนมาจาก m3crd.js)
+   ========================================================= */
+const LCR = (no, place, title, short, goal, game) => ({ id: 3800 + no, no, place, title, short, tone: TONES5[(no + 2) % 6], goal, teach: [T(`<b>${title}</b>`, title, el => el.append(fNote(goal)))], game, gameN: 10 });
+const LESSONS_M3C8 = [
+  LCR(1, 'ลานวงแหวน', 'รู้จักวงกลมและส่วนประกอบ', 'ส่วนประกอบ', 'บอกจุดศูนย์กลาง รัศมี เส้นผ่านศูนย์กลาง เส้นรอบวง และส่วนโค้ง (น้อย/ใหญ่) ของวงกลม', crcG1),
+  LCR(2, 'สะพานคอร์ด', 'รู้จักคอร์ดและเส้นผ่านศูนย์กลาง', 'คอร์ด', 'บอกความหมายของคอร์ด และความสัมพันธ์ระหว่างคอร์ดกับเส้นผ่านศูนย์กลาง (คอร์ดที่ยาวที่สุด)', crcG2),
+  LCR(3, 'ห้องแยกส่วน', 'การจำแนกส่วนต่าง ๆ ของวงกลม', 'จำแนกส่วน', 'แยกรัศมี คอร์ด เส้นผ่านศูนย์กลาง และส่วนโค้ง จากรูปที่มีหลายเส้น', crcG3),
+  LCR(4, 'หอนาฬิกาน้ำแข็ง', 'มุมที่จุดศูนย์กลาง', 'มุมที่จุดศูนย์กลาง', 'มุมที่จุดยอดอยู่ที่จุดศูนย์กลาง สัมพันธ์กับส่วนโค้ง มุมรอบจุด และมุมกลับ', crcG4),
+  LCR(5, 'ระเบียงขอบวง', 'มุมในส่วนโค้งของวงกลม', 'มุมในส่วนโค้ง', 'รู้จักมุมที่จุดยอดอยู่บนเส้นรอบวง และส่วนโค้งที่รองรับมุม', crcG5),
+  LCR(6, 'กระจกสองเท่า', 'มุมที่จุดศูนย์กลางกับมุมในส่วนโค้ง', '2 เท่า', 'มุมที่จุดศูนย์กลางเป็น 2 เท่าของมุมในส่วนโค้งที่รองรับด้วยส่วนโค้งเดียวกัน', crcG6),
+  LCR(7, 'ลานมุมแฝด', 'มุมในส่วนโค้งเดียวกัน', 'ส่วนโค้งเดียวกัน', 'มุมในส่วนโค้งที่รองรับด้วยส่วนโค้งเดียวกันมีขนาดเท่ากัน', crcG7),
+  LCR(8, 'ครึ่งดวงจันทร์', 'มุมในครึ่งวงกลม', 'ครึ่งวงกลม', 'มุมที่รองรับด้วยเส้นผ่านศูนย์กลางเป็นมุมฉาก และใช้ร่วมกับพีทาโกรัส', crcG8),
+  LCR(9, 'บันไดหลายขั้น', 'โจทย์หามุมหลายขั้นตอน', 'มุมหลายขั้นตอน', 'ใช้สมบัติของมุมหลายข้อร่วมกัน รวมทั้งรูปสี่เหลี่ยมแนบในวงกลม (มุมตรงข้ามรวม 180°)', crcG9),
+  LCR(10, 'ศาลาเหตุผล', 'โจทย์ให้เหตุผลเกี่ยวกับมุมในวงกลม', 'ให้เหตุผลเรื่องมุม', 'บอกเหตุผลจากสมบัติของมุมและส่วนโค้ง และเติมขั้นตอนการพิสูจน์', crcG10),
+  LCR(11, 'เสาแบ่งครึ่ง', 'ความสัมพันธ์ระหว่างคอร์ดกับจุดศูนย์กลาง', 'ตั้งฉากแบ่งครึ่ง', 'เส้นจากจุดศูนย์กลางที่ตั้งฉากกับคอร์ดแบ่งครึ่งคอร์ด (และบทกลับ)', crcG11),
+  LCR(12, 'สะพานคู่', 'คอร์ดที่ยาวเท่ากัน', 'คอร์ดเท่ากัน', 'คอร์ดที่ยาวเท่ากันอยู่ห่างจากจุดศูนย์กลางเท่ากัน และบทกลับ', crcG12),
+  LCR(13, 'ทางลาดคอร์ด', 'ระยะห่างจากจุดศูนย์กลางถึงคอร์ด', 'ใกล้กว่ายาวกว่า', 'คอร์ดที่อยู่ใกล้จุดศูนย์กลางมากกว่าจะยาวกว่า', crcG13),
+  LCR(14, 'โรงคำนวณคอร์ด', 'การใช้สมบัติของคอร์ดแก้โจทย์', 'คำนวณคอร์ด', 'หาความยาวคอร์ด ระยะห่าง และรัศมี ด้วยพีทาโกรัส รวมโจทย์สะพานโค้งและท่อน้ำ', crcG14),
+  LCR(15, 'ห้องพิสูจน์คอร์ด', 'โจทย์ให้เหตุผลเกี่ยวกับคอร์ด', 'ให้เหตุผลเรื่องคอร์ด', 'บอกเหตุผลจากสมบัติของคอร์ด และขั้นตอนการพิสูจน์ด้วยรูปที่เท่ากันทุกประการ', crcG15),
+  LCR(16, 'แนวสัมผัส', 'ความหมายของเส้นสัมผัสวงกลม', 'เส้นสัมผัส', 'เส้นสัมผัส เส้นตัด และจุดสัมผัส เทียบระยะจากจุดศูนย์กลางกับรัศมี', crcG16),
+  LCR(17, 'มุมฉากสัมผัส', 'รัศมีตั้งฉากกับเส้นสัมผัส', 'รัศมี ⟂ เส้นสัมผัส', 'รัศมีที่ลากไปยังจุดสัมผัสตั้งฉากกับเส้นสัมผัส และใช้ร่วมกับพีทาโกรัส', crcG17),
+  LCR(18, 'ประตูสองบาน', 'เส้นสัมผัสจากจุดภายนอก', 'เส้นสัมผัสจากจุดภายนอก', 'เส้นสัมผัสสองเส้นจากจุดภายนอกเดียวกันยาวเท่ากัน และมุมที่เกี่ยวข้อง', crcG18),
+  LCR(19, 'ห้องคำนวณสัมผัส', 'โจทย์คำนวณเกี่ยวกับเส้นสัมผัส', 'คำนวณเส้นสัมผัส', 'วงกลมแนบในรูปหลายเหลี่ยม มุมระหว่างเส้นสัมผัสกับคอร์ด และพีทาโกรัส', crcG19),
+  LCR(20, 'ยอดวงแหวน', 'โจทย์ประยุกต์และพิสูจน์วงกลม', 'ประยุกต์วงกลม', 'ผสมสมบัติของมุม คอร์ด และเส้นสัมผัส ในโจทย์คำนวณ สถานการณ์ และการให้เหตุผล', crcG20)
+];
+
+/* ---------- บอส 20 ข้อ (แต่งใหม่ทั้งหมด) ---------- */
+const crcBX = html => `<div class="xfig">${html}</div>`;
+const EXAM_M3C8 = xrot([
+  { q: 'วงกลมมีรัศมี 9 ซม. คอร์ดที่ยาวที่สุดยาวเท่าใด', opts: ['18 ซม.', '9 ซม.', '81 ซม.', '4.5 ซม.'], a: 0 },
+  { q: 'ข้อใดเป็นคอร์ดของวงกลม', opts: ['ส่วนของเส้นตรงที่ปลายทั้งสองอยู่บนวงกลม', 'ส่วนของเส้นตรงจากจุดศูนย์กลางถึงวงกลม', 'เส้นตรงที่แตะวงกลมจุดเดียว', 'ส่วนหนึ่งของเส้นรอบวง'], a: 0 },
+  { q: 'จากรูป ∠ACB = 34° ∠AOB เท่ากับเท่าใด' + crcBX(crcFig({ W: 280, H: 220, pts: { A: 210, B: 278, C: 64 }, O: true, segs: [['O', 'A'], ['O', 'B'], ['C', 'A'], ['C', 'B']], angs: [['A', 'C', 'B', '34°']] })), opts: ['68°', '17°', '34°', '146°'], a: 0 },
+  { q: '∠AOB = 140° C อยู่บนส่วนโค้งใหญ่ AB ∠ACB เท่ากับเท่าใด', opts: ['70°', '140°', '110°', '40°'], a: 0 },
+  { q: '∠AOB = 100° C อยู่บนส่วนโค้งน้อย AB ∠ACB เท่ากับเท่าใด', opts: ['130°', '50°', '100°', '260°'], a: 0 },
+  { q: '∠ACB และ ∠ADB รองรับด้วยส่วนโค้ง AB เดียวกัน ∠ACB = 41° ∠ADB เท่ากับเท่าใด', opts: ['41°', '82°', '139°', '49°'], a: 0 },
+  { q: 'AB เป็นเส้นผ่านศูนย์กลาง ∠CAB = 28° ∠CBA เท่ากับเท่าใด', opts: ['62°', '28°', '152°', '56°'], a: 0 },
+  { q: 'AB เป็นเส้นผ่านศูนย์กลาง AC = 9 ซม. BC = 12 ซม. รัศมียาวเท่าใด', opts: ['7.5 ซม.', '15 ซม.', '10.5 ซม.', '21 ซม.'], a: 0 },
+  { q: 'ABCD แนบในวงกลม ∠A = 76° ∠C เท่ากับเท่าใด', opts: ['104°', '76°', '14°', '152°'], a: 0 },
+  { q: 'O เป็นจุดศูนย์กลาง ∠OAB = 35° ∠AOB เท่ากับเท่าใด', opts: ['110°', '70°', '145°', '35°'], a: 0 },
+  { q: 'วงกลมรัศมี 17 ซม. คอร์ดอยู่ห่างจากจุดศูนย์กลาง 8 ซม. คอร์ดยาวเท่าใด', opts: ['30 ซม.', '15 ซม.', '18 ซม.', '25 ซม.'], a: 0 },
+  { q: 'คอร์ดยาว 24 ซม. อยู่ห่างจากจุดศูนย์กลาง 5 ซม. รัศมียาวเท่าใด', opts: ['13 ซม.', '12 ซม.', '19 ซม.', '29 ซม.'], a: 0 },
+  { q: 'AB = CD ในวงกลมเดียวกัน OM ⟂ AB = 6 ซม. ระยะจาก O ถึง CD เท่ากับเท่าใด', opts: ['6 ซม.', '12 ซม.', '3 ซม.', 'บอกไม่ได้'], a: 0 },
+  { q: 'คอร์ด AB ห่างจากจุดศูนย์กลาง 3 ซม. คอร์ด CD ห่าง 7 ซม. ข้อใดถูกต้อง', opts: ['AB ยาวกว่า CD', 'CD ยาวกว่า AB', 'AB = CD', 'บอกไม่ได้'], a: 0 },
+  { q: 'เส้นตรงอยู่ห่างจากจุดศูนย์กลางของวงกลมรัศมี 6 ซม. เป็นระยะ 6 ซม. เส้นตรงนี้เป็นอะไร', opts: ['เส้นสัมผัส', 'เส้นตัด', 'เส้นผ่านศูนย์กลาง', 'ไม่ตัดวงกลม'], a: 0 },
+  { q: 'TP สัมผัสวงกลมที่ P OP = 8 ซม. PT = 15 ซม. OT ยาวเท่าใด', opts: ['17 ซม.', '23 ซม.', '13 ซม.', '7 ซม.'], a: 0 },
+  { q: 'PA และ PB สัมผัสวงกลมที่ A และ B ∠APB = 48° ∠AOB เท่ากับเท่าใด', opts: ['132°', '48°', '96°', '24°'], a: 0 },
+  { q: 'PA และ PB สัมผัสวงกลม PA = 11 ซม. PB ยาวเท่าใด', opts: ['11 ซม.', '22 ซม.', '5.5 ซม.', 'บอกไม่ได้'], a: 0 },
+  { q: 'TA สัมผัสวงกลมที่ A ∠TAB = 52° C อยู่บนส่วนโค้งตรงข้าม ∠ACB เท่ากับเท่าใด', opts: ['52°', '38°', '104°', '128°'], a: 0 },
+  { q: 'ข้อใดเป็นเหตุผลว่า ∠ACB = 90° เมื่อ AB เป็นเส้นผ่านศูนย์กลาง', opts: ['มุมในครึ่งวงกลมเป็นมุมฉาก', 'มุมในส่วนโค้งเดียวกันเท่ากัน', 'เส้นสัมผัสตั้งฉากกับรัศมี', 'คอร์ดยาวเท่ากันอยู่ห่างเท่ากัน'], a: 0 }
+].map(x => ({ ...x })), 7);
+LESSONS_M3C8.push({ id: 3821, boss: true, place: 'ปราสาทวงแหวนน้ำแข็ง', title: 'ด่านบอส: ม.3 บทที่ 8 วงกลม', short: 'ด่านบอส · ข้อสอบ', tone: 'sky',
+  goal: 'ตอบคำถามเรื่องวงกลม 20 ข้อ ตอบถูก 16 ข้อขึ้นไปเพื่อชนะหมีขั้วโลก',
+  exam: EXAM_M3C8, pass: 16, bossName: 'หมีขั้วโลกวงแหวน', bossPal: 'sky', emblem: '◯', bossKind: 'pbear',
+  winLine: 'ชนะหมีขั้วโลกแล้ว! ใช้สมบัติของมุม คอร์ด และเส้นสัมผัสได้ถูกต้อง', loseLine: 'หมีขั้วโลกยังยืนอยู่ — ทบทวนว่ามุมรองรับด้วยส่วนโค้งใด และเส้นใดตั้งฉากกัน แล้วลองใหม่' });
+
+/* =========================================================
    v357 (ผู้ใช้ขอ: ลายเส้นและการจัดวางของแบบฝึกหัดเสริม ป.1 ต้องไปทางเดียวกับเกมหลัก “ไม่ให้กระโดดเกิน”)
    ชุดเครื่องมือกลางของแบบฝึกหัดเสริม ป.1 — ใช้กับ p1sk p1hd p1cm p1pw p1ax p1sx p1tx
    · p1Line(สี)  เส้นขอบสีเดียวกับเนื้อ (เข้มลง) ตามกฎของ art.js “เส้นขอบสีเข้ากับเนื้อ ไม่ใช้สีดำ”
@@ -52764,6 +53277,9 @@ const CITIES = [
     theme: { polar: true, hills: ['#E8EEFC', '#DCE4FA', '#EEF2FD'], far: '#F4F7FE', edge: ['snowman', 'igloo', 'sled', 'iceberg'], small: ['icecrys', 'plpengs', 'snowpile', 'plflag', 'icecrys', 'seal'] } },
   { id: 93, grade: 9, name: 'ขั้วโลกสถิติ', chapter: 'บทที่ 6 สถิติ (3)', lessons: LESSONS_M3C6,
     theme: { polar: true, hills: ['#E4F2FC', '#D6ECFA', '#EAF0FD'], far: '#F2F8FE', edge: ['igloo', 'snowman', 'iceberg', 'sled'], small: ['icecrys', 'snowpile', 'plflag', 'icecrys', 'snowpile', 'plpengs'] } },
+  /* v370 (ผู้ใช้ขอ): ม.3 บทที่ 8 วงกลม — 20 ด่าน 3801–3820 + บอส 3821 (m3cr.js เกม/รูป/บอส · m3crd.js หน้าสอน) */
+  { id: 122, grade: 9, term: 2, name: 'ทะเลสาบวงแหวน', chapter: 'บทที่ 8 วงกลม', lessons: LESSONS_M3C8,
+    theme: { polar: true, hills: ['#E4EEFC', '#D5E5FA', '#EBF0FD'], far: '#F2F7FE', edge: ['igloo', 'iceberg', 'plflag', 'snowman'], small: ['fishhole', 'icecrys', 'plpengs', 'seal', 'snowpile', 'icecrys'] } },
   /* v367 (ผู้ใช้ขอ · ทำใหม่ทั้งบท): ม.3 บทที่ 9 พีระมิด กรวย และทรงกลม — 20 ด่าน 3901–3920 + บอส 3921 (m3pcs.js เกม/รูป/บอส · m3pcsd.js หน้าสอน) */
   { id: 121, grade: 9, term: 2, name: 'หุบน้ำแข็งสามมิติ', chapter: 'บทที่ 9 พีระมิด กรวย และทรงกลม', lessons: LESSONS_M3C9,
     theme: { polar: true, hills: ['#E6EEFB', '#D8E4F9', '#ECF1FD'], far: '#F3F7FE', edge: ['iceberg', 'snowman', 'igloo', 'plflag'], small: ['icecrys', 'seal', 'snowpile', 'plpengs', 'icecrys', 'fishhole'] } },
@@ -61801,6 +62317,544 @@ const PCSD_TEACH = {
     pgdTry(L, 'ภารกิจนักออกแบบ', 8)]
 };
 LESSONS_M3C9.forEach(L => { const f = PCSD_TEACH[L.id]; if (!f || L.boss) return; L.teach = f(L).filter(Boolean); L.__pracDone = 1; L.learned = true; });
+
+/* =========================================================
+   ม.3 บทที่ 8 วงกลม — หน้าสอน (v370 · ผู้ใช้ขอ · prefix crcd) · วางหลัง m3pcsd.js · รูปจาก crcFig ใน m3cr.js
+   กระดาน: ใช้วงกลมรูปเดียว แล้ววาดเส้น/มุม/ป้ายเพิ่มทีละขั้นบนรูปเดิม (ดินสอไปที่สิ่งที่กำลังพูดถึง)
+   ลงมือเอง (ลากบนรูป · pcsdLab):
+     ① ลากจุดบนวงกลม: รัศมียาวเท่ากันเสมอ · AB ผ่าน O = เส้นผ่านศูนย์กลาง   ② ลากปลายคอร์ด ดูความยาวและระยะจาก O
+     ③ จำแนกเส้นในรูปซับซ้อน   ④ ลาก A B ดูมุมที่จุดศูนย์กลาง มุมกลับ   ⑤ ลาก P เข้า/ออก/บนวงกลม: เป็นมุมในส่วนโค้งเมื่อใด
+     ⑥ ลาก C ตามวงกลม: ∠AOB = 2∠ACB   ⑦ ลาก C D บนส่วนโค้งเดียวกัน/คนละฝั่ง   ⑧ ลาก C บนครึ่งวงกลม: 90° เสมอ
+     ⑨ ลากจุดยอดสี่เหลี่ยมแนบในวงกลม: มุมตรงข้ามรวม 180°   ⑪ ลากจุดกึ่งกลาง M: OM ⟂ AB แบ่งครึ่งคอร์ด
+     ⑫⑬ ลากคอร์ดสองเส้น: ห่างเท่ากันยาวเท่ากัน · ใกล้กว่ายาวกว่า   ⑯ ลากเส้นตรง: ตัด 2 จุด / สัมผัส / ไม่ตัด
+     ⑰ ลากจุดสัมผัสและจุด T: รัศมี ⟂ เส้นสัมผัส + พีทาโกรัส   ⑱ ลากจุดภายนอก P: PA = PB   ⑲ มุมระหว่างเส้นสัมผัสกับคอร์ด
+     ⑩⑮⑳ เติมเหตุผลในบทพิสูจน์ทีละบรรทัด (crcdProof)
+   ========================================================= */
+const crcdN = d => ((Math.round(d) % 360) + 360) % 360;
+const crcdArc = (a, b) => crcdN(b - a); /* ส่วนโค้งทวนเข็มจาก a ไป b (องศา) */
+const crcdOnArc = (c, a, b) => crcdArc(a, c) > 0 && crcdArc(a, c) < crcdArc(a, b);
+const crcdSub = (c, a, b) => crcdOnArc(c, a, b) ? 360 - crcdArc(a, b) : crcdArc(a, b); /* ส่วนโค้ง AB ที่ไม่มีจุด C */
+const crcdFar = (d, ...o) => o.every(x => Math.min(crcdArc(x, d), crcdArc(d, x)) >= 8);
+const crcdG = (R = 118, cx = 165, cy = 155) => ({ R, cx, cy, P: d => [cx + R * Math.cos(crcD(d)), cy - R * Math.sin(crcD(d))], U: p => [(p[0] - cx) / R, -(p[1] - cy) / R], S: u => [cx + R * u[0], cy - R * u[1]],
+  deg: p => crcdN(Math.round(Math.atan2(-(p[1] - cy), p[0] - cx) * 90 / Math.PI) * 2), fig: o => pcsdIn(crcFig({ W: 470, H: 310, R, cx, cy, O: true, ...o })) });
+const crcdCd = rows => pcsdCard(334, 26, 128, 258, '#F7F4FF') + rows.map(([t, col = H6C.ink], i) => t ? pcsdT(398, 66 + i * 50, t, col, 'crcd-c') : '').join('');
+const crcdH = (G, d, c) => { const p = G.P(d); return pgdHandle(p[0], p[1], c); };
+const crcdHu = (G, u, c) => { const p = G.S(u); return pgdHandle(p[0], p[1], c); };
+const crcdAng = (A, V, B) => { const a = Math.atan2(A[1] - V[1], A[0] - V[0]), b = Math.atan2(B[1] - V[1], B[0] - V[0]); let d = Math.abs(a - b) * 180 / Math.PI; return d > 180 ? 360 - d : d; };
+const crcdM1 = x => (Math.round(x * 10) / 10).toLocaleString('en-US');
+const crcdTrav = (a, b) => Math.min(crcdArc(a, b), crcdArc(b, a));
+/* ห่อ pcsdLab: hs = จุดจับ · move(h, p, st) คืนค่าสถานะใหม่ (null = ไม่ขยับ) */
+const crcdLab = o => pcsdLab({ cap: o.cap, wide: o.wide, st0: { h: null, t: 0, ...o.st0 }, rows: o.rows, acts: o.acts, missions: o.missions, info: o.info,
+  drag: o.hs ? (p, st) => { const g = pgdGrab(st, p, o.hs(st)), n = o.move(g.h, p, st); return n ? { ...g, ...n } : g; } : undefined, svg: st => pcsdSv(470, 310, `<defs><clipPath id="crcdClip"><rect width="470" height="310"/></clipPath></defs><g clip-path="url(#crcdClip)">${o.svg(st)}</g>`) });
+
+/* ---------- ① ลากจุดบนวงกลม ---------- */
+function crcdRadLab() { const G = crcdG();
+  return crcdLab({ cap: '<b>ลากจุด A (ส้ม)</b> และ<b>จุด B (ฟ้า)</b> ไปบนวงกลมรัศมี 5 ซม. สังเกตความยาว OA OB และ AB', st0: { a: 40, b: 160, trav: 0, dias: [] },
+    hs: st => ({ a: G.P(st.a), b: G.P(st.b) }),
+    move: (h, p, st) => { let d = G.deg(p); const o = h === 'a' ? st.b : st.a; if (Math.abs(crcdArc(o, d) - 180) <= 6) d = crcdN(o + 180); if (!crcdFar(d, o)) return null;
+      const n = h === 'a' ? { a: d, trav: st.trav + crcdTrav(st.a, d) } : { b: d }, A = n.a ?? st.a, B = n.b ?? st.b;
+      if (crcdArc(A, B) === 180) { const k = crcdN(A) % 180; if (!st.dias.some(x => Math.abs(x - k) < 20 || Math.abs(x - k) > 160)) n.dias = [...st.dias, k]; } return n; },
+    svg: st => { const dia = crcdArc(st.a, st.b) === 180, ab = 10 * Math.sin(crcD(crcdTrav(st.a, st.b) / 2));
+      return G.fig({ pts: { A: st.a, B: st.b }, segs: [['A', 'B', dia ? CRC.d : CRC.ch, dia ? 4.6 : 3, dia ? '' : '8 6'], ['O', 'A', CRC.r, 4], ['O', 'B', '#2F7BC0', 3]], texts: [['O-A', 'r', CRC.r, 0, -10]] })
+        + crcdH(G, st.a) + crcdH(G, st.b, '#2F7BC0') + crcdCd([['OA = 5 ซม.', CRC.r], ['OB = 5 ซม.', '#2F7BC0'], [`AB ≈ ${crcdM1(ab)} ซม.`, dia ? CRC.d : CRC.ch], [dia ? 'AB = 2r' : '', CRC.d]]); },
+    info: st => crcdArc(st.a, st.b) === 180 ? 'AB ผ่านจุดศูนย์กลาง O: <b>AB เป็นเส้นผ่านศูนย์กลาง</b> ยาว 5 + 5 = 10 ซม. = 2r' : 'ลาก A ไปที่ใดก็ได้ OA ยาว <b>5 ซม.</b> เท่าเดิม เพราะเป็นรัศมี — ลองลาก B ให้ AB ผ่านจุด O',
+    missions: [['ลาก A ไปรอบ ๆ วงกลม', st => st.trav >= 180], ['ลาก B ให้ AB ผ่านจุด O', st => st.dias.length >= 1], ['ทำเส้นผ่านศูนย์กลางในแนวอื่นอีกเส้น', st => st.dias.length >= 2]] }); }
+
+/* ---------- ②⑬ ลากปลายคอร์ด ---------- */
+function crcdChordLab() { const G = crcdG();
+  const info = st => { const th = crcdTrav(st.a, st.b); return { len: 10 * Math.sin(crcD(th / 2)), d: 5 * Math.cos(crcD(th / 2)), dia: th === 180 }; };
+  return crcdLab({ cap: 'วงกลมรัศมี 5 ซม. — <b>ลากปลายคอร์ด A และ B</b> ดูความยาวคอร์ดและระยะจาก O ถึงคอร์ด', st0: { a: 230, b: 320, sh: 0, dia: 0, mid: 0 },
+    hs: st => ({ a: G.P(st.a), b: G.P(st.b) }),
+    move: (h, p, st) => { let d = G.deg(p); const o = h === 'a' ? st.b : st.a; if (Math.abs(crcdArc(o, d) - 180) <= 6) d = crcdN(o + 180); if (!crcdFar(d, o)) return null;
+      const n = h === 'a' ? { a: d } : { b: d }, I = info({ ...st, ...n }); if (I.len < 4) n.sh = 1; if (I.dia) n.dia = 1; if (I.len >= 7.6 && I.len <= 8.4) n.mid = 1; return n; },
+    svg: st => { const I = info(st), A = crcU(st.a), B = crcU(st.b), M = { x: (A[0] + B[0]) / 2, y: (A[1] + B[1]) / 2 };
+      return G.fig({ pts: { A: st.a, B: st.b, M }, hide: ['M'], segs: [['A', 'B', I.dia ? CRC.d : CRC.ch, 4], ...(I.dia ? [] : [['O', 'M', CRC.fade, 2.4, '6 5']])], rights: I.dia ? [] : [['O', 'M', 'B']] })
+        + crcdH(G, st.a) + crcdH(G, st.b, '#2F7BC0') + crcdCd([[`AB ≈ ${crcdM1(I.len)} ซม.`, I.dia ? CRC.d : CRC.ch], ['ห่างจาก O', CRC.fade], [`≈ ${crcdM1(I.d)} ซม.`, CRC.fade], [I.dia ? 'ยาวที่สุด!' : '', CRC.d]]); },
+    info: st => { const I = info(st); return I.dia ? 'คอร์ดผ่านจุดศูนย์กลาง: <b>เส้นผ่านศูนย์กลาง</b> เป็นคอร์ดที่ยาวที่สุด (10 ซม. = 2r)' : `คอร์ด AB ยาวประมาณ ${crcdM1(I.len)} ซม. — ปลายทั้งสองอยู่บนวงกลม จึงเป็น<b>คอร์ด</b>`; },
+    missions: [['ทำคอร์ดให้สั้นกว่า 4 ซม.', st => st.sh], ['ทำคอร์ดยาวประมาณ 8 ซม.', st => st.mid], ['ทำคอร์ดที่ยาวที่สุด', st => st.dia]] }); }
+
+/* ---------- ③ จำแนกเส้น ---------- */
+const CRCD_SORT = [['O', 'C', 'รัศมี'], ['C', 'D', 'คอร์ด'], ['A', 'B', 'เส้นผ่านศูนย์กลาง'], ['B', 'C', 'คอร์ด'], ['O', 'D', 'รัศมี'], ['C', 'E', 'คอร์ด'], ['O', 'B', 'รัศมี']];
+function crcdSortLab() { const G = crcdG(), base = [['A', 'B'], ['O', 'C'], ['C', 'D'], ['B', 'C'], ['O', 'D'], ['C', 'E']];
+  const pick = k => (st, rd) => { const it = CRCD_SORT[st.i]; if (!it) return false; if (it[2] !== k) { st.msg = `ยังไม่ใช่ — ${it[0]}${it[1]} ${it[0] === 'O' ? 'มีปลายข้างหนึ่งอยู่ที่จุดศูนย์กลาง' : it[2] === 'เส้นผ่านศูนย์กลาง' ? 'ผ่านจุดศูนย์กลาง O' : 'ปลายทั้งสองอยู่บนวงกลม แต่ไม่ผ่าน O'}`; return false; } st.msg = `${it[0]}${it[1]} เป็น<b>${k}</b> ✓`; st.i++; };
+  return crcdLab({ cap: 'ส่วนของเส้นตรงที่<b>เป็นสีเข้ม</b>คืออะไร — แตะชื่อด้านขวา (OB เป็นส่วนหนึ่งของ AB)', wide: 1, st0: { i: 0, msg: '' },
+    acts: [['รัศมี', pick('รัศมี')], ['คอร์ด', pick('คอร์ด')], ['เส้นผ่านศูนย์กลาง', pick('เส้นผ่านศูนย์กลาง')]],
+    svg: st => { const it = CRCD_SORT[st.i]; return G.fig({ pts: { A: 200, B: 20, C: 110, D: 300, E: 160 }, segs: [...base.map(([a, b]) => [a, b, '#B9B3D3', 2.6]), ...(it ? [[it[0], it[1], CRC.r, 6]] : [])] })
+      + crcdCd([[`ทำแล้ว ${Math.min(st.i, 7)}/7`, CRC.arc], ...(it ? [[`${it[0]}${it[1]} คือ?`, CRC.r]] : [['ครบแล้ว!', CRC.arc]])]); },
+    info: st => st.msg || 'รัศมี: จาก O ถึงวงกลม — คอร์ด: ปลายทั้งสองบนวงกลม — เส้นผ่านศูนย์กลาง: คอร์ดที่ผ่าน O',
+    missions: [['จำแนกได้ 3 เส้น', st => st.i >= 3], ['จำแนกได้ 5 เส้น', st => st.i >= 5], ['จำแนกครบทั้ง 7 เส้น', st => st.i >= 7]] }); }
+
+/* ---------- ④ มุมที่จุดศูนย์กลาง ---------- */
+function crcdCenLab() { const G = crcdG();
+  return crcdLab({ cap: '<b>ลากจุด A และ B</b> บนวงกลม ดูขนาดของ ∠AOB (วัดทวนเข็มจาก A ไป B) และส่วนโค้ง AB สีเขียว', st0: { a: 200, b: 300, g90: 0, g180: 0, gr: 0 },
+    hs: st => ({ a: G.P(st.a), b: G.P(st.b) }),
+    move: (h, p, st) => { const d = G.deg(p), o = h === 'a' ? st.b : st.a; if (!crcdFar(d, o)) return null; const n = h === 'a' ? { a: d } : { b: d }, th = crcdArc(n.a ?? st.a, n.b ?? st.b);
+      if (th === 90) n.g90 = 1; if (th === 180) n.g180 = 1; if (th > 180) n.gr = 1; return n; },
+    svg: st => { const th = crcdArc(st.a, st.b);
+      return G.fig({ pts: { A: st.a, B: st.b }, arcs: [['A', 'B']], segs: [['O', 'A', CRC.r, 3.4], ['O', 'B', CRC.r, 3.4]], angs: [['A', 'O', 'B', `${th}°`, CRC.ch, 30, th > 180]], rights: th === 90 ? [['A', 'O', 'B', CRC.ch]] : [] })
+        + crcdH(G, st.a) + crcdH(G, st.b, '#2F7BC0') + crcdCd([[`∠AOB = ${th}°`, CRC.ch], ['ส่วนโค้ง AB', CRC.arc], [`= ${crcFr(th, 360)} ของวง`, CRC.arc], [th > 180 ? 'มุมกลับ' : th === 180 ? 'มุมตรง' : '', CRC.ch]]); },
+    info: st => { const th = crcdArc(st.a, st.b); return th > 180 ? `มุมที่ใหญ่กว่า 180° เรียก<b>มุมกลับ</b> — มุมอีกด้านคือ 360° − ${th}° = ${360 - th}°` : `∠AOB = ${th}° รองรับด้วยส่วนโค้ง AB ที่ยาว ${crcFr(th, 360)} ของเส้นรอบวง`; },
+    missions: [['ทำ ∠AOB = 90°', st => st.g90], ['ทำ ∠AOB = 180°', st => st.g180], ['ทำมุมกลับ (มากกว่า 180°)', st => st.gr]] }); }
+
+/* ---------- ⑤ จุดยอดอยู่ที่ใด ---------- */
+function crcdVtxLab() { const G = crcdG(), A = 210, B = 330;
+  const where = u => { const r = Math.hypot(u[0], u[1]); return Math.abs(r - 1) < .001 ? 'on' : r < 1 ? 'in' : 'out'; };
+  return crcdLab({ cap: '<b>ลากจุด P</b> ไปไว้ในวงกลม บนวงกลม และนอกวงกลม — ∠APB เป็นมุมในส่วนโค้งเมื่อใด', st0: { u: [-.2, .45], on: 0, in: 0, out: 0 },
+    hs: st => ({ p: G.S(st.u) }),
+    move: (h, p, st) => { let u = G.U(p); u = [Math.max(-1.32, Math.min(1.3, u[0])), Math.max(-1.25, Math.min(1.25, u[1]))]; const r = Math.hypot(u[0], u[1]);
+      if (r < .08) return null; if (Math.abs(r - 1) < .08) { const d = G.deg(G.S(u)); if (!crcdFar(d, A, B)) return null; u = crcU(d); } const w = where(u); return { u, [w]: 1 }; },
+    svg: st => { const w = where(st.u), ang = Math.round(crcdAng(crcU(A), st.u, crcU(B)));
+      return G.fig({ pts: { A, B, P: { x: st.u[0], y: st.u[1] } }, circle: w === 'on' ? 'hl' : '', segs: [['P', 'A', w === 'on' ? CRC.ch : CRC.fade, 3], ['P', 'B', w === 'on' ? CRC.ch : CRC.fade, 3]], angs: [['A', 'P', 'B', '', w === 'on' ? CRC.ang : CRC.fade, 26]] })
+        + crcdHu(G, st.u) + crcdCd([[`∠APB ≈ ${ang}°`, CRC.ang], ['P อยู่', CRC.ink], [{ on: 'บนวงกลม', in: 'ในวงกลม', out: 'นอกวงกลม' }[w], w === 'on' ? CRC.arc : CRC.red], [w === 'on' ? 'มุมในส่วนโค้ง ✓' : 'ไม่ใช่', w === 'on' ? CRC.arc : CRC.red]]); },
+    info: st => where(st.u) === 'on' ? '<b>P อยู่บนวงกลม</b> แขน PA และ PB เป็นคอร์ด จึงเป็น<b>มุมในส่วนโค้ง</b> ที่รองรับด้วยส่วนโค้ง AB' : 'จุดยอด P ไม่อยู่บนวงกลม ∠APB <b>ไม่ใช่</b>มุมในส่วนโค้ง',
+    missions: [['วาง P บนวงกลม', st => st.on], ['ลาก P เข้าไปในวงกลม', st => st.in], ['ลาก P ออกไปนอกวงกลม', st => st.out]] }); }
+
+/* ---------- ⑥ มุมที่จุดศูนย์กลาง = 2 เท่า ---------- */
+function crcdTwiceLab() { const G = crcdG();
+  return crcdLab({ cap: '<b>ลากจุด C</b> ไปตามวงกลม แล้วลอง<b>ลาก A หรือ B</b> — เทียบ ∠AOB กับ ∠ACB ที่รองรับด้วยส่วนโค้ง AB เดียวกัน (สีเขียว)', st0: { a: 220, b: 320, c: 100, tc: 0, chg: 0, sides: [] },
+    hs: st => ({ a: G.P(st.a), b: G.P(st.b), c: G.P(st.c) }),
+    move: (h, p, st) => { const d = G.deg(p), n = { [h]: d }, S = { ...st, ...n }; if (!crcdFar(S.a, S.b, S.c) || !crcdFar(S.b, S.c)) return null;
+      if (h === 'c') n.tc = st.tc + crcdTrav(st.c, d); else n.chg = st.chg + 1; const sd = crcdOnArc(S.c, S.a, S.b) ? 1 : 0; if (!st.sides.includes(sd)) n.sides = [...st.sides, sd]; return n; },
+    svg: st => { const cin = crcdOnArc(st.c, st.a, st.b), arc = crcdSub(st.c, st.a, st.b), x = arc / 2;
+      return G.fig({ pts: { A: st.a, B: st.b, C: st.c }, arcs: [cin ? ['B', 'A'] : ['A', 'B']], segs: [['O', 'A', CRC.r, 3], ['O', 'B', CRC.r, 3], ['C', 'A', CRC.ink, 3], ['C', 'B', CRC.ink, 3]],
+        angs: [cin ? ['B', 'O', 'A', `${arc}°`, CRC.ch, 28, arc > 180] : ['A', 'O', 'B', `${arc}°`, CRC.ch, 28, arc > 180], ['A', 'C', 'B', `${x}°`, CRC.ang, 30]] })
+        + crcdH(G, st.a) + crcdH(G, st.b, '#2F7BC0') + crcdH(G, st.c, CRC.ang) + crcdCd([[`∠ACB = ${x}°`, CRC.ang], [`∠AOB = ${arc}°`, CRC.ch], [`${arc} = 2 × ${x}`, CRC.ink], [arc > 180 ? '(มุมกลับ)' : '', CRC.ch]]); },
+    info: st => { const arc = crcdSub(st.c, st.a, st.b); return `มุมที่จุดศูนย์กลาง ${arc}° = <b>2 เท่า</b>ของมุมในส่วนโค้ง ${arc / 2}° เมื่อรองรับด้วยส่วนโค้ง AB เดียวกัน`; },
+    missions: [['ลาก C ไปตามวงกลม (มุมไม่เปลี่ยน)', st => st.tc >= 76], ['ลาก A หรือ B ให้ส่วนโค้งเปลี่ยน', st => st.chg >= 4], ['ลาก C ไปอีกฝั่งของคอร์ด AB', st => st.sides.length >= 2]] }); }
+
+/* ---------- ⑦ มุมในส่วนโค้งเดียวกัน ---------- */
+function crcdSameLab() { const G = crcdG();
+  return crcdLab({ cap: '<b>ลากจุด C และ D</b> ไปบนส่วนโค้งเดียวกัน แล้วลองลาก D ไปอีกฝั่งของคอร์ด AB', st0: { a: 215, b: 325, c: 70, d: 140, tv: 0, split: 0, chg: 0 },
+    hs: st => ({ b: G.P(st.b), c: G.P(st.c), d: G.P(st.d) }),
+    move: (h, p, st) => { const v = G.deg(p), n = { [h]: v }, S = { ...st, ...n }; if (!crcdFar(S.a, S.b, S.c, S.d) || !crcdFar(S.b, S.c, S.d) || !crcdFar(S.c, S.d)) return null;
+      const same = crcdOnArc(S.c, S.a, S.b) === crcdOnArc(S.d, S.a, S.b); if (h === 'b') n.chg = st.chg + 1; else if (same) n.tv = st.tv + crcdTrav(st[h], v); if (!same) n.split = 1; return n; },
+    svg: st => { const x = crcdSub(st.c, st.a, st.b) / 2, y = crcdSub(st.d, st.a, st.b) / 2;
+      return G.fig({ pts: { A: st.a, B: st.b, C: st.c, D: st.d }, segs: [['C', 'A', CRC.ink, 3], ['C', 'B', CRC.ink, 3], ['D', 'A', '#2F7BC0', 3], ['D', 'B', '#2F7BC0', 3]], angs: [['A', 'C', 'B', `${x}°`, CRC.ang, 28], ['A', 'D', 'B', `${y}°`, '#2F7BC0', 28]] })
+        + crcdH(G, st.b, '#2F7BC0') + crcdH(G, st.c, CRC.ang) + crcdH(G, st.d, '#2F7BC0') + crcdCd([[`∠ACB = ${x}°`, CRC.ang], [`∠ADB = ${y}°`, '#2F7BC0'], [x === y ? 'เท่ากัน ✓' : 'ไม่เท่ากัน', x === y ? CRC.arc : CRC.red], [x === y ? '' : `${x} + ${y} = 180`, CRC.red]]); },
+    info: st => { const same = crcdOnArc(st.c, st.a, st.b) === crcdOnArc(st.d, st.a, st.b); return same ? 'C และ D อยู่บนส่วนโค้งเดียวกัน: <b>∠ACB = ∠ADB</b> (รองรับด้วยส่วนโค้ง AB เดียวกัน)' : 'C และ D อยู่คนละฝั่งของ AB: รองรับด้วยส่วนโค้งคนละส่วน มุมจึง<b>ไม่เท่ากัน</b> (รวมกันได้ 180°)'; },
+    missions: [['ลาก C และ D ไปที่ต่าง ๆ บนส่วนโค้งเดียวกัน', st => st.tv >= 96], ['ลาก D ไปอีกฝั่งของคอร์ด AB', st => st.split], ['ลาก B ให้ส่วนโค้ง AB เปลี่ยน', st => st.chg >= 4]] }); }
+
+/* ---------- ⑧ มุมในครึ่งวงกลม ---------- */
+function crcdSemiLab() { const G = crcdG(), A = 180;
+  return crcdLab({ cap: '<b>ลากจุด C</b> ไปตามวงกลม — AB เป็นเส้นผ่านศูนย์กลาง แล้วลอง<b>ลาก B</b> ออกจากตำแหน่งเดิม', st0: { b: 0, c: 110, tc: 0, off: 0, back: 0 },
+    hs: st => ({ b: G.P(st.b), c: G.P(st.c) }),
+    move: (h, p, st) => { let v = G.deg(p); if (h === 'b' && Math.abs(v - 0) <= 8 || h === 'b' && v >= 352) v = 0; const n = { [h]: v }, S = { ...st, ...n }; if (!crcdFar(S.b, A, S.c) || !crcdFar(S.c, A)) return null;
+      if (h === 'c' && S.b === 0) n.tc = st.tc + crcdTrav(st.c, v); if (h === 'b') { if (v !== 0) n.off = 1; else if (st.off) n.back = 1; } return n; },
+    svg: st => { const x = crcdSub(st.c, A, st.b) / 2, dia = st.b === 0;
+      return G.fig({ pts: { A, B: st.b, C: st.c }, segs: [['A', 'B', dia ? CRC.d : CRC.fade, dia ? 4 : 2.6, dia ? '' : '7 5'], ['C', 'A', CRC.ink, 3], ['C', 'B', CRC.ink, 3]], ...(x === 90 ? { rights: [['A', 'C', 'B', CRC.ang]] } : { angs: [['A', 'C', 'B', `${x}°`, CRC.ang, 26]] }) })
+        + crcdH(G, st.b, '#2F7BC0') + crcdH(G, st.c, CRC.ang) + crcdCd([[`∠ACB = ${x}°`, CRC.ang], [dia ? 'AB ผ่าน O' : 'AB ไม่ผ่าน O', dia ? CRC.d : CRC.red], [dia ? 'มุมฉาก ✓' : '', CRC.arc]]); },
+    info: st => st.b === 0 ? '∠ACB รองรับด้วยครึ่งวงกลม: มุมที่จุดศูนย์กลาง = 180° จึงได้ ∠ACB = <b>90°</b> ทุกตำแหน่งของ C' : 'AB ไม่ใช่เส้นผ่านศูนย์กลาง มุมจึง<b>ไม่เป็นมุมฉาก</b> — ลาก B กลับมาที่เดิม',
+    missions: [['ลาก C ไปหลายตำแหน่ง', st => st.tc >= 120], ['ลาก B ให้ AB ไม่ผ่าน O', st => st.off], ['ลาก B กลับให้ AB เป็นเส้นผ่านศูนย์กลาง', st => st.back]] }); }
+
+/* ---------- ⑨ รูปสี่เหลี่ยมแนบในวงกลม ---------- */
+function crcdCycLab() { const G = crcdG(), K = ['a', 'b', 'c', 'd'];
+  const ang = st => { const ab = crcdArc(st.a, st.b), bc = crcdArc(st.b, st.c), cd = crcdArc(st.c, st.d), da = crcdArc(st.d, st.a); return { A: (bc + cd) / 2, B: (cd + da) / 2, C: (da + ab) / 2, D: (ab + bc) / 2 }; };
+  return crcdLab({ cap: '<b>ลากจุดยอด A B C D</b> ไปบนวงกลม (เรียงทวนเข็ม) สังเกตผลบวกของมุมที่อยู่ตรงข้ามกัน', st0: { a: 150, b: 230, c: 330, d: 60, mv: [], a90: 0, bo: 0 },
+    hs: st => Object.fromEntries(K.map(k => [k, G.P(st[k])])),
+    move: (h, p, st) => { const n = { [h]: G.deg(p) }, S = { ...st, ...n }, arcs = [crcdArc(S.a, S.b), crcdArc(S.b, S.c), crcdArc(S.c, S.d), crcdArc(S.d, S.a)];
+      if (arcs.reduce((x, y) => x + y) !== 360 || arcs.some(x => x < 16)) return null; const g = ang(S); if (!st.mv.includes(h)) n.mv = [...st.mv, h]; if (g.A === 90) n.a90 = 1; if (g.B > 90) n.bo = 1; return n; },
+    svg: st => { const g = ang(st);
+      return G.fig({ pts: { A: st.a, B: st.b, C: st.c, D: st.d }, segs: [['A', 'B', CRC.ink, 3], ['B', 'C', CRC.ink, 3], ['C', 'D', CRC.ink, 3], ['D', 'A', CRC.ink, 3]],
+        angs: [['D', 'A', 'B', '', CRC.ang, 22], ['B', 'C', 'D', '', CRC.ang, 22], ['A', 'B', 'C', '', '#2F7BC0', 22], ['C', 'D', 'A', '', '#2F7BC0', 22]] })
+        + K.map((k, i) => crcdH(G, st[k], i % 2 ? '#2F7BC0' : CRC.ang)).join('') + crcdCd([[`∠A = ${g.A}°`, CRC.ang], [`∠C = ${g.C}°`, CRC.ang], [`รวม ${g.A + g.C}°`, '#9A5B00'], [`∠B + ∠D = ${g.B + g.D}°`, '#2F7BC0']]); },
+    info: st => { const g = ang(st); return `∠A รองรับส่วนโค้ง BCD และ ∠C รองรับส่วนโค้ง DAB สองส่วนโค้งรวมเป็นทั้งวง 360° จึงได้ ∠A + ∠C = ½ × 360° = <b>180°</b> (ตอนนี้ ${g.A}° + ${g.C}°)`; },
+    missions: [['ลากจุดยอดอย่างน้อย 3 จุด', st => st.mv.length >= 3], ['ทำให้ ∠A = 90° แล้วดู ∠C', st => st.a90], ['ทำให้ ∠B เป็นมุมป้าน แล้วดู ∠D', st => st.bo]] }); }
+
+/* ---------- ⑪ OM ⟂ AB แบ่งครึ่งคอร์ด ---------- */
+const crcdChd = (d, dir, r = 10) => { const k = d / r, h = Math.sqrt(1 - k * k), c = Math.cos(crcD(dir)), s = Math.sin(crcD(dir)), M = { x: k * c, y: k * s }; return { M, A: { x: M.x - h * s, y: M.y + h * c }, B: { x: M.x + h * s, y: M.y - h * c }, h: r * h }; };
+function crcdBisLab() { const G = crcdG();
+  return crcdLab({ cap: 'วงกลมรัศมี 10 ซม. — <b>ลากจุด M</b> (จุดที่ OM ตั้งฉากกับคอร์ด) ให้คอร์ด AB เปลี่ยนตำแหน่ง', st0: { d: 6, dir: 250, ds: [6] },
+    hs: st => ({ m: G.S([st.d / 10 * Math.cos(crcD(st.dir)), st.d / 10 * Math.sin(crcD(st.dir))]) }),
+    move: (h, p, st) => { const u = G.U(p), d = Math.min(9, Math.round(Math.hypot(u[0], u[1]) * 10)), dir = G.deg(p); return { d, dir, ds: st.ds.includes(d) ? st.ds : [...st.ds, d] }; },
+    svg: st => { const c = crcdChd(st.d, st.dir), m = G.S([c.M.x, c.M.y]);
+      return G.fig({ pts: { A: c.A, B: c.B, M: c.M }, hide: st.d ? [] : ['M'], segs: [['A', 'B', st.d ? CRC.ch : CRC.d, 4], ['O', 'A', CRC.r, 2.4], ['O', 'B', CRC.r, 2.4], ...(st.d ? [['O', 'M', CRC.ink, 2.6, '6 5']] : [])], rights: st.d ? [['O', 'M', 'B']] : [], ticks: [['A', 'M'], ['M', 'B']] })
+        + pgdHandle(m[0], m[1], CRC.ch) + crcdCd([[`OM = ${st.d} ซม.`, CRC.ink], [`AM ≈ ${crcdM1(c.h)}`, CRC.ch], [`MB ≈ ${crcdM1(c.h)}`, CRC.ch], ['OA = 10 ซม.', CRC.r]]); },
+    info: st => st.d ? `OM ⟂ AB แล้ว <b>AM = MB</b> เสมอ — AM = √(10² − ${st.d}²) ≈ ${crcdM1(crcdChd(st.d, 0).h)} ซม.` : 'M อยู่ที่ O: คอร์ดเป็นเส้นผ่านศูนย์กลาง และ O แบ่งครึ่งพอดี',
+    missions: [['ลาก M ให้คอร์ดอยู่ห่างจาก O 3 ระยะที่ต่างกัน', st => st.ds.length >= 3], ['ทำให้ OM = 8 ซม. (AM = ?)', st => st.d === 8], ['ทำให้คอร์ดผ่านจุด O', st => st.d === 0]] }); }
+
+/* ---------- ⑫⑬ คอร์ดสองเส้น ---------- */
+function crcdTwoLab(mode) { const G = crcdG(), L = d => 2 * Math.sqrt(100 - d * d), Mu = (d, dir) => G.S([d / 10 * Math.cos(crcD(dir)), d / 10 * Math.sin(crcD(dir))]);
+  const MS = mode === 'eq' ? [['ทำให้ OM = ON', st => st.eqs.length >= 1], ['ทำให้ OM = ON อีกระยะหนึ่ง', st => st.eqs.length >= 2], ['ให้ AB = CD โดยคอร์ดชี้คนละทิศ', st => st.eqDir]]
+    : [['ให้ AB อยู่ใกล้ O มากกว่า CD', st => st.na], ['ให้ CD อยู่ใกล้ O มากกว่า AB', st => st.nc], ['ให้ AB ผ่านจุด O', st => st.da]];
+  return crcdLab({ cap: `วงกลมรัศมี 10 ซม. — <b>ลากจุด M และ N</b> เพื่อย้ายคอร์ด AB และ CD ${mode === 'eq' ? 'ลองทำให้ห่างจาก O เท่ากัน' : 'เทียบว่าคอร์ดไหนอยู่ใกล้ O และยาวกว่า'}`, st0: { m: [3, 260], n: [7, 80], eqs: [], eqDir: 0, na: 0, nc: 0, da: 0 },
+    hs: st => ({ m: Mu(...st.m), n: Mu(...st.n) }),
+    move: (h, p, st) => { const u = G.U(p), d = Math.min(9, Math.round(Math.hypot(u[0], u[1]) * 10)), v = [d, G.deg(p)], n = { [h]: v }, S = { ...st, ...n };
+      if (S.m[0] === S.n[0] && !st.eqs.includes(S.m[0])) n.eqs = [...st.eqs, S.m[0]]; if (S.m[0] === S.n[0] && crcdTrav(S.m[1], S.n[1]) > 40 && crcdTrav(S.m[1], S.n[1]) < 140) n.eqDir = 1;
+      if (S.m[0] < S.n[0]) n.na = 1; if (S.n[0] < S.m[0]) n.nc = 1; if (S.m[0] === 0) n.da = 1; return n; },
+    svg: st => { const a = crcdChd(...st.m), c = crcdChd(...st.n), pm = Mu(...st.m), pn = Mu(...st.n), la = L(st.m[0]), lc = L(st.n[0]);
+      return G.fig({ pts: { A: a.A, B: a.B, C: c.A, D: c.B, M: a.M, N: c.M }, hide: [...(st.m[0] ? [] : ['M']), ...(st.n[0] ? [] : ['N'])], segs: [['A', 'B', CRC.ch, 4], ['C', 'D', '#2F7BC0', 4], ...(st.m[0] ? [['O', 'M', CRC.ch, 2.2, '6 5']] : []), ...(st.n[0] ? [['O', 'N', '#2F7BC0', 2.2, '6 5']] : [])],
+        rights: [...(st.m[0] ? [['O', 'M', 'B']] : []), ...(st.n[0] ? [['O', 'N', 'D']] : [])] })
+        + pgdHandle(pm[0], pm[1], CRC.ch) + pgdHandle(pn[0], pn[1], '#2F7BC0') + crcdCd([[`OM = ${st.m[0]}`, CRC.ch], [`AB ≈ ${crcdM1(la)}`, CRC.ch], [`ON = ${st.n[0]}`, '#2F7BC0'], [`CD ≈ ${crcdM1(lc)}`, '#2F7BC0']]); },
+    info: st => st.m[0] === st.n[0] ? `OM = ON = ${st.m[0]} ซม. จึงได้ <b>AB = CD</b> (ห่างจาก O เท่ากัน ยาวเท่ากัน)` : `${st.m[0] < st.n[0] ? 'AB' : 'CD'} อยู่ใกล้จุดศูนย์กลางมากกว่า จึง<b>ยาวกว่า</b>`,
+    missions: MS }); }
+
+/* ---------- ⑯ เส้นตรงกับวงกลม ---------- */
+function crcdLineLab() { const G = crcdG();
+  const geo = st => { const k = st.d / 5, c = Math.cos(crcD(st.dir)), s = Math.sin(crcD(st.dir)), H = { x: k * c, y: k * s }, n = st.d < 5 ? 2 : st.d === 5 ? 1 : 0, h = n === 2 ? Math.sqrt(1 - k * k) : 0; return { H, H2: { x: H.x - s, y: H.y + c }, X: { x: H.x - h * s, y: H.y + h * c }, Y: { x: H.x + h * s, y: H.y - h * c }, n }; };
+  return crcdLab({ cap: 'วงกลมรัศมี 5 ซม. — <b>ลากจุด H</b> เพื่อเลื่อนเส้นตรงสีเขียว (ตั้งฉากกับ OH เสมอ) ดูว่าเส้นตรงกับวงกลมมีจุดร่วมกันกี่จุด', st0: { d: 3, dir: 60, c0: 0, c1: 0, c2: 0 },
+    hs: st => ({ h: G.S([st.d / 5 * Math.cos(crcD(st.dir)), st.d / 5 * Math.sin(crcD(st.dir))]) }),
+    move: (h, p, st) => { const u = G.U(p), d = Math.min(6.5, Math.round(Math.hypot(u[0], u[1]) * 10) / 2), dir = G.deg(p), S = { d, dir }, hp = G.S([d / 5 * Math.cos(crcD(dir)), d / 5 * Math.sin(crcD(dir))]);
+      if (hp[0] < 12 || hp[0] > 318 || hp[1] < 12 || hp[1] > 298) return null; const n = geo(S).n; return { ...S, ['c' + n]: 1 }; },
+    svg: st => { const g = geo(st), hp = G.S([g.H.x, g.H.y]), col = [CRC.fade, CRC.arc, CRC.ch][g.n];
+      return G.fig({ pts: { H: g.H, H2: g.H2, ...(g.n === 2 ? { X: g.X, Y: g.Y } : {}) }, hide: ['H2', 'H'], lines: [['H', 'H2', col, 500, 3.4]], segs: [['O', 'H', CRC.ink, 2.2, '6 5']], ...(g.n === 1 ? { rights: [['O', 'H', 'H2', CRC.arc]] } : {}), texts: [['O-H', 'd', CRC.ink, -10, -6]] })
+        + pgdHandle(hp[0], hp[1], col) + crcdCd([['ระยะ d', CRC.ink], [`= ${st.d} ซม.`, CRC.ink], ['รัศมี 5 ซม.', CRC.r], [['ไม่ตัด', 'สัมผัส 1 จุด', 'ตัด 2 จุด'][g.n], col]]); },
+    info: st => { const n = geo(st).n; return n === 2 ? `d = ${st.d} < 5 (รัศมี): เส้นตรงตัดวงกลม 2 จุด เรียกว่า<b>เส้นตัดวงกลม</b>` : n === 1 ? 'd = 5 = รัศมี: แตะวงกลมจุดเดียว เป็น<b>เส้นสัมผัสวงกลม</b> จุดที่แตะเรียกว่า<b>จุดสัมผัส</b>' : `d = ${st.d} > 5: เส้นตรง<b>ไม่ตัด</b>วงกลม`; },
+    missions: [['ให้เส้นตรงตัดวงกลม 2 จุด', st => st.c2 && st.d < 5], ['ให้เส้นตรงสัมผัสวงกลม (1 จุด)', st => st.c1], ['ให้เส้นตรงไม่ตัดวงกลม', st => st.c0]] }); }
+
+/* ---------- ⑰ รัศมี ⟂ เส้นสัมผัส ---------- */
+function crcdTanLab() { const G = crcdG(90);
+  const geo = st => { const P = crcU(st.p), t = [-P[1], P[0]], k = st.pt / 6; return { P, T: { x: P[0] + t[0] * k, y: P[1] + t[1] * k }, F: { x: P[0] - t[0] * .2 * Math.sign(st.pt), y: P[1] - t[1] * .2 * Math.sign(st.pt) } }; };
+  return crcdLab({ cap: 'วงกลมรัศมี 6 ซม. — <b>ลากจุดสัมผัส P</b> ไปรอบวงกลม และ<b>ลากจุด T</b> ไปตามเส้นสัมผัส', st0: { p: 120, pt: 4, tp: 0, t8: 0, ts: [4] },
+    hs: st => { const g = geo(st); return { p: G.P(st.p), t: G.S([g.T.x, g.T.y]) }; },
+    move: (h, p, st) => { if (h === 'p') return { p: G.deg(p), tp: st.tp + crcdTrav(st.p, G.deg(p)) }; const P = crcU(st.p), u = G.U(p), pr = ((u[0] - P[0]) * -P[1] + (u[1] - P[1]) * P[0]) * 6; let t = Math.max(-8, Math.min(8, Math.round(pr))); if (!t) t = st.pt > 0 ? 1 : -1;
+      return { pt: t, t8: st.t8 || Math.abs(t) === 8, ts: st.ts.includes(Math.abs(t)) ? st.ts : [...st.ts, Math.abs(t)] }; },
+    svg: st => { const g = geo(st), at = Math.abs(st.pt), ot = Math.sqrt(36 + at * at), tp = G.S([g.T.x, g.T.y]);
+      return G.fig({ pts: { P: st.p, T: g.T, F: g.F }, hide: ['F'], lines: [['F', 'T', CRC.t, 160, 3.4]], segs: [['O', 'P', CRC.r, 3.6], ['O', 'T', CRC.ink, 2.4, '6 5']], rights: [['O', 'P', 'T', CRC.ink]], texts: [['O-P', '6', CRC.r, 0, -6], ['P-T', String(at), CRC.t, 0, -8]] })
+        + crcdH(G, st.p, CRC.r) + pgdHandle(tp[0], tp[1], CRC.t) + crcdCd([['∠OPT = 90°', CRC.ink], [`PT = ${at} ซม.`, CRC.t], ['OP = 6 ซม.', CRC.r], [`OT ≈ ${crcdM1(ot)}`, CRC.ink]]); },
+    info: st => { const at = Math.abs(st.pt); return `รัศมี OP <b>ตั้งฉาก</b>กับเส้นสัมผัสที่จุด P เสมอ จึงใช้พีทาโกรัสได้: OT² = 6² + ${at}² = ${36 + at * at}`; },
+    missions: [['ลาก P ไปรอบวงกลม (มุมฉากตามไปด้วย)', st => st.tp >= 120], ['ลาก T ให้ PT = 8 ซม. (OT = ?)', st => st.t8], ['ลอง PT อีก 2 ค่า', st => st.ts.length >= 3]] }); }
+
+/* ---------- ⑱ เส้นสัมผัสจากจุดภายนอก ---------- */
+function crcdExtLab() { const G = crcdG(90);
+  const geo = st => { const a = Math.acos(1 / st.k) * 180 / Math.PI; return { A: st.dir + a, B: st.dir - a, P: [st.k, st.dir], apb: Math.round(2 * Math.asin(1 / st.k) * 180 / Math.PI) }; };
+  return crcdLab({ cap: 'วงกลมรัศมี 5 ซม. — <b>ลากจุด P</b> นอกวงกลม ดูเส้นสัมผัส PA และ PB ที่ลากจาก P', st0: { k: 1.6, dir: 20, tv: 0, far: 0, near: 0 },
+    hs: st => ({ p: G.S(crcU([st.k, st.dir])) }),
+    move: (h, p, st) => { const u = G.U(p), k = Math.max(1.1, Math.min(1.66, Math.round(Math.hypot(u[0], u[1]) * 10) / 10)), dir = G.deg(p); return { k, dir, tv: st.tv + crcdTrav(st.dir, dir), far: st.far || k >= 1.6, near: st.near || k <= 1.2 }; },
+    svg: st => { const g = geo(st), pa = 5 * Math.sqrt(st.k * st.k - 1), pp = G.S(crcU([st.k, st.dir]));
+      return G.fig({ pts: { A: g.A, B: g.B, P: g.P }, segs: [['P', 'A', CRC.t, 3.4], ['P', 'B', CRC.t, 3.4], ['O', 'A', CRC.r, 2.6], ['O', 'B', CRC.r, 2.6], ['O', 'P', CRC.fade, 2, '6 5']], rights: [['O', 'A', 'P'], ['O', 'B', 'P']], ticks: [['P', 'A'], ['P', 'B']], angs: [['A', 'P', 'B', '', CRC.ang, 24], ['A', 'O', 'B', '', CRC.ch, 20, 0]] })
+        + pgdHandle(pp[0], pp[1], CRC.t) + crcdCd([[`PA ≈ ${crcdM1(pa)}`, CRC.t], [`PB ≈ ${crcdM1(pa)}`, CRC.t], [`∠APB = ${g.apb}°`, '#9A5B00'], [`∠AOB = ${180 - g.apb}°`, CRC.ch]]); },
+    info: st => `△OAP ≅ △OBP (ฉ.ด.ด.) จึงได้ <b>PA = PB</b> และ ∠APB + ∠AOB = 180° (มุมฉากสองมุมใน OAPB) — OP = ${crcdM1(5 * st.k)} ซม.`,
+    missions: [['ลาก P ไปรอบ ๆ วงกลม', st => st.tv >= 96], ['ลาก P ออกไปไกล (OP ≥ 8 ซม.)', st => st.far], ['ลาก P เข้ามาใกล้ (OP ≤ 6 ซม.)', st => st.near]] }); }
+
+/* ---------- ⑲ มุมระหว่างเส้นสัมผัสกับคอร์ด ---------- */
+function crcdTchLab() { const G = crcdG(108, 165, 150), A = 270;
+  return crcdLab({ cap: 'เส้นสีเขียวสัมผัสวงกลมที่ A — <b>ลากจุด B</b> เพื่อเปลี่ยนคอร์ด AB และ<b>ลากจุด C</b> ไปตามวงกลม', st0: { b: 20, c: 150, tc: 0, chg: 0, sides: [0] },
+    hs: st => ({ b: G.P(st.b), c: G.P(st.c) }),
+    move: (h, p, st) => { const v = G.deg(p), n = { [h]: v }, S = { ...st, ...n }; if (crcdArc(A, S.b) < 24 || crcdArc(A, S.b) > 336 || !crcdFar(S.c, A, S.b)) return null;
+      if (h === 'b') n.chg = st.chg + 1; else n.tc = st.tc + crcdTrav(st.c, v); const sd = crcdOnArc(S.c, A, S.b) ? 1 : 0; if (!st.sides.includes(sd)) n.sides = [...st.sides, sd]; return n; },
+    svg: st => { const x = crcdArc(A, st.b) / 2, cin = crcdOnArc(st.c, A, st.b), y = cin ? 180 - x : x;
+      return G.fig({ pts: { A, B: st.b, C: st.c, T: { x: 1.3, y: -1 }, S: { x: -1.3, y: -1 } }, hide: [], lines: [['S', 'T', CRC.t, 20, 3.4]], segs: [['A', 'B', CRC.ink, 3], ['C', 'A', CRC.ink, 2.6], ['C', 'B', CRC.ink, 2.6]],
+        angs: [cin ? ['B', 'A', 'S', `${180 - x}°`, CRC.ang, 30] : ['T', 'A', 'B', `${x}°`, CRC.ang, 30], ['A', 'C', 'B', `${y}°`, CRC.ang, 28]] })
+        + crcdH(G, st.b, '#2F7BC0') + crcdH(G, st.c, CRC.ang) + crcdCd([[`∠TAB = ${x}°`, CRC.t], [`∠SAB = ${180 - x}°`, CRC.fade], [`∠ACB = ${y}°`, CRC.ang], ['เท่ากัน ✓', CRC.arc]]); },
+    info: st => crcdOnArc(st.c, A, st.b) ? 'C อยู่อีกฝั่ง: ∠ACB เท่ากับมุมระหว่างคอร์ดกับเส้นสัมผัส<b>อีกข้าง</b> (∠SAB)' : 'มุมระหว่างเส้นสัมผัส TA กับคอร์ด AB <b>เท่ากับ</b>มุมในส่วนโค้งที่อยู่ตรงข้าม (∠ACB)',
+    missions: [['ลาก C ไปตามส่วนโค้ง', st => st.tc >= 60], ['ลาก B ให้มุมเปลี่ยน', st => st.chg >= 4], ['ลาก C ไปอีกฝั่งของคอร์ด AB', st => st.sides.length >= 2]] }); }
+
+/* ---------- ⑩⑮⑳ เติมเหตุผลในบทพิสูจน์ (แบบ grdProof ของ ม.2) ---------- */
+/* ป้ายเหตุผลแบบสั้นสำหรับชิปบทพิสูจน์ (ชิปน้อยแถว หน้าไม่ต้องย่อ) */
+const CRCD_RS = { given: 'กำหนดให้', com: 'ด้านร่วม', cpct: 'ส่วนที่สมนัยกัน (รูปเท่ากันทุกประการ)', alg: 'แทนค่า/จัดรูปสมการ', sss: 'ด.ด.ด.', rhs: 'ฉ.ด.ด.', line: 'มุมบนเส้นตรงที่เท่ากัน = 90°', half: 'ครึ่งหนึ่งของคอร์ดที่ยาวเท่ากัน',
+  rad: 'รัศมียาวเท่ากัน', iso: 'มุมฐานของสามเหลี่ยมหน้าจั่ว', tri: 'มุมในสามเหลี่ยมรวม 180°', vert: 'มุมตรงข้ามจุดยอด', same: 'มุมในส่วนโค้งเดียวกัน', twice: 'มุมที่จุดศูนย์กลาง = 2 เท่า', semi: 'มุมในครึ่งวงกลม = 90°',
+  bis: 'O ⟂ คอร์ด แบ่งครึ่งคอร์ด', tan: 'เส้นสัมผัส ⟂ รัศมี', ext: 'เส้นสัมผัสจากจุดภายนอกยาวเท่ากัน', tch: 'มุมระหว่างเส้นสัมผัสกับคอร์ด' };
+const crcdPF = o => crcFig({ W: 300, H: 240, pad: 34, ...o });
+const CRCD_PF = {
+  semi: { fig: () => crcdPF({ pts: { A: 180, B: 0, C: 125 }, O: true, segs: [['A', 'B', CRC.d, 3], ['C', 'A'], ['C', 'B']], rights: [['A', 'C', 'B']] }), given: 'AB เป็นเส้นผ่านศูนย์กลาง C อยู่บนวงกลม', goal: '∠CAB + ∠CBA = 90°',
+    rows: [['∠ACB = 90°', 'semi'], ['∠CAB + ∠CBA + ∠ACB = 180°', 'tri'], ['∠CAB + ∠CBA = 90°', 'alg']], rs: ['given', 'semi', 'tri', 'same', 'alg'] },
+  bow: { fig: () => crcdPF({ pts: { A: 140, B: 220, C: 320, D: 50, E: crcX(140, 320, 220, 50) }, segs: [['A', 'C'], ['B', 'D'], ['A', 'B'], ['C', 'D']] }), given: 'คอร์ด AC และ BD ตัดกันที่ E', goal: '∠ABE = ∠DCE และ ∠BAE = ∠CDE',
+    rows: [['∠ABD = ∠ACD (คือ ∠ABE = ∠DCE)', 'same'], ['∠BAC = ∠BDC (คือ ∠BAE = ∠CDE)', 'same'], ['∠AEB = ∠DEC', 'vert']], rs: ['same', 'vert', 'twice', 'semi', 'given'] },
+  iso: { fig: () => crcdPF({ pts: { A: 210, B: 330, C: 90 }, O: true, segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r], ['A', 'B'], ['C', 'A'], ['C', 'B']] }), given: 'O เป็นจุดศูนย์กลาง C อยู่บนส่วนโค้งใหญ่ AB', goal: '∠OAB = 90° − ∠ACB',
+    rows: [['OA = OB', 'rad'], ['∠OAB = ∠OBA', 'iso'], ['∠AOB = 2∠ACB', 'twice'], ['∠OAB + ∠OBA + ∠AOB = 180°', 'tri'], ['2∠OAB + 2∠ACB = 180°', 'alg'], ['∠OAB = 90° − ∠ACB', 'alg']], rs: ['rad', 'iso', 'twice', 'tri', 'alg', 'same'] },
+  bis: { fig: () => crcdPF({ pts: { A: 235, B: 305, M: { x: 0, y: -.82 } }, O: true, segs: [['A', 'B', CRC.ch, 3], ['O', 'A', CRC.r], ['O', 'B', CRC.r], ['O', 'M', CRC.ink, 2.4, '6 5']], rights: [['O', 'M', 'B']] }), given: 'OM ⟂ คอร์ด AB ที่จุด M', goal: 'AM = BM',
+    rows: [['OA = OB', 'rad'], ['∠OMA = ∠OMB = 90°', 'given'], ['OM = OM', 'com'], ['△OAM ≅ △OBM', 'rhs'], ['AM = BM', 'cpct']], rs: ['given', 'rad', 'com', 'rhs', 'sss', 'cpct'] },
+  mid: { fig: () => crcdPF({ pts: { A: 235, B: 305, M: { x: 0, y: -.82 } }, O: true, segs: [['A', 'B', CRC.ch, 3], ['O', 'A', CRC.r], ['O', 'B', CRC.r], ['O', 'M', CRC.ink, 2.4, '6 5']], ticks: [['A', 'M'], ['M', 'B']] }), given: 'M เป็นจุดกึ่งกลางของคอร์ด AB', goal: 'OM ⟂ AB',
+    rows: [['OA = OB', 'rad'], ['AM = BM', 'given'], ['OM = OM', 'com'], ['△OAM ≅ △OBM', 'sss'], ['∠OMA = ∠OMB', 'cpct'], ['∠OMA = ∠OMB = 90° จึงได้ OM ⟂ AB', 'line']], rs: ['given', 'rad', 'com', 'sss', 'rhs', 'cpct', 'line'] },
+  eq: { fig: () => crcdPF({ pts: { A: 235, B: 305, C: 35, D: 145, M: { x: 0, y: -.57 }, N: { x: 0, y: .57 } }, O: true, segs: [['A', 'B', CRC.ch, 3], ['C', 'D', CRC.ch, 3], ['O', 'A', CRC.r], ['O', 'C', CRC.r], ['O', 'M', CRC.ink, 2.2, '6 5'], ['O', 'N', CRC.ink, 2.2, '6 5']], rights: [['O', 'M', 'B'], ['O', 'N', 'D']], ticks: [['A', 'B'], ['C', 'D']] }),
+    given: 'AB = CD และ OM ⟂ AB ON ⟂ CD', goal: 'OM = ON', rows: [['AM = ½AB และ CN = ½CD', 'bis'], ['AM = CN', 'half'], ['OA = OC', 'rad'], ['∠OMA = ∠ONC = 90°', 'given'], ['△OAM ≅ △OCN', 'rhs'], ['OM = ON', 'cpct']], rs: ['given', 'bis', 'half', 'rad', 'rhs', 'cpct'] },
+  tan2: { fig: () => crcdPF({ pts: { P: [2, 0], A: 60, B: 300 }, O: true, segs: [['P', 'A', CRC.t, 3], ['P', 'B', CRC.t, 3], ['O', 'A', CRC.r], ['O', 'B', CRC.r], ['O', 'P', CRC.ink, 2, '6 5']], rights: [['O', 'A', 'P'], ['O', 'B', 'P']] }), given: 'PA และ PB สัมผัสวงกลมที่ A และ B', goal: 'PA = PB',
+    rows: [['∠OAP = ∠OBP = 90°', 'tan'], ['OA = OB', 'rad'], ['OP = OP', 'com'], ['△OAP ≅ △OBP', 'rhs'], ['PA = PB', 'cpct']], rs: ['tan', 'rad', 'com', 'rhs', 'cpct'] },
+  tanIso: { fig: () => crcdPF({ pts: { P: [2, 0], A: 60, B: 300 }, O: true, segs: [['P', 'A', CRC.t, 3], ['P', 'B', CRC.t, 3], ['A', 'B', CRC.ink, 2.6]], ticks: [['P', 'A'], ['P', 'B']] }), given: 'PA และ PB สัมผัสวงกลมที่ A และ B', goal: '∠PAB = ∠PBA',
+    rows: [['PA = PB', 'ext'], ['△PAB เป็นสามเหลี่ยมหน้าจั่ว จึงได้ ∠PAB = ∠PBA', 'iso']], rs: ['ext', 'iso', 'tan', 'tch'] },
+  tch: { fig: () => crcdPF({ pts: { A: 270, B: 30, C: 150, T: { x: 1.4, y: -1 }, D: 90 }, O: true, segs: [['A', 'B'], ['C', 'A'], ['C', 'B'], ['A', 'D', CRC.d, 2.6, '6 5'], ['D', 'B', CRC.fade, 2.2]], lines: [['A', 'T', CRC.t, 20]] }), given: 'TA สัมผัสวงกลมที่ A และ AD เป็นเส้นผ่านศูนย์กลาง', goal: '∠TAB = ∠ACB',
+    rows: [['∠TAD = 90°', 'tan'], ['∠ABD = 90°', 'semi'], ['∠TAB = 90° − ∠BAD = ∠ADB', 'tri'], ['∠ADB = ∠ACB', 'same'], ['∠TAB = ∠ACB', 'alg']], rs: ['tan', 'semi', 'tri', 'same', 'alg', 'twice'] } };
+function crcdProof(keys) {
+  const wrap = pgdWrap(), out = fNote2(), area = h('div', { class: 'cgd-pf' }), tag = h('div', { class: 'tg-mis' }, ...keys.map((_, i) => h('span', { class: 'tg-mi', html: `บทพิสูจน์ ${i + 1}` }))); let r = 0;
+  const play = () => { const P = CRCD_PF[keys[r]]; let n = 0; const tb = h('table', { class: 'cgd-tb' }), chips = h('div', { class: 'cgd-rs ia' });
+    tb.append(h('tr', null, h('th', null, 'ข้อความ'), h('th', null, 'เหตุผล'))); const cells = P.rows.map(([s]) => { const td = h('td', { class: 'cgd-why', html: '?' }); tb.append(h('tr', null, h('td', { html: s }), td)); return td; });
+    const mark = () => cells.forEach((c, i) => c.classList.toggle('cur', i === n));
+    P.rs.forEach(k => chips.append(h('button', { class: 'btn pnd-tile cgd-r', 'data-k': k, html: CRCD_RS[k], onclick: e => { e.stopPropagation(); if (n >= P.rows.length) return; const [s, kk] = P.rows[n];
+      if (k !== kk) { sfx.no(); out.innerHTML = kk === 'cpct' ? 'บรรทัดนี้มาหลังจากรู้ว่ารูปเท่ากันทุกประการแล้ว' : kk === 'alg' ? 'บรรทัดนี้ได้จากการนำบรรทัดก่อนหน้ามาแทนค่าแล้วจัดรูป' : ['rhs', 'sss'].includes(kk) ? 'ดูบรรทัดก่อนหน้า: มีมุมฉากหรือไม่ และด้านใดเท่ากันบ้าง' : `${s} — ได้มาจากโจทย์ หรือจากสมบัติข้อใดของวงกลม`; return; }
+      cells[n].innerHTML = CRCD_RS[k]; cells[n].classList.add('ok'); n++; sfx.pop(n + 2); mark(); out.innerHTML = `บรรทัดที่ ${n} ✓`;
+      if (n === P.rows.length) { tag.children[r].classList.add('ok'); sfx.ok(); out.innerHTML = `พิสูจน์ได้ว่า <b>${P.goal}</b> ✓`; if (++r < keys.length) setTimeout(play, 2000); else teachDone(wrap); } } })));
+    area.replaceChildren(h('div', { class: 'cgd-pl' }, h('div', { class: 'tg-board cgd-fig', html: P.fig() }), h('div', { class: 'cgd-gv', html: `<b>กำหนดให้</b> ${P.given}<br><b>ต้องการพิสูจน์</b> ${P.goal}` })), h('div', { class: 'cgd-pr' }, tb, chips)); mark(); out.innerHTML = 'แตะเหตุผลของบรรทัดที่มีกรอบสีเหลือง ทีละบรรทัด'; };
+  wrap.append(h('div', { class: 'cap', html: 'เติมเหตุผลให้ทุกบรรทัด (ข้อความ | เหตุผล)' }), tag, area, out); play(); return wrap; }
+
+/* ---------- กระดาน + ตัวอย่าง: รูปเดียว วาดเพิ่มทีละขั้น ---------- */
+/* crcdK(base)(more, full): full = 1 วาดวงกลมและจุดของ base · ไม่ใส่ = วาดเฉพาะส่วนที่เพิ่ม (bare) บนรูปเดิม */
+const crcdK = base => (more = {}, full) => pcsdIn(crcFig({ W: 290, H: 278, pad: 40, O: true, ...base, ...more, ...(full ? {} : { bare: 1 }) }));
+const crcdR = (y, t, col = H6C.ink) => pcsdT(368, y, t, col, 'crcd-r');
+const crcdB = (title, beats, fin) => h6dB(title, beats, fin, { W: 440, H: 278 });
+const crcdSK = base => (more = {}, full) => pcsdIn(crcFig({ W: 300, H: 230, pad: 34, O: true, ...base, ...more, ...(full ? {} : { bare: 1 }) }));
+const crcdS = (title, base, first, q, steps, fin, say) => { const F = crcdSK(base); return pgdShow(title, { W: 300, H: 230, fig: pgdAt(0, 0, F(first, 1)), q, steps: steps.map(s => ({ ...s, ink: s.ink ? F(s.ink) : undefined })), fin, say }); };
+/* จุดยอดสามเหลี่ยมล้อมรอบวงกลม จากมุมของจุดสัมผัส t1 < t2 */
+const crcdVx = (t1, t2) => [1 / Math.cos(crcD((t2 - t1) / 2)), (t1 + t2) / 2];
+
+const CRCD_TEACH = {
+  3801: L => { const K = crcdK({ pts: { A: 35, B: 215, C: 120 } });
+    return [
+      crcdB('ส่วนประกอบของวงกลม', [[K({ hide: ['A', 'B', 'C'] }, 1), 'จุด O คือ<b>จุดศูนย์กลาง</b> ทุกจุดบนวงกลมอยู่ห่างจาก O เท่ากัน'], [K({ ring: CRC.arc }) + crcdR(60, 'เส้นรอบวง', CRC.arc), 'เส้นโค้งปิดที่เป็นขอบของวงกลม เรียกว่า<b>เส้นรอบวง</b>'],
+        [K({ only: ['A'], segs: [['O', 'A', CRC.r, 4.4]], texts: [['O-A', 'r', CRC.r, 4, -10]] }) + crcdR(110, 'r = รัศมี', CRC.r), 'ส่วนของเส้นตรงจาก O ไปจุดบนวงกลม เรียกว่า<b>รัศมี</b> (r)'],
+        [K({ only: ['B'], segs: [['O', 'B', CRC.d, 4.4]], texts: [['O-B', 'r', CRC.d, -4, 22]] }) + crcdR(160, 'd = 2r', CRC.d), 'ต่อจาก A ผ่าน O ไปถึง B ได้<b>เส้นผ่านศูนย์กลาง</b> AB ยาว r + r = 2r'],
+        [K({ only: ['C'], arcs: [['A', 'C', CRC.arc, 8]] }) + crcdR(210, 'ส่วนโค้ง AC', CRC.arc), 'ส่วนหนึ่งของเส้นรอบวงระหว่าง A กับ C เรียกว่า<b>ส่วนโค้ง</b>']], 'วงกลมเดียวกัน รัศมีทุกเส้นยาวเท่ากัน และ d = 2r'),
+      (() => { const K2 = crcdK({ pts: { A: 20, B: 140, C: 80, D: 260 } }); return crcdB('ส่วนโค้งน้อย ส่วนโค้งใหญ่', [[K2({ hide: ['C', 'D'] }, 1), 'จุด A และ B แบ่งวงกลมออกเป็นส่วนโค้ง 2 ส่วน'],
+        [K2({ only: ['C'], arcs: [['A', 'B', CRC.arc, 8]] }) + crcdR(70, 'ส่วนโค้งน้อย', CRC.arc), 'ส่วนที่สั้นกว่าครึ่งวงกลมเรียกว่า<b>ส่วนโค้งน้อย</b> AB (ผ่าน C)'],
+        [K2({ only: ['D'], arcs: [['B', 'A', CRC.ch, 8]] }) + crcdR(130, 'ส่วนโค้งใหญ่', CRC.ch), 'ส่วนที่ยาวกว่าครึ่งวงกลมเรียกว่า<b>ส่วนโค้งใหญ่</b> เขียนว่า ADB ใช้ 3 ตัวอักษรเพื่อบอกว่าผ่านจุด D'],
+        [crcdR(190, 'ครึ่งวงกลม', CRC.d) + crcdR(218, 'ปลายเป็น d', CRC.d), 'ถ้า A และ B เป็นปลายของเส้นผ่านศูนย์กลาง ส่วนโค้งทั้งสองยาวเท่ากัน เรียกว่า<b>ครึ่งวงกลม</b>']], 'ส่วนโค้งน้อย < ครึ่งวงกลม < ส่วนโค้งใหญ่'); })(),
+      h6dOld('ลากจุดบนวงกลม', el => el.append(crcdRadLab())),
+      crcdS('หารัศมีจากเส้นผ่านศูนย์กลาง', { pts: { A: 200, B: 20 } }, {}, 'วงกลมมีเส้นผ่านศูนย์กลาง AB ยาว 18 ซม. รัศมียาวเท่าใด', [{ w: 'AB ผ่าน O จึงเป็นเส้นผ่านศูนย์กลาง', n: 'd = 18', ink: { segs: [['A', 'B', CRC.d, 4]], texts: [['A-B', '18', CRC.d, 0, -12]] }, tmp: 1 },
+        { w: 'OA และ OB เป็นรัศมี ยาวเท่ากัน', n: 'd = r + r', ink: { segs: [['O', 'A', CRC.r, 4.4]], texts: [['O-A', 'r', CRC.r, 0, -10]] } }, { w: 'r = 18 ÷ 2 = 9 ซม.', n: '', ans: 1 }], 'รัศมี = เส้นผ่านศูนย์กลาง ÷ 2', 'รัศมียาวเก้าเซนติเมตร'),
+      crcdS('จุดอยู่ที่ใดของวงกลม', { pts: { P: [1.35, 20], A: 20 } }, { segs: [] }, 'วงกลมรัศมี 7 ซม. จุด P อยู่ห่างจาก O 9 ซม. จุด P อยู่ที่ใด', [{ w: 'เทียบระยะ OP กับรัศมี', n: 'OP = 9 r = 7', ink: { segs: [['O', 'P', CRC.ink, 2.6, '6 5']], texts: [['O-P', '9', CRC.ink, 0, -10]] } },
+        { w: '9 > 7 จึงอยู่นอกวงกลม', n: 'ไกลกว่ารัศมี', ink: { segs: [['O', 'A', CRC.r, 4]] }, ans: 1 }], 'น้อยกว่า r: ใน — เท่ากับ r: บน — มากกว่า r: นอก', 'จุด P อยู่นอกวงกลม'),
+      pgdTry(L, 'ส่วนประกอบของวงกลม', 3)]; },
+
+  3802: L => { const K = crcdK({ pts: { A: 150, B: 40, C: 200, D: 20, E: 250, F: 320 } });
+    return [
+      crcdB('คอร์ดของวงกลม', [[K({ hide: ['A', 'B', 'C', 'D', 'E', 'F'] }, 1), 'วงกลมจุดศูนย์กลาง O'], [K({ only: ['A', 'B'], segs: [['A', 'B', CRC.ch, 4.4]] }) + crcdR(60, 'คอร์ด AB', CRC.ch), 'ส่วนของเส้นตรงที่<b>ปลายทั้งสองอยู่บนวงกลม</b> เรียกว่า<b>คอร์ด</b>'],
+        [K({ only: ['E', 'F'], segs: [['E', 'F', CRC.ch, 4.4]] }) + crcdR(100, 'คอร์ด EF', CRC.ch), 'วงกลมมีคอร์ดได้มากมาย ยาวไม่เท่ากัน'],
+        [K({ only: ['C', 'D'], segs: [['C', 'D', CRC.d, 4.8]] }) + crcdR(150, 'คอร์ด CD', CRC.d) + crcdR(176, 'ผ่าน O', CRC.d), 'คอร์ดที่<b>ผ่านจุดศูนย์กลาง</b> คือ<b>เส้นผ่านศูนย์กลาง</b>'],
+        [crcdR(226, 'ยาวที่สุด = 2r', CRC.d), 'เส้นผ่านศูนย์กลางเป็น<b>คอร์ดที่ยาวที่สุด</b> คอร์ดอื่นสั้นกว่า 2r']], 'เส้นผ่านศูนย์กลางเป็นคอร์ด แต่คอร์ดส่วนใหญ่ไม่ผ่าน O'),
+      (() => { const K2 = crcdK({ pts: { A: 50, B: 160 } }); return crcdB('รัศมีไม่ใช่คอร์ด', [[K2({ hide: ['B'] }, 1), 'ดูจุด A บนวงกลม'], [K2({ segs: [['O', 'A', CRC.r, 4.4]] }) + crcdR(70, 'OA', CRC.r), 'OA มีปลายข้างหนึ่งอยู่ที่ O ซึ่ง<b>ไม่อยู่บนวงกลม</b>'],
+        [crcdR(110, 'ไม่ใช่คอร์ด', CRC.red), 'รัศมีจึง<b>ไม่ใช่คอร์ด</b>'], [K2({ only: ['B'], segs: [['A', 'B', CRC.ch, 4.4]] }) + crcdR(170, 'AB เป็นคอร์ด', CRC.ch), 'ส่วน AB มีปลายทั้งสองบนวงกลม จึงเป็นคอร์ด']], 'ตรวจปลายทั้งสองข้างก่อนเรียกว่าคอร์ด'); })(),
+      h6dOld('ลากปลายคอร์ด', el => el.append(crcdChordLab())),
+      crcdS('คอร์ดยาวได้มากที่สุดเท่าใด', { pts: { A: 200, B: 20, C: 130, D: 40 } }, { hide: ['A', 'B'], segs: [['C', 'D', CRC.ch, 3]] }, 'วงกลมรัศมี 8 ซม. คอร์ดยาวได้มากที่สุดกี่เซนติเมตร', [{ w: 'คอร์ดที่ยาวที่สุดต้องผ่าน O', n: 'คือเส้นผ่านศูนย์กลาง', ink: { only: ['A', 'B'], segs: [['A', 'B', CRC.d, 4.4]] } },
+        { w: '2 × 8 = 16 ซม.', n: 'd = 2r', ans: 1 }], 'คอร์ดใด ๆ ยาวไม่เกินเส้นผ่านศูนย์กลาง', 'สิบหกเซนติเมตร'),
+      pgdTry(L, 'คอร์ดและเส้นผ่านศูนย์กลาง', 3)]; },
+
+  3803: L => { const K = crcdK({ pts: { A: 200, B: 20, C: 110, D: 300, E: 160 } }), all = [['A', 'B'], ['O', 'C'], ['C', 'D'], ['B', 'C'], ['O', 'D'], ['C', 'E']];
+    return [
+      crcdB('แยกส่วนจากรูปที่มีหลายเส้น', [[K({ segs: all.map(([a, b]) => [a, b, '#8E86B0', 2.4]) }, 1), 'รูปนี้มีเส้นหลายเส้น ต้องดูปลายของแต่ละเส้น'],
+        [K({ segs: [['O', 'C', CRC.r, 4.6], ['O', 'D', CRC.r, 4.6]] }) + crcdR(60, 'รัศมี', CRC.r) + crcdR(86, 'OC OD', CRC.r), 'ปลายข้างหนึ่งที่ O อีกข้างบนวงกลม: <b>รัศมี</b>'],
+        [K({ segs: [['C', 'D', CRC.ch, 4.6], ['B', 'C', CRC.ch, 4.6], ['C', 'E', CRC.ch, 4.6]] }) + crcdR(136, 'คอร์ด', CRC.ch) + crcdR(162, 'CD BC CE', CRC.ch), 'ปลายทั้งสองบนวงกลม ไม่ผ่าน O: <b>คอร์ด</b>'],
+        [K({ segs: [['A', 'B', CRC.d, 5]] }) + crcdR(212, 'เส้นผ่าน', CRC.d) + crcdR(238, 'ศูนย์กลาง AB', CRC.d), 'คอร์ดที่ผ่าน O: <b>เส้นผ่านศูนย์กลาง</b> (OA และ OB ก็เป็นรัศมีด้วย)']], 'ดูปลายสองข้าง แล้วดูว่าผ่าน O หรือไม่'),
+      h6dOld('จำแนกเส้นในรูป', el => el.append(crcdSortLab())),
+      crcdS('นับคอร์ดในรูป', { pts: { A: 200, B: 20, C: 110, D: 300, E: 160 } }, { segs: all.map(([a, b]) => [a, b, '#8E86B0', 2.4]) }, 'จากรูป มีคอร์ดทั้งหมดกี่เส้น (นับเส้นผ่านศูนย์กลางด้วย)',
+        [{ w: 'ไม่นับ OC และ OD เพราะเป็นรัศมี', n: '', ink: { segs: [['O', 'C', CRC.red, 4, '4 4'], ['O', 'D', CRC.red, 4, '4 4']] }, tmp: 1 }, { w: 'คอร์ด: AB BC CD CE', n: 'ปลายทั้งสองบนวงกลม', ink: { segs: [['A', 'B', CRC.ch, 4.4], ['B', 'C', CRC.ch, 4.4], ['C', 'D', CRC.ch, 4.4], ['C', 'E', CRC.ch, 4.4]] } }, { w: 'มีคอร์ด 4 เส้น', n: '', ans: 1 }], 'เส้นผ่านศูนย์กลางนับเป็นคอร์ดด้วย', 'สี่เส้น'),
+      pgdTry(L, 'จำแนกส่วนของวงกลม', 5)]; },
+
+  3804: L => { const K = crcdK({ pts: { A: 205, B: 320 } });
+    return [
+      crcdB('มุมที่จุดศูนย์กลาง', [[K({}, 1), 'จุด A และ B อยู่บนวงกลม'], [K({ segs: [['O', 'A', CRC.r, 3.6], ['O', 'B', CRC.r, 3.6]] }), 'ลากรัศมี OA และ OB'],
+        [K({ angs: [['A', 'O', 'B', '', CRC.ch, 30]] }) + crcdR(60, '∠AOB', CRC.ch), 'มุมที่มี<b>จุดยอดอยู่ที่จุดศูนย์กลาง</b> เรียกว่า<b>มุมที่จุดศูนย์กลาง</b>'],
+        [K({ arcs: [['A', 'B', CRC.arc, 8]] }) + crcdR(110, 'รองรับด้วย', CRC.arc) + crcdR(136, 'ส่วนโค้ง AB', CRC.arc), '∠AOB <b>รองรับด้วยส่วนโค้ง AB</b> ที่อยู่ระหว่างแขนของมุม'],
+        [K({ angs: [['A', 'O', 'B', '', '#2F7BC0', 18, 1]] }) + crcdR(190, 'มุมกลับ', '#2F7BC0') + crcdR(216, '= 360° − ∠AOB', '#2F7BC0'), 'มุมอีกด้านหนึ่งรอบจุด O คือ<b>มุมกลับ</b> รวมกันได้ 360°']], 'มุมรอบจุดศูนย์กลางรวมกันเป็น 360°'),
+      crcdB('มุมที่จุดศูนย์กลางกับสามเหลี่ยมหน้าจั่ว', [[K({ segs: [['O', 'A', CRC.r, 3.4], ['O', 'B', CRC.r, 3.4]] }, 1), 'สามเหลี่ยม OAB'], [K({ segs: [['A', 'B', CRC.ch, 3.4]] }), 'ลากคอร์ด AB'],
+        [K({ ticks: [['O', 'A', 1, CRC.r], ['O', 'B', 1, CRC.r]] }) + crcdR(70, 'OA = OB', CRC.r), 'OA = OB เพราะเป็น<b>รัศมี</b> สามเหลี่ยม OAB จึงเป็น<b>หน้าจั่ว</b>'],
+        [K({ angs: [['O', 'A', 'B', '', CRC.ang, 26], ['A', 'B', 'O', '', CRC.ang, 26]] }) + crcdR(130, 'มุมฐานเท่ากัน', '#9A5B00'), '∠OAB = ∠OBA (มุมที่ฐานของสามเหลี่ยมหน้าจั่ว)'],
+        [crcdR(190, '∠OAB =', '#9A5B00') + crcdR(216, '(180° − ∠AOB) ÷ 2', '#9A5B00'), 'ถ้ารู้มุมที่จุดศูนย์กลาง ก็หามุมฐานได้']], 'รัศมีสองเส้นทำให้เกิดสามเหลี่ยมหน้าจั่ว'),
+      h6dOld('ลากจุดดูมุมที่จุดศูนย์กลาง', el => el.append(crcdCenLab())),
+      crcdS('หามุมฐานจากมุมที่จุดศูนย์กลาง', { pts: { A: 200, B: 310 } }, { segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r], ['A', 'B']], angs: [['A', 'O', 'B', '110°', CRC.ch, 26]] }, 'O เป็นจุดศูนย์กลาง ∠AOB = 110° ∠OAB เท่ากับกี่องศา',
+        [{ w: 'OA = OB (รัศมี)', n: 'สามเหลี่ยมหน้าจั่ว', ink: { ticks: [['O', 'A', 1, CRC.r], ['O', 'B', 1, CRC.r]] } }, { w: '∠OAB = ∠OBA', n: 'มุมฐานเท่ากัน', ink: { angs: [['O', 'A', 'B', 'x', CRC.ang, 24], ['A', 'B', 'O', 'x', CRC.ang, 24]] } },
+          { w: '2x = 180° − 110° = 70°', n: '', ans: 0 }, { w: 'x = 35°', n: '', ans: 1 }], 'มุมฐาน = (180° − มุมที่จุดศูนย์กลาง) ÷ 2', 'สามสิบห้าองศา'),
+      crcdS('ความยาวส่วนโค้งจากมุม', { pts: { A: 0, B: 90 } }, { segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r]] }, 'วงกลมเส้นรอบวงยาว 48 ซม. ∠AOB = 90° ส่วนโค้งน้อย AB ยาวเท่าใด',
+        [{ w: '∠AOB = 90°', n: 'มุมฉาก', ink: { rights: [['A', 'O', 'B', CRC.ch]], arcs: [['A', 'B', CRC.arc, 8]] } }, { w: '90/360 = 1/4 ของวง', n: 'ทั้งวง 360°' }, { w: '48 × 1/4 = 12 ซม.', n: '', ans: 1 }], 'ส่วนโค้งยาวตามสัดส่วนของมุมที่จุดศูนย์กลาง', 'สิบสองเซนติเมตร'),
+      pgdTry(L, 'มุมที่จุดศูนย์กลาง', 4)]; },
+
+  3805: L => { const K = crcdK({ pts: { A: 210, B: 330, C: 95 } });
+    return [
+      crcdB('มุมในส่วนโค้งของวงกลม', [[K({}, 1), 'จุด A B C อยู่บนวงกลม'], [K({ segs: [['C', 'A', CRC.ink, 3.4], ['C', 'B', CRC.ink, 3.4]] }), 'ลากคอร์ด CA และ CB'],
+        [K({ angs: [['A', 'C', 'B', '', CRC.ang, 30]] }) + crcdR(60, '∠ACB', '#9A5B00'), 'มุมที่<b>จุดยอดอยู่บนวงกลม</b> และแขนเป็นคอร์ด เรียกว่า<b>มุมในส่วนโค้ง</b>'],
+        [K({ arcs: [['A', 'B', CRC.arc, 8]] }) + crcdR(110, 'รองรับด้วย', CRC.arc) + crcdR(136, 'ส่วนโค้ง AB', CRC.arc), 'ส่วนโค้ง AB ที่<b>ไม่มีจุด C</b> อยู่ระหว่างแขนของมุม เรียกว่าส่วนโค้งที่รองรับ ∠ACB'],
+        [K({ segs: [['O', 'A', CRC.fade, 2.4, '6 5'], ['O', 'B', CRC.fade, 2.4, '6 5']] }) + crcdR(190, '∠AOB', CRC.fade) + crcdR(216, 'จุดยอดที่ O', CRC.fade), 'ต่างจาก∠AOB ซึ่งจุดยอดอยู่ที่จุดศูนย์กลาง']], 'มุมในส่วนโค้ง: จุดยอดบนวงกลม แขนเป็นคอร์ด'),
+      h6dOld('จุดยอดอยู่ที่ใด', el => el.append(crcdVtxLab())),
+      crcdS('รัศมีช่วยหามุมในส่วนโค้ง', { pts: { A: 205, B: 335, C: 90 } }, { segs: [['C', 'A'], ['C', 'B'], ['O', 'C', CRC.r], ['O', 'A', CRC.r], ['O', 'B', CRC.r]], angs: [['C', 'A', 'O', '25°', CRC.ang, 30], ['O', 'B', 'C', '30°', CRC.ang, 30]] }, 'O เป็นจุดศูนย์กลาง ∠OAC = 25° ∠OBC = 30° ∠ACB เท่ากับกี่องศา',
+        [{ w: 'OA = OC จึงได้ ∠OCA = 25°', n: 'หน้าจั่ว OAC', ink: { angs: [['A', 'C', 'O', '', CRC.ang, 24]] } }, { w: 'OB = OC จึงได้ ∠OCB = 30°', n: 'หน้าจั่ว OBC', ink: { angs: [['O', 'C', 'B', '', '#2F7BC0', 30]] } }, { w: '∠ACB = 25° + 30° = 55°', n: '', ans: 1 }], 'มุมในส่วนโค้งแบ่งเป็นมุมฐานของสามเหลี่ยมหน้าจั่วสองรูป', 'ห้าสิบห้าองศา'),
+      pgdTry(L, 'มุมในส่วนโค้ง', 3)]; },
+
+  3806: L => { const K = crcdK({ pts: { A: 222, B: 318, C: 90, E: 270 } });
+    return [
+      crcdB('ทำไมมุมที่จุดศูนย์กลางเป็น 2 เท่า', [[K({ hide: ['E'], segs: [['C', 'A', CRC.ink, 3], ['C', 'B', CRC.ink, 3]], angs: [['A', 'C', 'B', '', CRC.ang, 30]] }, 1), '∠ACB เป็นมุมในส่วนโค้ง รองรับด้วยส่วนโค้ง AB'],
+        [K({ segs: [['O', 'A', CRC.r, 3], ['O', 'B', CRC.r, 3]], angs: [['A', 'O', 'B', '', CRC.ch, 22]] }), '∠AOB เป็นมุมที่จุดศูนย์กลาง รองรับด้วยส่วนโค้ง AB เดียวกัน'],
+        [K({ only: ['E'], segs: [['C', 'E', CRC.fade, 2.4, '6 5']] }), 'ลากเส้นผ่านศูนย์กลาง CE ผ่าน O'],
+        [K({ ticks: [['O', 'A', 1, CRC.r], ['O', 'C', 1, CRC.r]], angs: [['O', 'C', 'A', 'x', CRC.ang, 44], ['C', 'A', 'O', 'x', CRC.ang, 26]] }) + crcdR(60, 'OA = OC', CRC.r), 'OA = OC (รัศมี) มุมฐานเท่ากัน ให้เป็น x'],
+        [K({ angs: [['A', 'O', 'E', '2x', '#2F7BC0', 36]] }) + crcdR(110, '∠AOE = 2x', '#2F7BC0'), 'มุมภายนอก ∠AOE = x + x = 2x'],
+        [K({ angs: [['B', 'C', 'O', 'y', CRC.ang, 44], ['O', 'B', 'C', 'y', CRC.ang, 26], ['E', 'O', 'B', '2y', '#2F7BC0', 36]] }) + crcdR(160, '∠EOB = 2y', '#2F7BC0'), 'อีกฝั่งทำเหมือนกัน ได้ ∠EOB = 2y'],
+        [crcdR(214, '∠AOB = 2(x + y)', CRC.ch) + crcdR(240, '= 2∠ACB', CRC.ch), 'รวมกัน ∠AOB = 2x + 2y = 2(x + y) = <b>2∠ACB</b>']], 'มุมที่จุดศูนย์กลาง = 2 × มุมในส่วนโค้ง (รองรับด้วยส่วนโค้งเดียวกัน)'),
+      (() => { const K2 = crcdK({ pts: { A: 220, B: 320, C: 270 } }); return crcdB('เมื่อจุด C อยู่บนส่วนโค้งน้อย', [[K2({ segs: [['C', 'A', CRC.ink, 3], ['C', 'B', CRC.ink, 3]], angs: [['B', 'C', 'A', '', CRC.ang, 26]] }, 1), 'C อยู่บนส่วนโค้งน้อย ∠ACB เป็นมุมป้าน'],
+        [K2({ arcs: [['B', 'A', CRC.arc, 8]] }), '∠ACB รองรับด้วย<b>ส่วนโค้งใหญ่</b> AB (ฝั่งที่ไม่มี C)'],
+        [K2({ segs: [['O', 'A', CRC.r, 3], ['O', 'B', CRC.r, 3]], angs: [['B', 'O', 'A', '', CRC.ch, 24, 1]] }) + crcdR(80, 'ใช้มุมกลับ AOB', CRC.ch), 'มุมที่จุดศูนย์กลางที่รองรับด้วยส่วนโค้งเดียวกันคือ<b>มุมกลับ</b> AOB'],
+        [crcdR(150, '∠ACB =', '#9A5B00') + crcdR(176, '½ × มุมกลับ AOB', '#9A5B00'), 'จึงได้ ∠ACB = ½ × มุมกลับ AOB']], 'ดูให้ดีว่ามุมรองรับด้วยส่วนโค้งใด'); })(),
+      h6dOld('ลาก C ตามวงกลม', el => el.append(crcdTwiceLab())),
+      crcdS('หามุมที่จุดศูนย์กลาง', { pts: { A: 214, B: 290, C: 72 } }, { segs: [['C', 'A'], ['C', 'B']], angs: [['A', 'C', 'B', '38°', CRC.ang, 30]] }, '∠ACB = 38° ∠AOB ที่รองรับด้วยส่วนโค้ง AB เดียวกันเท่ากับกี่องศา',
+        [{ w: 'ทั้งสองมุมรองรับด้วยส่วนโค้ง AB', n: '', ink: { arcs: [['A', 'B', CRC.arc, 8]] } }, { w: '∠AOB = 2∠ACB', n: 'มุมที่จุดศูนย์กลาง', ink: { segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r]], angs: [['A', 'O', 'B', '?', CRC.ch, 22]] } }, { w: '= 2 × 38° = 76°', n: '', ans: 1 }], 'คูณ 2 เมื่อไปหามุมที่จุดศูนย์กลาง', 'เจ็ดสิบหกองศา'),
+      crcdS('มุมในส่วนโค้งบนส่วนโค้งน้อย', { pts: { A: 205, B: 335, C: 270 } }, { segs: [['C', 'A'], ['C', 'B'], ['O', 'A', CRC.r], ['O', 'B', CRC.r]], angs: [['A', 'O', 'B', '130°', CRC.ch, 24]] }, '∠AOB = 130° C อยู่บนส่วนโค้งน้อย AB ∠ACB เท่ากับกี่องศา',
+        [{ w: '∠ACB รองรับด้วยส่วนโค้งใหญ่', n: '', ink: { arcs: [['B', 'A', CRC.arc, 8]] } }, { w: 'มุมกลับ AOB = 360° − 130° = 230°', n: '', ink: { angs: [['B', 'O', 'A', '230°', '#2F7BC0', 34, 1]] } }, { w: '∠ACB = 230° ÷ 2 = 115°', n: '', ans: 1 }], 'C อยู่บนส่วนโค้งน้อย ใช้มุมกลับ', 'หนึ่งร้อยสิบห้าองศา'),
+      pgdTry(L, 'สองเท่าของมุม', 5)]; },
+
+  3807: L => { const K = crcdK({ pts: { A: 210, B: 330, C: 60, D: 115, E: 165, F: 270 } });
+    return [
+      crcdB('มุมในส่วนโค้งเดียวกัน', [[K({ hide: ['D', 'E', 'F'], segs: [['C', 'A', CRC.ink, 3], ['C', 'B', CRC.ink, 3]], angs: [['A', 'C', 'B', 'x', CRC.ang, 28]] }, 1), '∠ACB รองรับด้วยส่วนโค้ง AB'],
+        [K({ only: ['D'], segs: [['D', 'A', '#2F7BC0', 3], ['D', 'B', '#2F7BC0', 3]], angs: [['A', 'D', 'B', 'x', '#2F7BC0', 28]] }), '∠ADB รองรับด้วยส่วนโค้ง AB เดียวกัน'],
+        [K({ only: ['E'], segs: [['E', 'A', CRC.ch, 3], ['E', 'B', CRC.ch, 3]], angs: [['A', 'E', 'B', 'x', CRC.ch, 28]] }) + crcdR(70, 'ทุกมุม = x', '#9A5B00'), 'ทุกมุมเท่ากับครึ่งหนึ่งของ ∠AOB เดียวกัน จึง<b>เท่ากันทั้งหมด</b>'],
+        [K({ only: ['F'], segs: [['F', 'A', CRC.fade, 2.4, '6 5'], ['F', 'B', CRC.fade, 2.4, '6 5']] }) + crcdR(150, 'F อยู่อีกฝั่ง', CRC.fade) + crcdR(176, '∠AFB = 180° − x', CRC.fade), 'F อยู่อีกฝั่งของคอร์ด AB รองรับด้วยส่วนโค้งอีกส่วน จึง<b>ไม่เท่ากับ</b> x']], 'มุมในส่วนโค้งที่รองรับด้วยส่วนโค้งเดียวกันมีขนาดเท่ากัน'),
+      (() => { const K2 = crcdK({ O: false, pts: { A: 140, B: 220, C: 330, D: 40, E: crcX(140, 330, 220, 40) } }); return crcdB('คอร์ดตัดกัน: มุมคู่ที่เท่ากัน', [[K2({ segs: [['A', 'C', CRC.ink, 3], ['B', 'D', CRC.ink, 3]] }, 1), 'คอร์ด AC และ BD ตัดกันที่ E'],
+        [K2({ segs: [['A', 'B', CRC.fade, 2.4], ['C', 'D', CRC.fade, 2.4]] }), 'ลาก AB และ CD'],
+        [K2({ arcs: [['B', 'C', CRC.arc, 8]], angs: [['B', 'A', 'C', '', CRC.ang, 30], ['B', 'D', 'C', '', CRC.ang, 30]] }) + crcdR(70, '∠BAC = ∠BDC', '#9A5B00'), 'ทั้งสองรองรับด้วยส่วนโค้ง BC'],
+        [K2({ arcs: [['D', 'A', CRC.ch, 8]], angs: [['A', 'B', 'D', '', CRC.ch, 30], ['A', 'C', 'D', '', CRC.ch, 30]] }) + crcdR(130, '∠ABD = ∠ACD', CRC.ch), 'ทั้งสองรองรับด้วยส่วนโค้ง AD'],
+        [crcdR(190, '∠AEB = ∠DEC', CRC.ink), 'และ ∠AEB = ∠DEC เพราะเป็นมุมตรงข้ามจุดยอด']], 'หาส่วนโค้งที่รองรับก่อน แล้วจับคู่มุมที่เท่ากัน'); })(),
+      h6dOld('ลาก C และ D บนวงกลม', el => el.append(crcdSameLab())),
+      crcdS('คอร์ดตัดกันหามุม', { O: false, pts: { A: 130, B: 225, C: 320, D: 50, E: crcX(130, 320, 225, 50) } }, { segs: [['A', 'C'], ['B', 'D'], ['A', 'B'], ['C', 'D']], angs: [['B', 'A', 'C', '35°', CRC.ang, 24], ['A', 'B', 'D', '50°', CRC.ch, 24]] }, 'คอร์ด AC กับ BD ตัดกันที่ E ∠BAC = 35° ∠ABD = 50° หา ∠BDC และ ∠DEC',
+        [{ w: '∠BDC = ∠BAC = 35°', n: 'ส่วนโค้ง BC เดียวกัน', ink: { angs: [['B', 'D', 'C', '35°', CRC.ang, 24]] } }, { w: '∠ACD = ∠ABD = 50°', n: 'ส่วนโค้ง AD เดียวกัน', ink: { angs: [['A', 'C', 'D', '50°', CRC.ch, 24]] } }, { w: '∠DEC = 180° − 35° − 50° = 95°', n: 'สามเหลี่ยม DEC', ans: 1 }], 'มุมในส่วนโค้งเดียวกันเท่ากัน แล้วใช้ผลบวกมุมในสามเหลี่ยม', 'มุม BDC สามสิบห้าองศา มุม DEC เก้าสิบห้าองศา'),
+      pgdTry(L, 'มุมในส่วนโค้งเดียวกัน', 5)]; },
+
+  3808: L => { const K = crcdK({ pts: { A: 180, B: 0, C: 125, D: 40 } });
+    return [
+      crcdB('มุมในครึ่งวงกลม', [[K({ hide: ['C', 'D'], segs: [['A', 'B', CRC.d, 4]] }, 1), 'AB เป็นเส้นผ่านศูนย์กลาง'],
+        [K({ angs: [['B', 'O', 'A', '180°', CRC.ch, 22]] }) + crcdR(60, '∠AOB = 180°', CRC.ch), 'มุมที่จุดศูนย์กลาง ∠AOB เป็นมุมตรง 180°'],
+        [K({ only: ['C'], segs: [['C', 'A', CRC.ink, 3.2], ['C', 'B', CRC.ink, 3.2]], rights: [['A', 'C', 'B', CRC.ang]] }) + crcdR(110, '∠ACB = 90°', '#9A5B00'), '∠ACB รองรับด้วยครึ่งวงกลม จึงเท่ากับ ½ × 180° = <b>90°</b>'],
+        [K({ only: ['D'], segs: [['D', 'A', '#2F7BC0', 3], ['D', 'B', '#2F7BC0', 3]], rights: [['A', 'D', 'B', '#2F7BC0']] }) + crcdR(160, '∠ADB = 90°', '#2F7BC0'), 'ย้ายจุดไปที่ใดบนวงกลมก็ได้มุมฉากเสมอ'],
+        [crcdR(220, 'ใช้พีทาโกรัสได้', CRC.ink), 'สามเหลี่ยม ACB เป็นสามเหลี่ยมมุมฉาก มี AB เป็นด้านตรงข้ามมุมฉาก']], 'มุมในครึ่งวงกลมเป็นมุมฉาก'),
+      h6dOld('ลาก C บนครึ่งวงกลม', el => el.append(crcdSemiLab())),
+      crcdS('หาด้านด้วยมุมในครึ่งวงกลม', { pts: { A: 180, B: 0, C: 106 } }, { segs: [['A', 'B', CRC.d, 3.4], ['C', 'A'], ['C', 'B']], texts: [['A-C', '6', CRC.ink, -10, -6], ['C-B', '8', CRC.ink, 10, -6]] }, 'AB เป็นเส้นผ่านศูนย์กลาง AC = 6 ซม. BC = 8 ซม. วงกลมมีรัศมีเท่าใด',
+        [{ w: '∠ACB = 90°', n: 'มุมในครึ่งวงกลม', ink: { rights: [['A', 'C', 'B', CRC.ang]] } }, { w: 'AB² = 6² + 8² = 100', n: 'พีทาโกรัส' }, { w: 'AB = 10 ซม.', n: '', ink: { texts: [['A-B', '10', CRC.d, 70, 24]] } }, { w: 'รัศมี = 10 ÷ 2 = 5 ซม.', n: '', ans: 1 }], 'เส้นผ่านศูนย์กลางเป็นด้านตรงข้ามมุมฉาก', 'ห้าเซนติเมตร'),
+      crcdS('หามุมที่เหลือ', { pts: { A: 180, B: 0, C: 64 } }, { segs: [['A', 'B', CRC.d, 3.4], ['C', 'A'], ['C', 'B']], angs: [['B', 'A', 'C', '32°', CRC.ang, 40]] }, 'AB เป็นเส้นผ่านศูนย์กลาง ∠CAB = 32° ∠CBA เท่ากับกี่องศา',
+        [{ w: '∠ACB = 90°', n: 'มุมในครึ่งวงกลม', ink: { rights: [['A', 'C', 'B', CRC.ch]] } }, { w: '∠CBA = 180° − 90° − 32°', n: 'มุมในสามเหลี่ยม', ink: { angs: [['C', 'B', 'A', '?', '#2F7BC0', 30]] } }, { w: '= 58°', n: '', ans: 1 }], 'ในครึ่งวงกลม มุมแหลมสองมุมรวมกันเป็น 90°', 'ห้าสิบแปดองศา'),
+      pgdTry(L, 'มุมในครึ่งวงกลม', 4)]; },
+
+  3809: L => { const K = crcdK({ pts: { A: 150, B: 230, C: 330, D: 60 } });
+    return [
+      crcdB('รูปสี่เหลี่ยมแนบในวงกลม', [[K({ segs: [['A', 'B', CRC.ink, 3], ['B', 'C', CRC.ink, 3], ['C', 'D', CRC.ink, 3], ['D', 'A', CRC.ink, 3]] }, 1), 'จุดยอดทั้งสี่อยู่บนวงกลม เรียกว่า<b>รูปสี่เหลี่ยมแนบในวงกลม</b>'],
+        [K({ angs: [['D', 'A', 'B', 'x', CRC.ang, 26]], arcs: [['B', 'D', CRC.ang, 8]] }), '∠A รองรับด้วยส่วนโค้ง BCD จึงเท่ากับครึ่งหนึ่งของส่วนโค้งนั้น'],
+        [K({ angs: [['B', 'C', 'D', 'y', '#2F7BC0', 26]], arcs: [['D', 'B', '#2F7BC0', 8]] }), '∠C รองรับด้วยส่วนโค้ง DAB ที่เหลืออีกส่วน'],
+        [crcdR(60, 'สองส่วนโค้ง', CRC.ink) + crcdR(86, 'รวม = 360°', CRC.ink), 'สองส่วนโค้งรวมกันเป็นทั้งวง 360°'],
+        [crcdR(150, 'x + y = 180°', '#9A5B00'), 'จึงได้ ∠A + ∠C = ½ × 360° = <b>180°</b> และ ∠B + ∠D = 180° เช่นกัน']], 'มุมตรงข้ามของรูปสี่เหลี่ยมแนบในวงกลมรวมกันเป็น 180°'),
+      h6dOld('ลากจุดยอดของรูปสี่เหลี่ยม', el => el.append(crcdCycLab())),
+      crcdS('มุมภายนอกของรูปสี่เหลี่ยมแนบในวงกลม', { O: false, pts: { A: 150, B: 230, C: 330, D: 60, E: [1.55, 320] } }, { hide: ['E'], segs: [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A']], angs: [['D', 'A', 'B', '82°', CRC.ang, 28]] }, 'ABCD แนบในวงกลม ∠A = 82° ต่อ BC ออกไปถึง E มุมภายนอก ∠DCE เท่ากับกี่องศา',
+        [{ w: '∠BCD = 180° − 82° = 98°', n: 'มุมตรงข้ามรวม 180°', ink: { angs: [['B', 'C', 'D', '98°', '#2F7BC0', 24]] } }, { w: '∠DCE = 180° − 98°', n: 'มุมบนเส้นตรง', ink: { only: ['E'], segs: [['C', 'E', CRC.ink, 2.6, '6 5']] } }, { w: '= 82° (เท่ากับ ∠A)', n: '', ans: 1 }], 'มุมภายนอกเท่ากับมุมภายในที่อยู่ตรงข้าม', 'แปดสิบสององศา'),
+      crcdS('หลายขั้นตอน: หน้าจั่ว + ครึ่งวงกลม', { pts: { A: 180, B: 0, C: 80 } }, { segs: [['A', 'B', CRC.d, 3.4], ['C', 'A'], ['C', 'B'], ['O', 'C', CRC.r]], angs: [['O', 'C', 'A', '40°', CRC.ang, 34]] }, 'AB เป็นเส้นผ่านศูนย์กลาง O เป็นจุดศูนย์กลาง ∠OCA = 40° หา ∠CBA',
+        [{ w: 'OA = OC จึงได้ ∠OAC = 40°', n: 'หน้าจั่ว', ink: { angs: [['C', 'A', 'O', '40°', CRC.ang, 30]] } }, { w: '∠ACB = 90°', n: 'มุมในครึ่งวงกลม', ink: { rights: [['A', 'C', 'B', CRC.ch]] } }, { w: '∠CBA = 180° − 90° − 40° = 50°', n: '', ans: 1 }], 'ใช้หลายสมบัติต่อกันทีละขั้น', 'ห้าสิบองศา'),
+      pgdTry(L, 'มุมหลายขั้นตอน', 6)]; },
+
+  3810: L => [
+    h6dB('เขียนบทพิสูจน์ทีละบรรทัด', [[pcsdT(220, 40, 'กำหนดให้ → ต้องการพิสูจน์', H6C.p), 'บอกสิ่งที่รู้ และสิ่งที่ต้องแสดงให้ได้'], [pcsdT(120, 90, 'ข้อความ', H6C.ink) + pcsdT(320, 90, 'เหตุผล', H6C.b), 'ทุกบรรทัดต้องมีเหตุผลกำกับ'],
+      [pcsdT(120, 135, '∠ACB = 90°', H6C.ink) + pcsdT(320, 135, 'มุมในครึ่งวงกลม', H6C.b), 'เหตุผลมาจาก: โจทย์กำหนด สมบัติของวงกลม หรือสมบัติที่เรียนมาแล้ว'],
+      [pcsdT(120, 180, '∠ACB = ∠ADB', H6C.ink) + pcsdT(320, 180, 'ส่วนโค้งเดียวกัน', H6C.b), 'อย่าใช้ “ดูจากรูป” เป็นเหตุผล'], [pcsdT(220, 236, 'บรรทัดสุดท้าย = สิ่งที่ต้องพิสูจน์', '#C2185B'), 'จบที่ข้อสรุปที่ต้องการ']], 'ข้อความ + เหตุผล ทีละบรรทัด', { W: 440, H: 260 }),
+    h6dOld('เติมเหตุผลเรื่องมุม', el => el.append(crcdProof(['semi', 'bow', 'iso']))),
+    pgdTry(L, 'ให้เหตุผลเรื่องมุม', 6)],
+
+  3811: L => { const c = crcdChd(6, 270), K = crcdK({ pts: { A: c.A, B: c.B, M: c.M } });
+    return [
+      crcdB('เส้นตั้งฉากจากจุดศูนย์กลางถึงคอร์ด', [[K({ hide: ['M'], segs: [['A', 'B', CRC.ch, 4]] }, 1), 'คอร์ด AB'], [K({ only: ['M'], segs: [['O', 'M', CRC.ink, 2.8, '6 5']], rights: [['O', 'M', 'B']] }), 'ลาก OM ตั้งฉากกับ AB ที่ M'],
+        [K({ segs: [['O', 'A', CRC.r, 3], ['O', 'B', CRC.r, 3]], ticks: [['O', 'A', 1, CRC.r], ['O', 'B', 1, CRC.r]] }) + crcdR(60, 'OA = OB', CRC.r), 'ลากรัศมี OA OB ยาวเท่ากัน'],
+        [crcdR(110, 'OM ร่วม', CRC.ink) + crcdR(136, '△OAM ≅ △OBM', CRC.ink) + crcdR(162, '(ฉ.ด.ด.)', CRC.ink), 'มุมฉาก ด้านตรงข้ามมุมฉาก (รัศมี) และ OM ร่วม จึงเท่ากันทุกประการ'],
+        [K({ ticks: [['A', 'M', 2, CRC.ch], ['M', 'B', 2, CRC.ch]] }) + crcdR(214, 'AM = MB', CRC.ch), 'ได้ <b>AM = MB</b> เส้นตั้งฉากจึงแบ่งครึ่งคอร์ด']], 'เส้นจากจุดศูนย์กลางที่ตั้งฉากกับคอร์ดแบ่งครึ่งคอร์ด'),
+      h6dOld('ลากจุด M เลื่อนคอร์ด', el => el.append(crcdBisLab())),
+      crcdS('หาระยะจากจุดศูนย์กลางถึงคอร์ด', { pts: { A: c.A, B: c.B, M: c.M } }, { segs: [['A', 'B', CRC.ch, 3.4]], texts: [['A-B', '24', CRC.ch, -56, 26]] }, 'วงกลมรัศมี 13 ซม. คอร์ด AB ยาว 24 ซม. คอร์ดอยู่ห่างจาก O กี่เซนติเมตร',
+        [{ w: 'ลาก OM ⟂ AB แล้ว AM = 12', n: 'แบ่งครึ่งคอร์ด', ink: { segs: [['O', 'M', CRC.ink, 2.6, '6 5']], rights: [['O', 'M', 'B']], texts: [['A-M', '12', CRC.ch, 0, -12]] } },
+          { w: 'OA = 13 (รัศมี)', n: '', ink: { segs: [['O', 'A', CRC.r, 3]], texts: [['O-A', '13', CRC.r, 22, -6]] } }, { w: 'OM = √(13² − 12²) = √25 = 5 ซม.', n: 'พีทาโกรัส', ans: 1 }], 'สามเหลี่ยม OAM: รัศมี² = OM² + AM²', 'ห้าเซนติเมตร'),
+      crcdS('หาความยาวคอร์ด', { pts: { A: c.A, B: c.B, M: c.M } }, { segs: [['A', 'B', CRC.ch, 3.4], ['O', 'M', CRC.ink, 2.6, '6 5']], rights: [['O', 'M', 'B']], texts: [['O-M', '6', CRC.ink, 14, 0]] }, 'วงกลมรัศมี 10 ซม. คอร์ด AB อยู่ห่างจาก O 6 ซม. AB ยาวเท่าใด',
+        [{ w: 'OA = 10', n: 'รัศมี', ink: { segs: [['O', 'A', CRC.r, 3]], texts: [['O-A', '10', CRC.r, 22, -6]] } }, { w: 'AM = √(10² − 6²) = 8', n: 'พีทาโกรัส', ink: { texts: [['A-M', '8', CRC.ch, 0, 26]] } }, { w: 'AB = 2 × 8 = 16 ซม.', n: 'OM แบ่งครึ่ง AB', ans: 1 }], 'หาครึ่งคอร์ดก่อน แล้วคูณ 2', 'สิบหกเซนติเมตร'),
+      pgdTry(L, 'เส้นตั้งฉากแบ่งครึ่งคอร์ด', 4)]; },
+
+  3812: L => { const a = crcdChd(5, 270), b = crcdChd(5, 110), K = crcdK({ pts: { A: a.A, B: a.B, C: b.A, D: b.B, M: a.M, N: b.M } });
+    return [
+      crcdB('คอร์ดที่ยาวเท่ากัน', [[K({ hide: ['M', 'N'], segs: [['A', 'B', CRC.ch, 4], ['C', 'D', '#2F7BC0', 4]], ticks: [['A', 'B', 1, CRC.ch], ['C', 'D', 1, '#2F7BC0']] }, 1), 'คอร์ด AB = CD'],
+        [K({ only: ['M', 'N'], segs: [['O', 'M', CRC.ch, 2.6, '6 5'], ['O', 'N', '#2F7BC0', 2.6, '6 5']], rights: [['O', 'M', 'B'], ['O', 'N', 'D']] }), 'ลาก OM ⟂ AB และ ON ⟂ CD'],
+        [K({ segs: [['O', 'A', CRC.r, 3], ['O', 'C', CRC.r, 3]] }) + crcdR(60, 'OA = OC', CRC.r) + crcdR(86, 'AM = CN', CRC.ch), 'OA = OC (รัศมี) และ AM = CN (ครึ่งหนึ่งของคอร์ดที่ยาวเท่ากัน)'],
+        [crcdR(140, '△OAM ≅ △OCN', CRC.ink) + crcdR(166, 'OM = ON', CRC.ink), 'สามเหลี่ยมมุมฉากเท่ากันทุกประการ จึงได้ <b>OM = ON</b>'],
+        [crcdR(220, 'กลับกันก็จริง', H6C.p), 'บทกลับ: ถ้า OM = ON แล้ว AB = CD']], 'คอร์ดยาวเท่ากัน ⇔ อยู่ห่างจากจุดศูนย์กลางเท่ากัน'),
+      h6dOld('ลากคอร์ดสองเส้น', el => el.append(crcdTwoLab('eq'))),
+      crcdS('ใช้คอร์ดที่ยาวเท่ากัน', { pts: { A: a.A, B: a.B, C: b.A, D: b.B, M: a.M, N: b.M } }, { segs: [['A', 'B', CRC.ch, 3.4], ['C', 'D', '#2F7BC0', 3.4], ['O', 'M', CRC.ch, 2.4, '6 5'], ['O', 'N', '#2F7BC0', 2.4, '6 5']], rights: [['O', 'M', 'B'], ['O', 'N', 'D']], ticks: [['O', 'M'], ['O', 'N']] }, 'วงกลมรัศมี 17 ซม. OM = ON = 8 ซม. CD ยาวเท่าใด',
+        [{ w: 'OM = ON จึงได้ AB = CD', n: 'ห่างเท่ากัน ยาวเท่ากัน' }, { w: 'CN = √(17² − 8²) = 15', n: 'พีทาโกรัส', ink: { segs: [['O', 'C', CRC.r, 3]], texts: [['O-C', '17', CRC.r, 10, 0]] } }, { w: 'CD = 2 × 15 = 30 ซม.', n: '', ans: 1 }], 'หาครึ่งคอร์ดจากรัศมีและระยะห่าง', 'สามสิบเซนติเมตร'),
+      pgdTry(L, 'คอร์ดที่ยาวเท่ากัน', 4)]; },
+
+  3813: L => { const a = crcdChd(3, 270), b = crcdChd(7, 90), K = crcdK({ pts: { A: a.A, B: a.B, C: b.A, D: b.B, M: a.M, N: b.M } });
+    return [
+      crcdB('ใกล้จุดศูนย์กลางกว่า ยาวกว่า', [[K({ hide: ['M', 'N'], segs: [['A', 'B', CRC.ch, 4], ['C', 'D', '#2F7BC0', 4]] }, 1), 'คอร์ด AB และ CD'],
+        [K({ only: ['M', 'N'], segs: [['O', 'M', CRC.ch, 2.6, '6 5'], ['O', 'N', '#2F7BC0', 2.6, '6 5']], rights: [['O', 'M', 'B'], ['O', 'N', 'D']] }) + crcdR(60, 'OM < ON', CRC.ink), 'AB อยู่ใกล้จุดศูนย์กลางมากกว่า (OM < ON)'],
+        [K({ segs: [['O', 'B', CRC.r, 3], ['O', 'D', CRC.r, 3]] }) + crcdR(110, 'ครึ่งคอร์ด²', CRC.ink) + crcdR(136, '= r² − d²', CRC.ink), 'ครึ่งคอร์ด² = r² − d² รัศมีเท่ากันทุกเส้น'],
+        [crcdR(190, 'd น้อย → ยาว', CRC.ch), 'd ยิ่งน้อย ครึ่งคอร์ดยิ่งยาว จึงได้ <b>AB ยาวกว่า CD</b>'], [crcdR(240, 'd = 0 ยาวที่สุด', CRC.d), 'คอร์ดที่ผ่าน O (d = 0) ยาวที่สุด คือเส้นผ่านศูนย์กลาง']], 'คอร์ดที่อยู่ใกล้จุดศูนย์กลางมากกว่าจะยาวกว่า'),
+      h6dOld('เทียบคอร์ดสองเส้น', el => el.append(crcdTwoLab('near'))),
+      crcdS('เรียงความยาวคอร์ด', { pts: { A: a.A, B: a.B, C: b.A, D: b.B, M: a.M, N: b.M } }, { segs: [['A', 'B', CRC.ch, 3.4], ['C', 'D', '#2F7BC0', 3.4]] }, 'วงกลมรัศมี 25 ซม. คอร์ด AB ห่างจาก O 7 ซม. คอร์ด CD ห่าง 20 ซม. คอร์ดไหนยาวกว่า และยาวต่างกันเท่าใด',
+        [{ w: 'AB ใกล้กว่า จึงยาวกว่า', n: '7 < 20', ink: { segs: [['O', 'M', CRC.ch, 2.4, '6 5'], ['O', 'N', '#2F7BC0', 2.4, '6 5']] } }, { w: 'AB = 2√(25² − 7²) = 2 × 24 = 48', n: '' }, { w: 'CD = 2√(25² − 20²) = 2 × 15 = 30', n: '' }, { w: 'ยาวต่างกัน 48 − 30 = 18 ซม.', n: '', ans: 1 }], 'ตรวจด้วยการคำนวณ: ใกล้กว่ายาวกว่าจริง', 'AB ยาวกว่า ต่างกันสิบแปดเซนติเมตร'),
+      pgdTry(L, 'ใกล้กว่ายาวกว่า', 4)]; },
+
+  3814: L => { const c = crcdChd(5, 270);
+    return [
+      crcdB('สามเหลี่ยมมุมฉากในวงกลม', [[crcdK({ pts: { A: c.A, B: c.B, M: c.M } })({ hide: ['M'], segs: [['A', 'B', CRC.ch, 4]] }, 1), 'คอร์ด AB'],
+        [crcdK({ pts: { A: c.A, B: c.B, M: c.M } })({ only: ['M'], segs: [['O', 'M', CRC.ink, 2.6, '6 5'], ['O', 'A', CRC.r, 3.4]], rights: [['O', 'M', 'A']], texts: [['O-A', 'r', CRC.r, -16, -10], ['O-M', 'd', CRC.ink, 12, 0], ['A-M', 'c/2', CRC.ch, 0, 26]] }), 'สามเหลี่ยม OAM มีมุมฉากที่ M'],
+        [crcdR(70, 'r² = d² + (c/2)²', H6C.p), 'รัศมี r ระยะ d ครึ่งคอร์ด c/2 สัมพันธ์กันด้วยพีทาโกรัส'],
+        [crcdR(130, 'รู้ 2 อย่าง', CRC.ink) + crcdR(156, 'หาอย่างที่ 3 ได้', CRC.ink), 'รู้สองค่า หาค่าที่สามได้เสมอ'], [crcdR(210, 'อย่าลืม × 2', CRC.red), 'ถ้าโจทย์ถามความยาวคอร์ด อย่าลืมคูณ 2']], 'รัศมี ระยะห่าง ครึ่งคอร์ด เป็นสามเหลี่ยมมุมฉาก'),
+      f6dEq('สะพานโค้ง', [{ e: 'ช่วงกว้าง 24 ม. สูง 6 ม. หารัศมี r' }, { e: 'r² = (r − 6)² + 12²', w: 'ระยะจากจุดศูนย์กลางถึงคอร์ด = r − 6', n: 'ครึ่งช่วง = 12' }, { e: 'r² = r² − 12r + 36 + 144', w: 'กระจาย (r − 6)²', n: '' }, { e: '12r = 180', w: 'ตัด r² ออก', n: '' }, { e: 'r = *15 ม.', w: '', n: '', ans: 1 }],
+        { q: 'สะพานโค้งเป็นส่วนโค้งของวงกลม ช่วงกว้าง 24 ม. จุดสูงสุดสูงจากคอร์ด 6 ม. วงกลมมีรัศมีเท่าใด', fin: 'ใช้ r − ความสูง เป็นระยะจากจุดศูนย์กลาง', say: 'รัศมีสิบห้าเมตร' }),
+      crcdS('ความลึกของน้ำในท่อ', { pts: { A: 238, B: 302, M: { x: 0, y: -.79 }, Q: 270 } }, { hide: ['M', 'Q'], segs: [['A', 'B', '#2F7BC0', 4]], fills: [] }, 'ท่อรัศมีภายใน 13 ซม. ผิวน้ำกว้าง 24 ซม. (น้ำไม่ถึงครึ่งท่อ) น้ำลึกกี่เซนติเมตร',
+        [{ w: 'ผิวน้ำเป็นคอร์ด ครึ่งหนึ่ง = 12', n: '', ink: { only: ['M'], segs: [['O', 'M', CRC.ink, 2.6, '6 5'], ['O', 'A', CRC.r, 3]], rights: [['O', 'M', 'B']] } }, { w: 'OM = √(13² − 12²) = 5', n: 'พีทาโกรัส' },
+          { w: 'ความลึก = 13 − 5 = 8 ซม.', n: 'รัศมีลบระยะ OM', ink: { only: ['Q'], segs: [['M', 'Q', CRC.d, 4]] }, ans: 1 }], 'ความลึก = รัศมี − ระยะจากจุดศูนย์กลางถึงผิวน้ำ', 'แปดเซนติเมตร'),
+      crcdS('คอร์ดขนานสองเส้น', { pts: { A: 247, B: 293, C: 157, D: 23, M: { x: 0, y: -.92 }, N: { x: 0, y: .39 } } }, { hide: ['M', 'N'], segs: [['A', 'B', CRC.ch, 3.4], ['C', 'D', '#2F7BC0', 3.4]] }, 'วงกลมรัศมี 13 ซม. มีคอร์ดขนานยาว 10 ซม. และ 24 ซม. อยู่คนละด้านของจุดศูนย์กลาง คอร์ดทั้งสองห่างกันเท่าใด',
+        [{ w: 'คอร์ด 10: ห่าง √(13² − 5²) = 12', n: '', ink: { only: ['M'], segs: [['O', 'M', CRC.ch, 2.6, '6 5']] } }, { w: 'คอร์ด 24: ห่าง √(13² − 12²) = 5', n: '', ink: { only: ['N'], segs: [['O', 'N', '#2F7BC0', 2.6, '6 5']] } }, { w: 'คนละด้าน: 12 + 5 = 17 ซม.', n: 'ถ้าด้านเดียวกันให้ลบ', ans: 1 }], 'ด้านเดียวกันลบ คนละด้านบวก', 'สิบเจ็ดเซนติเมตร'),
+      pgdTry(L, 'คำนวณเกี่ยวกับคอร์ด', 7)]; },
+
+  3815: L => [
+    h6dB('พิสูจน์เรื่องคอร์ดด้วยรูปที่เท่ากันทุกประการ', [[pcsdT(220, 40, 'หาสามเหลี่ยมสองรูปที่มีจุด O', H6C.p), 'บทพิสูจน์เรื่องคอร์ดส่วนใหญ่ ใช้สามเหลี่ยม OAM กับ OBM'], [pcsdT(220, 90, 'OA = OB (รัศมี)', CRC.r), 'รัศมีให้ด้านที่ยาวเท่ากันเสมอ'],
+      [pcsdT(220, 135, 'OM ร่วม  ·  มุมฉากที่ M', H6C.ink), 'ด้านร่วมและมุมฉาก'], [pcsdT(220, 180, 'ฉ.ด.ด. หรือ ด.ด.ด.', H6C.b), 'เลือกเงื่อนไขความเท่ากันทุกประการให้ถูก'], [pcsdT(220, 230, 'แล้วสรุปส่วนที่สมนัยกัน', '#C2185B'), 'จบด้วยด้านหรือมุมที่สมนัยกัน']], 'รัศมี + ด้านร่วม + มุมฉาก', { W: 440, H: 260 }),
+    h6dOld('เติมเหตุผลเรื่องคอร์ด', el => el.append(crcdProof(['bis', 'mid', 'eq']))),
+    pgdTry(L, 'ให้เหตุผลเรื่องคอร์ด', 6)],
+
+  3816: L => { const K = crcdK({ pts: { S1: { x: -1.5, y: .45 }, S2: { x: 1.5, y: .45 }, X: { x: -.893, y: .45 }, Y: { x: .893, y: .45 }, T1: { x: -1.5, y: -1 }, T2: { x: 1.5, y: -1 }, P: 270, N1: { x: -1.5, y: 1.35 }, N2: { x: 1.5, y: 1.35 } } }), HD = ['S1', 'S2', 'X', 'Y', 'T1', 'T2', 'P', 'N1', 'N2'];
+    return [
+      crcdB('เส้นตรงกับวงกลม', [[K({ hide: HD }, 1), 'วงกลมจุดศูนย์กลาง O'], [K({ only: ['X', 'Y'], lines: [['S1', 'S2', CRC.ch, 0, 3.4]] }) + crcdR(70, 'ตัด 2 จุด', CRC.ch), 'เส้นตรงที่ตัดวงกลม 2 จุด เรียกว่า<b>เส้นตัดวงกลม</b>'],
+        [K({ only: ['P'], lines: [['T1', 'T2', CRC.arc, 0, 3.4]], lab: { P: 'P' } }) + crcdR(130, 'แตะ 1 จุด', CRC.arc), 'เส้นตรงที่แตะวงกลม<b>จุดเดียว</b> เรียกว่า<b>เส้นสัมผัสวงกลม</b> P เป็น<b>จุดสัมผัส</b>'],
+        [K({ lines: [['N1', 'N2', CRC.fade, 0, 3]] }) + crcdR(190, 'ไม่มีจุดร่วม', CRC.fade), 'เส้นตรงที่อยู่ไกลกว่านั้นไม่ตัดวงกลม'],
+        [crcdR(240, 'เทียบ d กับ r', H6C.p), 'ระยะจาก O ถึงเส้นตรง (d) น้อยกว่า r: ตัด เท่ากับ r: สัมผัส มากกว่า r: ไม่ตัด']], 'เส้นสัมผัสอยู่ห่างจากจุดศูนย์กลางเท่ากับรัศมี'),
+      h6dOld('ลากเส้นตรงเข้าหาวงกลม', el => el.append(crcdLineLab())),
+      crcdS('เส้นตรงตัดวงกลมกี่จุด', { pts: { H: { x: 0, y: -.67 }, S1: { x: -1.4, y: -.67 }, S2: { x: 1.4, y: -.67 } } }, { hide: ['H', 'S1', 'S2'], lines: [['S1', 'S2', CRC.ch, 0, 3.2]] }, 'วงกลมรัศมี 6 ซม. เส้นตรงอยู่ห่างจากจุดศูนย์กลาง 4 ซม. เส้นตรงกับวงกลมมีจุดร่วมกันกี่จุด',
+        [{ w: 'ระยะ d = 4', n: '', ink: { segs: [['O', 'H', CRC.ink, 2.6, '6 5']], rights: [['O', 'H', 'S2']] } }, { w: '4 < 6 (รัศมี)', n: 'ใกล้กว่ารัศมี' }, { w: 'ตัดวงกลม 2 จุด', n: 'เป็นเส้นตัดวงกลม', ans: 1 }], 'เทียบระยะกับรัศมี', 'สองจุด'),
+      pgdTry(L, 'เส้นสัมผัสวงกลม', 3)]; },
+
+  3817: L => { const K = crcdK({ pts: { P: 90, T: { x: 1.25, y: 1 }, S: { x: -1.25, y: 1 }, Q: { x: .7, y: 1 } } });
+    return [
+      crcdB('รัศมีตั้งฉากกับเส้นสัมผัส', [[K({ hide: ['T', 'S', 'Q'], lines: [['S', 'T', CRC.t, 0, 3.4]] }, 1), 'เส้นตรงสัมผัสวงกลมที่จุด P'],
+        [K({ segs: [['O', 'P', CRC.r, 4]] }) + crcdR(60, 'OP = r', CRC.r), 'ลากรัศมี OP ไปที่จุดสัมผัส'],
+        [K({ only: ['Q'], segs: [['O', 'Q', CRC.fade, 2.4, '6 5']] }) + crcdR(110, 'OQ > r', CRC.fade), 'จุดอื่นบนเส้นสัมผัส เช่น Q อยู่นอกวงกลม จึงไกลกว่ารัศมี'],
+        [crcdR(160, 'OP สั้นที่สุด', CRC.r), 'OP จึงเป็นระยะที่สั้นที่สุดจาก O ถึงเส้นตรง'],
+        [K({ rights: [['O', 'P', 'T', CRC.ink]] }) + crcdR(214, 'OP ⟂ เส้นสัมผัส', CRC.ink), 'ระยะที่สั้นที่สุดคือเส้นตั้งฉาก จึงได้ <b>รัศมีตั้งฉากกับเส้นสัมผัส</b>']], 'รัศมีที่ลากไปยังจุดสัมผัสตั้งฉากกับเส้นสัมผัส'),
+      h6dOld('ลากจุดสัมผัสและจุด T', el => el.append(crcdTanLab())),
+      crcdS('ระยะจากจุดถึงจุดศูนย์กลาง', { pts: { P: 90, T: { x: 2.4 * .8, y: 1 }, S: { x: -.5, y: 1 } } }, { hide: ['S'], lines: [['S', 'T', CRC.t, 0, 3]] }, 'TP สัมผัสวงกลมที่ P รัศมี 8 ซม. PT = 15 ซม. OT ยาวเท่าใด',
+        [{ w: '∠OPT = 90°', n: 'รัศมี ⟂ เส้นสัมผัส', ink: { segs: [['O', 'P', CRC.r, 3.4]], rights: [['O', 'P', 'T', CRC.ink]], texts: [['O-P', '8', CRC.r, -10, 0], ['P-T', '15', CRC.t, 0, -10]] } }, { w: 'OT² = 8² + 15² = 289', n: 'พีทาโกรัส', ink: { segs: [['O', 'T', CRC.ink, 2.6, '6 5']] } }, { w: 'OT = 17 ซม.', n: '', ans: 1 }], 'มีมุมฉากที่จุดสัมผัส ใช้พีทาโกรัสได้', 'สิบเจ็ดเซนติเมตร'),
+      crcdS('หามุมจากมุมฉากที่จุดสัมผัส', { pts: { P: 90, T: { x: 1.73, y: 1 }, S: { x: -.6, y: 1 } } }, { hide: ['S'], lines: [['S', 'T', CRC.t, 0, 3]], segs: [['O', 'P', CRC.r, 3.4], ['O', 'T', CRC.ink, 2.6]], angs: [['P', 'O', 'T', '60°', CRC.ch, 26]] }, 'TP สัมผัสวงกลมที่ P ∠POT = 60° ∠PTO เท่ากับกี่องศา',
+        [{ w: '∠OPT = 90°', n: 'รัศมี ⟂ เส้นสัมผัส', ink: { rights: [['O', 'P', 'T', CRC.ink]] } }, { w: '∠PTO = 180° − 90° − 60° = 30°', n: '', ink: { angs: [['O', 'T', 'P', '?', CRC.ang, 30]] }, ans: 1 }], 'มุมฉากที่จุดสัมผัสช่วยหามุมอื่น', 'สามสิบองศา'),
+      pgdTry(L, 'รัศมีตั้งฉากกับเส้นสัมผัส', 4)]; },
+
+  3818: L => { const [a1, a2] = crcTanPts(2, 0), K = crcdK({ pts: { P: [2, 0], A: a1, B: a2 } });
+    return [
+      crcdB('เส้นสัมผัสจากจุดภายนอก', [[K({ hide: ['A', 'B'] }, 1), 'จุด P อยู่นอกวงกลม'], [K({ only: ['A', 'B'], segs: [['P', 'A', CRC.t, 3.6], ['P', 'B', CRC.t, 3.6]] }), 'จาก P ลากเส้นสัมผัสได้ 2 เส้น คือ PA และ PB'],
+        [K({ segs: [['O', 'A', CRC.r, 3], ['O', 'B', CRC.r, 3]], rights: [['O', 'A', 'P'], ['O', 'B', 'P']] }), 'รัศมี OA OB ตั้งฉากกับเส้นสัมผัส'],
+        [K({ segs: [['O', 'P', CRC.ink, 2.4, '6 5']] }) + crcdR(36, 'OA = OB', CRC.r) + crcdR(62, 'OP ร่วม', CRC.ink), 'สามเหลี่ยม OAP กับ OBP: มุมฉาก OA = OB และ OP ร่วม'],
+        [K({ ticks: [['P', 'A', 2, CRC.t], ['P', 'B', 2, CRC.t]] }) + crcdR(112, '△OAP ≅ △OBP', CRC.ink) + crcdR(138, 'PA = PB', CRC.t), 'เท่ากันทุกประการ (ฉ.ด.ด.) จึงได้ <b>PA = PB</b>'],
+        [K({ angs: [['A', 'P', 'O', '', CRC.ang, 30], ['O', 'P', 'B', '', CRC.ang, 36]] }) + crcdR(180, 'OP แบ่งครึ่ง', '#9A5B00') + crcdR(204, '∠APB', '#9A5B00'), 'และ ∠APO = ∠BPO'], [crcdR(240, '∠APB + ∠AOB', CRC.ch) + crcdR(264, '= 180°', CRC.ch), 'มุมใน OAPB รวม 360° มีมุมฉาก 2 มุม']], 'เส้นสัมผัสจากจุดภายนอกเดียวกันยาวเท่ากัน'),
+      h6dOld('ลากจุดภายนอก P', el => el.append(crcdExtLab())),
+      crcdS('หามุมที่จุดศูนย์กลาง', { pts: { P: [1 / Math.sin(crcD(32)), 0], A: crcTanPts(1 / Math.sin(crcD(32)), 0)[0], B: crcTanPts(1 / Math.sin(crcD(32)), 0)[1] } }, { segs: [['P', 'A', CRC.t, 3], ['P', 'B', CRC.t, 3]], angs: [['A', 'P', 'B', '64°', CRC.ang, 30]] }, 'PA PB สัมผัสวงกลมที่ A B ∠APB = 64° ∠AOB เท่ากับกี่องศา',
+        [{ w: '∠OAP = ∠OBP = 90°', n: 'รัศมี ⟂ เส้นสัมผัส', ink: { segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r]], rights: [['O', 'A', 'P'], ['O', 'B', 'P']] } }, { w: '∠AOB = 360° − 90° − 90° − 64°', n: 'มุมในสี่เหลี่ยมรวม 360°', ink: { angs: [['B', 'O', 'A', '?', CRC.ch, 22]] } }, { w: '= 116°', n: '', ans: 1 }], '∠APB + ∠AOB = 180°', 'หนึ่งร้อยสิบหกองศา'),
+      crcdS('หาความยาวเส้นสัมผัส', { pts: { P: [17 / 8, 0], A: crcTanPts(17 / 8, 0)[0], B: crcTanPts(17 / 8, 0)[1] } }, { segs: [['P', 'A', CRC.t, 3], ['P', 'B', CRC.t, 3], ['O', 'P', CRC.ink, 2.4, '6 5']], texts: [['O-P', '17', CRC.ink, 0, 22]] }, 'วงกลมรัศมี 8 ซม. จุด P ห่างจาก O 17 ซม. PA และ PB ยาวเท่าใด',
+        [{ w: 'OA ⟂ PA', n: 'มุมฉากที่ A', ink: { segs: [['O', 'A', CRC.r, 3]], rights: [['O', 'A', 'P']], texts: [['O-A', '8', CRC.r, -10, 0]] } }, { w: 'PA = √(17² − 8²) = 15', n: 'พีทาโกรัส' }, { w: 'PB = PA = 15 ซม.', n: 'เส้นสัมผัสจากจุดภายนอกยาวเท่ากัน', ans: 1 }], 'หาเส้นหนึ่งได้ อีกเส้นยาวเท่ากัน', 'สิบห้าเซนติเมตร'),
+      pgdTry(L, 'เส้นสัมผัสจากจุดภายนอก', 4)]; },
+
+  3819: L => { const t = [80, 210, 330], A = crcdVx(t[0], t[1]), B = crcdVx(t[1], t[2]), C = crcdVx(t[2], t[0] + 360), K = crcdK({ pts: { A, B, C, D: t[0], E: t[1], F: t[2] } });
+    return [
+      crcdB('วงกลมแนบในสามเหลี่ยม', [[K({ segs: [['A', 'B', CRC.ink, 3], ['B', 'C', CRC.ink, 3], ['C', 'A', CRC.ink, 3]] }, 1), 'ด้านทั้งสามของสามเหลี่ยมสัมผัสวงกลมที่ D E F'],
+        [K({ segs: [['A', 'D', CRC.ang, 5], ['A', 'E', CRC.ang, 5]] }) + crcdR(60, 'AD = AE = x', '#9A5B00'), 'จาก A: เส้นสัมผัส AD = AE (จากจุดภายนอกเดียวกัน)'],
+        [K({ segs: [['B', 'E', '#2F7BC0', 5], ['B', 'F', '#2F7BC0', 5]] }) + crcdR(110, 'BE = BF = y', '#2F7BC0'), 'จาก B: BE = BF'],
+        [K({ segs: [['C', 'F', CRC.ch, 5], ['C', 'D', CRC.ch, 5]] }) + crcdR(160, 'CF = CD = z', CRC.ch), 'จาก C: CF = CD'],
+        [crcdR(214, 'ความยาวรอบรูป', CRC.ink) + crcdR(240, '= 2(x + y + z)', CRC.ink), 'แต่ละด้านเป็นผลบวกของสองส่วน เช่น AB = x + y']], 'แบ่งด้านเป็นเส้นสัมผัสที่ยาวเท่ากัน'),
+      (() => { const K2 = crcdK({ pts: { A: 270, B: 30, C: 150, T: { x: 1.4, y: -1 }, S: { x: -1.4, y: -1 } } }); return crcdB('มุมระหว่างเส้นสัมผัสกับคอร์ด', [[K2({ hide: ['T', 'S', 'B', 'C'], lines: [['S', 'T', CRC.t, 0, 3.4]] }, 1), 'เส้นสัมผัสที่ A'],
+        [K2({ only: ['B'], segs: [['A', 'B', CRC.ink, 3.4]], angs: [['T', 'A', 'B', 'x', CRC.t, 30]] }) + crcdR(60, '∠TAB = x', CRC.t), 'ลากคอร์ด AB เกิดมุมระหว่างเส้นสัมผัสกับคอร์ด'],
+        [K2({ only: ['C'], segs: [['C', 'A', CRC.ink, 2.6], ['C', 'B', CRC.ink, 2.6]], angs: [['A', 'C', 'B', 'x', CRC.ang, 28]] }) + crcdR(120, '∠ACB = x', '#9A5B00'), 'มุมในส่วนโค้งที่อยู่<b>ตรงข้าม</b> (C อยู่อีกฝั่งของ AB) เท่ากับ x'],
+        [K2({ arcs: [['A', 'B', CRC.arc, 8]] }) + crcdR(180, 'รองรับส่วนโค้ง AB', CRC.arc), 'ทั้งสองมุมเท่ากับครึ่งหนึ่งของส่วนโค้ง AB']], 'มุมระหว่างเส้นสัมผัสกับคอร์ด = มุมในส่วนโค้งตรงข้าม'); })(),
+      h6dOld('มุมระหว่างเส้นสัมผัสกับคอร์ด', el => el.append(crcdTchLab())),
+      f6dEq('หาเส้นสัมผัสในสามเหลี่ยม', [{ e: 'AB = 11, AC = 13, BC = 14' }, { e: 'x + y = 11, x + z = 13, y + z = 14', w: 'แต่ละด้าน = ผลบวกของเส้นสัมผัสสองส่วน', n: '' }, { e: '2(x + y + z) = 38 → x + y + z = 19', w: 'บวกทั้งสามสมการ', n: '' }, { e: 'x = 19 − 14 = *5', w: 'x = 19 − (y + z)', n: '', ans: 1 }],
+        { q: 'วงกลมแนบในสามเหลี่ยม ABC AB = 11 ซม. AC = 13 ซม. BC = 14 ซม. เส้นสัมผัสจาก A ยาวเท่าใด', fin: 'x = ครึ่งความยาวรอบรูป − ด้านตรงข้าม A', say: 'ห้าเซนติเมตร' }),
+      crcdS('ใช้มุมระหว่างเส้นสัมผัสกับคอร์ด', { pts: { A: 270, B: 26, C: 148, T: { x: 1.4, y: -1 }, S: { x: -1, y: -1 } } }, { hide: ['S'], lines: [['S', 'T', CRC.t, 0, 3]], segs: [['A', 'B'], ['C', 'A'], ['C', 'B']], angs: [['T', 'A', 'B', '58°', CRC.t, 30]] }, 'TA สัมผัสวงกลมที่ A ∠TAB = 58° ∠ACB และ ∠AOB เท่ากับเท่าใด',
+        [{ w: '∠ACB = ∠TAB = 58°', n: 'มุมในส่วนโค้งตรงข้าม', ink: { angs: [['A', 'C', 'B', '58°', CRC.ang, 28]] } }, { w: '∠AOB = 2 × 58° = 116°', n: 'มุมที่จุดศูนย์กลาง', ink: { segs: [['O', 'A', CRC.r], ['O', 'B', CRC.r]], angs: [['B', 'O', 'A', '', CRC.ch, 20, 0]] }, ans: 1 }], 'ต่อยอดได้ด้วยสมบัติ 2 เท่า', 'มุม ACB ห้าสิบแปดองศา มุม AOB หนึ่งร้อยสิบหกองศา'),
+      pgdTry(L, 'คำนวณเส้นสัมผัส', 6)]; },
+
+  3820: L => [
+    h6dB('สมบัติของวงกลมทั้งบท', [[pcsdT(220, 34, 'มุม', H6C.p, 'r4d-big'), 'สมบัติเรื่องมุม'], [pcsdT(220, 70, '2 เท่า · ส่วนโค้งเดียวกัน · ครึ่งวงกลม 90° · สี่เหลี่ยมแนบใน 180°', H6C.ink, 'r4d-sm'), 'ดูว่ามุมรองรับด้วยส่วนโค้งใด'],
+      [pcsdT(220, 112, 'คอร์ด', CRC.ch, 'r4d-big'), 'สมบัติเรื่องคอร์ด'], [pcsdT(220, 148, 'ตั้งฉากแบ่งครึ่ง · ยาวเท่ากันห่างเท่ากัน · ใกล้กว่ายาวกว่า', H6C.ink, 'r4d-sm'), 'ลากเส้นตั้งฉากจาก O แล้วใช้พีทาโกรัส'],
+      [pcsdT(220, 190, 'เส้นสัมผัส', CRC.arc, 'r4d-big'), 'สมบัติเรื่องเส้นสัมผัส'], [pcsdT(220, 226, 'ตั้งฉากกับรัศมี · จากจุดภายนอกยาวเท่ากัน · มุมกับคอร์ด', H6C.ink, 'r4d-sm'), 'มองหามุมฉากที่จุดสัมผัสเสมอ']], 'เลือกสมบัติให้ตรงกับรูป', { W: 440, H: 250 }),
+    h6dOld('เติมเหตุผลเรื่องเส้นสัมผัส', el => el.append(crcdProof(['tan2', 'tanIso', 'tch']))),
+    crcdS('สระน้ำวงกลม', { pts: { P: [13 / 5, 20], A: crcTanPts(13 / 5, 20)[0] } }, { segs: [['P', 'A', CRC.t, 3]] }, 'จาก P ที่ห่างจากจุดศูนย์กลางสระวงกลม 26 ม. ขึงเชือกแตะขอบสระพอดี สระมีรัศมี 10 ม. เชือกยาวเท่าใด',
+      [{ w: 'เชือกเป็นเส้นสัมผัส ⟂ รัศมี', n: '', ink: { segs: [['O', 'A', CRC.r, 3]], rights: [['O', 'A', 'P']], texts: [['O-A', '10', CRC.r, -10, 0]] } }, { w: 'PA = √(26² − 10²) = √576', n: '', ink: { segs: [['O', 'P', CRC.ink, 2.4, '6 5']], texts: [['O-P', '26', CRC.ink, 0, 22]] } }, { w: '= 24 ม.', n: '', ans: 1 }], 'สถานการณ์จริงก็ใช้สมบัติเดิม', 'ยี่สิบสี่เมตร'),
+    crcdS('ผสมสมบัติ: เส้นสัมผัส + ครึ่งวงกลม', { pts: { A: 270, B: 90, C: 20, T: { x: 1.3, y: -1 } } }, { lines: [['A', 'T', CRC.t, 60, 3]], segs: [['A', 'B', CRC.d, 3], ['A', 'C'], ['B', 'C']], angs: [['T', 'A', 'C', '35°', CRC.t, 34]] }, 'TA สัมผัสวงกลมที่ A AB เป็นเส้นผ่านศูนย์กลาง ∠TAC = 35° หา ∠CAB และ ∠ABC',
+      [{ w: '∠TAB = 90°', n: 'เส้นสัมผัส ⟂ เส้นผ่านศูนย์กลาง', ink: { rights: [['T', 'A', 'B', CRC.ink]] } }, { w: '∠CAB = 90° − 35° = 55°', n: '', ink: { angs: [['C', 'A', 'B', '', CRC.ang, 26]] } }, { w: '∠ACB = 90° (ครึ่งวงกลม)', n: '', ink: { rights: [['A', 'C', 'B', CRC.ch]] } }, { w: '∠ABC = 90° − 55° = 35°', n: 'เท่ากับ ∠TAC', ans: 1 }], 'ได้ผลเดียวกับมุมระหว่างเส้นสัมผัสกับคอร์ด', 'มุม CAB ห้าสิบห้าองศา มุม ABC สามสิบห้าองศา'),
+    pgdTry(L, 'ประยุกต์วงกลม', 8)]
+};
+LESSONS_M3C8.forEach(L => { const f = CRCD_TEACH[L.id]; if (!f || L.boss) return; L.teach = f(L).filter(Boolean); L.__pracDone = 1; L.learned = true; });
 
 /* =========================================================
    v322 (ผู้ใช้ขอ): รูปบนกระดาน / ดินสอ / ชิป (svg.r4d-svg) ดูเป็น 3 มิติ — prefix dp3
