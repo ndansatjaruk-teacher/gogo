@@ -5319,17 +5319,8 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .ad1-done .ad1-rocket{transform:translateY(-420px)}
 .pw1-o.ad1-sent{width:auto;min-width:150px;padding:0 16px;font-size:26px}
 
-/* v355 ป.1 แบบฝึกหัดเสริม ดู 3 มิติขึ้น: เงาตกกระทบของที่แตะได้ + ปุ่มเจลลี่มันวาว */
+/* v355 ป.1 แบบฝึกหัดเสริม ดู 3 มิติขึ้น: เงาตกกระทบของที่แตะได้ (ปุ่ม/การ์ด ย้ายไปใช้แบบเกมหลักใน v357) */
 .sk1-scene .sk1-it:not(.sk1-fl),.ad1-tap,.ad1-new,.cm1-chest svg>*{filter:url(#hfx-sh)} /* ของที่ลอยไปมา (บอลลูน) ไม่ใส่เงา กันกระตุกบน iPad */
-.sk1-scene,.hd1-scene,.pw1-scene,.bp1-sky{filter:drop-shadow(0 6px 14px rgba(60,40,120,.16))}
-.sk1-n,.pw1-o:not(.fruit){background:linear-gradient(180deg,#FFFDF7 0%,#FFF1D6 55%,#FBE3B8 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(214,170,100,.35),0 4px 0 #E2C595,0 7px 12px rgba(120,80,20,.18);position:relative}
-.sk1-n.on,.pw1-o.on{background:linear-gradient(180deg,#6FDBA4 0%,#2BB673 60%,#1F9A5E 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 4px 0 #17794A,0 7px 12px rgba(30,120,70,.3)!important}
-.pw1-o.fruit{background-image:radial-gradient(circle at 35% 28%,rgba(255,255,255,.65) 0 14%,rgba(255,255,255,0) 40%),linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.12))}
-.sk1-row,.hd1-row,.cw1-card,.pw1-ask,.cm1-order{background:linear-gradient(180deg,#FFFFFF 0%,#FBF9FF 100%);box-shadow:inset 0 2px 0 #fff,0 3px 0 #E7E1F3,0 8px 16px rgba(60,40,120,.08)}
-.hd1-big{background:linear-gradient(180deg,#F4F0FF,#DCD3FF);box-shadow:inset 0 2px 0 #fff,0 3px 0 #C9BDF7}
-.hd1-mag{background:linear-gradient(180deg,#F4F0FF,#DCD3FF);box-shadow:inset 0 2px 0 #fff,0 4px 0 #BFB1F5,0 7px 12px rgba(106,85,214,.18)}
-.cw1-board{box-shadow:inset 0 3px 10px rgba(60,40,120,.08),0 4px 0 #E7E1F3}
-.cm1-order b,.pw1-ask b{background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(0,0,0,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 
 /* v356 ป.1 บทที่ 3 เมืองลบเลข — การเคลื่อนไหว (p1sx.js) */
 .sx-fly{animation:sxfly .65s cubic-bezier(.3,.7,.4,1) both}
@@ -5363,6 +5354,82 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .sx-key{animation:sxkey 1s ease-in-out both}
 @keyframes sxkey{50%{transform:rotate(-90deg) scale(1.2)}100%{transform:rotate(-90deg) scale(1.1)}}
 @media (prefers-reduced-motion: reduce){.sx-up,.sx-swim,.sx-wig,.sx-pulse,.sx-blink{animation:none}}
+
+/* v357 แบบฝึกหัดเสริม ป.1 ให้เข้ากับเกมหลัก: ปุ่มคำตอบ = .opt · การ์ด = surface + e1 · สีจาก token · จัดวาง ภาพซ้าย คำถาม/คำตอบขวา */
+.sk1-scene,.hd1-scene,.pw1-scene,.bp1-sky{filter:drop-shadow(0 2px 4px rgba(43,37,80,.06)) drop-shadow(0 10px 16px rgba(43,37,80,.1))}
+.sk1-n,.pw1-o{background:var(--surface);color:var(--ink);border-radius:var(--r-md);font-family:var(--font-num);font-weight:900;box-shadow:0 4px 0 #E7E0D1,var(--rim),0 10px 20px -10px rgba(43,37,80,.3);transition:transform var(--t1) var(--ease),box-shadow var(--t1),background var(--t2)}
+.sk1-n:active,.pw1-o:active{transform:translateY(3px);box-shadow:0 1px 0 #E7E0D1}
+.sk1-n.on,.pw1-o.on{background:var(--mint)!important;color:#fff;box-shadow:0 4px 0 var(--mint-2)!important;animation:popIn var(--t2) var(--spring)}
+.sk1-n.bad,.pw1-o.bad{background:var(--coral-soft);color:var(--coral-2);box-shadow:0 4px 0 #F5C7CC;animation:shake 420ms var(--ease)}
+.pw1-o,.pw1-o.fruit{width:88px;height:72px;line-height:72px;font-size:34px;border-radius:var(--r-md);background-image:none;background-color:var(--surface);color:var(--ink);box-shadow:0 4px 0 #E7E0D1,var(--rim),0 10px 20px -10px rgba(43,37,80,.3)}
+.pw1-o.fruit:nth-child(n){background-color:var(--surface);box-shadow:0 4px 0 #E7E0D1,var(--rim),0 10px 20px -10px rgba(43,37,80,.3)}
+.pw1-o.ad1-sent{width:100%;min-width:0;height:64px;line-height:64px;font-size:27px;padding:0 12px}
+.sk1-row,.hd1-row,.cw1-card,.pw1-ask,.cm1-order{background:var(--surface);border:0;border-radius:var(--r-lg);box-shadow:var(--e1),inset 0 0 0 1px var(--hair)}
+.sk1-row.ok{background:var(--mint-soft)}.sk1-row.shown{background:var(--gold-soft)}
+.sk1-ck{border-color:var(--hair-2)}.sk1-row.ok .sk1-ck{background:var(--mint)}
+.sk1-q b,.hd1-row span,.cw1-ask,.pw1-ask,.cm1-order{color:var(--ink)}.sk1-q span,.cm1-lab{color:var(--ink-3)}
+.sk1-tip{background:rgba(221,245,234,.95);color:var(--mint-2);box-shadow:var(--e1)}
+.cw1-dots i,.hd1-dots i{border-color:var(--hair-2)}.cw1-dots i.on,.hd1-dots i.on{background:var(--mint)}.cw1-dots i.cur{border-color:var(--gold);background:var(--gold-soft)}
+.pw1-ask b{background:var(--lilac);font-size:16px;vertical-align:2px}
+.cm1-order b.more{background:var(--mint)}.cm1-order b.less{background:var(--coral)}
+.cm1-num,.hd1-big{background:var(--lilac-soft);color:var(--lilac);box-shadow:none}
+.hd1-mag{background:var(--lilac-soft);color:var(--lilac);border-radius:var(--r-md);box-shadow:0 4px 0 #D9D2FA,var(--rim)}
+.cm1-msg,.cw1-msg{color:var(--ink-2)}
+.cw1-board{border:0;box-shadow:var(--inset),var(--e1);border-radius:var(--r-lg)}
+.bp1-left{background:var(--coral-soft);color:var(--coral-2)}
+@media (min-aspect-ratio: 1/1) {
+  .cm1{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,31%,360px);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:"sc ." "sc top" "sc opts" "sc msg" "sc .";column-gap:clamp(16px,2.4cqw,30px);row-gap:16px;align-items:center}
+  .cm1>.cm1-top{grid-area:top;flex-direction:column;align-items:stretch;gap:12px;flex-wrap:nowrap}
+  .cm1-top .pw1-ask,.cm1-top .cm1-order{max-width:none;text-align:center;justify-content:center;flex-wrap:wrap;line-height:1.45}
+  .cm1-top .pw1-ask{font-size:21px;padding:14px 16px}
+  .cm1-top .cm1-order{font-size:22px;border-radius:var(--r-lg);padding:12px 16px}
+  .cm1-top .bp1-left{align-self:center}
+  .cm1>.pw1-scene,.cm1>.bp1-sky,.cm1>.cm1-chests{grid-area:sc;width:100%;height:100%;min-height:0;max-width:none}
+  .cm1>.cm1-chests{gap:24px}
+  .cm1-chest{width:min(300px,42cqw);height:auto;aspect-ratio:272/256}
+  .cm1>.pw1-opts{grid-area:opts;display:grid;grid-template-columns:repeat(3,88px);justify-content:center;gap:12px}
+  .cm1>.pw1-opts:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,88px)}
+  .cm1>.pw1-opts:has(>.ad1-sent){grid-template-columns:minmax(0,1fr)}
+  .cm1>.cm1-msg{grid-area:msg;min-height:52px;font-size:18px;line-height:1.4}
+}
+/* ขยับเบา ๆ ในภาพ (ทุกเกมเสริม): ใส่ที่กลุ่มนอก (ไม่มี transform attribute) · --dl = หน่วงเวลา */
+.p1-bob,.p1-sway,.p1-breathe{transform-box:fill-box;transform-origin:50% 100%}
+.p1-bob{animation:p1bob 2.8s ease-in-out var(--dl,0s) infinite}
+@keyframes p1bob{50%{transform:translateY(-3px) scaleY(1.03)}}
+.p1-sway{animation:p1sway 4.2s ease-in-out var(--dl,0s) infinite}
+@keyframes p1sway{25%{transform:rotate(1.8deg)}75%{transform:rotate(-1.8deg)}}
+.p1-breathe{animation:p1br 3.2s ease-in-out var(--dl,0s) infinite}
+@keyframes p1br{50%{transform:scale(1.04)}}
+.p1-drift{animation:p1drift 10s ease-in-out var(--dl,0s) infinite alternate}
+@keyframes p1drift{to{transform:translateX(22px)}}
+.p1-float{animation:p1float 3s ease-in-out var(--dl,0s) infinite}
+@keyframes p1float{50%{transform:translateY(-6px)}}
+.p1-swim{animation:p1swim 3.6s ease-in-out var(--dl,0s) infinite alternate}
+@keyframes p1swim{to{transform:translate(10px,-3px)}}
+.p1-blink{animation:p1blink 2.4s ease-in-out var(--dl,0s) infinite}
+@keyframes p1blink{50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){.p1-bob,.p1-sway,.p1-breathe,.p1-drift,.p1-float,.p1-swim,.p1-blink{animation:none}}
+
+/* v357 ป.1 บทที่ 4 จำนวน 11–20 (p1tx.js) */
+.tx-lay{animation:txlay .75s cubic-bezier(.3,.7,.4,1) var(--d,0s) both}
+@keyframes txlay{0%{transform:translate(var(--fx),var(--fy)) scale(.3);opacity:0}15%{opacity:1}55%{transform:translate(calc(var(--fx) * .45),calc(var(--fy) * .45 - 40px)) scale(.8)}100%{transform:none}}
+.tx-drive{animation:txdrive .55s cubic-bezier(.3,.7,.4,1) var(--d,0s) both}
+@keyframes txdrive{from{transform:translateY(70px);opacity:0}}
+.tx-run{animation:txrun 1.7s ease-in-out both}
+@keyframes txrun{0%{transform:translate(calc(var(--dx) * -1),0)}12.5%{transform:translate(calc(var(--dx) * -.875),-24px)}25%{transform:translate(calc(var(--dx) * -.75),0)}37.5%{transform:translate(calc(var(--dx) * -.625),-24px)}50%{transform:translate(calc(var(--dx) * -.5),0)}62.5%{transform:translate(calc(var(--dx) * -.375),-24px)}75%{transform:translate(calc(var(--dx) * -.25),0)}87.5%{transform:translate(calc(var(--dx) * -.125),-24px)}100%{transform:none}}
+.tx-out{animation:txout 1.1s ease-out var(--d,0s) both}
+@keyframes txout{from{transform:translate(var(--fx),var(--fy)) scale(.3);opacity:0}}
+.tx-pop{animation:popIn .45s var(--spring)}
+.tx-chomp{animation:txchomp .26s ease-in-out 5 alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes txchomp{to{transform:scaleY(.86)}}
+.tx-train{transition:transform 1.5s ease-in}
+.ad1-done .tx-train{transform:translate(300px,-70px) rotate(-12deg)}
+.ad1-done .tx-train.down{transform:translate(300px,70px) rotate(12deg)}
+.ad1-done .tx-hen{animation:sk1hop .4s ease-in-out 3}
+.pw1-o.tx-sym{font-size:40px}
+.tx1-pic{display:grid;place-items:center}.tx1-pic svg{width:min(240px,100%);height:auto}
+.tx1-board{background:#FFF7EC}
+@media (prefers-reduced-motion: reduce){.tx-run,.tx-lay,.tx-drive,.tx-out,.tx-chomp{animation:none}}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -45685,6 +45752,64 @@ LESSONS_M3C1.push({ id: 3119, boss: true, place: 'ถ้ำเยติอสม
   winLine: 'ชนะเยติอสมการแล้ว! อ่านเส้นจำนวนคล่อง และไม่ลืมกลับเครื่องหมายเมื่อคูณหารด้วยจำนวนลบ', loseLine: 'เยติอสมการยังเฝ้าถ้ำอยู่ ลองทวนเรื่องเส้นจำนวนและการกลับเครื่องหมายแล้วกลับมาใหม่' });
 
 /* =========================================================
+   v357 (ผู้ใช้ขอ: ลายเส้นและการจัดวางของแบบฝึกหัดเสริม ป.1 ต้องไปทางเดียวกับเกมหลัก “ไม่ให้กระโดดเกิน”)
+   ชุดเครื่องมือกลางของแบบฝึกหัดเสริม ป.1 — ใช้กับ p1sk p1hd p1cm p1pw p1ax p1sx p1tx
+   · p1Line(สี)  เส้นขอบสีเดียวกับเนื้อ (เข้มลง) ตามกฎของ art.js “เส้นขอบสีเข้ากับเนื้อ ไม่ใช้สีดำ”
+   · p1Ink(svg)   เปลี่ยนเส้นขอบสีหมึกเข้ม (#3A3366 ของภาพชุดเก่า) เป็นเส้นสีเดียวกับเนื้อ บางลงเท่าเส้นของ ART
+   · p1Art(key, x, y, size, o)  วาดภาพจากคลัง ART ของเกมหลัก วางที่จุดล่างกลาง (x, y) สูง size หน่วย
+       o.tint = [จากสี, เป็นสี] เปลี่ยนชุดสี PAL · o.cls คลาส · o.flip กลับซ้ายขวา · o.style
+   · คลาสขยับเบา ๆ (style.css v357): p1-bob (ขยับขึ้นลง) p1-sway (โยก) p1-drift (เมฆลอย) p1-breathe (หายใจ) p1-blink (กะพริบ)
+     ใส่ --dl: -1.2s เพื่อไม่ให้ทุกชิ้นขยับพร้อมกัน · ปิดเองเมื่อเครื่องตั้งค่าลดภาพเคลื่อนไหว
+   ไฟล์นี้อยู่ก่อน p1sk.js ใน order.txt
+   ========================================================= */
+const P1K_INK = '#3A3366', P1K_SOFT = '#7C74A6';
+const p1kRgb = c => { let x = c.slice(1); if (x.length === 3) x = x.split('').map(v => v + v).join(''); return [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16) / 255); };
+const p1kHex = (hh, s, l) => { const k = n => (n + hh / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  return '#' + [f(0), f(8), f(4)].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join(''); };
+const P1K_LN = new Map();
+function p1Line(c) {
+  if (typeof c !== 'string' || !/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c)) return P1K_SOFT;
+  if (P1K_LN.has(c)) return P1K_LN.get(c);
+  const [r, g, b] = p1kRgb(c), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  let hh = 0; if (d) hh = mx === r ? 60 * (((g - b) / d) % 6) : mx === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4); if (hh < 0) hh += 360;
+  const out = s < .14 || l > .93 && s < .5 ? p1kHex(252, .24, Math.max(.36, Math.min(.74, l * .74))) /* ขาว/เทา → เส้นม่วงเทาอ่อน เหมือน PAL.white */
+    : p1kHex(hh, Math.min(1, s * 1.05 + .08), Math.max(.2, l * .64));
+  P1K_LN.set(c, out); return out;
+}
+const P1K_TAG = /<(?:circle|rect|ellipse|polygon|polyline|path|line)\b[^>]*?\bstroke="#3A3366"[^>]*>/gi, P1K_MEMO = new Map();
+function p1Ink(s) {
+  if (typeof s !== 'string' || s.indexOf(P1K_INK) < 0) return s;
+  return s.replace(P1K_TAG, tag => { const m = P1K_MEMO.get(tag); if (m) return m;
+    const fill = (tag.match(/\bfill="([^"]*)"/) || [])[1] || '', hexes = fill.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi), base = hexes ? hexes[hexes.length - 1] : null;
+    let out = tag.replace('stroke="#3A3366"', `stroke="${base ? p1Line(base) : P1K_SOFT}"`).replace(/stroke-width="([\d.]+)"/, (_, w) => `stroke-width="${(+w * .78).toFixed(2)}"`);
+    if (P1K_MEMO.size < 4000) P1K_MEMO.set(tag, out); return out; });
+}
+const P1K_TINT = new Map();
+function p1Tint(key, from, to) {
+  const id = key + ':' + from + ':' + to; if (P1K_TINT.has(id)) return P1K_TINT.get(id);
+  let s = ART[key] || ''; if (from && to && from !== to && PAL[from] && PAL[to]) {
+    s = s.replace(new RegExp(`#(g|l|h)-${from}\\)`, 'g'), `#$1-${to})`); PAL[from].forEach((c, i) => { s = s.split(c).join(PAL[to][i]).split(c.toLowerCase()).join(PAL[to][i]); }); }
+  P1K_TINT.set(id, s); return s;
+}
+/* วาด ART ที่จุดล่างกลาง (x, y) สูง size หน่วย — ภาพ ART อยู่ในกล่อง 64 × 64 พื้นอยู่ที่ y ≈ 60 */
+function p1Art(key, x, y, size, o = {}) {
+  const k = size / 64, body = o.tint ? p1Tint(key, o.tint[0], o.tint[1]) : (ART[key] || '');
+  const tf = `translate(${(+x).toFixed(1)} ${(+y).toFixed(1)}) scale(${o.flip ? -k : k} ${k}) translate(-32 -60)`;
+  const g = `<g transform="${tf}">${body}</g>`; /* คลาสขยับอยู่กลุ่มนอก — CSS transform จะได้ไม่ทับ transform ที่วางตำแหน่ง */
+  return o.cls || o.style || o.data ? `<g${o.cls ? ` class="${o.cls}"` : ''}${o.style ? ` style="${o.style}"` : ''}${o.data ? ` ${o.data}` : ''}>${g}</g>` : g;
+}
+/* ห่อชิ้นส่วนให้ขยับเบา ๆ (CSS) — d = หน่วงเวลา (วินาที ติดลบ = เริ่มกลางจังหวะ) */
+const p1Move = (cls, inner, d = 0, extra = '') => `<g class="${cls}" style="--dl:${(+d).toFixed(2)}s${extra}">${inner}</g>`;
+/* ฉากหลังมาตรฐานของแบบฝึกหัดเสริม (600 × 340): ฟ้า + เมฆลอย + พื้น — สีอ่อนแบบเดียวกับเกมหลัก */
+function p1Sky(o = {}) {
+  const gy = o.ground == null ? 268 : o.ground, gc = o.gc || '#D8EFC4', gc2 = o.gc2 || '#C4E5AC';
+  const cl = (x, y, k, d) => p1Move('p1-drift', `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="34" ry="13" fill="#fff"/><ellipse cx="-13" cy="-9" rx="18" ry="12" fill="#fff"/><ellipse cx="11" cy="-11" rx="16" ry="11" fill="#fff"/></g>`, d);
+  return `<rect width="600" height="340" fill="${o.sky || '#EAF4FF'}"/>` + (o.clouds === false ? '' : cl(o.c1 || 96, 46, 1, -1) + cl(o.c2 || 470, 34, .8, -4.2) + cl(o.c3 || 300, 70, .6, -2.4)) +
+    (gy < 340 ? `<path d="M0 ${gy} Q150 ${gy - 14} 300 ${gy} T600 ${gy} V340 H0Z" fill="${gc}"/><path d="M0 ${gy + 26} Q200 ${gy + 14} 400 ${gy + 28} T600 ${gy + 22} V340 H0Z" fill="${gc2}"/>` : '');
+}
+
+/* =========================================================
    v349 (ผู้ใช้ขอ): แบบฝึกหัดเสริมท้ายเกมของแต่ละด่าน (L.extra) — ป.1 บทที่ 1 ด่าน 1 “ส่องหา นับให้ครบ” · ด่าน 2 “บอลลูนหลากสี” (นับ 6–10, บอลลูนลอยไปมา)
    ภาพฉากเดียว (ธีมเมืองตัวเลข) มีของหลายอย่าง บางชิ้นแอบอยู่ (หลังเมฆ ในหน้าต่าง หลังต้นไม้ ในพุ่ม หลังม้านั่ง ใต้น้ำ …)
    เด็กแตะของในภาพเพื่อติดเลขนับ แล้วเลือกจำนวนของแต่ละอย่างเอง (0 ถึง max)
@@ -45745,15 +45870,18 @@ const SK1_IT = {
     d: () => sk1C(0, -16, 15, '#FFFFFF') + `<path d="M0 -31 A15 15 0 0 1 13 -23 L0 -16 Z" fill="#FF6B8A"/><path d="M15 -16 A15 15 0 0 1 8 -3 L0 -16 Z" fill="#FFD45E"/><path d="M-6 -2 A15 15 0 0 1 -15 -14 L0 -16 Z" fill="#5AB1F0"/><path d="M-14 -22 A15 15 0 0 1 -6 -30 L0 -16 Z" fill="#7DD3A8"/>` + sk1C(0, -16, 15, 'none') }
 };
 const SK1_TINT = { car: ['#7FB8F0', '#FF8FA3', '#7DD3A8', '#FFC35C', '#B9A5F5'], balloon: [['#FF9CB5', '#FFD3DE'], ['#9FD4FF', '#D6EEFF'], ['#FFD45E', '#FFEAA6'], ['#B8A6FF', '#E4DCFF'], ['#8EE0B5', '#D2F5E2']], kite: ['#7FB8F0', '#FF8FA3', '#FFC35C', '#7DD3A8', '#B9A5F5'] };
+/* v357: ของที่มีในคลัง ART ของเกมหลัก ใช้ภาพจาก ART (ลายเส้น สี เงา แบบเดียวกับเกมหลัก) — px = ขนาดจริงเมื่ออยู่ใกล้ */
+[['chick', 44, 54, 46], ['cat', 42, 50, 48], ['dog', 40, 48, 52], ['duck', 35, 36, 52], ['fish', 27, 34, 54], ['ball', 28, 44, 44], ['car', 47, 38, 58]].forEach(([k, px, H, W]) => Object.assign(SK1_IT[k], { H, W, px, d: t => p1Art(k, 0, 0, 64, t ? { tint: ['coral', t] } : {}) })); /* H W = ขนาดเนื้อภาพจริงในกล่อง 64 (ใช้วางพื้นที่แตะ/ป้ายเลข) */
+SK1_TINT.car = ['sky', 'coral', 'mint', 'yellow', 'lilac'];
 const sk1Draw = (k, i = 0) => { const T = SK1_TINT[k], t = T ? T[i % T.length] : null; return Array.isArray(t) ? SK1_IT[k].d(...t) : SK1_IT[k].d(t || undefined); };
-const sk1Icon = k => { const it = SK1_IT[k]; return `<svg viewBox="${-it.W / 2} ${-it.H - 4} ${it.W} ${it.H + 8}" aria-hidden="true">${sk1Draw(k)}</svg>`; };
+const sk1Icon = k => { const it = SK1_IT[k]; return `<svg viewBox="${-it.W / 2} ${-it.H - 4} ${it.W} ${it.H + 8}" aria-hidden="true">${p1Ink(sk1Draw(k))}</svg>`; };
 
 /* ---------- ของประกอบฉาก (ไม่ได้ให้นับ) ---------- */
 const sk1House = (x, y, k, wall, roof) => sk1G(x, y, k, sk1R(-44, -60, 88, 60, wall, SK1_INK, 4) + sk1P([[-54, -58], [0, -104], [54, -58]], roof) + sk1R(-12, -34, 24, 34, '#B98A5E', SK1_INK, 3, 2) + sk1R(-36, -48, 18, 16, '#BFE3FF', SK1_INK, 3, 2) + sk1R(18, -48, 18, 16, '#BFE3FF', SK1_INK, 3, 2));
 const sk1Win = (x, y, k, dx) => `<rect x="${x + (dx - 9) * k}" y="${y - 48 * k}" width="${18 * k}" height="${16 * k}" rx="3" fill="none" stroke="${SK1_INK}" stroke-width="2.3"/><line x1="${x + dx * k}" y1="${y - 48 * k}" x2="${x + dx * k}" y2="${y - 32 * k}" stroke="${SK1_INK}" stroke-width="1.5"/>`;
-const sk1Tree = (x, y, k = 1) => sk1G(x, y, k, sk1R(-7, -34, 14, 34, '#A9744A', SK1_INK, 3, 2) + sk1C(0, -62, 34, '#7CCB7A') + sk1C(-10, -72, 11, '#A6E09D', 'none', 0));
+const sk1Tree = (x, y, k = 1) => p1Move('p1-sway', sk1G(x, y, k, sk1R(-7, -34, 14, 34, '#A9744A', SK1_INK, 3, 2) + sk1C(0, -62, 34, '#7CCB7A') + sk1C(-10, -72, 11, '#A6E09D', 'none', 0)), -Math.random() * 4);
 const sk1Bush = (x, y, k = 1, f = '#8FD08A') => sk1G(x, y, k, sk1C(-24, -10, 20, f) + sk1C(24, -10, 20, f) + sk1C(0, -22, 24, f) + `<rect x="-40" y="-12" width="80" height="14" fill="${f}"/><path d="M-44 2 L44 2" stroke="${SK1_INK}" stroke-width="2.5"/>` + sk1C(-8, -28, 5, '#B8E6B2', 'none', 0) + sk1C(18, -16, 4, '#B8E6B2', 'none', 0));
-const sk1Cloud = (x, y, k = 1) => sk1G(x, y, k, sk1E(0, 0, 54, 22, '#fff') + sk1E(-20, -14, 30, 20, '#fff') + sk1E(16, -18, 26, 18, '#fff'));
+const sk1Cloud = (x, y, k = 1) => p1Move('p1-drift', sk1G(x, y, k, sk1E(0, 0, 54, 22, '#fff') + sk1E(-20, -14, 30, 20, '#fff') + sk1E(16, -18, 26, 18, '#fff')), -Math.random() * 10);
 const sk1Sun = (x, y) => [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="${x + 34 * Math.cos(a * Math.PI / 180)}" y1="${y + 34 * Math.sin(a * Math.PI / 180)}" x2="${x + 46 * Math.cos(a * Math.PI / 180)}" y2="${y + 46 * Math.sin(a * Math.PI / 180)}" stroke="#F7B731" stroke-width="5" stroke-linecap="round"/>`).join('') + sk1C(x, y, 26, '#FFD84D', '#F2A71B', 3) + sk1C(x - 8, y - 4, 2.5, '#2B2550', 'none', 0) + sk1C(x + 8, y - 4, 2.5, '#2B2550', 'none', 0) + `<path d="M${x - 8} ${y + 6} q8 7 16 0" stroke="#2B2550" stroke-width="2" fill="none"/>`;
 const sk1Flower = (x, y, f) => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 14}" stroke="#5DAA5A" stroke-width="2.5"/>` + [0, 72, 144, 216, 288].map(a => sk1E(x + 5 * Math.cos(a * Math.PI / 180), y + 5 * Math.sin(a * Math.PI / 180), 4.5, 4.5, f)).join('') + sk1C(x, y, 3, '#FFE066', 'none', 0);
 const sk1Lamp = (x, y) => sk1R(x - 3, y - 92, 6, 92, '#8E86B5', SK1_INK, 2, 1.5) + `<path d="M${x} ${y - 92} q0 -14 16 -14" stroke="${SK1_INK}" stroke-width="4" fill="none"/>` + sk1R(x + 10, y - 110, 16, 12, '#FFE9A8', SK1_INK, 4, 2);
@@ -45763,6 +45891,7 @@ const SK1_FL = ['#FF8FB1', '#B49CF5', '#FFB36B', '#7FB8F0'];
 
 /* ช่องวาง (slot): { x, y = จุดล่างกลาง, d = ระยะ (1 ใกล้ · น้อยกว่า 1 ไกล/เล็ก), t = ชนิดที่วางได้, w = ที่ซ่อน (ไม่มี = มองเห็นชัด) }
    ของที่วางในช่องจะถูกวาด “ตรงตำแหน่งนั้นในลำดับการวาด” — สิ่งที่วาดต่อจากช่อง (เมฆ พุ่ม กรอบหน้าต่าง ต้นไม้ …) จึงบังของชิ้นนั้น */
+const SK1_MOVE = { chick: 'p1-bob', cat: 'p1-bob', dog: 'p1-bob', duck: 'p1-bob', fish: 'p1-swim', butterfly: 'p1-float', kite: 'p1-sway' }; /* v357 ขยับเบา ๆ */
 const SK1_SKY0 = ['balloon', 'kite', 'plane'], SK1_SKY1 = ['balloon', 'kite', 'plane', 'butterfly'];
 function sk1Sky(S) {
   S.push(`<rect width="700" height="520" fill="url(#sk1sky)"/>`);
@@ -45864,7 +45993,7 @@ function sk1Make(tplKey, max = 5) {
   const svg = S.map(o => { if (typeof o === 'string') return o; if (!o.k) return ''; const it = SK1_IT[o.k], sc = it.px * o.d / it.H, n = items.length;
     items.push({ k: o.k, x: o.x, y: o.y, top: o.y - it.H * sc, w: o.w || '' });
     const hw = Math.max(it.W * sc, 40) / sc, hh = Math.max(it.H * sc, 40) / sc; /* พื้นที่แตะอย่างน้อย 40 หน่วย — ของเล็ก/ของที่แอบ แตะโดนง่าย */
-    return `<g class="sk1-it${o.w ? ' hid' : ''}" data-n="${n}" data-k="${o.k}">` + sk1G(o.x, o.y, +sc.toFixed(3), `<rect class="sk1-hit" x="${-hw / 2}" y="${-it.H / 2 - hh / 2}" width="${hw}" height="${hh}" fill="transparent"/>` + sk1Draw(o.k, o.i)) + '</g>'; }).join('');
+    return `<g class="sk1-it${o.w ? ' hid' : ''}" data-n="${n}" data-k="${o.k}">` + sk1G(o.x, o.y, +sc.toFixed(3), `<rect class="sk1-hit" x="${-hw / 2}" y="${-it.H / 2 - hh / 2}" width="${hw}" height="${hh}" fill="transparent"/>` + (SK1_MOVE[o.k] ? p1Move(SK1_MOVE[o.k], sk1Draw(o.k, o.i), -Math.random() * 3) : sk1Draw(o.k, o.i))) + '</g>'; }).join('');
   return { tpl: tplKey, svg, items, counts, rows: shuffle(kinds) };
 }
 
@@ -45878,7 +46007,7 @@ function sk1BalloonScene(min = 6, max = 10, nCol = 3) {
   const cols = shuffle(SK1_BCOL).slice(0, nCol), vals = shuffle(range(min, max)).slice(0, nCol), counts = {}, info = {};
   const pts = [], total = vals.reduce((a, b) => a + b, 0);
   for (let t = 0; t < 6000 && pts.length < total; t++) { const x = 40 + Math.random() * 620, y = 96 + Math.random() * 300; if (pts.every(([a, b]) => Math.hypot(a - x, (b - y) * 1.1) > 58)) pts.push([x, y]); }
-  const kinds = []; cols.forEach((c, i) => { const k = 'b' + c[0]; counts[k] = vals[i]; info[k] = { n: 'สี' + c[0], u: 'ลูก', c: c[3], icon: `<svg viewBox="-34 -108 68 112" aria-hidden="true">${SK1_IT.balloon.d(c[1], c[2])}</svg>` }; for (let j = 0; j < vals[i]; j++) kinds.push([k, c]); });
+  const kinds = []; cols.forEach((c, i) => { const k = 'b' + c[0]; counts[k] = vals[i]; info[k] = { n: 'สี' + c[0], u: 'ลูก', c: c[3], icon: `<svg viewBox="-34 -108 68 112" aria-hidden="true">${p1Ink(SK1_IT.balloon.d(c[1], c[2]))}</svg>` }; for (let j = 0; j < vals[i]; j++) kinds.push([k, c]); });
   shuffle(kinds); const items = [];
   let svg = `<rect width="700" height="520" fill="url(#sk1sky)"/>` + sk1Sun(Math.random() < .5 ? 60 : 640, 50) + [0, 1, 2].map(() => sk1Cloud(rnd(60, 640), rnd(60, 320), .9)).join('') + sk1City();
   kinds.forEach(([k, c], n) => { if (!pts[n]) return; const [x, y] = pts[n], sc = 62 / 106, dx = rnd(-9, 9) || 5, dy = rnd(-10, 10) || -6, du = (2.4 + Math.random() * 2.4).toFixed(2), de = (-Math.random() * 4).toFixed(2);
@@ -45891,7 +46020,7 @@ function sk1BalloonScene(min = 6, max = 10, nCol = 3) {
 /* ---------- ส่วนเล่นร่วม: ภาพ (แตะติดเลข) + แถวคำตอบ 0..max ---------- */
 function sk1Mount(b, ctx, sc, max, lo = 0) { /* ปุ่มคำตอบ lo..max (บอลลูน 6–10 ตอบได้แค่ 6–10) */
   const wrap = h('div', { class: 'sk1 ia' }), pane = h('div', { class: 'sk1-pane' }), list = h('div', { class: 'sk1-rows rvl' });
-  pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene" role="img" aria-label="ภาพ${sc.name}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="sk1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#sk1cl)">${sc.svg}<g class="sk1-tags"></g></g><rect width="700" height="520" rx="22" fill="none" stroke="#E5DFF2" stroke-width="3"/></svg>`;
+  pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene" role="img" aria-label="ภาพ${sc.name}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="sk1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#sk1cl)">${p1Ink(sc.svg)}<g class="sk1-tags"></g></g></svg>`;
   const tip = h('div', { class: 'sk1-tip' }, 'แตะของในภาพ จะขึ้นเลขให้นับ'); pane.append(tip);
   const svg = pane.querySelector('svg'), tapped = {}, info = k => sc.info[k];
   const tagL = svg.querySelector('.sk1-tags'); /* ฉากนิ่ง: ป้ายเลขอยู่ชั้นบนสุด (ไม่ถูกพุ่ม/เมฆบัง) · บอลลูนลอย: ป้ายอยู่ในบอลลูน ลอยไปด้วยกัน */
@@ -46088,7 +46217,7 @@ Object.assign(Q, {
     return { prompt, say: `ตามหาเลข ${a} และเลข ${b} ที่ซ่อนอยู่ในภาพให้ครบ ระวังเลขหลอกด้วยนะ`, __kind: 'hideDigit', __hide: sc, __sig: 'hideDigit ' + targets + ' ' + Math.random().toString(36).slice(2, 8),
       mount(bd, ctx) {
         const wrap = h('div', { class: 'sk1 hd1 ia' }), pane = h('div', { class: 'sk1-pane' }), side = h('div', { class: 'hd1-side rvl' });
-        pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene hd1-scene" role="img" aria-label="ภาพ${sc.theme}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="hd1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#hd1cl)">${sc.svg}<g class="hd1-marks"></g></g><rect width="700" height="520" rx="22" fill="none" stroke="#E5DFF2" stroke-width="3"/></svg>`;
+        pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene hd1-scene" role="img" aria-label="ภาพ${sc.theme}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="hd1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#hd1cl)">${p1Ink(sc.svg)}<g class="hd1-marks"></g></g></svg>`;
         const svg = pane.querySelector('svg'), marks = svg.querySelector('.hd1-marks'), found = new Set(), bad = new Set();
         const need = d => sc.items.filter(it => it.t && it.d === d).length, got = d => [...found].filter(n => sc.items[n].d === d).length;
         const rows = {}, hearts = h('div', { class: 'hd1-hearts', 'aria-label': 'หัวใจ' });
@@ -46228,7 +46357,7 @@ Object.assign(Q, {
         function draw() {
           const r = R[k]; dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('');
           order.innerHTML = `เลือกหีบที่มีเหรียญ<b class="${r.more ? 'more' : 'less'}">${r.more ? 'มากกว่า' : 'น้อยกว่า'}</b>`;
-          slots.forEach((s, i) => { const o = openI === i || over; s.sv.innerHTML = `<svg viewBox="-6 -30 272 256">${cm1Chest(nOf(i), o, cols[i])}</svg>`; s.sv.classList.toggle('open', o); s.pickB.disabled = over; });
+          slots.forEach((s, i) => { const o = openI === i || over; s.sv.innerHTML = `<svg viewBox="-6 -30 272 256">${p1Ink(cm1Chest(nOf(i), o, cols[i]))}</svg>`; s.sv.classList.toggle('open', o); s.pickB.disabled = over; });
         }
         function choose(i) {
           if (over) return; const r = R[k], ok = r.more ? nOf(i) > nOf(1 - i) : nOf(i) < nOf(1 - i);
@@ -46253,7 +46382,7 @@ Object.assign(Q, {
         const wrap = h('div', { class: 'cm1 bp1 ia' }), top = h('div', { class: 'cm1-top' }), order = h('div', { class: 'cm1-order rvl' }), dots = h('div', { class: 'cw1-dots' }), left = h('div', { class: 'bp1-left' });
         const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 760 440'); svg.setAttribute('class', 'bp1-sky');
         top.append(dots, order, left); wrap.append(top, svg); wrap.addEventListener('click', e => e.stopPropagation()); bd.append(wrap);
-        const BG = `<defs><linearGradient id="bp1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient></defs><rect width="760" height="440" rx="22" fill="url(#bp1g)"/>` + sk1Cloud(120, 80, .8) + sk1Cloud(560, 60, .7) + sk1Cloud(380, 170, .5) + `<g transform="translate(0 -80) scale(1.086 1)" opacity=".45">${sk1City()}</g>`;
+        const BG = p1Ink(`<defs><linearGradient id="bp1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient></defs><rect width="760" height="440" rx="22" fill="url(#bp1g)"/>` + sk1Cloud(120, 80, .8) + sk1Cloud(560, 60, .7) + sk1Cloud(380, 170, .5) + `<g transform="translate(0 -80) scale(1.086 1)" opacity=".45">${sk1City()}</g>`);
         let k = 0, B = [], popped = 0, over = false, last = performance.now(); const COL = SK1_BCOL;
         function round() {
           const r = R[k]; popped = 0; dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('');
@@ -46262,7 +46391,7 @@ Object.assign(Q, {
           paint();
         }
         function paint() {
-          svg.innerHTML = `<defs><clipPath id="bp1c"><rect width="760" height="440" rx="22"/></clipPath></defs><g clip-path="url(#bp1c)"><g class="bp1-bg">${BG}</g>` + B.map((b, i) => b.gone ? '' : `<g class="bp1-b" data-i="${i}" transform="translate(${(b.x + Math.sin(b.ph) * 14).toFixed(1)} ${b.y.toFixed(1)})"><rect x="-40" y="-122" width="80" height="126" fill="transparent"/>${sk1G(0, 0, .95, SK1_IT.balloon.d(b.c[1], b.c[2]))}<text x="0" y="-56" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" stroke="${b.c[3]}" stroke-width="5" paint-order="stroke" style="font-family:var(--font-num)">${b.v}</text></g>`).join('') + `<g class="bp1-fx"></g></g>`;
+          svg.innerHTML = `<defs><clipPath id="bp1c"><rect width="760" height="440" rx="22"/></clipPath></defs><g clip-path="url(#bp1c)"><g class="bp1-bg">${BG}</g>` + B.map((b, i) => b.gone ? '' : `<g class="bp1-b" data-i="${i}" transform="translate(${(b.x + Math.sin(b.ph) * 14).toFixed(1)} ${b.y.toFixed(1)})"><rect x="-40" y="-122" width="80" height="126" fill="transparent"/>${sk1G(0, 0, .95, p1Ink(SK1_IT.balloon.d(b.c[1], b.c[2])))}<text x="0" y="-56" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" stroke="${b.c[3]}" stroke-width="5" paint-order="stroke" style="font-family:var(--font-num)">${b.v}</text></g>`).join('') + `<g class="bp1-fx"></g></g>`;
         }
         function burst(x, y, good) { const fx = svg.querySelector('.bp1-fx'); const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'bp1-burst');
           g.innerHTML = Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2, d = 46; return `<g style="--tx:${(Math.cos(a) * d).toFixed(1)}px;--ty:${(Math.sin(a) * d).toFixed(1)}px">${sk1P(Array.from({ length: 10 }, (_, j) => { const aa = -Math.PI / 2 + j * Math.PI / 5, rr = j % 2 ? 4 : 10; return [x + rr * Math.cos(aa), y + rr * Math.sin(aa)]; }), good ? pick(['#FFD23F', '#FF8FB8', '#7FB8F0', '#7DD3A8']) : '#C9C3D8', 'none', 0)}</g>`; }).join('');
@@ -46294,7 +46423,7 @@ const PW1_K = '#3A3366', PW1_F = 'font-family:var(--font-num)';
 const pw1T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${o.s || 22}" font-weight="800" fill="${o.c || '#2B2550'}"${o.th ? '' : ` style="${PW1_F}"`}>${s}</text>`;
 const pw1Pill = (x, y, txt, c = '#6A55D6') => sk1R(x - txt.length * 7.6 - 18, y - 22, txt.length * 15.2 + 36, 40, '#fff', '#8E7CF0', 20, 3) + pw1T(x, y + 7, txt, { s: 20, c, th: 1 });
 const pw1Candy = (x, y, c) => sk1P([[x - 9, y], [x - 17, y - 7], [x - 17, y + 7]], c, PW1_K, 1.3) + sk1P([[x + 9, y], [x + 17, y - 7], [x + 17, y + 7]], c, PW1_K, 1.3) + sk1C(x, y, 9, c, PW1_K, 1.6) + sk1C(x - 3, y - 3, 2.4, '#fff', 'none', 0);
-const pw1Cookie = (x, y) => sk1C(x, y, 15, '#E9B872', '#A8743A', 2) + sk1C(x - 5, y - 4, 2.4, '#6B3F1F', 'none', 0) + sk1C(x + 5, y + 2, 2.4, '#6B3F1F', 'none', 0) + sk1C(x - 1, y + 7, 2.4, '#6B3F1F', 'none', 0);
+const pw1Cookie = (x, y) => p1Art('cookie', x, y + 18, 40); /* v357 ภาพจากคลัง ART ของเกมหลัก */
 const PW1_CC = ['#F25C6B', '#5AAEF2', '#4CC48A', '#FFB347', '#A77BF3'];
 function pw1Spots(n, x0, y0, w, hh, gap) { for (let t = 0; t < 40; t++) { const P = []; for (let u = 0; u < 700 && P.length < n; u++) { const x = x0 + Math.random() * w, y = y0 + Math.random() * hh; if (P.every(([a, b]) => Math.hypot(a - x, b - y) > gap)) P.push([x, y]); } if (P.length === n) return P; } return Array.from({ length: n }, (_, i) => [x0 + (i % 4) * gap, y0 + Math.floor(i / 4) * gap]); }
 
@@ -46351,7 +46480,7 @@ Object.assign(Q, {
         const opts = h('div', { class: 'pw1-opts' }), msg = h('div', { class: 'cm1-msg' });
         top.append(dots, ask); wrap.append(top, svg, opts, msg); wrap.addEventListener('click', e => e.stopPropagation()); bd.append(wrap);
         let k = 0, g = null, busy = false;
-        function show(done) { svg.innerHTML = `<rect width="600" height="340" rx="22" fill="#F7FBFF"/>` + g.draw(done); }
+        function show(done) { svg.innerHTML = `<rect width="600" height="340" rx="22" fill="#F7FBFF"/>` + p1Ink(g.draw(done)); }
         function round() {
           const r = R[k]; g = PW1_GAMES[r.kind](r.w, r.a); busy = false; msg.textContent = '';
           dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('');
@@ -46385,8 +46514,9 @@ Object.assign(Q, {
    ========================================================= */
 const AD1_K = '#3A3366';
 const ad1T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 22}" font-weight="800" fill="${o.c || '#2B2550'}"${o.th ? '' : ' style="font-family:var(--font-num)"'}>${s}</text>`;
-const ad1Donut = (x, y) => sk1C(x, y, 15, '#F7B7D0', '#C46A8E', 2) + sk1C(x, y, 5, '#FFFDF8', '#C46A8E', 1.5) + `<path d="M${x - 8} ${y - 8} l3 2 M${x + 6} ${y - 9} l2 3 M${x + 9} ${y + 4} l-3 2" stroke="#5AAEF2" stroke-width="2"/>`;
-const ad1Fish = (x, y, c) => sk1P([[x - 18, y], [x - 28, y - 9], [x - 28, y + 9]], c, AD1_K, 1.6) + sk1E(x, y, 20, 12, c, AD1_K, 2) + sk1C(x + 9, y - 3, 2.4, AD1_K, 'none', 0);
+const ad1Donut = (x, y) => p1Art('donut', x, y + 18, 40); /* v357 ภาพจากคลัง ART ของเกมหลัก */
+const AD1_FPAL = { '#F25C6B': 'coral', '#5AAEF2': 'sky', '#FFB347': 'orange' };
+const ad1Fish = (x, y, c) => p1Art('fish', x, y + 18, 46, { flip: true, tint: ['sky', AD1_FPAL[c] || 'sky'] });
 const ad1Banana = (x, y) => `<path d="M${x - 16} ${y - 6} q16 26 34 0 q-16 14 -34 0 z" fill="#FFD84D" stroke="#C99A1E" stroke-width="2"/><path d="M${x - 16} ${y - 6} l-3 -3" stroke="#6B4A2B" stroke-width="3"/>`;
 const ad1Monkey = (x, y, k = 1) => sk1G(x, y, k, sk1C(-22, -40, 10, '#B9845A', AD1_K, 2) + sk1C(22, -40, 10, '#B9845A', AD1_K, 2) + sk1E(0, -12, 20, 22, '#9A6A43', AD1_K, 2.5) + sk1C(0, -42, 20, '#9A6A43', AD1_K, 2.5) + sk1E(0, -36, 13, 10, '#F3DCC3') + sk1C(-6, -46, 2.6, AD1_K, 'none', 0) + sk1C(6, -46, 2.6, AD1_K, 'none', 0) + `<path d="M-5 -34 q5 4 10 0" stroke="${AD1_K}" stroke-width="1.8" fill="none"/>`);
 const ad1Gem = (x, y, c) => sk1P([[x - 11, y - 4], [x - 5, y - 12], [x + 5, y - 12], [x + 11, y - 4], [x, y + 12]], c, AD1_K, 1.6) + `<path d="M${x - 11} ${y - 4} h22" stroke="#fff" stroke-width="1.2" opacity=".7"/>`;
@@ -46405,7 +46535,7 @@ const AD1_GAMES = {
       ask: st => st.ready ? 'ในถาดมีขนมทั้งหมดกี่ชิ้น' : `ลูกค้าสั่งคุกกี้ ${a} ชิ้น โดนัท ${b} ชิ้น แตะขนมใส่ถาด`,
       draw: st => sk1R(20, 50, 300, 270, '#FFF3DD', AD1_K, 14, 3) + ad1T(170, 82, 'ตู้ขนม', { s: 18, c: '#C47A1E', th: 1 }) + sk1R(34, 140, 272, 9, '#C98F5A', 'none', 2, 0) + sk1R(34, 230, 272, 9, '#C98F5A', 'none', 2, 0) +
         items.map((it, i) => it.m ? '' : `<g data-t="i${i}" class="ad1-tap">${it.k === 'c' ? pw1Cookie(it.x, it.y) : ad1Donut(it.x, it.y)}</g>`).join('') +
-        sk1G(520, 170, 1.15, SK1_IT.cat.d()) + ad1Bubble(470, 40, 210, `คุกกี้ ${a} · โดนัท ${b}`) + ad1T(470, 84, `ใส่แล้ว คุกกี้ ${items.filter(i => i.m && i.k === 'c').length} โดนัท ${items.filter(i => i.m && i.k === 'd').length}`, { s: 14, c: '#8E86B5', th: 1 }) +
+        p1Move('p1-bob', sk1G(520, 170, 1.15, SK1_IT.cat.d()), -1.1) + ad1Bubble(470, 40, 210, `คุกกี้ ${a} · โดนัท ${b}`) + ad1T(470, 84, `ใส่แล้ว คุกกี้ ${items.filter(i => i.m && i.k === 'c').length} โดนัท ${items.filter(i => i.m && i.k === 'd').length}`, { s: 14, c: '#8E86B5', th: 1 }) +
         sk1E(452, 268, 112, 42, '#E9E3F5', AD1_K, 3) + inTray(st).map(it => `<g class="ad1-new">${it.k === 'c' ? pw1Cookie(it.x, it.y) : ad1Donut(it.x, it.y)}</g>`).join('') + (st.done ? sk1C(560, 220, 16, '#FFD23F', '#C98A12', 2.5) + ad1T(560, 227, '฿', { s: 16, c: '#7A4A00' }) : ''),
       tap(t, st) { const it = items[+t.slice(1)]; if (!it || it.m) return; const want = it.k === 'c' ? a : b, have = items.filter(x => x.m && x.k === it.k).length;
         if (have >= want) return `ลูกค้าสั่ง${it.k === 'c' ? 'คุกกี้' : 'โดนัท'}แค่ ${want} ชิ้น`; it.m = true; sfx.pop && sfx.pop(have);
@@ -46452,17 +46582,17 @@ const AD1_GAMES = {
     return { ready: true, hint: 'แตะช่องที่ยังว่างในถัง จะขึ้นเลขให้นับ', ask: () => `ถังมี 10 ช่อง เติมสีฟ้าแล้ว ${a} ช่อง ต้องเติมสีเหลืองอีกกี่ช่องจึงเต็ม`,
       draw: st => `<rect width="600" height="340" rx="22" fill="#2B2F6B"/>` + Array.from({ length: 26 }, (_, i) => sk1C((i * 211) % 590 + 5, (i * 97) % 330 + 5, 1.4, '#FFE9A8', 'none', 0)).join('') +
         sk1R(76, 30, 78, 280, '#3E4488', '#AEB3E6', 12, 3) + Array.from({ length: 10 }, (_, i) => sk1R(86, 300 - (i + 1) * 26 + 3, 58, 21, i < a ? '#5AAEF2' : st.done ? '#FFD23F' : '#2A2F66', i < a || st.done ? AD1_K : '#5A61A8', 4, 1.5)).join('') + ad1T(115, 24, '10 ช่อง', { s: 14, c: '#FFE9A8', th: 1 }) +
-        `<g class="ad1-rocket">` + `<g transform="translate(300 190)">` + sk1P([[0, -80], [30, -28], [30, 52], [-30, 52], [-30, -28]], '#F4F1FF', AD1_K, 3) + sk1C(0, -16, 14, '#7FB8F0', AD1_K, 2.5) + sk1P([[-30, 24], [-52, 62], [-30, 52]], '#F25C6B', AD1_K, 2) + sk1P([[30, 24], [52, 62], [30, 52]], '#F25C6B', AD1_K, 2) + (st.done ? sk1P([[-16, 54], [16, 54], [0, 98]], '#FFB347', '#FFE9A8', 2) : '') + '</g></g>' +
+        `<g class="ad1-rocket"><g class="p1-float">` + `<g transform="translate(300 190)">` + sk1P([[0, -80], [30, -28], [30, 52], [-30, 52], [-30, -28]], '#F4F1FF', AD1_K, 3) + sk1C(0, -16, 14, '#7FB8F0', AD1_K, 2.5) + sk1P([[-30, 24], [-52, 62], [-30, 52]], '#F25C6B', AD1_K, 2) + sk1P([[30, 24], [52, 62], [30, 52]], '#F25C6B', AD1_K, 2) + (st.done ? sk1P([[-16, 54], [16, 54], [0, 98]], '#FFB347', '#FFE9A8', 2) : '') + '</g></g></g>' +
         ad1Sent(470, 100, [a, '+', st.done ? b : '?'], { sym: '#FFE9A8', col: [AD1_BLU, 0, { f: '#FFF0B3', st: '#C99A00', c: '#9A6400' }] }) + ad1T(470, 176, '= 10', { s: 34, c: '#FFE9A8' }) + (st.done ? ad1T(470, 250, 'จรวดทะยาน!', { s: 20, c: '#FFE9A8', th: 1 }) : ''),
       steps: [{ ans: b }], dots: () => P }; },
-  fish(a, b, mode) { const sc = st => { let s = `<rect y="150" width="600" height="190" fill="#9ED3F5"/><path d="M0 152 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#fff" stroke-width="3" fill="none"/>` + sk1R(0, 110, 170, 44, '#C98F5A', AD1_K, 4, 2.5) + sk1G(80, 112, 1, SK1_IT.cat.d()) + `<path d="M100 74 L250 40 L254 200" stroke="#8A5A34" stroke-width="3" fill="none"/>`;
+  fish(a, b, mode) { const sc = st => { let s = `<rect y="150" width="600" height="190" fill="#9ED3F5"/><path d="M0 152 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#fff" stroke-width="3" fill="none"/>` + sk1R(0, 110, 170, 44, '#C98F5A', AD1_K, 4, 2.5) + p1Move('p1-bob', sk1G(80, 112, 1, SK1_IT.cat.d()), -.6) + `<path d="M100 74 L250 40 L254 200" stroke="#8A5A34" stroke-width="3" fill="none"/>`;
       s += sk1R(320, 20, 260, 120, '#fff', '#E0D9EE', 14, 2) + ad1T(450, 42, 'ถังปลา', { s: 14, c: '#8E86B5', th: 1 }); for (let i = 0; i < a + b; i++) s += ad1Fish(356 + (i % 5) * 48, 70 + Math.floor(i / 5) * 34, i < a ? '#F25C6B' : '#5AAEF2');
       return s + ad1T(380, 132, `ได้ ${a} ตัว`, { s: 14, c: '#E5487A', th: 1 }) + ad1T(500, 132, `ตกเพิ่มอีก ${b} ตัว`, { s: 14, c: '#2F7BD0', th: 1 }) + [[150, 260], [330, 220], [470, 290]].map(([x, y]) => ad1Fish(x, y, '#FFB347')).join(''); };
     const P = Array.from({ length: a + b }, (_, i) => [356 + (i % 5) * 48, 70 + Math.floor(i / 5) * 34]);
     return ad1Story(`แมวตกปลาได้ ${a} ตัว แล้วตกได้อีก ${b} ตัว`, 'แมวมีปลาทั้งหมดกี่ตัว', a, b, mode, sc, P, 'ปลา'); },
-  monkey(a, b, mode) { const sc = st => { let s = `<path d="M0 330 Q300 280 600 330 L600 340 L0 340Z" fill="#CBEAB9"/>` + sk1R(24, 60, 24, 270, '#A9744A', AD1_K, 4, 2) + sk1C(36, 60, 70, '#7CCB7A') + ad1Monkey(190, 300, 1.5) + sk1E(190, 318, 70, 14, '#C98F5A', AD1_K, 2);
+  monkey(a, b, mode) { const sc = st => { let s = `<path d="M0 330 Q300 280 600 330 L600 340 L0 340Z" fill="#CBEAB9"/>` + sk1R(24, 60, 24, 270, '#A9744A', AD1_K, 4, 2) + sk1C(36, 60, 70, '#7CCB7A') + p1Move('p1-bob', ad1Monkey(190, 300, 1.5), -.4) + sk1E(190, 318, 70, 14, '#C98F5A', AD1_K, 2);
       for (let i = 0; i < a; i++) s += ad1Banana(150 + (i % 4) * 28, 304 - Math.floor(i / 4) * 16);
-      s += ad1Monkey(460, 290, 1.3); for (let i = 0; i < b; i++) s += ad1Banana(420 + (i % 4) * 26, 214 - Math.floor(i / 4) * 16);
+      s += p1Move('p1-bob', ad1Monkey(460, 290, 1.3), -1.7); for (let i = 0; i < b; i++) s += ad1Banana(420 + (i % 4) * 26, 214 - Math.floor(i / 4) * 16);
       return s + ad1T(190, 186, `ลิงเก็บได้ ${a} ผล`, { s: 16, c: '#C47A1E', th: 1 }) + ad1T(460, 150, `เพื่อนนำมาให้อีก ${b} ผล`, { s: 16, c: '#2F7BD0', th: 1 }) + `<path d="M410 230 Q320 200 250 270" stroke="#8E7CF0" stroke-width="3" fill="none" stroke-dasharray="7 6"/>`; };
     const P = [...Array.from({ length: a }, (_, i) => [150 + (i % 4) * 28, 300 - Math.floor(i / 4) * 16]), ...Array.from({ length: b }, (_, i) => [420 + (i % 4) * 26, 210 - Math.floor(i / 4) * 16])];
     return ad1Story(`ลิงเก็บกล้วยได้ ${a} ผล เพื่อนนำมาให้อีก ${b} ผล`, 'ลิงมีกล้วยทั้งหมดกี่ผล', a, b, mode, sc, P, 'กล้วย'); }
@@ -46493,24 +46623,30 @@ Object.assign(Q, {
         const opts = h('div', { class: 'pw1-opts' }), msg = h('div', { class: 'cm1-msg' });
         top.append(dots, ask); wrap.append(top, svg, opts, msg); wrap.addEventListener('click', e => e.stopPropagation()); bd.append(wrap);
         let k = 0, g = null, st = null, busy = false, tagged = [];
-        const paint = () => { svg.innerHTML = `<rect width="600" height="340" rx="22" fill="#F7FBFF"/>` + g.draw(st) + (st.help ? g.dots(st).map(([x, y], i) => `<g class="ad1-tag"><circle cx="${x}" cy="${y - 18}" r="12" fill="#8E7CF0" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y - 13}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${i + 1}</text></g>`).join('') : '');
-          ask.textContent = g.ask(st); dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join(''); };
+        const paint = () => { svg.innerHTML = `<rect width="600" height="340" rx="22" fill="#F7FBFF"/>` + p1Ink(g.draw(st)) + (st.help ? g.dots(st).map(([x, y], i) => `<g class="ad1-tag"><circle cx="${x}" cy="${y - 18}" r="12" fill="#8E7CF0" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y - 13}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${i + 1}</text></g>`).join('') : '');
+          ask.textContent = g.ask(st); dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join(''); st.pc = (st.pc || 0) + 1; }; /* v357 st.pc = วาดไปแล้วกี่ครั้ง (ภาพเคลื่อนไหวตอนเปิดข้อเล่นแค่ครั้งแรก) */
         function choices() { opts.innerHTML = ''; if (!g.ready && !st.ready) return; const sp = g.steps[st.step]; if (!sp) return;
-          (sp.opts || ad1Opts(sp.ans)).forEach(v => opts.append(h('button', { class: 'pw1-o' + (sp.opts ? ' ad1-sent' : ''), 'data-v': v, onclick: e => { e.stopPropagation(); answer(v, e.currentTarget); } }, String(v)))); }
-        function round() { const r = R[k]; g = AD1_GAMES[r.kind](r.a, r.b, mode, r); st = { step: 0, ready: g.ready, done: false, help: false }; g.init && g.init(st); busy = false; msg.textContent = ''; paint(); choices(); say(g.ask(st)); }
+          const O = sp.opts || ad1Opts(sp.ans), wide = sp.wide != null ? sp.wide : O.some(x => !/^\d+$/.test(String(x))); O.forEach(v => opts.append(h('button', { class: 'pw1-o' + (wide ? ' ad1-sent' : '') + (sp.cls ? ' ' + sp.cls : ''), 'data-v': v, onclick: e => { e.stopPropagation(); answer(v, e.currentTarget); } }, String(v)))); }
+        function round() { const r = R[k]; g = AD1_GAMES[r.kind](r.a, r.b, mode, r); st = { step: 0, ready: g.ready, done: false, help: false, wrong: 0, pc: 0 }; g.init && g.init(st); busy = false; msg.textContent = ''; paint(); choices(); say(g.ask(st)); }
         function answer(v, btn) {
           if (busy) return; const sp = g.steps[st.step];
           if (String(v) !== String(sp.ans)) { btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad'); st.help = true; st.wrong = (st.wrong || 0) + 1; paint(); ctx.check(false, typeof g.hint === 'function' ? g.hint(st) : g.hint); return; }
           sfx.ok && sfx.ok(); st.step++; st.help = false;
-          if (st.step < g.steps.length) { paint(); choices(); return; }
-          busy = true; st.done = true; paint(); btn.classList.add('on'); opts.querySelectorAll('button').forEach(b => b !== btn && (b.disabled = true)); requestAnimationFrame(() => svg.classList.add('ad1-done'));
-          const r = R[k]; msg.textContent = g.doneMsg ? g.doneMsg(st) : r.kind === 'rocket' ? `ถูกต้อง! ${r.a} + ${r.b} = 10` : r.kind === 'towerMiss' ? `ถูกต้อง! ใต้ผ้ามี ${g.steps[0].ans} ชิ้น` : `ถูกต้อง! ${r.a} + ${r.b} = ${r.a + r.b}`;
-          setTimeout(() => { svg.classList.remove('ad1-done'); k++; if (k >= R.length) { k = R.length - 1; ctx.check(true); return; } round(); }, 1600);
+          if (st.step < g.steps.length) { paint(); choices(); g.onStep && g.onStep(st); return; }
+          finish(btn);
         }
-        svg.addEventListener('click', e => { e.stopPropagation(); if (busy || !g.tap) return; const t = e.target.closest('[data-t]'); if (!t) return; const was = st.ready, w = g.tap(t.dataset.t, st);
-          if (w) { msg.textContent = w; t.classList.remove('ad1-no'); void t.getBoundingClientRect(); t.classList.add('ad1-no'); return; } paint(); if (st.ready && !was) { choices(); say(g.ask(st)); } });
-        ask.reveal = () => { busy = true; st.done = true; st.step = g.steps.length; st.ready = true; paint(); msg.textContent = 'คำตอบคือ ' + g.steps.map(s => s.ans).join(' , '); };
-        wrap.__test = { R, now: () => k, st: () => st, g: () => g, answer: v => answer(v, opts.querySelector(`[data-v="${v}"]`) || h('button')) };
+        function finish(btn) { /* v357 แยกออกมา: เกมแตะในภาพ (st.win) จบข้อได้โดยไม่มีปุ่มคำตอบ */
+          busy = true; st.done = true; paint(); btn && btn.classList.add('on'); opts.querySelectorAll('button').forEach(b => b !== btn && (b.disabled = true)); requestAnimationFrame(() => svg.classList.add('ad1-done'));
+          const r = R[k]; msg.textContent = g.doneMsg ? g.doneMsg(st) : r.kind === 'rocket' ? `ถูกต้อง! ${r.a} + ${r.b} = 10` : r.kind === 'towerMiss' ? `ถูกต้อง! ใต้ผ้ามี ${g.steps[0].ans} ชิ้น` : `ถูกต้อง! ${r.a} + ${r.b} = ${r.a + r.b}`;
+          setTimeout(() => { svg.classList.remove('ad1-done'); k++; if (k >= R.length) { k = R.length - 1; ctx.check(true); return; } round(); }, g.doneMs || 1600);
+        }
+        const shake = id => { const t = svg.querySelector(`[data-t="${id}"]`); if (!t) return; t.classList.remove('ad1-no'); void t.getBoundingClientRect(); t.classList.add('ad1-no'); };
+        function onTap(id) { if (busy || !g.tap) return; const was = st.ready, w = g.tap(id, st);
+          if (w && typeof w === 'object') { st.help = true; st.wrong = (st.wrong || 0) + 1; paint(); shake(id); sfx.no && sfx.no(); ctx.check(false, w.bad || (typeof g.hint === 'function' ? g.hint(st) : g.hint)); return; } /* v357 แตะผิดในภาพ = ตอบผิด */
+          if (w) { msg.textContent = w; shake(id); return; } msg.textContent = st.note || ''; st.note = ''; paint(); if (st.win) { sfx.ok && sfx.ok(); finish(null); return; } if (st.ready && !was) { choices(); say(g.ask(st)); } }
+        svg.addEventListener('click', e => { e.stopPropagation(); const t = e.target.closest('[data-t]'); if (t) onTap(t.dataset.t); });
+        ask.reveal = () => { busy = true; g.solve && g.solve(st); st.done = true; st.step = g.steps.length; st.ready = true; paint(); msg.textContent = g.revealMsg ? g.revealMsg(st) : 'คำตอบคือ ' + g.steps.map(s => s.ans).join(' , '); };
+        wrap.__test = { R, now: () => k, st: () => st, g: () => g, tap: onTap, answer: v => answer(v, opts.querySelector(`[data-v="${v}"]`) || h('button')) };
         round();
       } };
   } });
@@ -46530,10 +46666,10 @@ Object.assign(Q, {
    ========================================================= */
 const SX_K = '#3A3366';
 const sxT = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 22}" font-weight="800" fill="${o.c || '#2B2550'}"${o.th ? '' : ' style="font-family:var(--font-num)"'}>${s}</text>`;
-const sxApple = (x, y) => sk1C(x, y, 15, '#F25C6B', SX_K, 2) + `<path d="M${x} ${y - 15} q2 -7 6 -9" stroke="#6B4A2B" stroke-width="2.6" fill="none"/>` + sk1E(x + 7, y - 17, 6, 3.4, '#4CC48A') + sk1E(x - 5, y - 5, 4, 6, '#fff').replace('fill=', 'opacity=".45" fill=');
-const sxRabbit = (x, y, k = 1) => sk1G(x, y, k, `<ellipse cx="-8" cy="-34" rx="7" ry="17" fill="${HFX.f('#FFFFFF', 'r')}" stroke="${SX_K}" stroke-width="2"/><ellipse cx="8" cy="-34" rx="7" ry="17" fill="${HFX.f('#FFFFFF', 'r')}" stroke="${SX_K}" stroke-width="2"/>` + sk1E(0, 6, 20, 16, '#FFFFFF', SX_K, 2.2) + sk1C(0, -12, 17, '#FFFFFF', SX_K, 2.2) + sk1C(-6, -14, 2.4, SX_K, 'none', 0) + sk1C(6, -14, 2.4, SX_K, 'none', 0) + sk1C(0, -7, 2.6, '#F07A9A', 'none', 0) + sk1E(-11, -6, 4, 2.5, '#FFC2D0') + sk1E(11, -6, 4, 2.5, '#FFC2D0'));
-const sxTurtle = (x, y, k = 1) => sk1G(x, y, k, sk1C(22, -4, 8, '#8FD08A', SX_K, 2) + sk1C(25, -6, 1.8, SX_K, 'none', 0) + sk1E(0, 0, 21, 14, '#5DBB7A', SX_K, 2.2) + `<path d="M-10 -8 l7 8 l-7 8 M10 -8 l-7 8 l7 8 M-3 0 h6" stroke="#2E7D4F" stroke-width="1.6" fill="none"/>`);
-const sxFrog = (x, y, k = 1) => sk1G(x, y, k, sk1E(0, 0, 20, 15, '#6CCB6A', SX_K, 2.2) + sk1C(-10, -13, 7.5, '#6CCB6A', SX_K, 2) + sk1C(10, -13, 7.5, '#6CCB6A', SX_K, 2) + sk1C(-10, -13, 3, SX_K, 'none', 0) + sk1C(10, -13, 3, SX_K, 'none', 0) + `<path d="M-7 3 q7 6 14 0" stroke="${SX_K}" stroke-width="1.8" fill="none"/>`);
+const sxApple = (x, y) => p1Art('apple', x, y + 17, 38); /* v357 ภาพจากคลัง ART ของเกมหลัก */
+const sxRabbit = (x, y, k = 1) => p1Move('p1-breathe', p1Art('rabbit', x, y + 22 * k, 88 * k), -Math.random() * 3);
+const sxTurtle = (x, y, k = 1) => p1Move('p1-bob', p1Art('turtle', x, y + 15 * k, 66 * k), -Math.random() * 3);
+const sxFrog = (x, y, k = 1) => p1Art('frog', x, y + 16 * k, 54 * k);
 const sxGem = (x, y, c) => sk1P([[x - 11, y - 4], [x - 5, y - 12], [x + 5, y - 12], [x + 11, y - 4], [x, y + 12]], c, SX_K, 1.6) + `<path d="M${x - 11} ${y - 4} h22" stroke="#fff" stroke-width="1.2" opacity=".7"/>`;
 const sxBox = (x, y, v, o = {}) => sk1R(x - 26, y - 28, 52, 52, o.f || '#fff', o.st || '#CFC7E6', 12, 3).replace('/>', o.d ? ' stroke-dasharray="7 5"/>' : '/>') + sxT(x, y + 10, v, { s: 30, c: o.c || '#2B2550' });
 const sxSent = (x, y, parts, o = {}) => parts.map((p, i) => { const cx = x + (i - (parts.length - 1) / 2) * 60; return p === '+' || p === '−' || p === '=' ? sxT(cx, y + 10, p, { s: 32, c: o.sym }) : sxBox(cx, y, p === null ? '' : p, p === '?' ? { d: 1, c: '#E5487A', st: '#E5487A' } : p === null ? { d: 1 } : (o.col || [])[i] || {}); }).join('');
@@ -46671,6 +46807,270 @@ Object.assign(AD1_GAMES, {
       doneMsg: () => `ถูกต้อง! ${a} − ${b} = ${a - b}`,
       steps: [{ ans: a, opts: nums }, { ans: '−', opts: ['+', '−'] }, { ans: b, opts: nums }, { ans: a - b }], dots: () => [] }; }
 });
+
+/* =========================================================
+   v357 (ผู้ใช้ขอ: “ทำให้มีการขยับ ๆ ไหว ๆ นิดนึง … ลายเส้นทำให้เหมือนเกมหลัก”): แบบฝึกหัดเสริม ป.1 บทที่ 4 จำนวนนับ 11 ถึง 20 (ด่าน 201–208)
+   ใช้โครง Q.addPlay ของ p1ax.js (ลงทะเบียนใน AD1_GAMES + AD1_GEN) · ภาพจากคลัง ART ของเกมหลัก (p1Art ใน p1kt.js) · สุ่มใหม่ทุกครั้ง
+   201 แม่ไก่ออกไข่ (แผง 10 ฟอง + ไข่นอกแผง แตะนับต่อจาก 10)        202 ลานจอดรถ 2 ลาน (ลานละ 10 ช่อง = กรอบสิบ · ดูแล้วนับ / จอดให้ได้ตามป้าย)
+   203 บุรุษไปรษณีย์ (จดหมายเขียนแบบหนึ่ง บ้านเขียนอีกแบบ แตะบ้านที่ถูก) + Q.cakeWrite เขียนอายุบนเค้กวันเกิด
+   204 โรงงานมัดดินสอ (ใส่ถาดครบ 10 แท่งแล้วกด “มัด” → รูปกระจาย)     205 กระต่ายกับกบบนเส้นจำนวน (ทายก่อนว่าใครไกลกว่า แล้วดูกระโดดจริง)
+   206 จระเข้หิว (> < = ปากอ้าไปทางที่มากกว่า)                         207 รถไฟโบกี้ตัวเลข (แตะต่อโบกี้ตามลำดับ ขึ้นเนิน/ลงเนิน)
+   208 ปลาหลบในปะการัง (หาส่วนย่อยที่ซ่อน / หาส่วนรวม)
+   ตอบผิดครั้งแรก = ภาพช่วย (กรอบสิบ เส้นจำนวน เลขนับ) · ครั้งที่สอง = บอกวิธีคิดทีละขั้น · ไฟล์นี้อยู่หลัง p1sx.js ก่อน app/lessons.js
+   ========================================================= */
+const TX1_PALS = ['coral', 'sky', 'mint', 'yellow', 'lilac', 'orange'];
+const txF = k => `fill="url(#g-${k})" stroke="${PAL[k][3]}" stroke-width="1.6"`;
+const txL = k => `fill="url(#l-${k})" stroke="${PAL[k][3]}" stroke-width="1.6"`;
+const txOpts = (ans, lo = 11, hi = 20) => { const o = new Set([ans]); [ans - 1, ans + 1, ans - 2, ans + 2, ans + 3, ans - 3].forEach(v => { if (o.size < 4 && v >= lo && v <= hi) o.add(v); }); return [...o].sort((x, y) => x - y); };
+const txTag = (x, y, v, c = '#8E7CF0') => `<g class="ad1-tag"><circle cx="${x}" cy="${y}" r="12" fill="${c}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="font-family:var(--font-num)">${v}</text></g>`;
+const txBadge = (x, y, txt, c = '#F2AE2E') => `<g class="ad1-tag"><rect x="${x - 34}" y="${y - 17}" width="68" height="34" rx="17" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${txt}</text></g>`;
+const txBtn = (x, y, w, txt, t, on) => `<g data-t="${t}" class="ad1-tap${on ? ' sx-pulse' : ''}"><rect x="${x - w / 2}" y="${y - 22}" width="${w}" height="44" rx="14" fill="${on ? '#2FBF8C' : '#FFFDF8'}" stroke="${on ? '#1E9C70' : '#DCD6EA'}" stroke-width="2"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="19" font-weight="800" fill="${on ? '#fff' : '#9C97B6'}">${txt}</text></g>`;
+const txFmt = (v, f) => f === 'digit' ? String(v) : f === 'thai' ? thai(v) : WORD[v];
+/* ดินสอแนวตั้ง (ปลายแหลมลง) ลายเส้นแบบ ART */
+const txPencil = (x, yb, hh = 46, k = 'yellow') => `<rect x="${x - 5}" y="${yb - hh}" width="10" height="7" rx="2" fill="url(#l-pink)" stroke="${PAL.pink[3]}" stroke-width="1.2"/><rect x="${x - 5}" y="${yb - hh + 6}" width="10" height="${hh - 18}" ${txL(k)}/><path d="M${x - 5} ${yb - 12} L${x + 5} ${yb - 12} L${x} ${yb} Z" fill="#F8E0C2" stroke="${PAL.tan[3]}" stroke-width="1.2" stroke-linejoin="round"/><path d="M${x - 1.8} ${yb - 4.5} L${x + 1.8} ${yb - 4.5} L${x} ${yb} Z" fill="#5E5883"/><rect x="${x - 2.6}" y="${yb - hh + 9}" width="2" height="${hh - 24}" rx="1" fill="#fff" opacity=".55"/>`;
+const txWheel = (x, y, r = 9) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#g-grey)" stroke="${PAL.grey[3]}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r * .38}" fill="${PAL.grey[3]}"/>`;
+const txWagon = (x, yb, v, k) => `<rect x="${x}" y="${yb - 58}" width="80" height="46" rx="10" ${txL(k)}/><rect x="${x + 14}" y="${yb - 52}" width="52" height="34" rx="9" fill="#FFFDF8" stroke="${PAL[k][3]}" stroke-width="1.4"/>` + ad1T(x + 40, yb - 25, v, { s: 26 }) + txWheel(x + 18, yb - 9) + txWheel(x + 62, yb - 9);
+const txEngine = (x, yb) => `<rect x="${x + 6}" y="${yb - 80}" width="40" height="34" rx="6" ${txL('coral')}/><rect x="${x + 14}" y="${yb - 74}" width="24" height="18" rx="4" fill="#CFE6FF" stroke="${PAL.sky[3]}" stroke-width="1.3"/><rect x="${x}" y="${yb - 50}" width="92" height="38" rx="10" ${txL('coral')}/><rect x="${x + 62}" y="${yb - 74}" width="14" height="26" rx="3" ${txL('grey')}/><rect x="${x + 58}" y="${yb - 80}" width="22" height="8" rx="3" ${txL('grey')}/>` + p1Move('p1-float', `<circle cx="${x + 72}" cy="${yb - 92}" r="7" fill="#fff" opacity=".9"/><circle cx="${x + 82}" cy="${yb - 104}" r="9" fill="#fff" opacity=".75"/>`, -1) + txWheel(x + 20, yb - 9, 10) + txWheel(x + 48, yb - 9, 10) + txWheel(x + 74, yb - 9, 10);
+/* กรอบสิบเล็ก 5 × 2 ใส่ปลา (ภาพเดียวกับกรอบสิบของเกมหลัก) */
+const txFrame = (x, y, n, k, cell = 21) => { let s = `<rect x="${x - 3}" y="${y - 3}" width="${cell * 5 + 6}" height="${cell * 2 + 6}" rx="8" fill="#FFFDF8" stroke="#DCD6EA" stroke-width="1.6"/>`;
+  for (let i = 0; i < 10; i++) { const cx = x + (i % 5) * cell, cy = y + Math.floor(i / 5) * cell; s += `<rect x="${cx}" y="${cy}" width="${cell}" height="${cell}" fill="none" stroke="#E9E4F2" stroke-width="1.2"/>`; if (i < n) s += p1Art('fish', cx + cell / 2, cy + cell - 1, cell + 2, { tint: ['sky', k] }); }
+  return s; };
+/* จระเข้: ปากเป็นรูปเครื่องหมาย — '>' ปากอ้าไปทางซ้าย · '<' ทางขวา · '=' หุบเป็นสองแท่ง · 'sleep' หลับ */
+function txCroc(m, cx = 300, cy = 196) {
+  const G = 'green', ln = PAL[G][3], flip = m === '<', open = m === '>' || m === '<';
+  let s = `<ellipse cx="${cx + 92}" cy="${cy + 20}" rx="66" ry="24" ${txF(G)}/><path d="M${cx + 150} ${cy + 16} Q${cx + 200} ${cy + 10} ${cx + 224} ${cy + 34} Q${cx + 190} ${cy + 36} ${cx + 150} ${cy + 34} Z" ${txF(G)} stroke-linejoin="round"/>` +
+    [70, 112].map(dx => `<rect x="${cx + dx}" y="${cy + 34}" width="14" height="18" rx="6" ${txF(G)}/>`).join('') + [80, 100, 120, 140].map(dx => `<circle cx="${cx + dx}" cy="${cy + 6}" r="4" fill="${PAL[G][2]}" opacity=".6"/>`).join('');
+  s += `<ellipse cx="${cx + 40}" cy="${cy + 2}" rx="34" ry="28" ${txF(G)}/>`;
+  if (open) {
+    const teeth = (y0, d) => [0, 1, 2, 3].map(i => { const t = (i + .6) / 4.6, x = cx + 30 - t * 82, y = y0 + d * t * 40; return `<path d="M${x - 5} ${y} l5 ${d * -8} l5 ${d * 8} z" fill="#fff" stroke="${PAL.white[3]}" stroke-width=".8"/>`; }).join('');
+    s += `<path d="M${cx + 34} ${cy - 8} L${cx - 52} ${cy - 50} Q${cx - 60} ${cy - 44} ${cx - 54} ${cy - 36} L${cx + 26} ${cy + 2} Z" ${txF(G)} stroke-linejoin="round"/>` + teeth(cy - 4, -1) +
+      `<path d="M${cx + 34} ${cy + 10} L${cx - 52} ${cy + 52} Q${cx - 60} ${cy + 46} ${cx - 54} ${cy + 38} L${cx + 26} ${cy + 2} Z" ${txF(G)} stroke-linejoin="round"/>` + teeth(cy + 8, 1) +
+      `<path d="M${cx + 26} ${cy + 2} L${cx - 46} ${cy - 30} L${cx - 46} ${cy + 34} Z" fill="#E5505E" opacity=".55"/>`;
+  } else if (m === '=') s += `<rect x="${cx - 52}" y="${cy - 22}" width="94" height="18" rx="8" ${txL(G)}/><rect x="${cx - 52}" y="${cy + 6}" width="94" height="18" rx="8" ${txL(G)}/>`;
+  else s += `<path d="M${cx - 54} ${cy - 12} Q${cx - 10} ${cy - 22} ${cx + 30} ${cy - 10} L${cx + 30} ${cy + 14} Q${cx - 10} ${cy + 24} ${cx - 54} ${cy + 12} Z" ${txF(G)}/><path d="M${cx - 50} ${cy + 1} Q${cx - 10} ${cy + 6} ${cx + 26} ${cy + 1}" stroke="${ln}" stroke-width="1.6" fill="none"/>`;
+  const eye = (x, y) => m === 'sleep' ? `<circle cx="${x}" cy="${y}" r="10" ${txF(G)}/><path d="M${x - 6} ${y + 1} q6 5 12 0" stroke="#2B2550" stroke-width="2" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="${x}" cy="${y}" r="10" ${txF(G)}/><circle cx="${x}" cy="${y}" r="6" fill="#fff"/><g class="p1-blink" style="--dl:-.4s"><circle cx="${x - 1.5}" cy="${y}" r="3.4" fill="#2B2550"/></g>`;
+  s += eye(cx + 30, cy - 28) + eye(cx + 52, cy - 24) + `<ellipse cx="${cx + 56}" cy="${cy + 10}" rx="6" ry="3.4" fill="#FF8FA3" opacity=".5"/>`;
+  if (m === 'sleep') s += p1Move('p1-float', ad1T(cx + 84, cy - 46, 'z', { s: 20, c: '#9F8FF0', th: 1 }) + ad1T(cx + 100, cy - 66, 'Z', { s: 26, c: '#9F8FF0', th: 1 }), -.8);
+  return `<g class="tx-croc">${flip ? `<g transform="translate(${cx * 2} 0) scale(-1 1)">${s}</g>` : s}</g>`;
+}
+
+Object.assign(AD1_GEN, {
+  c4Hen: (() => { let bag = []; return () => { if (!bag.length) bag = shuffle(range(11, 20)); return [bag.pop(), 0, 0]; }; })(),
+  c4Park: i => [i % 2 ? rnd(11, 15) : rnd(11, 20), 0, i % 2],
+  c4Mail: i => [rnd(11, 20), 0, i],
+  c4Pencil: i => [i < 2 ? rnd(11, 19) : rnd(11, 20), 0, 0],
+  c4Race: i => { if (i === 3) { const v = rnd(12, 19); return [v, v, 0]; } let a, b; do { a = rnd(11, 20); b = rnd(11, 20); } while (a === b); return [a, b, 0]; },
+  c4Croc: i => { if (i === 3) { const v = rnd(12, 19); return [v, v, 0]; } let a, b; do { a = rnd(11, 20); b = rnd(11, 20); } while (a === b); return [a, b, 0]; },
+  c4Train: i => [i < 2 ? 4 : 5, i % 2, 0],
+  c4Coral: i => { const w = rnd(11, 20); return [w, rnd(w - 10, 10), i % 2]; }
+});
+
+Object.assign(AD1_GAMES, {
+  /* 201 นับ 11–20: แผงไข่ 10 ฟอง + แม่ไก่ออกไข่เพิ่ม → แตะไข่นอกแผง นับต่อจาก 10 */
+  c4Hen(n) { const L = n - 10, cup = i => [64 + (i % 5) * 46, 172 + Math.floor(i / 5) * 50], out = i => [286 + (i % 5) * 36, 266 + Math.floor(i / 5) * 44];
+    return { ready: false, init(st) { st.ord = []; },
+      ask: st => st.ready ? 'มีไข่ทั้งหมดกี่ฟอง' : 'แผงมีไข่ 10 ฟอง แม่ไก่ออกไข่เพิ่ม แตะไข่นอกแผงทีละฟอง นับต่อจาก 10',
+      hint: st => st.wrong >= 2 ? `วิธีคิดทีละขั้น: แผงมี 10 ฟอง → นับไข่นอกแผงต่อ สิบเอ็ด สิบสอง … ไปจนครบ` : 'แผงมีไข่ 10 ฟอง นับต่อจาก 10 ชี้ไข่นอกแผงทีละฟอง',
+      draw(st) { let s = p1Sky({ ground: 236 }) + `<rect x="34" y="128" width="252" height="112" rx="18" ${txL('tan')}/>` + ad1T(160, 116, 'แผงละ 10 ฟอง', { s: 17, c: '#A87140', th: 1 });
+        for (let i = 0; i < 10; i++) { const [x, y] = cup(i); s += `<ellipse cx="${x}" cy="${y + 4}" rx="17" ry="8" fill="${PAL.tan[2]}" opacity=".55"/>` + p1Art('egg', x, y + 10, 44); }
+        s += `<ellipse cx="520" cy="262" rx="74" ry="17" ${txF('cookie')}/>` + `<path d="M452 258 q20 -10 40 0 q20 -10 40 0 q20 -10 40 0" stroke="${PAL.cookie[3]}" stroke-width="1.6" fill="none"/>` + `<g class="tx-hen">${p1Move('p1-bob', p1Art('hen', 522, 262, 124))}</g>`;
+        for (let i = 0; i < L; i++) { const [x, y] = out(i), j = st.ord.indexOf(i);
+          const egg = p1Art('egg', x, y, 46), anim = st.pc === 0 ? `<g class="tx-lay" style="--fx:${510 - x}px;--fy:${200 - y}px;--d:${(i * .3).toFixed(2)}s">${egg}</g>` : egg;
+          s += `<g data-t="e${i}" class="ad1-tap"><rect x="${x - 19}" y="${y - 40}" width="38" height="42" fill="transparent"/>${anim}</g>`;
+          if (j >= 0) s += txTag(x, y - 46, 11 + j, '#F2AE2E'); else if (st.help) s += txTag(x, y - 46, '?', '#B6B0CC'); }
+        if (st.help || st.done) s += txBadge(160, 128, '10 ฟอง');
+        if (st.done) s += ad1Bubble(300, 40, 230, `10 กับ ${L} เป็น ${n}`);
+        return s; },
+      tap(t, st) { const i = +t.slice(1); if (st.ready) return; if (st.ord.includes(i)) return 'ไข่ฟองนี้นับแล้ว'; st.ord.push(i); sfx.pop && sfx.pop(Math.min(st.ord.length, 9)); if (st.ord.length === L) st.ready = true; },
+      solve(st) { st.ord = range(0, L - 1); }, steps: [{ ans: n, opts: txOpts(n) }], dots: () => [], doneMsg: () => `ถูกต้อง! 10 กับอีก ${L} ฟอง เป็น ${n} ฟอง` }; },
+
+  /* 202 กรอบสิบ: ลานจอดรถ 2 ลาน ลานละ 10 ช่อง (2 แถว × 5) · lv 0 ดูแล้วนับ · lv 1 จอดให้ได้ตามป้าย (ลานแรกต้องเต็มก่อน) */
+  c4Park(n, _b, _m, r) { const lv = r.lv || 0, bay = i => [(i < 10 ? 34 : 316) + 8 + (i % 5) * 50, 104 + Math.floor((i % 10) / 5) * 74], tint = TX1_PALS.map(k => k).sort(() => Math.random() - .5), col = i => tint[i % tint.length];
+    const carAt = (i, cls, d = 0) => { const [x, y] = bay(i), c = p1Art('car', x + 23, y + 62, 50, { tint: ['coral', col(i)] }); return cls ? `<g class="${cls}" style="--d:${d.toFixed(2)}s">${c}</g>` : c; };
+    return { ready: lv === 0, init(st) { st.cars = new Set(); },
+      ask: st => lv === 0 ? 'ลานจอดรถมีรถจอดอยู่ทั้งหมดกี่คัน' : st.ready ? `ลานที่ 1 จอด 10 คัน ลานที่ 2 จอดกี่คัน` : `ป้ายบอกว่า “จอดรถให้ได้ ${n} คัน” แตะช่องจอดรถ (ลานที่ 1 ให้เต็มก่อน)`,
+      hint: st => lv === 0 ? (st.wrong >= 2 ? 'วิธีคิดทีละขั้น: ลานที่ 1 เต็ม = 10 คัน → นับต่อในลานที่ 2 สิบเอ็ด สิบสอง …' : 'ลานที่ 1 เต็ม 10 คัน แล้วนับต่อในลานที่ 2')
+        : `${n} คือ 10 กับ ${st.wrong >= 2 ? n - 10 : '…'} ลองนับรถในลานที่ 2`,
+      draw(st) { const lot = (x, lab) => `<rect x="${x}" y="92" width="268" height="164" rx="16" fill="#EEEBF5" stroke="#DCD6EA" stroke-width="2"/>` + ad1T(x + 134, 84, lab, { s: 16, c: '#7E6ED6', th: 1 });
+        let s = `<rect width="600" height="340" fill="#F4F8FF"/>` + p1Move('p1-sway', p1Art('tree', 18, 262, 70), -1.3) + p1Move('p1-sway', p1Art('tree', 584, 262, 70), -2.9) + lot(34, 'ลานที่ 1 (10 ช่อง)') + lot(316, 'ลานที่ 2 (10 ช่อง)');
+        s += `<rect y="270" width="600" height="70" fill="#D7D3E4"/><line x1="0" y1="305" x2="600" y2="305" stroke="#fff" stroke-width="4" stroke-dasharray="22 16"/>`;
+        const parked = lv === 0 ? range(0, n - 1) : [...st.cars].sort((a, b) => a - b);
+        for (let i = 0; i < 20; i++) { const [x, y] = bay(i), has = parked.includes(i);
+          s += `<g${lv ? ` data-t="b${i}" class="ad1-tap"` : ''}><rect x="${x}" y="${y}" width="46" height="66" rx="7" fill="${has ? '#FFFFFF' : '#F7F5FB'}" stroke="#C9C3DD" stroke-width="1.6" stroke-dasharray="${has ? '0' : '5 4'}"/>${has ? '' : ad1T(x + 23, y + 40, 'P', { s: 18, c: '#D7D3E4' })}`;
+          if (has) s += carAt(i, (lv === 0 && st.pc === 0) || (lv && st.last === i && !st.ready) ? 'tx-drive' : '', lv ? 0 : i * .07);
+          s += '</g>'; }
+        if (lv) s += ad1Bubble(300, 32, 260, `จอดรถให้ได้ ${n} คัน`) + ad1T(300, 330, `จอดแล้ว ${st.cars.size} คัน`, { s: 16, c: '#5E5883', th: 1 });
+        if (st.help || st.done) { s += txBadge(168, 180, '10 คัน'); parked.filter(i => i >= 10).forEach((i, j) => { const [x, y] = bay(i); s += txTag(x + 23, y + 12, 11 + j); }); }
+        return s; },
+      tap(t, st) { if (!lv || st.ready) return; const i = +t.slice(1), C = st.cars, top = [...C].filter(j => j < 10).length;
+        if (C.has(i)) { if (i < 10 && [...C].some(j => j >= 10)) return 'เอารถในลานที่ 2 ออกก่อนนะ'; C.delete(i); st.last = -1; return; }
+        if (C.size >= n) return `ป้ายบอก ${n} คัน จอดครบแล้ว`; if (i >= 10 && top < 10) return 'จอดลานที่ 1 ให้เต็ม 10 คันก่อนนะ';
+        C.add(i); st.last = i; sfx.pop && sfx.pop(Math.min(C.size, 9)); if (C.size === n) st.ready = true; },
+      solve(st) { st.cars = new Set(range(0, n - 1)); },
+      steps: lv ? [{ ans: n - 10, opts: ad1Opts(n - 10) }] : [{ ans: n, opts: txOpts(n) }], dots: () => [],
+      doneMsg: () => lv ? `ถูกต้อง! ${n} คือ 10 กับ ${n - 10}` : `ถูกต้อง! ลานที่ 1 มี 10 คัน ลานที่ 2 มี ${n - 10} คัน รวม ${n} คัน` }; },
+
+  /* 203 เขียน 11–20: จดหมายเขียนแบบหนึ่ง บ้านเขียนอีกแบบ → แตะบ้านที่เป็นจำนวนเดียวกัน */
+  c4Mail(n) { const fa = pick(['digit', 'thai', 'word']), fb = pick(['digit', 'thai', 'word'].filter(f => f !== fa)), others = shuffle(near(n, 6, 11, 20).filter(v => v !== n)).slice(0, 2), H = shuffle([n, ...others]), at = H.indexOf(n), X = [104, 300, 496];
+    return { ready: false, init(st) { st.to = -1; },
+      ask: () => `จดหมายเขียนว่า “${txFmt(n, fa)}” ส่งให้บ้านที่ป้ายเป็น${CW1_WHAT[fb]}ของจำนวนเดียวกัน แตะบ้านหลังนั้น`,
+      hint: st => st.wrong >= 2 ? `วิธีคิดทีละขั้น: “${txFmt(n, fa)}” อ่านว่า ${WORD[n]} → ${n === 20 ? 'ยี่สิบ คือ 2 สิบ' : `มี 1 สิบ กับ ${n - 10} หน่วย`} → หาป้ายที่อ่านว่า ${WORD[n]}` : `อ่าน “${txFmt(n, fa)}” ออกเสียง แล้วอ่านป้ายบ้านทีละหลังเทียบกัน`,
+      draw(st) { let s = p1Sky({ ground: 262 });
+        H.forEach((v, i) => { const x = X[i], ok = st.done && i === at;
+          s += `<g data-t="h${i}" class="ad1-tap"><rect x="${x - 84}" y="90" width="182" height="178" fill="transparent"/>${p1Art('house', x, 266, 150)}` +
+            `<line x1="${x}" y1="126" x2="${x}" y2="140" stroke="#B7AFCD" stroke-width="2"/><rect x="${x - 52}" y="94" width="104" height="34" rx="10" fill="#FFFDF8" stroke="${ok ? '#2FBF8C' : '#B7AFCD'}" stroke-width="${ok ? 3.5 : 2}"/>` + ad1T(x, 119, txFmt(v, fb), { s: fb === 'word' ? 19 : 23, th: fb !== 'digit' }) +
+            `<rect x="${x + 80}" y="230" width="5" height="36" fill="${PAL.tan[3]}"/><rect x="${x + 70}" y="212" width="26" height="20" rx="5" ${txL('red')}/>` + '</g>'; });
+        const letter = (x, y) => `<rect x="${x - 58}" y="${y - 30}" width="116" height="64" rx="8" fill="#FFFDF8" stroke="#B7AFCD" stroke-width="2"/><path d="M${x - 58} ${y - 28} L${x} ${y + 8} L${x + 58} ${y - 28}" stroke="#DCD6EA" stroke-width="2" fill="none"/>` + ad1T(x, y + 26, txFmt(n, fa), { s: fa === 'word' ? 19 : 24, c: '#E04D5E', th: fa !== 'digit' }) + `<rect x="${x + 32}" y="${y - 24}" width="18" height="20" rx="3" ${txL('sky')}/>`;
+        if (st.done) { const tx = X[at] + 83, ty = 214; s += `<g class="sx-fly" style="--fx:${300 - tx}px;--fy:${50 - ty}px"><g transform="translate(${tx} ${ty}) scale(.36) translate(${-tx} ${-ty})">${letter(tx, ty)}</g></g>`; }
+        else s += p1Move('p1-float', letter(300, 52));
+        return s; },
+      key: () => 'h' + at, tap(t, st) { const i = +t.slice(1); if (i === at) { st.to = i; st.win = true; return; } return { bad: null }; },
+      solve(st) { st.to = at; }, steps: [], dots: () => [], doneMs: 1900,
+      revealMsg: () => `จดหมาย “${txFmt(n, fa)}” ไปบ้านป้าย “${txFmt(n, fb)}”`,
+      doneMsg: () => `ถูกต้อง! “${txFmt(n, fa)}” กับ “${txFmt(n, fb)}” เป็นจำนวนเดียวกัน คือ ${WORD[n]}` }; },
+
+  /* 204 รูปกระจาย: ใส่ดินสอในถาดเครื่องมัดให้ครบ 10 แท่ง แล้วกด “มัด” → 1 มัด กับ … แท่ง → n = 10 + … */
+  c4Pencil(n) { const B = Math.floor(n / 10), ones = n % 10, pile = i => [64 + (i % 5) * 44, 124 + Math.floor(i / 5) * 46], slot = j => [334 + j * 22, 198], K = range(0, n - 1).map(i => TX1_PALS[i % 4]);
+    const sents = shuffle([`${n} = 10 + ${n - 10}`, n === 20 ? '20 = 2 + 0' : `${n} = 1 + ${ones}`, `${n} = 10 + ${n}`]);
+    return { ready: false, init(st) { st.at = range(0, n - 1).map(() => 'p'); st.bund = 0; st.last = -1; st.tied = 0; },
+      ask: st => !st.ready ? `มีดินสอ ${n} แท่ง แตะดินสอใส่ถาดให้ครบ 10 แท่ง แล้วแตะ “มัด”` : st.step === 0 ? `ดินสอ ${B} มัด กับอีกกี่แท่ง` : `เขียน ${n} ในรูปกระจาย`,
+      hint: st => !st.ready ? '1 มัดมีดินสอ 10 แท่ง ใส่ให้ครบ 10 แท่งก่อนจึงมัดได้' : st.step === 0 ? (st.wrong >= 2 ? `วิธีคิดทีละขั้น: ${n} แท่ง มัดไปแล้ว ${B * 10} แท่ง → นับดินสอที่เหลือบนโต๊ะ` : 'นับดินสอที่ยังไม่ได้มัด (ที่อยู่บนโต๊ะ)') : (st.wrong >= 2 ? `วิธีคิดทีละขั้น: 1 มัด = 10 → ${n} คือ 10 กับ ${n - 10} → ${n} = 10 + ${n - 10}` : '1 มัด คือ 10 แท่ง ไม่ใช่ 1 แท่ง'),
+      draw(st) { const rack = st.at.map((a, i) => a === 'r' ? i : -1).filter(i => i >= 0);
+        let s = `<rect width="600" height="340" fill="#F4F8FF"/><rect y="262" width="600" height="78" fill="#EFE6D6"/>` + `<rect x="30" y="118" width="250" height="196" rx="16" ${txL('tan')}/>` + ad1T(155, 108, 'โต๊ะดินสอ', { s: 16, c: '#A87140', th: 1 });
+        st.at.forEach((a, i) => { if (a !== 'p') return; const [x, y] = pile(i), pc = txPencil(x, y + 44, 42, K[i]);
+          s += `<g data-t="p${i}" class="ad1-tap"><rect x="${x - 18}" y="${y - 2}" width="36" height="48" fill="transparent"/>${st.pc === 0 ? `<g class="tx-drive" style="--d:${(i * .04).toFixed(2)}s">${pc}</g>` : pc}</g>`; });
+        s += `<rect x="304" y="78" width="270" height="172" rx="18" ${txL('lilac')}/><rect x="320" y="114" width="238" height="92" rx="10" fill="#FFFDF8" stroke="${PAL.lilac[3]}" stroke-width="1.6"/>` + ad1T(439, 102, 'เครื่องมัดดินสอ', { s: 17, c: '#5A45A6', th: 1 }) +
+          p1Move('p1-blink', `<circle cx="552" cy="96" r="6" fill="${rack.length === 10 ? '#2FBF8C' : '#FFD45C'}"/>`, -.5);
+        for (let j = 0; j < 10; j++) { const [x, y] = slot(j); s += `<rect x="${x - 9}" y="${y - 74}" width="18" height="78" rx="5" fill="none" stroke="#E9E4F2" stroke-width="1.4"/>`; }
+        rack.forEach((i, j) => { const [x, y] = slot(j), pc = txPencil(x, y, 66, K[i]); s += st.last === i ? `<g class="sx-fly" style="--fx:${pile(i)[0] - x}px;--fy:${pile(i)[1] + 44 - y}px">${pc}</g>` : pc; });
+        s += ad1T(390, 235, `ในถาด ${rack.length} / 10`, { s: 17, c: '#5A45A6', th: 1 }) + txBtn(512, 228, 84, 'มัด', 'tie', rack.length === 10 && !st.ready);
+        for (let b = 0; b < st.bund; b++) { const x = 352 + b * 124, y = 332; let bd = ''; for (let j = 0; j < 10; j++) bd += txPencil(x + j * 8, y, 44, TX1_PALS[j % 4]);
+          bd += `<rect x="${x - 8}" y="${y - 26}" width="88" height="9" rx="4" ${txL('red')}/>`; s += `<g class="${st.tied === b + 1 ? 'tx-pop' : ''}">${bd}</g>` + ad1T(x + 36, y - 50, '1 มัด = 10', { s: 14, c: '#C23C4B', th: 1 }); }
+        if (st.done) s += ad1Bubble(155, 40, 230, `${n} = 10 + ${n - 10}`);
+        return s; },
+      tap(t, st) { if (st.ready) return 'มัดครบแล้ว ตอบคำถามได้เลย'; const rack = st.at.filter(a => a === 'r').length;
+        if (t === 'tie') { if (rack < 10) return `ยังไม่ครบ 10 แท่ง (ตอนนี้ ${rack} แท่ง)`; st.at = st.at.map(a => a === 'r' ? 'b' : a); st.bund++; st.tied = st.bund; st.last = -1; sfx.ok && sfx.ok(); if (st.bund === B) st.ready = true; return; }
+        const i = +t.slice(1); if (st.at[i] !== 'p') return; if (rack >= 10) return 'ถาดใส่ได้ 10 แท่ง ครบแล้ว แตะ “มัด”'; st.at[i] = 'r'; st.last = i; st.tied = 0; sfx.pop && sfx.pop(Math.min(rack, 9)); },
+      solve(st) { st.at = st.at.map((_, i) => i < B * 10 ? 'b' : 'p'); st.bund = B; },
+      steps: [{ ans: ones, opts: ad1Opts(ones) }, { ans: `${n} = 10 + ${n - 10}`, opts: sents }], dots: st => st.at.map((a, i) => a === 'p' ? [pile(i)[0], pile(i)[1] + 4] : null).filter(Boolean),
+      doneMsg: () => `ถูกต้อง! ${B} มัด กับ ${ones} แท่ง · ${n} = 10 + ${n - 10}` }; },
+
+  /* 205 เทียบบนเส้นจำนวน: ทายก่อนว่าใครไปไกลกว่า → กระต่ายกับกบกระโดดจริง → มากกว่า / น้อยกว่า / เท่ากับ */
+  c4Race(a, b) { const X = v => 40 + (v - 10) * 52, cmp = a > b ? 'มากกว่า' : a < b ? 'น้อยกว่า' : 'เท่ากับ', who = a > b ? 'กระต่าย' : a < b ? 'กบ' : 'ไกลเท่ากัน';
+    return { ready: true, onStep(st) { st.run = true; },
+      ask: st => st.step === 0 ? `ทายก่อน! กระต่ายจะหยุดที่ ${a} กบจะหยุดที่ ${b} ใครไปได้ไกลกว่า` : `${a} ___ ${b} (กระต่าย ___ กบ)`,
+      hint: st => st.step === 0 ? (st.wrong >= 2 ? `วิธีคิดทีละขั้น: หา ${a} กับ ${b} บนเส้นจำนวน → ตัวที่อยู่ทางขวาไปได้ไกลกว่า` : 'ดูธงบนเส้นจำนวน ธงที่อยู่ทางขวาไปได้ไกลกว่า') : (st.wrong >= 2 ? `วิธีคิดทีละขั้น: ${a} อยู่ทาง${a > b ? 'ขวา' : a < b ? 'ซ้าย' : 'ตำแหน่งเดียวกับ'}${a === b ? '' : 'ของ'} ${b}` : 'จำนวนที่อยู่ทางขวาของเส้นจำนวนมีค่ามากกว่า'),
+      draw(st) { const ran = st.step >= 1 || st.done, lane = y => `<rect x="24" y="${y - 6}" width="556" height="14" rx="7" fill="#E7D7BE"/>` + range(10, 20).map(v => `<ellipse cx="${X(v)}" cy="${y + 1}" rx="9" ry="4" fill="#C98E55" opacity=".5"/>`).join('');
+        let s = p1Sky({ ground: 340, clouds: true }) + `<rect y="96" width="600" height="244" fill="#E2F3D7"/>` + lane(150) + lane(232);
+        const flag = (v, y, c) => `<line x1="${X(v)}" y1="${y}" x2="${X(v)}" y2="${y - 58}" stroke="#7C74A6" stroke-width="2.4"/><path d="M${X(v)} ${y - 58} h34 l-6 11 l6 11 h-34 z" fill="${c}" stroke="#fff" stroke-width="1.5"/>` + ad1T(X(v) + 15, y - 41, v, { s: 15, c: '#fff' });
+        s += flag(a, 150, '#E5505E') + flag(b, 232, '#3F8BDB');
+        s += `<line x1="${X(10) - 14}" y1="292" x2="${X(20) + 14}" y2="292" stroke="#5E5883" stroke-width="3" stroke-linecap="round"/>` + range(10, 20).map(v => `<line x1="${X(v)}" y1="284" x2="${X(v)}" y2="300" stroke="#5E5883" stroke-width="2.4"/>` + ad1T(X(v), 322, v, { s: 18, c: (v === a || v === b) && (st.help || ran) ? (v === a ? '#E5505E' : '#3F8BDB') : '#2B2550' })).join('');
+        if (st.help || ran) s += [[a, 150, '#E5505E'], [b, 232, '#3F8BDB']].map(([v, y, c]) => `<line x1="${X(v)}" y1="${y + 8}" x2="${X(v)}" y2="282" stroke="${c}" stroke-width="2" stroke-dasharray="5 5"/>`).join('');
+        const mover = (v, y, art, size, d) => { const x = ran ? X(v) : X(10), dx = X(v) - X(10), body = p1Art(art, x, y + 4, size); return st.run && ran ? `<g class="tx-run" style="--dx:${dx}px;animation-delay:${d}s">${body}</g>` : p1Move('p1-bob', body, -d * 3); };
+        s += mover(a, 150, 'rabbit', 62, 0) + mover(b, 232, 'frog', 54, .15); if (st.run) st.run = false;
+        return s; },
+      steps: [{ ans: who, opts: ['กระต่าย', 'กบ', 'ไกลเท่ากัน'] }, { ans: cmp, opts: ['มากกว่า', 'น้อยกว่า', 'เท่ากับ'] }], dots: () => [],
+      doneMsg: () => `ถูกต้อง! ${a} ${cmp} ${b}` }; },
+
+  /* 206 > < =: จระเข้หิว ปากอ้าไปทางตะกร้าที่มีปลามากกว่า · ตะกร้าแสดงด้วยกรอบสิบ 2 กรอบ */
+  c4Croc(a, b) { const sym = a > b ? '>' : a < b ? '<' : '=', word = { '>': 'มากกว่า', '<': 'น้อยกว่า', '=': 'เท่ากับ' }[sym];
+    const side = (cx, v, k) => `<rect x="${cx - 70}" y="72" width="140" height="132" rx="18" fill="#FFF7EC" stroke="${PAL.tan[2]}" stroke-width="2"/>` + txFrame(cx - 54, 88, Math.min(v, 10), k) + txFrame(cx - 54, 146, v - 10, k) + `<circle cx="${cx}" cy="40" r="26" fill="#FFFDF8" stroke="#DCD6EA" stroke-width="2"/>` + ad1T(cx, 51, v, { s: 30 });
+    return { ready: true,
+      ask: () => `ตะกร้าซ้ายมีปลา ${a} ตัว ตะกร้าขวามี ${b} ตัว จระเข้หิวจะอ้าปากไปทางไหน เลือกเครื่องหมาย`,
+      hint: st => st.wrong >= 2 ? `วิธีคิดทีละขั้น: ${a} คือ ${a === 20 ? '2 สิบ' : `10 กับ ${a - 10}`} · ${b} คือ ${b === 20 ? '2 สิบ' : `10 กับ ${b - 10}`} → เทียบส่วนที่เกิน 10` : 'ปากจระเข้อ้าไปทางจำนวนที่มากกว่า ถ้าเท่ากันใช้ =',
+      draw(st) { let s = p1Sky({ ground: 236, gc: '#CFEAF7', gc2: '#B6DDF1' }) + p1Move('p1-sway', p1Art('palm', 300, 120, 56), -2) + side(98, a, 'orange') + side(502, b, 'sky');
+        if (st.help && !st.done) s += ad1T(98, 224, `10 กับ ${a - 10}`, { s: 16, c: '#C96512', th: 1 }) + ad1T(502, 224, `10 กับ ${b - 10}`, { s: 16, c: '#2B6FBA', th: 1 });
+        s += st.done ? `<g class="tx-chomp">${txCroc(sym, 300, 264)}</g>` : p1Move('p1-breathe', txCroc('sleep', 300, 264), -1);
+        s += `<g transform="translate(0 0)">` + `<rect x="196" y="140" width="208" height="56" rx="16" fill="#FFFDF8" stroke="#DCD6EA" stroke-width="2"/>` + ad1T(240, 180, a, { s: 30 }) + (st.done ? `<g class="sx-in" style="--fx:0px;--fy:40px">${ad1T(300, 182, sym, { s: 36, c: '#7E6ED6' })}</g>` : `<rect x="280" y="148" width="40" height="40" rx="9" fill="none" stroke="#E04D5E" stroke-width="2.4" stroke-dasharray="6 4"/>` + ad1T(300, 179, '?', { s: 24, c: '#E04D5E' })) + ad1T(360, 180, b, { s: 30 }) + '</g>';
+        return s; },
+      steps: [{ ans: sym, opts: ['>', '<', '='], wide: false, cls: 'tx-sym' }], dots: () => [], doneMs: 2000,
+      doneMsg: () => `ถูกต้อง! ${a} ${sym} ${b} อ่านว่า ${a} ${word} ${b}` }; },
+
+  /* 207 เรียงลำดับ: แตะโบกี้ต่อกับหัวรถจักรตามลำดับ → น้อยไปมาก รถไฟขึ้นเนิน · มากไปน้อย ลงเนิน */
+  c4Train(cnt, dirF) { const asc = !dirF, N = shuffle(range(11, 20)).slice(0, cnt), order = [...N].sort((x, y) => asc ? x - y : y - x), yard = shuffle(range(0, cnt - 1)), K = N.map((_, i) => TX1_PALS[(i + 1) % TX1_PALS.length]);
+    const yPos = v => [34 + yard[N.indexOf(v)] * (cnt === 5 ? 108 : 132), 312], tPos = j => [104 + j * 86, 162];
+    return { ready: false, init(st) { st.att = []; st.last = 0; },
+      ask: () => `เรียงจาก${asc ? 'น้อยไปมาก' : 'มากไปน้อย'} แตะโบกี้ที่${asc ? 'น้อย' : 'มาก'}ที่สุดก่อน แล้วต่อไปทีละคัน`,
+      hint: st => st.wrong >= 2 ? `วิธีคิดทีละขั้น: ดูเส้นจำนวนด้านบน → โบกี้ที่เหลือ ตัวที่${asc ? 'อยู่ซ้ายสุด (น้อยที่สุด)' : 'อยู่ขวาสุด (มากที่สุด)'} ต่อเป็นคันถัดไป` : `หาโบกี้ที่${asc ? 'น้อย' : 'มาก'}ที่สุดในโบกี้ที่ยังเหลือ`,
+      draw(st) { let s = p1Sky({ ground: 340 }) + `<rect y="176" width="600" height="164" fill="#E2F3D7"/>`;
+        const ramp = asc ? `M470 168 L600 108` : `M470 168 L600 214`;
+        s += `<path d="M0 168 L470 168 ${ramp.slice(ramp.indexOf('L', 2))}" stroke="#A87140" stroke-width="5" fill="none"/><path d="M0 174 L470 174 ${asc ? 'L600 114' : 'L600 220'}" stroke="#C98E55" stroke-width="3" fill="none" stroke-dasharray="3 9"/>` + ad1T(560, asc ? 98 : 244, asc ? 'ขึ้นเนิน' : 'ลงเนิน', { s: 14, c: '#A87140', th: 1 });
+        s += `<line x1="0" y1="318" x2="600" y2="318" stroke="#A87140" stroke-width="5"/>` + ad1T(300, 340 - 4, 'ลานโบกี้', { s: 13, c: '#A87140', th: 1 });
+        let tr = txEngine(8, 168); st.att.forEach((v, j) => { const [x, y] = tPos(j), w = txWagon(x, 168, v, K[N.indexOf(v)]); tr += st.last === v && !st.done ? `<g class="sx-fly" style="--fx:${yPos(v)[0] - x}px;--fy:${yPos(v)[1] - y}px">${w}</g>` : w; });
+        s += `<g class="tx-train${asc ? '' : ' down'}">${tr}</g>`;
+        N.filter(v => !st.att.includes(v)).forEach(v => { const [x] = yPos(v); s += `<g data-t="w${v}" class="ad1-tap">${p1Move('p1-bob', txWagon(x, 318, v, K[N.indexOf(v)]), -Math.random() * 2)}</g>`; });
+        if (st.help && !st.done) { const lx = v => 190 + (v - 10) * 24; s += `<rect x="170" y="14" width="284" height="56" rx="14" fill="#FFFDF8" stroke="#DCD6EA" stroke-width="2"/><line x1="${lx(10)}" y1="40" x2="${lx(20)}" y2="40" stroke="#5E5883" stroke-width="2.2"/>` +
+          range(10, 20).map(v => `<line x1="${lx(v)}" y1="35" x2="${lx(v)}" y2="45" stroke="#5E5883" stroke-width="1.6"/>` + ad1T(lx(v), 62, v, { s: 11, c: N.includes(v) ? '#E04D5E' : '#9C97B6' }) + (N.includes(v) ? `<circle cx="${lx(v)}" cy="40" r="5.5" fill="${st.att.includes(v) ? '#2FBF8C' : '#E04D5E'}"/>` : '')).join(''); }
+        return s; },
+      key: st => 'w' + order[st.att.length], tap(t, st) { const v = +t.slice(1), want = order[st.att.length]; if (st.att.includes(v)) return; if (v !== want) return { bad: null };
+        st.att.push(v); st.last = v; sfx.pop && sfx.pop(st.att.length); if (st.att.length === cnt) st.win = true; },
+      solve(st) { st.att = order.slice(); st.last = 0; }, steps: [], dots: () => [], doneMs: 2100,
+      revealMsg: () => 'เรียงได้ว่า ' + order.join('  '), doneMsg: () => `เยี่ยม! ${order.join('  ')} เรียงจาก${asc ? 'น้อยไปมาก' : 'มากไปน้อย'}` }; },
+
+  /* 208 ส่วนย่อย–ส่วนรวม: lv 0 ปลาทั้งหมด w เห็น v ที่เหลือหลบในปะการัง · lv 1 ปลาสองสี หาทั้งหมด */
+  c4Coral(w, v, _m, r) { const lv = r.lv || 0, hd = w - v, J = range(0, 19).map(() => [rnd(-6, 6), rnd(-5, 5), Math.random() < .5]);
+    const A = i => [64 + (i % 5) * 56 + J[i][0], 132 + Math.floor(i / 5) * 76 + J[i][1]], Bp = i => [lv ? 360 + (i % 4) * 56 + J[i + 10][0] : 404 + (i % 4) * 46, lv ? 132 + Math.floor(i / 4) * 64 + J[i + 10][1] : 176 + Math.floor(i / 4) * 44];
+    const fish = (x, y, k, fl, d) => p1Move('p1-swim', p1Art('fish', x, y + 18, 50, { tint: ['sky', k], flip: fl }), d);
+    return { ready: true,
+      ask: () => lv ? `ปลาสีส้ม ${v} ตัว ปลาสีฟ้า ${hd} ตัว มีปลาทั้งหมดกี่ตัว` : `มีปลาทั้งหมด ${w} ตัว เห็นอยู่ ${v} ตัว ที่เหลือหลบในปะการัง หลบอยู่กี่ตัว`,
+      hint: st => lv ? (st.wrong >= 2 ? `วิธีคิดทีละขั้น: นับปลาสีส้ม ${v} → นับต่อปลาสีฟ้าอีก ${hd} ตัว` : 'นับปลาสีส้ม แล้วนับต่อปลาสีฟ้า') : (st.wrong >= 2 ? `วิธีคิดทีละขั้น: เริ่มที่ ${v} นับต่อไปจนถึง ${w} นับได้กี่ครั้ง = ปลาที่หลบอยู่` : `${w} แบ่งเป็น ${v} กับอีกส่วนหนึ่ง`),
+      draw(st) { let s = `<rect width="600" height="340" fill="#CBEBFA"/><rect y="170" width="600" height="170" fill="#B4E0F5" opacity=".6"/><path d="M0 300 Q150 286 300 300 T600 298 V340 H0Z" fill="#F6E3B4"/>`;
+        s += [[24, 300], [292, 304], [580, 300]].map(([x, y], i) => p1Move('p1-sway', `<path d="M${x} ${y} q-10 -30 4 -54 q12 -24 0 -50" stroke="#4F9E35" stroke-width="6" fill="none" stroke-linecap="round"/>`, -i * 1.3)).join('') + [[120, 250], [330, 220], [540, 120]].map(([x, y], i) => p1Move('p1-float', `<circle cx="${x}" cy="${y}" r="5" fill="#fff" opacity=".7"/><circle cx="${x + 8}" cy="${y - 14}" r="3.5" fill="#fff" opacity=".7"/>`, -i)).join('');
+        if (!lv) s += `<path d="M396 300 Q384 210 420 168 Q446 120 486 150 Q520 104 552 150 Q590 176 584 300 Z" ${txF('coral')}/>` + [[440, 210], [512, 196], [470, 262], [548, 248]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="10" fill="${PAL.coral[3]}" opacity=".55"/>`).join('');
+        for (let i = 0; i < v; i++) { const [x, y] = A(i); s += fish(x, y, 'orange', J[i][2], -i * .4); }
+        if (lv || st.done) for (let i = 0; i < hd; i++) { const [x, y] = Bp(i), f = fish(x, y, 'sky', J[i + 10][2], -i * .3); s += !lv ? `<g class="tx-out" style="--fx:${490 - x}px;--fy:${220 - y}px;--d:${(i * .12).toFixed(2)}s">${f}</g>` : f; }
+        else s += ad1T(490, 232, '?', { s: 44, c: '#fff' });
+        const pw = (x, y, t, c) => `<circle cx="${x}" cy="${y}" r="20" fill="#FFFDF8" stroke="${c}" stroke-width="2.4"/>` + ad1T(x, y + 7, t, { s: 19, c });
+        const cx = lv ? 300 : 300, whole = lv && !st.done ? '?' : w, pb = !lv && !st.done ? '?' : hd;
+        s += `<rect x="${cx - 74}" y="8" width="148" height="92" rx="16" fill="#FFFDF8" opacity=".88"/><line x1="${cx}" y1="34" x2="${cx - 40}" y2="74" stroke="#9C97B6" stroke-width="2"/><line x1="${cx}" y1="34" x2="${cx + 40}" y2="74" stroke="#9C97B6" stroke-width="2"/>` + pw(cx, 32, whole, '#7E6ED6') + pw(cx - 42, 76, v, '#C96512') + pw(cx + 42, 76, pb, '#2B6FBA');
+        return s; },
+      steps: [{ ans: lv ? w : hd, opts: lv ? txOpts(w) : ad1Opts(hd) }], dots: () => [...range(0, v - 1).map(i => A(i)), ...(lv ? range(0, hd - 1).map(i => Bp(i)) : [])].map(([x, y]) => [x, y - 4]), doneMs: 1900,
+      doneMsg: () => lv ? `ถูกต้อง! ${v} กับ ${hd} รวมเป็น ${w}` : `ถูกต้อง! ${w} แบ่งเป็น ${v} กับ ${hd}` }; }
+});
+
+/* ---------- 203 ต่อ: เขียนอายุบนเค้กวันเกิด (ไม่จับเวลา) — ตรวจลายมือด้วย freeWriteCheck แบบ Q.freeWrite ---------- */
+const TX1_NAMES = ['ต้น', 'ฝน', 'บีม', 'แพรว', 'ภูมิ', 'ข้าวหอม', 'ใบเตย', 'ก้อง'];
+function txCake(n, lit) { const fl = x => lit ? p1Move('p1-blink', `<path d="M${x} 46 q-7 -10 0 -20 q7 10 0 20 z" fill="#FFB347" stroke="#EC7F1E" stroke-width="1.2"/>`, -Math.random()) : '';
+  return `<svg viewBox="0 0 240 170" class="tx-cake${lit ? ' lit' : ''}" aria-hidden="true"><ellipse cx="120" cy="160" rx="104" ry="9" fill="#2B2550" opacity=".1"/><ellipse cx="120" cy="150" rx="108" ry="14" fill="#FFFDF8" stroke="#DCD6EA" stroke-width="2"/>` +
+    `<rect x="34" y="96" width="172" height="54" rx="12" ${txL('pink')}/><rect x="56" y="56" width="128" height="44" rx="12" fill="url(#l-white)" stroke="${PAL.white[3]}" stroke-width="1.6"/><path d="M34 108 q14 12 28 0 q14 12 28 0 q14 12 28 0 q14 12 28 0 q14 12 28 0 q14 12 28 0" stroke="#fff" stroke-width="5" fill="none"/>` +
+    [92, 120, 148].map(x => `<rect x="${x - 4}" y="30" width="8" height="28" rx="3" ${txL(x === 120 ? 'sky' : 'yellow')}/>` + fl(x)).join('') + `<circle cx="72" cy="128" r="5" fill="#E5505E"/><circle cx="168" cy="128" r="5" fill="#E5505E"/></svg>`; }
+Object.assign(Q, {
+  cakeWrite({ nums = range(11, 20), rounds = 2 } = {}) {
+    const asks = shuffle(['digit', 'thai', 'word']), names = shuffle(TX1_NAMES), pool = shuffle(nums);
+    const R = range(0, rounds - 1).map(i => { const ask = asks[i % 3]; return { n: pool[i % pool.length], ask, from: pick(['digit', 'thai', 'word', 'pic'].filter(f => f !== ask)), who: names[i] }; });
+    const prompt = 'แบบฝึกหัดเสริม: เค้กวันเกิด เขียนอายุบนเค้กให้ถูกแบบ';
+    return { prompt, say: 'เค้กวันเกิด เขียนอายุบนเค้กให้ถูกแบบนะ', __kind: 'cakeWrite', __cw: R, __sig: 'cakeWrite ' + R.map(r => r.n + r.ask).join() + Math.random().toString(36).slice(2, 7),
+      mount(bd, ctx) {
+        const wrap = h('div', { class: 'cw1 tx1-cake ia' }), left = h('div', { class: 'cw1-left rvl' }), right = h('div', { class: 'cw1-right' });
+        const dots = h('div', { class: 'cw1-dots' }), ask = h('div', { class: 'cw1-ask' }), cue = h('div', { class: 'cw1-cue' }), pic = h('div', { class: 'tx1-pic' });
+        left.append(dots, h('div', { class: 'cw1-card' }, ask, cue), pic);
+        const holder = h('div', { class: 'cw1-board tx1-board' }), cv = h('canvas', { class: 'pad cw1-pad' }), ref = h('div', { class: 'cw1-ref' }), msg = h('div', { class: 'cw1-msg' }, 'เขียนบนเค้กได้เลย');
+        holder.append(cv, ref);
+        right.append(holder, h('div', { class: 'pad-tools' },
+          h('button', { class: 'btn sm icon', 'aria-label': 'ย้อน', onclick: e => { e.stopPropagation(); pad.undo(); } }, icon('undo')),
+          h('button', { class: 'btn sm', onclick: e => { e.stopPropagation(); pad.clear(); } }, icon('eraser'), 'ล้าง'),
+          h('button', { class: 'btn sm primary', onclick: e => { e.stopPropagation(); tryNow(true); } }, icon('check'), 'ส่งคำตอบ')), msg);
+        wrap.append(left, right); wrap.addEventListener('click', e => e.stopPropagation()); bd.append(wrap);
+        let k = 0, over = false, busy = false, timer = null;
+        const pad = new InkPad(cv, { width: 9, color: '#2B2550', drawBg: linesBg, onStart() { clearTimeout(timer); }, onStroke() { clearTimeout(timer); timer = setTimeout(() => tryNow(false), 700); } });
+        const target = r => cw1Target(r.n, r.ask);
+        function show() { const r = R[k]; dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('');
+          ask.innerHTML = `วันเกิดพี่${r.who} อายุ … ปี<br>เขียน<b>${CW1_WHAT[r.ask]}</b>บนเค้ก`; cue.innerHTML = ''; cue.className = 'cw1-cue';
+          if (r.from === 'pic') cue.append(twoFrames(r.n, { w: 'clamp(110px,12vw,140px)' })); else { cue.classList.add(r.from); cue.textContent = txFmt(r.n, r.from); }
+          pic.innerHTML = txCake(r.n, false); pad.clear(); ref.classList.remove('on'); msg.textContent = r.ask === 'word' ? 'เขียนตัวหนังสือให้ครบทุกตัวนะ' : 'เขียนบนเค้กได้เลย';
+          say(`วันเกิดพี่${r.who} อายุ${r.from === 'pic' ? 'เท่ากับจำนวนในกรอบสิบ' : ' ' + WORD[r.n]} ปี เขียน${CW1_WHAT[r.ask]}บนเค้กนะ`); }
+        function tryNow(manual) { if (over || busy) return; if (!pad.strokes.length) { if (manual) msg.textContent = 'เขียนบนเค้กก่อนนะ'; return; }
+          const r = R[k], res = freeWriteCheck(pad.strokes, target(r), r.ask); if (res.ok) return win(); if (!manual) return;
+          msg.textContent = r.ask === 'digit' && res.read ? `อ่านได้ว่า ${res.read} ลองเขียนใหม่นะ` : 'ยังไม่ค่อยเหมือน ลองเขียนใหม่นะ'; setTimeout(() => pad.clear(), 600);
+          ctx.check(false, r.ask === 'word' ? `${r.n} เขียนเป็นตัวหนังสือว่า “${WORD[r.n]}”` : r.ask === 'thai' ? `${WORD[r.n]} เขียนเป็นตัวเลขไทยมี 2 ตัว คือ ${thai(Math.floor(r.n / 10))} กับ ${thai(r.n % 10)}` : `${WORD[r.n]} มี ${Math.floor(r.n / 10)} สิบ กับ ${r.n % 10} หน่วย เขียน ${Math.floor(r.n / 10)} ก่อนแล้วตามด้วย ${r.n % 10}`); }
+        function win() { busy = true; sfx.ok && sfx.ok(); pic.innerHTML = txCake(R[k].n, true); msg.textContent = pick(['สุขสันต์วันเกิด! เทียนติดแล้ว', 'เขียนถูกต้อง! สุขสันต์วันเกิด']); k++;
+          setTimeout(() => { busy = false; if (k >= R.length) { over = true; k = R.length - 1; ctx.check(true); } else show(); }, 1500); }
+        left.reveal = () => { over = true; clearTimeout(timer); pad.o.disabled = true; const r = R[k]; ref.textContent = target(r); ref.classList.add('on'); pic.innerHTML = txCake(r.n, true); };
+        wrap.__test = { R, pad, now: () => k, win, tryNow };
+        requestAnimationFrame(() => { pad.resize(); show(); });
+      } };
+  } });
 
 'use strict';
 /* =========================================================
@@ -47357,6 +47757,10 @@ const LESSONS_CH4 = [
       w = W(); q.push(Q.partWhole({ whole: w, a: rnd(3, w - 3), q: 'whole', counters: false })); w = W(); q.push(Q.partWhole({ whole: w, a: rnd(1, w - 1), q: pick(['a', 'b']), counters: false, pen: true }));
       return q; } }
 ];
+/* v357 แบบฝึกหัดเสริม ป.1 บทที่ 4 (p1tx.js) — ต่อท้ายเกมของแต่ละด่าน มีการเคลื่อนไหว สุ่มใหม่ทุกครั้ง */
+[[201, 'c4Hen', 4, 'แม่ไก่ออกไข่ นับต่อจาก 10'], [202, 'c4Park', 4, 'ลานจอดรถ 2 ลาน ลานละ 10 ช่อง'], [204, 'c4Pencil', 3, 'โรงงานมัดดินสอ'], [205, 'c4Race', 4, 'กระต่ายกับกบบนเส้นจำนวน'],
+ [206, 'c4Croc', 4, 'จระเข้หิว อ้าปากไปทางที่มากกว่า'], [207, 'c4Train', 4, 'รถไฟโบกี้ตัวเลข'], [208, 'c4Coral', 4, 'ปลาหลบในปะการัง']].forEach(([id, kind, rounds, title]) => { LESSONS_CH4.find(L => L.id === id).extra = () => [Q.addPlay({ kinds: [kind], rounds, title })]; });
+LESSONS_CH4.find(L => L.id === 203).extra = () => [Q.addPlay({ kinds: ['c4Mail'], rounds: 3, title: 'บุรุษไปรษณีย์ ส่งจดหมายให้ถูกบ้าน' }), Q.cakeWrite({ rounds: 2 })];
 const EXAM_CH4 = [
   { q: 'ภาพใดแสดงจำนวน 13', opts: [{ frames: 13 }, { frames: 16 }, { frames: 11 }], a: 0 },
   { q: 'ไม้ 1 มัด (10 อัน) กับไม้อีก 5 อัน รวมเป็นกี่อัน', opts: ['6', '15', '51'], a: 1 },
