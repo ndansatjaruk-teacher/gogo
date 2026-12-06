@@ -86,8 +86,8 @@ const f4Story = s => ({ ...Q.fStory(s), __sig: 'f4t ' + s.text.slice(0, 40) });
 const f4lit = x => { const t = String(x).trim(); if (/^\d+$/.test(t)) return { w: +t, n: 0, d: 1 }; const m = t.match(/^(?:(\d+) )?(\d+)\/(\d+)$/); return { w: +(m[1] || 0), n: +m[2], d: +m[3] }; }; /* v157: จำนวนนับก็ได้ */
 const f4H = (w, n, d) => `<span class="fr">${w ? `<b class="fw">${w}</b>` : ''}${fqHTML(n === '□' ? P4BOX : n, d)}</span>`;
 function f4Plan(expr, o = {}) { const [A, op, B] = expr.split(/ ([+−]) /), a = f4lit(A), b = f4lit(B), L = a.d * b.d / gcdN(a.d, b.d), S = [];
-  const F0 = (x, N) => x.d === 1 ? `<b class="num">${x.w}</b>` : f4H(0, N, x.d); /* v157: ตัวส่วนไม่จำเป็นต้องเป็นพหุคูณกัน (ใช้ ค.ร.น.) */
-  if (o.lcm && a.d > 1 && b.d > 1 && a.d !== b.d) S.push({ lab: 'หา<b>ค.ร.น.</b> ของตัวส่วน', html: `ค.ร.น. ของ ${a.d} และ ${b.d} = ${P4BOX}`, ans: L, hint: `พหุคูณของ ${Math.max(a.d, b.d)} ที่ ${Math.min(a.d, b.d)} หารลงตัว ตัวที่น้อยที่สุด` });
+  const F0 = (x, N) => x.d === 1 ? `<b class="num">${x.w}</b>` : f4H(0, N, x.d); /* v157: ตัวส่วนไม่จำเป็นต้องเป็นพหุคูณกัน · v361: ขั้นหาตัวส่วนใหม่ (o.lcm ใช้ใน ป.5) ไม่ใช้คำว่า ค.ร.น. — ป.5 ยังไม่เรียน ค.ร.น. (เรียน ป.6) ใช้การนับพหุคูณของตัวส่วนที่มากกว่าแทน */
+  if (o.lcm && a.d > 1 && b.d > 1 && a.d !== b.d) { const M = Math.max(a.d, b.d), m = Math.min(a.d, b.d); S.push({ lab: `หา<b>ตัวส่วนใหม่</b>: นับทีละ ${M} หาตัวแรกที่ ${m} หารลงตัว`, html: `${[1, 2, 3].map(k => M * k).join(', ')}, … ตัวแรกที่ ${m} หารลงตัว = ${P4BOX}`, ans: L, hint: `${M} หาร ${m} ลงตัวไหม ถ้าไม่ได้ลอง ${2 * M}, ${3 * M} … ทีละตัว` }); }
   const N1 = a.w * a.d + a.n, N2 = b.w * b.d + b.n;
   if (a.w && a.n) S.push({ lab: `เปลี่ยน ${f4H(a.w, a.n, a.d)} เป็น<b>เศษเกิน</b>`, html: `${f4H(a.w, a.n, a.d)} = ${f4H(0, '□', a.d)}`, ans: N1, hint: `${a.w} × ${a.d} + ${a.n}` });
   if (b.w && b.n) S.push({ lab: `เปลี่ยน ${f4H(b.w, b.n, b.d)} เป็น<b>เศษเกิน</b>`, html: `${f4H(b.w, b.n, b.d)} = ${f4H(0, '□', b.d)}`, ans: N2, hint: `${b.w} × ${b.d} + ${b.n}` });
