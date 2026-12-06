@@ -2017,6 +2017,8 @@ const LESSONS_CH12 = [
     ],
     game: () => [...pair(omit(WS12_VC, T12).slice(0, 24), 3).map(([a, b]) => Q.colW({ nums: [a, b], op: '+', prompt: `หาผลบวก <b class="num">${a} + ${b}</b> โดยการตั้งบวก`, say: `หาผลบวก ${thaiWords(a)} บวก ${thaiWords(b)} โดยการตั้งบวก` })), ...pair(omit(WS12_VC, T12).slice(24), 3).map(([a, b]) => Q.colW({ nums: [a, b], op: '+', prompt: `หาผลบวก <b class="num">${a} + ${b}</b> โดยการตั้งบวก`, say: `หาผลบวก ${thaiWords(a)} บวก ${thaiWords(b)} โดยการตั้งบวก` })), ...pair(omit(WS12_C2, T12), 1).map(([a, b]) => Q.colW({ nums: [a, b], op: '+', prompt: `หาผลบวก <b class="num">${a} + ${b}</b> โดยการตั้งบวก`, say: `หาผลบวก ${thaiWords(a)} บวก ${thaiWords(b)} โดยการตั้งบวก` })), ...pair(omit(WS12_MIX, T12), 1).map(([a, b]) => Q.colW({ nums: [a, b], op: '+', prompt: `หาผลบวก <b class="num">${a} + ${b}</b> โดยการตั้งบวก`, say: `หาผลบวก ${thaiWords(a)} บวก ${thaiWords(b)} โดยการตั้งบวก` }))] /* v203 (ผู้ใช้ขอ): ไม่ทดให้ — แตะช่องเล็กเหนือหลักสิบเพื่อทดเอง */ }
 ];
+/* v368 แบบฝึกหัดเสริมท้ายด่าน (p1bq.js) */
+[[301, ['c12Bead', 'c12Hop'], 3, 'ร้านลูกปัด และกระต่ายกระโดดนับต่อ'], [302, ['c12Pack', 'c12Chart'], 3, 'ร้านดินสอมัดละ 10 และล่าสมบัติบนตารางร้อย'], [303, ['c12Crate', 'c12Ten'], 3, 'ส้มครบ 10 เข้าลังใหม่ และกระโดดให้ถึงสิบก่อน'], [304, ['c12Align', 'c12Robot'], 3, 'ตั้งหลักให้ตรง และหุ่นยนต์บวกหลัก'], [305, ['c12Carry', 'c12Fix'], 3, 'ทด 1 ไปหลักสิบ และตรวจการบ้านของมะลิ']].forEach(([id, kinds, rounds, title]) => { LESSONS_CH12.find(L => L.id === id).extra = () => [Q.addPlay({ kinds, rounds, title })]; });
 const EXAM_CH12 = [
   { q: '35 + 4 = ☐', opts: ['39', '75', '31'], a: 0 },
   { q: '1 + 74 = ☐', opts: ['75', '84', '74'], a: 0 },
