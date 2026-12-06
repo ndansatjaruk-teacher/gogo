@@ -1,6 +1,6 @@
 """ม.3 บทที่ 9 พีระมิด กรวย และทรงกลม (src/grades/m3/m3pc.js เกม/บอส · m3pcd.js หน้าสอน, v367): ทุกหน้าดูภาพเป็นกระดาน (ครบทุกจังหวะ)
-ทำให้ดู (ดินสอครบทุกขั้น) ลองทำ (มีข้อจากเกม) · หน้าลงมือเอง: ลากความสูง/ครึ่งฐานหาความสูงเอียง คลี่พีระมิด คลี่ผิวข้างกรวย
-เทน้ำ ⅓ / ⅔ ปอกเปลือกส้ม หมุนดูรูปทรงแล้วแตะชื่อ แตะจัดประเภท ชิป — ทำไม่ครบต้องยังล็อก ทำครบปลดล็อก · เกมทุกด่าน ≥ 10 ข้อ เรียงง่าย → ยาก
+ทำให้ดู (ดินสอครบทุกขั้น) ลองทำ (มีข้อจากเกม) · หน้าลงมือเอง (ห้องทดลอง 3 มิติ v368): ส่วนประกอบ สามเหลี่ยมในพีระมิด/กรวย คลี่รูปคลี่ คลี่ผิวข้างกรวย
+เทน้ำ ⅓ (ฐานเท่ากัน สูงเท่ากัน / สูงครึ่งเดียว) ครึ่งทรงกลม + กรวย ลูกบาศก์ 3 ชิ้น ปอกเปลือกส้ม หาขนาดจากปริมาตร แตะจัดประเภท ชิป — ทำไม่ครบต้องยังล็อก ทำครบปลดล็อก · เกมทุกด่าน ≥ 10 ข้อ เรียงง่าย → ยาก
     python3 tests/pyramid_m3.py [--touch]
 """
 import os, sys, pathlib
@@ -87,48 +87,62 @@ def run():
             if i == 0 and not locked(): raise Exception('unlocked after one card')
     for lid, word in ((3902, 'ใช้ h หรือ l'), (3904, 'ผิวข้าง หรือ ผิวทั้งหมด'), (3906, 'ทำอะไรก่อน'), (3910, 'ผิวข้าง หรือ ผิวทั้งหมด'), (3912, 'พื้นที่ หรือ ปริมาตร'), (3918, 'แตะเลือกสูตร'), (3918, 'ตาราง หรือ'), (3919, 'ทำอะไรก่อน'), (3920, 'พื้นที่ หรือ ปริมาตร')): check(f'pick{lid - 3900}{word[:4]}', lid, word, pick)
     for lid, word in ((3901, 'นับหน้า'), (3903, 'พื้นที่หน้าข้าง'), (3907, 'ชี้ส่วน'), (3913, 'รัศมีกับ'), (3914, 'รัศมีเพิ่ม'), (3915, 'พื้นที่ผิวจาก'), (3917, 'ปริมาตรทรงกลม')): check(f'chip{lid - 3900}', lid, word, chips)
-    def spin():
-        drag((150, 120), (260, 140), '#stage .s9-view svg')
-        n = pg.evaluate("document.querySelectorAll('#stage .pycd-chip').length")
-        for i in range(n):
-            if i == n - 1 and not locked(): raise Exception('unlocked too early')
-            tap('.pycd-chip', i)
-    for lid, word in ((3901, 'หมุนดูพีระมิด'), (3907, 'หมุนดูกรวย'), (3913, 'หมุนดูทรงกลม')): check(f'spin{lid - 3900}', lid, word, spin)
-    def slant(cone):
+    # v368 ห้องทดลอง 3 มิติ (m3pcl.js): ปุ่มปรับขนาด (.pyl-st .pyl-p / .pyl-m) · ปุ่มทำงาน (.pyl-go .pyl-rs .pyl-tg .pyl-pc .pyl-ga .pyl-gb) · ลากภาพ = หมุน
+    pg.evaluate("window.__PYL_FAST = 1; 0")
+    def st(k, plus=True, n=1):
+        for _ in range(n): tap(f'.pyl-st:nth-of-type({k + 1}) .pyl-{"p" if plus else "m"}'); pg.wait_for_timeout(60)
+    def go(sel='.pyl-go', wait=500): tap(sel); pg.wait_for_timeout(wait)
+    def must_lock(why):
+        if not locked(): raise Exception('unlocked too early: ' + why)
+    def turn(): drag((150, 175), (430, 190), '#stage .pyl-view svg')
+    def parts(kind):
         def f():
-            U, ox, oy = 26, 120, 262
-            drag((ox, oy - 3 * U), (ox, oy - 4 * U)); drag((ox + 2 * U, oy), (ox + 3 * U, oy))   # h 4, s 3 → l 5
-            if not locked(): raise Exception('unlocked after one mission')
-            drag((ox, oy - 4 * U), (ox, oy - 8 * U)); drag((ox + 3 * U, oy), (ox + 6 * U, oy))   # h 8, s 6 → l 10
-            drag((ox + 6 * U, oy), (ox + 12 * U, oy)); drag((ox, oy - 8 * U), (ox, oy - 5 * U))   # s 12, h 5 → l 13
+            n = pg.evaluate("document.querySelectorAll('#stage .pyl-pc').length")
+            for i in range(n): tap('.pyl-pc', i)
+            must_lock('parts only')
+            if kind == 'pyr': st(0, True, 2)
+            else: turn()
         return f
-    check('slant2', 3902, 'ลากหาความสูงเอียง', slant(0)); check('slant8', 3908, 'ลาก r กับ h', slant(1))
-    def unfold():
-        drag((410, 50), (410, 252))
-        if not locked(): raise Exception('unlocked before folding back')
-        drag((410, 250), (410, 46))
-    check('unfold4', 3904, 'คลี่พีระมิด', unfold)
+    check('parts1', 3901, 'หมุนดูพีระมิด', parts('pyr')); check('parts7', 3907, 'หมุนดูกรวย', parts('cone')); check('parts13', 3913, 'หมุนดูทรงกลม', parts('sph'))
+    def slant():
+        st(0); st(1, False)            # (4, 3) → l = 5
+        st(0, True, 2); st(1, True, 5)  # (6, 8) → l = 10
+        must_lock('two missions')
+        st(0, True, 2); st(1, False, 2) # (8, 6) → l = 10
+    check('slant2', 3902, 'สามเหลี่ยมในพีระมิด', slant); check('slant8', 3908, 'สามเหลี่ยมในกรวย', slant)
+    def fold():
+        go(); st(0); go(); must_lock('not folded back'); go('.pyl-rs')
+    check('fold4', 3904, 'คลี่พีระมิด', fold)
     def unroll():
-        drag((440, 60), (440, 262))
-        if not locked(): raise Exception('unlocked too early')
-        drag((70 + 3 * 18, 270), (70 + 2 * 18, 270)); drag((440, 60), (440, 262))
+        go(); must_lock('one radius'); st(0); go()
     check('unroll9', 3909, 'คลี่ผิวข้างกรวย', unroll)
-    def pour(sph):
-        def f():
-            if sph:
-                drag((90, 110), (370, 150))
-                if not locked(): raise Exception('unlocked after the sphere only')
-                drag((90, 230), (370, 150))
-            else:
-                for _ in range(3):
-                    drag((90, 110), (370, 150))
-        return f
-    check('pour5', 3905, 'เทน้ำพีระมิด', pour(0)); check('pour11', 3911, 'เทน้ำกรวย', pour(0)); check('pour16', 3916, 'เททรงกลม', pour(1))
+    def pour():
+        for _ in range(3): go(wait=700)
+        st(0)
+        for _ in range(3): go(wait=700)
+        must_lock('half-height not tried'); go('.pyl-tg', 300)
+        for _ in range(6): go(wait=700)
+    check('pour5', 3905, 'เทน้ำพีระมิด', pour); check('pour11', 3911, 'เทน้ำกรวย', pour)
+    def pour_sph():
+        go('.pyl-ga', 800); go('.pyl-ga', 800); must_lock('cone not poured'); go('.pyl-gb', 800)
+    check('pour16', 3916, 'เททรงกลม', pour_sph)
+    def cube():
+        go(wait=700)
+        for i in range(3): tap('.pyl-pc', i)
+        must_lock('not put back'); go('.pyl-rs', 700)
+    check('cube5', 3905, 'ลูกบาศก์แบ่ง', cube)
     def peel():
-        for i, (x, y) in enumerate(((250, 90), (370, 90), (250, 215), (370, 215))):
-            if i == 3 and not locked(): raise Exception('unlocked too early')
-            drag((x, y), (x + 2, y + 2))
+        for i in range(4):
+            if i == 3: must_lock('peel left')
+            go(wait=250)
     check('peel14', 3914, 'ปอกเปลือกส้ม', peel)
+    def target(kind):
+        def f():
+            if kind == 'pyr': st(0, True, 2); st(1, True, 2); must_lock('one way'); st(0, True, 2); st(1, False, 4)
+            elif kind == 'cone': st(0); must_lock('one way'); st(0, False); st(1, True, 4)
+            else: st(0, False); st(0); must_lock('r not found'); st(0, True, 3)
+        return f
+    check('target6', 3906, 'หาขนาดจากปริมาตร', target('pyr')); check('target12', 3912, 'หาขนาดกรวย', target('cone')); check('target17', 3917, 'รัศมี 2 เท่า', target('sph'))
     bad = pg.evaluate("""(() => { const out = []; for (let id = 3901; id <= 3920; id++) { const L = LESSONS.find(x => x.id === id); for (let t = 0; t < 3; t++) L.game().forEach(q => {
         const bd = document.createElement('div'); const ctx = { check: v => {} }; document.body.append(bd); try { q.mount(bd, ctx); } catch (e) { out.push(id + ' mount ' + e.message); bd.remove(); return; }
         const r = bd.querySelector('.rvl, .opts, .ans, .mi-ans'); if (!r) { out.push(id + ' no answer ' + q.__kind); } bd.remove(); }); } return out.slice(0, 5); })()""")

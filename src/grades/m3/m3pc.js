@@ -15,7 +15,21 @@ const PYC_TH = { 3: 'สามเหลี่ยม', 4: 'สี่เหลี�
 const PYC_PI = '(ใช้ π ≈ 22/7)';
 const pycPI = 22 / 7;
 const pycT = (x, y, t, col = PYC.ink, anc = 'middle', cls = 'cy-lb') => `<text x="${s9r1(x)}" y="${s9r1(y)}" text-anchor="${anc}" class="${cls}" style="fill:${col}">${t}</text>`;
-const pycSvg = (W, H, s) => `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig pyc-fig" aria-hidden="true">${s}</svg>`;
+const pycSvg = (W, H, s, id) => `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig pyc-fig${id ? ' pyc-rot' : ''}"${id ? ` data-pf="${id}"` : ''} aria-hidden="true">${s}</svg>`;
+/* v368 (ผู้ใช้ขอ: รูป 3 มิติให้ดูเป็นของจริง หมุนได้) รูปในโจทย์ลากหมุนได้: ลากซ้ายขวา = หมุนรอบแกนตั้ง · ลากขึ้นลง = มองสูงต่ำ
+   รูปจำค่าที่ใช้วาดไว้ใน PYC_FIG (เก็บล่าสุด 300 รูป) · o.still = รูปนิ่ง (ใช้ตอนวาดซ้ำระหว่างลาก) */
+const PYC_FIG = new Map(); let pycFigN = 0;
+const PYC_LT = (() => { const L = [-.55, .7, .55], n = Math.hypot(...L); return L.map(v => v / n); })();
+const pycReg = (fn, o) => { if (o.still) return null; const id = 'pf' + (++pycFigN); PYC_FIG.set(id, { fn, o }); if (PYC_FIG.size > 300) PYC_FIG.delete(PYC_FIG.keys().next().value); return id; };
+const pycShadow = (x, y, rx) => `<ellipse cx="${s9r1(x)}" cy="${s9r1(y)}" rx="${s9r1(rx)}" ry="${s9r1(rx * .2)}" fill="#2B2550" fill-opacity=".09"/>`;
+(() => { let d = null;
+  document.addEventListener('pointerdown', e => { const sv = e.target && e.target.closest ? e.target.closest('svg.pyc-rot') : null; if (!sv) return; const F = PYC_FIG.get(sv.dataset.pf); if (!F) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return; e.preventDefault(); d = { sv, F, x: e.clientX, y: e.clientY, yaw: F.o.yaw || 0, tilt: F.o.tilt ?? .3, id: e.pointerId, o: F.o }; try { sv.setPointerCapture(e.pointerId); } catch (_) { } });
+  document.addEventListener('pointermove', e => { if (!d || e.pointerId !== d.id) return; e.preventDefault();
+    d.o = { ...d.F.o, yaw: d.yaw + (e.clientX - d.x) * .012, tilt: Math.max(.12, Math.min(.6, d.tilt + (e.clientY - d.y) * .003)), still: 1 };
+    d.sv.innerHTML = d.F.fn(d.o).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); });
+  const end = e => { if (!d || e.pointerId !== d.id) return; d.F.o = { ...d.o, still: 0 }; d = null; };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end); })();
 /* ชุดตัวเลขพีทาโกรัส: พีระมิดฐานสี่เหลี่ยมจัตุรัส [ด้านฐาน a, สูง h, สูงเอียง l] (a/2, h, l) · กรวย [r, h, l] */
 const PYC_SQ = [[6, 4, 5], [12, 8, 10], [10, 12, 13], [16, 15, 17], [18, 12, 15], [24, 5, 13], [8, 3, 5], [16, 6, 10], [24, 16, 20]];
 const PYC_CN = [[7, 24, 25], [14, 48, 50], [21, 20, 29], [21, 28, 35], [28, 21, 35]];
@@ -27,14 +41,15 @@ function pycPyr(o = {}) {
   const W = o.W || 360, H = o.H || 260, n = o.n || 4, Hh = o.hgt ?? 1.5, pad = o.pad ?? 30;
   let B; if (o.rect) { const [w, d] = o.rect; B = [[-w / 2, 0, -d / 2], [w / 2, 0, -d / 2], [w / 2, 0, d / 2], [-w / 2, 0, d / 2]]; }
   else { const s = n > 4 ? 1.7 : 2.6, R = s / (2 * Math.sin(Math.PI / n)), r0 = -Math.PI / 2 - Math.PI / n; B = Array.from({ length: n }, (_, i) => { const a = r0 + i * 2 * Math.PI / n; return [R * Math.cos(a), 0, R * Math.sin(a)]; }); }
-  const A = [0, Hh * 1.6, 0], O = [0, 0, 0], Pj = p => [p[0] + .42 * p[2], -(p[1] + .3 * p[2])], V = [...B, A];
+  const yw = o.yaw || 0, tl = o.tilt ?? .3; if (yw) B = B.map(p => [p[0] * Math.cos(yw) - p[2] * Math.sin(yw), p[1], p[0] * Math.sin(yw) + p[2] * Math.cos(yw)]);
+  const A = [0, Hh * 1.6, 0], O = [0, 0, 0], Pj = p => [p[0] + .42 * p[2], -(p[1] + tl * p[2])], V = [...B, A];
   const all = V.map(Pj), xs = all.map(p => p[0]), ys = all.map(p => p[1]), k = Math.min((W - 2 * pad) / (Math.max(...xs) - Math.min(...xs)), (H - 2 * pad) / (Math.max(...ys) - Math.min(...ys))), ox = W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * k, oy = H / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * k + (o.dy || 0);
-  const X = p => { const q = Pj(p); return [ox + q[0] * k, oy + q[1] * k]; }, f = p => `${s9r1(X(p)[0])} ${s9r1(X(p)[1])}`, d = [-.42, -.3, 1];
+  const X = p => { const q = Pj(p); return [ox + q[0] * k, oy + q[1] * k]; }, f = p => `${s9r1(X(p)[0])} ${s9r1(X(p)[1])}`, d = [-.42, -tl, 1];
   const cen = [0, Hh * .4, 0], faces = [{ v: B.map((_, i) => i), base: 1 }, ...B.map((_, i) => ({ v: [i, (i + 1) % B.length, B.length] }))];
-  faces.forEach(F => { const P = F.v.map(i => V[i]), u = s9sub(P[1], P[0]), w2 = s9sub(P[2], P[0]); let nn = s9cross(u, w2); const c = s9mean(P); if (s9dot(nn, s9sub(c, cen)) < 0) nn = nn.map(x => -x); F.vis = s9dot(nn, d) < -1e-9; F.c = c; });
-  let s = '';
-  faces.filter(F => F.vis).forEach(F => { const fill = F.base ? (o.hl === 'base' ? '#FBC7D8' : PYC.base) : (o.hl === 'side' || (o.hl === 'face' && F === faces.filter(G => G.vis && !G.base).sort((p, q) => q.c[2] - p.c[2])[0] === F) ? '#BDEBD2' : F.v[0] % 2 ? PYC.side2 : PYC.side);
-    s += `<path d="M${F.v.map(i => f(V[i])).join(' L')} Z" fill="${o.col && !F.base ? o.col : fill}" stroke="${PYC.ink}" stroke-width="2.4" stroke-linejoin="round"/>`; });
+  faces.forEach(F => { const P = F.v.map(i => V[i]), u = s9sub(P[1], P[0]), w2 = s9sub(P[2], P[0]); let nn = s9cross(u, w2); const c = s9mean(P); if (s9dot(nn, s9sub(c, cen)) < 0) nn = nn.map(x => -x); F.vis = s9dot(nn, d) < -1e-9; F.c = c; F.lum = .93 + .2 * Math.max(0, s9dot(nn, PYC_LT) / (Math.hypot(...nn) || 1)); });
+  const bx = B.map(p => X(p)[0]); let s = pycShadow(X(O)[0] + 8, Math.max(...B.map(p => X(p)[1])) + 4, (Math.max(...bx) - Math.min(...bx)) / 2 + 12);
+  faces.filter(F => F.vis).forEach(F => { const fill = F.base ? (o.hl === 'base' ? '#FBC7D8' : PYC.base) : (o.hl === 'side' || (o.hl === 'face' && F === faces.filter(G => G.vis && !G.base).sort((p, q) => q.c[2] - p.c[2])[0] === F) ? '#BDEBD2' : PYC.side);
+    s += `<path d="M${F.v.map(i => f(V[i])).join(' L')} Z" fill="${s9shade(o.col && !F.base ? o.col : fill, F.lum)}" stroke="${PYC.ink}" stroke-width="2.4" stroke-linejoin="round"/>`; });
   const edges = new Map(); faces.forEach(F => F.v.forEach((a, i) => { const b = F.v[(i + 1) % F.v.length], key = Math.min(a, b) + '-' + Math.max(a, b); const e = edges.get(key) || []; e.push(F); edges.set(key, e); }));
   edges.forEach((fs, key) => { if (fs.some(F => F.vis)) return; const [a, b] = key.split('-').map(Number); s += `<path d="M${f(V[a])} L${f(V[b])}" stroke="${PYC.hid}" stroke-width="1.6" stroke-dasharray="6 5"/>`; });
   /* หน้าหน้าสุดที่มองเห็น สำหรับความสูงเอียง */
@@ -51,35 +66,37 @@ function pycPyr(o = {}) {
   if (lab.a && fr) { const a = X(V[fr.v[0]]), b = X(V[fr.v[1]]); s += pycT((a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 24, lab.a, PYC.ink); }
   if (lab.d && o.rect) { const a = X(B[1]), b = X(B[2]); s += pycT((a[0] + b[0]) / 2 + 22, (a[1] + b[1]) / 2 + 6, lab.d, PYC.ink, 'start'); }
   if (o.apex) s += `<circle cx="${s9r1(X(A)[0])}" cy="${s9r1(X(A)[1])}" r="6" fill="${PYC.r}" stroke="#fff" stroke-width="2"/>` + pycT(X(A)[0], X(A)[1] - 12, 'จุดยอด', PYC.r);
-  return pycSvg(W, H, s);
+  return pycSvg(W, H, s, pycReg(pycPyr, o));
 }
 /* ---------- กรวยตั้ง: o = { r h l d: ป้าย · show: ['r','h','l','d'] · col } ---------- */
 function pycCone(rr = 3, hh = 4, o = {}) {
-  const W = o.W || 340, H = o.H || 260, pad = o.pad ?? 36, e = .3, k = Math.min((W - 2 * pad - 90) / (2 * rr), (H - 2 * pad) / (hh + rr * e)), R = rr * k, ry = R * e, Hp = hh * k, cx = W / 2 - 30, yB = H / 2 + Hp / 2, yA = yB - Hp, col = o.col || PYC.cone;
+  const W = o.W || 340, H = o.H || 260, pad = o.pad ?? 36, e = o.tilt ?? .3, yw = o.yaw || 0, k = Math.min((W - 2 * pad - 90) / (2 * rr), (H - 2 * pad) / (hh + rr * e)), R = rr * k, ry = R * e, Hp = hh * k, cx = W / 2 - 30, yB = H / 2 + Hp / 2, yA = yB - Hp, col = o.col || PYC.cone;
   const t = Math.min(.95, ry / Math.max(1, Hp)), tx = R * Math.sqrt(1 - t * t), ty = ry * t; /* จุดสัมผัสของเส้นขอบ (โดยประมาณ) */
-  let s = `<path d="M${s9r1(cx)} ${s9r1(yA)} L${s9r1(cx - tx)} ${s9r1(yB - ty)} A${s9r1(R)} ${s9r1(ry)} 0 1 0 ${s9r1(cx + tx)} ${s9r1(yB - ty)} Z" fill="${col}" stroke="${PYC.ink}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const gid = 'pycc' + (++pycFigN), E = [cx + R * Math.cos(yw), yB + ry * Math.sin(yw)], back = Math.sin(yw) < -.05;
+  let s = pycShadow(cx + 8, yB + ry * .6, R + 14) + `<defs><linearGradient id="${gid}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${s9shade(col, 1.12)}"/><stop offset=".42" stop-color="${col}"/><stop offset="1" stop-color="${s9shade(col, .76)}"/></linearGradient></defs>`;
+  s += `<path d="M${s9r1(cx)} ${s9r1(yA)} L${s9r1(cx - tx)} ${s9r1(yB - ty)} A${s9r1(R)} ${s9r1(ry)} 0 1 0 ${s9r1(cx + tx)} ${s9r1(yB - ty)} Z" fill="url(#${gid})" stroke="${PYC.ink}" stroke-width="2.4" stroke-linejoin="round"/>`;
   s += `<path d="M${s9r1(cx - R)} ${s9r1(yB)} A${s9r1(R)} ${s9r1(ry)} 0 0 1 ${s9r1(cx + R)} ${s9r1(yB)}" fill="none" stroke="${PYC.hid}" stroke-width="1.6" stroke-dasharray="6 5"/>`;
   const show = o.show || [];
   if (show.includes('h')) s += `<path d="M${s9r1(cx)} ${s9r1(yA)} V${s9r1(yB)}" stroke="${PYC.h}" stroke-width="3" stroke-dasharray="7 5"/><path d="M${s9r1(cx + 11)} ${s9r1(yB)} V${s9r1(yB - 11)} H${s9r1(cx)}" fill="none" stroke="${PYC.h}" stroke-width="1.8"/>` + (o.h ? pycT(cx - 10, (yA + yB) / 2 + 6, o.h, PYC.h, 'end') : '');
-  if (show.includes('r')) s += `<path d="M${s9r1(cx)} ${s9r1(yB)} H${s9r1(cx + R)}" stroke="${PYC.r}" stroke-width="3"/><circle cx="${s9r1(cx)}" cy="${s9r1(yB)}" r="3.5" fill="${PYC.ink}"/>` + (o.r ? pycT(cx + R / 2, yB + ry + 24, o.r, PYC.r) : '');
+  if (show.includes('r')) s += `<path d="M${s9r1(cx)} ${s9r1(yB)} L${s9r1(E[0])} ${s9r1(E[1])}" stroke="${PYC.r}" stroke-width="3"${back ? ' stroke-dasharray="6 4"' : ''}/><circle cx="${s9r1(cx)}" cy="${s9r1(yB)}" r="3.5" fill="${PYC.ink}"/>` + (o.r ? pycT(cx + R / 2, yB + ry + 24, o.r, PYC.r) : '');
   if (show.includes('d')) s += `<path d="M${s9r1(cx - R)} ${s9r1(yB)} H${s9r1(cx + R)}" stroke="${PYC.r}" stroke-width="3"/>` + (o.d ? pycT(cx, yB + ry + 24, o.d, PYC.r) : '');
-  if (show.includes('l')) s += `<path d="M${s9r1(cx)} ${s9r1(yA)} L${s9r1(cx + R)} ${s9r1(yB)}" stroke="${PYC.l}" stroke-width="3.6"/>` + (o.l ? pycT(cx + R / 2 + 14, (yA + yB) / 2 - 2, o.l, PYC.l, 'start') : '');
+  if (show.includes('l')) s += `<path d="M${s9r1(cx)} ${s9r1(yA)} L${s9r1(E[0])} ${s9r1(E[1])}" stroke="${PYC.l}" stroke-width="3.6"${back ? ' stroke-dasharray="7 5"' : ''}/>` + (o.l ? pycT((cx + E[0]) / 2 + 14, (yA + yB) / 2 - 2, o.l, PYC.l, 'start') : '');
   if (o.apex) s += `<circle cx="${s9r1(cx)}" cy="${s9r1(yA)}" r="6" fill="${PYC.r}" stroke="#fff" stroke-width="2"/>` + pycT(cx, yA - 12, 'จุดยอด', PYC.r);
   if (o.cut) s += `<path d="M${s9r1(cx - R)} ${s9r1(yB)} A${s9r1(R)} ${s9r1(ry)} 0 0 0 ${s9r1(cx + R)} ${s9r1(yB)}" fill="none" stroke="${PYC.r}" stroke-width="3"/>`;
-  return pycSvg(W, H, s);
+  return pycSvg(W, H, s, pycReg(o2 => pycCone(rr, hh, o2), o));
 }
 /* ---------- ทรงกลม: o = { r d: ป้าย · show ['r','d','c'] · half (ครึ่งทรงกลม) } ---------- */
 function pycSph(o = {}) {
-  const W = o.W || 300, H = o.H || 250, cx = W / 2 - (o.r || o.d ? 20 : 0), cy = H / 2 + (o.half ? 40 : 0), R = Math.min(W, H) / 2 - 34, ry = R * .28, col = o.col || PYC.sph;
+  const W = o.W || 300, H = o.H || 250, cx = W / 2 - (o.r || o.d ? 20 : 0), cy = H / 2 + (o.half ? 40 : 0), R = Math.min(W, H) / 2 - 34, ry = R * (o.tilt ?? .28), col = o.col || PYC.sph, yw = o.yaw || 0, E = [cx + R * Math.cos(yw), cy + ry * Math.sin(yw)];
   const id = 'pycg' + Math.random().toString(36).slice(2, 7);
-  let s = `<defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${s9shade(col, .75)}"/></radialGradient></defs>`;
+  let s = (o.half ? '' : pycShadow(cx + 6, cy + R + 6, R * .9)) + `<defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${s9shade(col, .75)}"/></radialGradient></defs>`;
   s += o.half ? `<path d="M${s9r1(cx - R)} ${s9r1(cy)} A${s9r1(R)} ${s9r1(R)} 0 0 1 ${s9r1(cx + R)} ${s9r1(cy)} A${s9r1(R)} ${s9r1(ry)} 0 0 1 ${s9r1(cx - R)} ${s9r1(cy)} Z" fill="url(#${id})" stroke="${PYC.ink}" stroke-width="2.4"/><ellipse cx="${s9r1(cx)}" cy="${s9r1(cy)}" rx="${s9r1(R)}" ry="${s9r1(ry)}" fill="${s9shade(col, 1.1)}" stroke="${PYC.ink}" stroke-width="2.2"/>`
     : `<circle cx="${s9r1(cx)}" cy="${s9r1(cy)}" r="${s9r1(R)}" fill="url(#${id})" stroke="${PYC.ink}" stroke-width="2.4"/><path d="M${s9r1(cx - R)} ${s9r1(cy)} A${s9r1(R)} ${s9r1(ry)} 0 0 0 ${s9r1(cx + R)} ${s9r1(cy)}" fill="none" stroke="${PYC.ink}" stroke-width="1.6"/><path d="M${s9r1(cx - R)} ${s9r1(cy)} A${s9r1(R)} ${s9r1(ry)} 0 0 1 ${s9r1(cx + R)} ${s9r1(cy)}" fill="none" stroke="${PYC.hid}" stroke-width="1.4" stroke-dasharray="6 5"/>`;
   const show = o.show || (o.r ? ['r', 'c'] : o.d ? ['d', 'c'] : ['c']);
   if (show.includes('c')) s += `<circle cx="${s9r1(cx)}" cy="${s9r1(cy)}" r="4" fill="${PYC.ink}"/>` + (o.cl ? pycT(cx - 8, cy - 10, o.cl, PYC.ink, 'end') : '');
-  if (show.includes('r')) s += `<path d="M${s9r1(cx)} ${s9r1(cy)} H${s9r1(cx + R)}" stroke="${PYC.r}" stroke-width="3.2"/>` + (o.r ? pycT(cx + R / 2, cy - 10, o.r, PYC.r) : '');
+  if (show.includes('r')) s += `<path d="M${s9r1(cx)} ${s9r1(cy)} L${s9r1(E[0])} ${s9r1(E[1])}" stroke="${PYC.r}" stroke-width="3.2"/>` + (o.r ? pycT((cx + E[0]) / 2, (cy + E[1]) / 2 - 10, o.r, PYC.r) : '');
   if (show.includes('d')) s += `<path d="M${s9r1(cx - R)} ${s9r1(cy)} H${s9r1(cx + R)}" stroke="${PYC.l}" stroke-width="3.2"/>` + (o.d ? pycT(cx, cy - 10, o.d, PYC.l) : '');
-  return pycSvg(W, H, s);
+  return pycSvg(W, H, s, pycReg(pycSph, o));
 }
 /* ---------- รูปคลี่พีระมิดฐานสี่เหลี่ยมจัตุรัส: ฐาน a + หน้าข้างสามเหลี่ยมสูงเอียง l ---------- */
 function pycNetSq(a, l, o = {}) {
