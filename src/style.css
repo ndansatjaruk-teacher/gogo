@@ -5467,3 +5467,14 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .rh-drive{animation:rhdrive 1.3s ease-in forwards}
 @keyframes rhdrive{to{transform:translateX(660px)}}
 @media (prefers-reduced-motion: reduce){.rh-drive{animation:none;opacity:0}}
+/* v367 ม.3 บทที่ 9 พีระมิด กรวย และทรงกลม (m3pcs.js / m3pcsd.js) */
+.pcs-sm{font-size:16px}
+.pcs-lab svg{touch-action:none}
+.pcs-rot{cursor:grab}.pcs-rot:active{cursor:grabbing}
+.tg-board .tg-scene.pcs-sv{width:auto;height:min(360px,43vh);max-height:none;max-width:60cqw}
+.pcs-row{align-items:center}
+.pcs-side{display:flex;flex-direction:column;gap:10px;max-width:min(380px,36cqw)}
+.pcs-side .cy-tabs{justify-content:flex-start;align-items:center}
+.pcs-rl{font-weight:800;color:#5A5287;min-width:44px;font-size:17px}
+.pcs-acts .pcs-act{background:#E6F4FF;border-color:#9CCBF0}
+.xfig .pcs-fig{max-height:200px}
