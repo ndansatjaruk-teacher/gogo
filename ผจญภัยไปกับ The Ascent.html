@@ -60705,7 +60705,7 @@ function pycdSlant(mode = 'pyr') {
       if (g.h === 'A') n.v = Math.max(1, Math.min(9, Math.round((oy - p[1]) / U)));
       if (g.h === 'M') n.s = Math.max(1, Math.min(12, Math.round((p[0] - ox) / U)));
       const l = Math.hypot(n.v, n.s); if (Number.isInteger(l) && !st.seen.includes(n.v + ',' + n.s)) n.seen = [...st.seen, n.v + ',' + n.s]; return n; },
-    info: st => { const l = Math.hypot(st.v, st.s); return `สามเหลี่ยมมุมฉาก: ${cone ? 'รัศมี r' : 'ครึ่งด้านฐาน a/2'} = ${st.s} · ความสูง h = ${st.v} · ความสูงเอียง l = √${st.v * st.v + st.s * st.s} ≈ <b>${Math.round(l * 100) / 100}</b> — l ยาวกว่า h เสมอ`; },
+    info: st => { const l = Math.hypot(st.v, st.s); return `${cone ? 'r' : 'a/2'} = ${st.s}&emsp;h = ${st.v}&emsp;<span style="white-space:nowrap">l = √${st.v * st.v + st.s * st.s} ≈ <b>${Math.round(l * 100) / 100}</b></span>&emsp;— l ยาวกว่า h เสมอ`; },
     missions: [['ทำให้ l = 5 พอดี', st => Math.hypot(st.v, st.s) === 5], [cone ? 'ทำกรวยที่ r = 6, h = 8 แล้วดูค่า l' : 'ทำพีระมิดที่ a/2 = 6, h = 8 แล้วดูค่า l', st => st.v === 8 && st.s === 6], ['หาชุดที่ l เป็นจำนวนเต็มอีกชุด (ไม่ใช่ 2 ชุดแรก)', st => st.seen.some(k => !['3,4', '4,3', '8,6'].includes(k))]] }); }
 
 /* ---------- ลงมือเอง: คลี่พีระมิดฐานจัตุรัส (มองจากด้านบน) เป็นรูปคลี่ แล้วพับกลับ ---------- */
@@ -60902,8 +60902,8 @@ const PYCD_TEACH = {
     pgdTry(L, 'รู้จักทรงกลม', 3)],
 
   3914: L => [
-    h6dB('ผิวทรงกลม = วงกลม 4 วง', [[pycdSph(0, 20, .7, { r: 'r' }), 'ส้มรัศมี r'], [[0, 1, 2, 3].map(i => `<circle cx="${230 + (i % 2) * 90}" cy="${70 + Math.floor(i / 2) * 90}" r="38" fill="#FFB38A" stroke="#2B2550" stroke-width="2"/>`).join(''), 'เปลือกส้มวางลงวงกลมรัศมี r ได้ 4 วงพอดี'],
-      [pycdT(390, 60, 'A = 4πr²', H6C.g, 'r4d-big'), 'พื้นที่ผิวทรงกลม'], [pycdT(390, 130, 'r × 2 → A × 4', H6C.o), 'พื้นที่ขึ้นกับ r²']], 'A = 4πr²', { W: 470, H: 230 }),
+    h6dB('ผิวทรงกลม = วงกลม 4 วง', [[pycdSph(0, 20, .7, { r: 'r' }), 'ส้มรัศมี r'], [[0, 1, 2, 3].map(i => `<circle cx="${198 + (i % 2) * 78}" cy="${74 + Math.floor(i / 2) * 82}" r="35" fill="#FFB38A" stroke="#2B2550" stroke-width="2"/>`).join(''), 'เปลือกส้มวางลงวงกลมรัศมี r ได้ 4 วงพอดี'],
+      [pycdT(402, 80, 'A = 4πr²', H6C.g, 'r4d-big'), 'พื้นที่ผิวทรงกลม'], [pycdT(402, 150, 'r × 2 → A × 4', H6C.o), 'พื้นที่ขึ้นกับ r²']], 'A = 4πr²', { W: 470, H: 230 }),
     h6dOld('ปอกเปลือกส้ม', el => el.append(pycdPeel())),
     q5dChip('รัศมีเพิ่ม พื้นที่ผิวเพิ่ม', 'แตะเลือกรัศมี ดูพื้นที่ผิวในรูป π (ลองให้ครบ 3 ค่า)', [1, 2, 3, 4], r => `r = ${r}`, r => r == null ? { s: pycdT(200, 100, 'แตะรัศมีด้านล่าง', '#8E86B0'), H: 200 } : { s: `<circle cx="110" cy="100" r="${18 * r}" fill="#FFB38A" stroke="#2B2550" stroke-width="2"/>` + pycdT(300, 80, `4π × ${r}² = ${4 * r * r}π`, H6C.g, 'r4d-big') + pycdT(300, 130, `= ${r * r} เท่าของ r = 1`, H6C.o), H: 200, note: `รัศมี ${r} เท่า พื้นที่ผิว ${r * r} เท่า` }),
     pgdShow('ผิวครึ่งทรงกลม', { W: 300, H: 200, fig: pycdSph(20, 0, .85, { half: 1, r: '7' }), q: 'ครึ่งทรงกลมรัศมี 7 ซม. มีผิวโค้งเท่าใด (π ≈ 22/7)',
