@@ -13,10 +13,10 @@
    ========================================================= */
 const SX_K = '#3A3366';
 const sxT = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 22}" font-weight="800" fill="${o.c || '#2B2550'}"${o.th ? '' : ' style="font-family:var(--font-num)"'}>${s}</text>`;
-const sxApple = (x, y) => sk1C(x, y, 15, '#F25C6B', SX_K, 2) + `<path d="M${x} ${y - 15} q2 -7 6 -9" stroke="#6B4A2B" stroke-width="2.6" fill="none"/>` + sk1E(x + 7, y - 17, 6, 3.4, '#4CC48A') + sk1E(x - 5, y - 5, 4, 6, '#fff').replace('fill=', 'opacity=".45" fill=');
-const sxRabbit = (x, y, k = 1) => sk1G(x, y, k, `<ellipse cx="-8" cy="-34" rx="7" ry="17" fill="${HFX.f('#FFFFFF', 'r')}" stroke="${SX_K}" stroke-width="2"/><ellipse cx="8" cy="-34" rx="7" ry="17" fill="${HFX.f('#FFFFFF', 'r')}" stroke="${SX_K}" stroke-width="2"/>` + sk1E(0, 6, 20, 16, '#FFFFFF', SX_K, 2.2) + sk1C(0, -12, 17, '#FFFFFF', SX_K, 2.2) + sk1C(-6, -14, 2.4, SX_K, 'none', 0) + sk1C(6, -14, 2.4, SX_K, 'none', 0) + sk1C(0, -7, 2.6, '#F07A9A', 'none', 0) + sk1E(-11, -6, 4, 2.5, '#FFC2D0') + sk1E(11, -6, 4, 2.5, '#FFC2D0'));
-const sxTurtle = (x, y, k = 1) => sk1G(x, y, k, sk1C(22, -4, 8, '#8FD08A', SX_K, 2) + sk1C(25, -6, 1.8, SX_K, 'none', 0) + sk1E(0, 0, 21, 14, '#5DBB7A', SX_K, 2.2) + `<path d="M-10 -8 l7 8 l-7 8 M10 -8 l-7 8 l7 8 M-3 0 h6" stroke="#2E7D4F" stroke-width="1.6" fill="none"/>`);
-const sxFrog = (x, y, k = 1) => sk1G(x, y, k, sk1E(0, 0, 20, 15, '#6CCB6A', SX_K, 2.2) + sk1C(-10, -13, 7.5, '#6CCB6A', SX_K, 2) + sk1C(10, -13, 7.5, '#6CCB6A', SX_K, 2) + sk1C(-10, -13, 3, SX_K, 'none', 0) + sk1C(10, -13, 3, SX_K, 'none', 0) + `<path d="M-7 3 q7 6 14 0" stroke="${SX_K}" stroke-width="1.8" fill="none"/>`);
+const sxApple = (x, y) => p1Art('apple', x, y + 17, 38); /* v357 ภาพจากคลัง ART ของเกมหลัก */
+const sxRabbit = (x, y, k = 1) => p1Move('p1-breathe', p1Art('rabbit', x, y + 22 * k, 88 * k), -Math.random() * 3);
+const sxTurtle = (x, y, k = 1) => p1Move('p1-bob', p1Art('turtle', x, y + 15 * k, 66 * k), -Math.random() * 3);
+const sxFrog = (x, y, k = 1) => p1Art('frog', x, y + 16 * k, 54 * k);
 const sxGem = (x, y, c) => sk1P([[x - 11, y - 4], [x - 5, y - 12], [x + 5, y - 12], [x + 11, y - 4], [x, y + 12]], c, SX_K, 1.6) + `<path d="M${x - 11} ${y - 4} h22" stroke="#fff" stroke-width="1.2" opacity=".7"/>`;
 const sxBox = (x, y, v, o = {}) => sk1R(x - 26, y - 28, 52, 52, o.f || '#fff', o.st || '#CFC7E6', 12, 3).replace('/>', o.d ? ' stroke-dasharray="7 5"/>' : '/>') + sxT(x, y + 10, v, { s: 30, c: o.c || '#2B2550' });
 const sxSent = (x, y, parts, o = {}) => parts.map((p, i) => { const cx = x + (i - (parts.length - 1) / 2) * 60; return p === '+' || p === '−' || p === '=' ? sxT(cx, y + 10, p, { s: 32, c: o.sym }) : sxBox(cx, y, p === null ? '' : p, p === '?' ? { d: 1, c: '#E5487A', st: '#E5487A' } : p === null ? { d: 1 } : (o.col || [])[i] || {}); }).join('');

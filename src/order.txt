@@ -129,6 +129,7 @@ grades/m2/m2k.js
 grades/m2/m2h.js
 grades/m2/m2f.js
 grades/m3/m3i.js
+grades/p1/p1kt.js
 grades/p1/p1sk.js
 grades/p1/p1hd.js
 grades/p1/p1cw.js
@@ -136,6 +137,7 @@ grades/p1/p1cm.js
 grades/p1/p1pw.js
 grades/p1/p1ax.js
 grades/p1/p1sx.js
+grades/p1/p1tx.js
 app/lessons.js
 app/seeboard.js
 app/learn.js

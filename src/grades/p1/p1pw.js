@@ -10,7 +10,7 @@ const PW1_K = '#3A3366', PW1_F = 'font-family:var(--font-num)';
 const pw1T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${o.s || 22}" font-weight="800" fill="${o.c || '#2B2550'}"${o.th ? '' : ` style="${PW1_F}"`}>${s}</text>`;
 const pw1Pill = (x, y, txt, c = '#6A55D6') => sk1R(x - txt.length * 7.6 - 18, y - 22, txt.length * 15.2 + 36, 40, '#fff', '#8E7CF0', 20, 3) + pw1T(x, y + 7, txt, { s: 20, c, th: 1 });
 const pw1Candy = (x, y, c) => sk1P([[x - 9, y], [x - 17, y - 7], [x - 17, y + 7]], c, PW1_K, 1.3) + sk1P([[x + 9, y], [x + 17, y - 7], [x + 17, y + 7]], c, PW1_K, 1.3) + sk1C(x, y, 9, c, PW1_K, 1.6) + sk1C(x - 3, y - 3, 2.4, '#fff', 'none', 0);
-const pw1Cookie = (x, y) => sk1C(x, y, 15, '#E9B872', '#A8743A', 2) + sk1C(x - 5, y - 4, 2.4, '#6B3F1F', 'none', 0) + sk1C(x + 5, y + 2, 2.4, '#6B3F1F', 'none', 0) + sk1C(x - 1, y + 7, 2.4, '#6B3F1F', 'none', 0);
+const pw1Cookie = (x, y) => p1Art('cookie', x, y + 18, 40); /* v357 ภาพจากคลัง ART ของเกมหลัก */
 const PW1_CC = ['#F25C6B', '#5AAEF2', '#4CC48A', '#FFB347', '#A77BF3'];
 function pw1Spots(n, x0, y0, w, hh, gap) { for (let t = 0; t < 40; t++) { const P = []; for (let u = 0; u < 700 && P.length < n; u++) { const x = x0 + Math.random() * w, y = y0 + Math.random() * hh; if (P.every(([a, b]) => Math.hypot(a - x, b - y) > gap)) P.push([x, y]); } if (P.length === n) return P; } return Array.from({ length: n }, (_, i) => [x0 + (i % 4) * gap, y0 + Math.floor(i / 4) * gap]); }
 
@@ -67,7 +67,7 @@ Object.assign(Q, {
         const opts = h('div', { class: 'pw1-opts' }), msg = h('div', { class: 'cm1-msg' });
         top.append(dots, ask); wrap.append(top, svg, opts, msg); wrap.addEventListener('click', e => e.stopPropagation()); bd.append(wrap);
         let k = 0, g = null, busy = false;
-        function show(done) { svg.innerHTML = `<rect width="600" height="340" rx="22" fill="#F7FBFF"/>` + g.draw(done); }
+        function show(done) { svg.innerHTML = `<rect width="600" height="340" rx="22" fill="#F7FBFF"/>` + p1Ink(g.draw(done)); }
         function round() {
           const r = R[k]; g = PW1_GAMES[r.kind](r.w, r.a); busy = false; msg.textContent = '';
           dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('');

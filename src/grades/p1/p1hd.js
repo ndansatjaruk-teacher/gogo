@@ -147,7 +147,7 @@ Object.assign(Q, {
     return { prompt, say: `ตามหาเลข ${a} และเลข ${b} ที่ซ่อนอยู่ในภาพให้ครบ ระวังเลขหลอกด้วยนะ`, __kind: 'hideDigit', __hide: sc, __sig: 'hideDigit ' + targets + ' ' + Math.random().toString(36).slice(2, 8),
       mount(bd, ctx) {
         const wrap = h('div', { class: 'sk1 hd1 ia' }), pane = h('div', { class: 'sk1-pane' }), side = h('div', { class: 'hd1-side rvl' });
-        pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene hd1-scene" role="img" aria-label="ภาพ${sc.theme}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="hd1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#hd1cl)">${sc.svg}<g class="hd1-marks"></g></g><rect width="700" height="520" rx="22" fill="none" stroke="#E5DFF2" stroke-width="3"/></svg>`;
+        pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene hd1-scene" role="img" aria-label="ภาพ${sc.theme}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="hd1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#hd1cl)">${p1Ink(sc.svg)}<g class="hd1-marks"></g></g></svg>`;
         const svg = pane.querySelector('svg'), marks = svg.querySelector('.hd1-marks'), found = new Set(), bad = new Set();
         const need = d => sc.items.filter(it => it.t && it.d === d).length, got = d => [...found].filter(n => sc.items[n].d === d).length;
         const rows = {}, hearts = h('div', { class: 'hd1-hearts', 'aria-label': 'หัวใจ' });

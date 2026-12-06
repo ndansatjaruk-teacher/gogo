@@ -683,6 +683,10 @@ const LESSONS_CH4 = [
       w = W(); q.push(Q.partWhole({ whole: w, a: rnd(3, w - 3), q: 'whole', counters: false })); w = W(); q.push(Q.partWhole({ whole: w, a: rnd(1, w - 1), q: pick(['a', 'b']), counters: false, pen: true }));
       return q; } }
 ];
+/* v357 แบบฝึกหัดเสริม ป.1 บทที่ 4 (p1tx.js) — ต่อท้ายเกมของแต่ละด่าน มีการเคลื่อนไหว สุ่มใหม่ทุกครั้ง */
+[[201, 'c4Hen', 4, 'แม่ไก่ออกไข่ นับต่อจาก 10'], [202, 'c4Park', 4, 'ลานจอดรถ 2 ลาน ลานละ 10 ช่อง'], [204, 'c4Pencil', 3, 'โรงงานมัดดินสอ'], [205, 'c4Race', 4, 'กระต่ายกับกบบนเส้นจำนวน'],
+ [206, 'c4Croc', 4, 'จระเข้หิว อ้าปากไปทางที่มากกว่า'], [207, 'c4Train', 4, 'รถไฟโบกี้ตัวเลข'], [208, 'c4Coral', 4, 'ปลาหลบในปะการัง']].forEach(([id, kind, rounds, title]) => { LESSONS_CH4.find(L => L.id === id).extra = () => [Q.addPlay({ kinds: [kind], rounds, title })]; });
+LESSONS_CH4.find(L => L.id === 203).extra = () => [Q.addPlay({ kinds: ['c4Mail'], rounds: 3, title: 'บุรุษไปรษณีย์ ส่งจดหมายให้ถูกบ้าน' }), Q.cakeWrite({ rounds: 2 })];
 const EXAM_CH4 = [
   { q: 'ภาพใดแสดงจำนวน 13', opts: [{ frames: 13 }, { frames: 16 }, { frames: 11 }], a: 0 },
   { q: 'ไม้ 1 มัด (10 อัน) กับไม้อีก 5 อัน รวมเป็นกี่อัน', opts: ['6', '15', '51'], a: 1 },

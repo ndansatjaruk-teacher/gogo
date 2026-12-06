@@ -12,8 +12,9 @@
    ========================================================= */
 const AD1_K = '#3A3366';
 const ad1T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 22}" font-weight="800" fill="${o.c || '#2B2550'}"${o.th ? '' : ' style="font-family:var(--font-num)"'}>${s}</text>`;
-const ad1Donut = (x, y) => sk1C(x, y, 15, '#F7B7D0', '#C46A8E', 2) + sk1C(x, y, 5, '#FFFDF8', '#C46A8E', 1.5) + `<path d="M${x - 8} ${y - 8} l3 2 M${x + 6} ${y - 9} l2 3 M${x + 9} ${y + 4} l-3 2" stroke="#5AAEF2" stroke-width="2"/>`;
-const ad1Fish = (x, y, c) => sk1P([[x - 18, y], [x - 28, y - 9], [x - 28, y + 9]], c, AD1_K, 1.6) + sk1E(x, y, 20, 12, c, AD1_K, 2) + sk1C(x + 9, y - 3, 2.4, AD1_K, 'none', 0);
+const ad1Donut = (x, y) => p1Art('donut', x, y + 18, 40); /* v357 ภาพจากคลัง ART ของเกมหลัก */
+const AD1_FPAL = { '#F25C6B': 'coral', '#5AAEF2': 'sky', '#FFB347': 'orange' };
+const ad1Fish = (x, y, c) => p1Art('fish', x, y + 18, 46, { flip: true, tint: ['sky', AD1_FPAL[c] || 'sky'] });
 const ad1Banana = (x, y) => `<path d="M${x - 16} ${y - 6} q16 26 34 0 q-16 14 -34 0 z" fill="#FFD84D" stroke="#C99A1E" stroke-width="2"/><path d="M${x - 16} ${y - 6} l-3 -3" stroke="#6B4A2B" stroke-width="3"/>`;
 const ad1Monkey = (x, y, k = 1) => sk1G(x, y, k, sk1C(-22, -40, 10, '#B9845A', AD1_K, 2) + sk1C(22, -40, 10, '#B9845A', AD1_K, 2) + sk1E(0, -12, 20, 22, '#9A6A43', AD1_K, 2.5) + sk1C(0, -42, 20, '#9A6A43', AD1_K, 2.5) + sk1E(0, -36, 13, 10, '#F3DCC3') + sk1C(-6, -46, 2.6, AD1_K, 'none', 0) + sk1C(6, -46, 2.6, AD1_K, 'none', 0) + `<path d="M-5 -34 q5 4 10 0" stroke="${AD1_K}" stroke-width="1.8" fill="none"/>`);
 const ad1Gem = (x, y, c) => sk1P([[x - 11, y - 4], [x - 5, y - 12], [x + 5, y - 12], [x + 11, y - 4], [x, y + 12]], c, AD1_K, 1.6) + `<path d="M${x - 11} ${y - 4} h22" stroke="#fff" stroke-width="1.2" opacity=".7"/>`;
@@ -32,7 +33,7 @@ const AD1_GAMES = {
       ask: st => st.ready ? 'ในถาดมีขนมทั้งหมดกี่ชิ้น' : `ลูกค้าสั่งคุกกี้ ${a} ชิ้น โดนัท ${b} ชิ้น แตะขนมใส่ถาด`,
       draw: st => sk1R(20, 50, 300, 270, '#FFF3DD', AD1_K, 14, 3) + ad1T(170, 82, 'ตู้ขนม', { s: 18, c: '#C47A1E', th: 1 }) + sk1R(34, 140, 272, 9, '#C98F5A', 'none', 2, 0) + sk1R(34, 230, 272, 9, '#C98F5A', 'none', 2, 0) +
         items.map((it, i) => it.m ? '' : `<g data-t="i${i}" class="ad1-tap">${it.k === 'c' ? pw1Cookie(it.x, it.y) : ad1Donut(it.x, it.y)}</g>`).join('') +
-        sk1G(520, 170, 1.15, SK1_IT.cat.d()) + ad1Bubble(470, 40, 210, `คุกกี้ ${a} · โดนัท ${b}`) + ad1T(470, 84, `ใส่แล้ว คุกกี้ ${items.filter(i => i.m && i.k === 'c').length} โดนัท ${items.filter(i => i.m && i.k === 'd').length}`, { s: 14, c: '#8E86B5', th: 1 }) +
+        p1Move('p1-bob', sk1G(520, 170, 1.15, SK1_IT.cat.d()), -1.1) + ad1Bubble(470, 40, 210, `คุกกี้ ${a} · โดนัท ${b}`) + ad1T(470, 84, `ใส่แล้ว คุกกี้ ${items.filter(i => i.m && i.k === 'c').length} โดนัท ${items.filter(i => i.m && i.k === 'd').length}`, { s: 14, c: '#8E86B5', th: 1 }) +
         sk1E(452, 268, 112, 42, '#E9E3F5', AD1_K, 3) + inTray(st).map(it => `<g class="ad1-new">${it.k === 'c' ? pw1Cookie(it.x, it.y) : ad1Donut(it.x, it.y)}</g>`).join('') + (st.done ? sk1C(560, 220, 16, '#FFD23F', '#C98A12', 2.5) + ad1T(560, 227, '฿', { s: 16, c: '#7A4A00' }) : ''),
       tap(t, st) { const it = items[+t.slice(1)]; if (!it || it.m) return; const want = it.k === 'c' ? a : b, have = items.filter(x => x.m && x.k === it.k).length;
         if (have >= want) return `ลูกค้าสั่ง${it.k === 'c' ? 'คุกกี้' : 'โดนัท'}แค่ ${want} ชิ้น`; it.m = true; sfx.pop && sfx.pop(have);
@@ -79,17 +80,17 @@ const AD1_GAMES = {
     return { ready: true, hint: 'แตะช่องที่ยังว่างในถัง จะขึ้นเลขให้นับ', ask: () => `ถังมี 10 ช่อง เติมสีฟ้าแล้ว ${a} ช่อง ต้องเติมสีเหลืองอีกกี่ช่องจึงเต็ม`,
       draw: st => `<rect width="600" height="340" rx="22" fill="#2B2F6B"/>` + Array.from({ length: 26 }, (_, i) => sk1C((i * 211) % 590 + 5, (i * 97) % 330 + 5, 1.4, '#FFE9A8', 'none', 0)).join('') +
         sk1R(76, 30, 78, 280, '#3E4488', '#AEB3E6', 12, 3) + Array.from({ length: 10 }, (_, i) => sk1R(86, 300 - (i + 1) * 26 + 3, 58, 21, i < a ? '#5AAEF2' : st.done ? '#FFD23F' : '#2A2F66', i < a || st.done ? AD1_K : '#5A61A8', 4, 1.5)).join('') + ad1T(115, 24, '10 ช่อง', { s: 14, c: '#FFE9A8', th: 1 }) +
-        `<g class="ad1-rocket">` + `<g transform="translate(300 190)">` + sk1P([[0, -80], [30, -28], [30, 52], [-30, 52], [-30, -28]], '#F4F1FF', AD1_K, 3) + sk1C(0, -16, 14, '#7FB8F0', AD1_K, 2.5) + sk1P([[-30, 24], [-52, 62], [-30, 52]], '#F25C6B', AD1_K, 2) + sk1P([[30, 24], [52, 62], [30, 52]], '#F25C6B', AD1_K, 2) + (st.done ? sk1P([[-16, 54], [16, 54], [0, 98]], '#FFB347', '#FFE9A8', 2) : '') + '</g></g>' +
+        `<g class="ad1-rocket"><g class="p1-float">` + `<g transform="translate(300 190)">` + sk1P([[0, -80], [30, -28], [30, 52], [-30, 52], [-30, -28]], '#F4F1FF', AD1_K, 3) + sk1C(0, -16, 14, '#7FB8F0', AD1_K, 2.5) + sk1P([[-30, 24], [-52, 62], [-30, 52]], '#F25C6B', AD1_K, 2) + sk1P([[30, 24], [52, 62], [30, 52]], '#F25C6B', AD1_K, 2) + (st.done ? sk1P([[-16, 54], [16, 54], [0, 98]], '#FFB347', '#FFE9A8', 2) : '') + '</g></g></g>' +
         ad1Sent(470, 100, [a, '+', st.done ? b : '?'], { sym: '#FFE9A8', col: [AD1_BLU, 0, { f: '#FFF0B3', st: '#C99A00', c: '#9A6400' }] }) + ad1T(470, 176, '= 10', { s: 34, c: '#FFE9A8' }) + (st.done ? ad1T(470, 250, 'จรวดทะยาน!', { s: 20, c: '#FFE9A8', th: 1 }) : ''),
       steps: [{ ans: b }], dots: () => P }; },
-  fish(a, b, mode) { const sc = st => { let s = `<rect y="150" width="600" height="190" fill="#9ED3F5"/><path d="M0 152 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#fff" stroke-width="3" fill="none"/>` + sk1R(0, 110, 170, 44, '#C98F5A', AD1_K, 4, 2.5) + sk1G(80, 112, 1, SK1_IT.cat.d()) + `<path d="M100 74 L250 40 L254 200" stroke="#8A5A34" stroke-width="3" fill="none"/>`;
+  fish(a, b, mode) { const sc = st => { let s = `<rect y="150" width="600" height="190" fill="#9ED3F5"/><path d="M0 152 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#fff" stroke-width="3" fill="none"/>` + sk1R(0, 110, 170, 44, '#C98F5A', AD1_K, 4, 2.5) + p1Move('p1-bob', sk1G(80, 112, 1, SK1_IT.cat.d()), -.6) + `<path d="M100 74 L250 40 L254 200" stroke="#8A5A34" stroke-width="3" fill="none"/>`;
       s += sk1R(320, 20, 260, 120, '#fff', '#E0D9EE', 14, 2) + ad1T(450, 42, 'ถังปลา', { s: 14, c: '#8E86B5', th: 1 }); for (let i = 0; i < a + b; i++) s += ad1Fish(356 + (i % 5) * 48, 70 + Math.floor(i / 5) * 34, i < a ? '#F25C6B' : '#5AAEF2');
       return s + ad1T(380, 132, `ได้ ${a} ตัว`, { s: 14, c: '#E5487A', th: 1 }) + ad1T(500, 132, `ตกเพิ่มอีก ${b} ตัว`, { s: 14, c: '#2F7BD0', th: 1 }) + [[150, 260], [330, 220], [470, 290]].map(([x, y]) => ad1Fish(x, y, '#FFB347')).join(''); };
     const P = Array.from({ length: a + b }, (_, i) => [356 + (i % 5) * 48, 70 + Math.floor(i / 5) * 34]);
     return ad1Story(`แมวตกปลาได้ ${a} ตัว แล้วตกได้อีก ${b} ตัว`, 'แมวมีปลาทั้งหมดกี่ตัว', a, b, mode, sc, P, 'ปลา'); },
-  monkey(a, b, mode) { const sc = st => { let s = `<path d="M0 330 Q300 280 600 330 L600 340 L0 340Z" fill="#CBEAB9"/>` + sk1R(24, 60, 24, 270, '#A9744A', AD1_K, 4, 2) + sk1C(36, 60, 70, '#7CCB7A') + ad1Monkey(190, 300, 1.5) + sk1E(190, 318, 70, 14, '#C98F5A', AD1_K, 2);
+  monkey(a, b, mode) { const sc = st => { let s = `<path d="M0 330 Q300 280 600 330 L600 340 L0 340Z" fill="#CBEAB9"/>` + sk1R(24, 60, 24, 270, '#A9744A', AD1_K, 4, 2) + sk1C(36, 60, 70, '#7CCB7A') + p1Move('p1-bob', ad1Monkey(190, 300, 1.5), -.4) + sk1E(190, 318, 70, 14, '#C98F5A', AD1_K, 2);
       for (let i = 0; i < a; i++) s += ad1Banana(150 + (i % 4) * 28, 304 - Math.floor(i / 4) * 16);
-      s += ad1Monkey(460, 290, 1.3); for (let i = 0; i < b; i++) s += ad1Banana(420 + (i % 4) * 26, 214 - Math.floor(i / 4) * 16);
+      s += p1Move('p1-bob', ad1Monkey(460, 290, 1.3), -1.7); for (let i = 0; i < b; i++) s += ad1Banana(420 + (i % 4) * 26, 214 - Math.floor(i / 4) * 16);
       return s + ad1T(190, 186, `ลิงเก็บได้ ${a} ผล`, { s: 16, c: '#C47A1E', th: 1 }) + ad1T(460, 150, `เพื่อนนำมาให้อีก ${b} ผล`, { s: 16, c: '#2F7BD0', th: 1 }) + `<path d="M410 230 Q320 200 250 270" stroke="#8E7CF0" stroke-width="3" fill="none" stroke-dasharray="7 6"/>`; };
     const P = [...Array.from({ length: a }, (_, i) => [150 + (i % 4) * 28, 300 - Math.floor(i / 4) * 16]), ...Array.from({ length: b }, (_, i) => [420 + (i % 4) * 26, 210 - Math.floor(i / 4) * 16])];
     return ad1Story(`ลิงเก็บกล้วยได้ ${a} ผล เพื่อนนำมาให้อีก ${b} ผล`, 'ลิงมีกล้วยทั้งหมดกี่ผล', a, b, mode, sc, P, 'กล้วย'); }
@@ -120,24 +121,30 @@ Object.assign(Q, {
         const opts = h('div', { class: 'pw1-opts' }), msg = h('div', { class: 'cm1-msg' });
         top.append(dots, ask); wrap.append(top, svg, opts, msg); wrap.addEventListener('click', e => e.stopPropagation()); bd.append(wrap);
         let k = 0, g = null, st = null, busy = false, tagged = [];
-        const paint = () => { svg.innerHTML = `<rect width="600" height="340" rx="22" fill="#F7FBFF"/>` + g.draw(st) + (st.help ? g.dots(st).map(([x, y], i) => `<g class="ad1-tag"><circle cx="${x}" cy="${y - 18}" r="12" fill="#8E7CF0" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y - 13}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${i + 1}</text></g>`).join('') : '');
-          ask.textContent = g.ask(st); dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join(''); };
+        const paint = () => { svg.innerHTML = `<rect width="600" height="340" rx="22" fill="#F7FBFF"/>` + p1Ink(g.draw(st)) + (st.help ? g.dots(st).map(([x, y], i) => `<g class="ad1-tag"><circle cx="${x}" cy="${y - 18}" r="12" fill="#8E7CF0" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y - 13}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${i + 1}</text></g>`).join('') : '');
+          ask.textContent = g.ask(st); dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join(''); st.pc = (st.pc || 0) + 1; }; /* v357 st.pc = วาดไปแล้วกี่ครั้ง (ภาพเคลื่อนไหวตอนเปิดข้อเล่นแค่ครั้งแรก) */
         function choices() { opts.innerHTML = ''; if (!g.ready && !st.ready) return; const sp = g.steps[st.step]; if (!sp) return;
-          (sp.opts || ad1Opts(sp.ans)).forEach(v => opts.append(h('button', { class: 'pw1-o' + (sp.opts ? ' ad1-sent' : ''), 'data-v': v, onclick: e => { e.stopPropagation(); answer(v, e.currentTarget); } }, String(v)))); }
-        function round() { const r = R[k]; g = AD1_GAMES[r.kind](r.a, r.b, mode, r); st = { step: 0, ready: g.ready, done: false, help: false }; g.init && g.init(st); busy = false; msg.textContent = ''; paint(); choices(); say(g.ask(st)); }
+          const O = sp.opts || ad1Opts(sp.ans), wide = sp.wide != null ? sp.wide : O.some(x => !/^\d+$/.test(String(x))); O.forEach(v => opts.append(h('button', { class: 'pw1-o' + (wide ? ' ad1-sent' : '') + (sp.cls ? ' ' + sp.cls : ''), 'data-v': v, onclick: e => { e.stopPropagation(); answer(v, e.currentTarget); } }, String(v)))); }
+        function round() { const r = R[k]; g = AD1_GAMES[r.kind](r.a, r.b, mode, r); st = { step: 0, ready: g.ready, done: false, help: false, wrong: 0, pc: 0 }; g.init && g.init(st); busy = false; msg.textContent = ''; paint(); choices(); say(g.ask(st)); }
         function answer(v, btn) {
           if (busy) return; const sp = g.steps[st.step];
           if (String(v) !== String(sp.ans)) { btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad'); st.help = true; st.wrong = (st.wrong || 0) + 1; paint(); ctx.check(false, typeof g.hint === 'function' ? g.hint(st) : g.hint); return; }
           sfx.ok && sfx.ok(); st.step++; st.help = false;
-          if (st.step < g.steps.length) { paint(); choices(); return; }
-          busy = true; st.done = true; paint(); btn.classList.add('on'); opts.querySelectorAll('button').forEach(b => b !== btn && (b.disabled = true)); requestAnimationFrame(() => svg.classList.add('ad1-done'));
-          const r = R[k]; msg.textContent = g.doneMsg ? g.doneMsg(st) : r.kind === 'rocket' ? `ถูกต้อง! ${r.a} + ${r.b} = 10` : r.kind === 'towerMiss' ? `ถูกต้อง! ใต้ผ้ามี ${g.steps[0].ans} ชิ้น` : `ถูกต้อง! ${r.a} + ${r.b} = ${r.a + r.b}`;
-          setTimeout(() => { svg.classList.remove('ad1-done'); k++; if (k >= R.length) { k = R.length - 1; ctx.check(true); return; } round(); }, 1600);
+          if (st.step < g.steps.length) { paint(); choices(); g.onStep && g.onStep(st); return; }
+          finish(btn);
         }
-        svg.addEventListener('click', e => { e.stopPropagation(); if (busy || !g.tap) return; const t = e.target.closest('[data-t]'); if (!t) return; const was = st.ready, w = g.tap(t.dataset.t, st);
-          if (w) { msg.textContent = w; t.classList.remove('ad1-no'); void t.getBoundingClientRect(); t.classList.add('ad1-no'); return; } paint(); if (st.ready && !was) { choices(); say(g.ask(st)); } });
-        ask.reveal = () => { busy = true; st.done = true; st.step = g.steps.length; st.ready = true; paint(); msg.textContent = 'คำตอบคือ ' + g.steps.map(s => s.ans).join(' , '); };
-        wrap.__test = { R, now: () => k, st: () => st, g: () => g, answer: v => answer(v, opts.querySelector(`[data-v="${v}"]`) || h('button')) };
+        function finish(btn) { /* v357 แยกออกมา: เกมแตะในภาพ (st.win) จบข้อได้โดยไม่มีปุ่มคำตอบ */
+          busy = true; st.done = true; paint(); btn && btn.classList.add('on'); opts.querySelectorAll('button').forEach(b => b !== btn && (b.disabled = true)); requestAnimationFrame(() => svg.classList.add('ad1-done'));
+          const r = R[k]; msg.textContent = g.doneMsg ? g.doneMsg(st) : r.kind === 'rocket' ? `ถูกต้อง! ${r.a} + ${r.b} = 10` : r.kind === 'towerMiss' ? `ถูกต้อง! ใต้ผ้ามี ${g.steps[0].ans} ชิ้น` : `ถูกต้อง! ${r.a} + ${r.b} = ${r.a + r.b}`;
+          setTimeout(() => { svg.classList.remove('ad1-done'); k++; if (k >= R.length) { k = R.length - 1; ctx.check(true); return; } round(); }, g.doneMs || 1600);
+        }
+        const shake = id => { const t = svg.querySelector(`[data-t="${id}"]`); if (!t) return; t.classList.remove('ad1-no'); void t.getBoundingClientRect(); t.classList.add('ad1-no'); };
+        function onTap(id) { if (busy || !g.tap) return; const was = st.ready, w = g.tap(id, st);
+          if (w && typeof w === 'object') { st.help = true; st.wrong = (st.wrong || 0) + 1; paint(); shake(id); sfx.no && sfx.no(); ctx.check(false, w.bad || (typeof g.hint === 'function' ? g.hint(st) : g.hint)); return; } /* v357 แตะผิดในภาพ = ตอบผิด */
+          if (w) { msg.textContent = w; shake(id); return; } msg.textContent = st.note || ''; st.note = ''; paint(); if (st.win) { sfx.ok && sfx.ok(); finish(null); return; } if (st.ready && !was) { choices(); say(g.ask(st)); } }
+        svg.addEventListener('click', e => { e.stopPropagation(); const t = e.target.closest('[data-t]'); if (t) onTap(t.dataset.t); });
+        ask.reveal = () => { busy = true; g.solve && g.solve(st); st.done = true; st.step = g.steps.length; st.ready = true; paint(); msg.textContent = g.revealMsg ? g.revealMsg(st) : 'คำตอบคือ ' + g.steps.map(s => s.ans).join(' , '); };
+        wrap.__test = { R, now: () => k, st: () => st, g: () => g, tap: onTap, answer: v => answer(v, opts.querySelector(`[data-v="${v}"]`) || h('button')) };
         round();
       } };
   } });

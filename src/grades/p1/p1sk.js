@@ -59,15 +59,18 @@ const SK1_IT = {
     d: () => sk1C(0, -16, 15, '#FFFFFF') + `<path d="M0 -31 A15 15 0 0 1 13 -23 L0 -16 Z" fill="#FF6B8A"/><path d="M15 -16 A15 15 0 0 1 8 -3 L0 -16 Z" fill="#FFD45E"/><path d="M-6 -2 A15 15 0 0 1 -15 -14 L0 -16 Z" fill="#5AB1F0"/><path d="M-14 -22 A15 15 0 0 1 -6 -30 L0 -16 Z" fill="#7DD3A8"/>` + sk1C(0, -16, 15, 'none') }
 };
 const SK1_TINT = { car: ['#7FB8F0', '#FF8FA3', '#7DD3A8', '#FFC35C', '#B9A5F5'], balloon: [['#FF9CB5', '#FFD3DE'], ['#9FD4FF', '#D6EEFF'], ['#FFD45E', '#FFEAA6'], ['#B8A6FF', '#E4DCFF'], ['#8EE0B5', '#D2F5E2']], kite: ['#7FB8F0', '#FF8FA3', '#FFC35C', '#7DD3A8', '#B9A5F5'] };
+/* v357: ของที่มีในคลัง ART ของเกมหลัก ใช้ภาพจาก ART (ลายเส้น สี เงา แบบเดียวกับเกมหลัก) — px = ขนาดจริงเมื่ออยู่ใกล้ */
+[['chick', 44, 54, 46], ['cat', 42, 50, 48], ['dog', 40, 48, 52], ['duck', 35, 36, 52], ['fish', 27, 34, 54], ['ball', 28, 44, 44], ['car', 47, 38, 58]].forEach(([k, px, H, W]) => Object.assign(SK1_IT[k], { H, W, px, d: t => p1Art(k, 0, 0, 64, t ? { tint: ['coral', t] } : {}) })); /* H W = ขนาดเนื้อภาพจริงในกล่อง 64 (ใช้วางพื้นที่แตะ/ป้ายเลข) */
+SK1_TINT.car = ['sky', 'coral', 'mint', 'yellow', 'lilac'];
 const sk1Draw = (k, i = 0) => { const T = SK1_TINT[k], t = T ? T[i % T.length] : null; return Array.isArray(t) ? SK1_IT[k].d(...t) : SK1_IT[k].d(t || undefined); };
-const sk1Icon = k => { const it = SK1_IT[k]; return `<svg viewBox="${-it.W / 2} ${-it.H - 4} ${it.W} ${it.H + 8}" aria-hidden="true">${sk1Draw(k)}</svg>`; };
+const sk1Icon = k => { const it = SK1_IT[k]; return `<svg viewBox="${-it.W / 2} ${-it.H - 4} ${it.W} ${it.H + 8}" aria-hidden="true">${p1Ink(sk1Draw(k))}</svg>`; };
 
 /* ---------- ของประกอบฉาก (ไม่ได้ให้นับ) ---------- */
 const sk1House = (x, y, k, wall, roof) => sk1G(x, y, k, sk1R(-44, -60, 88, 60, wall, SK1_INK, 4) + sk1P([[-54, -58], [0, -104], [54, -58]], roof) + sk1R(-12, -34, 24, 34, '#B98A5E', SK1_INK, 3, 2) + sk1R(-36, -48, 18, 16, '#BFE3FF', SK1_INK, 3, 2) + sk1R(18, -48, 18, 16, '#BFE3FF', SK1_INK, 3, 2));
 const sk1Win = (x, y, k, dx) => `<rect x="${x + (dx - 9) * k}" y="${y - 48 * k}" width="${18 * k}" height="${16 * k}" rx="3" fill="none" stroke="${SK1_INK}" stroke-width="2.3"/><line x1="${x + dx * k}" y1="${y - 48 * k}" x2="${x + dx * k}" y2="${y - 32 * k}" stroke="${SK1_INK}" stroke-width="1.5"/>`;
-const sk1Tree = (x, y, k = 1) => sk1G(x, y, k, sk1R(-7, -34, 14, 34, '#A9744A', SK1_INK, 3, 2) + sk1C(0, -62, 34, '#7CCB7A') + sk1C(-10, -72, 11, '#A6E09D', 'none', 0));
+const sk1Tree = (x, y, k = 1) => p1Move('p1-sway', sk1G(x, y, k, sk1R(-7, -34, 14, 34, '#A9744A', SK1_INK, 3, 2) + sk1C(0, -62, 34, '#7CCB7A') + sk1C(-10, -72, 11, '#A6E09D', 'none', 0)), -Math.random() * 4);
 const sk1Bush = (x, y, k = 1, f = '#8FD08A') => sk1G(x, y, k, sk1C(-24, -10, 20, f) + sk1C(24, -10, 20, f) + sk1C(0, -22, 24, f) + `<rect x="-40" y="-12" width="80" height="14" fill="${f}"/><path d="M-44 2 L44 2" stroke="${SK1_INK}" stroke-width="2.5"/>` + sk1C(-8, -28, 5, '#B8E6B2', 'none', 0) + sk1C(18, -16, 4, '#B8E6B2', 'none', 0));
-const sk1Cloud = (x, y, k = 1) => sk1G(x, y, k, sk1E(0, 0, 54, 22, '#fff') + sk1E(-20, -14, 30, 20, '#fff') + sk1E(16, -18, 26, 18, '#fff'));
+const sk1Cloud = (x, y, k = 1) => p1Move('p1-drift', sk1G(x, y, k, sk1E(0, 0, 54, 22, '#fff') + sk1E(-20, -14, 30, 20, '#fff') + sk1E(16, -18, 26, 18, '#fff')), -Math.random() * 10);
 const sk1Sun = (x, y) => [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="${x + 34 * Math.cos(a * Math.PI / 180)}" y1="${y + 34 * Math.sin(a * Math.PI / 180)}" x2="${x + 46 * Math.cos(a * Math.PI / 180)}" y2="${y + 46 * Math.sin(a * Math.PI / 180)}" stroke="#F7B731" stroke-width="5" stroke-linecap="round"/>`).join('') + sk1C(x, y, 26, '#FFD84D', '#F2A71B', 3) + sk1C(x - 8, y - 4, 2.5, '#2B2550', 'none', 0) + sk1C(x + 8, y - 4, 2.5, '#2B2550', 'none', 0) + `<path d="M${x - 8} ${y + 6} q8 7 16 0" stroke="#2B2550" stroke-width="2" fill="none"/>`;
 const sk1Flower = (x, y, f) => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 14}" stroke="#5DAA5A" stroke-width="2.5"/>` + [0, 72, 144, 216, 288].map(a => sk1E(x + 5 * Math.cos(a * Math.PI / 180), y + 5 * Math.sin(a * Math.PI / 180), 4.5, 4.5, f)).join('') + sk1C(x, y, 3, '#FFE066', 'none', 0);
 const sk1Lamp = (x, y) => sk1R(x - 3, y - 92, 6, 92, '#8E86B5', SK1_INK, 2, 1.5) + `<path d="M${x} ${y - 92} q0 -14 16 -14" stroke="${SK1_INK}" stroke-width="4" fill="none"/>` + sk1R(x + 10, y - 110, 16, 12, '#FFE9A8', SK1_INK, 4, 2);
@@ -77,6 +80,7 @@ const SK1_FL = ['#FF8FB1', '#B49CF5', '#FFB36B', '#7FB8F0'];
 
 /* ช่องวาง (slot): { x, y = จุดล่างกลาง, d = ระยะ (1 ใกล้ · น้อยกว่า 1 ไกล/เล็ก), t = ชนิดที่วางได้, w = ที่ซ่อน (ไม่มี = มองเห็นชัด) }
    ของที่วางในช่องจะถูกวาด “ตรงตำแหน่งนั้นในลำดับการวาด” — สิ่งที่วาดต่อจากช่อง (เมฆ พุ่ม กรอบหน้าต่าง ต้นไม้ …) จึงบังของชิ้นนั้น */
+const SK1_MOVE = { chick: 'p1-bob', cat: 'p1-bob', dog: 'p1-bob', duck: 'p1-bob', fish: 'p1-swim', butterfly: 'p1-float', kite: 'p1-sway' }; /* v357 ขยับเบา ๆ */
 const SK1_SKY0 = ['balloon', 'kite', 'plane'], SK1_SKY1 = ['balloon', 'kite', 'plane', 'butterfly'];
 function sk1Sky(S) {
   S.push(`<rect width="700" height="520" fill="url(#sk1sky)"/>`);
@@ -178,7 +182,7 @@ function sk1Make(tplKey, max = 5) {
   const svg = S.map(o => { if (typeof o === 'string') return o; if (!o.k) return ''; const it = SK1_IT[o.k], sc = it.px * o.d / it.H, n = items.length;
     items.push({ k: o.k, x: o.x, y: o.y, top: o.y - it.H * sc, w: o.w || '' });
     const hw = Math.max(it.W * sc, 40) / sc, hh = Math.max(it.H * sc, 40) / sc; /* พื้นที่แตะอย่างน้อย 40 หน่วย — ของเล็ก/ของที่แอบ แตะโดนง่าย */
-    return `<g class="sk1-it${o.w ? ' hid' : ''}" data-n="${n}" data-k="${o.k}">` + sk1G(o.x, o.y, +sc.toFixed(3), `<rect class="sk1-hit" x="${-hw / 2}" y="${-it.H / 2 - hh / 2}" width="${hw}" height="${hh}" fill="transparent"/>` + sk1Draw(o.k, o.i)) + '</g>'; }).join('');
+    return `<g class="sk1-it${o.w ? ' hid' : ''}" data-n="${n}" data-k="${o.k}">` + sk1G(o.x, o.y, +sc.toFixed(3), `<rect class="sk1-hit" x="${-hw / 2}" y="${-it.H / 2 - hh / 2}" width="${hw}" height="${hh}" fill="transparent"/>` + (SK1_MOVE[o.k] ? p1Move(SK1_MOVE[o.k], sk1Draw(o.k, o.i), -Math.random() * 3) : sk1Draw(o.k, o.i))) + '</g>'; }).join('');
   return { tpl: tplKey, svg, items, counts, rows: shuffle(kinds) };
 }
 
@@ -192,7 +196,7 @@ function sk1BalloonScene(min = 6, max = 10, nCol = 3) {
   const cols = shuffle(SK1_BCOL).slice(0, nCol), vals = shuffle(range(min, max)).slice(0, nCol), counts = {}, info = {};
   const pts = [], total = vals.reduce((a, b) => a + b, 0);
   for (let t = 0; t < 6000 && pts.length < total; t++) { const x = 40 + Math.random() * 620, y = 96 + Math.random() * 300; if (pts.every(([a, b]) => Math.hypot(a - x, (b - y) * 1.1) > 58)) pts.push([x, y]); }
-  const kinds = []; cols.forEach((c, i) => { const k = 'b' + c[0]; counts[k] = vals[i]; info[k] = { n: 'สี' + c[0], u: 'ลูก', c: c[3], icon: `<svg viewBox="-34 -108 68 112" aria-hidden="true">${SK1_IT.balloon.d(c[1], c[2])}</svg>` }; for (let j = 0; j < vals[i]; j++) kinds.push([k, c]); });
+  const kinds = []; cols.forEach((c, i) => { const k = 'b' + c[0]; counts[k] = vals[i]; info[k] = { n: 'สี' + c[0], u: 'ลูก', c: c[3], icon: `<svg viewBox="-34 -108 68 112" aria-hidden="true">${p1Ink(SK1_IT.balloon.d(c[1], c[2]))}</svg>` }; for (let j = 0; j < vals[i]; j++) kinds.push([k, c]); });
   shuffle(kinds); const items = [];
   let svg = `<rect width="700" height="520" fill="url(#sk1sky)"/>` + sk1Sun(Math.random() < .5 ? 60 : 640, 50) + [0, 1, 2].map(() => sk1Cloud(rnd(60, 640), rnd(60, 320), .9)).join('') + sk1City();
   kinds.forEach(([k, c], n) => { if (!pts[n]) return; const [x, y] = pts[n], sc = 62 / 106, dx = rnd(-9, 9) || 5, dy = rnd(-10, 10) || -6, du = (2.4 + Math.random() * 2.4).toFixed(2), de = (-Math.random() * 4).toFixed(2);
@@ -205,7 +209,7 @@ function sk1BalloonScene(min = 6, max = 10, nCol = 3) {
 /* ---------- ส่วนเล่นร่วม: ภาพ (แตะติดเลข) + แถวคำตอบ 0..max ---------- */
 function sk1Mount(b, ctx, sc, max, lo = 0) { /* ปุ่มคำตอบ lo..max (บอลลูน 6–10 ตอบได้แค่ 6–10) */
   const wrap = h('div', { class: 'sk1 ia' }), pane = h('div', { class: 'sk1-pane' }), list = h('div', { class: 'sk1-rows rvl' });
-  pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene" role="img" aria-label="ภาพ${sc.name}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="sk1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#sk1cl)">${sc.svg}<g class="sk1-tags"></g></g><rect width="700" height="520" rx="22" fill="none" stroke="#E5DFF2" stroke-width="3"/></svg>`;
+  pane.innerHTML = `<svg viewBox="0 0 700 520" class="sk1-scene" role="img" aria-label="ภาพ${sc.name}"><defs><linearGradient id="sk1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient><clipPath id="sk1cl"><rect width="700" height="520" rx="22"/></clipPath></defs><g clip-path="url(#sk1cl)">${p1Ink(sc.svg)}<g class="sk1-tags"></g></g></svg>`;
   const tip = h('div', { class: 'sk1-tip' }, 'แตะของในภาพ จะขึ้นเลขให้นับ'); pane.append(tip);
   const svg = pane.querySelector('svg'), tapped = {}, info = k => sc.info[k];
   const tagL = svg.querySelector('.sk1-tags'); /* ฉากนิ่ง: ป้ายเลขอยู่ชั้นบนสุด (ไม่ถูกพุ่ม/เมฆบัง) · บอลลูนลอย: ป้ายอยู่ในบอลลูน ลอยไปด้วยกัน */

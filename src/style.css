@@ -5312,17 +5312,8 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .ad1-done .ad1-rocket{transform:translateY(-420px)}
 .pw1-o.ad1-sent{width:auto;min-width:150px;padding:0 16px;font-size:26px}
 
-/* v355 ป.1 แบบฝึกหัดเสริม ดู 3 มิติขึ้น: เงาตกกระทบของที่แตะได้ + ปุ่มเจลลี่มันวาว */
+/* v355 ป.1 แบบฝึกหัดเสริม ดู 3 มิติขึ้น: เงาตกกระทบของที่แตะได้ (ปุ่ม/การ์ด ย้ายไปใช้แบบเกมหลักใน v357) */
 .sk1-scene .sk1-it:not(.sk1-fl),.ad1-tap,.ad1-new,.cm1-chest svg>*{filter:url(#hfx-sh)} /* ของที่ลอยไปมา (บอลลูน) ไม่ใส่เงา กันกระตุกบน iPad */
-.sk1-scene,.hd1-scene,.pw1-scene,.bp1-sky{filter:drop-shadow(0 6px 14px rgba(60,40,120,.16))}
-.sk1-n,.pw1-o:not(.fruit){background:linear-gradient(180deg,#FFFDF7 0%,#FFF1D6 55%,#FBE3B8 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(214,170,100,.35),0 4px 0 #E2C595,0 7px 12px rgba(120,80,20,.18);position:relative}
-.sk1-n.on,.pw1-o.on{background:linear-gradient(180deg,#6FDBA4 0%,#2BB673 60%,#1F9A5E 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 4px 0 #17794A,0 7px 12px rgba(30,120,70,.3)!important}
-.pw1-o.fruit{background-image:radial-gradient(circle at 35% 28%,rgba(255,255,255,.65) 0 14%,rgba(255,255,255,0) 40%),linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.12))}
-.sk1-row,.hd1-row,.cw1-card,.pw1-ask,.cm1-order{background:linear-gradient(180deg,#FFFFFF 0%,#FBF9FF 100%);box-shadow:inset 0 2px 0 #fff,0 3px 0 #E7E1F3,0 8px 16px rgba(60,40,120,.08)}
-.hd1-big{background:linear-gradient(180deg,#F4F0FF,#DCD3FF);box-shadow:inset 0 2px 0 #fff,0 3px 0 #C9BDF7}
-.hd1-mag{background:linear-gradient(180deg,#F4F0FF,#DCD3FF);box-shadow:inset 0 2px 0 #fff,0 4px 0 #BFB1F5,0 7px 12px rgba(106,85,214,.18)}
-.cw1-board{box-shadow:inset 0 3px 10px rgba(60,40,120,.08),0 4px 0 #E7E1F3}
-.cm1-order b,.pw1-ask b{background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(0,0,0,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 
 /* v356 ป.1 บทที่ 3 เมืองลบเลข — การเคลื่อนไหว (p1sx.js) */
 .sx-fly{animation:sxfly .65s cubic-bezier(.3,.7,.4,1) both}
@@ -5356,3 +5347,79 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .sx-key{animation:sxkey 1s ease-in-out both}
 @keyframes sxkey{50%{transform:rotate(-90deg) scale(1.2)}100%{transform:rotate(-90deg) scale(1.1)}}
 @media (prefers-reduced-motion: reduce){.sx-up,.sx-swim,.sx-wig,.sx-pulse,.sx-blink{animation:none}}
+
+/* v357 แบบฝึกหัดเสริม ป.1 ให้เข้ากับเกมหลัก: ปุ่มคำตอบ = .opt · การ์ด = surface + e1 · สีจาก token · จัดวาง ภาพซ้าย คำถาม/คำตอบขวา */
+.sk1-scene,.hd1-scene,.pw1-scene,.bp1-sky{filter:drop-shadow(0 2px 4px rgba(43,37,80,.06)) drop-shadow(0 10px 16px rgba(43,37,80,.1))}
+.sk1-n,.pw1-o{background:var(--surface);color:var(--ink);border-radius:var(--r-md);font-family:var(--font-num);font-weight:900;box-shadow:0 4px 0 #E7E0D1,var(--rim),0 10px 20px -10px rgba(43,37,80,.3);transition:transform var(--t1) var(--ease),box-shadow var(--t1),background var(--t2)}
+.sk1-n:active,.pw1-o:active{transform:translateY(3px);box-shadow:0 1px 0 #E7E0D1}
+.sk1-n.on,.pw1-o.on{background:var(--mint)!important;color:#fff;box-shadow:0 4px 0 var(--mint-2)!important;animation:popIn var(--t2) var(--spring)}
+.sk1-n.bad,.pw1-o.bad{background:var(--coral-soft);color:var(--coral-2);box-shadow:0 4px 0 #F5C7CC;animation:shake 420ms var(--ease)}
+.pw1-o,.pw1-o.fruit{width:88px;height:72px;line-height:72px;font-size:34px;border-radius:var(--r-md);background-image:none;background-color:var(--surface);color:var(--ink);box-shadow:0 4px 0 #E7E0D1,var(--rim),0 10px 20px -10px rgba(43,37,80,.3)}
+.pw1-o.fruit:nth-child(n){background-color:var(--surface);box-shadow:0 4px 0 #E7E0D1,var(--rim),0 10px 20px -10px rgba(43,37,80,.3)}
+.pw1-o.ad1-sent{width:100%;min-width:0;height:64px;line-height:64px;font-size:27px;padding:0 12px}
+.sk1-row,.hd1-row,.cw1-card,.pw1-ask,.cm1-order{background:var(--surface);border:0;border-radius:var(--r-lg);box-shadow:var(--e1),inset 0 0 0 1px var(--hair)}
+.sk1-row.ok{background:var(--mint-soft)}.sk1-row.shown{background:var(--gold-soft)}
+.sk1-ck{border-color:var(--hair-2)}.sk1-row.ok .sk1-ck{background:var(--mint)}
+.sk1-q b,.hd1-row span,.cw1-ask,.pw1-ask,.cm1-order{color:var(--ink)}.sk1-q span,.cm1-lab{color:var(--ink-3)}
+.sk1-tip{background:rgba(221,245,234,.95);color:var(--mint-2);box-shadow:var(--e1)}
+.cw1-dots i,.hd1-dots i{border-color:var(--hair-2)}.cw1-dots i.on,.hd1-dots i.on{background:var(--mint)}.cw1-dots i.cur{border-color:var(--gold);background:var(--gold-soft)}
+.pw1-ask b{background:var(--lilac);font-size:16px;vertical-align:2px}
+.cm1-order b.more{background:var(--mint)}.cm1-order b.less{background:var(--coral)}
+.cm1-num,.hd1-big{background:var(--lilac-soft);color:var(--lilac);box-shadow:none}
+.hd1-mag{background:var(--lilac-soft);color:var(--lilac);border-radius:var(--r-md);box-shadow:0 4px 0 #D9D2FA,var(--rim)}
+.cm1-msg,.cw1-msg{color:var(--ink-2)}
+.cw1-board{border:0;box-shadow:var(--inset),var(--e1);border-radius:var(--r-lg)}
+.bp1-left{background:var(--coral-soft);color:var(--coral-2)}
+@media (min-aspect-ratio: 1/1) {
+  .cm1{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,31%,360px);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:"sc ." "sc top" "sc opts" "sc msg" "sc .";column-gap:clamp(16px,2.4cqw,30px);row-gap:16px;align-items:center}
+  .cm1>.cm1-top{grid-area:top;flex-direction:column;align-items:stretch;gap:12px;flex-wrap:nowrap}
+  .cm1-top .pw1-ask,.cm1-top .cm1-order{max-width:none;text-align:center;justify-content:center;flex-wrap:wrap;line-height:1.45}
+  .cm1-top .pw1-ask{font-size:21px;padding:14px 16px}
+  .cm1-top .cm1-order{font-size:22px;border-radius:var(--r-lg);padding:12px 16px}
+  .cm1-top .bp1-left{align-self:center}
+  .cm1>.pw1-scene,.cm1>.bp1-sky,.cm1>.cm1-chests{grid-area:sc;width:100%;height:100%;min-height:0;max-width:none}
+  .cm1>.cm1-chests{gap:24px}
+  .cm1-chest{width:min(300px,42cqw);height:auto;aspect-ratio:272/256}
+  .cm1>.pw1-opts{grid-area:opts;display:grid;grid-template-columns:repeat(3,88px);justify-content:center;gap:12px}
+  .cm1>.pw1-opts:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,88px)}
+  .cm1>.pw1-opts:has(>.ad1-sent){grid-template-columns:minmax(0,1fr)}
+  .cm1>.cm1-msg{grid-area:msg;min-height:52px;font-size:18px;line-height:1.4}
+}
+/* ขยับเบา ๆ ในภาพ (ทุกเกมเสริม): ใส่ที่กลุ่มนอก (ไม่มี transform attribute) · --dl = หน่วงเวลา */
+.p1-bob,.p1-sway,.p1-breathe{transform-box:fill-box;transform-origin:50% 100%}
+.p1-bob{animation:p1bob 2.8s ease-in-out var(--dl,0s) infinite}
+@keyframes p1bob{50%{transform:translateY(-3px) scaleY(1.03)}}
+.p1-sway{animation:p1sway 4.2s ease-in-out var(--dl,0s) infinite}
+@keyframes p1sway{25%{transform:rotate(1.8deg)}75%{transform:rotate(-1.8deg)}}
+.p1-breathe{animation:p1br 3.2s ease-in-out var(--dl,0s) infinite}
+@keyframes p1br{50%{transform:scale(1.04)}}
+.p1-drift{animation:p1drift 10s ease-in-out var(--dl,0s) infinite alternate}
+@keyframes p1drift{to{transform:translateX(22px)}}
+.p1-float{animation:p1float 3s ease-in-out var(--dl,0s) infinite}
+@keyframes p1float{50%{transform:translateY(-6px)}}
+.p1-swim{animation:p1swim 3.6s ease-in-out var(--dl,0s) infinite alternate}
+@keyframes p1swim{to{transform:translate(10px,-3px)}}
+.p1-blink{animation:p1blink 2.4s ease-in-out var(--dl,0s) infinite}
+@keyframes p1blink{50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){.p1-bob,.p1-sway,.p1-breathe,.p1-drift,.p1-float,.p1-swim,.p1-blink{animation:none}}
+
+/* v357 ป.1 บทที่ 4 จำนวน 11–20 (p1tx.js) */
+.tx-lay{animation:txlay .75s cubic-bezier(.3,.7,.4,1) var(--d,0s) both}
+@keyframes txlay{0%{transform:translate(var(--fx),var(--fy)) scale(.3);opacity:0}15%{opacity:1}55%{transform:translate(calc(var(--fx) * .45),calc(var(--fy) * .45 - 40px)) scale(.8)}100%{transform:none}}
+.tx-drive{animation:txdrive .55s cubic-bezier(.3,.7,.4,1) var(--d,0s) both}
+@keyframes txdrive{from{transform:translateY(70px);opacity:0}}
+.tx-run{animation:txrun 1.7s ease-in-out both}
+@keyframes txrun{0%{transform:translate(calc(var(--dx) * -1),0)}12.5%{transform:translate(calc(var(--dx) * -.875),-24px)}25%{transform:translate(calc(var(--dx) * -.75),0)}37.5%{transform:translate(calc(var(--dx) * -.625),-24px)}50%{transform:translate(calc(var(--dx) * -.5),0)}62.5%{transform:translate(calc(var(--dx) * -.375),-24px)}75%{transform:translate(calc(var(--dx) * -.25),0)}87.5%{transform:translate(calc(var(--dx) * -.125),-24px)}100%{transform:none}}
+.tx-out{animation:txout 1.1s ease-out var(--d,0s) both}
+@keyframes txout{from{transform:translate(var(--fx),var(--fy)) scale(.3);opacity:0}}
+.tx-pop{animation:popIn .45s var(--spring)}
+.tx-chomp{animation:txchomp .26s ease-in-out 5 alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes txchomp{to{transform:scaleY(.86)}}
+.tx-train{transition:transform 1.5s ease-in}
+.ad1-done .tx-train{transform:translate(300px,-70px) rotate(-12deg)}
+.ad1-done .tx-train.down{transform:translate(300px,70px) rotate(12deg)}
+.ad1-done .tx-hen{animation:sk1hop .4s ease-in-out 3}
+.pw1-o.tx-sym{font-size:40px}
+.tx1-pic{display:grid;place-items:center}.tx1-pic svg{width:min(240px,100%);height:auto}
+.tx1-board{background:#FFF7EC}
+@media (prefers-reduced-motion: reduce){.tx-run,.tx-lay,.tx-drive,.tx-out,.tx-chomp{animation:none}}

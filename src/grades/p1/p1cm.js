@@ -40,7 +40,7 @@ Object.assign(Q, {
         function draw() {
           const r = R[k]; dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('');
           order.innerHTML = `เลือกหีบที่มีเหรียญ<b class="${r.more ? 'more' : 'less'}">${r.more ? 'มากกว่า' : 'น้อยกว่า'}</b>`;
-          slots.forEach((s, i) => { const o = openI === i || over; s.sv.innerHTML = `<svg viewBox="-6 -30 272 256">${cm1Chest(nOf(i), o, cols[i])}</svg>`; s.sv.classList.toggle('open', o); s.pickB.disabled = over; });
+          slots.forEach((s, i) => { const o = openI === i || over; s.sv.innerHTML = `<svg viewBox="-6 -30 272 256">${p1Ink(cm1Chest(nOf(i), o, cols[i]))}</svg>`; s.sv.classList.toggle('open', o); s.pickB.disabled = over; });
         }
         function choose(i) {
           if (over) return; const r = R[k], ok = r.more ? nOf(i) > nOf(1 - i) : nOf(i) < nOf(1 - i);
@@ -65,7 +65,7 @@ Object.assign(Q, {
         const wrap = h('div', { class: 'cm1 bp1 ia' }), top = h('div', { class: 'cm1-top' }), order = h('div', { class: 'cm1-order rvl' }), dots = h('div', { class: 'cw1-dots' }), left = h('div', { class: 'bp1-left' });
         const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 760 440'); svg.setAttribute('class', 'bp1-sky');
         top.append(dots, order, left); wrap.append(top, svg); wrap.addEventListener('click', e => e.stopPropagation()); bd.append(wrap);
-        const BG = `<defs><linearGradient id="bp1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient></defs><rect width="760" height="440" rx="22" fill="url(#bp1g)"/>` + sk1Cloud(120, 80, .8) + sk1Cloud(560, 60, .7) + sk1Cloud(380, 170, .5) + `<g transform="translate(0 -80) scale(1.086 1)" opacity=".45">${sk1City()}</g>`;
+        const BG = p1Ink(`<defs><linearGradient id="bp1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEAFF"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient></defs><rect width="760" height="440" rx="22" fill="url(#bp1g)"/>` + sk1Cloud(120, 80, .8) + sk1Cloud(560, 60, .7) + sk1Cloud(380, 170, .5) + `<g transform="translate(0 -80) scale(1.086 1)" opacity=".45">${sk1City()}</g>`);
         let k = 0, B = [], popped = 0, over = false, last = performance.now(); const COL = SK1_BCOL;
         function round() {
           const r = R[k]; popped = 0; dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('');
@@ -74,7 +74,7 @@ Object.assign(Q, {
           paint();
         }
         function paint() {
-          svg.innerHTML = `<defs><clipPath id="bp1c"><rect width="760" height="440" rx="22"/></clipPath></defs><g clip-path="url(#bp1c)"><g class="bp1-bg">${BG}</g>` + B.map((b, i) => b.gone ? '' : `<g class="bp1-b" data-i="${i}" transform="translate(${(b.x + Math.sin(b.ph) * 14).toFixed(1)} ${b.y.toFixed(1)})"><rect x="-40" y="-122" width="80" height="126" fill="transparent"/>${sk1G(0, 0, .95, SK1_IT.balloon.d(b.c[1], b.c[2]))}<text x="0" y="-56" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" stroke="${b.c[3]}" stroke-width="5" paint-order="stroke" style="font-family:var(--font-num)">${b.v}</text></g>`).join('') + `<g class="bp1-fx"></g></g>`;
+          svg.innerHTML = `<defs><clipPath id="bp1c"><rect width="760" height="440" rx="22"/></clipPath></defs><g clip-path="url(#bp1c)"><g class="bp1-bg">${BG}</g>` + B.map((b, i) => b.gone ? '' : `<g class="bp1-b" data-i="${i}" transform="translate(${(b.x + Math.sin(b.ph) * 14).toFixed(1)} ${b.y.toFixed(1)})"><rect x="-40" y="-122" width="80" height="126" fill="transparent"/>${sk1G(0, 0, .95, p1Ink(SK1_IT.balloon.d(b.c[1], b.c[2])))}<text x="0" y="-56" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" stroke="${b.c[3]}" stroke-width="5" paint-order="stroke" style="font-family:var(--font-num)">${b.v}</text></g>`).join('') + `<g class="bp1-fx"></g></g>`;
         }
         function burst(x, y, good) { const fx = svg.querySelector('.bp1-fx'); const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'bp1-burst');
           g.innerHTML = Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2, d = 46; return `<g style="--tx:${(Math.cos(a) * d).toFixed(1)}px;--ty:${(Math.sin(a) * d).toFixed(1)}px">${sk1P(Array.from({ length: 10 }, (_, j) => { const aa = -Math.PI / 2 + j * Math.PI / 5, rr = j % 2 ? 4 : 10; return [x + rr * Math.cos(aa), y + rr * Math.sin(aa)]; }), good ? pick(['#FFD23F', '#FF8FB8', '#7FB8F0', '#7DD3A8']) : '#C9C3D8', 'none', 0)}</g>`; }).join('');
