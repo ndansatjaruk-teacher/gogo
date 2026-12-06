@@ -3049,6 +3049,9 @@ const CITIES = [
     theme: { polar: true, hills: ['#E8EEFC', '#DCE4FA', '#EEF2FD'], far: '#F4F7FE', edge: ['snowman', 'igloo', 'sled', 'iceberg'], small: ['icecrys', 'plpengs', 'snowpile', 'plflag', 'icecrys', 'seal'] } },
   { id: 93, grade: 9, name: 'ขั้วโลกสถิติ', chapter: 'บทที่ 6 สถิติ (3)', lessons: LESSONS_M3C6,
     theme: { polar: true, hills: ['#E4F2FC', '#D6ECFA', '#EAF0FD'], far: '#F2F8FE', edge: ['igloo', 'snowman', 'iceberg', 'sled'], small: ['icecrys', 'snowpile', 'plflag', 'icecrys', 'snowpile', 'plpengs'] } },
+  /* v367 (ผู้ใช้ขอ): ม.3 บทที่ 9 พีระมิด กรวย และทรงกลม — 20 ด่าน 3901–3920 + บอส 3921 (m3pc.js เกม/บอส · m3pcd.js หน้าสอน) */
+  { id: 121, grade: 9, term: 2, name: 'ขั้วโลกพีระมิด', chapter: 'บทที่ 9 พีระมิด กรวย และทรงกลม', lessons: LESSONS_M3C9,
+    theme: { polar: true, hills: ['#E6EEFB', '#D8E5F8', '#EDEFFC'], far: '#F3F7FE', edge: ['iceberg', 'igloo', 'snowman', 'plflag'], small: ['icecrys', 'plpengs', 'snowpile', 'seal', 'icecrys', 'fishhole'] } },
   /* v240 (ผู้ใช้ขอ): ม.3 บทที่ 11 อัตราส่วนตรีโกณมิติ (หนังสือ สสวท. เล่ม 2 บทที่ 5 — ผู้ใช้นับต่อเนื่องเป็นบทที่ 11) */
   { id: 95, grade: 9, term: 2, name: 'ภูน้ำแข็งตรีโกณ', chapter: 'บทที่ 11 อัตราส่วนตรีโกณมิติ', lessons: LESSONS_M3C11,
     theme: { polar: true, hills: ['#E2EEFB', '#D3E6F8', '#E9EAFB'], far: '#F0F6FE', edge: ['iceberg', 'igloo', 'plflag', 'snowman'], small: ['plpengs', 'icecrys', 'seal', 'snowpile', 'fishhole', 'icecrys'] } }
