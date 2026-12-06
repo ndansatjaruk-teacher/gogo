@@ -142,13 +142,19 @@ def run():
             elif kind == 'cone': st(0); must_lock('one way'); st(0, False); st(1, True, 4)
             else: st(0, False); st(0); must_lock('r not found'); st(0, True, 3)
         return f
+    def sphpyr():
+        go(wait=600); st(0, True, 2); must_lock('not put back'); go('.pyl-rs', 600)
+    check('sphpyr14', 3914, 'แบ่งทรงกลมเป็นพีระมิด', sphpyr)
+    def recast():
+        go(wait=900); must_lock('only 2r'); st(0); go(wait=900)
+    check('recast17', 3917, 'หลอมลูกใหญ่', recast)
     check('target6', 3906, 'หาขนาดจากปริมาตร', target('pyr')); check('target12', 3912, 'หาขนาดกรวย', target('cone')); check('target17', 3917, 'รัศมี 2 เท่า', target('sph'))
     bad = pg.evaluate("""(() => { const out = []; for (let id = 3901; id <= 3920; id++) { const L = LESSONS.find(x => x.id === id); for (let t = 0; t < 3; t++) L.game().forEach(q => {
         const bd = document.createElement('div'); const ctx = { check: v => {} }; document.body.append(bd); try { q.mount(bd, ctx); } catch (e) { out.push(id + ' mount ' + e.message); bd.remove(); return; }
         const r = bd.querySelector('.rvl, .opts, .ans, .mi-ans'); if (!r) { out.push(id + ' no answer ' + q.__kind); } bd.remove(); }); } return out.slice(0, 5); })()""")
     res['mount'] = 'ok' if not bad else 'ERR ' + '; '.join(bad)
     boss = pg.evaluate("(() => { const L = LESSONS.find(x => x.id === 3921); return [L.exam.length, L.exam.every(q => new Set(q.opts).size >= 3)]; })()")
-    res['boss'] = 'ok' if boss[0] >= 20 and boss[1] else f'ERR {boss}'
+    res['boss'] = 'ok' if boss[0] >= 25 and boss[1] else f'ERR {boss}'
     res['jserr'] = 'ok' if not errs else 'ERR ' + errs[0]
     for k, v in res.items(): print(f'{k:12s} {v}')
     bad = [k for k, v in res.items() if not v.startswith('ok')]

@@ -42,12 +42,12 @@ function pycPyr(o = {}) {
   let B; if (o.rect) { const [w, d] = o.rect; B = [[-w / 2, 0, -d / 2], [w / 2, 0, -d / 2], [w / 2, 0, d / 2], [-w / 2, 0, d / 2]]; }
   else { const s = n > 4 ? 1.7 : 2.6, R = s / (2 * Math.sin(Math.PI / n)), r0 = -Math.PI / 2 - Math.PI / n; B = Array.from({ length: n }, (_, i) => { const a = r0 + i * 2 * Math.PI / n; return [R * Math.cos(a), 0, R * Math.sin(a)]; }); }
   const yw = o.yaw || 0, tl = o.tilt ?? .3; if (yw) B = B.map(p => [p[0] * Math.cos(yw) - p[2] * Math.sin(yw), p[1], p[0] * Math.sin(yw) + p[2] * Math.cos(yw)]);
-  const A = [0, Hh * 1.6, 0], O = [0, 0, 0], Pj = p => [p[0] + .42 * p[2], -(p[1] + tl * p[2])], V = [...B, A];
+  const off = o.off || [0, 0], A = [off[0], Hh * 1.6, off[1]], O = [A[0], 0, A[2]], Pj = p => [p[0] + .42 * p[2], -(p[1] + tl * p[2])], V = [...B, A];
   const all = V.map(Pj), xs = all.map(p => p[0]), ys = all.map(p => p[1]), k = Math.min((W - 2 * pad) / (Math.max(...xs) - Math.min(...xs)), (H - 2 * pad) / (Math.max(...ys) - Math.min(...ys))), ox = W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * k, oy = H / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * k + (o.dy || 0);
   const X = p => { const q = Pj(p); return [ox + q[0] * k, oy + q[1] * k]; }, f = p => `${s9r1(X(p)[0])} ${s9r1(X(p)[1])}`, d = [-.42, -tl, 1];
-  const cen = [0, Hh * .4, 0], faces = [{ v: B.map((_, i) => i), base: 1 }, ...B.map((_, i) => ({ v: [i, (i + 1) % B.length, B.length] }))];
+  const cen = [off[0] / 4, Hh * .4, off[1] / 4], faces = [{ v: B.map((_, i) => i), base: 1 }, ...B.map((_, i) => ({ v: [i, (i + 1) % B.length, B.length] }))];
   faces.forEach(F => { const P = F.v.map(i => V[i]), u = s9sub(P[1], P[0]), w2 = s9sub(P[2], P[0]); let nn = s9cross(u, w2); const c = s9mean(P); if (s9dot(nn, s9sub(c, cen)) < 0) nn = nn.map(x => -x); F.vis = s9dot(nn, d) < -1e-9; F.c = c; F.lum = .93 + .2 * Math.max(0, s9dot(nn, PYC_LT) / (Math.hypot(...nn) || 1)); });
-  const bx = B.map(p => X(p)[0]); let s = pycShadow(X(O)[0] + 8, Math.max(...B.map(p => X(p)[1])) + 4, (Math.max(...bx) - Math.min(...bx)) / 2 + 12);
+  const bx = B.map(p => X(p)[0]); let s = pycShadow(X([0, 0, 0])[0] + 8, Math.max(...B.map(p => X(p)[1])) + 4, (Math.max(...bx) - Math.min(...bx)) / 2 + 12);
   faces.filter(F => F.vis).forEach(F => { const fill = F.base ? (o.hl === 'base' ? '#FBC7D8' : PYC.base) : (o.hl === 'side' || (o.hl === 'face' && F === faces.filter(G => G.vis && !G.base).sort((p, q) => q.c[2] - p.c[2])[0] === F) ? '#BDEBD2' : PYC.side);
     s += `<path d="M${F.v.map(i => f(V[i])).join(' L')} Z" fill="${s9shade(o.col && !F.base ? o.col : fill, F.lum)}" stroke="${PYC.ink}" stroke-width="2.4" stroke-linejoin="round"/>`; });
   const edges = new Map(); faces.forEach(F => F.v.forEach((a, i) => { const b = F.v[(i + 1) % F.v.length], key = Math.min(a, b) + '-' + Math.max(a, b); const e = edges.get(key) || []; e.push(F); edges.set(key, e); }));

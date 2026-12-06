@@ -458,3 +458,55 @@ function pylTarget(kind = 'pyr') {
       const wrap = el => { [el.children[1], el.children[3]].forEach(b => { const f = b.onclick; b.onclick = e => { f(e); api.set(mark()); }; }); return el; };
       return sph ? [wrap(pylStep('รัศมี r', C.A, 'a', api, v => pylN(v)))] : [wrap(pylStep(cone ? 'รัศมีฐาน r' : 'ด้านฐาน a', C.A, 'a', api, v => pylN(v))), wrap(pylStep('ความสูง h', C.H, 'h', api, v => pylN(v)))]; } });
 }
+
+/* =========================================================
+   ⑩ (v369 · จากเอกสารครูที่ผู้ใช้ส่งมา) ทำไมพื้นที่ผิวทรงกลม = 4πr² — แบ่งทรงกลมเป็นพีระมิดเล็ก ๆ ยอดอยู่ที่จุดศูนย์กลาง
+   V ≈ Σ ⅓ × ฐาน × สูง ≈ ⅓ × r × A · ยิ่งแบ่งมาก ฐานยิ่งแบน สูง → r และผลรวมฐาน → 4πr² · เพราะ V = ⁴⁄₃πr³ จึงได้ A = 4πr²
+   ========================================================= */
+const PYL_SPL = [[2, 4], [4, 8], [8, 16]];
+const pylSphBits = (J, M, R = 3) => { const P = (j, i) => { const p = -Math.PI / 2 + Math.PI * j / J, a = 2 * Math.PI * i / M; return [R * Math.cos(p) * Math.cos(a), R * Math.sin(p), R * Math.cos(p) * Math.sin(a)]; }, out = [];
+  for (let j = 0; j < J; j++) for (let i = 0; i < M; i++) { const B = [P(j, i), P(j, i + 1), P(j + 1, i + 1), P(j + 1, i)], n = s9newell(B), nl = Math.hypot(...n) || 1, c = s9mean(B), h = Math.abs(s9dot(n, B[0])) / nl / R;
+    out.push({ B, c, area: nl / 2 / (R * R), h, j, i }); } return out; };
+function pylSphPyr() {
+  const R = 3;
+  return pylLab({
+    cap: 'แบ่งทรงกลมเป็น<b>พีระมิดเล็ก ๆ</b> ที่มียอดอยู่ที่จุดศูนย์กลาง — กด <b>แยกชิ้น</b> แล้วลองแบ่งให้ละเอียดขึ้น ดูว่าความสูงและผลรวมของฐานเข้าใกล้อะไร',
+    yaw: .5, pitch: .38, st: { n: 0, t: 0, ns: [0], apart: 0, back: 0 },
+    view: st => ({ k: 300 / (2 * R * (1 + st.t * .5)) / .95, cen: [0, 0, 0], W: 560, H: 330, dy: 0 }),
+    meshes: st => { const [J, M] = PYL_SPL[st.n], bits = pylSphBits(J, M, R);
+      return bits.map(b => { const d = s9mean([b.c]).map(v => v / R * st.t * 1.4), V = [...b.B, [0, 0, 0]].map(p => [p[0] + d[0], p[1] + d[1], p[2] + d[2]]), hi = b.j === Math.floor(J / 2) && b.i === Math.floor(M * .1);
+        return pylMesh(V, [{ v: [0, 1, 2, 3], col: hi ? '#F7A1BE' : PYL.sph, hard: true }, ...[0, 1, 2, 3].map(k => ({ v: [k, (k + 1) % 4, 4], col: '#FFE6CF', hard: true }))], s9mean(V), { line: '#B0632F', lw: 1.2 }); }); },
+    over: (st, V, pr) => { if (st.t < .99) return ''; const [J, M] = PYL_SPL[st.n], b = pylSphBits(J, M, R).find(x => x.j === Math.floor(J / 2) && x.i === Math.floor(M * .1)), d = b.c.map(v => v / R * 1.4), O = pr(d), C = pr(b.c.map((v, k) => v * b.h + d[k]));
+      return pylLn(O, C, PYL.h, 3.4, '7 5') + `<circle cx="${O[0]}" cy="${O[1]}" r="5" fill="${PYL.ink}"/>` + pylT([(O[0] + C[0]) / 2, (O[1] + C[1]) / 2], `สูง ≈ ${pylN(b.h)}r`, PYL.h, 'start', 'r4d-sm', 10, 0); },
+    card: st => { const [J, M] = PYL_SPL[st.n], bits = pylSphBits(J, M, R), A = bits.reduce((s, b) => s + b.area, 0), hm = Math.min(...bits.map(b => b.h));
+      return `<div class="pyl-eq"><b>${J * M} ชิ้น</b> · พีระมิดแต่ละชิ้นสูง ≈ <b>${pylN(hm)}r</b> ถึง r</div><div class="pyl-eq">ฐานทุกชิ้นรวมกัน ≈ <b>${pylN(A)}r²</b> <span class="pyl-dim">(4π ≈ 12.57)</span></div>`
+        + `<div class="pyl-eq">V ≈ ⅓ × r × (ฐานรวม) = ⅓ × r × A</div><div class="pyl-eq">⁴⁄₃πr³ = ⅓ × r × A → <b style="color:${PYL.g}">A = 4πr²</b></div>`; },
+    info: st => st.t < .99 ? (st.back ? 'ประกอบกลับเป็นทรงกลมพอดี' : 'ทรงกลมประกอบจากพีระมิดเล็ก ๆ ที่ยอดอยู่ที่จุดศูนย์กลาง') : st.n < 2 ? 'ฐานยังโค้งไม่แนบผิว — ลองแบ่งให้ละเอียดขึ้น' : 'แบ่งละเอียดมาก ฐานเกือบแบน ความสูงเกือบเท่ากับ r → V = ⅓ × r × A',
+    missions: [['แยกชิ้นออก', st => st.apart], ['แบ่งให้ละเอียดที่สุด (128 ชิ้น)', st => st.ns.includes(2)], ['ประกอบกลับ', st => st.back]],
+    ctl: api => { const go = to => () => { const st = api.st; if (st.busy || st.t === to) return; sfx.pop(to ? 5 : 3); api.set({ busy: 1 }, true);
+        pylAnim(1000, t => api.set({ t: to ? pylEase(t) : 1 - pylEase(t) }, true), () => api.set({ busy: 0, t: to, apart: api.st.apart || to === 1, back: api.st.back || (api.st.apart && to === 0) })); };
+      return [pylStep('จำนวนชิ้น', [0, 1, 2], 'n', api, i => PYL_SPL[i][0] * PYL_SPL[i][1], i => ({ ns: api.st.ns.includes(i) ? api.st.ns : [...api.st.ns, i] })), h('div', { class: 'pyl-bts' }, pylBtn('แยกชิ้น', go(1), 'primary pyl-go'), pylBtn('ประกอบกลับ', go(0), 'pyl-rs'))]; } });
+}
+
+/* =========================================================
+   ⑪ (v369) หลอมลูกใหญ่เป็นลูกเล็ก — รัศมี k เท่า → ปริมาตร k³ เท่า: ได้ลูกเล็ก k³ ลูก (และพื้นที่ผิวรวมเพิ่มเป็น k เท่า)
+   ========================================================= */
+function pylRecast() {
+  const s = .9, ball = (c, r, col) => pylSphPart(c[0], c[1], c[2], r, -Math.PI / 2, Math.PI / 2, { col, J: 6, n: 12, line: '#8A5A2B', lw: 1.1 });
+  return pylLab({
+    cap: 'เลือกให้ลูกเหล็กใหญ่มีรัศมีเป็น <b>k เท่า</b> ของลูกเล็ก แล้วกด <b>หลอม</b> — ได้ลูกเล็กกี่ลูก?',
+    yaw: .45, pitch: .32, st: { k: 2, t: 0, done: [] },
+    view: st => ({ k: (st.t >= 1 ? 360 : 300) / (4.6 * st.k * s + 2), cen: [st.k * s * 1.1, st.k * s, 0], W: 560, H: 320, dy: 6 }),
+    meshes: st => { const k = st.k, out = [], n = Math.round(k ** 3 * st.t);
+      if (st.t < 1) out.push(ball([0, k * s, 0], k * s * Math.cbrt(Math.max(.02, 1 - st.t)), '#B8C2D6'));
+      for (let q = 0; q < n; q++) { const x = q % k, z = Math.floor(q / k) % k, y = Math.floor(q / (k * k)); out.push(ball([k * s * 1.6 + s + 2 * s * x, s + 2 * s * y, -(k - 1) * s + 2 * s * z], s * .96, '#C9D2E3')); }
+      return out; },
+    under: (st, V, pr) => pylFloor(V, -st.k * s - 1, st.k * s * 1.6 + 2 * s * st.k + 1, -st.k * s - 1, st.k * s + 1),
+    over: (st, V, pr) => st.t < .01 ? pylT(pr([0, 0, st.k * s]), `รัศมี ${st.k}r`, PYL.r, 'middle', 'r4d-sm', 0, 24) + pylT(pr([st.k * s * 1.6 + s, 0, st.k * s]), 'ลูกเล็กรัศมี r', PYL.fade, 'start', 'r4d-sm', 0, 24) : st.t >= 1 ? pylT(pr([st.k * s * 2.6 + s, 0, st.k * s]), `${st.k ** 3} ลูก`, PYL.g, 'middle', 'r4d-tx', 0, 30) : '',
+    card: st => { const k = st.k; return `<div class="pyl-eq">V ลูกใหญ่ = ⁴⁄₃π(${k}r)³ = ${k ** 3} × ⁴⁄₃πr³</div><div class="pyl-eq">ได้ลูกเล็ก ${k} × ${k} × ${k} = <b>${k ** 3} ลูก</b></div>`
+      + `<div class="pyl-eq sm">ผิวลูกใหญ่ 4π(${k}r)² = ${k * k} × 4πr² · ผิวลูกเล็กรวม ${k ** 3} × 4πr² → มากขึ้น <b>${k} เท่า</b></div>`; },
+    info: st => st.t >= 1 ? `รัศมี ${st.k} เท่า ปริมาตร ${st.k}³ = <b>${st.k ** 3} เท่า</b> จึงหลอมได้ ${st.k ** 3} ลูก` : 'ทาย: รัศมี 2 เท่า หลอมได้ลูกเล็กกี่ลูก?',
+    missions: [['หลอมลูกรัศมี 2r', st => st.done.includes(2)], ['หลอมลูกรัศมี 3r', st => st.done.includes(3)]],
+    ctl: api => [pylStep('รัศมีลูกใหญ่ (k เท่า)', [2, 3, 4], 'k', api, v => `${v}r`, () => ({ t: 0 })), h('div', { class: 'pyl-bts' }, pylBtn('หลอม', () => { const st = api.st; if (st.busy || st.t >= 1) return; sfx.pop(5); api.set({ busy: 1 }, true);
+      pylAnim(1600, t => api.set({ t }, true), () => api.set({ busy: 0, t: 1, done: api.st.done.includes(api.st.k) ? api.st.done : [...api.st.done, api.st.k] })); }, 'primary pyl-go'), pylBtn('เริ่มใหม่', () => { if (api.st.busy) return; sfx.tap(); api.set({ t: 0 }); }, 'pyl-rs'))] });
+}
