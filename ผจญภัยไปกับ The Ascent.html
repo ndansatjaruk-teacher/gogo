@@ -5474,6 +5474,30 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .rh-drive{animation:rhdrive 1.3s ease-in forwards}
 @keyframes rhdrive{to{transform:translateX(660px)}}
 @media (prefers-reduced-motion: reduce){.rh-drive{animation:none;opacity:0}}
+/* v368 ม.3 บทที่ 9 ห้องทดลอง 3 มิติ (m3pcl.js) */
+.pyl-row{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.8cqw,22px);width:100%}
+.pyl-vw{display:flex;flex-direction:column;align-items:center;flex:0 1 auto;min-width:0}
+.pyl-view{border-radius:18px;background:linear-gradient(#FBFDFF,#F2F6FD);border:2px solid #E3E9F6;touch-action:none}
+.pyl-view svg{display:block;width:min(600px,58cqw);max-height:min(50cqh,350px);height:auto}
+.pyl-hint{font:700 13px var(--font-num);color:#8E86B0;margin-top:3px}
+.pyl-side{display:flex;flex-direction:column;gap:8px;width:clamp(250px,32cqw,360px);flex:0 0 auto}
+.pyl-st{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#fff;border:2px solid #E3E9F6;border-radius:14px;padding:4px 8px}
+.pyl-sl{font:800 15px var(--font-num);color:#3A2F6B;flex:1}
+.pyl-sv{min-width:3.2em;text-align:center;font:900 19px var(--font-num);color:#2B2550}
+.pyl-bts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pyl-b{font-size:15px;min-height:42px}
+.pyl-tg.on{background:#FFE1EA;border-color:#E5487A;color:#B0174A}
+.pyl-card{background:#fff;border:2px solid #E3E9F6;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.pyl-eq{font:700 15px/1.35 var(--font-num);color:#2B2550}
+.pyl-eq.sm{font-size:14px;color:#5A5280}
+.pyl-eq b{font-weight:900}
+.pyl-dim{color:#5F5784;font-size:13px}
+.pyl-bars{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;height:16px}
+.pyl-bars i{border-radius:5px;background:#EAF1FB;border:1.5px solid #BFD3EE}
+.pyl-bars i.on{background:#4FA9E8;border-color:#2F7DBA}
+.pyl-pc{border-width:2.5px}.pyl-pc.on{background:#E9FBF2;border-color:#1B8862 !important;color:#14694B}
+.pyl-tw{display:flex;justify-content:center}.pyl-tri{width:100%;max-width:240px;height:auto;display:block}
+svg.pyc-rot{touch-action:none;cursor:grab}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -45854,7 +45878,21 @@ const PYC_TH = { 3: 'สามเหลี่ยม', 4: 'สี่เหลี�
 const PYC_PI = '(ใช้ π ≈ 22/7)';
 const pycPI = 22 / 7;
 const pycT = (x, y, t, col = PYC.ink, anc = 'middle', cls = 'cy-lb') => `<text x="${s9r1(x)}" y="${s9r1(y)}" text-anchor="${anc}" class="${cls}" style="fill:${col}">${t}</text>`;
-const pycSvg = (W, H, s) => `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig pyc-fig" aria-hidden="true">${s}</svg>`;
+const pycSvg = (W, H, s, id) => `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg cy-fig pyc-fig${id ? ' pyc-rot' : ''}"${id ? ` data-pf="${id}"` : ''} aria-hidden="true">${s}</svg>`;
+/* v368 (ผู้ใช้ขอ: รูป 3 มิติให้ดูเป็นของจริง หมุนได้) รูปในโจทย์ลากหมุนได้: ลากซ้ายขวา = หมุนรอบแกนตั้ง · ลากขึ้นลง = มองสูงต่ำ
+   รูปจำค่าที่ใช้วาดไว้ใน PYC_FIG (เก็บล่าสุด 300 รูป) · o.still = รูปนิ่ง (ใช้ตอนวาดซ้ำระหว่างลาก) */
+const PYC_FIG = new Map(); let pycFigN = 0;
+const PYC_LT = (() => { const L = [-.55, .7, .55], n = Math.hypot(...L); return L.map(v => v / n); })();
+const pycReg = (fn, o) => { if (o.still) return null; const id = 'pf' + (++pycFigN); PYC_FIG.set(id, { fn, o }); if (PYC_FIG.size > 300) PYC_FIG.delete(PYC_FIG.keys().next().value); return id; };
+const pycShadow = (x, y, rx) => `<ellipse cx="${s9r1(x)}" cy="${s9r1(y)}" rx="${s9r1(rx)}" ry="${s9r1(rx * .2)}" fill="#2B2550" fill-opacity=".09"/>`;
+(() => { let d = null;
+  document.addEventListener('pointerdown', e => { const sv = e.target && e.target.closest ? e.target.closest('svg.pyc-rot') : null; if (!sv) return; const F = PYC_FIG.get(sv.dataset.pf); if (!F) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return; e.preventDefault(); d = { sv, F, x: e.clientX, y: e.clientY, yaw: F.o.yaw || 0, tilt: F.o.tilt ?? .3, id: e.pointerId, o: F.o }; try { sv.setPointerCapture(e.pointerId); } catch (_) { } });
+  document.addEventListener('pointermove', e => { if (!d || e.pointerId !== d.id) return; e.preventDefault();
+    d.o = { ...d.F.o, yaw: d.yaw + (e.clientX - d.x) * .012, tilt: Math.max(.12, Math.min(.6, d.tilt + (e.clientY - d.y) * .003)), still: 1 };
+    d.sv.innerHTML = d.F.fn(d.o).replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); });
+  const end = e => { if (!d || e.pointerId !== d.id) return; d.F.o = { ...d.o, still: 0 }; d = null; };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end); })();
 /* ชุดตัวเลขพีทาโกรัส: พีระมิดฐานสี่เหลี่ยมจัตุรัส [ด้านฐาน a, สูง h, สูงเอียง l] (a/2, h, l) · กรวย [r, h, l] */
 const PYC_SQ = [[6, 4, 5], [12, 8, 10], [10, 12, 13], [16, 15, 17], [18, 12, 15], [24, 5, 13], [8, 3, 5], [16, 6, 10], [24, 16, 20]];
 const PYC_CN = [[7, 24, 25], [14, 48, 50], [21, 20, 29], [21, 28, 35], [28, 21, 35]];
@@ -45866,14 +45904,15 @@ function pycPyr(o = {}) {
   const W = o.W || 360, H = o.H || 260, n = o.n || 4, Hh = o.hgt ?? 1.5, pad = o.pad ?? 30;
   let B; if (o.rect) { const [w, d] = o.rect; B = [[-w / 2, 0, -d / 2], [w / 2, 0, -d / 2], [w / 2, 0, d / 2], [-w / 2, 0, d / 2]]; }
   else { const s = n > 4 ? 1.7 : 2.6, R = s / (2 * Math.sin(Math.PI / n)), r0 = -Math.PI / 2 - Math.PI / n; B = Array.from({ length: n }, (_, i) => { const a = r0 + i * 2 * Math.PI / n; return [R * Math.cos(a), 0, R * Math.sin(a)]; }); }
-  const A = [0, Hh * 1.6, 0], O = [0, 0, 0], Pj = p => [p[0] + .42 * p[2], -(p[1] + .3 * p[2])], V = [...B, A];
+  const yw = o.yaw || 0, tl = o.tilt ?? .3; if (yw) B = B.map(p => [p[0] * Math.cos(yw) - p[2] * Math.sin(yw), p[1], p[0] * Math.sin(yw) + p[2] * Math.cos(yw)]);
+  const A = [0, Hh * 1.6, 0], O = [0, 0, 0], Pj = p => [p[0] + .42 * p[2], -(p[1] + tl * p[2])], V = [...B, A];
   const all = V.map(Pj), xs = all.map(p => p[0]), ys = all.map(p => p[1]), k = Math.min((W - 2 * pad) / (Math.max(...xs) - Math.min(...xs)), (H - 2 * pad) / (Math.max(...ys) - Math.min(...ys))), ox = W / 2 - (Math.max(...xs) + Math.min(...xs)) / 2 * k, oy = H / 2 - (Math.max(...ys) + Math.min(...ys)) / 2 * k + (o.dy || 0);
-  const X = p => { const q = Pj(p); return [ox + q[0] * k, oy + q[1] * k]; }, f = p => `${s9r1(X(p)[0])} ${s9r1(X(p)[1])}`, d = [-.42, -.3, 1];
+  const X = p => { const q = Pj(p); return [ox + q[0] * k, oy + q[1] * k]; }, f = p => `${s9r1(X(p)[0])} ${s9r1(X(p)[1])}`, d = [-.42, -tl, 1];
   const cen = [0, Hh * .4, 0], faces = [{ v: B.map((_, i) => i), base: 1 }, ...B.map((_, i) => ({ v: [i, (i + 1) % B.length, B.length] }))];
-  faces.forEach(F => { const P = F.v.map(i => V[i]), u = s9sub(P[1], P[0]), w2 = s9sub(P[2], P[0]); let nn = s9cross(u, w2); const c = s9mean(P); if (s9dot(nn, s9sub(c, cen)) < 0) nn = nn.map(x => -x); F.vis = s9dot(nn, d) < -1e-9; F.c = c; });
-  let s = '';
-  faces.filter(F => F.vis).forEach(F => { const fill = F.base ? (o.hl === 'base' ? '#FBC7D8' : PYC.base) : (o.hl === 'side' || (o.hl === 'face' && F === faces.filter(G => G.vis && !G.base).sort((p, q) => q.c[2] - p.c[2])[0] === F) ? '#BDEBD2' : F.v[0] % 2 ? PYC.side2 : PYC.side);
-    s += `<path d="M${F.v.map(i => f(V[i])).join(' L')} Z" fill="${o.col && !F.base ? o.col : fill}" stroke="${PYC.ink}" stroke-width="2.4" stroke-linejoin="round"/>`; });
+  faces.forEach(F => { const P = F.v.map(i => V[i]), u = s9sub(P[1], P[0]), w2 = s9sub(P[2], P[0]); let nn = s9cross(u, w2); const c = s9mean(P); if (s9dot(nn, s9sub(c, cen)) < 0) nn = nn.map(x => -x); F.vis = s9dot(nn, d) < -1e-9; F.c = c; F.lum = .93 + .2 * Math.max(0, s9dot(nn, PYC_LT) / (Math.hypot(...nn) || 1)); });
+  const bx = B.map(p => X(p)[0]); let s = pycShadow(X(O)[0] + 8, Math.max(...B.map(p => X(p)[1])) + 4, (Math.max(...bx) - Math.min(...bx)) / 2 + 12);
+  faces.filter(F => F.vis).forEach(F => { const fill = F.base ? (o.hl === 'base' ? '#FBC7D8' : PYC.base) : (o.hl === 'side' || (o.hl === 'face' && F === faces.filter(G => G.vis && !G.base).sort((p, q) => q.c[2] - p.c[2])[0] === F) ? '#BDEBD2' : PYC.side);
+    s += `<path d="M${F.v.map(i => f(V[i])).join(' L')} Z" fill="${s9shade(o.col && !F.base ? o.col : fill, F.lum)}" stroke="${PYC.ink}" stroke-width="2.4" stroke-linejoin="round"/>`; });
   const edges = new Map(); faces.forEach(F => F.v.forEach((a, i) => { const b = F.v[(i + 1) % F.v.length], key = Math.min(a, b) + '-' + Math.max(a, b); const e = edges.get(key) || []; e.push(F); edges.set(key, e); }));
   edges.forEach((fs, key) => { if (fs.some(F => F.vis)) return; const [a, b] = key.split('-').map(Number); s += `<path d="M${f(V[a])} L${f(V[b])}" stroke="${PYC.hid}" stroke-width="1.6" stroke-dasharray="6 5"/>`; });
   /* หน้าหน้าสุดที่มองเห็น สำหรับความสูงเอียง */
@@ -45890,35 +45929,37 @@ function pycPyr(o = {}) {
   if (lab.a && fr) { const a = X(V[fr.v[0]]), b = X(V[fr.v[1]]); s += pycT((a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 24, lab.a, PYC.ink); }
   if (lab.d && o.rect) { const a = X(B[1]), b = X(B[2]); s += pycT((a[0] + b[0]) / 2 + 22, (a[1] + b[1]) / 2 + 6, lab.d, PYC.ink, 'start'); }
   if (o.apex) s += `<circle cx="${s9r1(X(A)[0])}" cy="${s9r1(X(A)[1])}" r="6" fill="${PYC.r}" stroke="#fff" stroke-width="2"/>` + pycT(X(A)[0], X(A)[1] - 12, 'จุดยอด', PYC.r);
-  return pycSvg(W, H, s);
+  return pycSvg(W, H, s, pycReg(pycPyr, o));
 }
 /* ---------- กรวยตั้ง: o = { r h l d: ป้าย · show: ['r','h','l','d'] · col } ---------- */
 function pycCone(rr = 3, hh = 4, o = {}) {
-  const W = o.W || 340, H = o.H || 260, pad = o.pad ?? 36, e = .3, k = Math.min((W - 2 * pad - 90) / (2 * rr), (H - 2 * pad) / (hh + rr * e)), R = rr * k, ry = R * e, Hp = hh * k, cx = W / 2 - 30, yB = H / 2 + Hp / 2, yA = yB - Hp, col = o.col || PYC.cone;
+  const W = o.W || 340, H = o.H || 260, pad = o.pad ?? 36, e = o.tilt ?? .3, yw = o.yaw || 0, k = Math.min((W - 2 * pad - 90) / (2 * rr), (H - 2 * pad) / (hh + rr * e)), R = rr * k, ry = R * e, Hp = hh * k, cx = W / 2 - 30, yB = H / 2 + Hp / 2, yA = yB - Hp, col = o.col || PYC.cone;
   const t = Math.min(.95, ry / Math.max(1, Hp)), tx = R * Math.sqrt(1 - t * t), ty = ry * t; /* จุดสัมผัสของเส้นขอบ (โดยประมาณ) */
-  let s = `<path d="M${s9r1(cx)} ${s9r1(yA)} L${s9r1(cx - tx)} ${s9r1(yB - ty)} A${s9r1(R)} ${s9r1(ry)} 0 1 0 ${s9r1(cx + tx)} ${s9r1(yB - ty)} Z" fill="${col}" stroke="${PYC.ink}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const gid = 'pycc' + (++pycFigN), E = [cx + R * Math.cos(yw), yB + ry * Math.sin(yw)], back = Math.sin(yw) < -.05;
+  let s = pycShadow(cx + 8, yB + ry * .6, R + 14) + `<defs><linearGradient id="${gid}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${s9shade(col, 1.12)}"/><stop offset=".42" stop-color="${col}"/><stop offset="1" stop-color="${s9shade(col, .76)}"/></linearGradient></defs>`;
+  s += `<path d="M${s9r1(cx)} ${s9r1(yA)} L${s9r1(cx - tx)} ${s9r1(yB - ty)} A${s9r1(R)} ${s9r1(ry)} 0 1 0 ${s9r1(cx + tx)} ${s9r1(yB - ty)} Z" fill="url(#${gid})" stroke="${PYC.ink}" stroke-width="2.4" stroke-linejoin="round"/>`;
   s += `<path d="M${s9r1(cx - R)} ${s9r1(yB)} A${s9r1(R)} ${s9r1(ry)} 0 0 1 ${s9r1(cx + R)} ${s9r1(yB)}" fill="none" stroke="${PYC.hid}" stroke-width="1.6" stroke-dasharray="6 5"/>`;
   const show = o.show || [];
   if (show.includes('h')) s += `<path d="M${s9r1(cx)} ${s9r1(yA)} V${s9r1(yB)}" stroke="${PYC.h}" stroke-width="3" stroke-dasharray="7 5"/><path d="M${s9r1(cx + 11)} ${s9r1(yB)} V${s9r1(yB - 11)} H${s9r1(cx)}" fill="none" stroke="${PYC.h}" stroke-width="1.8"/>` + (o.h ? pycT(cx - 10, (yA + yB) / 2 + 6, o.h, PYC.h, 'end') : '');
-  if (show.includes('r')) s += `<path d="M${s9r1(cx)} ${s9r1(yB)} H${s9r1(cx + R)}" stroke="${PYC.r}" stroke-width="3"/><circle cx="${s9r1(cx)}" cy="${s9r1(yB)}" r="3.5" fill="${PYC.ink}"/>` + (o.r ? pycT(cx + R / 2, yB + ry + 24, o.r, PYC.r) : '');
+  if (show.includes('r')) s += `<path d="M${s9r1(cx)} ${s9r1(yB)} L${s9r1(E[0])} ${s9r1(E[1])}" stroke="${PYC.r}" stroke-width="3"${back ? ' stroke-dasharray="6 4"' : ''}/><circle cx="${s9r1(cx)}" cy="${s9r1(yB)}" r="3.5" fill="${PYC.ink}"/>` + (o.r ? pycT(cx + R / 2, yB + ry + 24, o.r, PYC.r) : '');
   if (show.includes('d')) s += `<path d="M${s9r1(cx - R)} ${s9r1(yB)} H${s9r1(cx + R)}" stroke="${PYC.r}" stroke-width="3"/>` + (o.d ? pycT(cx, yB + ry + 24, o.d, PYC.r) : '');
-  if (show.includes('l')) s += `<path d="M${s9r1(cx)} ${s9r1(yA)} L${s9r1(cx + R)} ${s9r1(yB)}" stroke="${PYC.l}" stroke-width="3.6"/>` + (o.l ? pycT(cx + R / 2 + 14, (yA + yB) / 2 - 2, o.l, PYC.l, 'start') : '');
+  if (show.includes('l')) s += `<path d="M${s9r1(cx)} ${s9r1(yA)} L${s9r1(E[0])} ${s9r1(E[1])}" stroke="${PYC.l}" stroke-width="3.6"${back ? ' stroke-dasharray="7 5"' : ''}/>` + (o.l ? pycT((cx + E[0]) / 2 + 14, (yA + yB) / 2 - 2, o.l, PYC.l, 'start') : '');
   if (o.apex) s += `<circle cx="${s9r1(cx)}" cy="${s9r1(yA)}" r="6" fill="${PYC.r}" stroke="#fff" stroke-width="2"/>` + pycT(cx, yA - 12, 'จุดยอด', PYC.r);
   if (o.cut) s += `<path d="M${s9r1(cx - R)} ${s9r1(yB)} A${s9r1(R)} ${s9r1(ry)} 0 0 0 ${s9r1(cx + R)} ${s9r1(yB)}" fill="none" stroke="${PYC.r}" stroke-width="3"/>`;
-  return pycSvg(W, H, s);
+  return pycSvg(W, H, s, pycReg(o2 => pycCone(rr, hh, o2), o));
 }
 /* ---------- ทรงกลม: o = { r d: ป้าย · show ['r','d','c'] · half (ครึ่งทรงกลม) } ---------- */
 function pycSph(o = {}) {
-  const W = o.W || 300, H = o.H || 250, cx = W / 2 - (o.r || o.d ? 20 : 0), cy = H / 2 + (o.half ? 40 : 0), R = Math.min(W, H) / 2 - 34, ry = R * .28, col = o.col || PYC.sph;
+  const W = o.W || 300, H = o.H || 250, cx = W / 2 - (o.r || o.d ? 20 : 0), cy = H / 2 + (o.half ? 40 : 0), R = Math.min(W, H) / 2 - 34, ry = R * (o.tilt ?? .28), col = o.col || PYC.sph, yw = o.yaw || 0, E = [cx + R * Math.cos(yw), cy + ry * Math.sin(yw)];
   const id = 'pycg' + Math.random().toString(36).slice(2, 7);
-  let s = `<defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${s9shade(col, .75)}"/></radialGradient></defs>`;
+  let s = (o.half ? '' : pycShadow(cx + 6, cy + R + 6, R * .9)) + `<defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${s9shade(col, .75)}"/></radialGradient></defs>`;
   s += o.half ? `<path d="M${s9r1(cx - R)} ${s9r1(cy)} A${s9r1(R)} ${s9r1(R)} 0 0 1 ${s9r1(cx + R)} ${s9r1(cy)} A${s9r1(R)} ${s9r1(ry)} 0 0 1 ${s9r1(cx - R)} ${s9r1(cy)} Z" fill="url(#${id})" stroke="${PYC.ink}" stroke-width="2.4"/><ellipse cx="${s9r1(cx)}" cy="${s9r1(cy)}" rx="${s9r1(R)}" ry="${s9r1(ry)}" fill="${s9shade(col, 1.1)}" stroke="${PYC.ink}" stroke-width="2.2"/>`
     : `<circle cx="${s9r1(cx)}" cy="${s9r1(cy)}" r="${s9r1(R)}" fill="url(#${id})" stroke="${PYC.ink}" stroke-width="2.4"/><path d="M${s9r1(cx - R)} ${s9r1(cy)} A${s9r1(R)} ${s9r1(ry)} 0 0 0 ${s9r1(cx + R)} ${s9r1(cy)}" fill="none" stroke="${PYC.ink}" stroke-width="1.6"/><path d="M${s9r1(cx - R)} ${s9r1(cy)} A${s9r1(R)} ${s9r1(ry)} 0 0 1 ${s9r1(cx + R)} ${s9r1(cy)}" fill="none" stroke="${PYC.hid}" stroke-width="1.4" stroke-dasharray="6 5"/>`;
   const show = o.show || (o.r ? ['r', 'c'] : o.d ? ['d', 'c'] : ['c']);
   if (show.includes('c')) s += `<circle cx="${s9r1(cx)}" cy="${s9r1(cy)}" r="4" fill="${PYC.ink}"/>` + (o.cl ? pycT(cx - 8, cy - 10, o.cl, PYC.ink, 'end') : '');
-  if (show.includes('r')) s += `<path d="M${s9r1(cx)} ${s9r1(cy)} H${s9r1(cx + R)}" stroke="${PYC.r}" stroke-width="3.2"/>` + (o.r ? pycT(cx + R / 2, cy - 10, o.r, PYC.r) : '');
+  if (show.includes('r')) s += `<path d="M${s9r1(cx)} ${s9r1(cy)} L${s9r1(E[0])} ${s9r1(E[1])}" stroke="${PYC.r}" stroke-width="3.2"/>` + (o.r ? pycT((cx + E[0]) / 2, (cy + E[1]) / 2 - 10, o.r, PYC.r) : '');
   if (show.includes('d')) s += `<path d="M${s9r1(cx - R)} ${s9r1(cy)} H${s9r1(cx + R)}" stroke="${PYC.l}" stroke-width="3.2"/>` + (o.d ? pycT(cx, cy - 10, o.d, PYC.l) : '');
-  return pycSvg(W, H, s);
+  return pycSvg(W, H, s, pycReg(pycSph, o));
 }
 /* ---------- รูปคลี่พีระมิดฐานสี่เหลี่ยมจัตุรัส: ฐาน a + หน้าข้างสามเหลี่ยมสูงเอียง l ---------- */
 function pycNetSq(a, l, o = {}) {
@@ -60677,10 +60718,471 @@ const IQD_TEACH = {
 LESSONS_M3C1.forEach(L => { const f = IQD_TEACH[L.id]; if (!f || L.boss) return; L.teach = f(L).filter(Boolean); L.__pracDone = 1; L.learned = true; });
 
 /* =========================================================
+   ม.3 บทที่ 9 พีระมิด กรวย และทรงกลม — ห้องทดลอง 3 มิติ (v368 · ผู้ใช้ขอ: หน้าลงมือเองให้เห็นภาพจริง เข้าใจจริง
+   เช่น เทน้ำจากพีระมิดลงปริซึมที่ฐานเท่ากันและสูงเท่ากัน) · prefix pyl · ใช้ใน m3pcd.js
+   ทุกห้องทดลอง: ภาพ 3 มิติ ลากหมุนได้ · ปุ่มปรับขนาด · การ์ดตัวเลข/สูตรที่เปลี่ยนตามจริง · ภารกิจ (ทำครบจึงไปต่อ)
+   pylDraw  เครื่องวาดรูปทรงหลายชิ้น (หน้าทึบ / แก้วใส / น้ำ) เรียงหน้าไกล → ใกล้ · สันที่ถูกบังเป็นเส้นประ
+   pylLab   โครงหน้า: คำสั่ง · ภารกิจ · [ภาพ 3 มิติ | ปุ่ม + การ์ดตัวเลข] · ข้อความสรุป
+   window.__PYL_FAST = 1 → แอนิเมชันเร็ว (ใช้ในการทดสอบ)
+   ========================================================= */
+const PYL = { ink: '#2B2550', glass: '#D6EBFB', gline: '#4C7FB8', water: '#4FA9E8', wtop: '#A6DAFA', wline: '#2F7DBA', pyr: '#FFD6A5', base: '#F7A1BE', cone: '#9FD0F0', sph: '#FFB38A', h: '#7C5CE0', l: '#EC7F1E', r: '#E5487A', g: '#137049', fade: '#8E86B0' };
+const pylN = x => pycN(Math.round(x * 100) / 100);
+const pylPI = 22 / 7;
+const pylV = (o = {}) => ({ W: 600, H: 360, yaw: .55, pitch: .38, k: 14, cen: [0, 5, 0], dy: 0, ...o });
+const pylPr = V => p => { const q = s9rot(s9sub(p, V.cen), V.yaw, V.pitch); return [V.W / 2 + q[0] * V.k, V.H / 2 + V.dy - q[1] * V.k, q[2]]; };
+const pylLt = (() => { const L = [-.35, .75, .55], n = Math.hypot(...L); return L.map(v => v / n); })();
+const pylF = p => `${Math.round(p[0] * 10) / 10} ${Math.round(p[1] * 10) / 10}`;
+const pylT = (p, t, col = PYL.ink, anc = 'middle', cls = 'r4d-sm', dx = 0, dy = 0) => `<text x="${Math.round((p[0] + dx) * 10) / 10}" y="${Math.round((p[1] + dy) * 10) / 10}" text-anchor="${anc}" class="${cls}" style="fill:${col}">${t}</text>`;
+const pylLn = (a, b, col, w = 2.4, dash = '') => `<path d="M${pylF(a)} L${pylF(b)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''} fill="none"/>`;
+
+/* ---------- วาดรูปทรงหลายชิ้น: mesh = { V, F: [{ v, col, hard }], C, op, two (แก้ว: วาดทั้งสองด้าน), line, lw, dash (สันที่ถูกบังเป็นเส้นประ) } ---------- */
+function pylDraw(meshes, V) {
+  const pr = pylPr(V); let gback = '', dash = ''; const polys = [];
+  meshes.forEach(m => {
+    if (!m || !m.V.length) return;
+    const P = m.V.map(pr), Q = m.V.map(p => s9rot(s9sub(p, V.cen), V.yaw, V.pitch)), Cr = s9rot(s9sub(m.C, V.cen), V.yaw, V.pitch), E = {}, line = m.line || PYL.ink, lw = m.lw || 2, op = m.op ?? 1;
+    m.F.forEach((f, fi) => { const q = f.v.map(i => Q[i]); let n = s9newell(q); const fc = s9mean(q); if (s9dot(n, s9sub(fc, Cr)) < 0) n = n.map(x => -x); const nl = Math.hypot(...n) || 1;
+      f._front = m.both || n[2] / nl > 1e-6; const d = s9dot(n.map(x => x / nl), pylLt); f._lum = .74 + .32 * (m.two ? Math.abs(d) : Math.max(0, d)); f._z = fc[2];
+      f.v.forEach((a, i) => { const b = f.v[(i + 1) % f.v.length], key = a < b ? a + '-' + b : b + '-' + a; (E[key] = E[key] || []).push(fi); }); });
+    const drawE = (a, b) => { const key = a < b ? a + '-' + b : b + '-' + a, fs = E[key].map(i => m.F[i]); return fs.some(g => g.hard) || fs.length < 2 || fs.some(g => g._front) && fs.some(g => !g._front); };
+    m.F.forEach(f => { if (!f._front && !m.two) return; let ed = '';
+      f.v.forEach((a, i) => { const b = f.v[(i + 1) % f.v.length]; if (drawE(a, b)) ed += `<path d="M${pylF(P[a])} L${pylF(P[b])}" stroke="${line}" stroke-width="${f._front ? lw : lw * .7}"${f._front ? '' : ' stroke-opacity=".45"'} stroke-linecap="round"/>`; });
+      const col = s9shade(f.col, f._lum), fop = f.op ?? op;
+      polys.push({ z: f._z + (m.zb || 0), s: `<path d="M${f.v.map(i => pylF(P[i])).join(' L')} Z" fill="${col}" fill-opacity="${fop}" stroke="${fop < 1 ? 'none' : col}" stroke-width=".7" stroke-linejoin="round"/>${ed}` }); });
+    if (m.dash) Object.entries(E).forEach(([key, fs]) => { if (fs.every(i => !m.F[i]._front) && fs.some(i => m.F[i].hard)) { const [a, b] = key.split('-').map(Number); dash += pylLn(P[a], P[b], '#7E78A0', 1.5, '5 4'); } });
+  });
+  polys.sort((a, b) => a.z - b.z);
+  return gback + polys.map(p => p.s).join('') + dash;
+}
+
+/* ---------- รูปทรง (แกน y ชี้ขึ้น · หน่วยเดียวกับตัวเลขในโจทย์) ---------- */
+const pylMesh = (V, F, C, o = {}) => ({ V, F, C, ...o });
+const pylRing = (n, r, y, cx = 0, cz = 0, rot = 0) => Array.from({ length: n }, (_, i) => { const a = rot + i * 2 * Math.PI / n; return [cx + r * Math.cos(a), y, cz + r * Math.sin(a)]; });
+/* ปริซึมฐานสี่เหลี่ยมจัตุรัส (หรือกล่อง w × d) · o.open ไม่มีฝาบน · o.col o.top */
+function pylBox(cx, y0, cz, w, hh, d = w, o = {}) {
+  const x0 = cx - w / 2, z0 = cz - d / 2, V = [[x0, y0, z0], [x0 + w, y0, z0], [x0 + w, y0, z0 + d], [x0, y0, z0 + d], [x0, y0 + hh, z0], [x0 + w, y0 + hh, z0], [x0 + w, y0 + hh, z0 + d], [x0, y0 + hh, z0 + d]];
+  const col = o.col || PYL.pyr, F = [[0, 1, 2, 3], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [3, 0, 4, 7]].map((v, i) => ({ v, col: i ? col : (o.base || col), hard: o.hard ?? true }));
+  if (!o.open) F.push({ v: [4, 5, 6, 7], col: o.top || col, hard: o.hard ?? true });
+  return pylMesh(V, F, [cx, y0 + hh / 2, cz], o);
+}
+/* พีระมิดฐาน n เหลี่ยม (ด้านฐาน a) · o.inv กลับหัว (ยอดอยู่ล่าง ปากอยู่บน) · o.open ไม่มีหน้าฐาน/ปาก · o.top สีหน้าปาก (ผิวน้ำ) */
+function pylPyr(cx, y0, cz, a, hh, o = {}) {
+  const n = o.n || 4, R = a / (2 * Math.sin(Math.PI / n)), yb = o.inv ? y0 + hh : y0, ya = o.inv ? y0 : y0 + hh, B = pylRing(n, R, yb, cx, cz, o.rot ?? (Math.PI / n + Math.PI / 2 * (n === 4 ? 0 : 1))), V = [...B, [cx, ya, cz]];
+  const col = o.col || PYL.pyr, F = []; for (let i = 0; i < n; i++) F.push({ v: [i, (i + 1) % n, n], col, hard: o.hard ?? true });
+  if (!o.open) F.push({ v: B.map((_, i) => i), col: o.top || o.base || col, hard: o.hard ?? true });
+  return pylMesh(V, F, [cx, (yb * 3 + ya) / 4, cz], o);
+}
+/* กรวย / ทรงกระบอก (n ด้านโค้ง) · o.inv o.open */
+function pylCone(cx, y0, cz, r, hh, o = {}) {
+  const n = o.n || 40, yb = o.inv ? y0 + hh : y0, ya = o.inv ? y0 : y0 + hh, B = pylRing(n, r, yb, cx, cz), V = [...B, [cx, ya, cz]], col = o.col || PYL.cone, F = [];
+  for (let i = 0; i < n; i++) F.push({ v: [i, (i + 1) % n, n], col, hard: false });
+  if (!o.open) F.push({ v: B.map((_, i) => i), col: o.top || o.base || col, hard: true });
+  return pylMesh(V, F, [cx, (yb * 3 + ya) / 4, cz], o);
+}
+function pylCyl(cx, y0, cz, r, hh, o = {}) {
+  const n = o.n || 40, B = pylRing(n, r, y0, cx, cz), T = pylRing(n, r, y0 + hh, cx, cz), V = [...B, ...T], col = o.col || PYL.cone, F = [{ v: B.map((_, i) => i), col: o.base || col, hard: true }];
+  for (let i = 0; i < n; i++) F.push({ v: [i, (i + 1) % n, n + (i + 1) % n, n + i], col, hard: false });
+  if (!o.open) F.push({ v: T.map((_, i) => n + i), col: o.top || col, hard: true });
+  return pylMesh(V, F, [cx, y0 + hh / 2, cz], o);
+}
+/* ส่วนของทรงกลม ระหว่างมุมละติจูด p0 … p1 (−π/2 ล่างสุด … π/2 บนสุด) · o.capTop ปิดหน้าบน (ผิวน้ำ) */
+function pylSphPart(cx, cy, cz, r, p0, p1, o = {}) {
+  const n = o.n || 32, J = o.J || Math.max(2, Math.round((p1 - p0) / (Math.PI / 14))), V = [], F = [], col = o.col || PYL.sph;
+  for (let j = 0; j <= J; j++) { const p = p0 + (p1 - p0) * j / J; pylRing(n, r * Math.cos(p), cy + r * Math.sin(p), cx, cz).forEach(q => V.push(q)); }
+  for (let j = 0; j < J; j++) for (let i = 0; i < n; i++) { const a = j * n + i, b = j * n + (i + 1) % n; F.push({ v: [a, b, b + n, a + n], col, hard: false }); }
+  if (o.capTop && Math.cos(p1) > 1e-3) F.push({ v: Array.from({ length: n }, (_, i) => J * n + i), col: o.top || col, hard: !!o.hardTop });
+  if (o.capBot && Math.cos(p0) > 1e-3) F.push({ v: Array.from({ length: n }, (_, i) => i), col: o.bot || col, hard: true });
+  return pylMesh(V, F, [cx, cy + r * Math.sin((p0 + p1) / 2) * .5, cz], o);
+}
+/* แปลงทุกจุดของรูป (ย้าย / หมุน) */
+const pylXf = (m, f) => m && ({ ...m, V: m.V.map(f), C: f(m.C), F: m.F.map(g => ({ ...g })) });
+const pylRotZ = (piv, th) => p => { const x = p[0] - piv[0], y = p[1] - piv[1], c = Math.cos(th), s = Math.sin(th); return [piv[0] + x * c - y * s, piv[1] + x * s + y * c, p[2]]; };
+const pylMove = d => p => [p[0] + d[0], p[1] + d[1], p[2] + d[2]];
+const pylGlass = (o = {}) => ({ col: PYL.glass, op: .3, two: true, line: PYL.gline, lw: 1.9, open: true, ...o });
+const pylWater = (o = {}) => ({ col: '#62B4EC', op: 1, line: PYL.wline, lw: 1.2, hard: false, top: PYL.wtop, ...o });
+const pylFloor = (V, x0, x1, z0, z1) => { const pr = pylPr(V), P = [[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]].map(pr); return `<path d="M${P.map(pylF).join(' L')} Z" fill="#EEF3FB" stroke="#DCE4F2" stroke-width="1.5"/>`; };
+const pylShadow = (V, c, rx, rz) => { const pr = pylPr(V), P = Array.from({ length: 24 }, (_, i) => pr([c[0] + rx * Math.cos(i * Math.PI / 12), 0, c[2] + rz * Math.sin(i * Math.PI / 12)])); return `<path d="M${P.map(pylF).join(' L')} Z" fill="#2B2550" fill-opacity=".08"/>`; };
+/* ป้ายบอกความยาวแนวตั้ง (มีขีดปลาย) */
+const pylDimV = (pr, x, z, y0, y1, t, col, side = -1) => { const a = pr([x, y0, z]), b = pr([x, y1, z]), q = 7; return pylLn(a, b, col, 2.2) + pylLn([a[0] - q, a[1]], [a[0] + q, a[1]], col, 2.2) + pylLn([b[0] - q, b[1]], [b[0] + q, b[1]], col, 2.2) + pylT([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], t, col, side < 0 ? 'end' : 'start', 'r4d-sm', side * 10, 5); };
+
+/* ---------- แอนิเมชัน ---------- */
+function pylAnim(ms, step, done) { const T = window.__PYL_FAST ? 40 : ms, t0 = performance.now();
+  const go = now => { const t = Math.min(1, (now - t0) / T); step(t); if (t < 1) requestAnimationFrame(go); else if (done) done(); }; requestAnimationFrame(go); }
+const pylEase = t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
+
+/* ---------- ปุ่ม ---------- */
+function pylStep(label, vals, key, api, fmt = v => pylN(v), onSet) {
+  const v = h('b', { class: 'num pyl-sv' }), go = d => e => { e.stopPropagation(); if (api.st.busy) return; const i = vals.indexOf(api.st[key]) + d; if (i < 0 || i >= vals.length) { sfx.no(); return; } sfx.pop(i + 2); api.set({ [key]: vals[i], ...(onSet ? onSet(vals[i]) : {}) }); };
+  const el = h('div', { class: 'pyl-st' }, h('span', { class: 'pyl-sl', html: label }), h('button', { class: 'btn icon sm ia danger pyl-m' }, PM('-')), v, h('button', { class: 'btn icon sm ia primary pyl-p' }, PM('+')));
+  el.children[1].onclick = go(-1); el.children[3].onclick = go(1); el.sync = st => { v.textContent = fmt(st[key]); }; return el; }
+function pylBtn(text, fn, cls = '') { const b = h('button', { class: 'btn sm ia pyl-b ' + cls, html: text }); b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
+
+/* ---------- โครงหน้าห้องทดลอง ----------
+   o = { cap, st, view(st) → { k, cen, W, H, dy }, meshes(st), under(st, V), over(st, V, pr), card(st), info(st), ctl(api) → [el], missions, yaw, pitch } */
+function pylLab(o) {
+  const wrap = pgdWrap(), box = h('div', { class: 'tg-board ia pyl-view' }), card = h('div', { class: 'pyl-card' }), out = fNote2(), mis = tgMission(o.missions, wrap);
+  let st = { yaw: o.yaw ?? .55, pitch: o.pitch ?? .36, turn: 0, busy: 0, ...o.st }, ctl = [];
+  function draw() { const V = pylV({ ...o.view(st), yaw: st.yaw, pitch: st.pitch }), pr = pylPr(V);
+    box.innerHTML = `<svg viewBox="0 0 ${V.W} ${V.H}" class="tg-scene pyl-svg" aria-hidden="true">${o.under ? o.under(st, V, pr) : ''}${pylDraw(o.meshes(st, V), V)}${o.over ? o.over(st, V, pr) : ''}</svg>`;
+    card.innerHTML = o.card(st); out.innerHTML = o.info(st); ctl.forEach(c => c.sync && c.sync(st)); }
+  const api = { get st() { return st; }, set(n, quiet) { st = { ...st, ...n }; draw(); if (!quiet) mis.check(st); }, draw, el: wrap };
+  let drag = null;
+  box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; e.preventDefault(); drag = [e.clientX, e.clientY, st.yaw, st.pitch, e.pointerId]; try { box.setPointerCapture(e.pointerId); } catch (_) { } });
+  box.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag[4]) return; const yaw = drag[2] + (e.clientX - drag[0]) * .011, pitch = Math.max(-.05, Math.min(1.25, drag[3] + (e.clientY - drag[1]) * .008));
+    st = { ...st, turn: st.turn + Math.abs(yaw - st.yaw), yaw, pitch }; draw(); mis.check(st); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => box.addEventListener(t, e => { if (drag && e.pointerId === drag[4]) { if (t === 'pointerup') sfx.tap(); drag = null; } }));
+  ctl = o.ctl(api);
+  const side = h('div', { class: 'pyl-side' }, ...ctl, card);
+  wrap.append(h('div', { class: 'cap', html: o.cap }), mis.el, h('div', { class: 'pyl-row' }, h('div', { class: 'pyl-vw' }, box, h('div', { class: 'pyl-hint' }, '↻ ลากบนภาพเพื่อหมุนดู')), side), out);
+  draw(); wrap.__pyl = api; return wrap;
+}
+
+/* =========================================================
+   ① เทน้ำ: พีระมิด → ปริซึม · กรวย → ทรงกระบอก (ฐานเท่ากัน สูงเท่ากัน)
+   ภาชนะกลับหัววางบนขาตั้ง ปากอยู่สูงเท่าปากปริซึม — เห็นชัดว่าปากกว้างเท่ากันและสูงเท่ากัน
+   กด “เทน้ำ” → ยกไปเทลงปริซึม น้ำในภาชนะลดลง (ระดับน้ำในรูปกลับหัวลดแบบรากที่สาม) น้ำในปริซึมสูงขึ้นทีละ ⅓
+   ลองให้สูงแค่ครึ่งเดียว → ต้องเท 6 ครั้ง (⅓ ใช้ได้เมื่อฐานและความสูงเท่ากันเท่านั้น)
+   ========================================================= */
+function pylPour(mode = 'pyr') {
+  const cone = mode === 'cone', G = cone ? 4 : 3.4;
+  const AV = cone ? [3.5, 7] : [3, 6, 9], HV = [3, 6, 9], nm = cone ? ['กรวย', 'ทรงกระบอก'] : ['พีระมิด', 'ปริซึม'];
+  const area = st => cone ? pylPI * st.a * st.a : st.a * st.a, wid = st => cone ? 2 * st.a : st.a;
+  const hc = st => st.half ? st.h / 2 : st.h, Vbig = st => area(st) * st.h, Vsmall = st => area(st) * hc(st) / 3;
+  const pos = st => { const w = wid(st); return [-(w / 2 + G / 2), w / 2 + G / 2]; };
+  const key = st => `${st.a},${st.h},${st.half ? 1 : 0}`;
+  /* รูปภาชนะ (กลับหัว ยอดอยู่ล่างที่พื้น) และน้ำข้างใน: ระดับน้ำ lv (0…1 ของความสูงภาชนะ) */
+  const cup = (st, x, lv, glassOnly) => { const H0 = hc(st), out = [];
+    out.push(cone ? pylCone(x, 0, 0, st.a, H0, pylGlass({ inv: true })) : pylPyr(x, 0, 0, st.a, H0, pylGlass({ inv: true })));
+    if (!glassOnly && lv > .004) { const y = H0 * lv; out.unshift(cone ? pylCone(x, 0, 0, st.a * lv, y, pylWater({ inv: true, n: 40 })) : pylPyr(x, 0, 0, st.a * lv, y, pylWater({ inv: true }))); }
+    return out; };
+  const lab = pylLab({
+    cap: `กด <b>เทน้ำ</b> เทน้ำจาก${nm[0]}ลง${nm[1]} — ทั้งสองมี<b>ฐานเท่ากัน</b>และ<b>สูงเท่ากัน</b> · ปรับขนาดได้ · ลากภาพเพื่อหมุนดู`,
+    st: { a: cone ? 3.5 : 6, h: 6, half: false, lv: 0, n: 0, fills: [], cupLv: 1, pose: null },
+    view: st => { const m = Math.max(wid(st) * 1.15, st.h, 5); return { k: Math.min(26, (cone ? 150 : 132) / m), cen: [0, st.h * .62, 0], W: 600, H: 360, dy: 16 }; },
+    meshes: st => { const [px, qx] = pos(st), out = [], vb = Vbig(st), w = wid(st);
+      const lvl = st.h * Math.min(1, st.lv / vb);
+      out.push(cone ? pylCyl(qx, 0, 0, st.a, st.h, pylGlass()) : pylBox(qx, 0, 0, st.a, st.h, st.a, pylGlass()));
+      if (lvl > .01) out.push(cone ? pylCyl(qx, 0, 0, st.a * .985, lvl, pylWater({ n: 40 })) : pylBox(qx, 0, 0, st.a * .985, lvl, st.a * .985, pylWater()));
+      const P = st.pose, lvC = Math.cbrt(Math.max(0, st.cupLv));
+      if (!P) cup(st, px, lvC).forEach(m => out.push(m));
+      else { const f = p => pylRotZ(P.piv, P.th)(pylMove([P.dx, P.dy, 0])(p)); cup(st, px, lvC).forEach(m => out.push(pylXf(m, f))); }
+      return out; },
+    under: (st, V, pr) => { const [px, qx] = pos(st), w = wid(st); let s = pylFloor(V, px - w / 2 - 3.5, qx + w / 2 + 3.5, -w / 2 - 2.5, w / 2 + 2.5) + pylShadow(V, [qx, 0, 0], w * .62, w * .62);
+      if (!st.pose) { const H0 = hc(st), y = H0 * .5, ww = (cone ? st.a : st.a / 2) * .5; s += pylShadow(V, [px, 0, 0], w * .45, w * .45);
+        const ring = cone ? pylRing(24, ww * 1.02, y, px, 0) : [[px - ww, y, -ww], [px + ww, y, -ww], [px + ww, y, ww], [px - ww, y, ww]];
+        s += `<path d="M${ring.map(p => pylF(pr(p))).join(' L')} Z" fill="none" stroke="#6E6890" stroke-width="2.4"/>`;
+        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([u, v]) => { const top = [px + u * ww, y, v * ww], bot = [px + u * ww * 2.1, 0, v * ww * 2.1]; s += pylLn(pr(top), pr(bot), '#6E6890', 2.4); }); }
+      return s; },
+    over: (st, V, pr) => { const [px, qx] = pos(st), w = wid(st), H0 = hc(st); let s = '';
+      [1, 2].forEach(j => { const y = st.h * j / 3, a = pr([qx + w / 2, y, w / 2]), b = pr([qx + w / 2 + .9, y, w / 2]); s += pylLn(a, b, '#9C97B6', 2) + pylT(b, `${j}/3`, PYL.fade, 'start', 'r4d-sm', 4, 5); });
+      s += pylDimV(pr, qx + w / 2 + 2.6, w / 2, 0, st.h, `h = ${st.h}`, PYL.h, 1);
+      const bl = pr([qx, 0, w / 2]); s += pylT(bl, cone ? `r = ${pylN(st.a)}` : `a = ${st.a}`, PYL.r, 'middle', 'r4d-sm', 0, 26);
+      if (st.pose) { if (st.pose.pour) { const lip = pr(st.pose.lip), lvl = st.h * Math.min(1, st.lv / Vbig(st)), sur = pr([qx - w * .12, lvl, 0]); s += `<path d="M${pylF(lip)} Q${pylF([lip[0] + 6, (lip[1] + sur[1]) / 2])} ${pylF(sur)}" stroke="${PYL.water}" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>`; } return s; }
+      s += pylDimV(pr, px - w / 2 - 2.6, w / 2, 0, H0, `h = ${pylN(H0)}`, st.half ? PYL.r : PYL.h, -1);
+      const rimR = pr([px + w / 2, H0, w / 2]), rimL = pr([qx - w / 2, st.h, w / 2]), eq = !st.half;
+      s += pylLn(rimR, rimL, eq ? PYL.g : PYL.r, 2.6, '7 6') + pylT([(rimR[0] + rimL[0]) / 2, Math.min(rimR[1], rimL[1])], eq ? 'สูงเท่ากัน' : 'สูงไม่เท่ากัน', eq ? PYL.g : PYL.r, 'middle', 'r4d-sm', 0, -12);
+      const tl = pr([px, H0, w / 2]); s += pylT(tl, cone ? `r = ${pylN(st.a)}` : `a = ${st.a}`, PYL.r, 'middle', 'r4d-sm', 0, -12);
+      return s; },
+    card: st => { const vb = Vbig(st), vs = Vsmall(st), lvl = st.h * Math.min(1, st.lv / vb), A = cone ? `22/7 × ${pylN(st.a)}²` : `${st.a} × ${st.a}`, frac = Math.round(st.lv / vs);
+      const seg = Math.round(vb / vs), bars = Array.from({ length: seg }, (_, i) => `<i class="${i < frac ? 'on' : ''}"></i>`).join('');
+      return `<div class="pyl-eq"><b style="color:#1F5F94">${nm[1]}</b> V = ${cone ? 'πr²h' : 'a × a × h'} = ${A} × ${st.h} = <b>${pylN(vb)}</b></div>`
+        + `<div class="pyl-eq"><b style="color:#9A5B0B">${nm[0]}</b> V = ⅓ × ${A} × ${pylN(hc(st))} = <b>${pylN(vs)}</b></div>`
+        + `<div class="pyl-bars" style="--n:${seg}">${bars}</div>`
+        + `<div class="pyl-eq sm">เทแล้ว <b>${st.n}</b> ครั้ง · น้ำ ${pylN(st.lv)} ลบ.ซม. สูง ${pylN(lvl)} ซม.</div>`; },
+    info: st => { const full = st.lv >= Vbig(st) - 1e-6;
+      if (full && st.half) return `สูงแค่ครึ่งเดียว ต้องเท <b>${st.n} ครั้ง</b> — ⅓ ใช้ได้เมื่อ<b>ฐานเท่ากันและสูงเท่ากัน</b>เท่านั้น`;
+      if (full) return `เท <b>${st.n} ครั้ง</b>เต็มพอดี → V ${nm[0]} = ⅓ × V ${nm[1]} = <b>⅓ × พื้นที่ฐาน × ความสูง</b>`;
+      return st.n ? `เทแล้ว ${st.n} ครั้ง น้ำสูง ${st.n}/${Math.round(Vbig(st) / Vsmall(st))} ของ${nm[1]} — เทต่อจนเต็ม` : `ทาย: ต้องเทกี่ครั้ง${nm[1]}จึงเต็ม?`; },
+    missions: [[`เทจน${nm[1]}เต็ม — นับว่ากี่ครั้ง`, st => st.fills.some(k => k.endsWith(',0'))], [`เปลี่ยนขนาด (${cone ? 'r' : 'a'} หรือ h) แล้วเทจนเต็มอีกครั้ง`, st => new Set(st.fills.filter(k => k.endsWith(',0'))).size >= 2], [`ลอง${nm[0]}ที่สูงแค่ครึ่งเดียว เทจนเต็ม`, st => st.fills.some(k => k.endsWith(',1'))]],
+    ctl: api => { const reset = () => ({ lv: 0, n: 0, cupLv: 1, pose: null });
+      const pour = () => { const st = api.st; if (st.busy) return; const vb = Vbig(st), vs = Vsmall(st);
+        if (st.lv + vs > vb + 1e-6) { sfx.no(); return; }
+        const [px, qx] = pos(st), w = wid(st), H0 = hc(st), lip0 = [px + w / 2, H0, 0], lipT = [qx - w * .32, st.h + .7, 0], d = s9sub(lipT, lip0), th = -1.15;
+        api.set({ busy: 1 }, true);
+        pylAnim(650, t => { const e = pylEase(t); api.set({ pose: { dx: d[0] * e, dy: d[1] * e, piv: lipT, th: 0, lip: lipT } }, true); }, () =>
+          pylAnim(1100, t => { const e = pylEase(Math.min(1, t * 1.6)), th1 = th * e, pourT = Math.max(0, (t - .25) / .75); api.set({ pose: { dx: d[0], dy: d[1], piv: lipT, th: th1, lip: lipT, pour: pourT > 0 && pourT < 1 }, cupLv: 1 - pourT, lv: Math.min(vb, st.lv + vs * pourT) }, true); }, () =>
+            pylAnim(600, t => { const e = pylEase(t); api.set({ pose: { dx: d[0] * (1 - e), dy: d[1] * (1 - e), piv: lipT, th: th * (1 - e), lip: lipT }, cupLv: 0 }, true); }, () => {
+              const n = st.n + 1, lv = st.lv + vs, full = lv >= vb - 1e-6; sfx.pop(n + 2);
+              api.set({ busy: 0, pose: null, n, lv, cupLv: full ? 1 : 0, fills: full ? [...st.fills, key(st)] : st.fills });
+              if (!full) { api.set({ busy: 1 }, true); pylAnim(450, t => api.set({ cupLv: t }, true), () => api.set({ busy: 0 }, true)); } })));
+      };
+      const half = pylBtn(`${nm[0]}สูงครึ่งเดียว`, () => { if (api.st.busy) return; sfx.pop(4); api.set({ half: !api.st.half, ...reset() }); }, 'pyl-tg');
+      const c = [pylStep(cone ? 'รัศมีฐาน r' : 'ด้านฐาน a', AV, 'a', api, v => pylN(v), reset), pylStep('ความสูง h', HV, 'h', api, v => v, reset),
+        h('div', { class: 'pyl-bts' }, pylBtn('เทน้ำ', pour, 'primary pyl-go'), pylBtn('เทออก', () => { if (api.st.busy) return; sfx.tap(); api.set(reset()); }, 'pyl-rs'), half)];
+      half.sync = st => half.classList.toggle('on', st.half); return c; } });
+  return lab;
+}
+
+/* =========================================================
+   ② ทรงกลม : กรวย : ทรงกระบอก = 2 : 1 : 3 — ครึ่งทรงกลม (ชาม) 2 ชาม + กรวย 1 ใบ เทลงทรงกระบอกที่ครอบทรงกลมพอดี (สูง 2r)
+   ภาพใช้ขนาดเดียวกันทุกรัศมี (รูปคล้ายกัน) ตัวเลขเปลี่ยนตาม r
+   ========================================================= */
+function pylPourSph() {
+  const R = 3, G = 2.6;
+  const xs = [-(2 * R + G), 0, 2 * R + G], RV = [10.5, 21];
+  const capV = d => Math.PI * d * d * (3 * R - d) / 3, capD = v => { let lo = 0, hi = R; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (capV(m) < v) lo = m; else hi = m; } return (lo + hi) / 2; };
+  const bowl = (x, lv, wOnly) => { const out = [pylSphPart(x, R, 0, R, -Math.PI / 2, 0, pylGlass({ J: 8, n: 32 }))];
+    if (lv > .004) { const d = capD(lv * capV(R)), p1 = Math.asin((d - R) / R); out.unshift(pylSphPart(x, R, 0, R * .985, -Math.PI / 2, p1, pylWater({ J: 10, n: 32, capTop: true }))); } return out; };
+  const coneC = (x, lv) => { const out = [pylCone(x, 0, 0, R, 2 * R, pylGlass({ inv: true }))]; if (lv > .004) { const f = Math.cbrt(lv); out.unshift(pylCone(x, 0, 0, R * f, 2 * R * f, pylWater({ inv: true }))); } return out; };
+  const lab = pylLab({
+    cap: 'ชาม<b>ครึ่งทรงกลม</b> และ<b>กรวย</b> มีรัศมี r เท่ากับ<b>ทรงกระบอก</b> · กรวยและทรงกระบอกสูง 2r (ทรงกลมใส่ในทรงกระบอกได้พอดี) — กดปุ่มเพื่อเทน้ำ',
+    st: { r: 21, u: 0, bowls: 0, cones: 0, cupA: 1, cupB: 1, pose: null },
+    view: () => ({ k: 17, cen: [0, 3.2, 0], W: 600, H: 340, dy: 10 }),
+    meshes: st => { const out = [], lvl = 2 * R * st.u / 3;
+      out.push(pylCyl(xs[2], 0, 0, R, 2 * R, pylGlass()));
+      if (lvl > .01) out.push(pylCyl(xs[2], 0, 0, R * .985, lvl, pylWater()));
+      const P = st.pose, f = P ? p => pylRotZ(P.piv, P.th)(pylMove([P.dx, P.dy, 0])(p)) : null;
+      const A = bowl(xs[0], st.cupA), B = coneC(xs[1], st.cupB);
+      (P && P.who === 'a' ? A.map(m => pylXf(m, f)) : A).forEach(m => out.push(m)); (P && P.who === 'b' ? B.map(m => pylXf(m, f)) : B).forEach(m => out.push(m));
+      return out; },
+    under: (st, V, pr) => { let s = pylFloor(V, xs[0] - R - 2.5, xs[2] + R + 2.5, -R - 2, R + 2) + pylShadow(V, [xs[2], 0, 0], R * 1.2, R * 1.2) + pylShadow(V, [xs[0], 0, 0], R * .8, R * .8);
+      if (!(st.pose && st.pose.who === 'b')) { const y = R, ww = R * .5, ring = pylRing(24, ww, y, xs[1], 0); s += `<path d="M${ring.map(p => pylF(pr(p))).join(' L')} Z" fill="none" stroke="#6E6890" stroke-width="2.4"/>`;
+        [0, 1, 2, 3].forEach(i => { const a = i * Math.PI / 2 + .6, top = [xs[1] + ww * Math.cos(a), y, ww * Math.sin(a)], bot = [xs[1] + ww * 2 * Math.cos(a), 0, ww * 2 * Math.sin(a)]; s += pylLn(pr(top), pr(bot), '#6E6890', 2.4); }); }
+      return s; },
+    over: (st, V, pr) => { let s = ''; [1, 2].forEach(j => { const y = 2 * R * j / 3, a = pr([xs[2] + R, y, 0]), b = pr([xs[2] + R + .8, y, 0]); s += pylLn(a, b, '#9C97B6', 2) + pylT(b, `${j}/3`, PYL.fade, 'start', 'r4d-sm', 4, 5); });
+      s += pylDimV(pr, xs[2] + R + 2.4, 0, 0, 2 * R, '2r', PYL.h, 1);
+      if (st.pose && st.pose.pour) { const lip = pr(st.pose.lip), sur = pr([xs[2] - R * .2, 2 * R * st.u / 3, 0]); s += `<path d="M${pylF(lip)} Q${pylF([lip[0] + 6, (lip[1] + sur[1]) / 2])} ${pylF(sur)}" stroke="${PYL.water}" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>`; }
+      if (!st.pose) { s += pylT(pr([xs[0], 0, R]), 'ครึ่งทรงกลม', '#C2185B', 'middle', 'r4d-sm', 0, 26) + pylT(pr([xs[1], 0, R]), 'กรวย', '#2F7DBA', 'middle', 'r4d-sm', 0, 26) + pylT(pr([xs[2], 0, R]), 'ทรงกระบอก', PYL.ink, 'middle', 'r4d-sm', 0, 26);
+        const c = pr([xs[0], R, 0]), e = pr([xs[0] + R, R, 0]); s += pylLn(c, e, PYL.r, 2.6) + pylT([(c[0] + e[0]) / 2, c[1]], 'r', PYL.r, 'middle', 'r4d-sm', 0, -8); }
+      return s; },
+    card: st => { const r = st.r, cyl = pylPI * r * r * 2 * r, sph = 4 / 3 * pylPI * r ** 3, cn = cyl / 3, bars = [0, 1, 2].map(i => `<i class="${i < st.u ? 'on' : ''}"></i>`).join('');
+      return `<div class="pyl-eq"><b>ทรงกระบอก</b> πr² × 2r = 22/7 × ${pylN(r)}² × ${pylN(2 * r)} = <b>${pylN(cyl)}</b></div>`
+        + `<div class="pyl-eq"><b style="color:#A8104A">ทรงกลม</b> ⁴⁄₃πr³ = <b>${pylN(sph)}</b> <span class="pyl-dim">(ครึ่งละ ${pylN(sph / 2)})</span></div>`
+        + `<div class="pyl-eq"><b style="color:#1F5F94">กรวย</b> ⅓πr² × 2r = <b>${pylN(cn)}</b></div>`
+        + `<div class="pyl-bars" style="--n:3">${bars}</div><div class="pyl-eq sm">ชาม ${st.bowls} ครั้ง · กรวย ${st.cones} ครั้ง</div>`; },
+    info: st => st.u >= 3 ? 'ทรงกลม (2 ชาม = ⅔) + กรวย (⅓) = ทรงกระบอกพอดี → <b>กรวย : ทรงกลม : ทรงกระบอก = 1 : 2 : 3</b> ดังนั้น ทรงกลม = ⅔ × πr² × 2r = <b>⁴⁄₃πr³</b>'
+      : st.bowls >= 2 ? 'ทรงกลม 1 ลูก (ครึ่งทรงกลม 2 ชาม) ได้ <b>⅔</b> ของทรงกระบอก — ยังขาด ⅓' : st.u ? `น้ำสูง ${st.u}/3 ของทรงกระบอก` : 'ทาย: ทรงกลม 1 ลูก เทได้กี่ส่วนของทรงกระบอก?',
+    missions: [['เทครึ่งทรงกลม 2 ชาม (= ทรงกลม 1 ลูก)', st => st.bowls >= 2], ['เทกรวยเติมจนเต็มพอดี', st => st.u >= 3 && st.cones >= 1]],
+    ctl: api => { const pour = who => () => { const st = api.st; if (st.busy || st.u >= 3) { sfx.no(); return; }
+        const x0 = who === 'a' ? xs[0] : xs[1], top = who === 'a' ? R : 2 * R, lip0 = [x0 + R, top, 0], lipT = [xs[2] - R * .3, 2 * R + .9, 0], d = s9sub(lipT, lip0), th = who === 'a' ? -1.35 : -1.2, ck = who === 'a' ? 'cupA' : 'cupB';
+        api.set({ busy: 1 }, true);
+        pylAnim(600, t => { const e = pylEase(t); api.set({ pose: { who, dx: d[0] * e, dy: d[1] * e, piv: lipT, th: 0, lip: lipT } }, true); }, () =>
+          pylAnim(1000, t => { const e = pylEase(Math.min(1, t * 1.6)), pt = Math.max(0, (t - .25) / .75); api.set({ pose: { who, dx: d[0], dy: d[1], piv: lipT, th: th * e, lip: lipT, pour: pt > 0 && pt < 1 }, [ck]: 1 - pt, u: st.u + pt }, true); }, () =>
+            pylAnim(550, t => { const e = pylEase(t); api.set({ pose: { who, dx: d[0] * (1 - e), dy: d[1] * (1 - e), piv: lipT, th: th * (1 - e), lip: lipT }, [ck]: 0 }, true); }, () => {
+              const u = st.u + 1; sfx.pop(u + 2); api.set({ busy: 0, pose: null, u, bowls: st.bowls + (who === 'a'), cones: st.cones + (who === 'b') });
+              api.set({ busy: 1 }, true); pylAnim(400, t => api.set({ [ck]: t }, true), () => api.set({ busy: 0 }, true)); })));
+      };
+      return [pylStep('รัศมี r', RV, 'r', api, v => pylN(v)), h('div', { class: 'pyl-bts' }, pylBtn('เทครึ่งทรงกลม', pour('a'), 'primary pyl-go pyl-ga'), pylBtn('เทกรวย', pour('b'), 'primary pyl-go pyl-gb'), pylBtn('เทออก', () => { if (api.st.busy) return; sfx.tap(); api.set({ u: 0, bowls: 0, cones: 0 }); }, 'pyl-rs'))]; } });
+  return lab;
+}
+
+/* =========================================================
+   ③ ทำไมต้อง ⅓ — ลูกบาศก์ 1 ลูก แบ่งเป็นพีระมิดที่เท่ากันทุกประการ 3 ชิ้น (ยอดร่วมกันที่มุมเดียว)
+   แต่ละชิ้น: ฐาน a × a (หน้าหนึ่งของลูกบาศก์) สูง a → V = a³ ÷ 3 = ⅓ × a² × a
+   ========================================================= */
+function pylCube3() {
+  const COL = ['#F7A1BE', '#FFD27A', '#7EDDB8'], NM = ['ชมพู', 'เหลือง', 'เขียว'], U = [[0, 0, 1], [1, 0, 0], [1, 0, 0]], TH = [-Math.PI / 2, 0, Math.PI / 2];
+  const raw = (s, i) => [...[[[s, 0, 0], [s, s, 0], [s, s, s], [s, 0, s]], [[0, 0, 0], [s, 0, 0], [s, 0, s], [0, 0, s]], [[0, 0, s], [s, 0, s], [s, s, s], [0, s, s]]][i], [0, s, 0]];
+  const ang = (V, bc) => Math.atan2(V[4][2] - bc[2], V[4][0] - bc[0]);
+  /* ท่าสุดท้าย: หมุนให้ฐานอยู่ล่าง หันยอดไปทางเดียวกับชิ้นที่ 2 แล้ววางเรียงกัน */
+  const fin = s => [0, 1, 2].map(i => { const c0 = [s / 2, s / 2, s / 2]; let V = raw(s, i).map(p => s9rodr(p, c0, U[i], TH[i])); const bc = s9mean(V.slice(0, 4)), want = ang(raw(s, 1), s9mean(raw(s, 1).slice(0, 4))), phi = ang(V, bc) - want;
+    V = V.map(p => s9rodr(p, bc, [0, 1, 0], phi)); const b2 = s9mean(V.slice(0, 4)), X = (i - 1) * 1.45 * s; return { phi, D: [X - b2[0] + s / 2, -Math.min(...V.map(p => p[1])), -b2[2] + s / 2] }; });
+  const piece = (s, i, t, sel, F) => { const c0 = [s / 2, s / 2, s / 2]; let V = raw(s, i).map(p => s9rodr(p, c0, U[i], TH[i] * t)); const bc = s9mean(V.slice(0, 4));
+    V = V.map(p => s9rodr(p, bc, [0, 1, 0], F[i].phi * t)).map(p => [p[0] - s / 2 + F[i].D[0] * t, p[1] + F[i].D[1] * t + Math.sin(Math.PI * t) * s * .45, p[2] - s / 2 + F[i].D[2] * t]);
+    const col = sel == null || sel === i ? COL[i] : '#E9E6F2', Fc = [{ v: [0, 1, 2, 3], col, hard: true }, ...[0, 1, 2, 3].map(j => ({ v: [j, (j + 1) % 4, 4], col, hard: true }))];
+    return pylMesh(V, Fc, s9mean(V), { dash: t > .99 }); };
+  return pylLab({
+    cap: 'ลูกบาศก์ 1 ลูก ตัดเป็น<b>พีระมิด 3 ชิ้น</b> ที่มียอดร่วมกันที่มุมบน — กด <b>แยกชิ้น</b> ให้แต่ละชิ้นวางตั้งบนฐาน แล้วแตะดูทีละชิ้น',
+    yaw: .42, pitch: .36, st: { a: 6, t: 0, sel: null, seen: [], apart: 0, back: 0 },
+    view: st => ({ k: (300 / (1.8 * st.a)) * (1 - st.t) + (300 / (3.3 * st.a)) * st.t, cen: [0, st.a * .5, 0], W: 600, H: 340, dy: 4 }),
+    meshes: st => { const F = fin(st.a); return [0, 1, 2].map(i => piece(st.a, i, st.t, st.sel, F)); },
+    under: (st, V, pr) => st.t > .99 ? pylFloor(V, -2.3 * st.a, 2.3 * st.a, -1.1 * st.a, 1.1 * st.a) : '',
+    over: (st, V, pr) => { if (st.t < .99) return ''; const s = st.a, F = fin(s); let o = '';
+      [0, 1, 2].forEach(i => { const m = piece(s, i, 1, null, F), A = m.V[4], foot = [A[0], 0, A[2]], base = m.V.slice(0, 4).map(pr), on = st.sel === i;
+        if (on) o += `<path d="M${base.map(pylF).join(' L')} Z" fill="none" stroke="${PYL.r}" stroke-width="3.4"/>` + pylLn(pr(A), pr(foot), PYL.h, 4, '8 6') + pylT(pr([A[0], s / 2, A[2]]), `สูง ${s}`, PYL.h, 'end', 'r4d-sm', -10, 4) + pylT(pr(s9mean(m.V.slice(0, 4))), `${s} × ${s}`, '#B0174A', 'middle', 'r4d-sm', 0, 26);
+        o += pylT(pr([s9mean(m.V.slice(0, 4))[0], 0, s * .9]), `ชิ้นที่ ${i + 1}`, PYL.ink, 'middle', 'r4d-sm', 0, 26); });
+      return o; },
+    card: st => { const a = st.a, v = a ** 3; return `<div class="pyl-eq"><b>ลูกบาศก์</b> V = a³ = ${a} × ${a} × ${a} = <b>${v}</b></div><div class="pyl-eq">พีระมิด 3 ชิ้น <b>เท่ากันทุกประการ</b></div>`
+      + `<div class="pyl-eq"><b style="color:#9A5B0B">1 ชิ้น</b> = ${v} ÷ 3 = <b>${v / 3}</b></div><div class="pyl-eq">= ⅓ × (${a} × ${a}) × ${a} = <b>⅓ × พื้นที่ฐาน × สูง</b></div>`; },
+    info: st => st.t < .99 ? (st.apart ? 'ประกอบกลับเป็นลูกบาศก์พอดี ไม่มีช่องว่าง ไม่ซ้อนกัน' : 'ทาย: พีระมิดแต่ละชิ้นมีปริมาตรเท่าใดของลูกบาศก์?')
+      : st.sel == null ? 'วางเรียงกันแล้ว ทั้ง 3 ชิ้นหน้าตาเหมือนกัน — แตะปุ่มชิ้นที่ 1, 2, 3 ดูฐานและความสูง' : `ชิ้นสี${NM[st.sel]}: ฐาน ${st.a} × ${st.a} (หน้าหนึ่งของลูกบาศก์) สูง ${st.a} เท่ากับด้านของลูกบาศก์`,
+    missions: [['แยกชิ้นออก', st => st.apart], ['แตะดูครบทั้ง 3 ชิ้น', st => st.seen.length >= 3], ['ประกอบกลับเป็นลูกบาศก์', st => st.back]],
+    ctl: api => { const go = to => () => { const st = api.st; if (st.busy || st.t === to) return; sfx.pop(to ? 5 : 3); api.set({ busy: 1, sel: null }, true);
+        pylAnim(1500, t => api.set({ t: to ? pylEase(t) : 1 - pylEase(t) }, true), () => api.set({ busy: 0, t: to, apart: api.st.apart || to === 1, back: api.st.back || (api.st.apart && to === 0) })); };
+      const pick = i => pylBtn(`ชิ้นที่ ${i + 1}`, () => { const st = api.st; if (st.busy) return; if (st.t < .99) { sfx.no(); return; } sfx.pop(i + 3); api.set({ sel: i, seen: st.seen.includes(i) ? st.seen : [...st.seen, i] }); }, 'pyl-pc');
+      const P = [0, 1, 2].map(pick); P.forEach((b, i) => { b.style.borderColor = COL[i]; b.sync = st => b.classList.toggle('on', st.sel === i); });
+      return [pylStep('ด้านลูกบาศก์ a', [3, 6, 9], 'a', api, v => v, () => ({ t: 0, sel: null })), h('div', { class: 'pyl-bts' }, pylBtn('แยกชิ้น', go(1), 'primary pyl-go'), pylBtn('ประกอบกลับ', go(0), 'pyl-rs')), h('div', { class: 'pyl-bts' }, ...P)]; } });
+}
+
+/* =========================================================
+   ④ ความสูงเอียง: สามเหลี่ยมมุมฉากที่ซ่อนอยู่ในพีระมิด/กรวย (h, ครึ่งด้านฐาน/รัศมี, l) — ปรับค่าแล้วดู l เปลี่ยน
+   ========================================================= */
+function pylSlant(mode = 'pyr') {
+  const cone = mode === 'cone', nb = cone ? 'r' : 'a/2', SV = [1, 2, 3, 4, 5, 6, 7, 8], HV = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const tri = st => { const s = st.s, hh = st.v, l = Math.hypot(s, hh), W = 220, H = 166, k = Math.min(140 / Math.max(s, 1), 118 / Math.max(hh, 1), 26), ox = 50, oy = 135, A = [ox, oy - hh * k], M = [ox + s * k, oy];
+    return `<svg viewBox="0 0 ${W} ${H}" class="pyl-tri" aria-hidden="true"><path d="M${ox} ${oy} L${pylF(A)} L${pylF(M)} Z" fill="#EFE9FF" stroke="${PYL.ink}" stroke-width="1.5"/>${pylLn([ox, oy], A, PYL.h, 3.4, '6 4')}${pylLn([ox, oy], M, PYL.r, 3.4)}${pylLn(A, M, PYL.l, 4)}<path d="M${ox + 10} ${oy} V${oy - 10} H${ox}" fill="none" stroke="${PYL.ink}" stroke-width="1.6"/>`
+      + pylT([ox - 6, (oy + A[1]) / 2 + 5], `h = ${hh}`, PYL.h, 'end') + pylT([(ox + M[0]) / 2, oy + 4], `${nb} = ${s}`, PYL.r, 'middle', 'r4d-sm', 0, 12) + pylT([(A[0] + M[0]) / 2, (A[1] + M[1]) / 2], `l ${Number.isInteger(l) ? '=' : '≈'} ${pylN(l)}`, PYL.l, 'start', 'r4d-sm', 8, -4) + '</svg>'; };
+  return pylLab({
+    cap: `ใน${cone ? 'กรวย' : 'พีระมิด'}มี<b>สามเหลี่ยมมุมฉาก</b>ซ่อนอยู่ (สีม่วงอ่อน) — ปรับ <b>${nb}</b> และ <b>h</b> แล้วดูความสูงเอียง <b>l</b> · ลากภาพเพื่อหมุนดู`,
+    yaw: .35, pitch: .3, st: { s: 3, v: 4, seen: [] },
+    view: st => ({ k: Math.min(42, 265 / Math.max(st.s * 2.2, st.v * 1.25, 4)), cen: [0, st.v * .5, 0], W: 600, H: 350, dy: 8 }),
+    meshes: st => [cone ? pylCone(0, 0, 0, st.s, st.v, { col: PYL.cone, op: .42, two: true, line: '#4C7FB8', lw: 1.8 }) : pylPyr(0, 0, 0, 2 * st.s, st.v, { col: PYL.pyr, op: .42, two: true, line: '#B07A2A', lw: 1.8 })],
+    over: (st, V, pr) => { const O = [0, 0, 0], A = [0, st.v, 0], M = [st.s, 0, 0], P = [O, A, M].map(pr), q = .16 * Math.max(st.s, st.v) / 3;
+      return `<path d="M${P.map(pylF).join(' L')} Z" fill="${PYL.h}" fill-opacity=".16"/>` + pylLn(P[0], P[1], PYL.h, 3.4, '7 5') + pylLn(P[0], P[2], PYL.r, 3.4) + pylLn(P[1], P[2], PYL.l, 4.2)
+        + `<path d="M${pylF(pr([q, 0, 0]))} L${pylF(pr([q, q, 0]))} L${pylF(pr([0, q, 0]))}" fill="none" stroke="${PYL.ink}" stroke-width="1.8"/>`
+        + pylT(pr([0, st.v / 2, 0]), 'h', PYL.h, 'end', 'r4d-tx', -8, 5) + pylT(pr([st.s / 2, 0, 0]), nb, PYL.r, 'middle', 'r4d-tx', 0, 22) + pylT(pr([st.s / 2, st.v / 2, 0]), 'l', PYL.l, 'start', 'r4d-tx', 10, 0)
+        + `<circle cx="${P[1][0]}" cy="${P[1][1]}" r="5" fill="${PYL.r}"/><circle cx="${P[0][0]}" cy="${P[0][1]}" r="4" fill="${PYL.ink}"/>`; },
+    card: st => { const s = st.s, v = st.v, L2 = s * s + v * v, l = Math.sqrt(L2); return `<div class="pyl-tw">${tri(st)}</div><div class="pyl-eq">l² = h² + ${nb === 'r' ? 'r²' : '(a/2)²'} = ${v * v} + ${s * s} = <b>${L2}</b></div>`
+      + `<div class="pyl-eq">l = √${L2} ${Number.isInteger(l) ? `= <b style="color:${PYL.g}">${l} ✓</b>` : `≈ <b>${pylN(l)}</b>`}</div>`; },
+    info: st => { const l = Math.hypot(st.s, st.v); return `${cone ? 'r' : 'ครึ่งด้านฐาน'} = ${st.s}, h = ${st.v}, l ${Number.isInteger(l) ? '=' : '≈'} ${pylN(l)} — <b>l ยาวกว่า h เสมอ</b> (l เป็นด้านตรงข้ามมุมฉาก)`; },
+    missions: [['ทำให้ l = 5 พอดี', st => Math.hypot(st.s, st.v) === 5], [cone ? 'ทำกรวยที่ r = 6, h = 8 ดูค่า l' : 'ทำ a/2 = 6, h = 8 ดูค่า l', st => st.s === 6 && st.v === 8], ['หาชุดที่ l เป็นจำนวนเต็มอีกชุด (ไม่ใช่ 2 ชุดแรก)', st => st.seen.some(k => !['3,4', '4,3', '6,8'].includes(k))]],
+    ctl: api => { const mark = () => { const st = api.st, l = Math.hypot(st.s, st.v), k = st.s + ',' + st.v; return Number.isInteger(l) && !st.seen.includes(k) ? { seen: [...st.seen, k] } : {}; };
+      const S = pylStep(cone ? 'รัศมี r' : 'ครึ่งด้านฐาน a/2', SV, 's', api, v => v), Hh = pylStep('ความสูง h', HV, 'v', api, v => v);
+      const wrap = (el, key) => { [el.children[1], el.children[3]].forEach((b, j) => { const f = b.onclick; b.onclick = e => { f(e); api.set(mark()); }; }); return el; };
+      return [wrap(S), wrap(Hh)]; } });
+}
+
+/* =========================================================
+   ⑤ คลี่พีระมิดฐานจัตุรัสเป็นรูปคลี่ 3 มิติ — หน้าข้างพับลงรอบสันฐาน · ความสูงของสามเหลี่ยมในรูปคลี่ = l
+   ========================================================= */
+function pylFold() {
+  const TR = [[6, 4, 5], [10, 12, 13], [16, 15, 17]], COLS = ['#FFD6A5', '#F6C27F', '#FFD6A5', '#F6C27F'];
+  return pylLab({
+    cap: 'กด <b>คลี่ออก</b> ให้หน้าข้างพับลงจนแบน — ความสูงของสามเหลี่ยมในรูปคลี่คือ<b>ความสูงเอียง l</b> ไม่ใช่ h · ลากภาพเพื่อหมุนดู',
+    yaw: .5, pitch: .62, st: { i: 1, t: 0, flats: [], back: 0 },
+    view: st => { const [a, , l] = TR[st.i]; return { k: 420 / (a + 2 * l), cen: [0, (1 - st.t) * TR[st.i][1] * .35, 0], W: 600, H: 350, dy: 10 }; },
+    meshes: st => { const [a, hh] = TR[st.i], net = s9netPyr(4, a, hh), F = s9fold(net, st.t);
+      return F.map((f, j) => pylMesh(f.P, [{ v: f.P.map((_, i) => i), col: j ? COLS[(j - 1) % 4] : PYL.base, hard: true }], s9mean(f.P), { two: true, both: true, zb: j ? 0 : -.01 })); },
+    over: (st, V, pr) => { const [a, hh, l] = TR[st.i]; let s = '';
+      if (st.t > .98) { const net = s9netPyr(4, a, hh), F = s9fold(net, 1), f = F[1], m = s9mean([f.P[0], f.P[1]]), tip = f.P[2];
+        s += pylLn(pr(m), pr(tip), PYL.l, 4) + pylT(pr(s9mean([m, tip])), `l = ${l}`, PYL.l, 'start', 'r4d-sm', 10, 4) + pylT(pr([0, 0, 0]), `${a} × ${a}`, '#B0174A', 'middle', 'r4d-sm', 0, 5);
+        F.slice(2).forEach(g => { s += pylT(pr(s9mean(g.P)), `½×${a}×${l}`, '#8A5A12', 'middle', 'r4d-sm', 0, 5); }); }
+      else if (st.t < .02) { s += pylLn(pr([0, 0, 0]), pr([0, hh, 0]), PYL.h, 3, '7 5') + pylT(pr([0, hh / 2, 0]), `h = ${hh}`, PYL.h, 'end', 'r4d-sm', -8, 4); }
+      return s; },
+    card: st => { const [a, hh, l] = TR[st.i], f1 = a * l / 2; return `<div class="pyl-eq"><b style="color:#A8104A">ฐาน</b> ${a} × ${a} = <b>${a * a}</b></div><div class="pyl-eq"><b style="color:#9A5B0B">หน้าข้าง 1 หน้า</b> ½ × ${a} × ${l} = <b>${f1}</b></div>`
+      + `<div class="pyl-eq">ผิวข้าง 4 หน้า = <b>${4 * f1}</b></div><div class="pyl-eq">ผิวทั้งหมด = ${a * a} + ${4 * f1} = <b>${a * a + 4 * f1}</b> ตร.หน่วย</div><div class="pyl-eq sm">h = ${hh} ใช้หาปริมาตร ไม่ใช้หาพื้นที่หน้าข้าง</div>`; },
+    info: st => st.t > .98 ? 'รูปคลี่ = ฐาน 1 รูป + สามเหลี่ยม 4 รูปที่เท่ากัน → <b>ผิวทั้งหมด = a² + 4 × ½al</b>' : st.t < .02 ? 'หน้าข้างทั้ง 4 หน้าพับขึ้นไปพบกันที่จุดยอด' : 'กำลังพับ…',
+    missions: [['คลี่ออกจนแบน', st => st.flats.length >= 1], ['เปลี่ยนขนาดแล้วคลี่อีกครั้ง', st => new Set(st.flats).size >= 2], ['พับกลับเป็นพีระมิด', st => st.back]],
+    ctl: api => { const go = to => () => { const st = api.st; if (st.busy || st.t === to) return; sfx.pop(to ? 5 : 3); api.set({ busy: 1 }, true);
+        pylAnim(1200, t => api.set({ t: to ? pylEase(t) : 1 - pylEase(t) }, true), () => { const s2 = api.st; api.set({ busy: 0, t: to, flats: to ? [...s2.flats, s2.i] : s2.flats, back: s2.back || (to === 0 && s2.flats.length > 0) }); }); };
+      return [pylStep('ขนาด (a, l)', [0, 1, 2], 'i', api, i => `${TR[i][0]}, ${TR[i][2]}`, () => ({ t: 0 })), h('div', { class: 'pyl-bts' }, pylBtn('คลี่ออก', go(1), 'primary pyl-go'), pylBtn('พับกลับ', go(0), 'pyl-rs'))]; } });
+}
+
+/* =========================================================
+   ⑥ คลี่ผิวข้างกรวย (3 มิติ) → รูปเสี้ยววงกลม รัศมี l ส่วนโค้ง 2πr · พื้นที่ = (r/l) × πl² = πrl
+   ========================================================= */
+const PYL_FR = { 3.5: '¼', 7: '½', 10.5: '¾' };
+function pylUnroll() {
+  const L = 14, RV = [3.5, 7, 10.5], N = 36, J = 5;
+  const surf = (r, t) => { const hh = Math.sqrt(L * L - r * r), A = [0, hh, 0], g = [0, -hh / L, r / L], e = [1, 0, 0], V = [], F = [];
+    for (let i = 0; i <= N; i++) { const ps = -Math.PI + 2 * Math.PI * i / N, ph = ps * r / L;
+      for (let j = 0; j <= J; j++) { const s = L * j / J, C = [A[0] + s / L * r * Math.sin(ps), A[1] - s / L * hh, A[2] + s / L * r * Math.cos(ps)], Fp = [A[0] + s * (Math.cos(ph) * g[0] + Math.sin(ph) * e[0]), A[1] + s * (Math.cos(ph) * g[1]), A[2] + s * (Math.cos(ph) * g[2])]; V.push(C.map((c, k) => c * (1 - t) + Fp[k] * t)); } }
+    for (let i = 0; i < N; i++) for (let j = 0; j < J; j++) { const a = i * (J + 1) + j; F.push({ v: [a, a + 1, a + J + 2, a + J + 1], col: PYL.cone, hard: false }); }
+    return pylMesh(V, F, [0, hh / 3, -r * .3], { two: true, line: '#3F78B4', lw: 1.8 }); };
+  return pylLab({
+    cap: 'กด <b>คลี่ออก</b> ตัดผิวข้างของกรวยตามแนวด้านหลังแล้วแผ่ออก — ได้<b>รูปเสี้ยววงกลม</b> รัศมี = ความสูงเอียง l · ลากภาพเพื่อหมุนดู',
+    yaw: .25, pitch: .32, st: { r: 7, t: 0, seen: [] },
+    view: () => ({ k: 13.5, cen: [0, 6, 2], W: 600, H: 350, dy: 0 }),
+    meshes: st => { const hh = Math.sqrt(L * L - st.r * st.r); return [pylCyl(0, -.05, 0, st.r, .05, { col: PYL.base, n: 40 }), surf(st.r, st.t)]; },
+    over: (st, V, pr) => { if (st.t < .98) return ''; const hh = Math.sqrt(L * L - st.r * st.r), A = [0, hh, 0], g = [0, -hh / L, st.r / L], ph = Math.PI * st.r / L, end = [L * Math.sin(ph), hh + L * Math.cos(ph) * g[1], L * Math.cos(ph) * g[2]], mid = [0, hh + L * g[1], L * g[2]];
+      return pylLn(pr(A), pr(end), PYL.l, 4) + pylT(pr(s9mean([A, end])), `l = ${L}`, PYL.l, 'start', 'r4d-sm', 10, 0) + pylT(pr(mid), `ส่วนโค้ง 2πr = ${pylN(2 * pylPI * st.r)}`, PYL.r, 'middle', 'r4d-sm', 0, 24); },
+    card: st => { const r = st.r, arc = 2 * pylPI * r, big = 2 * pylPI * L, fr = r / L, circ = pylPI * L * L; return `<div class="pyl-eq">ส่วนโค้ง = เส้นรอบฐาน 2πr = <b>${pylN(arc)}</b></div><div class="pyl-eq">วงกลมรัศมี l ทั้งวง: รอบ ${pylN(big)} · พื้นที่ πl² = ${pylN(circ)}</div>`
+      + `<div class="pyl-eq">ได้ ${pylN(arc)} ÷ ${pylN(big)} = <b>${PYL_FR[r]}</b> ของวงกลม</div><div class="pyl-eq">พื้นที่ = ${PYL_FR[r]} × ${pylN(circ)} = <b>${pylN(fr * circ)}</b></div><div class="pyl-eq">πrl = 22/7 × ${pylN(r)} × ${L} = <b style="color:${PYL.g}">${pylN(pylPI * r * L)}</b> ✓</div>`; },
+    info: st => st.t > .98 ? 'รูปเสี้ยววงกลมนี้คือผิวข้างของกรวย → <b>พื้นที่ผิวข้าง = πrl</b>' : st.t < .02 ? 'ผิวข้างของกรวยคลี่ออกได้เป็นรูปอะไร?' : 'กำลังคลี่…',
+    missions: [['คลี่ผิวข้างออกจนสุด', st => st.seen.length >= 1], ['เปลี่ยนรัศมีแล้วคลี่อีกครั้ง', st => st.seen.length >= 2]],
+    ctl: api => { const go = to => () => { const st = api.st; if (st.busy || st.t === to) return; sfx.pop(to ? 5 : 3); api.set({ busy: 1 }, true);
+        pylAnim(1300, t => api.set({ t: to ? pylEase(t) : 1 - pylEase(t) }, true), () => { const s2 = api.st; api.set({ busy: 0, t: to, seen: to && !s2.seen.includes(s2.r) ? [...s2.seen, s2.r] : s2.seen }); }); };
+      return [pylStep('รัศมีฐาน r (l = 14)', RV, 'r', api, v => pylN(v), () => ({ t: 0 })), h('div', { class: 'pyl-bts' }, pylBtn('คลี่ออก', go(1), 'primary pyl-go'), pylBtn('ม้วนกลับ', go(0), 'pyl-rs'))]; } });
+}
+
+/* =========================================================
+   ⑦ ส่วนประกอบ: หมุนดูแล้วแตะชื่อ → ส่วนนั้นเด่นขึ้น (พีระมิดเปลี่ยนรูปฐานได้ · กรวย · ทรงกลม)
+   ========================================================= */
+function pylParts(kind = 'pyr') {
+  const sph = kind === 'sph', cone = kind === 'cone', HL = '#7EDDB8';
+  const PARTS = sph ? [['จุดศูนย์กลาง', 'จุดตรงกลาง ห่างจากผิวทุกจุดเท่ากัน'], ['รัศมี', 'จากจุดศูนย์กลางถึงผิว ยาวเท่ากันทุกทิศ'], ['เส้นผ่านศูนย์กลาง', 'ผ่านจุดศูนย์กลาง ยาว 2 เท่าของรัศมี'], ['ผิวโค้ง', 'ไม่มีหน้าแบน ไม่มีสัน ไม่มีจุดยอด']]
+    : cone ? [['ฐาน', 'วงกลม 1 ฐาน'], ['ผิวข้าง', 'ผิวโค้งจากขอบฐานไปจุดยอด'], ['จุดยอด', 'ปลายแหลมของกรวย'], ['ความสูง', 'h ตั้งฉากกับฐาน (เส้นประ)'], ['ความสูงเอียง', 'l จากจุดยอดถึงขอบฐาน']]
+    : [['ฐาน', 'รูปหลายเหลี่ยม 1 หน้า'], ['หน้าข้าง', 'รูปสามเหลี่ยม พบกันที่จุดยอด'], ['สัน', 'เส้นที่หน้า 2 หน้ามาพบกัน'], ['จุดยอด', 'จุดที่สันมาพบกัน']];
+  return pylLab({
+    cap: sph ? 'ลากหมุนดูทรงกลม แล้วแตะชื่อส่วนประกอบให้ครบ' : cone ? 'ลากหมุนดูกรวย แล้วแตะชื่อส่วนประกอบให้ครบ' : 'ลากหมุนดูพีระมิด เปลี่ยนรูปฐาน แล้วแตะชื่อส่วนประกอบให้ครบ',
+    yaw: .5, pitch: .4, st: { n: 4, sel: -1, seen: [], ns: [4] },
+    view: () => ({ k: sph ? 34 : 30, cen: [0, sph ? 0 : 2.2, 0], W: 560, H: 330, dy: sph ? 0 : 6 }),
+    meshes: st => { const p = PARTS[st.sel] ? PARTS[st.sel][0] : '';
+      if (sph) return [pylSphPart(0, 0, 0, 4, -Math.PI / 2, Math.PI / 2, { col: p === 'ผิวโค้ง' ? HL : PYL.sph, op: p === 'ผิวโค้ง' ? 1 : .55, two: true, J: 14, n: 32, line: '#B0632F' })];
+      if (cone) { const m = pylCone(0, 0, 0, 3, 4.5, { col: p === 'ผิวข้าง' ? HL : PYL.cone, base: p === 'ฐาน' ? '#F7A1BE' : '#CFE5F7', op: ['ความสูง', 'ความสูงเอียง'].includes(p) ? .45 : 1, two: ['ความสูง', 'ความสูงเอียง'].includes(p), dash: true }); return [m]; }
+      const m = pylPyr(0, 0, 0, st.n > 4 ? 3 : 4.2, 4.6, { n: st.n, col: p === 'หน้าข้าง' ? HL : PYL.pyr, base: p === 'ฐาน' ? '#F7A1BE' : '#FBE3CB', dash: true }); return [m]; },
+    over: (st, V, pr) => { const p = PARTS[st.sel] ? PARTS[st.sel][0] : ''; let s = '';
+      if (sph) { const O = pr([0, 0, 0]), E = pr([4, 0, 0]), W2 = pr([-4, 0, 0]); if (p === 'จุดศูนย์กลาง' || p === 'รัศมี' || p === 'เส้นผ่านศูนย์กลาง') s += `<circle cx="${O[0]}" cy="${O[1]}" r="7" fill="${PYL.ink}" stroke="#fff" stroke-width="2"/>`;
+        if (p === 'รัศมี') s += pylLn(O, E, PYL.r, 4.4) + pylT(s9mean([O, E]), 'r', PYL.r, 'middle', 'r4d-tx', 0, -10);
+        if (p === 'เส้นผ่านศูนย์กลาง') s += pylLn(W2, E, PYL.l, 4.4) + pylT(O, 'd = 2r', PYL.l, 'middle', 'r4d-tx', 0, -12);
+        if (p === 'จุดศูนย์กลาง') s += pylT(O, 'O', PYL.ink, 'middle', 'r4d-tx', 0, -14); return s; }
+      if (cone) { const A = pr([0, 4.5, 0]), O = pr([0, 0, 0]), M = pr([3 * Math.sin(.6), 0, 3 * Math.cos(.6)]);
+        if (p === 'จุดยอด') s += `<circle cx="${A[0]}" cy="${A[1]}" r="9" fill="${PYL.r}" stroke="#fff" stroke-width="3"/>`;
+        if (p === 'ความสูง') s += pylLn(A, O, PYL.h, 4, '8 6') + pylT(s9mean([A, O]), 'h', PYL.h, 'end', 'r4d-tx', -10, 4);
+        if (p === 'ความสูงเอียง') s += pylLn(A, M, PYL.l, 4.6) + pylT(s9mean([A, M]), 'l', PYL.l, 'start', 'r4d-tx', 12, 0);
+        if (p === 'ฐาน') { const ring = pylRing(40, 3, 0).map(pr); s += `<path d="M${ring.map(pylF).join(' L')} Z" fill="none" stroke="${PYL.r}" stroke-width="4"/>`; } return s; }
+      const m = pylPyr(0, 0, 0, st.n > 4 ? 3 : 4.2, 4.6, { n: st.n }), P = m.V.map(pr), n = st.n;
+      if (p === 'สัน') { for (let i = 0; i < n; i++) { s += pylLn(P[i], P[(i + 1) % n], PYL.r, 4.6) + pylLn(P[i], P[n], PYL.r, 4.6); } }
+      if (p === 'จุดยอด') P.forEach((q, i) => { s += `<circle cx="${q[0]}" cy="${q[1]}" r="${i === n ? 9 : 7}" fill="#7C3AED" stroke="#fff" stroke-width="2.5"/>`; });
+      return s; },
+    card: st => sph ? `<div class="pyl-eq">ทรงกลม: จุดศูนย์กลาง 1 จุด</div><div class="pyl-eq">รัศมี r ยาวเท่ากันทุกทิศ</div><div class="pyl-eq">d = 2r</div><div class="pyl-eq sm">ไม่มีฐาน ไม่มีสัน ไม่มีจุดยอด</div>`
+      : cone ? `<div class="pyl-eq">ฐานวงกลม 1 ฐาน · จุดยอด 1 จุด</div><div class="pyl-eq">ผิวข้างเป็นผิวโค้ง</div><div class="pyl-eq">h ตั้งฉากกับฐาน · l อยู่บนผิวข้าง</div><div class="pyl-eq sm">l ยาวกว่า h เสมอ</div>`
+      : `<div class="pyl-eq"><b>พีระมิดฐาน${PYC_TH[st.n]}</b></div><div class="pyl-eq">หน้า ${st.n} + 1 = <b>${st.n + 1}</b></div><div class="pyl-eq">สัน 2 × ${st.n} = <b>${2 * st.n}</b></div><div class="pyl-eq">จุดยอด ${st.n} + 1 = <b>${st.n + 1}</b></div>`,
+    info: st => PARTS[st.sel] ? `<b>${PARTS[st.sel][0]}</b> — ${PARTS[st.sel][1]}` : 'แตะชื่อส่วนประกอบด้านขวา',
+    missions: [['แตะดูส่วนประกอบให้ครบ', st => st.seen.length >= PARTS.length], sph || cone ? ['ลากหมุนดูรอบด้าน', st => st.turn > 1.2] : ['เปลี่ยนรูปฐานอีก 2 แบบ', st => st.ns.length >= 3]],
+    ctl: api => { const B = PARTS.map(([t], i) => { const b = pylBtn(t, () => { const st = api.st; sfx.pop(i + 2); api.set({ sel: i, seen: st.seen.includes(i) ? st.seen : [...st.seen, i] }); }, 'pyl-pc pycd-chip'); b.sync = st => b.classList.toggle('on', st.seen.includes(i)); return b; });
+      const c = [h('div', { class: 'pyl-bts' }, ...B)]; if (!sph && !cone) c.unshift(pylStep('รูปฐาน', [3, 4, 5, 6], 'n', api, n => PYC_TH[n], n => ({ ns: api.st.ns.includes(n) ? api.st.ns : [...api.st.ns, n] }))); return c; } });
+}
+
+/* =========================================================
+   ⑧ ปอกเปลือกส้ม 3 มิติ: เปลือก 4 กลีบ วางลงวงกลมรัศมี r เท่าส้มได้ 4 วงพอดี → 4πr²
+   ========================================================= */
+function pylPeel() {
+  const R = 2.6, CX = [[5.6, -2.9], [11.6, -2.9], [5.6, 3.1], [11.6, 3.1]];
+  const lune = (k, R2) => { const n = 8, J = 12, V = [], F = [], a0 = k * Math.PI / 2;
+    for (let j = 0; j <= J; j++) { const p = -Math.PI / 2 + Math.PI * j / J; for (let i = 0; i <= n; i++) { const a = a0 + Math.PI / 2 * i / n; V.push([R2 * Math.cos(p) * Math.cos(a), R + R2 * Math.sin(p), R2 * Math.cos(p) * Math.sin(a)]); } }
+    for (let j = 0; j < J; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i; F.push({ v: [a, a + 1, a + n + 2, a + n + 1], col: PYL.sph, hard: false }); }
+    return pylMesh(V, F, [Math.cos(a0 + Math.PI / 4) * R * .2, R, Math.sin(a0 + Math.PI / 4) * R * .2], { line: '#B0632F', lw: 1.6 }); };
+  return pylLab({
+    cap: 'กด <b>ปอกเปลือก</b> ทีละกลีบ แล้ววางเปลือกลงในวงกลมที่มีรัศมี r เท่ากับส้ม — วางได้กี่วง? · ลากภาพเพื่อหมุนดู',
+    yaw: .25, pitch: .62, st: { r: 7, f: 0, pend: 0 },
+    view: () => ({ k: 27, cen: [5.6, 1.2, 0], W: 600, H: 340, dy: 4 }),
+    meshes: st => { const out = [pylSphPart(0, R, 0, R * .96, -Math.PI / 2, Math.PI / 2, { col: '#FFF1DC', J: 12, n: 28, line: '#D9A066', lw: 1.4 })];
+      for (let k = st.f; k < 4; k++) out.push(lune(k, R));
+      CX.forEach(([x, z], i) => { out.push(pylCyl(x, 0, z, R, .12, { col: i < st.f ? PYL.sph : '#FFFFFF', top: i < st.f ? PYL.sph : '#FFFFFF', line: i < st.f ? '#B0632F' : '#9C97B6', lw: 1.6 })); });
+      return out; },
+    under: (st, V, pr) => pylFloor(V, -4, 15.5, -6.5, 6.5) + pylShadow(V, [0, 0, 0], R * .9, R * .9),
+    over: (st, V, pr) => { let s = ''; CX.forEach(([x, z], i) => { if (i >= st.f) s += pylT(pr([x, .12, z]), 'πr²', PYL.fade, 'middle', 'r4d-sm', 0, 6); else { const O = pr([x, .12, z]), E = pr([x + R, .12, z]); s += pylLn(O, E, PYL.r, 2.4) + pylT(s9mean([O, E]), 'r', PYL.r, 'middle', 'r4d-sm', 0, -6); } });
+      const O = pr([0, R, 0]), E = pr([R, R, 0]); if (st.f >= 2) s += pylLn(O, E, PYL.r, 2.6) + pylT(s9mean([O, E]), 'r', PYL.r, 'middle', 'r4d-sm', 0, -8); return s; },
+    card: st => { const r = st.r, c = pylPI * r * r; return `<div class="pyl-eq">วงกลมรัศมี ${pylN(r)}: πr² = 22/7 × ${pylN(r)}² = <b>${pylN(c)}</b></div><div class="pyl-eq">วางเปลือกแล้ว <b>${st.f}</b> วง = ${pylN(c * st.f)}</div>`
+      + `<div class="pyl-bars" style="--n:4">${[0, 1, 2, 3].map(i => `<i class="${i < st.f ? 'on' : ''}" style="${i < st.f ? 'background:#FFB38A;border-color:#B0632F' : ''}"></i>`).join('')}</div>`
+      + (st.f >= 4 ? `<div class="pyl-eq">ผิวทรงกลม = 4πr² = 4 × ${pylN(c)} = <b style="color:${PYL.g}">${pylN(4 * c)}</b></div>` : ''); },
+    info: st => st.f >= 4 ? 'เปลือกส้มวางลงวงกลมรัศมี r ได้ <b>4 วงพอดี</b> → พื้นที่ผิวทรงกลม = <b>4πr²</b>' : st.f ? `วางแล้ว ${st.f} วง — ปอกต่อ` : 'ทาย: เปลือกส้ม 1 ลูก วางลงวงกลมรัศมีเท่ากันได้กี่วง?',
+    missions: [['วางเปลือกลงวงกลมวงแรก', st => st.f >= 1], ['ปอกจนเปลือกหมด', st => st.f >= 4]],
+    ctl: api => [pylStep('รัศมีส้ม r', [3.5, 7, 10.5], 'r', api, v => pylN(v)), h('div', { class: 'pyl-bts' }, pylBtn('ปอกเปลือก', () => { const st = api.st; if (st.busy || st.f >= 4) { sfx.no(); return; } sfx.pop(st.f + 3); api.set({ f: st.f + 1 }); }, 'primary pyl-go'), pylBtn('ส้มลูกใหม่', () => { sfx.tap(); api.set({ f: 0 }); }, 'pyl-rs'))] });
+}
+
+/* =========================================================
+   ⑨ หาขนาดจากปริมาตร (โจทย์ย้อนกลับ): ปรับขนาดให้ได้ปริมาตรตามเป้า 2 แบบ · ทรงกลม: r 2 เท่า → V 8 เท่า
+   ========================================================= */
+function pylTarget(kind = 'pyr') {
+  const sph = kind === 'sph', cone = kind === 'cone';
+  const C = sph ? { A: [3.5, 7, 10.5, 14, 21], H: [1], goal: 38808, a0: 7 } : cone ? { A: [3.5, 7, 10.5, 14], H: [1.5, 3, 6, 9, 12, 18, 24], goal: 308, a0: 3.5 } : { A: [2, 3, 4, 6, 8, 12], H: [2, 3, 4, 6, 8, 9, 12, 16, 18, 24], goal: 96, a0: 3 };
+  const vol = st => sph ? 4 / 3 * pylPI * st.a ** 3 : cone ? pylPI * st.a * st.a * st.h / 3 : st.a * st.a * st.h / 3;
+  return pylLab({
+    cap: sph ? 'ปรับรัศมี r ดูปริมาตรทรงกลมเปลี่ยน — หาว่า r เท่าใดได้ปริมาตร 38,808 ลบ.ซม. และ r 2 เท่า ปริมาตรกี่เท่า' : `ปรับขนาด${cone ? 'กรวย' : 'พีระมิดฐานจัตุรัส'}ให้มี<b>ปริมาตร ${pycN(C.goal)} ลบ.ซม.</b> ให้ได้ 2 แบบ`,
+    yaw: .5, pitch: .4, st: { a: C.a0, h: sph ? 1 : C.H[2], hits: [], rs: [C.a0] },
+    view: st => { const m = sph ? 2.2 * st.a : Math.max((cone ? 2 : 1.2) * st.a, st.h); return { k: Math.min(40, 230 / m), cen: [0, sph ? st.a : st.h * .45, 0], W: 560, H: 330, dy: 8 }; },
+    meshes: st => [sph ? pylSphPart(0, st.a, 0, st.a, -Math.PI / 2, Math.PI / 2, { col: PYL.sph, J: 14, n: 32, line: '#B0632F' }) : cone ? pylCone(0, 0, 0, st.a, st.h, { col: PYL.cone, base: '#F7A1BE', dash: true }) : pylPyr(0, 0, 0, st.a, st.h, { col: PYL.pyr, base: '#F7A1BE', dash: true })],
+    under: (st, V, pr) => pylShadow(V, [0, 0, 0], (sph ? 1 : cone ? 1.05 : .75) * st.a, (sph ? 1 : cone ? 1.05 : .75) * st.a),
+    over: (st, V, pr) => { if (sph) { const O = pr([0, st.a, 0]), E = pr([st.a, st.a, 0]); return pylLn(O, E, PYL.r, 3) + pylT(s9mean([O, E]), `r = ${pylN(st.a)}`, PYL.r, 'middle', 'r4d-sm', 0, -10); }
+      const A = pr([0, st.h, 0]), O = pr([0, 0, 0]); return pylLn(A, O, PYL.h, 3, '7 5') + pylT(s9mean([A, O]), `h = ${pylN(st.h)}`, PYL.h, 'end', 'r4d-sm', -10, 4) + pylT(pr([0, 0, (cone ? 1 : .5) * st.a]), cone ? `r = ${pylN(st.a)}` : `a = ${st.a}`, PYL.r, 'middle', 'r4d-sm', 0, 24); },
+    card: st => { const v = vol(st), ok = Math.abs(v - C.goal) < 1e-6; return (sph ? `<div class="pyl-eq">V = ⁴⁄₃ × 22/7 × ${pylN(st.a)}³</div>` : cone ? `<div class="pyl-eq">V = ⅓ × 22/7 × ${pylN(st.a)}² × ${pylN(st.h)}</div>` : `<div class="pyl-eq">V = ⅓ × ${st.a} × ${st.a} × ${st.h}</div>`)
+      + `<div class="pyl-eq">= <b style="color:${ok ? PYL.g : PYL.ink}">${pylN(v)}</b> ลบ.ซม. ${ok ? '✓' : ''}</div><div class="pyl-eq sm">เป้าหมาย ${pycN(C.goal)} ลบ.ซม.</div>`
+      + (sph ? `<div class="pyl-eq sm">${st.rs.length > 1 ? st.rs.slice(-2).map(r => `r ${pylN(r)} → ${pylN(4 / 3 * pylPI * r ** 3)}`).join('<br>') : ''}</div>` : `<div class="pyl-eq sm">พบแล้ว: ${st.hits.map(k => k.replace(',', ' / ')).join(' · ') || '—'}</div>`); },
+    info: st => { if (sph) { const d = st.rs.length > 1 ? st.rs[st.rs.length - 1] / st.rs[st.rs.length - 2] : 0; return d === 2 ? 'รัศมี 2 เท่า ปริมาตร <b>2 × 2 × 2 = 8 เท่า</b> (เพราะ r³)' : d === .5 ? 'รัศมีครึ่งหนึ่ง ปริมาตรเหลือ <b>⅛</b>' : 'ลองเพิ่มรัศมีเป็น 2 เท่า (เช่น 7 → 14) ดูปริมาตร'; }
+      return st.hits.length >= 2 ? `ฐานใหญ่ขึ้น ความสูงต้องลดลง จึงได้ปริมาตรเท่าเดิม → <b>h = 3V ÷ ${cone ? 'πr²' : 'พื้นที่ฐาน'}</b>` : st.hits.length ? 'ได้ 1 แบบแล้ว ลองหาอีกแบบ' : `ใช้ h = 3V ÷ ${cone ? 'πr²' : 'พื้นที่ฐาน'} ช่วยคิด`; },
+    missions: sph ? [['หา r ที่ได้ V = 38,808', st => st.hits.length >= 1], ['เปลี่ยน r เป็น 2 เท่า ดูว่า V กี่เท่า', st => st.rs.some((r, i) => i && r === 2 * st.rs[i - 1])]] : [['ได้ปริมาตรตามเป้า 1 แบบ', st => st.hits.length >= 1], ['หาอีกแบบที่ต่างกัน', st => st.hits.length >= 2]],
+    ctl: api => { const mark = () => { const st = api.st, v = vol(st), k = sph ? `${st.a}` : `${pylN(st.a)},${pylN(st.h)}`, ex = {}; if (Math.abs(v - C.goal) < 1e-6 && !st.hits.includes(k)) ex.hits = [...st.hits, k]; if (sph && st.rs[st.rs.length - 1] !== st.a) ex.rs = [...st.rs, st.a]; return ex; };
+      const wrap = el => { [el.children[1], el.children[3]].forEach(b => { const f = b.onclick; b.onclick = e => { f(e); api.set(mark()); }; }); return el; };
+      return sph ? [wrap(pylStep('รัศมี r', C.A, 'a', api, v => pylN(v)))] : [wrap(pylStep(cone ? 'รัศมีฐาน r' : 'ด้านฐาน a', C.A, 'a', api, v => pylN(v))), wrap(pylStep('ความสูง h', C.H, 'h', api, v => pylN(v)))]; } });
+}
+
+/* =========================================================
    ม.3 บทที่ 9 พีระมิด กรวย และทรงกลม — หน้าสอน (v367 · ผู้ใช้ขอ) · prefix pycd · วางท้าย order.txt (หลัง m3id.js)
    ประเด็นละหน้า: ① ดูภาพ (กระดานครู ทีละจังหวะ) → ลงมือเอง → ② ทำให้ดู (ดินสอทีละขั้น) → ③ ลองทำ (ข้อจากเกมของด่านนั้น)
-   ลงมือเอง (ผู้ใช้ขอ “เห็นภาพก่อนเรียนสูตร”): หมุนดูพีระมิด/กรวย/ทรงกลม (s9viewer) · ลากความสูง/ครึ่งฐาน ดูความสูงเอียงเปลี่ยนตาม (pycdSlant)
-   คลี่พีระมิดเป็นรูปคลี่ (pycdUnfold) · คลี่ผิวข้างกรวยเป็นรูปเสี้ยววงกลม (pycdUnroll) · เทน้ำ ⅓ / ⅔ (pycdPour) · ปอกเปลือกส้มวางลงวงกลม 4 วง (pycdPeel)
+   ลงมือเอง: ห้องทดลอง 3 มิติใน m3pcl.js (v368) — หมุนดูส่วนประกอบ · สามเหลี่ยมมุมฉากในพีระมิด/กรวย · คลี่รูปคลี่ · คลี่ผิวข้างกรวย
+   เทน้ำ (ฐานเท่ากัน สูงเท่ากัน → ⅓) · ลูกบาศก์แบ่งเป็นพีระมิด 3 ชิ้น · ปอกเปลือกส้ม (4πr²) · ครึ่งทรงกลม + กรวย = ทรงกระบอก · หาขนาดจากปริมาตร
    ใช้ h6dB r4dShow q5dChip g5dTry tgScene pgdTry pgdShow pgdHandle pgdGrab cydAt rjdPick จากบทก่อน ๆ
    ========================================================= */
 const pycdT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => h6dT(x, y, t, col, cls, anc);
@@ -60688,101 +61190,6 @@ const pycdAt = (x, y, svg, k = 1) => cydAt(x, y, svg, k);
 const pycdPyr = (x, y, k, o = {}) => pycdAt(x, y, pycPyr({ n: 4, W: 300, H: 230, ...o }), k);
 const pycdCone = (x, y, k, o = {}) => pycdAt(x, y, pycCone(3, 4, { W: 300, H: 230, ...o }), k);
 const pycdSph = (x, y, k, o = {}) => pycdAt(x, y, pycSph({ W: 280, H: 230, ...o }), k);
-
-/* ---------- ลงมือเอง: ลากความสูงและครึ่งฐาน ดูความสูงเอียง (พีระมิด) หรือ รัศมี ความสูง ความสูงเอียง (กรวย) ---------- */
-function pycdSlant(mode = 'pyr') {
-  const U = 26, ox = 120, oy = 262, W = 480, H = 300, cone = mode === 'cone', nm = cone ? ['r', 'h', 'l'] : ['a/2', 'h', 'l'];
-  const hs = st => ({ A: [ox, oy - st.v * U], M: [ox + st.s * U, oy] });
-  return tgScene({ W, H, st: { v: 3, s: 2, seen: [] }, cap: cone ? 'ลาก<b>จุดยอด</b> (ส้ม) ขึ้นลง และลาก<b>ขอบฐาน</b> (ฟ้า) ซ้ายขวา ดู r, h, l ของกรวยเปลี่ยนพร้อมกัน' : 'ลาก<b>จุดยอด</b> (ส้ม) ขึ้นลง และลาก<b>จุดกึ่งกลางสันฐาน</b> (ฟ้า) ซ้ายขวา ดูความสูงเอียงเปลี่ยนตาม',
-    svg: st => { const P = hs(st), l = Math.hypot(st.v, st.s); let g = pgdGridBg(20, 30, 460, oy, U);
-      g += cone ? `<path d="M${ox - st.s * U} ${oy} L${P.A[0]} ${P.A[1]} L${P.M[0]} ${oy}" fill="#DCEBFA" stroke="#2B2550" stroke-width="2.4"/><ellipse cx="${ox}" cy="${oy}" rx="${st.s * U}" ry="${st.s * U * .25}" fill="#FBC7D8" fill-opacity=".6" stroke="#2B2550" stroke-width="2"/>`
-        : `<path d="M${ox - st.s * U} ${oy} L${P.A[0]} ${P.A[1]} L${P.M[0]} ${oy} Z" fill="#FFE3C2" stroke="#2B2550" stroke-width="2.4"/>`;
-      g += `<path d="M${ox} ${oy} V${P.A[1]}" stroke="${PYC.h}" stroke-width="3.4" stroke-dasharray="7 5"/><path d="M${ox} ${oy} H${P.M[0]}" stroke="${PYC.r}" stroke-width="3.4"/><path d="M${P.A[0]} ${P.A[1]} L${P.M[0]} ${P.M[1]}" stroke="${PYC.l}" stroke-width="4"/><path d="M${ox + 12} ${oy} V${oy - 12} H${ox}" fill="none" stroke="#2B2550" stroke-width="1.8"/>`;
-      g += pycdT(ox - 10, (oy + P.A[1]) / 2 + 6, `h = ${st.v}`, PYC.h, 'r4d-tx', 'end') + pycdT((ox + P.M[0]) / 2, oy + 26, `${nm[0]} = ${st.s}`, PYC.r) + pycdT((P.A[0] + P.M[0]) / 2 + 14, (P.A[1] + oy) / 2 - 6, `l ≈ ${Math.round(l * 100) / 100}`, PYC.l, 'r4d-tx', 'start');
-      g += pycdT(360, 60, `l² = ${nm[1]}² + ${nm[0]}²`, H6C.ink) + pycdT(360, 92, `= ${st.v * st.v} + ${st.s * st.s} = ${st.v * st.v + st.s * st.s}`, H6C.ink) + (Number.isInteger(l) ? pycdT(360, 124, `l = ${l} ✓`, H6C.g) : '');
-      return g + pgdHandle(P.A[0], P.A[1]) + pgdHandle(P.M[0], P.M[1], H6C.b); },
-    drag: (p, st) => { const g = pgdGrab(st, p, hs(st)), n = { ...st, ...g };
-      if (g.h === 'A') n.v = Math.max(1, Math.min(9, Math.round((oy - p[1]) / U)));
-      if (g.h === 'M') n.s = Math.max(1, Math.min(12, Math.round((p[0] - ox) / U)));
-      const l = Math.hypot(n.v, n.s); if (Number.isInteger(l) && !st.seen.includes(n.v + ',' + n.s)) n.seen = [...st.seen, n.v + ',' + n.s]; return n; },
-    info: st => { const l = Math.hypot(st.v, st.s); return `${cone ? 'r' : 'a/2'} = ${st.s}&emsp;h = ${st.v}&emsp;<span style="white-space:nowrap">l = √${st.v * st.v + st.s * st.s} ≈ <b>${Math.round(l * 100) / 100}</b></span>&emsp;— l ยาวกว่า h เสมอ`; },
-    missions: [['ทำให้ l = 5 พอดี', st => Math.hypot(st.v, st.s) === 5], [cone ? 'ทำกรวยที่ r = 6, h = 8 แล้วดูค่า l' : 'ทำพีระมิดที่ a/2 = 6, h = 8 แล้วดูค่า l', st => st.v === 8 && st.s === 6], ['หาชุดที่ l เป็นจำนวนเต็มอีกชุด (ไม่ใช่ 2 ชุดแรก)', st => st.seen.some(k => !['3,4', '4,3', '8,6'].includes(k))]] }); }
-
-/* ---------- ลงมือเอง: คลี่พีระมิดฐานจัตุรัส (มองจากด้านบน) เป็นรูปคลี่ แล้วพับกลับ ---------- */
-function pycdUnfold() {
-  const W = 480, H = 300, cx = 200, cy = 150, A = 70, L = 92, hx = 410;
-  return tgScene({ W, H, st: { t: 0, flat: false, back: false }, cap: 'ลาก<b>จุดสีส้ม</b> ลงล่าง เพื่อคลี่หน้าข้างของพีระมิดออก (มองจากด้านบน) · ลากขึ้นเพื่อพับกลับ',
-    svg: st => { const t = st.t, x0 = cx - A / 2, y0 = cy - A / 2; let g = `<rect x="${x0}" y="${y0}" width="${A}" height="${A}" fill="#FBC7D8" stroke="#2B2550" stroke-width="2.2"/>`;
-      const out = (P, Q, dir) => { const m = [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], ap = [cx + (m[0] + dir[0] * L - cx) * t, cy + (m[1] + dir[1] * L - cy) * t]; return `<path d="M${a4n(P[0])} ${a4n(P[1])} L${a4n(Q[0])} ${a4n(Q[1])} L${a4n(ap[0])} ${a4n(ap[1])} Z" fill="#BDEBD2" fill-opacity="${a4n(.55 + .4 * t)}" stroke="#2B2550" stroke-width="2"/>`; };
-      g += out([x0, y0], [x0 + A, y0], [0, -1]) + out([x0 + A, y0], [x0 + A, y0 + A], [1, 0]) + out([x0 + A, y0 + A], [x0, y0 + A], [0, 1]) + out([x0, y0 + A], [x0, y0], [-1, 0]);
-      if (t > .98) g += pycdT(cx, cy + 6, 'ฐาน a²', '#C2185B', 'r4d-sm') + pycdT(cx, y0 - L / 2 + 4, '½al', H6C.g, 'r4d-sm') + `<path d="M${cx} ${y0} V${y0 - L}" stroke="${PYC.l}" stroke-width="2.4" stroke-dasharray="5 4"/>` + pycdT(cx + 8, y0 - L * .7, 'l', PYC.l, 'r4d-sm', 'start');
-      else if (t < .02) g += pycdT(cx, cy - A / 2 - 14, 'พีระมิด (มองจากด้านบน)', H6C.ink, 'r4d-sm');
-      g += `<path d="M${hx} 50 V250" stroke="#D9D3E6" stroke-width="6" stroke-linecap="round"/>` + pycdT(hx, 36, 'พับ', H6C.fade, 'r4d-sm') + pycdT(hx, 276, 'คลี่', H6C.fade, 'r4d-sm');
-      return g + pgdHandle(hx, 50 + 200 * t); },
-    drag: (p, st) => { const t = Math.max(0, Math.min(1, (p[1] - 50) / 200)), v = t > .96 ? 1 : t < .04 ? 0 : Math.round(t * 100) / 100; return { t: v, flat: st.flat || v === 1, back: st.back || (st.flat && v === 0) }; },
-    info: st => st.t === 1 ? 'รูปคลี่: ฐานจัตุรัส 1 รูป + หน้าข้างสามเหลี่ยม 4 รูป (สูง = ความสูงเอียง l) → พื้นที่ผิวทั้งหมด = a² + 4 × ½al = a² + 2al' : st.t === 0 ? 'หน้าข้างทั้ง 4 หน้าพับขึ้นไปพบกันที่จุดยอด' : 'กำลังคลี่… หน้าข้างแต่ละหน้าพับรอบสันฐาน',
-    missions: [['คลี่ออกจนแบนเป็นรูปคลี่', st => st.flat], ['พับกลับเป็นพีระมิด', st => st.back]] }); }
-
-/* ---------- ลงมือเอง: คลี่ผิวข้างของกรวยออกเป็นรูปเสี้ยววงกลม เปลี่ยนรัศมีได้ ---------- */
-function pycdUnroll() {
-  const W = 500, H = 300, l = 5, U = 34, cx = 300, cy = 60;
-  const hs = st => ({ e: [440, 60 + 200 * st.u], r: [70 + st.r * 18, 270] });
-  return tgScene({ W, H, st: { r: 3, u: 0, seen: [] }, cap: `ลาก<b>จุดสีส้ม</b> ลงล่างเพื่อคลี่ผิวข้างของกรวยออก · ลาก<b>จุดสีฟ้า</b> เปลี่ยนรัศมีฐาน (ความสูงเอียง l = ${l} เสมอ)`,
-    svg: st => { const r = st.r, th = 2 * Math.PI * r / l * st.u, L = l * U, a0 = Math.PI / 2 - th / 2, a1 = Math.PI / 2 + th / 2, P = a => [cx + L * Math.cos(a), cy + L * Math.sin(a)];
-      const R = r * 18, ry = R * .3, bx = 70, by = 230, ay = by - Math.sqrt(l * l - r * r) * 18; let g = '';
-      g += `<path d="M${bx - R} ${by} L${bx} ${ay} L${bx + R} ${by} A${R} ${ry} 0 0 1 ${bx - R} ${by} Z" fill="#9FD0F0" fill-opacity="${a4n(1 - st.u * .8)}" stroke="#2B2550" stroke-width="2.2"/><ellipse cx="${bx}" cy="${by}" rx="${R}" ry="${ry}" fill="#FBC7D8" stroke="#2B2550" stroke-width="2"/>` + pycdT(bx, by + ry + 22, `r = ${r}`, PYC.r, 'r4d-sm');
-      if (st.u > .01) { const p0 = P(a0), p1 = P(a1); g += `<path d="M${cx} ${cy} L${a4n(p0[0])} ${a4n(p0[1])} A${L} ${L} 0 ${th > Math.PI ? 1 : 0} 1 ${a4n(p1[0])} ${a4n(p1[1])} Z" fill="#9FD0F0" stroke="#2B2550" stroke-width="2.2"/>` + `<path d="M${cx} ${cy} L${a4n(p0[0])} ${a4n(p0[1])}" stroke="${PYC.l}" stroke-width="3"/>` + pycdT((cx + p0[0]) / 2 + 16, (cy + p0[1]) / 2, `l = ${l}`, PYC.l, 'r4d-sm', 'start'); }
-      if (st.u === 1) g += pycdT(cx, cy + L + 30, `ส่วนโค้ง = 2πr = ${2 * r}π`, PYC.r, 'r4d-sm');
-      g += `<path d="M440 60 V260" stroke="#D9D3E6" stroke-width="6" stroke-linecap="round"/><path d="M70 270 H${70 + 4 * 18}" stroke="#D9D3E6" stroke-width="6" stroke-linecap="round"/>`;
-      const Q = hs(st); return g + pgdHandle(Q.e[0], Q.e[1]) + pgdHandle(Q.r[0], Q.r[1], H6C.b); },
-    drag: (p, st) => { const g = pgdGrab(st, p, hs(st)), n = { ...st, ...g };
-      if (g.h === 'r') { const r = Math.max(1, Math.min(4, Math.round((p[0] - 70) / 18))); if (r !== st.r) { n.r = r; n.u = 0; } }
-      if (g.h === 'e') { const v = Math.max(0, Math.min(1, (p[1] - 60) / 200)); n.u = v > .96 ? 1 : Math.round(v * 100) / 100; if (n.u === 1 && !st.seen.includes(st.r)) n.seen = [...st.seen, st.r]; }
-      return n; },
-    info: st => st.u < 1 ? `คลี่ออกมาแล้ว ${Math.round(st.u * 100)}% — คลี่ต่อจนสุด` : `ได้รูปเสี้ยววงกลมรัศมี l = ${l} ส่วนโค้งยาว 2πr = ${2 * st.r}π · พื้นที่ = (ส่วนโค้ง ÷ เส้นรอบวงใหญ่) × πl² = (${2 * st.r}π ÷ ${2 * l}π) × ${l * l}π = <b>${st.r * l}π = πrl</b>`,
-    missions: [['คลี่ผิวข้างออกจนสุด', st => st.seen.length >= 1], ['เปลี่ยนรัศมีแล้วคลี่จนสุดอีกครั้ง', st => st.seen.length >= 2]] }); }
-
-/* ---------- ลงมือเอง: เทน้ำ — พีระมิด → ปริซึม (⅓) · กรวย → ทรงกระบอก (⅓) · ทรงกลม → ทรงกระบอก (⅔) ---------- */
-function pycdPour(mode = 'pyr') {
-  const W = 500, H = 300, tx = 300, ty = 70, tw = 150, th = 190, cupHome = { a: [90, 110], b: [90, 230] }, sph = mode === 'sph';
-  const cups = sph ? [['a', 'ทรงกลม', 2 / 3], ['b', 'กรวย', 1 / 3]] : [['a', mode === 'pyr' ? 'พีระมิด' : 'กรวย', 1 / 3]];
-  const drawCup = (k, x, y) => { if (k === 'a' && sph) return `<circle cx="${x}" cy="${y}" r="36" fill="#FFB38A" stroke="#2B2550" stroke-width="2.2"/><ellipse cx="${x}" cy="${y}" rx="36" ry="10" fill="none" stroke="#2B2550" stroke-width="1.2" opacity=".5"/>`;
-    if (mode === 'pyr' && k === 'a') return `<path d="M${x - 38} ${y + 34} L${x} ${y - 40} L${x + 38} ${y + 34} Z" fill="#FFD6A5" stroke="#2B2550" stroke-width="2.2"/><path d="M${x} ${y - 40} L${x + 18} ${y + 22} L${x + 38} ${y + 34}" fill="none" stroke="#2B2550" stroke-width="1.6"/>`;
-    return `<path d="M${x - 36} ${y + 30} L${x} ${y - 42} L${x + 36} ${y + 30} A36 9 0 0 1 ${x - 36} ${y + 30} Z" fill="#9FD0F0" stroke="#2B2550" stroke-width="2.2"/>`; };
-  return tgScene({ W, H, st: { lv: 0, n: 0, used: [], g: -1, t: 0, at: null, k: null }, cap: sph ? 'ลาก<b>ทรงกลม</b> หรือ<b>กรวย</b> (รัศมีเท่ากัน สูง 2r) ไปเทลงทรงกระบอกที่ครอบทรงกลมได้พอดี' : `ลาก${mode === 'pyr' ? 'พีระมิด' : 'กรวย'}ที่เต็มน้ำ ไปเทลง${mode === 'pyr' ? 'ปริซึม' : 'ทรงกระบอก'}ที่มีฐานเท่ากันและสูงเท่ากัน`,
-    svg: st => { let g = '';
-      g += mode === 'pyr' ? `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" fill="#F3F7FE" stroke="#2B2550" stroke-width="2.4"/><rect x="${tx}" y="${a4n(ty + th * (1 - Math.min(1, st.lv)))}" width="${tw}" height="${a4n(th * Math.min(1, st.lv))}" fill="#7FC4F0" opacity=".8"/>`
-        : `<path d="M${tx} ${ty} V${ty + th} A${tw / 2} 16 0 0 0 ${tx + tw} ${ty + th} V${ty}" fill="#F3F7FE" stroke="#2B2550" stroke-width="2.4"/><rect x="${tx}" y="${a4n(ty + th * (1 - Math.min(1, st.lv)))}" width="${tw}" height="${a4n(th * Math.min(1, st.lv))}" fill="#7FC4F0" opacity=".8"/><ellipse cx="${tx + tw / 2}" cy="${ty}" rx="${tw / 2}" ry="16" fill="none" stroke="#2B2550" stroke-width="2.4"/>`;
-      [1, 2].forEach(j => { const y = ty + th * (1 - j / 3); g += `<path d="M${tx - 8} ${a4n(y)} h${tw + 16}" stroke="#9C97B6" stroke-width="1.6" stroke-dasharray="5 4"/>` + pycdT(tx + tw + 14, y + 5, `${j}/3`, H6C.fade, 'r4d-sm', 'start'); });
-      g += pycdT(tx + tw / 2, ty + th + 40, `น้ำ ${st.lv >= .999 ? 'เต็ม' : Math.round(st.lv * 3) + '/3'}`, H6C.b);
-      cups.forEach(([k, nm]) => { const p = st.k === k && st.at ? st.at : cupHome[k]; g += drawCup(k, p[0], p[1]) + pycdT(p[0], p[1] + 62, nm, H6C.ink, 'r4d-sm'); });
-      return g; },
-    drag: (p, st) => { const now = performance.now(), fresh = now - st.t > 350; const n = { ...st, t: now };
-      if (fresh) { let best = null, bd = 1e9; cups.forEach(([k]) => { const c = cupHome[k], d = Math.hypot(p[0] - c[0], p[1] - c[1]); if (d < bd) { bd = d; best = k; } }); n.k = bd < 90 ? best : null; n.g = st.g + 1; n.done = false; }
-      if (!n.k) return n; n.at = p;
-      if (!n.done && p[0] > tx - 20 && p[0] < tx + tw + 20 && p[1] < ty + th) { const f = cups.find(c => c[0] === n.k)[2]; if (st.lv + f <= 1.001) { n.lv = Math.min(1, st.lv + f); n.n = st.n + 1; n.used = [...st.used, n.k]; n.done = true; sfx.pop(n.n + 2); n.at = null; n.k = null; } }
-      return n; },
-    info: st => sph ? (st.lv >= .999 ? 'ทรงกลม (⅔) + กรวย (⅓) = ทรงกระบอก 1 อันพอดี → กรวย : ทรงกลม : ทรงกระบอก = <b>1 : 2 : 3</b> · ทรงกลม = ⅔ × πr²(2r) = <b>⁴⁄₃πr³</b>' : st.used.includes('a') ? 'ทรงกลมเทได้ ⅔ ของทรงกระบอก — ยังขาดอีก ⅓ ลองใช้กรวย' : 'เริ่มจากเททรงกลมก่อน')
-      : st.lv >= .999 ? `เท ${st.n} ครั้งเต็มพอดี → ${mode === 'pyr' ? 'ปริมาตรพีระมิด = ⅓ × พื้นที่ฐาน × สูง' : 'ปริมาตรกรวย = ⅓πr²h'}` : `เทแล้ว ${st.n} ครั้ง — น้ำสูง ${st.n}/3 ของ${mode === 'pyr' ? 'ปริซึม' : 'ทรงกระบอก'}`,
-    missions: sph ? [['เททรงกลมลงทรงกระบอก', st => st.used.includes('a')], ['เทกรวยเพิ่มจนเต็มพอดี', st => st.lv >= .999 && st.used.includes('b')]] : [['เทครั้งแรก', st => st.n >= 1], ['เทจนเต็มพอดี', st => st.lv >= .999]] }); }
-
-/* ---------- ลงมือเอง: ปอกเปลือกส้ม วางลงวงกลมรัศมีเท่าส้มให้ครบ 4 วง ---------- */
-function pycdPeel() {
-  const W = 500, H = 300, C = [[250, 90], [370, 90], [250, 215], [370, 215]], R = 50;
-  return tgScene({ W, H, st: { f: [] }, cap: 'ปอกเปลือกส้ม (รัศมี r) แล้ว<b>แตะวงกลม</b>ที่มีรัศมี r เท่ากัน เพื่อวางเปลือกส้มลงไปจนเต็ม',
-    svg: st => { let g = `<circle cx="100" cy="150" r="${R + 6}" fill="#FFB38A" fill-opacity="${a4n(1 - st.f.length / 4)}" stroke="#2B2550" stroke-width="2.4" stroke-dasharray="${st.f.length ? '6 5' : 'none'}"/>` + pycdT(100, 150 + R + 32, st.f.length < 4 ? `เปลือกเหลือ ${4 - st.f.length} ส่วน` : 'ปอกหมดแล้ว', H6C.o, 'r4d-sm');
-      C.forEach(([x, y], i) => { const on = st.f.includes(i); g += `<circle cx="${x}" cy="${y}" r="${R}" fill="${on ? '#FFB38A' : '#fff'}" stroke="#2B2550" stroke-width="2"${on ? '' : ' stroke-dasharray="6 5"'}/>` + (on ? Array.from({ length: 6 }, (_, j) => `<path d="M${x} ${y} L${a4n(x + R * Math.cos(j * Math.PI / 3))} ${a4n(y + R * Math.sin(j * Math.PI / 3))}" stroke="#E8955F" stroke-width="1.4"/>`).join('') : pycdT(x, y + 6, 'πr²', H6C.fade, 'r4d-sm')); });
-      return g; },
-    drag: (p, st) => { const i = C.findIndex(([x, y]) => Math.hypot(p[0] - x, p[1] - y) < R); if (i < 0 || st.f.includes(i)) return null; sfx.pop(st.f.length + 3); return { f: [...st.f, i] }; },
-    info: st => st.f.length < 4 ? `วางเปลือกส้มแล้ว ${st.f.length} วง` : 'เปลือกส้มวางได้ 4 วงพอดี → พื้นที่ผิวทรงกลม = 4 × πr² = <b>4πr²</b>',
-    missions: [['วางเปลือกลงวงกลมวงแรก', st => st.f.length >= 1], ['วางจนเปลือกหมด', st => st.f.length === 4]] }); }
-
-/* ---------- ลงมือเอง: หมุนดูรูปทรง (s9viewer) แล้วแตะเลือกส่วนประกอบ ---------- */
-const pycdView = (kind, n = 4) => { const m = kind === 'sph' ? [] : kind === 'cone' ? [s9pyr(48, 1.35, 2.4, { base: '#FBC7D8', side: '#9FD0F0' })] : [s9pyr(n, 1.4, 2.2, { base: '#FBC7D8', side: '#FFD6A5' })];
-  return s9viewer(() => m, { W: 360, H: 240, sphere: kind === 'sph' ? { r: 1.5, col: '#FFB38A' } : null, hidden: kind !== 'sph' }); };
-const pycdSpin = (title, kind, chips) => h6dOld(title, el => { const wrap = pgdWrap(), v = pycdView(kind), seen = new Set(), out = fNote2();
-  const row = h('div', { class: 'rowstack' }, ...chips.map(([t, d], i) => h('button', { class: 'btn sm ia pycd-chip', onclick: e => { e.stopPropagation(); seen.add(i); sfx.pop(seen.size + 2); out.innerHTML = `<b>${t}</b> — ${d}`; e.currentTarget.classList.add('on'); if (seen.size === chips.length) { sfx.ok(); teachDone(wrap); } } }, t)));
-  out.innerHTML = 'ลากหมุนรูป แล้วแตะชื่อส่วนประกอบให้ครบ'; wrap.append(h('div', { class: 'cap' }, 'ลากบนรูปเพื่อหมุนดูรอบด้าน'), v, row, out); el.append(wrap); });
 
 /* =========================================================
    หน้าสอนของแต่ละด่าน
@@ -60794,7 +61201,7 @@ const PYCD_TEACH = {
       [pycdT(220, 215, 'ฐาน n เหลี่ยม: หน้า n + 1 · สัน 2n · จุดยอด n + 1', H6C.g), 'เรียกชื่อตามรูปฐาน เช่น พีระมิดฐานสี่เหลี่ยม']], 'ฐานเดียว + หน้าข้างสามเหลี่ยม + จุดยอด', { W: 500, H: 230 }),
     q5dChip('นับหน้า สัน จุดยอด', 'แตะเลือกรูปฐาน ดูชื่อและจำนวนหน้า สัน จุดยอด (ลองให้ครบ 3 แบบ)', [3, 4, 5, 6], n => `ฐาน ${PYC_TH[n]}`, n => n == null ? { s: pycdT(200, 100, 'แตะรูปฐานด้านล่าง', '#8E86B0'), H: 200 } : {
       s: pycdAt(0, 0, pycPyr({ n, W: 240, H: 200, pad: 26 })) + pycdT(310, 50, `หน้า ${n} + 1 = ${n + 1}`, H6C.b) + pycdT(310, 100, `สัน 2 × ${n} = ${2 * n}`, H6C.o) + pycdT(310, 150, `จุดยอด ${n} + 1 = ${n + 1}`, H6C.p), H: 200, note: `พีระมิดฐาน${PYC_TH[n]} มี <b>${n + 1}</b> หน้า <b>${2 * n}</b> สัน <b>${n + 1}</b> จุดยอด` }),
-    pycdSpin('หมุนดูพีระมิด', 'pyr', [['ฐาน', 'หน้าที่อยู่ล่างสุด มีหน้าเดียว (สีชมพู)'], ['หน้าข้าง', 'รูปสามเหลี่ยม 4 หน้า'], ['จุดยอด', 'จุดที่หน้าข้างทุกหน้ามาพบกัน']]),
+    h6dOld('หมุนดูพีระมิด', el => el.append(pylParts('pyr'))),
     pgdShow('หาชนิดพีระมิดจากจำนวนสัน', { W: 360, H: 200, fig: pycdAt(40, 0, pycPyr({ n: 6, W: 280, H: 200 })), q: 'พีระมิดรูปหนึ่งมี 12 สัน มีกี่หน้า',
       steps: [{ w: 'ฐาน n เหลี่ยมมี 2n สัน', n: '' }, { w: '2n = 12 จึงได้ n = 6', n: 'ฐานเป็นรูปหกเหลี่ยม' }, { w: 'หน้า = 6 + 1 = 7 หน้า', n: '', ans: 1 }], fin: 'พีระมิดฐานหกเหลี่ยมมี 7 หน้า', say: 'พีระมิดฐานหกเหลี่ยมมีเจ็ดหน้า' }),
     pgdTry(L, 'รู้จักพีระมิด', 4)],
@@ -60802,7 +61209,7 @@ const PYCD_TEACH = {
   3902: L => [
     h6dB('ความสูงสองแบบ', [[pycdPyr(0, 0, .95, { show: ['h', 'l', 'hl'], lab: { h: 'h', l: 'l', hl: 'a/2' } }), 'พีระมิดฐานจัตุรัส'], [pycdT(390, 50, 'h ความสูงตั้งฉาก', PYC.h), '<b>ความสูง h</b> จากจุดยอดตั้งฉากลงมาที่ฐาน (เส้นประม่วง) ใช้หา<b>ปริมาตร</b>'],
       [pycdT(390, 105, 'l ความสูงเอียง', PYC.l), '<b>ความสูงเอียง l</b> ความสูงของหน้าข้างสามเหลี่ยม (เส้นส้ม) ใช้หา<b>พื้นที่หน้าข้าง</b>'], [pycdT(390, 160, 'l² = h² + (a/2)²', H6C.g, 'r4d-big'), 'h, ครึ่งด้านฐาน และ l เป็นสามเหลี่ยมมุมฉาก — <b>l ยาวกว่า h เสมอ</b>']], 'ปริมาตรใช้ h · หน้าข้างใช้ l', { W: 480, H: 230 }),
-    h6dOld('ลากหาความสูงเอียง', el => el.append(pycdSlant('pyr'))),
+    h6dOld('สามเหลี่ยมในพีระมิด', el => el.append(pylSlant('pyr'))),
     h6dOld('แตะเลือก ใช้ h หรือ l', el => el.append(rjdPick('แต่ละงานต้องใช้ความสูงแบบใด', [['ปริมาตรของพีระมิด', 0], ['พื้นที่หน้าข้าง 1 หน้า', 1], ['พื้นที่ผิวข้างทั้งหมด', 1], ['ความจุของภาชนะทรงพีระมิด', 0], ['กระดาษห่อด้านข้าง', 1]], ['ความสูงตั้งฉาก h', 'ความสูงเอียง l'],
       i => ['ปริมาตร = ⅓Bh ใช้ h', 'หน้าสามเหลี่ยมสูงเท่ากับ l', 'ผิวข้าง = ½ × รอบฐาน × l', 'ความจุ = ปริมาตร ใช้ h', 'กระดาษห่อ = พื้นที่ ใช้ l'][i]))),
     pgdShow('หาความสูงเอียง', { W: 360, H: 220, fig: pycdAt(30, 0, pycPyr({ n: 4, W: 300, H: 220, show: ['h', 'l', 'hl'], lab: { h: '8', l: '?', hl: '6' } })), q: 'พีระมิดฐานจัตุรัสด้านละ 12 ซม. สูง 8 ซม. ความสูงเอียงยาวเท่าใด',
@@ -60821,7 +61228,7 @@ const PYCD_TEACH = {
   3904: L => [
     h6dB('พื้นที่ผิวของพีระมิด', [[pycdAt(0, 10, pycNetSq(10, 13, { a: '10', l: '13', W: 220, H: 200 })), 'ฐาน 10 ซม. สูงเอียง 13 ซม.'], [pycdT(340, 50, 'ผิวข้าง = ½ × รอบฐาน × l', H6C.g), '<b>พื้นที่ผิวข้าง</b> = หน้าข้างทุกหน้ารวมกัน (ไม่รวมฐาน)'],
       [pycdT(340, 100, '= ½ × 40 × 13 = 260', H6C.g), 'รอบฐาน = 4 × 10 = 40'], [pycdT(340, 150, 'ทั้งหมด = 100 + 260 = 360', '#C2185B'), '<b>พื้นที่ผิวทั้งหมด</b> = พื้นที่ฐาน + พื้นที่ผิวข้าง'], [pycdT(340, 195, 'หน่วย: ตร.ซม.', H6C.b), 'พื้นที่มีหน่วยเป็นตาราง']], 'ผิวทั้งหมด = ฐาน + ผิวข้าง', { W: 460, H: 220 }),
-    h6dOld('คลี่พีระมิดเป็นรูปคลี่', el => el.append(pycdUnfold())),
+    h6dOld('คลี่พีระมิดเป็นรูปคลี่', el => el.append(pylFold())),
     h6dOld('แตะเลือก ผิวข้าง หรือ ผิวทั้งหมด', el => el.append(rjdPick('สถานการณ์นี้ใช้พื้นที่ใด', [['เต็นท์ไม่มีผ้าปูพื้น', 0], ['กล่องของขวัญปิดทุกด้าน', 1], ['หลังคาทรงพีระมิด', 0], ['ทาสีพีระมิดตันทุกด้าน', 1], ['โคมไฟทรงพีระมิดไม่มีฐาน', 0]], ['ผิวข้าง', 'ผิวทั้งหมด'],
       i => ['ไม่มีพื้น = ไม่รวมฐาน', 'ปิดทุกด้าน = รวมฐาน', 'หลังคาไม่มีพื้น', 'ทุกด้าน = รวมฐาน', 'ไม่มีฐาน = ผิวข้าง'][i]))),
     pgdShow('หาผิวทั้งหมดเมื่อรู้ความสูง', { W: 360, H: 220, fig: pycdAt(30, 0, pycPyr({ n: 4, W: 300, H: 220, show: ['h'], lab: { h: '4', a: '6' } })), q: 'พีระมิดฐานจัตุรัสด้านละ 6 ซม. สูง 4 ซม. มีพื้นที่ผิวทั้งหมดเท่าใด',
@@ -60831,13 +61238,15 @@ const PYCD_TEACH = {
   3905: L => [
     h6dB('ปริมาตร ⅓ ของปริซึม', [[pycdAt(0, 20, cyPrism(cyRect(3, 3), 3, { W: 200, H: 180, pad: 26 })), 'ปริซึม: V = Bh'], [pycdAt(200, 20, pycPyr({ n: 4, W: 200, H: 180, pad: 26 })), 'พีระมิดฐานเท่ากัน สูงเท่ากัน'],
       [pycdT(200, 225, 'V พีระมิด = ⅓ × พื้นที่ฐาน × ความสูง', H6C.g, 'r4d-big'), 'เทน้ำจากพีระมิด 3 ครั้งจึงเต็มปริซึม'], [pycdT(200, 265, 'h ต้องเป็นความสูงตั้งฉาก · หน่วยลูกบาศก์', PYC.h), '']], 'V = ⅓Bh', { W: 400, H: 280 }),
-    h6dOld('เทน้ำพีระมิดลงปริซึม', el => el.append(pycdPour('pyr'))),
+    h6dOld('เทน้ำพีระมิดลงปริซึม', el => el.append(pylPour('pyr'))),
+    h6dOld('ลูกบาศก์แบ่งเป็นพีระมิด 3 ชิ้น', el => el.append(pylCube3())),
     pgdShow('ปริมาตรพีระมิดฐานจัตุรัส', { W: 360, H: 220, fig: pycdAt(30, 0, pycPyr({ n: 4, W: 300, H: 220, show: ['h'], lab: { h: '10', a: '9' } })), q: 'พีระมิดฐานจัตุรัสด้านละ 9 ซม. สูง 10 ซม. มีปริมาตรเท่าใด',
       steps: [{ w: 'พื้นที่ฐาน = 9 × 9 = 81', n: '' }, { w: 'V = ⅓ × 81 × 10', n: '' }, { w: '= 270 ลบ.ซม.', n: '', ans: 1 }], fin: 'ปริมาตรมีหน่วยลูกบาศก์', say: 'ปริมาตรสองร้อยเจ็ดสิบลูกบาศก์เซนติเมตร' }),
     pgdTry(L, 'ปริมาตรของพีระมิด', 5)],
 
   3906: L => [
     h6dB('ย้อนหาจากสูตร', [[pycdT(200, 50, 'V = ⅓Bh', H6C.ink, 'r4d-big'), 'สูตรปริมาตร'], [pycdT(200, 100, 'h = 3V ÷ B', PYC.h, 'r4d-big'), 'รู้ V และ B → หาความสูง'], [pycdT(200, 150, 'B = 3V ÷ h', '#C2185B', 'r4d-big'), 'รู้ V และ h → หาพื้นที่ฐาน'], [pycdT(200, 200, 'ฐานจัตุรัส: a = √B', H6C.b, 'r4d-big'), 'จากพื้นที่ฐาน หาความยาวด้าน']], 'คูณ 3 ทั้งสองข้าง แล้วหาร', { W: 400, H: 230 }),
+    h6dOld('หาขนาดจากปริมาตร', el => el.append(pylTarget('pyr'))),
     h6dOld('แตะเลือก ทำอะไรก่อน', el => el.append(rjdPick('รู้ข้อมูลนี้ ต้องทำอะไรก่อน', [['รู้ด้านฐาน + ความสูงเอียง → หาปริมาตร', 0], ['รู้ด้านฐาน + ความสูง → หาผิวข้าง', 1], ['รู้ด้านฐาน + ความสูงเอียง → หาผิวข้าง', 2], ['รู้ด้านฐาน + ความสูง → หาปริมาตร', 2]], ['หา h ก่อน', 'หา l ก่อน', 'แทนสูตรได้เลย'],
       i => ['ปริมาตรใช้ h หาจาก l ด้วยพีทาโกรัส', 'ผิวข้างใช้ l หาจาก h ด้วยพีทาโกรัส', 'ผิวข้างใช้ l ที่มีอยู่แล้ว', 'ปริมาตรใช้ h ที่มีอยู่แล้ว'][i]))),
     pgdShow('หาความยาวด้านฐานจากปริมาตร', { W: 360, H: 90, fig: pycdT(180, 50, 'V = 384 ลบ.ซม. · h = 8 ซม.', H6C.ink, 'r4d-big'), q: 'พีระมิดฐานจัตุรัสมีปริมาตร 384 ลบ.ซม. สูง 8 ซม. ฐานยาวด้านละเท่าใด',
@@ -60847,7 +61256,7 @@ const PYCD_TEACH = {
   3907: L => [
     h6dB('ส่วนประกอบของกรวย', [[pycdCone(0, 0, .95, { show: ['r', 'h', 'l'], r: 'r', h: 'h', l: 'l', apex: 1 }), 'กรวย'], [pycdT(380, 50, 'ฐาน = วงกลม 1 ฐาน', '#C2185B'), '<b>ฐาน</b> เป็นวงกลม · มี<b>จุดยอด</b> 1 จุด'],
       [pycdT(380, 100, 'r รัศมี · d = 2r', PYC.r), '<b>รัศมี r</b> จากจุดศูนย์กลางถึงขอบฐาน'], [pycdT(380, 150, 'h ความสูง', PYC.h), '<b>ความสูง h</b> จากจุดยอดตั้งฉากลงจุดศูนย์กลางฐาน'], [pycdT(380, 200, 'l ความสูงเอียง', PYC.l), '<b>ความสูงเอียง l</b> จากจุดยอดถึงขอบฐานตามผิวข้าง']], 'ฐานวงกลม + ผิวข้างโค้ง + จุดยอด', { W: 480, H: 230 }),
-    pycdSpin('หมุนดูกรวย', 'cone', [['ฐาน', 'วงกลม 1 ฐาน'], ['ผิวข้าง', 'ผิวโค้งต่อจากขอบฐานไปจุดยอด'], ['จุดยอด', 'ปลายแหลมของกรวย']]),
+    h6dOld('หมุนดูกรวย', el => el.append(pylParts('cone'))),
     q5dChip('ชี้ส่วนของกรวย', 'แตะชื่อ ดูส่วนนั้นบนกรวย (ลองให้ครบ 3 ส่วน)', [['รัศมี', ['r'], 'r'], ['เส้นผ่านศูนย์กลาง', ['d'], 'd'], ['ความสูง', ['h'], 'h'], ['ความสูงเอียง', ['l'], 'l']], v => v[0], v => v == null ? { s: pycdT(200, 100, 'แตะชื่อด้านล่าง', '#8E86B0'), H: 210 } : { s: pycdAt(40, 0, pycCone(3, 4, { W: 300, H: 210, show: v[1], [v[2]]: v[2] })), H: 210, note: { r: 'รัศมี: จากจุดศูนย์กลางถึงขอบฐาน', d: 'เส้นผ่านศูนย์กลาง = 2 × รัศมี', h: 'ความสูง: ตั้งฉากกับฐาน', l: 'ความสูงเอียง: ตามผิวข้าง ยาวกว่าความสูง' }[v[2]] }),
     pgdShow('รัศมีกับเส้นผ่านศูนย์กลาง', { W: 300, H: 210, fig: pycdCone(0, 0, .9, { show: ['d'], d: '18 ซม.' }), q: 'กรวยมีเส้นผ่านศูนย์กลางของฐาน 18 ซม. รัศมียาวเท่าใด',
       steps: [{ w: 'd = 2r', n: '' }, { w: 'r = 18 ÷ 2 = 9 ซม.', n: '', ans: 1 }], fin: 'รัศมีเป็นครึ่งหนึ่งของเส้นผ่านศูนย์กลาง', say: 'รัศมียาวเก้าเซนติเมตร' }),
@@ -60856,7 +61265,7 @@ const PYCD_TEACH = {
   3908: L => [
     h6dB('สามเหลี่ยมมุมฉากในกรวย', [[pycdCone(0, 0, .95, { show: ['r', 'h', 'l'], r: 'r', h: 'h', l: 'l' }), 'ตัดกรวยผ่านจุดยอด'], [pycdT(390, 60, 'l² = r² + h²', H6C.g, 'r4d-big'), 'r กับ h ตั้งฉากกันที่จุดศูนย์กลางฐาน'],
       [pycdT(390, 120, 'l = √(r² + h²)', PYC.l), 'หาความสูงเอียง'], [pycdT(390, 175, 'h = √(l² − r²)', PYC.h), 'หาความสูง (ลบ)']], 'l เป็นด้านตรงข้ามมุมฉาก', { W: 480, H: 220 }),
-    h6dOld('ลาก r กับ h หา l', el => el.append(pycdSlant('cone'))),
+    h6dOld('สามเหลี่ยมในกรวย', el => el.append(pylSlant('cone'))),
     pgdShow('หาความสูงของกรวย', { W: 320, H: 220, fig: pycdCone(0, 0, .95, { show: ['r', 'h', 'l'], r: '7', h: '?', l: '25' }), q: 'กรวยรัศมี 7 ซม. ความสูงเอียง 25 ซม. สูงเท่าใด',
       steps: [{ w: 'h² = 25² − 7²', n: 'หาด้านประกอบมุมฉาก ใช้การลบ' }, { w: '= 625 − 49 = 576', n: '' }, { w: 'h = 24 ซม.', n: '', ans: 1 }], fin: 'หาความสูงใช้การลบ', say: 'กรวยสูงยี่สิบสี่เซนติเมตร' }),
     pgdTry(L, 'l² = r² + h²', 5)],
@@ -60864,7 +61273,7 @@ const PYCD_TEACH = {
   3909: L => [
     h6dB('คลี่ผิวข้างกรวย', [[pycdAt(0, 0, pycSector(3, 5, { W: 260, H: 220, l: 'l' })), 'รูปเสี้ยววงกลม'], [pycdT(360, 60, 'รัศมีของพัด = l', PYC.l), 'ขอบของผิวข้างคือความสูงเอียง'],
       [pycdT(360, 115, 'ส่วนโค้ง = 2πr', PYC.r), 'ส่วนโค้งพันรอบฐานพอดี'], [pycdT(360, 170, 'ผิวข้าง = πrl', H6C.g, 'r4d-big'), 'พื้นที่ = (2πr ÷ 2πl) × πl² = πrl']], 'ผิวข้างกรวย = πrl', { W: 460, H: 220 }),
-    h6dOld('คลี่ผิวข้างกรวย', el => el.append(pycdUnroll())),
+    h6dOld('คลี่ผิวข้างกรวย', el => el.append(pylUnroll())),
     pgdShow('ผิวข้างของกรวย', { W: 320, H: 220, fig: pycdCone(0, 0, .95, { show: ['r', 'l'], r: '7', l: '25' }), q: 'กรวยรัศมี 7 ซม. ความสูงเอียง 25 ซม. มีพื้นที่ผิวข้างเท่าใด (π ≈ 22/7)',
       steps: [{ w: 'ผิวข้าง = πrl', n: '' }, { w: '= 22/7 × 7 × 25', n: '' }, { w: '= 550 ตร.ซม.', n: '', ans: 1 }], fin: 'ใช้ความสูงเอียง ไม่ใช่ความสูง', say: 'พื้นที่ผิวข้างห้าร้อยห้าสิบตารางเซนติเมตร' }),
     pgdTry(L, 'พื้นที่ผิวข้างของกรวย', 5)],
@@ -60880,13 +61289,14 @@ const PYCD_TEACH = {
   3911: L => [
     h6dB('ปริมาตร ⅓ ของทรงกระบอก', [[pycdAt(-10, 10, cyCyl(2, 3, { W: 300, H: 200 }), .75), 'ทรงกระบอก V = πr²h'], [pycdAt(190, 10, pycCone(2, 3, { W: 300, H: 200 }), .75), 'กรวยรัศมีเท่ากัน สูงเท่ากัน'],
       [pycdT(200, 230, 'V กรวย = ⅓πr²h', H6C.g, 'r4d-big'), 'เทน้ำจากกรวย 3 ครั้งจึงเต็มทรงกระบอก'], [pycdT(200, 268, 'h เป็นความสูงตั้งฉาก · หน่วยลูกบาศก์', PYC.h), '']], 'V = ⅓πr²h', { W: 400, H: 280 }),
-    h6dOld('เทน้ำกรวยลงทรงกระบอก', el => el.append(pycdPour('cone'))),
+    h6dOld('เทน้ำกรวยลงทรงกระบอก', el => el.append(pylPour('cone'))),
     pgdShow('ปริมาตรกรวย', { W: 320, H: 220, fig: pycdCone(0, 0, .95, { show: ['r', 'h'], r: '7', h: '24' }), q: 'กรวยรัศมี 7 ซม. สูง 24 ซม. มีปริมาตรเท่าใด (π ≈ 22/7)',
       steps: [{ w: 'V = ⅓ × 22/7 × 7² × 24', n: '' }, { w: '= ⅓ × 154 × 24', n: '' }, { w: '= 1,232 ลบ.ซม.', n: '', ans: 1 }], fin: 'ปริมาตรใช้ h', say: 'ปริมาตรหนึ่งพันสองร้อยสามสิบสองลูกบาศก์เซนติเมตร' }),
     pgdTry(L, 'ปริมาตรของกรวย', 5)],
 
   3912: L => [
     h6dB('ย้อนสูตรกรวย', [[pycdT(200, 50, 'V = ⅓πr²h → h = 3V ÷ πr²', PYC.h), 'หาความสูง'], [pycdT(200, 100, 'r² = 3V ÷ πh', PYC.r), 'หารัศมี (แล้วถอดราก)'], [pycdT(200, 150, 'l = ผิวข้าง ÷ πr', PYC.l), 'หาความสูงเอียงจากผิวข้าง'], [pycdT(200, 200, 'ไม่มี l? ใช้ l² = r² + h²', H6C.g), 'ผิวข้างต้องใช้ l']], 'จัดรูปก่อนแทนค่า', { W: 400, H: 230 }),
+    h6dOld('หาขนาดกรวยจากปริมาตร', el => el.append(pylTarget('cone'))),
     h6dOld('แตะเลือก พื้นที่ หรือ ปริมาตร', el => el.append(rjdPick('สถานการณ์นี้ต้องหาอะไร', [['กองทรายมีทรายเท่าใด', 1], ['กระดาษทำหมวกเท่าใด', 0], ['กรวยใส่น้ำได้เท่าใด', 1], ['สีทากรวยจราจรเท่าใด', 0]], ['พื้นที่ผิว', 'ปริมาตร'], i => ['ปริมาณทราย = ปริมาตร', 'กระดาษ = พื้นที่', 'ความจุ = ปริมาตร', 'สีทา = พื้นที่'][i]))),
     pgdShow('หาความสูงจากปริมาตร', { W: 360, H: 90, fig: pycdT(180, 50, 'V = 9,240 ลบ.ซม. · r = 21 ซม.', H6C.ink, 'r4d-big'), q: 'กรวยมีปริมาตร 9,240 ลบ.ซม. รัศมี 21 ซม. สูงเท่าใด (π ≈ 22/7)',
       steps: [{ w: 'h = 3V ÷ πr²', n: '' }, { w: '= 27,720 ÷ (22/7 × 441) = 27,720 ÷ 1,386', n: '' }, { w: 'h = 20 ซม.', n: '', ans: 1 }], fin: 'จัดรูปสูตรก่อน แล้วค่อยแทนค่า', say: 'กรวยสูงยี่สิบเซนติเมตร' }),
@@ -60895,7 +61305,7 @@ const PYCD_TEACH = {
   3913: L => [
     h6dB('ส่วนประกอบของทรงกลม', [[pycdSph(0, 0, .95, { r: 'r', show: ['r', 'c'], cl: 'O' }), 'ทรงกลม'], [pycdT(370, 60, 'จุดศูนย์กลาง O', H6C.ink), 'ทุกจุดบนผิวห่างจาก O เท่ากัน'], [pycdT(370, 115, 'รัศมี r · d = 2r', PYC.r), '<b>รัศมี</b> จาก O ถึงผิว · <b>เส้นผ่านศูนย์กลาง</b> ผ่าน O'],
       [pycdT(370, 170, 'ไม่มีฐาน ไม่มีจุดยอด', H6C.g), 'ทรงกลมมีแต่ผิวโค้ง']], 'ทุกจุดห่างจากจุดศูนย์กลางเท่ากัน', { W: 470, H: 220 }),
-    pycdSpin('หมุนดูทรงกลม', 'sph', [['จุดศูนย์กลาง', 'อยู่ตรงกลางพอดี'], ['รัศมี', 'จากจุดศูนย์กลางถึงผิว ยาวเท่ากันทุกทิศ'], ['ผิวโค้ง', 'ไม่มีหน้าแบน ไม่มีสัน']]),
+    h6dOld('หมุนดูทรงกลม', el => el.append(pylParts('sph'))),
     q5dChip('รัศมีกับเส้นผ่านศูนย์กลาง', 'แตะเลือกลูกบอล ดูรัศมีและเส้นผ่านศูนย์กลาง (ลองให้ครบ 3 ลูก)', [[7, 'ลูกปิงปอง'], [11, 'ลูกฟุตบอล'], [12, 'ลูกบาสเกตบอล'], [3.5, 'ลูกแก้ว']], v => v[1], v => v == null ? { s: pycdT(200, 100, 'แตะลูกบอลด้านล่าง', '#8E86B0'), H: 200 } : { s: pycdAt(0, 0, pycSph({ W: 220, H: 200, show: ['d', 'c'], d: `${v[0] * 2}` })) + pycdT(310, 80, `d = ${v[0] * 2} หน่วย`, PYC.l) + pycdT(310, 130, `r = ${v[0] * 2} ÷ 2 = ${v[0]}`, PYC.r), H: 200, note: `${v[1]} (ข้อมูลสมมติ): เส้นผ่านศูนย์กลาง ${v[0] * 2} → รัศมี ${v[0]}` }),
     pgdShow('ลูกบอลในกล่อง', { W: 300, H: 200, fig: pycdSph(20, 0, .85, { show: ['d', 'c'], d: '24 ซม.' }), q: 'ลูกบอลใส่ในกล่องลูกบาศก์ด้านละ 24 ซม. ได้พอดี ลูกบอลมีรัศมีเท่าใด',
       steps: [{ w: 'เส้นผ่านศูนย์กลาง = ด้านของกล่อง = 24', n: '' }, { w: 'r = 24 ÷ 2 = 12 ซม.', n: '', ans: 1 }], fin: 'ลูกบอลแตะทุกหน้าของกล่อง', say: 'ลูกบอลมีรัศมีสิบสองเซนติเมตร' }),
@@ -60904,7 +61314,7 @@ const PYCD_TEACH = {
   3914: L => [
     h6dB('ผิวทรงกลม = วงกลม 4 วง', [[pycdSph(0, 20, .7, { r: 'r' }), 'ส้มรัศมี r'], [[0, 1, 2, 3].map(i => `<circle cx="${198 + (i % 2) * 78}" cy="${74 + Math.floor(i / 2) * 82}" r="35" fill="#FFB38A" stroke="#2B2550" stroke-width="2"/>`).join(''), 'เปลือกส้มวางลงวงกลมรัศมี r ได้ 4 วงพอดี'],
       [pycdT(402, 80, 'A = 4πr²', H6C.g, 'r4d-big'), 'พื้นที่ผิวทรงกลม'], [pycdT(402, 150, 'r × 2 → A × 4', H6C.o), 'พื้นที่ขึ้นกับ r²']], 'A = 4πr²', { W: 470, H: 230 }),
-    h6dOld('ปอกเปลือกส้ม', el => el.append(pycdPeel())),
+    h6dOld('ปอกเปลือกส้ม', el => el.append(pylPeel())),
     q5dChip('รัศมีเพิ่ม พื้นที่ผิวเพิ่ม', 'แตะเลือกรัศมี ดูพื้นที่ผิวในรูป π (ลองให้ครบ 3 ค่า)', [1, 2, 3, 4], r => `r = ${r}`, r => r == null ? { s: pycdT(200, 100, 'แตะรัศมีด้านล่าง', '#8E86B0'), H: 200 } : { s: `<circle cx="110" cy="100" r="${18 * r}" fill="#FFB38A" stroke="#2B2550" stroke-width="2"/>` + pycdT(300, 80, `4π × ${r}² = ${4 * r * r}π`, H6C.g, 'r4d-big') + pycdT(300, 130, `= ${r * r} เท่าของ r = 1`, H6C.o), H: 200, note: `รัศมี ${r} เท่า พื้นที่ผิว ${r * r} เท่า` }),
     pgdShow('ผิวครึ่งทรงกลม', { W: 300, H: 200, fig: pycdSph(20, 0, .85, { half: 1, r: '7' }), q: 'ครึ่งทรงกลมรัศมี 7 ซม. มีผิวโค้งเท่าใด (π ≈ 22/7)',
       steps: [{ w: 'ผิวโค้ง = ½ × 4πr² = 2πr²', n: '' }, { w: '= 2 × 22/7 × 49', n: '' }, { w: '= 308 ตร.ซม.', n: '', ans: 1 }], fin: 'ถ้าเป็นครึ่งทรงกลมตัน บวกหน้าตัด πr² อีก', say: 'ผิวโค้งสามร้อยแปดตารางเซนติเมตร' }),
@@ -60919,7 +61329,7 @@ const PYCD_TEACH = {
 
   3916: L => [
     h6dB('ปริมาตรทรงกลม', [[pycdAt(-10, 10, cyCyl(2, 4, { W: 300, H: 220 }), .8), 'ทรงกระบอกครอบพอดี สูง 2r'], [pycdSph(200, 30, .7, { r: 'r' }), 'ทรงกลมรัศมี r'], [pycdT(200, 245, 'V ทรงกลม = ⅔ × πr²(2r) = ⁴⁄₃πr³', H6C.g), 'ทรงกลมเป็น ⅔ ของทรงกระบอก'], [pycdT(200, 280, 'กรวย : ทรงกลม : ทรงกระบอก = 1 : 2 : 3', H6C.o), 'รัศมีเท่ากัน สูง 2r']], 'V = ⁴⁄₃πr³', { W: 400, H: 290 }),
-    h6dOld('เททรงกลมกับกรวยลงทรงกระบอก', el => el.append(pycdPour('sph'))),
+    h6dOld('เททรงกลมกับกรวยลงทรงกระบอก', el => el.append(pylPourSph())),
     pgdShow('ปริมาตรในรูป π', { W: 300, H: 200, fig: pycdSph(20, 0, .85, { r: '6' }), q: 'ทรงกลมรัศมี 6 ซม. มีปริมาตรเท่าใด (ตอบในรูป π)',
       steps: [{ w: 'V = ⁴⁄₃ × π × 6³', n: '' }, { w: '= ⁴⁄₃ × 216π', n: '' }, { w: '= 288π ลบ.ซม.', n: '', ans: 1 }], fin: 'r ยกกำลังสาม', say: 'ปริมาตรสองร้อยแปดสิบแปดพายลูกบาศก์เซนติเมตร' }),
     pgdTry(L, 'สำรวจปริมาตรทรงกลม', 4)],
@@ -60927,6 +61337,7 @@ const PYCD_TEACH = {
   3917: L => [
     h6dB('หาปริมาตรทรงกลม', [[pycdSph(0, 0, .85, { r: '21' }), 'r = 21 ซม.'], [pycdT(360, 60, '⁴⁄₃ × 22/7 × 21³', H6C.ink), 'แทนค่า'], [pycdT(360, 115, '= 38,808 ลบ.ซม.', H6C.g, 'r4d-big'), 'ปริมาตร'], [pycdT(360, 170, 'ครึ่งทรงกลม = ⅔πr³', H6C.o), '= 19,404 ลบ.ซม.']], 'V = ⁴⁄₃πr³', { W: 460, H: 220 }),
     q5dChip('ปริมาตรทรงกลม', 'แตะเลือกรัศมี ดูปริมาตร (ลองให้ครบ 3 ค่า)', [3, 6, 10.5, 21], r => `r = ${r}`, r => r == null ? { s: pycdT(200, 100, 'แตะรัศมีด้านล่าง', '#8E86B0'), H: 200 } : { s: pycdAt(0, 0, pycSph({ W: 200, H: 200, r: `${r}` })) + pycdT(300, 70, `⁴⁄₃ × π × ${r}³`, H6C.ink) + pycdT(300, 125, Number.isInteger(4 * r ** 3 / 3) && r < 10 ? `= ${4 * r ** 3 / 3}π` : `≈ ${pycN(4 / 3 * pycPI * r ** 3)}`, H6C.g, 'r4d-big'), H: 200, note: r < 10 ? 'ตอบในรูป π ได้เมื่อ r³ หาร 3 ลงตัว' : 'ใช้ π ≈ 22/7 เมื่อรัศมีเป็นพหุคูณของ 3.5' }),
+    h6dOld('รัศมี 2 เท่า ปริมาตรกี่เท่า', el => el.append(pylTarget('sph'))),
     pgdShow('เทน้ำจากทรงกลมลงทรงกระบอก', { W: 360, H: 90, fig: pycdT(180, 50, 'ทรงกลม r = 21 → ทรงกระบอก r = 21', H6C.ink), q: 'เทน้ำเต็มทรงกลมรัศมี 21 ซม. ลงทรงกระบอกรัศมี 21 ซม. น้ำสูงเท่าใด',
       steps: [{ w: 'πr²h = ⁴⁄₃πr³', n: 'ปริมาตรเท่ากัน' }, { w: 'h = ⁴⁄₃r', n: 'หาร πr² ทั้งสองข้าง' }, { w: 'h = ⁴⁄₃ × 21 = 28 ซม.', n: '', ans: 1 }], fin: 'ตั้งสมการปริมาตรเท่ากัน', say: 'น้ำสูงยี่สิบแปดเซนติเมตร' }),
     pgdTry(L, 'หาปริมาตรทรงกลม', 5)],
