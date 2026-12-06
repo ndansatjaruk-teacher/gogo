@@ -979,6 +979,8 @@ const LESSONS_CH6 = [
     ],
     game: () => [Q.tallyRead({ n: 15, label: 'ปลูกต้นไม้' }), Q.tallyMake({ n: 9, label: 'แจกอาหาร' }), Q.buildChart({ chart: mixChart(C_VOL), from: 'tally' }), Q.chartAsk({ chart: mixChart(C_PRIZE), ask: 'most' }), Q.chartAsk({ chart: mixChart(C_PRIZE), ask: 'diff', a: 4, b: 1 }), Q.buildChart({ chart: mixChart(C_ART), from: 'tally' }), Q.chartAsk({ chart: withTally(C_ART), ask: 'least' })] }
 ];
+/* v359 แบบฝึกหัดเสริม ป.1 บทที่ 6 เมืองแผนภูมิ (p1cx.js) */
+[[231, 'c6Lego', 2, 'ตึกตัวต่อหลากสี สร้างแผนภูมิเอง'], [232, 'c6Spy', 3, 'นักสืบแผนภูมิ'], [233, 'c6Tally', 2, 'ด่านนับรถ รอยขีดสู่แผนภูมิ']].forEach(([id, kind, rounds, title]) => { LESSONS_CH6.find(L => L.id === id).extra = () => [Q.addPlay({ kinds: [kind], rounds, title })]; });
 const EXAM_CH6 = [
   { q: 'จากแผนภูมิ ผักชนิดใดมีจำนวนมากที่สุด', chart: C_VEG, opts: ['มะเขือเทศ', 'แคร์รอต', 'ฟักทอง'], a: 0 },
   { q: 'จากแผนภูมิ แคร์รอตมีกี่หัว', chart: C_VEG, opts: ['4 หัว', '3 หัว', '5 หัว'], a: 0 },

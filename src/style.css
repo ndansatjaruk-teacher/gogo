@@ -5382,7 +5382,9 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
   .cm1-chest{width:min(300px,42cqw);height:auto;aspect-ratio:272/256}
   .cm1>.pw1-opts{grid-area:opts;display:grid;grid-template-columns:repeat(3,88px);justify-content:center;gap:12px}
   .cm1>.pw1-opts:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,88px)}
-  .cm1>.pw1-opts:has(>.ad1-sent){grid-template-columns:minmax(0,1fr)}
+  .cm1>.pw1-opts.pw1-opts.pw1-opts:has(>.ad1-sent){grid-template-columns:minmax(0,1fr)}
+  .cm1>.pw1-opts.pw1-opts.pw1-opts:has(>.ad1-sent:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))} /* v359 ตัวเลือกคำสั้น 4–5 ตัว (ชื่อสี ชื่อวัน) เป็น 2 คอลัมน์ */
+  .cm1>.pw1-opts:has(>.ad1-sent:nth-child(4)) .pw1-o{font-size:20px;padding:0 6px}
   .cm1>.cm1-msg{grid-area:msg;min-height:52px;font-size:18px;line-height:1.4}
 }
 /* ขยับเบา ๆ ในภาพ (ทุกเกมเสริม): ใส่ที่กลุ่มนอก (ไม่มี transform attribute) · --dl = หน่วงเวลา */

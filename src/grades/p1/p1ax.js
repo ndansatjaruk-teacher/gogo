@@ -129,8 +129,8 @@ Object.assign(Q, {
         function answer(v, btn) {
           if (busy) return; const sp = g.steps[st.step];
           if (String(v) !== String(sp.ans)) { btn.classList.remove('bad'); void btn.offsetWidth; btn.classList.add('bad'); st.help = true; st.wrong = (st.wrong || 0) + 1; g.onWrong && g.onWrong(v, st); paint(); ctx.check(false, typeof g.hint === 'function' ? g.hint(st) : g.hint); return; }
-          sfx.ok && sfx.ok(); st.step++; st.help = false;
-          if (st.step < g.steps.length) { paint(); choices(); g.onStep && g.onStep(st); return; }
+          sfx.ok && sfx.ok(); st.step++; st.help = false; g.onStep && g.onStep(st); /* v359 เรียกก่อนวาด (ภาพเปลี่ยนทันที) */
+          if (st.step < g.steps.length) { paint(); choices(); return; }
           finish(btn);
         }
         function finish(btn) { /* v357 แยกออกมา: เกมแตะในภาพ (st.win) จบข้อได้โดยไม่มีปุ่มคำตอบ */
@@ -140,6 +140,7 @@ Object.assign(Q, {
         }
         const shake = id => { const t = svg.querySelector(`[data-t="${id}"]`); if (!t) return; t.classList.remove('ad1-no'); void t.getBoundingClientRect(); t.classList.add('ad1-no'); };
         function onTap(id) { if (busy || !g.tap) return; const was = st.ready, w = g.tap(id, st);
+          if (w && typeof w === 'object' && 'pick' in w) { const pb = [...opts.querySelectorAll('button')].find(x => x.dataset.v === String(w.pick)); answer(w.pick, pb || h('button')); return; } /* v359 แตะในภาพ = เลือกคำตอบของขั้นนี้ */
           if (w && typeof w === 'object') { st.help = true; st.wrong = (st.wrong || 0) + 1; paint(); shake(id); sfx.no && sfx.no(); ctx.check(false, w.bad || (typeof g.hint === 'function' ? g.hint(st) : g.hint)); return; } /* v357 แตะผิดในภาพ = ตอบผิด */
           if (w) { msg.textContent = w; shake(id); return; } msg.textContent = st.note || ''; st.note = ''; paint(); if (st.win) { sfx.ok && sfx.ok(); finish(null); return; } if (st.ready && !was) { choices(); say(g.ask(st)); } }
         svg.addEventListener('click', e => { e.stopPropagation(); const t = e.target.closest('[data-t]'); if (t) onTap(t.dataset.t); });
