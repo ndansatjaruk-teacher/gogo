@@ -3156,7 +3156,7 @@ svg.a4-ptov{pointer-events:none}svg.a4-ptov rect{fill:#000;fill-opacity:0}
 .tfl-r{background:var(--surface,#fff);border-radius:14px;padding:8px 10px 8px 16px;box-shadow:var(--e1);border:2px solid transparent;transition:border-color .15s}
 .tfl-t{font-size:clamp(16px,1.9vw,21px);line-height:1.45;text-align:left}
 .tfb{width:56px;height:52px;border-radius:14px;border:2px solid #D8D2E8;background:#fff;font:800 26px var(--font-num);color:#7F75A8;cursor:pointer;justify-self:center}
-.tfb.t.on{background:#2DBE7E;border-color:#1E9E6A;color:#fff}
+.tfb.t.on{background:#188A57;border-color:#136E46;color:#fff}
 .tfb.f.on{background:#F0545F;border-color:#D9434F;color:#fff}
 .tfl-r.bad{border-color:#F0545F;animation:shake .35s}.tfl-r.good{border-color:#2DBE7E}
 @media (max-width:520px){.tfl-h,.tfl-r{grid-template-columns:1fr 48px 48px;gap:6px}.tfb{width:46px;height:44px;font-size:22px}}
@@ -5009,6 +5009,11 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 
 /* v335 ม.2 บทที่ 3 ปริซึมและทรงกระบอก (m2c.js / m2cd.js) */
 .cy-lb{font-size:21px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+/* v370 ม.3 บทที่ 8 วงกลม (m3cr.js / m3crd.js) */
+.crc-pt{font:800 19px var(--font-num);fill:#2B2550;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.crcd-c{font:800 17px var(--font-num)}
+.crcd-r{font:800 16px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.crc-lb{font:800 18px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .pgq .tg-fig .cy-fig{width:min(480px,48cqw);max-height:min(56cqh,370px)}
 .pgq .colstack > .tg-fig .cy-fig{width:min(520px,58cqw);max-height:min(50cqh,340px)}
 .xfig .cy-fig{max-height:210px}

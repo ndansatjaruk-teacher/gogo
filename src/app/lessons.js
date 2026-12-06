@@ -3054,6 +3054,9 @@ const CITIES = [
     theme: { polar: true, hills: ['#E8EEFC', '#DCE4FA', '#EEF2FD'], far: '#F4F7FE', edge: ['snowman', 'igloo', 'sled', 'iceberg'], small: ['icecrys', 'plpengs', 'snowpile', 'plflag', 'icecrys', 'seal'] } },
   { id: 93, grade: 9, name: 'ขั้วโลกสถิติ', chapter: 'บทที่ 6 สถิติ (3)', lessons: LESSONS_M3C6,
     theme: { polar: true, hills: ['#E4F2FC', '#D6ECFA', '#EAF0FD'], far: '#F2F8FE', edge: ['igloo', 'snowman', 'iceberg', 'sled'], small: ['icecrys', 'snowpile', 'plflag', 'icecrys', 'snowpile', 'plpengs'] } },
+  /* v370 (ผู้ใช้ขอ): ม.3 บทที่ 8 วงกลม — 20 ด่าน 3801–3820 + บอส 3821 (m3cr.js เกม/รูป/บอส · m3crd.js หน้าสอน) */
+  { id: 122, grade: 9, term: 2, name: 'ทะเลสาบวงแหวน', chapter: 'บทที่ 8 วงกลม', lessons: LESSONS_M3C8,
+    theme: { polar: true, hills: ['#E4EEFC', '#D5E5FA', '#EBF0FD'], far: '#F2F7FE', edge: ['igloo', 'iceberg', 'plflag', 'snowman'], small: ['fishhole', 'icecrys', 'plpengs', 'seal', 'snowpile', 'icecrys'] } },
   /* v367 (ผู้ใช้ขอ · ทำใหม่ทั้งบท): ม.3 บทที่ 9 พีระมิด กรวย และทรงกลม — 20 ด่าน 3901–3920 + บอส 3921 (m3pcs.js เกม/รูป/บอส · m3pcsd.js หน้าสอน) */
   { id: 121, grade: 9, term: 2, name: 'หุบน้ำแข็งสามมิติ', chapter: 'บทที่ 9 พีระมิด กรวย และทรงกลม', lessons: LESSONS_M3C9,
     theme: { polar: true, hills: ['#E6EEFB', '#D8E4F9', '#ECF1FD'], far: '#F3F7FE', edge: ['iceberg', 'snowman', 'igloo', 'plflag'], small: ['icecrys', 'seal', 'snowpile', 'plpengs', 'icecrys', 'fishhole'] } },
