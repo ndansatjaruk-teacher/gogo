@@ -34,7 +34,8 @@ const bqDig = (x, y, d, o = {}) => d === '' || d == null ? '' : ad1T(x, y, d, { 
 function bqVert(x0, y0, a, b, o = {}) { const XT = x0 + 70, XU = x0 + 120, dg = n => [n >= 10 ? Math.floor(n / 10) % 10 : '', n % 10];
   let s = '';
   if (o.col != null) s += `<rect x="${(o.col ? XU : XT) - 24}" y="${y0 - 38}" width="48" height="${o.res ? 166 : 120}" rx="10" fill="#FFF1C9" stroke="#F2AE2E" stroke-width="2.4"/>`;
-  s += ad1T(XT, y0 - 46, 'สิบ', { s: 13, c: '#7E6ED6', th: 1 }) + ad1T(XU, y0 - 46, 'หน่วย', { s: 13, c: '#7E6ED6', th: 1 });
+  const hy = 'carry' in o ? y0 - 86 : y0 - 46; /* v377 มีช่องตัวทด: ยกป้ายหลักขึ้น ไม่ให้ทับตัวทด */
+  s += ad1T(XT, hy, 'สิบ', { s: 13, c: '#7E6ED6', th: 1 }) + ad1T(XU, hy, 'หน่วย', { s: 13, c: '#7E6ED6', th: 1 });
   const [at, au] = dg(a), [bt, bu] = dg(b); s += bqDig(XT, y0, at) + bqDig(XU, y0, au) + bqDig(XT, y0 + 52, bt) + bqDig(XU, y0 + 52, bu) + ad1T(x0 + 22, y0 + 52, o.op || '+', { s: 36, c: '#5E5883' });
   if (o.carry) s += `<g class="${o.carryNew ? 'tx-pop' : ''}"><rect x="${XT - 13}" y="${y0 - 76}" width="26" height="26" rx="6" fill="#FDE4E7" stroke="#E5505E" stroke-width="2"/>${ad1T(XT, y0 - 56, '1', { s: 20, c: '#E5505E' })}</g>`;
   s += `<path d="M${x0 + 6} ${y0 + 70} H${XU + 32}" stroke="#2B2550" stroke-width="3"/>`;

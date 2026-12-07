@@ -100,7 +100,7 @@ Object.assign(AD1_GAMES, {
     const right = bhTh(N), bad = [bhTh(N + (N % 10 === 0 ? 1 : 10) > 200 ? N - 10 : N + 10), bhTh(+String(N).split('').reverse().join('') || N + 1), bhTh(N + 1)];
     return { ready: false, init(st) { st.c = [0, 0, 0]; },
       ask: st => !st.ready ? `ลูกค้าสั่งเปลือกหอย “${thaiWords(N)}” ชิ้น — แตะหยิบกล่อง ถุง หรือชิ้นเดี่ยว ให้ครบพอดี` : st.done ? `ครบ ${N} ชิ้น` : `${thaiWords(N)} เขียนเป็นตัวเลขไทยได้ข้อใด`,
-      hint: st => !st.ready ? `${thaiWords(N)} = ${need[0]} ร้อย ${need[1]} สิบ ${need[2]} หน่วย` : `${N} เขียนเป็นเลขไทยทีละตัว`,
+      hint: st => !st.ready ? `${thaiWords(N)} = ${[[need[0], 'ร้อย'], [need[1], 'สิบ'], [need[2], 'หน่วย']].filter(([v]) => v).map(([v, u]) => v + ' ' + u).join(' ')}` : `${N} เขียนเป็นเลขไทยทีละตัว`,
       draw(st) { let s = `<rect width="600" height="340" fill="#FFF4E2"/><rect y="0" width="600" height="40" fill="#8FD3F4"/>` + [0, 1, 2, 3, 4, 5, 6].map(j => `<path d="M${j * 90} 40 h45 l-22 22z" fill="${j % 2 ? '#E5487A' : '#fff'}"/>`).join('');
         const have = st.c[0] * 100 + st.c[1] * 10 + st.c[2];
         [0, 1, 2].forEach(k => { const x = 70 + k * 110, y = 140;
@@ -185,11 +185,11 @@ Object.assign(AD1_GAMES, {
       hint: st => st.step === 0 ? 'เริ่มที่หลักร้อย ถ้าเลขเท่ากันให้เลื่อนไปหลักถัดไป หลักแรกที่ต่างกันคือหลักที่ตัดสิน' : `${PL[col]}: ${A[col]} กับ ${B[col]}`,
       draw(st) { let s = bhSea(150); const win = st.done ? (a > b ? 0 : 1) : -1;
         [[a, '#E5487A', 64], [b, '#2F7BC0', 128]].forEach(([v, c, y], k) => { const x = win === k ? 410 : 120; s += `<g style="transform:translateX(${win === k ? 0 : 0}px)" class="${win === k ? 'tx-pop' : ''}">${p1Art('boat', x, y + 18, 62, { flip: false })}</g>` + bhSign(x + 92, y, 80, v, { s: 22, f: '#fff', st: c, c }); });
-        const X0 = 180, CW = 110, Y0 = 178; s += `<rect x="${X0 - 70}" y="${Y0 - 20}" width="${70 + CW * 3}" height="156" rx="12" fill="#fff" stroke="#C98A4B" stroke-width="2.5"/>`;
+        const X0 = 180, CW = 110, Y0 = 172; s += `<rect x="${X0 - 70}" y="${Y0 - 20}" width="${70 + CW * 3}" height="166" rx="12" fill="#fff" stroke="#C98A4B" stroke-width="2.5"/>`;
         PL.forEach((p, k) => { const x = X0 + k * CW + CW / 2, on = st.step >= 1 && k === col;
-          s += `<g data-t="k${k}" class="ad1-tap"><rect x="${x - CW / 2 + 4}" y="${Y0 - 16}" width="${CW - 8}" height="148" rx="10" fill="${on ? '#FFF0C2' : k < col && st.step >= 1 ? '#EEF7EE' : '#FDFBF4'}" stroke="${on ? '#F2AE2E' : 'none'}" stroke-width="3"/>${ad1T(x, Y0 + 8, p, { s: 15, c: '#6B3E12', th: 1 })}${ad1T(x, Y0 + 54, A[k], { s: 34, c: '#E5487A' })}${ad1T(x, Y0 + 122, B[k], { s: 34, c: '#2F7BC0' })}</g>`;
-          if (st.step >= 1 && k < col) s += ad1T(x, Y0 + 88, '=', { s: 24, c: '#1E9C70' }); if (on) s += ad1T(x, Y0 + 88, a > b ? 'บนมากกว่า' : 'ล่างมากกว่า', { s: 13, c: '#C2185B', th: 1 }); });
-        s += p1Art('boat', X0 - 36, Y0 + 62, 34) + `<circle cx="${X0 - 36}" cy="${Y0 + 38}" r="6" fill="#E5487A"/>` + p1Art('boat', X0 - 36, Y0 + 130, 34) + `<circle cx="${X0 - 36}" cy="${Y0 + 106}" r="6" fill="#2F7BC0"/>`;
+          s += `<g data-t="k${k}" class="ad1-tap"><rect x="${x - CW / 2 + 4}" y="${Y0 - 16}" width="${CW - 8}" height="158" rx="10" fill="${on ? '#FFF0C2' : k < col && st.step >= 1 ? '#EEF7EE' : '#FDFBF4'}" stroke="${on ? '#F2AE2E' : 'none'}" stroke-width="3"/>${ad1T(x, Y0 + 8, p, { s: 15, c: '#6B3E12', th: 1 })}${ad1T(x, Y0 + 50, A[k], { s: 32, c: '#E5487A' })}${ad1T(x, Y0 + 134, B[k], { s: 32, c: '#2F7BC0' })}</g>`;
+          if (st.step >= 1 && k < col) s += ad1T(x, Y0 + 90, '=', { s: 20, c: '#1E9C70' }); if (on) s += ad1T(x, Y0 + 90, a > b ? 'บนมากกว่า' : 'ล่างมากกว่า', { s: 13, c: '#C2185B', th: 1 }); });
+        s += p1Art('boat', X0 - 36, Y0 + 58, 34) + `<circle cx="${X0 - 36}" cy="${Y0 + 34}" r="6" fill="#E5487A"/>` + p1Art('boat', X0 - 36, Y0 + 142, 34) + `<circle cx="${X0 - 36}" cy="${Y0 + 118}" r="6" fill="#2F7BC0"/>`;
         return s; },
       tap(t, st) { if (st.step !== 0) return; return { pick: PL[+t.slice(1)] }; }, key: () => 'k' + col,
       steps: [{ ans: PL[col], opts: PL.slice(), wide: true }, { ans: sign, opts: ['>', '<', '='] }], dots: () => [], doneMs: 1900, doneMsg: () => `ถูกต้อง! ${a} ${sign} ${b} เรือ ${Math.max(a, b)} ชนะ` }; },

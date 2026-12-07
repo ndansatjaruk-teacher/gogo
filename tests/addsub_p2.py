@@ -83,6 +83,8 @@ with sync_playwright() as p:
                 need(pg.evaluate(T + ".st().ready") and pg.locator('.pw1-o').count() >= 3, f'lesson {lid} round {rr + 1}: hands-on step done → choices')
             for _ in range(pg.evaluate(T + ".g().steps.length")):
                 if pg.evaluate(T + ".st().done || " + T + ".st().step >= " + T + ".g().steps.length"): break
+                if not pg.evaluate(T + ".st().ready") and pg.evaluate("!!" + T + ".g().key"):  # เรือ: แล่นไปเกาะถัดไปก่อนตอบข้อต่อไป
+                    tap(pg.locator('.ad1-scene [data-t="' + pg.evaluate(T + ".g().key(" + T + ".st())") + '"]').first); pg.wait_for_timeout(200)
                 ans = str(pg.evaluate(T + ".g().steps[" + T + ".st().step].ans"))
                 if first:
                     w = [b.get_attribute('data-v') for b in pg.locator('.pw1-o').all() if b.get_attribute('data-v') != ans][0]

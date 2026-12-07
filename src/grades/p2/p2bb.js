@@ -165,7 +165,7 @@ Object.assign(AD1_GAMES, {
     while (t < 300 && (A - D.reduce((x, y) => x + y, 0) < 20 || D[0] % 10 === 0 || bbBorrow(A, D[0]).n < 1));
     const V = [A]; D.forEach(d => V.push(V[V.length - 1] - d)); const IX = [80, 300, 520].slice(0, n + 1);
     return { ready: false, init(st) { st.k = 0; st.anim = 0; },
-      ask: st => !st.ready ? `เรือออกจากท่ามีกล่องของ ${A} กล่อง — แตะเรือให้แล่นไปเกาะถัดไป` : st.done ? `เหลือกล่อง ${V[n]} กล่อง` : `หลังส่งที่เกาะ ${st.step + 1} เรือเหลือกล่องกี่กล่อง`,
+      ask: st => !st.ready ? (st.k === 0 ? `เรือออกจากท่ามีกล่องของ ${A} กล่อง — แตะเรือให้แล่นไปเกาะที่ 1` : `ถูกต้อง! แตะเรือให้แล่นต่อไปเกาะที่ ${st.k + 1}`) : st.done ? `เหลือกล่อง ${V[n]} กล่อง` : `หลังส่งที่เกาะ ${st.step + 1} เรือเหลือกล่องกี่กล่อง`,
       hint: st => !st.ready ? 'แตะที่เรือ' : `${V[st.step]} − ${D[st.step]}: หลักหน่วยไม่พอ ต้องกระจายจากหลักสิบ ถ้าหลักสิบเป็น 0 ให้กระจายจากหลักร้อยก่อน`,
       draw(st) { let s = bhSea(330) + `<rect y="0" width="600" height="70" fill="#E3F4FF"/>`;
         IX.forEach((x, j) => { if (!j) { s += `<rect x="${x - 60}" y="140" width="70" height="20" fill="#C98A4B"/>` + ad1T(x - 26, 132, 'ท่าเรือ', { s: 13, c: '#6B3E12', th: 1 }); return; }
@@ -175,8 +175,9 @@ Object.assign(AD1_GAMES, {
         for (let j = 1; j <= Math.min(st.step, n); j++) s += qzTag(IX[j], 50, `${V[j - 1]} − ${D[j - 1]} = ${V[j]}`, { s: 15, ...QZ_GRN, w: 180 });
         return s; },
       after(svg, st) { st.anim = 0; },
-      tap(t, st) { if (st.ready || t !== 'go') return; st.k++; st.anim = 1; sfx.pop && sfx.pop(st.k + 2); if (st.k >= n) st.ready = true; },
-      key: () => 'go', solve(st) { st.k = n; },
+      tap(t, st) { if (st.ready || t !== 'go' || st.k >= n) return; st.k++; st.anim = 1; sfx.pop && sfx.pop(st.k + 2); st.ready = true; }, /* หยุดถามทีละเกาะ */
+      onStep(st) { if (st.step < n) st.ready = false; },
+      key: () => 'go', solve(st) { st.k = n; st.ready = true; },
       steps: D.map((d, j) => ({ ans: V[j + 1], opts: bhOpts(V[j + 1], [V[j + 1] + 100, V[j + 1] + 10, V[j + 1] - 10].filter(x => x >= 0)) })), dots: () => [], doneMsg: () => `ถูกต้อง! ${A}${D.map(d => ' − ' + d).join('')} = ${V[n]}` }; },
 
   /* 69 ครอบครัวตัวเลข */
@@ -216,7 +217,7 @@ Object.assign(AD1_GAMES, {
   /* 71 โจทย์มีข้อมูลเกิน */
   c2bNeed(_i, _b, _m, r) { const lv = r.lv || 0, [n1] = shuffle(BB_NM), IT = [['ball', 'ลูกบอล', 'ลูก'], ['icecream', 'ไอศกรีม', 'แท่ง'], ['coconut', 'มะพร้าว', 'ลูก']], [ia, ib] = shuffle([0, 1, 2]);
     const op = lv === 1 ? '+' : lv === 0 ? '−' : pick(['+', '−']); let a, b, x, t = 0;
-    do { t++; a = rnd(150, 700); b = rnd(105, op === '+' ? 999 - a : a - 30); x = rnd(40, 400); } while (t < 200 && (op === '+' ? a + b > 999 : b >= a) || x === a || x === b);
+    do { t++; a = rnd(150, 700); b = rnd(105, op === '+' ? 999 - a : a - 30); x = rnd(40, 400); } while (t < 200 && ((op === '+' ? a + b > 999 : b >= a) || x === a || x === b));
     const A = IT[ia], X = IT[ib], ans = op === '+' ? a + b : a - b;
     const story = op === '+' ? [`ร้าน${n1}มี${A[1]} ${a} ${A[2]}`, `มี${X[1]} ${x} ${X[2]}`, `ซื้อ${A[1]}มาเพิ่ม ${b} ${A[2]}`, `ตอนนี้มี${A[1]}กี่${A[2]}`] : [`ร้าน${n1}มี${A[1]} ${a} ${A[2]}`, `มี${X[1]} ${x} ${X[2]}`, `ขาย${A[1]}ไป ${b} ${A[2]}`, `เหลือ${A[1]}กี่${A[2]}`];
     const tags = shuffle([{ v: a, need: 1, k: A[0] }, { v: b, need: 1, k: A[0], d: 1 }, { v: x, k: X[0] }]), right = `${a} ${op} ${b} = ☐`;
@@ -234,7 +235,8 @@ Object.assign(AD1_GAMES, {
 
   /* 72 ปริศนาใครมีมากที่สุด */
   c2bWho(_i, _b, _m, r) { const lv = r.lv || 0, N = shuffle(BB_NM).slice(0, 3); let A, d1, d2, t = 0;
-    do { t++; A = rnd(250, 800); d1 = rnd(105, 240); d2 = rnd(lv === 2 ? d1 + 5 : 105, lv === 2 ? d1 + 120 : d1 - 5); } while (t < 200 && (A - d1 + d2 > 999 || A - d1 < 20 || (lv === 0 && A - d1 + d2 > A) && false));
+    const cTop = lv === 0 ? false : lv === 1 ? true : !!rnd(0, 1); /* ใครมากสุดไม่ซ้ำแบบเดิมทุกข้อ */
+    do { t++; A = rnd(250, 800); d1 = rnd(105, 240); d2 = cTop ? rnd(d1 + 5, d1 + 120) : rnd(60, d1 - 5); } while (t < 200 && (A - d1 + d2 > 999 || A - d1 < 20 || d2 === d1));
     const B = A - d1, Cv = B + d2, vals = [A, B, Cv], top = vals.indexOf(Math.max(...vals));
     const clue = [`${N[0]}เก็บเปลือกหอยได้ ${A} ชิ้น`, `${N[1]}เก็บได้น้อยกว่า${N[0]} ${d1} ชิ้น`, `${N[2]}เก็บได้มากกว่า${N[1]} ${d2} ชิ้น`];
     return { ready: true, init() { },
