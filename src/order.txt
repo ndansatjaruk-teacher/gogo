@@ -150,6 +150,7 @@ grades/p1/p1rh.js
 grades/p1/p1ms.js
 grades/p1/p1bq.js
 grades/p1/p1ls.js
+grades/p1/p1qz.js
 app/lessons.js
 app/seeboard.js
 app/learn.js
