@@ -50146,7 +50146,8 @@ const bqDig = (x, y, d, o = {}) => d === '' || d == null ? '' : ad1T(x, y, d, { 
 function bqVert(x0, y0, a, b, o = {}) { const XT = x0 + 70, XU = x0 + 120, dg = n => [n >= 10 ? Math.floor(n / 10) % 10 : '', n % 10];
   let s = '';
   if (o.col != null) s += `<rect x="${(o.col ? XU : XT) - 24}" y="${y0 - 38}" width="48" height="${o.res ? 166 : 120}" rx="10" fill="#FFF1C9" stroke="#F2AE2E" stroke-width="2.4"/>`;
-  s += ad1T(XT, y0 - 46, 'สิบ', { s: 13, c: '#7E6ED6', th: 1 }) + ad1T(XU, y0 - 46, 'หน่วย', { s: 13, c: '#7E6ED6', th: 1 });
+  const hy = 'carry' in o ? y0 - 86 : y0 - 46; /* v377 มีช่องตัวทด: ยกป้ายหลักขึ้น ไม่ให้ทับตัวทด */
+  s += ad1T(XT, hy, 'สิบ', { s: 13, c: '#7E6ED6', th: 1 }) + ad1T(XU, hy, 'หน่วย', { s: 13, c: '#7E6ED6', th: 1 });
   const [at, au] = dg(a), [bt, bu] = dg(b); s += bqDig(XT, y0, at) + bqDig(XU, y0, au) + bqDig(XT, y0 + 52, bt) + bqDig(XU, y0 + 52, bu) + ad1T(x0 + 22, y0 + 52, o.op || '+', { s: 36, c: '#5E5883' });
   if (o.carry) s += `<g class="${o.carryNew ? 'tx-pop' : ''}"><rect x="${XT - 13}" y="${y0 - 76}" width="26" height="26" rx="6" fill="#FDE4E7" stroke="#E5505E" stroke-width="2"/>${ad1T(XT, y0 - 56, '1', { s: 20, c: '#E5505E' })}</g>`;
   s += `<path d="M${x0 + 6} ${y0 + 70} H${XU + 32}" stroke="#2B2550" stroke-width="3"/>`;
@@ -59230,7 +59231,7 @@ Object.assign(AD1_GAMES, {
     const right = bhTh(N), bad = [bhTh(N + (N % 10 === 0 ? 1 : 10) > 200 ? N - 10 : N + 10), bhTh(+String(N).split('').reverse().join('') || N + 1), bhTh(N + 1)];
     return { ready: false, init(st) { st.c = [0, 0, 0]; },
       ask: st => !st.ready ? `ลูกค้าสั่งเปลือกหอย “${thaiWords(N)}” ชิ้น — แตะหยิบกล่อง ถุง หรือชิ้นเดี่ยว ให้ครบพอดี` : st.done ? `ครบ ${N} ชิ้น` : `${thaiWords(N)} เขียนเป็นตัวเลขไทยได้ข้อใด`,
-      hint: st => !st.ready ? `${thaiWords(N)} = ${need[0]} ร้อย ${need[1]} สิบ ${need[2]} หน่วย` : `${N} เขียนเป็นเลขไทยทีละตัว`,
+      hint: st => !st.ready ? `${thaiWords(N)} = ${[[need[0], 'ร้อย'], [need[1], 'สิบ'], [need[2], 'หน่วย']].filter(([v]) => v).map(([v, u]) => v + ' ' + u).join(' ')}` : `${N} เขียนเป็นเลขไทยทีละตัว`,
       draw(st) { let s = `<rect width="600" height="340" fill="#FFF4E2"/><rect y="0" width="600" height="40" fill="#8FD3F4"/>` + [0, 1, 2, 3, 4, 5, 6].map(j => `<path d="M${j * 90} 40 h45 l-22 22z" fill="${j % 2 ? '#E5487A' : '#fff'}"/>`).join('');
         const have = st.c[0] * 100 + st.c[1] * 10 + st.c[2];
         [0, 1, 2].forEach(k => { const x = 70 + k * 110, y = 140;
@@ -59315,11 +59316,11 @@ Object.assign(AD1_GAMES, {
       hint: st => st.step === 0 ? 'เริ่มที่หลักร้อย ถ้าเลขเท่ากันให้เลื่อนไปหลักถัดไป หลักแรกที่ต่างกันคือหลักที่ตัดสิน' : `${PL[col]}: ${A[col]} กับ ${B[col]}`,
       draw(st) { let s = bhSea(150); const win = st.done ? (a > b ? 0 : 1) : -1;
         [[a, '#E5487A', 64], [b, '#2F7BC0', 128]].forEach(([v, c, y], k) => { const x = win === k ? 410 : 120; s += `<g style="transform:translateX(${win === k ? 0 : 0}px)" class="${win === k ? 'tx-pop' : ''}">${p1Art('boat', x, y + 18, 62, { flip: false })}</g>` + bhSign(x + 92, y, 80, v, { s: 22, f: '#fff', st: c, c }); });
-        const X0 = 180, CW = 110, Y0 = 178; s += `<rect x="${X0 - 70}" y="${Y0 - 20}" width="${70 + CW * 3}" height="156" rx="12" fill="#fff" stroke="#C98A4B" stroke-width="2.5"/>`;
+        const X0 = 180, CW = 110, Y0 = 172; s += `<rect x="${X0 - 70}" y="${Y0 - 20}" width="${70 + CW * 3}" height="166" rx="12" fill="#fff" stroke="#C98A4B" stroke-width="2.5"/>`;
         PL.forEach((p, k) => { const x = X0 + k * CW + CW / 2, on = st.step >= 1 && k === col;
-          s += `<g data-t="k${k}" class="ad1-tap"><rect x="${x - CW / 2 + 4}" y="${Y0 - 16}" width="${CW - 8}" height="148" rx="10" fill="${on ? '#FFF0C2' : k < col && st.step >= 1 ? '#EEF7EE' : '#FDFBF4'}" stroke="${on ? '#F2AE2E' : 'none'}" stroke-width="3"/>${ad1T(x, Y0 + 8, p, { s: 15, c: '#6B3E12', th: 1 })}${ad1T(x, Y0 + 54, A[k], { s: 34, c: '#E5487A' })}${ad1T(x, Y0 + 122, B[k], { s: 34, c: '#2F7BC0' })}</g>`;
-          if (st.step >= 1 && k < col) s += ad1T(x, Y0 + 88, '=', { s: 24, c: '#1E9C70' }); if (on) s += ad1T(x, Y0 + 88, a > b ? 'บนมากกว่า' : 'ล่างมากกว่า', { s: 13, c: '#C2185B', th: 1 }); });
-        s += p1Art('boat', X0 - 36, Y0 + 62, 34) + `<circle cx="${X0 - 36}" cy="${Y0 + 38}" r="6" fill="#E5487A"/>` + p1Art('boat', X0 - 36, Y0 + 130, 34) + `<circle cx="${X0 - 36}" cy="${Y0 + 106}" r="6" fill="#2F7BC0"/>`;
+          s += `<g data-t="k${k}" class="ad1-tap"><rect x="${x - CW / 2 + 4}" y="${Y0 - 16}" width="${CW - 8}" height="158" rx="10" fill="${on ? '#FFF0C2' : k < col && st.step >= 1 ? '#EEF7EE' : '#FDFBF4'}" stroke="${on ? '#F2AE2E' : 'none'}" stroke-width="3"/>${ad1T(x, Y0 + 8, p, { s: 15, c: '#6B3E12', th: 1 })}${ad1T(x, Y0 + 50, A[k], { s: 32, c: '#E5487A' })}${ad1T(x, Y0 + 134, B[k], { s: 32, c: '#2F7BC0' })}</g>`;
+          if (st.step >= 1 && k < col) s += ad1T(x, Y0 + 90, '=', { s: 20, c: '#1E9C70' }); if (on) s += ad1T(x, Y0 + 90, a > b ? 'บนมากกว่า' : 'ล่างมากกว่า', { s: 13, c: '#C2185B', th: 1 }); });
+        s += p1Art('boat', X0 - 36, Y0 + 58, 34) + `<circle cx="${X0 - 36}" cy="${Y0 + 34}" r="6" fill="#E5487A"/>` + p1Art('boat', X0 - 36, Y0 + 142, 34) + `<circle cx="${X0 - 36}" cy="${Y0 + 118}" r="6" fill="#2F7BC0"/>`;
         return s; },
       tap(t, st) { if (st.step !== 0) return; return { pick: PL[+t.slice(1)] }; }, key: () => 'k' + col,
       steps: [{ ans: PL[col], opts: PL.slice(), wide: true }, { ans: sign, opts: ['>', '<', '='] }], dots: () => [], doneMs: 1900, doneMsg: () => `ถูกต้อง! ${a} ${sign} ${b} เรือ ${Math.max(a, b)} ชนะ` }; },
@@ -59521,7 +59522,7 @@ Object.assign(AD1_GAMES, {
     while (t < 300 && (A - D.reduce((x, y) => x + y, 0) < 20 || D[0] % 10 === 0 || bbBorrow(A, D[0]).n < 1));
     const V = [A]; D.forEach(d => V.push(V[V.length - 1] - d)); const IX = [80, 300, 520].slice(0, n + 1);
     return { ready: false, init(st) { st.k = 0; st.anim = 0; },
-      ask: st => !st.ready ? `เรือออกจากท่ามีกล่องของ ${A} กล่อง — แตะเรือให้แล่นไปเกาะถัดไป` : st.done ? `เหลือกล่อง ${V[n]} กล่อง` : `หลังส่งที่เกาะ ${st.step + 1} เรือเหลือกล่องกี่กล่อง`,
+      ask: st => !st.ready ? (st.k === 0 ? `เรือออกจากท่ามีกล่องของ ${A} กล่อง — แตะเรือให้แล่นไปเกาะที่ 1` : `ถูกต้อง! แตะเรือให้แล่นต่อไปเกาะที่ ${st.k + 1}`) : st.done ? `เหลือกล่อง ${V[n]} กล่อง` : `หลังส่งที่เกาะ ${st.step + 1} เรือเหลือกล่องกี่กล่อง`,
       hint: st => !st.ready ? 'แตะที่เรือ' : `${V[st.step]} − ${D[st.step]}: หลักหน่วยไม่พอ ต้องกระจายจากหลักสิบ ถ้าหลักสิบเป็น 0 ให้กระจายจากหลักร้อยก่อน`,
       draw(st) { let s = bhSea(330) + `<rect y="0" width="600" height="70" fill="#E3F4FF"/>`;
         IX.forEach((x, j) => { if (!j) { s += `<rect x="${x - 60}" y="140" width="70" height="20" fill="#C98A4B"/>` + ad1T(x - 26, 132, 'ท่าเรือ', { s: 13, c: '#6B3E12', th: 1 }); return; }
@@ -59531,8 +59532,9 @@ Object.assign(AD1_GAMES, {
         for (let j = 1; j <= Math.min(st.step, n); j++) s += qzTag(IX[j], 50, `${V[j - 1]} − ${D[j - 1]} = ${V[j]}`, { s: 15, ...QZ_GRN, w: 180 });
         return s; },
       after(svg, st) { st.anim = 0; },
-      tap(t, st) { if (st.ready || t !== 'go') return; st.k++; st.anim = 1; sfx.pop && sfx.pop(st.k + 2); if (st.k >= n) st.ready = true; },
-      key: () => 'go', solve(st) { st.k = n; },
+      tap(t, st) { if (st.ready || t !== 'go' || st.k >= n) return; st.k++; st.anim = 1; sfx.pop && sfx.pop(st.k + 2); st.ready = true; }, /* หยุดถามทีละเกาะ */
+      onStep(st) { if (st.step < n) st.ready = false; },
+      key: () => 'go', solve(st) { st.k = n; st.ready = true; },
       steps: D.map((d, j) => ({ ans: V[j + 1], opts: bhOpts(V[j + 1], [V[j + 1] + 100, V[j + 1] + 10, V[j + 1] - 10].filter(x => x >= 0)) })), dots: () => [], doneMsg: () => `ถูกต้อง! ${A}${D.map(d => ' − ' + d).join('')} = ${V[n]}` }; },
 
   /* 69 ครอบครัวตัวเลข */
@@ -59572,7 +59574,7 @@ Object.assign(AD1_GAMES, {
   /* 71 โจทย์มีข้อมูลเกิน */
   c2bNeed(_i, _b, _m, r) { const lv = r.lv || 0, [n1] = shuffle(BB_NM), IT = [['ball', 'ลูกบอล', 'ลูก'], ['icecream', 'ไอศกรีม', 'แท่ง'], ['coconut', 'มะพร้าว', 'ลูก']], [ia, ib] = shuffle([0, 1, 2]);
     const op = lv === 1 ? '+' : lv === 0 ? '−' : pick(['+', '−']); let a, b, x, t = 0;
-    do { t++; a = rnd(150, 700); b = rnd(105, op === '+' ? 999 - a : a - 30); x = rnd(40, 400); } while (t < 200 && (op === '+' ? a + b > 999 : b >= a) || x === a || x === b);
+    do { t++; a = rnd(150, 700); b = rnd(105, op === '+' ? 999 - a : a - 30); x = rnd(40, 400); } while (t < 200 && ((op === '+' ? a + b > 999 : b >= a) || x === a || x === b));
     const A = IT[ia], X = IT[ib], ans = op === '+' ? a + b : a - b;
     const story = op === '+' ? [`ร้าน${n1}มี${A[1]} ${a} ${A[2]}`, `มี${X[1]} ${x} ${X[2]}`, `ซื้อ${A[1]}มาเพิ่ม ${b} ${A[2]}`, `ตอนนี้มี${A[1]}กี่${A[2]}`] : [`ร้าน${n1}มี${A[1]} ${a} ${A[2]}`, `มี${X[1]} ${x} ${X[2]}`, `ขาย${A[1]}ไป ${b} ${A[2]}`, `เหลือ${A[1]}กี่${A[2]}`];
     const tags = shuffle([{ v: a, need: 1, k: A[0] }, { v: b, need: 1, k: A[0], d: 1 }, { v: x, k: X[0] }]), right = `${a} ${op} ${b} = ☐`;
@@ -59590,7 +59592,8 @@ Object.assign(AD1_GAMES, {
 
   /* 72 ปริศนาใครมีมากที่สุด */
   c2bWho(_i, _b, _m, r) { const lv = r.lv || 0, N = shuffle(BB_NM).slice(0, 3); let A, d1, d2, t = 0;
-    do { t++; A = rnd(250, 800); d1 = rnd(105, 240); d2 = rnd(lv === 2 ? d1 + 5 : 105, lv === 2 ? d1 + 120 : d1 - 5); } while (t < 200 && (A - d1 + d2 > 999 || A - d1 < 20 || (lv === 0 && A - d1 + d2 > A) && false));
+    const cTop = lv === 0 ? false : lv === 1 ? true : !!rnd(0, 1); /* ใครมากสุดไม่ซ้ำแบบเดิมทุกข้อ */
+    do { t++; A = rnd(250, 800); d1 = rnd(105, 240); d2 = cTop ? rnd(d1 + 5, d1 + 120) : rnd(60, d1 - 5); } while (t < 200 && (A - d1 + d2 > 999 || A - d1 < 20 || d2 === d1));
     const B = A - d1, Cv = B + d2, vals = [A, B, Cv], top = vals.indexOf(Math.max(...vals));
     const clue = [`${N[0]}เก็บเปลือกหอยได้ ${A} ชิ้น`, `${N[1]}เก็บได้น้อยกว่า${N[0]} ${d1} ชิ้น`, `${N[2]}เก็บได้มากกว่า${N[1]} ${d2} ชิ้น`];
     return { ready: true, init() { },
