@@ -14,6 +14,7 @@ function bubbleRow(html, opts = {}) {
   const b = h('div', { class: 'speech' }, txt, h('button', { class: 'spk ia', 'aria-label': 'ฟังอีกครั้ง', onclick: e => { e.stopPropagation(); say(opts.speak || txt.innerHTML, 'listen'); } }, icon('sound')));
   const row = h('div', { class: 'tutor' }, mascot(opts.mood), b);
   row.set = (html2, kind, mood) => {
+    row.__st = [html2, kind, mood]; /* v379 จำข้อความล่าสุด ไว้คืนหลังคำเตือนชั่วคราว */
     txt.innerHTML = html2; b.classList.remove('bad', 'good'); void b.offsetWidth; if (kind) b.classList.add(kind); setMood(row, mood);
     if (kind === 'good') react(row, 'hop'); if (kind === 'bad') react(row, 'no');
   };

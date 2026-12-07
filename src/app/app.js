@@ -725,8 +725,10 @@ function startTeach(li, at = 0, seen = false) {
     }
   }
   const blocked = () => { if (!gate || gate.isDone()) return false;
+    const prev = bub.__st && !/^ลองทำตัวอย่างให้ครบก่อนนะ/.test(bub.__st[0]) ? bub.__st.slice() : null;
     sfx.no(); const nb = gate.next(), nl = gate.left ? gate.left() : 0; bub.set('ลองทำตัวอย่างให้ครบก่อนนะ' + (nb && nb.matches && nb.matches('.obj.cnt') ? ` — แตะนับให้ครบทุกตัว (เหลืออีก ${nl})` : nb && nb.matches && nb.matches(EXP_SEL) ? ` — แตะให้ครบทุกอัน (เหลืออีก ${nl})` : nb ? ` — กดปุ่ม “${nb.textContent.trim()}”` : ' — ลองแตะหรือปรับในภาพดู'), 'bad', 'think'); say('ลองทำตัวอย่างให้ครบก่อนนะ', true); if (nb && nb.isConnected) { nb.classList.remove('qh-target'); void nb.offsetWidth; nb.classList.add('qh-target'); setTimeout(() => nb.classList.remove('qh-target'), 2000); }
-    const k0 = i; setTimeout(() => { if (k0 === i && i < L.teach.length && bub.isConnected) bub.set(L.teach[i].t, null, 'think'); }, 2800);
+    /* v379 (ผู้ใช้: กดผิดแล้วโจทย์หาย): หลังคำเตือน คืนข้อความที่อยู่ก่อนหน้า (เช่นโจทย์ของหน้าลองทำ) ไม่ใช่ชื่อหน้า */
+    const k0 = i, warn = bub.__st; setTimeout(() => { if (k0 === i && i < L.teach.length && bub.isConnected && bub.__st === warn) bub.set(...(prev || [L.teach[i].t, null, 'think'])); }, 2800);
     if (nb) { nb.classList.remove('nudge'); void nb.offsetWidth; nb.classList.add('nudge'); nb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     next.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 280 });
     return true; };
