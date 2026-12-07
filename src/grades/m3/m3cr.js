@@ -15,6 +15,8 @@ const CRC = { ink: '#2B2550', line: '#3A5FA8', fill: '#EEF5FF', r: '#E5487A', d:
 const crcD = d => d * Math.PI / 180;
 /* จุดในหน่วยรัศมี: ตัวเลข = บนวงกลมที่มุม (องศา ทวนเข็ม 0° = ขวา) · [k, deg] = ห่างจากจุดศูนย์กลาง k เท่าของรัศมี · {x, y} = พิกัดหน่วยรัศมี (y ขึ้น) */
 const crcU = v => typeof v === 'number' ? [Math.cos(crcD(v)), Math.sin(crcD(v))] : Array.isArray(v) ? [v[0] * Math.cos(crcD(v[1])), v[0] * Math.sin(crcD(v[1]))] : [v.x, v.y];
+/* v378 จุดบนส่วนต่อของ AB เลย B ออกไป (t เท่าของ AB) */
+const crcExt = (a, b, t = .35) => { const A = crcU(a), B = crcU(b); return { x: B[0] + t * (B[0] - A[0]), y: B[1] + t * (B[1] - A[1]) }; };
 const crcFoot = (A, B) => { const ax = A[0], ay = A[1], bx = B[0], by = B[1], dx = bx - ax, dy = by - ay, t = -(ax * dx + ay * dy) / (dx * dx + dy * dy); return { x: ax + t * dx, y: ay + t * dy }; };
 /* เส้นสัมผัสจากจุดภายนอก P = [k, deg]: จุดสัมผัสที่มุม deg ± acos(1/k) */
 const crcTanPts = (k, deg) => { const a = Math.acos(1 / k) * 180 / Math.PI; return [deg + a, deg - a]; };

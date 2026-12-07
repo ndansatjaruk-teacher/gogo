@@ -131,6 +131,7 @@ grades/m2/m2f.js
 grades/m3/m3i.js
 grades/m3/m3pcs.js
 grades/m3/m3cr.js
+grades/m3/m3crb.js
 grades/m3/m3sy.js
 grades/p1/p1kt.js
 grades/p1/p1sk.js
