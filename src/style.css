@@ -5011,6 +5011,25 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .cy-lb{font-size:21px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 /* v370 ม.3 บทที่ 8 วงกลม (m3cr.js / m3crd.js) */
 .crc-pt{font:800 19px var(--font-num);fill:#2B2550;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+/* v371 ม.3 บทที่ 7 ระบบสมการ (m3sy.js / m3syd.js) */
+.lsy-sys{display:inline-flex;align-items:stretch;gap:8px;font:700 22px var(--font-num);color:var(--ink);margin:4px 0}
+.lsy-br{width:12px;border:3px solid var(--ink);border-right:0;border-radius:12px 0 0 12px}
+.lsy-eqs{display:flex;flex-direction:column;gap:6px;white-space:nowrap}
+.lsy-eqs i{font-style:normal;font-size:16px;color:var(--ink-2)}
+.lsy-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-size:.85em;margin:0 2px}
+.lsy-fr b{font-weight:700}.lsy-fr b:first-child{border-bottom:2px solid currentColor;padding:0 3px 2px}
+.lsy-wk{font:600 18px/1.6 var(--font-num);text-align:left}
+.lsyq .tg-story .k1tab{margin-top:8px}
+.lsyd-r{font:800 16px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.lsyd-s{font:700 14px var(--font-num)}
+.lsyd-c{font:800 15px var(--font-num)}
+.lsyd-tl{font:800 17px var(--font-num)}
+.lsyd-big{font:900 21px var(--font-num)}
+.lsyd-st{display:flex;gap:18px;align-items:flex-start;justify-content:center;width:100%}
+.lsyd-q{flex:0 0 38%;font:600 18px/1.55 var(--font-num);background:#F7F4FF;border-radius:14px;padding:12px 14px}
+.lsyd-work{flex:1;display:flex;flex-direction:column;gap:10px}
+.lsyd-ol{margin:0;padding-left:26px;font:700 18px/1.5 var(--font-num);color:var(--ink)}
+.lsyd-ol li::marker{color:var(--ink-2)}
 .crcd-c{font:800 17px var(--font-num)}
 .crcd-r{font:800 16px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .crc-lb{font:800 18px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}

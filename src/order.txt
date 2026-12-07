@@ -131,6 +131,7 @@ grades/m2/m2f.js
 grades/m3/m3i.js
 grades/m3/m3pcs.js
 grades/m3/m3cr.js
+grades/m3/m3sy.js
 grades/p1/p1kt.js
 grades/p1/p1sk.js
 grades/p1/p1hd.js
@@ -217,6 +218,7 @@ grades/m2/m2fd.js
 grades/m3/m3id.js
 grades/m3/m3pcsd.js
 grades/m3/m3crd.js
+grades/m3/m3syd.js
 app/depth3d.js
 app/nbkdata.js
 app/nbkvis.js

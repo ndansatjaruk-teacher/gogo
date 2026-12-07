@@ -3054,6 +3054,9 @@ const CITIES = [
     theme: { polar: true, hills: ['#E8EEFC', '#DCE4FA', '#EEF2FD'], far: '#F4F7FE', edge: ['snowman', 'igloo', 'sled', 'iceberg'], small: ['icecrys', 'plpengs', 'snowpile', 'plflag', 'icecrys', 'seal'] } },
   { id: 93, grade: 9, name: 'ขั้วโลกสถิติ', chapter: 'บทที่ 6 สถิติ (3)', lessons: LESSONS_M3C6,
     theme: { polar: true, hills: ['#E4F2FC', '#D6ECFA', '#EAF0FD'], far: '#F2F8FE', edge: ['igloo', 'snowman', 'iceberg', 'sled'], small: ['icecrys', 'snowpile', 'plflag', 'icecrys', 'snowpile', 'plpengs'] } },
+  /* v371 (ผู้ใช้ขอ): ม.3 บทที่ 7 ระบบสมการเชิงเส้นสองตัวแปร — 16 ด่าน 3701–3716 + บอส 3717 (m3sy.js เกม/กราฟ/บอส · m3syd.js หน้าสอน) */
+  { id: 123, grade: 9, term: 2, name: 'ธารน้ำแข็งสองสาย', chapter: 'บทที่ 7 ระบบสมการเชิงเส้นสองตัวแปร', lessons: LESSONS_M3C7,
+    theme: { polar: true, hills: ['#E2EDFB', '#D3E3F8', '#EAF0FC'], far: '#F1F6FE', edge: ['iceberg', 'igloo', 'snowman', 'plflag'], small: ['seal', 'icecrys', 'plpengs', 'fishhole', 'snowpile', 'icecrys'] } },
   /* v370 (ผู้ใช้ขอ): ม.3 บทที่ 8 วงกลม — 20 ด่าน 3801–3820 + บอส 3821 (m3cr.js เกม/รูป/บอส · m3crd.js หน้าสอน) */
   { id: 122, grade: 9, term: 2, name: 'ทะเลสาบวงแหวน', chapter: 'บทที่ 8 วงกลม', lessons: LESSONS_M3C8,
     theme: { polar: true, hills: ['#E4EEFC', '#D5E5FA', '#EBF0FD'], far: '#F2F7FE', edge: ['igloo', 'iceberg', 'plflag', 'snowman'], small: ['fishhole', 'icecrys', 'plpengs', 'seal', 'snowpile', 'icecrys'] } },
