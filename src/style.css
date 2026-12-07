@@ -5012,10 +5012,14 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 /* v370 ม.3 บทที่ 8 วงกลม (m3cr.js / m3crd.js) */
 .crc-pt{font:800 19px var(--font-num);fill:#2B2550;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 /* v371 ม.3 บทที่ 7 ระบบสมการ (m3sy.js / m3syd.js) */
-.lsy-sys{display:inline-flex;align-items:stretch;gap:8px;font:700 22px var(--font-num);color:var(--ink);margin:4px 0}
-.lsy-br{width:12px;border:3px solid var(--ink);border-right:0;border-radius:12px 0 0 12px}
-.lsy-eqs{display:flex;flex-direction:column;gap:6px;white-space:nowrap}
-.lsy-eqs i{font-style:normal;font-size:16px;color:var(--ink-2)}
+.lsy-sys{display:inline-grid;grid-template-columns:auto auto;align-items:center;column-gap:16px;row-gap:6px;font:700 clamp(24px,2.9cqw,32px)/1.25 var(--font-num);color:var(--ink);margin:4px 0}
+.lsy-sys.lsy-nonum{grid-template-columns:auto}
+.lsy-e{white-space:nowrap;text-align:left}
+.lsy-pick{display:flex;align-items:center;gap:12px;margin:2px 0}.lsy-pick>b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#EDE8F7;color:var(--ink);font-size:16px;flex:none}.lsy-pick .lsy-sys{font-size:21px;row-gap:2px}
+.lsy-tag{display:inline-flex;align-items:center;gap:6px}
+.lsy-tag i{display:block;width:46px;height:3px;border-radius:2px;background:#E5487A}
+.lsy-tag b{display:grid;place-items:center;width:1.15em;height:1.15em;border:2.5px solid #E5487A;border-radius:50%;color:#E5487A;font-size:.6em;font-weight:800;line-height:1}
+.tg-story:has(> .lsy-sys:only-child),.lsyd-q:has(> .lsy-sys:only-child){background:none;box-shadow:none;padding:2px 0}
 .lsy-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-size:.85em;margin:0 2px}
 .lsy-fr b{font-weight:700}.lsy-fr b:first-child{border-bottom:2px solid currentColor;padding:0 3px 2px}
 .lsy-wk{font:600 18px/1.6 var(--font-num);text-align:left}
