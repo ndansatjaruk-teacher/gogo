@@ -206,7 +206,8 @@ function simRoute(M, tasks) {
   let k = 0; const box = h('div', { class: 'colstack' }, h6wait()), wrap = h('div', { class: 'p2mwrap ia', html: p2mapSVG(M) }), goal = h('div', { class: 'cap p2goal' }), out = fNote(), done = [];
   const sel = () => [...wrap.querySelectorAll('.p2m-e.on')].map(g => +g.dataset.i).sort((a, b) => a - b);
   const upd = () => { const S = sel(), sum = S.reduce((a, i) => a + M.edges[i][2], 0); out.innerHTML = S.length ? `ถนนที่เลือก: ${S.map(i => fmt(M.edges[i][2])).join(' + ')} = <b>${fmt(sum)} เมตร</b>` : 'แตะถนนทีละเส้นตามเส้นทาง';
-    const T = tasks[k]; if (T && S.join() === [...T.e].sort((a, b) => a - b).join()) { sfx.ok(); done.push(`${T.q}: <b>${fmt(sum)} เมตร</b>`); k++; setTimeout(show, 700); } };
+    const T = tasks[k]; if (T && S.length >= T.e.length && S.join() !== [...T.e].sort((a, b) => a - b).join()) out.innerHTML += `<br><span style="color:#C2185B">ยังไม่ใช่เส้นทาง${T.q} — แตะถนนที่ไม่ได้ผ่านอีกครั้งเพื่อเอาออก (หรือกด ล้างถนน)</span>`; /* v412: เลือกผิดแล้วไม่มีอะไรบอก เด็กค้าง */
+    if (T && S.join() === [...T.e].sort((a, b) => a - b).join()) { sfx.ok(); done.push(`${T.q}: <b>${fmt(sum)} เมตร</b>`); k++; setTimeout(show, 700); } };
   const show = () => { wrap.querySelectorAll('.p2m-e.on').forEach(g => g.classList.remove('on'));
     if (k >= tasks.length) { goal.innerHTML = done.join('<br>') + (tasks.length > 1 ? `<br>→ ${o2(tasks)}` : ''); out.innerHTML = ''; teachDone(box); say('เปรียบเทียบระยะทางแล้ว เส้นทางที่ระยะทางน้อยกว่า ใกล้กว่า', true); return; }
     goal.innerHTML = `ภารกิจ ${k + 1}/${tasks.length}: แตะถนน<b>${tasks[k].q}</b>`; upd(); };

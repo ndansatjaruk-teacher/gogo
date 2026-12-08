@@ -8,7 +8,7 @@
 const q5dBar = (x, y, w, p, N, unit = '', col = '#7CC4F2', lab = true) => `<rect x="${x}" y="${y}" width="${w}" height="40" fill="#fff" stroke="${H6C.ink}" stroke-width="2"/><rect x="${x}" y="${y}" width="${a4n(w * p / 100)}" height="40" fill="${col}"/>`
   + `<path d="M${a4n(x + w * p / 100)} ${y - 8} V${y + 48}" stroke="${H6C.p}" stroke-width="2.4" stroke-dasharray="5 4"/>` + (lab ? h6dT(x, y - 10, '0%', H6C.ink, 'r4d-sm') + h6dT(x + w, y - 10, '100%', H6C.ink, 'r4d-sm') + h6dT(x, y + 66, '0', H6C.ink, 'r4d-sm') + h6dT(x + w, y + 66, `${fmt(N)}`, H6C.ink, 'r4d-sm') : '');
 const q5dMark = (x, y, w, p, top, bot, col = H6C.p) => h6dT(x + w * p / 100, y - 12, top, col, 'r4d-sm') + h6dT(x + w * p / 100, y + 66, bot, col, 'r4d-sm');
-const q5dChip = (title, cap, vals, lab, draw) => h6dOld(title, el => { const seen = new Set(); el.append(h6dChip(cap, vals.map((_, i) => i), i => { if (i == null) return draw(null); seen.add(i); return { ...draw(vals[i]), ok: true, done: seen.size >= 3 }; }, { lab: i => lab(vals[i]) })); });
+const q5dChip = (title, cap, vals, lab, draw) => h6dOld(title, el => { const seen = new Set(); el.append(h6dChip(cap, vals.map((_, i) => i), i => { if (i == null) return draw(null); seen.add(i); return { ...draw(vals[i]), ok: true, done: seen.size >= Math.min(3, vals.length) } /* v412: มีแค่ 2 หลัก (32 × 3) เดิมต้องแตะ 3 อย่าง ไปต่อไม่ได้ */; }, { lab: i => lab(vals[i]) })); });
 const q5dPS = (id, list, title) => f6dTry(id, () => PS(...pick(list)), title);
 
 const Q5D_TEACH = {

@@ -1438,6 +1438,7 @@ function startBoss(li, opt = {}) {
 
 /* ---------------- boot ---------------- */
 ensureArtDefs();
+HFX.ensure(); /* v412 (ผู้ใช้เจอ: เกมเสริมบางเกมภาพว่าง บน iPad/Safari) — เงา filter:url(#hfx-sh) ของ .ad1-tap/.ad1-new ต้องมีตั้งแต่เปิดเกม: Safari ไม่วาดของที่อ้าง filter ที่ยังไม่มี (เดิมสร้างเมื่อมีเกมเรียก sk1* ครั้งแรกเท่านั้น) */
 Scratch.init();
 if (!SAVE.seen) { SAVE.seen = LESSONS.filter((L, i) => unlocked(i)).map(L => L.id); persist(); }
 (document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load("500 40px 'IBM Plex Sans Thai Looped'"), document.fonts.load("700 40px 'IBM Plex Sans Thai Looped'"), document.fonts.load('900 40px Nunito')]), sleep(2500)]).catch(() => { }) : Promise.resolve())

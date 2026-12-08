@@ -14,7 +14,7 @@
    ========================================================= */
 const bhTh = n => String(n).replace(/\d/g, d => TH_DIG[d]);
 const bhF = n => n >= 1000 ? n.toLocaleString('en-US') : String(n);
-const bhSea = (sand = 210) => `<rect width="600" height="340" fill="#E3F4FF"/><rect y="70" width="600" height="${sand - 70}" fill="#8FD3F4"/><path d="M0 ${sand} Q75 ${sand - 14} 150 ${sand} T300 ${sand} T450 ${sand} T600 ${sand} V340 H0Z" fill="#F6E3B4"/><path d="M0 ${sand - 3} Q75 ${sand - 17} 150 ${sand - 3} T300 ${sand - 3} T450 ${sand - 3} T600 ${sand - 3}" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>`;
+const bhSea = (sand = 210) => `<rect width="600" height="340" fill="#E3F4FF"/><rect y="70" width="600" height="${Math.max(0, sand - 70)}" fill="#8FD3F4"/><path d="M0 ${sand} Q75 ${sand - 14} 150 ${sand} T300 ${sand} T450 ${sand} T600 ${sand} V340 H0Z" fill="#F6E3B4"/><path d="M0 ${sand - 3} Q75 ${sand - 17} 150 ${sand - 3} T300 ${sand - 3} T450 ${sand - 3} T600 ${sand - 3}" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>`;
 const bhSand = () => `<rect width="600" height="340" fill="#F6E3B4"/><path d="M0 0 H600 V46 Q450 64 300 46 T0 46Z" fill="#8FD3F4"/><path d="M0 44 Q150 26 300 44 T600 44" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>`;
 const bhTag = (x, y, t, col = '#2F7BC0', r = 15) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#fff" stroke-width="2.5"/>` + ad1T(x, y + r * .38, t, { s: r * .95, c: '#fff' });
 const bhSign = (x, y, w, t, o = {}) => `<rect x="${x - w / 2}" y="${y - 22}" width="${w}" height="44" rx="12" fill="${o.f || '#FFFDF6'}" stroke="${o.st || '#C98A4B'}" stroke-width="3"/>` + ad1T(x, y + 9, t, { s: o.s || 24, c: o.c || '#6B3E12', th: o.th });

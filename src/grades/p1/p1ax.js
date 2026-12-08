@@ -53,7 +53,7 @@ const AD1_GAMES = {
       ask: st => ['หีบใบที่ 1 มีเพชรกี่เม็ด', 'หีบใบที่ 2 มีเพชรกี่เม็ด', 'รวมเพชรทั้งหมดกี่เม็ด'][Math.min(st.step, 2)] + ' เติมในช่อง',
       draw: st => ch(X[0], la, '#B8743E', '#5AAEF2') + ch(X[1], lb, '#9C5F34', '#F25C6B', !b) + ad1T(150, 222, 'หีบใบที่ 1', { s: 15, c: '#8E86B5', th: 1 }) + ad1T(430, 222, 'หีบใบที่ 2', { s: 15, c: '#8E86B5', th: 1 }) +
         ad1Sent(300, 286, [st.step > 0 ? a : st.step === 0 ? '?' : '', '+', st.step > 1 ? b : st.step === 1 ? '?' : '', '=', st.step > 2 ? a + b : st.step === 2 ? '?' : ''], { col: [AD1_BLU, 0, AD1_RED, 0, AD1_GRN] }) +
-        (st.done ? `<g class="ad1-new" transform="translate(560 150) rotate(-30)">` + sk1C(-22, 0, 16, '#FFD23F', '#C98A12', 3) + sk1C(-22, 0, 6, '#FFFDF8', 'none', 0) + sk1R(-8, -5, 46, 10, '#FFD23F', '#C98A12', 3, 2) + '</g>' : ''),
+        (st.done ? `<g class="ad1-new"><g transform="translate(560 150) rotate(-30)">` + sk1C(-22, 0, 16, '#FFD23F', '#C98A12', 3) + sk1C(-22, 0, 6, '#FFFDF8', 'none', 0) + sk1R(-8, -5, 46, 10, '#FFD23F', '#C98A12', 3, 2) + '</g></g>' : ''),
       steps: vals.map(v => ({ ans: v })), dots: st => st.step === 1 ? gb : st.step === 0 ? ga : [...ga, ...gb] }; },
   tower(a, b) { const P = []; for (let i = 0; i < a + b; i++) P.push([300, 300 - i * 26 - 13]);
     return { ready: true, hint: 'แตะบล็อกทีละชิ้นจากล่างขึ้นบน จะขึ้นเลขให้นับ',
