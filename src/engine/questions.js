@@ -1099,13 +1099,13 @@ Object.assign(Q, {
   readScale({ a, v, unit = 'kg', col }) {
     const u = unit === 'kd' ? 'ขีด' : 'กิโลกรัม';
     return { prompt: `${a.name}หนักกี่${u}?`, say: `${a.name} หนักกี่${u}`,
-      mount(bd, ctx) { bd.append(springScale({ v, unit, e: a.e, n: 3, col: col || pick(['sky', 'mint', 'coral', 'lilac', 'yellow']), label: a.name }), h('div', { class: 'rowstack' }, answerBox(ctx, v, { hint: unit === 'kd' ? 'ตัวเลขบนหน้าปัดบอกกิโลกรัม ระหว่างตัวเลขมี 10 ขีด นับทีละขีดจาก 0' : 'ดูว่าเข็มชี้ที่ตัวเลขใด' }), h('div', { class: 'cap', style: { fontSize: '20px' } }, u))); } };
+      mount(bd, ctx) { bd.append(springScale({ v, unit, e: a.e, n: 3, big: true, col: col || pick(['sky', 'mint', 'coral', 'lilac', 'yellow']), label: a.name }), h('div', { class: 'rowstack' }, answerBox(ctx, v, { hint: unit === 'kd' ? 'ตัวเลขบนหน้าปัดบอกกิโลกรัม ระหว่างตัวเลขมี 10 ขีด นับทีละขีดจาก 0' : 'ดูว่าเข็มชี้ที่ตัวเลขใด' }), h('div', { class: 'cap', style: { fontSize: '20px' } }, u))); } };
   },
   /* practice: set the needle */
   setScale({ a, v, unit = 'kg' }) {
     const u = unit === 'kd' ? 'ขีด' : 'กิโลกรัม';
     return { prompt: `${a.name}หนัก <span class="hl">${v} ${u}</span> หมุนเข็มให้ชี้ถูกตำแหน่ง`, say: `${a.name} หนัก ${WORD[v] || v} ${u} หมุนเข็มให้ชี้ถูกตำแหน่ง`,
-      mount(bd, ctx) { let cur = 0; const sc = springScale({ v: 0, unit, e: a.e, n: 3, interactive: true, col: 'mint', onSet: x => { cur = x; read.textContent = `${x} ${u}`; } }), read = h('b', { class: 'num ss-read' }, `0 ${u}`);
+      mount(bd, ctx) { let cur = 0; const sc = springScale({ v: 0, unit, e: a.e, n: 3, big: true, interactive: true, col: 'mint', onSet: x => { cur = x; read.textContent = `${x} ${u}`; } }), read = h('b', { class: 'num ss-read' }, `0 ${u}`);
         bd.append(h('div', { class: 'colstack' }, sc, h('div', { class: 'cap' }, 'แตะหรือลากบนหน้าปัดเพื่อหมุนเข็ม'), read, checkButton('ตรวจคำตอบ', () => ctx.check(cur === v, cur > v ? `เกินไป ${cur - v} ${u}` : `ยังขาดอีก ${v - cur} ${u}`)))); } };
   },
   /* practice: compare two scales; ขีด version also asks "by how much" */
@@ -1113,18 +1113,18 @@ Object.assign(Q, {
     const u = unit === 'kd' ? 'ขีด' : 'กิโลกรัม', right = va > vb ? 'หนักกว่า' : va < vb ? 'เบากว่า' : 'หนักเท่ากับ';
     return { prompt: `${a.name} ... ${b.name}${diff ? ' อยู่กี่' + u : ''}`, say: `${a.name} กับ ${b.name} เลือกคำ`,
       mount(bd, ctx) { const blank = h('span', { class: 'blank' }, '?'), step2 = h('div', { class: 'rowstack', style: { display: 'none' } });
-        const scales = h('div', { class: 'rowstack' }, springScale({ v: va, unit, e: a.e, n: 2, sm: true, col: 'coral', label: `${a.name} ${va} ${u}` }), springScale({ v: vb, unit, e: b.e, n: 2, sm: true, col: 'sky', label: `${b.name} ${vb} ${u}` }));
+        const scales = h('div', { class: 'rowstack wq-sc' }, springScale({ v: va, unit, e: a.e, n: 2, big: true, col: 'coral', label: a.name }), springScale({ v: vb, unit, e: b.e, n: 2, big: true, col: 'sky', label: b.name })); /* v398 (ผู้ใช้ขอ): ตาชั่งใหญ่ชัด ไม่บอกน้ำหนักเป็นตัวหนังสือ (ให้อ่านเข็มเอง) */
         const sent = h('div', { class: 'sentence' }, h('span', { class: 'lab' }, a.name), blank, h('span', { class: 'lab' }, b.name));
         const ch = wordChoices(diff && va !== vb ? { check: (ok, hint) => { if (ok) { ch.style.display = 'none'; step2.style.display = ''; sfx.pop(4); ctx.say('ใช่แล้ว! แล้วต่างกันอยู่กี่' + u); } else ctx.check(false, hint); } } : ctx, right, blank, 'เข็มชี้ที่จำนวนมากกว่า = หนักกว่า', va === vb ? W_WORDS : W_WORDS);
         if (diff && va !== vb) step2.append(h('span', { class: 'cap', style: { fontSize: '20px' } }, 'อยู่'), answerBox(ctx, Math.abs(va - vb), { hint: `${Math.max(va, vb)} − ${Math.min(va, vb)}` }), h('span', { class: 'cap', style: { fontSize: '20px' } }, u));
-        bd.append(h('div', { class: 'colstack' }, scales, sent, ch, step2)); } };
+        bd.append(h('div', { class: 'rowstack wq-sm wq-row' }, scales, h('div', { class: 'colstack' }, sent, ch, step2))); } }; /* ตาชั่งซ้าย คำถามขวา — ตาชั่งใหญ่ได้เต็มที่ */
   },
   scalesExtreme({ items, unit = 'kg', which = 'max' }) {
     const u = unit === 'kd' ? 'ขีด' : 'กิโลกรัม', f = which === 'max' ? Math.max : Math.min, tv = f(...items.map(x => x.v)), right = items.find(x => x.v === tv).name, q = `สิ่งใด${which === 'max' ? 'หนักที่สุด' : 'เบาที่สุด'}?`;
     return { prompt: q, say: q, mount(bd, ctx) { const cols = ['coral', 'sky', 'mint', 'lilac'];
-      const row = h('div', { class: 'rowstack' }, ...items.map((x, i) => { const sc = springScale({ v: x.v, unit, e: x.e, n: 2, sm: true, col: cols[i % 4], label: x.name }); sc.dataset.i = i; return sc; }));
+      const row = h('div', { class: 'rowstack' }, ...items.map((x, i) => { const sc = springScale({ v: x.v, unit, e: x.e, n: 2, sm: items.length > 3, col: cols[i % 4], label: x.name }); sc.dataset.i = i; return sc; }));
       ixTapFig(row, ':scope > [data-i]', ctx, i => items[i].name === right, which === 'max' ? 'อ่านน้ำหนักทุกอัน แล้วหาจำนวนที่มากที่สุด' : 'อ่านน้ำหนักทุกอัน แล้วหาจำนวนที่น้อยที่สุด');
-      bd.append(h('div', { class: 'colstack' }, row, h('div', { class: 'cap ixcap' }, 'แตะเครื่องชั่งของสิ่งที่ใช่'))); } };
+      bd.append(h('div', { class: 'colstack wq-sm' }, row, h('div', { class: 'cap ixcap' }, 'แตะเครื่องชั่งของสิ่งที่ใช่'))); } };
   }
 });
 
@@ -1157,9 +1157,9 @@ Object.assign(Q, {
     const COL = ['ข้างซ้าย', 'ตรงกลาง', 'ข้างขวา'];
     if (ask === 'where') { const right = `ชั้นที่ ${r + 1} ${COL[c]}`, wrong = shuffle([[r, (c + 1) % 3], [(r + 1) % rows.length, c], [(r + rows.length - 1) % rows.length, (c + 2) % 3]]).slice(0, 2).map(([a, b]) => `ชั้นที่ ${a + 1} ${COL[b]}`);
       const q = `${names[rows[r][c]]}วางอยู่ชั้นใด ตำแหน่งใด?`;
-      return { prompt: q, say: q, mount(bd, ctx) { bd.append(h('div', { class: 'colstack' }, h('div', { class: 'shq' }, art(rows[r][c]), h('b', null, names[rows[r][c]])), shelf(rows))); /* v204 (ผู้ใช้ขอ): ถามถึงผลไม้ใด ใส่รูปด้วย */ bd.append(choices(ctx, shuffle([right, ...wrong]).map(x => ({ value: x, label: x })), right, { hint: 'ชั้นที่ 1 อยู่ล่างสุด นับขึ้นไป แล้วดูว่าอยู่ข้างซ้าย ตรงกลาง หรือข้างขวา' })); bd.querySelectorAll('.opt').forEach(o => o.classList.add('txt')); } }; }
+      return { prompt: q, say: q, mount(bd, ctx) { bd.append(h('div', { class: 'rowstack shq-row' }, shelf(rows, { big: true }), h('div', { class: 'colstack' }, h('div', { class: 'shq' }, art(rows[r][c]), h('b', null, names[rows[r][c]])), (bd.__shc = h('div'))))); /* v204: ถามถึงผลไม้ใด ใส่รูปด้วย · v398 (ผู้ใช้ขอ): ชั้นวางใหญ่แบบหน้าสอนทุกข้อ */ bd.__shc.append(choices(ctx, shuffle([right, ...wrong]).map(x => ({ value: x, label: x })), right, { hint: 'ชั้นที่ 1 อยู่ล่างสุด นับขึ้นไป แล้วดูว่าอยู่ข้างซ้าย ตรงกลาง หรือข้างขวา' })); bd.querySelectorAll('.opt').forEach(o => o.classList.add('txt')); } }; }
     const e = rows[r][c], q = `ชั้นที่ ${r + 1} ${COL[c]} วางผลไม้ใด?`, opts = shuffle([e, ...shuffle(rows.flat().filter(x => x !== e)).slice(0, 2)]);
-    return { prompt: q, say: q, mount(bd, ctx) { bd.append(shelf(rows)); bd.append(choices(ctx, opts.map(x => ({ value: x, node: h('span', { class: 'opt-art' }, art(x), h('b', null, names[x])) })), e, { hint: 'ชั้นที่ 1 อยู่ล่างสุด' })); } };
+    return { prompt: q, say: q, mount(bd, ctx) { const c2 = h('div', { class: 'colstack' }); bd.append(h('div', { class: 'rowstack shq-row' }, shelf(rows, { big: true }), c2)); c2.append(choices(ctx, opts.map(x => ({ value: x, node: h('span', { class: 'opt-art' }, art(x), h('b', null, names[x])) })), e, { hint: 'ชั้นที่ 1 อยู่ล่างสุด' })); } };
   },
   /* practice: race — who finished k-th / which place did X get */
   raceAsk({ racers, ask, k, who }) {

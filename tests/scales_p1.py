@@ -45,7 +45,13 @@ with sync_playwright() as p:
             if pg.evaluate(T + ".g().steps.length") == 0:
                 if first:
                     key = pg.evaluate(T + ".g().key(" + T + ".st())"); ids = pg.evaluate("[...document.querySelectorAll('.ad1-scene [data-t]')].map(e => e.dataset.t)")
-                    if pg.evaluate(T + ".R[" + T + ".now()].kind") == 'c7Order':
+                    if pg.evaluate(T + ".R[" + T + ".now()].kind") == 'c7Truck': # v398: ชั่งเองครบ 3 กล่องก่อน (แตะกล่องที่ชั่งแล้วซ้ำไม่นับผิด) แล้วจึงขนขึ้นรถ
+                        for _ in range(3):
+                            k3 = pg.evaluate(T + ".g().key(" + T + ".st())"); tap(pg.locator(f'.ad1-scene [data-t="{k3}"]').first); pg.wait_for_timeout(200)
+                        need(len(pg.evaluate(T + ".st().w")) == 3 and pg.evaluate(T + ".st().wrong") == 0, 'lesson 243: weigh the 3 boxes one by one first (no wrong taps)')
+                        key = pg.evaluate(T + ".g().key(" + T + ".st())"); ids = pg.evaluate("[...document.querySelectorAll('.ad1-scene [data-t]')].map(e => e.dataset.t)")
+                        w = [i for i in ids if i != key][0]; tap(pg.locator(f'.ad1-scene [data-t="{w}"]').first)
+                    elif pg.evaluate(T + ".R[" + T + ".now()].kind") == 'c7Order':
                         tap(pg.locator('.ad1-scene [data-t="s0"]').first); pg.wait_for_timeout(200); tap(pg.locator('.ad1-scene [data-t="go"]').first)
                     else:
                         w = [i for i in ids if i != key][0]; tap(pg.locator(f'.ad1-scene [data-t="{w}"]').first)

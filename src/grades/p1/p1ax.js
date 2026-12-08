@@ -133,8 +133,10 @@ Object.assign(Q, {
           if (st.step < g.steps.length) { paint(); choices(); return; }
           finish(btn);
         }
+        const okBadge = () => { wrap.querySelectorAll('.ad1-ok').forEach(x => x.remove()); const b = h('div', { class: 'ad1-ok', role: 'status' }, h('span', { class: 'ad1-okic' }, '✓'), h('b', null, k >= R.length - 1 ? 'ถูกต้อง! ครบทุกข้อแล้ว' : 'ถูกต้อง!'));
+          const R0 = wrap.getBoundingClientRect(), R1 = svg.getBoundingClientRect(), z = wrap.offsetWidth ? R0.width / wrap.offsetWidth : 1; b.style.left = ((R1.left + R1.width / 2 - R0.left) / z) + 'px'; b.style.top = ((R1.top + R1.height / 2 - R0.top) / z) + 'px'; wrap.append(b); setTimeout(() => b.remove(), (g.doneMs || 1600) - 80); };
         function finish(btn) { /* v357 แยกออกมา: เกมแตะในภาพ (st.win) จบข้อได้โดยไม่มีปุ่มคำตอบ */
-          busy = true; st.done = true; paint(); btn && btn.classList.add('on'); opts.querySelectorAll('button').forEach(b => b !== btn && (b.disabled = true)); requestAnimationFrame(() => svg.classList.add('ad1-done'));
+          busy = true; st.done = true; paint(); btn && btn.classList.add('on'); okBadge(); /* v398 (ผู้ใช้ขอ): ทำถูกแล้วขึ้นป้าย “ถูกต้อง!” ชัด ๆ บนภาพ ไม่ใช่เปลี่ยนข้อไปเฉย ๆ */ opts.querySelectorAll('button').forEach(b => b !== btn && (b.disabled = true)); requestAnimationFrame(() => svg.classList.add('ad1-done'));
           const r = R[k]; msg.textContent = g.doneMsg ? g.doneMsg(st) : r.kind === 'rocket' ? `ถูกต้อง! ${r.a} + ${r.b} = 10` : r.kind === 'towerMiss' ? `ถูกต้อง! ใต้ผ้ามี ${g.steps[0].ans} ชิ้น` : `ถูกต้อง! ${r.a} + ${r.b} = ${r.a + r.b}`;
           setTimeout(() => { svg.classList.remove('ad1-done'); k++; if (k >= R.length) { k = R.length - 1; ctx.check(true); return; } round(); }, g.doneMs || 1600);
         }

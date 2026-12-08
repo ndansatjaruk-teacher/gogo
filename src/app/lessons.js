@@ -1208,7 +1208,7 @@ function busSim(names) {
   return h('div', { class: 'colstack' }, h('div', { class: 'busq' }, lu, h('span', { class: 'bus', html: BUS_SVG })), btn, out);
 }
 function shelfTap(rows) {
-  const sw = shelf(rows), note = h('div', { class: 'word', style: { fontSize: 'clamp(18px,2.2vw,24px)', minHeight: '1.6em' } }, 'แตะผลไม้ช่องไหนก็ได้'), COL = ['ข้างซ้าย', 'ตรงกลาง', 'ข้างขวา'];
+  const sw = shelf(rows, { big: true }), /* v398: ชั้นวางแบบเดียวกับในเกม */ note = h('div', { class: 'word', style: { fontSize: 'clamp(18px,2.2vw,24px)', minHeight: '1.6em' } }, 'แตะผลไม้ช่องไหนก็ได้'), COL = ['ข้างซ้าย', 'ตรงกลาง', 'ข้างขวา'];
   sw.querySelectorAll('.sh-cell').forEach(c => { c.classList.add('ia'); c.style.cursor = 'pointer'; c.onclick = e => { e.stopPropagation(); sw.querySelectorAll('.sh-cell').forEach(x => x.classList.remove('on')); c.classList.add('on'); const r = +c.dataset.r, cc = +c.dataset.c;
     note.innerHTML = `<b>${FRUIT_TH[rows[r][cc]]}</b> อยู่ชั้นที่ ${r + 1} ${COL[cc]}`; sfx.pop(r * 3 + cc); say(note.textContent, true); }; });
   return h('div', { class: 'colstack' }, sw, note);
@@ -1267,7 +1267,12 @@ const LESSONS_CH8 = [
       { t: 'เข้าแถวขึ้นรถ: คนที่อยู่<b>ใกล้รถที่สุด</b>ได้ขึ้นเป็น<b>คนที่ 1</b>', s: 'เข้าแถวขึ้นรถ คนที่อยู่ใกล้รถที่สุดได้ขึ้นเป็นคนที่หนึ่ง', v: el => el.append(busSim(WS8_BUS)) },
       { t: 'จัดอันดับจาก<b>จำนวน</b>: ใครโยนลูกบอลลงตะกร้าได้มากที่สุดได้อันดับที่ 1', v: el => el.append(rankSim(WS8_BALL, 'ลูก', 'ball')) }
     ],
-    game: () => { const HR = mixVals(WS8_HORSE, 'pos'), BS = reshuffle(WS8_BUS), BL = mixVals(WS8_BALL, 'n'); return [Q.raceAsk({ racers: HR, ask: 'who', k: 1 }), Q.raceAsk({ racers: HR, ask: 'rank', who: pick(HR).name }), Q.busAsk({ names: BS, k: 1 }), Q.busAsk({ names: BS, k: pick([2, 4, 5]) }), Q.rankAsk({ items: BL, unit: 'ลูก', ask: 'who', k: 1, pic: 'ball' }), Q.rankAsk({ items: BL, unit: 'ลูก', ask: 'rank', who: pick(BL).name, pic: 'ball' })]; } },
+    gameN: 10, /* v398 (ผู้ใช้ขอ): เดิมภาพแข่งวิ่งเดิมซ้ำ ๆ คำตอบอยู่ปุ่มเดิมตลอด → 10 ข้อ ทุกข้อสุ่มผู้แข่ง ตำแหน่ง และจำนวนใหม่ คำตอบ (อันดับ) กระจายไม่ซ้ำปุ่ม */
+    game: () => { const RP = [['พี', 'rabbit'], ['เน', 'dog'], ['เสือ', 'cat'], ['หมูหวาน', 'pig'], ['เขียว', 'frog'], ['ลูกเจี๊ยบ', 'chick']], race = n => { const P = shuffle([.3, .42, .54, .66, .78, .9]).slice(0, n); return shuffle(RP).slice(0, n).map(([name, e], i) => ({ name, e, pos: P[i] })); },
+        balls = () => { const N = shuffle(range(5, 12)).slice(0, 3); return shuffle(['หลิน', 'นุ้ย', 'ก๊อต', 'ฟ้า', 'ต้นข้าว']).slice(0, 3).map((name, i) => ({ name, n: N[i] })); }, byRank = (L, key, r) => [...L].sort((a, b) => b[key] - a[key])[r - 1].name,
+        rk = shuffle([1, 2, 3]), rk2 = shuffle([1, 2, 3]), R1 = race(3), R2 = race(4), R3 = race(3), B1 = balls(), B2 = balls(), kb = shuffle([2, 3, 4, 5]);
+      return [Q.raceAsk({ racers: R1, ask: 'who', k: 1 }), Q.raceAsk({ racers: R2, ask: 'rank', who: byRank(R2, 'pos', rk[0]) }), Q.busAsk({ names: reshuffle(WS8_BUS), k: 1 }), Q.busAsk({ names: reshuffle(WS8_BUS), k: kb[0] }), Q.rankAsk({ items: B1, unit: 'ลูก', ask: 'who', k: 1, pic: 'ball' }),
+        Q.rankAsk({ items: B2, unit: 'ลูก', ask: 'rank', who: byRank(B2, 'n', rk2[0]), pic: 'ball' }), Q.raceAsk({ racers: R3, ask: 'who', k: pick([2, 3]) }), Q.busAsk({ names: reshuffle(WS8_BUS), k: kb[1] }), Q.rankAsk({ items: balls(), unit: 'ลูก', ask: 'who', k: pick([2, 3]), pic: 'ball' }), Q.raceAsk((L => ({ racers: L, ask: 'rank', who: byRank(L, 'pos', rk[1]) }))(race(4)))].map((q, n) => (q.__kind = 'pos252-' + n, q)); } },
   { id: 253, title: 'การแสดงสิ่งต่าง ๆ ตามตำแหน่งและอันดับที่', short: 'ตำแหน่งและอันดับ', tone: 'mint',
     goal: 'บอกตำแหน่งของสิ่งต่าง ๆ บนชั้นวางของ (ชั้นที่ … ข้างซ้าย ตรงกลาง ข้างขวา) และบอกอันดับที่ในการแข่งขัน',
     teach: [
@@ -1366,10 +1371,12 @@ function rollRamp() {
 }
 /* tap any solid: every solid of the same kind lights up and is counted */
 function kindTap(items) {
-  const sc = scatterScene(items, {}), out = h('div', { class: 'word', style: { fontSize: 'clamp(16px,2vw,22px)', minHeight: '1.6em' } }, ' '); sc.classList.add('ia', 'tapscene');
+  const sc = scatterScene(items, {}), seen = new Set(), out = h('div', { class: 'word', style: { fontSize: 'clamp(16px,2vw,22px)', minHeight: '1.6em' } }, 'แตะรูปทรงให้ครบทุกแบบ'); sc.classList.add('ia', 'tapscene');
   sc.querySelectorAll('.sc-it').forEach(el => el.onclick = e => { e.stopPropagation(); const k = SOLID_KIND(items[+el.dataset.i].v); let n = 0;
     sc.querySelectorAll('.sc-it').forEach(x => { const on = SOLID_KIND(items[+x.dataset.i].v) === k; x.classList.toggle('mark', on); x.classList.toggle('dim', !on); if (on) x.dataset.c = ++n; });
-    out.innerHTML = `<b>${SOLID_NAME[k]}</b> มี ${n} รูป`; sfx.pop(n); say(`${SOLID_NAME[k]} มี ${WORD[n]} รูป`, true); });
+    sc.querySelectorAll('.sc-nm').forEach(x => x.remove()); el.append(h('span', { class: 'sc-nm' }, SOLID_NAME[k])); seen.add(k); /* v398 (ผู้ใช้ขอ): บอกชื่อรูปทรงที่แตะบนตัวรูปเลย · แตะครบทุกแบบ (4 แบบ) ก็ไปต่อได้ ไม่ต้องแตะทุกชิ้น */
+    const all = new Set(items.map(it => SOLID_KIND(it.v))).size, more = all - seen.size;
+    out.innerHTML = `นี่คือ<b>${SOLID_NAME[k]}</b> — ${SOLID_NAME[k]}มี ${n} รูป` + (more ? ` <small>(ลองแตะอีก ${more} แบบ)</small>` : ' <small>· ครบทุกแบบแล้ว!</small>'); sfx.pop(n); say(`นี่คือ${SOLID_NAME[k]} มี ${WORD[n]} รูป`, true); if (!more && !sc.__done) { sc.__done = 1; teachDone(sc); } });
   return h('div', { class: 'colstack' }, sc, out);
 }
 /* tap an object → its solid appears beside it */

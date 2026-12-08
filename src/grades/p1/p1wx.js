@@ -88,19 +88,27 @@ Object.assign(AD1_GAMES, {
       tap(t, st) { if (t === 'go') { if (st.n === v) { st.win = true; return; } return { bad: `เข็มชี้ที่ ${st.n} ยังไม่ใช่ ${v}` }; } if (t[0] === 's') { if (st.n >= 7) return; st.n++; sfx.pop && sfx.pop(st.n); return; } if (t[0] === 'o') { st.n--; } },
       solve(st) { st.n = v; }, key: st => st.n < v ? 's0' : st.n > v ? 'o0' : 'go', steps: [], dots: () => [], doneMsg: () => `ส่งของแล้ว! ส้ม ${v} กิโลกรัม` }; },
 
-  /* 243 เปรียบเทียบกิโลกรัม: ขนกล่องขึ้นรถตามลำดับน้ำหนัก */
+  /* 243 เปรียบเทียบกิโลกรัม: ขนกล่องขึ้นรถตามลำดับน้ำหนัก · v398 (ผู้ใช้ขอ): ชั่งเองทีละกล่องจนครบ 3 กล่อง (แตะกล่อง → ขึ้นเครื่องชั่ง เข็มหมุน · ลงจากเครื่องแล้วติดป้ายน้ำหนัก) แล้วจึงเลือกขนขึ้นรถตามลำดับ */
   c7Truck(_i, _b, _m, r) { const light = !!r.lv, V = shuffle(range(1, 7)).slice(0, 3), order = [0, 1, 2].sort((a, b) => light ? V[a] - V[b] : V[b] - V[a]), K = ['mint', 'yellow', 'lilac'];
-    return { ready: false, init(st) { st.on = []; st.last = -1; },
-      ask: () => `อ่านเครื่องชั่ง แล้วขนกล่องขึ้นรถ เริ่มจากกล่องที่${light ? 'เบา' : 'หนัก'}ที่สุด แล้ว${light ? 'เบา' : 'หนัก'}รองลงมาตามลำดับ`,
-      hint: st => st.wrong >= 2 ? `วิธีคิดทีละขั้น: อ่านเลขที่เข็มชี้ของทุกเครื่อง → เลือกเลขที่${light ? 'น้อย' : 'มาก'}ที่สุดที่ยังเหลือ` : `เลขมากกว่า = หนักกว่า · หากล่องที่${light ? 'เบา' : 'หนัก'}ที่สุดที่ยังเหลือ`,
+    const FX = i => 64 + i * 96, FY = 318, DX = 176, DY = 22, DW = 180, PY = DY + DW * .3, PX = DX + DW / 2;
+    return { ready: false, init(st) { st.on = []; st.last = -1; st.w = []; st.cur = -1; st.spin = -1; st.prev = -1; },
+      ask: st => st.w.length < 3 ? `ชั่งกล่องทีละใบ: แตะกล่องเพื่อวางบนเครื่องชั่ง แล้วอ่านเข็ม (ชั่งแล้ว ${st.w.length} / 3)` : `ชั่งครบแล้ว! ขนกล่องขึ้นรถ เริ่มจากกล่องที่${light ? 'เบา' : 'หนัก'}ที่สุด แล้ว${light ? 'เบา' : 'หนัก'}รองลงมา`,
+      hint: st => st.w.length < 3 ? 'แตะกล่องที่ยังไม่ได้ชั่ง ให้ครบทั้ง 3 กล่อง' : st.wrong >= 2 ? `วิธีคิดทีละขั้น: ดูป้ายน้ำหนักบนกล่อง → เลือกเลขที่${light ? 'น้อย' : 'มาก'}ที่สุดที่ยังเหลือ` : `เลขมากกว่า = หนักกว่า · หากล่องที่${light ? 'เบา' : 'หนัก'}ที่สุดที่ยังเหลือ`,
       draw(st) { let s = p1Sky({ ground: 268, gc: '#D7D3E4', gc2: '#CFCAE0' });
-        V.forEach((v, i) => { const x = 14 + i * 120, on = st.on.includes(i); s += `<g${on ? '' : ` data-t="b${i}" class="ad1-tap"`}><rect x="${x}" y="66" width="110" height="190" fill="transparent"/>${c7Dial(x, 104, 110, on ? 0 : v, 'kg', 'sky', st.pc === 0 && !on ? 0 : on ? (st.last === i ? v : 0) : v)}${on ? '' : c7Box(x + 55, 138, 64, 46, K[i])}</g>`;
-          if (st.help) s += ad1T(x + 55, 262, `${v} กก.`, { s: 15, c: '#E04D5E', th: 1 }); });
-        let cargo = st.on.map((i, j) => { const b = c7Box(30 + j * 50, -70, 46, 40, K[i], V[i]); return i === st.last ? `<g class="sx-fly" style="--fx:${14 + i * 120 + 55 - (372 + 30 + j * 50)}px;--fy:${138 - 230}px">${b}</g>` : b; }).join('');
-        s += `<g class="c7-go">${c7Truck(372, 300, cargo)}</g>` + ad1Bubble(470, 40, 230, `${light ? 'เบา' : 'หนัก'}ที่สุดก่อน: ${st.on.map(i => V[i]).join(' → ')}${st.on.length < 3 ? (st.on.length ? ' → ' : '') + '?' : ''}`);
-        st.last = -1; return s; }, after: c7Spin,
-      tap(t, st) { const i = +t.slice(1); if (st.on.includes(i)) return; if (i !== order[st.on.length]) return { bad: null }; st.on.push(i); st.last = i; sfx.pop && sfx.pop(st.on.length + 2); if (st.on.length === 3) st.win = true; },
-      solve(st) { st.on = order.slice(); }, key: st => 'b' + order[st.on.length], steps: [], dots: () => [], doneMs: 2000,
+        const v = st.cur >= 0 ? V[st.cur] : 0; s += c7Dial(DX, DY, DW, v, 'kg', 'sky', st.spin >= 0 ? 0 : v) + ad1T(PX, DY + DW * 1.25 + 18, 'เครื่องชั่ง', { s: 13, c: '#8E86B5', th: 1 });
+        const tag = (x, y, i) => `<rect x="${x - 26}" y="${y}" width="52" height="22" rx="8" fill="#FFFDF8" stroke="#2B2550" stroke-width="1.4"/>` + ad1T(x, y + 16, `${V[i]} กก.`, { s: 13, th: 1 });
+        [0, 1, 2].forEach(i => { if (st.on.includes(i)) return; const onSc = st.cur === i, x = onSc ? PX : FX(i), y = onSc ? PY + 2 : FY, can = st.w.length < 3 ? !onSc : true;
+          let b = c7Box(x, y, onSc ? 64 : 62, onSc ? 46 : 46, K[i]) + (st.w.includes(i) && !onSc ? tag(x, y - 30, i) : '');
+          if (onSc && st.spin === i) b = `<g class="sx-fly" style="--fx:${FX(i) - PX}px;--fy:${FY - PY}px">${b}</g>`; else if (!onSc && st.prev === i) b = `<g class="sx-fly" style="--fx:${PX - FX(i)}px;--fy:${PY - FY}px">${b}</g>`;
+          s += can ? `<g data-t="b${i}" class="ad1-tap${st.w.length < 3 && !st.w.includes(i) ? ' sx-pulse' : ''}"><rect x="${x - 44}" y="${y - 70}" width="88" height="76" fill="transparent"/>${b}</g>` : b; });
+        let cargo = st.on.map((i, j) => { const b = c7Box(30 + j * 50, -70, 46, 40, K[i], V[i]); return i === st.last ? `<g class="sx-fly" style="--fx:${(st.cur === i ? PX : FX(i)) - (390 + 30 + j * 50)}px;--fy:${(st.cur === i ? PY : FY) - 230}px">${b}</g>` : b; }).join('');
+        s += `<g class="c7-go">${c7Truck(390, 300, cargo)}</g>`;
+        if (st.w.length >= 3) s += ad1Bubble(490, 40, 200, `${light ? 'เบา' : 'หนัก'}ที่สุดก่อน: ${st.on.map(i => V[i]).join(' → ')}${st.on.length < 3 ? (st.on.length ? ' → ' : '') + '?' : ''}`);
+        st.last = -1; st.spin = -1; st.prev = -1; return s; }, after: c7Spin,
+      tap(t, st) { const i = +t.slice(1); if (st.on.includes(i)) return;
+        if (st.w.length < 3) { if (st.cur === i) return; st.prev = st.cur; st.cur = i; st.spin = i; if (!st.w.includes(i)) st.w.push(i); sfx.pop && sfx.pop(st.w.length + 1); return; }
+        if (i !== order[st.on.length]) return { bad: null }; st.on.push(i); st.last = i; if (st.cur === i) st.cur = -1; sfx.pop && sfx.pop(st.on.length + 2); if (st.on.length === 3) st.win = true; },
+      solve(st) { st.w = [0, 1, 2]; st.on = order.slice(); st.cur = -1; }, key: st => 'b' + (st.w.length < 3 ? [0, 1, 2].find(i => !st.w.includes(i)) : order[st.on.length]), steps: [], dots: () => [], doneMs: 2000,
       revealMsg: () => 'เรียงได้ว่า ' + order.map(i => V[i] + ' กก.').join(' → '), doneMsg: () => `เยี่ยม! ${order.map(i => V[i]).join(' → ')} กิโลกรัม` }; },
 
   /* 244 ชั่งเป็นขีด: ตกปลาแล้วอ่านน้ำหนักเป็นขีด */

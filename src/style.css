@@ -5539,3 +5539,24 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .stf-tf{gap:clamp(10px,2vw,22px)}
 .tf .dot.gone{opacity:.35;position:relative}
 .tf .dot.gone::after{content:'';position:absolute;left:-14%;right:-14%;top:44%;height:13%;background:#E04D5E;border-radius:4px;transform:rotate(-45deg)}
+/* v398 ตาชั่ง ป.1 ด่าน 243–244: หน้าปัดใหญ่ชัด ตัวหนังสือรอบ ๆ เล็กลง */
+.sscale.big{--ss:clamp(190px,27cqw,290px)}
+.wq-sc{gap:clamp(28px,6cqw,80px)}
+.wq-sm .sentence{font-size:clamp(18px,2.2vw,24px)}
+.wq-sm .opts .opt{font-size:clamp(17px,2vw,22px)}
+.wq-sm .cap{font-size:clamp(14px,1.6vw,17px)}
+.wq-row{gap:clamp(20px,3vw,40px);align-items:center}
+.wq-row .opts{flex-direction:column}
+/* v398 เกมเสริม: ป้ายถูกต้องกลางภาพ */
+.cm1.ad1{position:relative}
+.ad1-ok{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:14px 30px 14px 16px;border-radius:999px;background:#2FBF8C;color:#fff;box-shadow:0 10px 30px rgba(30,156,112,.35),0 0 0 6px rgba(255,255,255,.85);font-size:clamp(24px,3vw,36px);pointer-events:none;z-index:5;animation:ad1ok .5s cubic-bezier(.3,1.6,.5,1) both}
+.ad1-okic{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#fff;color:#1E9C70;font-weight:900}
+@keyframes ad1ok{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}}
+/* v398 ชั้นวางของในเกม ป.1 ด่าน 253: ใหญ่แบบหน้าสอน · ชั้นวางซ้าย คำตอบขวา */
+.shelf-wrap.big .shelf,.shelf-wrap.big .sh-cols{grid-template-columns:72px repeat(3,clamp(78px,10.5cqw,112px));gap:8px}
+.shelf-wrap.big .sh-lab{font-size:16px;justify-content:center;padding:0}
+.shelf-wrap.big .sh-cols{font-size:15px}.shelf-wrap.big .sh-cols span:first-child{width:auto}
+.shelf-wrap.big .sh-cell{padding:10px}
+.shq-row{gap:clamp(20px,3vw,44px);align-items:center}
+.shq-row .opts{flex-direction:column}
+.sc-nm{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);white-space:nowrap;padding:3px 10px;border-radius:999px;background:#2B2550;color:#fff;font-size:clamp(13px,1.4vw,16px);font-weight:700;pointer-events:none;z-index:3;animation:popIn .35s var(--spring)}

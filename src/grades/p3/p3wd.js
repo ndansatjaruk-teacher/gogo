@@ -4,7 +4,7 @@
    · เปลี่ยนหลายหน่วย · เทียบหน่วยใหญ่ก่อน · ตั้งสองหน่วย w3dCol · ผังโจทย์) → ลงมือเอง (คง simW2Weigh simW3Tool simUnitStair simW2Cmp
    · ชิปแทน simW3Guess ปุ่ม − + และ simW2Units ปุ่ม ± 1 ขีด) → ② ทำให้ดู (ดินสอ) → ③ ลองทำ · ตัด w3demo (ปุ่มขั้นต่อไป) และ "ลองทำเอง" · วางต่อจาก p3ld.js
    ========================================================= */
-const wt3dDial = (g, kind, e, x, y, k = .8, col = 'mint') => s9dG(w2DialSVG(g, kind, { items: e ? [e] : null, col }), x, y, k);
+const wt3dDial = (g, kind, e, x, y, k = .8, col = 'mint') => s9dG(w2DialSVG(g, kind, { items: e ? [e] : null, col }), x, y + (e ? -W2_VY * k : 0), k); /* v398 (ผู้ใช้ขอ — รูปเกินกรอบ): ของบนจานอยู่เหนือ viewBox (W2_VY) — เลื่อนลงให้ y คือขอบบนของรูปทั้งชิ้น */
 const wt3dRow = (items, y0 = 40, dy = 34, x = 30) => items.map(([t, col], i) => h6dT(x, y0 + i * dy, t, col || H6C.ink, 'r4d-sm', 'start')).join('');
 const wt3dGuess = (title, name, real, unit, opts) => q5dChip(title, `${name}หนักประมาณเท่าไร แตะเลือก<b>คำตอบ</b>`, opts, v => `${v} ${unit}`, v => { const step = unit === 'กิโลกรัม' ? 1000 : 100, R = real / step, bar = (y, n, col, t) => `<rect x="30" y="${y}" width="${n * 40}" height="26" rx="6" fill="${col}"/>` + h6dT(40 + n * 40, y + 20, t, col, 'r4d-sm', 'start');
   return v == null ? { s: bar(40, R, '#9AD6F5', 'ชั่งจริง ?'), H: 130, note: 'แตะคำตอบที่คิดว่าใกล้ที่สุด' } : { s: bar(40, R, '#5B9BD5', `ชั่งจริง ${R} ${unit}`) + bar(80, v, Math.abs(v - R) <= 1 ? H6C.g : H6C.o, `คาด ${v} ${unit}`), H: 130, note: `ความคลาดเคลื่อน = ${Math.max(v, R)} − ${Math.min(v, R)} = <b>${Math.abs(v - R)} ${unit}</b>${Math.abs(v - R) <= 1 ? ' ใกล้มาก!' : ''}` }; });

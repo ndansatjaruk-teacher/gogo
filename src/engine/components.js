@@ -825,7 +825,7 @@ function scaleSVG(v, unit = 'kg', col = 'sky') {
 }
 /* scale with objects on the plate. o = { v, unit, e, n, col, interactive, onSet } */
 function springScale(o) {
-  const el = h('div', { class: 'sscale' + (o.sm ? ' sm' : '') + (o.interactive ? ' ia' : '') });
+  const el = h('div', { class: 'sscale' + (o.sm ? ' sm' : '') + (o.big ? ' big' : '') + (o.interactive ? ' ia' : '') });
   const top = h('div', { class: 'ss-top' }), dial = h('div', { class: 'ss-dial', html: scaleSVG(o.v || 0, o.unit, o.col || 'sky') });
   const items = o.list || range(1, o.n || 0).map(() => o.e);
   items.forEach((e, i) => top.append(h('span', { class: 'ss-it', style: { animationDelay: i * .05 + 's' } }, art(e))));
@@ -870,7 +870,7 @@ function shelf(rows, opts = {}) {
   const w = h('div', { class: 'shelf' });
   [...rows].reverse().forEach((r, k) => { const ri = rows.length - 1 - k;
     w.append(h('div', { class: 'sh-lab' }, `ชั้นที่ ${ri + 1}`), ...r.map((e, ci) => h('div', { class: 'sh-cell' + (opts.hl && opts.hl[0] === ri && opts.hl[1] === ci ? ' on' : ''), 'data-r': ri, 'data-c': ci }, art(e)))); });
-  return h('div', { class: 'shelf-wrap' }, w, h('div', { class: 'sh-cols' }, h('span'), h('span', null, 'ข้างซ้าย'), h('span', null, 'ตรงกลาง'), h('span', null, 'ข้างขวา')));
+  return h('div', { class: 'shelf-wrap' + (opts.big ? ' big' : '') }, w, h('div', { class: 'sh-cols' }, h('span'), h('span', null, 'ข้างซ้าย'), h('span', null, 'ตรงกลาง'), h('span', null, 'ข้างขวา')));
 }
 /* race lanes: racers [{ name, e, pos (0..1) }] — finish line on the right */
 function raceTrack(racers, opts = {}) {
