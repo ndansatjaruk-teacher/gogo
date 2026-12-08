@@ -5546,6 +5546,27 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .stf-tf{gap:clamp(10px,2vw,22px)}
 .tf .dot.gone{opacity:.35;position:relative}
 .tf .dot.gone::after{content:'';position:absolute;left:-14%;right:-14%;top:44%;height:13%;background:#E04D5E;border-radius:4px;transform:rotate(-45deg)}
+/* v398 ตาชั่ง ป.1 ด่าน 243–244: หน้าปัดใหญ่ชัด ตัวหนังสือรอบ ๆ เล็กลง */
+.sscale.big{--ss:clamp(190px,27cqw,290px)}
+.wq-sc{gap:clamp(28px,6cqw,80px)}
+.wq-sm .sentence{font-size:clamp(18px,2.2vw,24px)}
+.wq-sm .opts .opt{font-size:clamp(17px,2vw,22px)}
+.wq-sm .cap{font-size:clamp(14px,1.6vw,17px)}
+.wq-row{gap:clamp(20px,3vw,40px);align-items:center}
+.wq-row .opts{flex-direction:column}
+/* v398 เกมเสริม: ป้ายถูกต้องกลางภาพ */
+.cm1.ad1{position:relative}
+.ad1-ok{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:14px 30px 14px 16px;border-radius:999px;background:#2FBF8C;color:#fff;box-shadow:0 10px 30px rgba(30,156,112,.35),0 0 0 6px rgba(255,255,255,.85);font-size:clamp(24px,3vw,36px);pointer-events:none;z-index:5;animation:ad1ok .5s cubic-bezier(.3,1.6,.5,1) both}
+.ad1-okic{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#fff;color:#1E9C70;font-weight:900}
+@keyframes ad1ok{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}}
+/* v398 ชั้นวางของในเกม ป.1 ด่าน 253: ใหญ่แบบหน้าสอน · ชั้นวางซ้าย คำตอบขวา */
+.shelf-wrap.big .shelf,.shelf-wrap.big .sh-cols{grid-template-columns:72px repeat(3,clamp(78px,10.5cqw,112px));gap:8px}
+.shelf-wrap.big .sh-lab{font-size:16px;justify-content:center;padding:0}
+.shelf-wrap.big .sh-cols{font-size:15px}.shelf-wrap.big .sh-cols span:first-child{width:auto}
+.shelf-wrap.big .sh-cell{padding:10px}
+.shq-row{gap:clamp(20px,3vw,44px);align-items:center}
+.shq-row .opts{flex-direction:column}
+.sc-nm{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);white-space:nowrap;padding:3px 10px;border-radius:999px;background:#2B2550;color:#fff;font-size:clamp(13px,1.4vw,16px);font-weight:700;pointer-events:none;z-index:3;animation:popIn .35s var(--spring)}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -8410,7 +8431,7 @@ function scaleSVG(v, unit = 'kg', col = 'sky') {
 }
 /* scale with objects on the plate. o = { v, unit, e, n, col, interactive, onSet } */
 function springScale(o) {
-  const el = h('div', { class: 'sscale' + (o.sm ? ' sm' : '') + (o.interactive ? ' ia' : '') });
+  const el = h('div', { class: 'sscale' + (o.sm ? ' sm' : '') + (o.big ? ' big' : '') + (o.interactive ? ' ia' : '') });
   const top = h('div', { class: 'ss-top' }), dial = h('div', { class: 'ss-dial', html: scaleSVG(o.v || 0, o.unit, o.col || 'sky') });
   const items = o.list || range(1, o.n || 0).map(() => o.e);
   items.forEach((e, i) => top.append(h('span', { class: 'ss-it', style: { animationDelay: i * .05 + 's' } }, art(e))));
@@ -8455,7 +8476,7 @@ function shelf(rows, opts = {}) {
   const w = h('div', { class: 'shelf' });
   [...rows].reverse().forEach((r, k) => { const ri = rows.length - 1 - k;
     w.append(h('div', { class: 'sh-lab' }, `ชั้นที่ ${ri + 1}`), ...r.map((e, ci) => h('div', { class: 'sh-cell' + (opts.hl && opts.hl[0] === ri && opts.hl[1] === ci ? ' on' : ''), 'data-r': ri, 'data-c': ci }, art(e)))); });
-  return h('div', { class: 'shelf-wrap' }, w, h('div', { class: 'sh-cols' }, h('span'), h('span', null, 'ข้างซ้าย'), h('span', null, 'ตรงกลาง'), h('span', null, 'ข้างขวา')));
+  return h('div', { class: 'shelf-wrap' + (opts.big ? ' big' : '') }, w, h('div', { class: 'sh-cols' }, h('span'), h('span', null, 'ข้างซ้าย'), h('span', null, 'ตรงกลาง'), h('span', null, 'ข้างขวา')));
 }
 /* race lanes: racers [{ name, e, pos (0..1) }] — finish line on the right */
 function raceTrack(racers, opts = {}) {
@@ -9963,13 +9984,13 @@ Object.assign(Q, {
   readScale({ a, v, unit = 'kg', col }) {
     const u = unit === 'kd' ? 'ขีด' : 'กิโลกรัม';
     return { prompt: `${a.name}หนักกี่${u}?`, say: `${a.name} หนักกี่${u}`,
-      mount(bd, ctx) { bd.append(springScale({ v, unit, e: a.e, n: 3, col: col || pick(['sky', 'mint', 'coral', 'lilac', 'yellow']), label: a.name }), h('div', { class: 'rowstack' }, answerBox(ctx, v, { hint: unit === 'kd' ? 'ตัวเลขบนหน้าปัดบอกกิโลกรัม ระหว่างตัวเลขมี 10 ขีด นับทีละขีดจาก 0' : 'ดูว่าเข็มชี้ที่ตัวเลขใด' }), h('div', { class: 'cap', style: { fontSize: '20px' } }, u))); } };
+      mount(bd, ctx) { bd.append(springScale({ v, unit, e: a.e, n: 3, big: true, col: col || pick(['sky', 'mint', 'coral', 'lilac', 'yellow']), label: a.name }), h('div', { class: 'rowstack' }, answerBox(ctx, v, { hint: unit === 'kd' ? 'ตัวเลขบนหน้าปัดบอกกิโลกรัม ระหว่างตัวเลขมี 10 ขีด นับทีละขีดจาก 0' : 'ดูว่าเข็มชี้ที่ตัวเลขใด' }), h('div', { class: 'cap', style: { fontSize: '20px' } }, u))); } };
   },
   /* practice: set the needle */
   setScale({ a, v, unit = 'kg' }) {
     const u = unit === 'kd' ? 'ขีด' : 'กิโลกรัม';
     return { prompt: `${a.name}หนัก <span class="hl">${v} ${u}</span> หมุนเข็มให้ชี้ถูกตำแหน่ง`, say: `${a.name} หนัก ${WORD[v] || v} ${u} หมุนเข็มให้ชี้ถูกตำแหน่ง`,
-      mount(bd, ctx) { let cur = 0; const sc = springScale({ v: 0, unit, e: a.e, n: 3, interactive: true, col: 'mint', onSet: x => { cur = x; read.textContent = `${x} ${u}`; } }), read = h('b', { class: 'num ss-read' }, `0 ${u}`);
+      mount(bd, ctx) { let cur = 0; const sc = springScale({ v: 0, unit, e: a.e, n: 3, big: true, interactive: true, col: 'mint', onSet: x => { cur = x; read.textContent = `${x} ${u}`; } }), read = h('b', { class: 'num ss-read' }, `0 ${u}`);
         bd.append(h('div', { class: 'colstack' }, sc, h('div', { class: 'cap' }, 'แตะหรือลากบนหน้าปัดเพื่อหมุนเข็ม'), read, checkButton('ตรวจคำตอบ', () => ctx.check(cur === v, cur > v ? `เกินไป ${cur - v} ${u}` : `ยังขาดอีก ${v - cur} ${u}`)))); } };
   },
   /* practice: compare two scales; ขีด version also asks "by how much" */
@@ -9977,18 +9998,18 @@ Object.assign(Q, {
     const u = unit === 'kd' ? 'ขีด' : 'กิโลกรัม', right = va > vb ? 'หนักกว่า' : va < vb ? 'เบากว่า' : 'หนักเท่ากับ';
     return { prompt: `${a.name} ... ${b.name}${diff ? ' อยู่กี่' + u : ''}`, say: `${a.name} กับ ${b.name} เลือกคำ`,
       mount(bd, ctx) { const blank = h('span', { class: 'blank' }, '?'), step2 = h('div', { class: 'rowstack', style: { display: 'none' } });
-        const scales = h('div', { class: 'rowstack' }, springScale({ v: va, unit, e: a.e, n: 2, sm: true, col: 'coral', label: `${a.name} ${va} ${u}` }), springScale({ v: vb, unit, e: b.e, n: 2, sm: true, col: 'sky', label: `${b.name} ${vb} ${u}` }));
+        const scales = h('div', { class: 'rowstack wq-sc' }, springScale({ v: va, unit, e: a.e, n: 2, big: true, col: 'coral', label: a.name }), springScale({ v: vb, unit, e: b.e, n: 2, big: true, col: 'sky', label: b.name })); /* v398 (ผู้ใช้ขอ): ตาชั่งใหญ่ชัด ไม่บอกน้ำหนักเป็นตัวหนังสือ (ให้อ่านเข็มเอง) */
         const sent = h('div', { class: 'sentence' }, h('span', { class: 'lab' }, a.name), blank, h('span', { class: 'lab' }, b.name));
         const ch = wordChoices(diff && va !== vb ? { check: (ok, hint) => { if (ok) { ch.style.display = 'none'; step2.style.display = ''; sfx.pop(4); ctx.say('ใช่แล้ว! แล้วต่างกันอยู่กี่' + u); } else ctx.check(false, hint); } } : ctx, right, blank, 'เข็มชี้ที่จำนวนมากกว่า = หนักกว่า', va === vb ? W_WORDS : W_WORDS);
         if (diff && va !== vb) step2.append(h('span', { class: 'cap', style: { fontSize: '20px' } }, 'อยู่'), answerBox(ctx, Math.abs(va - vb), { hint: `${Math.max(va, vb)} − ${Math.min(va, vb)}` }), h('span', { class: 'cap', style: { fontSize: '20px' } }, u));
-        bd.append(h('div', { class: 'colstack' }, scales, sent, ch, step2)); } };
+        bd.append(h('div', { class: 'rowstack wq-sm wq-row' }, scales, h('div', { class: 'colstack' }, sent, ch, step2))); } }; /* ตาชั่งซ้าย คำถามขวา — ตาชั่งใหญ่ได้เต็มที่ */
   },
   scalesExtreme({ items, unit = 'kg', which = 'max' }) {
     const u = unit === 'kd' ? 'ขีด' : 'กิโลกรัม', f = which === 'max' ? Math.max : Math.min, tv = f(...items.map(x => x.v)), right = items.find(x => x.v === tv).name, q = `สิ่งใด${which === 'max' ? 'หนักที่สุด' : 'เบาที่สุด'}?`;
     return { prompt: q, say: q, mount(bd, ctx) { const cols = ['coral', 'sky', 'mint', 'lilac'];
-      const row = h('div', { class: 'rowstack' }, ...items.map((x, i) => { const sc = springScale({ v: x.v, unit, e: x.e, n: 2, sm: true, col: cols[i % 4], label: x.name }); sc.dataset.i = i; return sc; }));
+      const row = h('div', { class: 'rowstack' }, ...items.map((x, i) => { const sc = springScale({ v: x.v, unit, e: x.e, n: 2, sm: items.length > 3, col: cols[i % 4], label: x.name }); sc.dataset.i = i; return sc; }));
       ixTapFig(row, ':scope > [data-i]', ctx, i => items[i].name === right, which === 'max' ? 'อ่านน้ำหนักทุกอัน แล้วหาจำนวนที่มากที่สุด' : 'อ่านน้ำหนักทุกอัน แล้วหาจำนวนที่น้อยที่สุด');
-      bd.append(h('div', { class: 'colstack' }, row, h('div', { class: 'cap ixcap' }, 'แตะเครื่องชั่งของสิ่งที่ใช่'))); } };
+      bd.append(h('div', { class: 'colstack wq-sm' }, row, h('div', { class: 'cap ixcap' }, 'แตะเครื่องชั่งของสิ่งที่ใช่'))); } };
   }
 });
 
@@ -10021,9 +10042,9 @@ Object.assign(Q, {
     const COL = ['ข้างซ้าย', 'ตรงกลาง', 'ข้างขวา'];
     if (ask === 'where') { const right = `ชั้นที่ ${r + 1} ${COL[c]}`, wrong = shuffle([[r, (c + 1) % 3], [(r + 1) % rows.length, c], [(r + rows.length - 1) % rows.length, (c + 2) % 3]]).slice(0, 2).map(([a, b]) => `ชั้นที่ ${a + 1} ${COL[b]}`);
       const q = `${names[rows[r][c]]}วางอยู่ชั้นใด ตำแหน่งใด?`;
-      return { prompt: q, say: q, mount(bd, ctx) { bd.append(h('div', { class: 'colstack' }, h('div', { class: 'shq' }, art(rows[r][c]), h('b', null, names[rows[r][c]])), shelf(rows))); /* v204 (ผู้ใช้ขอ): ถามถึงผลไม้ใด ใส่รูปด้วย */ bd.append(choices(ctx, shuffle([right, ...wrong]).map(x => ({ value: x, label: x })), right, { hint: 'ชั้นที่ 1 อยู่ล่างสุด นับขึ้นไป แล้วดูว่าอยู่ข้างซ้าย ตรงกลาง หรือข้างขวา' })); bd.querySelectorAll('.opt').forEach(o => o.classList.add('txt')); } }; }
+      return { prompt: q, say: q, mount(bd, ctx) { bd.append(h('div', { class: 'rowstack shq-row' }, shelf(rows, { big: true }), h('div', { class: 'colstack' }, h('div', { class: 'shq' }, art(rows[r][c]), h('b', null, names[rows[r][c]])), (bd.__shc = h('div'))))); /* v204: ถามถึงผลไม้ใด ใส่รูปด้วย · v398 (ผู้ใช้ขอ): ชั้นวางใหญ่แบบหน้าสอนทุกข้อ */ bd.__shc.append(choices(ctx, shuffle([right, ...wrong]).map(x => ({ value: x, label: x })), right, { hint: 'ชั้นที่ 1 อยู่ล่างสุด นับขึ้นไป แล้วดูว่าอยู่ข้างซ้าย ตรงกลาง หรือข้างขวา' })); bd.querySelectorAll('.opt').forEach(o => o.classList.add('txt')); } }; }
     const e = rows[r][c], q = `ชั้นที่ ${r + 1} ${COL[c]} วางผลไม้ใด?`, opts = shuffle([e, ...shuffle(rows.flat().filter(x => x !== e)).slice(0, 2)]);
-    return { prompt: q, say: q, mount(bd, ctx) { bd.append(shelf(rows)); bd.append(choices(ctx, opts.map(x => ({ value: x, node: h('span', { class: 'opt-art' }, art(x), h('b', null, names[x])) })), e, { hint: 'ชั้นที่ 1 อยู่ล่างสุด' })); } };
+    return { prompt: q, say: q, mount(bd, ctx) { const c2 = h('div', { class: 'colstack' }); bd.append(h('div', { class: 'rowstack shq-row' }, shelf(rows, { big: true }), c2)); c2.append(choices(ctx, opts.map(x => ({ value: x, node: h('span', { class: 'opt-art' }, art(x), h('b', null, names[x])) })), e, { hint: 'ชั้นที่ 1 อยู่ล่างสุด' })); } };
   },
   /* practice: race — who finished k-th / which place did X get */
   raceAsk({ racers, ask, k, who }) {
@@ -48491,8 +48512,10 @@ Object.assign(Q, {
           if (st.step < g.steps.length) { paint(); choices(); return; }
           finish(btn);
         }
+        const okBadge = () => { wrap.querySelectorAll('.ad1-ok').forEach(x => x.remove()); const b = h('div', { class: 'ad1-ok', role: 'status' }, h('span', { class: 'ad1-okic' }, '✓'), h('b', null, k >= R.length - 1 ? 'ถูกต้อง! ครบทุกข้อแล้ว' : 'ถูกต้อง!'));
+          const R0 = wrap.getBoundingClientRect(), R1 = svg.getBoundingClientRect(), z = wrap.offsetWidth ? R0.width / wrap.offsetWidth : 1; b.style.left = ((R1.left + R1.width / 2 - R0.left) / z) + 'px'; b.style.top = ((R1.top + R1.height / 2 - R0.top) / z) + 'px'; wrap.append(b); setTimeout(() => b.remove(), (g.doneMs || 1600) - 80); };
         function finish(btn) { /* v357 แยกออกมา: เกมแตะในภาพ (st.win) จบข้อได้โดยไม่มีปุ่มคำตอบ */
-          busy = true; st.done = true; paint(); btn && btn.classList.add('on'); opts.querySelectorAll('button').forEach(b => b !== btn && (b.disabled = true)); requestAnimationFrame(() => svg.classList.add('ad1-done'));
+          busy = true; st.done = true; paint(); btn && btn.classList.add('on'); okBadge(); /* v398 (ผู้ใช้ขอ): ทำถูกแล้วขึ้นป้าย “ถูกต้อง!” ชัด ๆ บนภาพ ไม่ใช่เปลี่ยนข้อไปเฉย ๆ */ opts.querySelectorAll('button').forEach(b => b !== btn && (b.disabled = true)); requestAnimationFrame(() => svg.classList.add('ad1-done'));
           const r = R[k]; msg.textContent = g.doneMsg ? g.doneMsg(st) : r.kind === 'rocket' ? `ถูกต้อง! ${r.a} + ${r.b} = 10` : r.kind === 'towerMiss' ? `ถูกต้อง! ใต้ผ้ามี ${g.steps[0].ans} ชิ้น` : `ถูกต้อง! ${r.a} + ${r.b} = ${r.a + r.b}`;
           setTimeout(() => { svg.classList.remove('ad1-done'); k++; if (k >= R.length) { k = R.length - 1; ctx.check(true); return; } round(); }, g.doneMs || 1600);
         }
@@ -49422,19 +49445,27 @@ Object.assign(AD1_GAMES, {
       tap(t, st) { if (t === 'go') { if (st.n === v) { st.win = true; return; } return { bad: `เข็มชี้ที่ ${st.n} ยังไม่ใช่ ${v}` }; } if (t[0] === 's') { if (st.n >= 7) return; st.n++; sfx.pop && sfx.pop(st.n); return; } if (t[0] === 'o') { st.n--; } },
       solve(st) { st.n = v; }, key: st => st.n < v ? 's0' : st.n > v ? 'o0' : 'go', steps: [], dots: () => [], doneMsg: () => `ส่งของแล้ว! ส้ม ${v} กิโลกรัม` }; },
 
-  /* 243 เปรียบเทียบกิโลกรัม: ขนกล่องขึ้นรถตามลำดับน้ำหนัก */
+  /* 243 เปรียบเทียบกิโลกรัม: ขนกล่องขึ้นรถตามลำดับน้ำหนัก · v398 (ผู้ใช้ขอ): ชั่งเองทีละกล่องจนครบ 3 กล่อง (แตะกล่อง → ขึ้นเครื่องชั่ง เข็มหมุน · ลงจากเครื่องแล้วติดป้ายน้ำหนัก) แล้วจึงเลือกขนขึ้นรถตามลำดับ */
   c7Truck(_i, _b, _m, r) { const light = !!r.lv, V = shuffle(range(1, 7)).slice(0, 3), order = [0, 1, 2].sort((a, b) => light ? V[a] - V[b] : V[b] - V[a]), K = ['mint', 'yellow', 'lilac'];
-    return { ready: false, init(st) { st.on = []; st.last = -1; },
-      ask: () => `อ่านเครื่องชั่ง แล้วขนกล่องขึ้นรถ เริ่มจากกล่องที่${light ? 'เบา' : 'หนัก'}ที่สุด แล้ว${light ? 'เบา' : 'หนัก'}รองลงมาตามลำดับ`,
-      hint: st => st.wrong >= 2 ? `วิธีคิดทีละขั้น: อ่านเลขที่เข็มชี้ของทุกเครื่อง → เลือกเลขที่${light ? 'น้อย' : 'มาก'}ที่สุดที่ยังเหลือ` : `เลขมากกว่า = หนักกว่า · หากล่องที่${light ? 'เบา' : 'หนัก'}ที่สุดที่ยังเหลือ`,
+    const FX = i => 64 + i * 96, FY = 318, DX = 176, DY = 22, DW = 180, PY = DY + DW * .3, PX = DX + DW / 2;
+    return { ready: false, init(st) { st.on = []; st.last = -1; st.w = []; st.cur = -1; st.spin = -1; st.prev = -1; },
+      ask: st => st.w.length < 3 ? `ชั่งกล่องทีละใบ: แตะกล่องเพื่อวางบนเครื่องชั่ง แล้วอ่านเข็ม (ชั่งแล้ว ${st.w.length} / 3)` : `ชั่งครบแล้ว! ขนกล่องขึ้นรถ เริ่มจากกล่องที่${light ? 'เบา' : 'หนัก'}ที่สุด แล้ว${light ? 'เบา' : 'หนัก'}รองลงมา`,
+      hint: st => st.w.length < 3 ? 'แตะกล่องที่ยังไม่ได้ชั่ง ให้ครบทั้ง 3 กล่อง' : st.wrong >= 2 ? `วิธีคิดทีละขั้น: ดูป้ายน้ำหนักบนกล่อง → เลือกเลขที่${light ? 'น้อย' : 'มาก'}ที่สุดที่ยังเหลือ` : `เลขมากกว่า = หนักกว่า · หากล่องที่${light ? 'เบา' : 'หนัก'}ที่สุดที่ยังเหลือ`,
       draw(st) { let s = p1Sky({ ground: 268, gc: '#D7D3E4', gc2: '#CFCAE0' });
-        V.forEach((v, i) => { const x = 14 + i * 120, on = st.on.includes(i); s += `<g${on ? '' : ` data-t="b${i}" class="ad1-tap"`}><rect x="${x}" y="66" width="110" height="190" fill="transparent"/>${c7Dial(x, 104, 110, on ? 0 : v, 'kg', 'sky', st.pc === 0 && !on ? 0 : on ? (st.last === i ? v : 0) : v)}${on ? '' : c7Box(x + 55, 138, 64, 46, K[i])}</g>`;
-          if (st.help) s += ad1T(x + 55, 262, `${v} กก.`, { s: 15, c: '#E04D5E', th: 1 }); });
-        let cargo = st.on.map((i, j) => { const b = c7Box(30 + j * 50, -70, 46, 40, K[i], V[i]); return i === st.last ? `<g class="sx-fly" style="--fx:${14 + i * 120 + 55 - (372 + 30 + j * 50)}px;--fy:${138 - 230}px">${b}</g>` : b; }).join('');
-        s += `<g class="c7-go">${c7Truck(372, 300, cargo)}</g>` + ad1Bubble(470, 40, 230, `${light ? 'เบา' : 'หนัก'}ที่สุดก่อน: ${st.on.map(i => V[i]).join(' → ')}${st.on.length < 3 ? (st.on.length ? ' → ' : '') + '?' : ''}`);
-        st.last = -1; return s; }, after: c7Spin,
-      tap(t, st) { const i = +t.slice(1); if (st.on.includes(i)) return; if (i !== order[st.on.length]) return { bad: null }; st.on.push(i); st.last = i; sfx.pop && sfx.pop(st.on.length + 2); if (st.on.length === 3) st.win = true; },
-      solve(st) { st.on = order.slice(); }, key: st => 'b' + order[st.on.length], steps: [], dots: () => [], doneMs: 2000,
+        const v = st.cur >= 0 ? V[st.cur] : 0; s += c7Dial(DX, DY, DW, v, 'kg', 'sky', st.spin >= 0 ? 0 : v) + ad1T(PX, DY + DW * 1.25 + 18, 'เครื่องชั่ง', { s: 13, c: '#8E86B5', th: 1 });
+        const tag = (x, y, i) => `<rect x="${x - 26}" y="${y}" width="52" height="22" rx="8" fill="#FFFDF8" stroke="#2B2550" stroke-width="1.4"/>` + ad1T(x, y + 16, `${V[i]} กก.`, { s: 13, th: 1 });
+        [0, 1, 2].forEach(i => { if (st.on.includes(i)) return; const onSc = st.cur === i, x = onSc ? PX : FX(i), y = onSc ? PY + 2 : FY, can = st.w.length < 3 ? !onSc : true;
+          let b = c7Box(x, y, onSc ? 64 : 62, onSc ? 46 : 46, K[i]) + (st.w.includes(i) && !onSc ? tag(x, y - 30, i) : '');
+          if (onSc && st.spin === i) b = `<g class="sx-fly" style="--fx:${FX(i) - PX}px;--fy:${FY - PY}px">${b}</g>`; else if (!onSc && st.prev === i) b = `<g class="sx-fly" style="--fx:${PX - FX(i)}px;--fy:${PY - FY}px">${b}</g>`;
+          s += can ? `<g data-t="b${i}" class="ad1-tap${st.w.length < 3 && !st.w.includes(i) ? ' sx-pulse' : ''}"><rect x="${x - 44}" y="${y - 70}" width="88" height="76" fill="transparent"/>${b}</g>` : b; });
+        let cargo = st.on.map((i, j) => { const b = c7Box(30 + j * 50, -70, 46, 40, K[i], V[i]); return i === st.last ? `<g class="sx-fly" style="--fx:${(st.cur === i ? PX : FX(i)) - (390 + 30 + j * 50)}px;--fy:${(st.cur === i ? PY : FY) - 230}px">${b}</g>` : b; }).join('');
+        s += `<g class="c7-go">${c7Truck(390, 300, cargo)}</g>`;
+        if (st.w.length >= 3) s += ad1Bubble(490, 40, 200, `${light ? 'เบา' : 'หนัก'}ที่สุดก่อน: ${st.on.map(i => V[i]).join(' → ')}${st.on.length < 3 ? (st.on.length ? ' → ' : '') + '?' : ''}`);
+        st.last = -1; st.spin = -1; st.prev = -1; return s; }, after: c7Spin,
+      tap(t, st) { const i = +t.slice(1); if (st.on.includes(i)) return;
+        if (st.w.length < 3) { if (st.cur === i) return; st.prev = st.cur; st.cur = i; st.spin = i; if (!st.w.includes(i)) st.w.push(i); sfx.pop && sfx.pop(st.w.length + 1); return; }
+        if (i !== order[st.on.length]) return { bad: null }; st.on.push(i); st.last = i; if (st.cur === i) st.cur = -1; sfx.pop && sfx.pop(st.on.length + 2); if (st.on.length === 3) st.win = true; },
+      solve(st) { st.w = [0, 1, 2]; st.on = order.slice(); st.cur = -1; }, key: st => 'b' + (st.w.length < 3 ? [0, 1, 2].find(i => !st.w.includes(i)) : order[st.on.length]), steps: [], dots: () => [], doneMs: 2000,
       revealMsg: () => 'เรียงได้ว่า ' + order.map(i => V[i] + ' กก.').join(' → '), doneMsg: () => `เยี่ยม! ${order.map(i => V[i]).join(' → ')} กิโลกรัม` }; },
 
   /* 244 ชั่งเป็นขีด: ตกปลาแล้วอ่านน้ำหนักเป็นขีด */
@@ -49540,9 +49571,9 @@ Object.assign(AD1_GAMES, {
       hint: st => !st.ready ? (st.wrong >= 2 ? `วิธีคิดทีละขั้น: หา${nm(G[tr][tc - 1])}ก่อน → ดูว่าข้างขวาของมันมีอะไร → ข้างบนต้องเป็น${nm(G[tr - 1][tc])} ข้างล่างต้องเป็น${nm(G[tr + 1][tc])}` : `ข้างบนต้องเป็น${nm(G[tr - 1][tc])} ข้างล่างต้องเป็น${nm(G[tr + 1][tc])}`) : st.step === 0 ? 'นับชั้นจากล่างขึ้นบน: ชั้นที่ 1, 2, 3 …' : 'นับช่องจากข้างซ้าย: ช่องที่ 1, 2, 3 …',
       draw(st) { let s = `<rect width="600" height="340" fill="#FFF7EC"/><rect x="${GX - 8}" y="${GY - 8}" width="${C * CW + 16}" height="${R * CH + 16}" rx="14" ${txL('tan')}/>`;
         G.forEach((row, i) => { s += ad1T(GX - 14, GY + i * CH + 32, `ชั้นที่ ${R - i}`, { s: 11, c: st.help && st.ready && st.step === 0 && i === tr ? '#E04D5E' : '#A87140', a: 'end', th: 1 });
-          row.forEach((k, j) => { const x = GX + j * CW, y = GY + i * CH; s += `<g data-t="g${i}_${j}" class="ad1-tap"><rect x="${x + 2}" y="${y + 2}" width="${CW - 4}" height="${CH - 4}" rx="8" fill="#FFFDF8"/>${p1Move('p1-bob', p1Art(set[k][0], x + CW / 2, y + CH - 6, Math.min(40, CW - 6)), -((i * 7 + j * 3) % 10) * .3)}</g>`; }); });
+          row.forEach((k, j) => { const x = GX + j * CW, y = GY + i * CH; s += `<g data-t="g${i}_${j}" class="ad1-tap"><rect x="${x + 2}" y="${y + 2}" width="${CW - 4}" height="${CH - 4}" rx="8" fill="#FFFDF8"/>${p1Art(set[k][0], x + CW / 2, y + CH - 6, Math.min(40, CW - 6))}</g>`; }); }); /* v398 (ผู้ใช้ขอ — ให้เสถียร): ของในชั้นวางนิ่ง ไม่ขยับ แตะง่าย */
         st.bad.forEach(([i, j]) => { const x = GX + j * CW, y = GY + i * CH; s += `<g class="ad1-tag"><rect x="${x + 2}" y="${y + 2}" width="${CW - 4}" height="${CH - 4}" rx="8" fill="none" stroke="#E04D5E" stroke-width="3"/><path d="M${x + 10} ${y + 12} l${CW - 20} 26 M${x + CW - 10} ${y + 12} l-${CW - 20} 26" stroke="#E04D5E" stroke-width="3" stroke-linecap="round"/></g>`; });
-        if (st.found || st.ready) { nb(tr, tc).forEach(([i, j]) => { s += `<rect x="${GX + j * CW}" y="${GY + i * CH}" width="${CW}" height="${CH}" rx="8" fill="#7E6ED6" opacity=".16" stroke="#7E6ED6" stroke-width="2.4" class="tx-pop"/>`; }); s += `<rect x="${GX + tc * CW}" y="${GY + tr * CH}" width="${CW}" height="${CH}" rx="8" fill="#2FBF8C" opacity=".22" stroke="#2FBF8C" stroke-width="3.4"/>`; }
+        if (st.found || st.ready) { nb(tr, tc).forEach(([i, j]) => { s += `<rect x="${GX + j * CW}" y="${GY + i * CH}" width="${CW}" height="${CH}" rx="8" fill="#7E6ED6" opacity=".16" stroke="#7E6ED6" stroke-width="2.4" class="tx-pop"/>`; }); const fx = GX + tc * CW, fy = GY + tr * CH; s += `<rect x="${fx - 2}" y="${fy - 2}" width="${CW + 4}" height="${CH + 4}" rx="9" fill="#2FBF8C" fill-opacity=".38" stroke="#1E9C70" stroke-width="4.5"/>` + p1Art(set[G[tr][tc]][0], fx + CW / 2, fy + CH - 6, Math.min(40, CW - 6)) + `<g class="tx-pop"><circle cx="${fx + CW - 4}" cy="${fy + 4}" r="11" fill="#1E9C70" stroke="#fff" stroke-width="2.4"/><path d="M${fx + CW - 9} ${fy + 4} l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`; } /* v398: ช่องที่ถูกเป็นสีเขียวชัด + เครื่องหมายถูก */
         if (st.help && st.ready && st.step === 1) for (let j = 0; j <= tc; j++) s += txTag(GX + j * CW + CW / 2, GY + tr * CH + 8, j + 1);
         const S = 54, x0 = GX + C * CW + 40, y0 = 70, win = st.ready || st.found; s += `<rect x="${x0 - 10}" y="${y0 - 34}" width="${3 * S + 20}" height="${3 * S + 44}" rx="16" fill="#FFFDF8" stroke="#DCD6EA" stroke-width="2"/>` + ad1T(x0 + 1.5 * S, y0 - 12, win ? 'เจอแล้ว!' : 'ใครถูกล้อมอยู่ตรงกลาง?', { s: 14, c: '#7E6ED6', th: 1 });
         for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) { const cx = x0 + b * S, cy = y0 + a * S, corner = a !== 1 && b !== 1, mid = a === 1 && b === 1;
@@ -52478,7 +52509,7 @@ function busSim(names) {
   return h('div', { class: 'colstack' }, h('div', { class: 'busq' }, lu, h('span', { class: 'bus', html: BUS_SVG })), btn, out);
 }
 function shelfTap(rows) {
-  const sw = shelf(rows), note = h('div', { class: 'word', style: { fontSize: 'clamp(18px,2.2vw,24px)', minHeight: '1.6em' } }, 'แตะผลไม้ช่องไหนก็ได้'), COL = ['ข้างซ้าย', 'ตรงกลาง', 'ข้างขวา'];
+  const sw = shelf(rows, { big: true }), /* v398: ชั้นวางแบบเดียวกับในเกม */ note = h('div', { class: 'word', style: { fontSize: 'clamp(18px,2.2vw,24px)', minHeight: '1.6em' } }, 'แตะผลไม้ช่องไหนก็ได้'), COL = ['ข้างซ้าย', 'ตรงกลาง', 'ข้างขวา'];
   sw.querySelectorAll('.sh-cell').forEach(c => { c.classList.add('ia'); c.style.cursor = 'pointer'; c.onclick = e => { e.stopPropagation(); sw.querySelectorAll('.sh-cell').forEach(x => x.classList.remove('on')); c.classList.add('on'); const r = +c.dataset.r, cc = +c.dataset.c;
     note.innerHTML = `<b>${FRUIT_TH[rows[r][cc]]}</b> อยู่ชั้นที่ ${r + 1} ${COL[cc]}`; sfx.pop(r * 3 + cc); say(note.textContent, true); }; });
   return h('div', { class: 'colstack' }, sw, note);
@@ -52537,7 +52568,12 @@ const LESSONS_CH8 = [
       { t: 'เข้าแถวขึ้นรถ: คนที่อยู่<b>ใกล้รถที่สุด</b>ได้ขึ้นเป็น<b>คนที่ 1</b>', s: 'เข้าแถวขึ้นรถ คนที่อยู่ใกล้รถที่สุดได้ขึ้นเป็นคนที่หนึ่ง', v: el => el.append(busSim(WS8_BUS)) },
       { t: 'จัดอันดับจาก<b>จำนวน</b>: ใครโยนลูกบอลลงตะกร้าได้มากที่สุดได้อันดับที่ 1', v: el => el.append(rankSim(WS8_BALL, 'ลูก', 'ball')) }
     ],
-    game: () => { const HR = mixVals(WS8_HORSE, 'pos'), BS = reshuffle(WS8_BUS), BL = mixVals(WS8_BALL, 'n'); return [Q.raceAsk({ racers: HR, ask: 'who', k: 1 }), Q.raceAsk({ racers: HR, ask: 'rank', who: pick(HR).name }), Q.busAsk({ names: BS, k: 1 }), Q.busAsk({ names: BS, k: pick([2, 4, 5]) }), Q.rankAsk({ items: BL, unit: 'ลูก', ask: 'who', k: 1, pic: 'ball' }), Q.rankAsk({ items: BL, unit: 'ลูก', ask: 'rank', who: pick(BL).name, pic: 'ball' })]; } },
+    gameN: 10, /* v398 (ผู้ใช้ขอ): เดิมภาพแข่งวิ่งเดิมซ้ำ ๆ คำตอบอยู่ปุ่มเดิมตลอด → 10 ข้อ ทุกข้อสุ่มผู้แข่ง ตำแหน่ง และจำนวนใหม่ คำตอบ (อันดับ) กระจายไม่ซ้ำปุ่ม */
+    game: () => { const RP = [['พี', 'rabbit'], ['เน', 'dog'], ['เสือ', 'cat'], ['หมูหวาน', 'pig'], ['เขียว', 'frog'], ['ลูกเจี๊ยบ', 'chick']], race = n => { const P = shuffle([.3, .42, .54, .66, .78, .9]).slice(0, n); return shuffle(RP).slice(0, n).map(([name, e], i) => ({ name, e, pos: P[i] })); },
+        balls = () => { const N = shuffle(range(5, 12)).slice(0, 3); return shuffle(['หลิน', 'นุ้ย', 'ก๊อต', 'ฟ้า', 'ต้นข้าว']).slice(0, 3).map((name, i) => ({ name, n: N[i] })); }, byRank = (L, key, r) => [...L].sort((a, b) => b[key] - a[key])[r - 1].name,
+        rk = shuffle([1, 2, 3]), rk2 = shuffle([1, 2, 3]), R1 = race(3), R2 = race(4), R3 = race(3), B1 = balls(), B2 = balls(), kb = shuffle([2, 3, 4, 5]);
+      return [Q.raceAsk({ racers: R1, ask: 'who', k: 1 }), Q.raceAsk({ racers: R2, ask: 'rank', who: byRank(R2, 'pos', rk[0]) }), Q.busAsk({ names: reshuffle(WS8_BUS), k: 1 }), Q.busAsk({ names: reshuffle(WS8_BUS), k: kb[0] }), Q.rankAsk({ items: B1, unit: 'ลูก', ask: 'who', k: 1, pic: 'ball' }),
+        Q.rankAsk({ items: B2, unit: 'ลูก', ask: 'rank', who: byRank(B2, 'n', rk2[0]), pic: 'ball' }), Q.raceAsk({ racers: R3, ask: 'who', k: pick([2, 3]) }), Q.busAsk({ names: reshuffle(WS8_BUS), k: kb[1] }), Q.rankAsk({ items: balls(), unit: 'ลูก', ask: 'who', k: pick([2, 3]), pic: 'ball' }), Q.raceAsk((L => ({ racers: L, ask: 'rank', who: byRank(L, 'pos', rk[1]) }))(race(4)))].map((q, n) => (q.__kind = 'pos252-' + n, q)); } },
   { id: 253, title: 'การแสดงสิ่งต่าง ๆ ตามตำแหน่งและอันดับที่', short: 'ตำแหน่งและอันดับ', tone: 'mint',
     goal: 'บอกตำแหน่งของสิ่งต่าง ๆ บนชั้นวางของ (ชั้นที่ … ข้างซ้าย ตรงกลาง ข้างขวา) และบอกอันดับที่ในการแข่งขัน',
     teach: [
@@ -52636,10 +52672,12 @@ function rollRamp() {
 }
 /* tap any solid: every solid of the same kind lights up and is counted */
 function kindTap(items) {
-  const sc = scatterScene(items, {}), out = h('div', { class: 'word', style: { fontSize: 'clamp(16px,2vw,22px)', minHeight: '1.6em' } }, ' '); sc.classList.add('ia', 'tapscene');
+  const sc = scatterScene(items, {}), seen = new Set(), out = h('div', { class: 'word', style: { fontSize: 'clamp(16px,2vw,22px)', minHeight: '1.6em' } }, 'แตะรูปทรงให้ครบทุกแบบ'); sc.classList.add('ia', 'tapscene');
   sc.querySelectorAll('.sc-it').forEach(el => el.onclick = e => { e.stopPropagation(); const k = SOLID_KIND(items[+el.dataset.i].v); let n = 0;
     sc.querySelectorAll('.sc-it').forEach(x => { const on = SOLID_KIND(items[+x.dataset.i].v) === k; x.classList.toggle('mark', on); x.classList.toggle('dim', !on); if (on) x.dataset.c = ++n; });
-    out.innerHTML = `<b>${SOLID_NAME[k]}</b> มี ${n} รูป`; sfx.pop(n); say(`${SOLID_NAME[k]} มี ${WORD[n]} รูป`, true); });
+    sc.querySelectorAll('.sc-nm').forEach(x => x.remove()); el.append(h('span', { class: 'sc-nm' }, SOLID_NAME[k])); seen.add(k); /* v398 (ผู้ใช้ขอ): บอกชื่อรูปทรงที่แตะบนตัวรูปเลย · แตะครบทุกแบบ (4 แบบ) ก็ไปต่อได้ ไม่ต้องแตะทุกชิ้น */
+    const all = new Set(items.map(it => SOLID_KIND(it.v))).size, more = all - seen.size;
+    out.innerHTML = `นี่คือ<b>${SOLID_NAME[k]}</b> — ${SOLID_NAME[k]}มี ${n} รูป` + (more ? ` <small>(ลองแตะอีก ${more} แบบ)</small>` : ' <small>· ครบทุกแบบแล้ว!</small>'); sfx.pop(n); say(`นี่คือ${SOLID_NAME[k]} มี ${WORD[n]} รูป`, true); if (!more && !sc.__done) { sc.__done = 1; teachDone(sc); } });
   return h('div', { class: 'colstack' }, sc, out);
 }
 /* tap an object → its solid appears beside it */
@@ -60013,7 +60051,7 @@ w3dSet(LESSONS_P3C9, L3D_TEACH);
    · เปลี่ยนหลายหน่วย · เทียบหน่วยใหญ่ก่อน · ตั้งสองหน่วย w3dCol · ผังโจทย์) → ลงมือเอง (คง simW2Weigh simW3Tool simUnitStair simW2Cmp
    · ชิปแทน simW3Guess ปุ่ม − + และ simW2Units ปุ่ม ± 1 ขีด) → ② ทำให้ดู (ดินสอ) → ③ ลองทำ · ตัด w3demo (ปุ่มขั้นต่อไป) และ "ลองทำเอง" · วางต่อจาก p3ld.js
    ========================================================= */
-const wt3dDial = (g, kind, e, x, y, k = .8, col = 'mint') => s9dG(w2DialSVG(g, kind, { items: e ? [e] : null, col }), x, y, k);
+const wt3dDial = (g, kind, e, x, y, k = .8, col = 'mint') => s9dG(w2DialSVG(g, kind, { items: e ? [e] : null, col }), x, y + (e ? -W2_VY * k : 0), k); /* v398 (ผู้ใช้ขอ — รูปเกินกรอบ): ของบนจานอยู่เหนือ viewBox (W2_VY) — เลื่อนลงให้ y คือขอบบนของรูปทั้งชิ้น */
 const wt3dRow = (items, y0 = 40, dy = 34, x = 30) => items.map(([t, col], i) => h6dT(x, y0 + i * dy, t, col || H6C.ink, 'r4d-sm', 'start')).join('');
 const wt3dGuess = (title, name, real, unit, opts) => q5dChip(title, `${name}หนักประมาณเท่าไร แตะเลือก<b>คำตอบ</b>`, opts, v => `${v} ${unit}`, v => { const step = unit === 'กิโลกรัม' ? 1000 : 100, R = real / step, bar = (y, n, col, t) => `<rect x="30" y="${y}" width="${n * 40}" height="26" rx="6" fill="${col}"/>` + h6dT(40 + n * 40, y + 20, t, col, 'r4d-sm', 'start');
   return v == null ? { s: bar(40, R, '#9AD6F5', 'ชั่งจริง ?'), H: 130, note: 'แตะคำตอบที่คิดว่าใกล้ที่สุด' } : { s: bar(40, R, '#5B9BD5', `ชั่งจริง ${R} ${unit}`) + bar(80, v, Math.abs(v - R) <= 1 ? H6C.g : H6C.o, `คาด ${v} ${unit}`), H: 130, note: `ความคลาดเคลื่อน = ${Math.max(v, R)} − ${Math.min(v, R)} = <b>${Math.abs(v - R)} ${unit}</b>${Math.abs(v - R) <= 1 ? ' ใกล้มาก!' : ''}` }; });
@@ -63843,9 +63881,9 @@ const R1W_TEACH = {
     r4dShow('อ่านหน้าปัด', { W: 380, H: 210, fig: wt3dDial(5000, 'kd', 'watermelon', 10, 0, .9, 'coral'), q: 'แตงโมหนักกี่กิโลกรัม', steps: [{ ink: h6dT(300, 80, 'เข็มชี้ 5', H6C.b, 'r4d-tx'), w: 'ดูว่าเข็มชี้เลขอะไร', n: '' }, { ink: '', w: '5 กิโลกรัม', n: 'ตอบพร้อมหน่วย', ans: 1 }], fin: 'อ่านตัวเลขที่เข็มชี้ แล้วตอบพร้อมหน่วย', say: 'อ่านตัวเลขที่เข็มชี้ แล้วตอบพร้อมหน่วย' }),
     w3dTry(L, 'น้ำหนักเป็นกิโลกรัม')],
   243: L => [
-    h6dB('เปรียบเทียบน้ำหนัก', [[wt3dDial(5000, 'kd', 'durian', 0, 0, .72, 'coral') + wt3dDial(3000, 'kd', 'pineapple', 190, 0, .72, 'sky'), 'ทุเรียน 5 กก. สับปะรด 3 กก.'], [h6dT(190, 176, '5 > 3 ทุเรียนหนักกว่า', H6C.g, 'r4d-tx'), 'จำนวนมากกว่า = <b>หนักกว่า</b> จำนวนน้อยกว่า = <b>เบากว่า</b>'],
-      [h6dT(190, 210, 'น้ำหนักเท่ากัน ใช้คำว่า หนักเท่ากับ', H6C.b, 'r4d-sm'), 'น้ำหนักเท่ากัน ใช้คำว่า หนักเท่ากับ']], 'จำนวนมาก หนักกว่า', { W: 380, H: 224 }),
-    r4dShow('หนักที่สุด', { W: 380, H: 170, fig: wt3dDial(2000, 'kd', 'orange', 0, 18, .64, 'coral') + wt3dDial(4000, 'kd', 'mango', 124, 18, .64, 'sky') + wt3dDial(6000, 'kd', 'pumpkin', 248, 18, .64, 'mint'), steps: [{ ink: '', w: 'ส้ม 2 มะม่วง 4 ฟัก 6', n: 'อ่านเข็ม' }, { ink: '', w: '6 มากที่สุด', n: '' }, { ink: '', w: 'ฟักหนักที่สุด', n: '', ans: 1 }], q: 'ส้ม 2 กิโลกรัม มะม่วง 4 กิโลกรัม ฟัก 6 กิโลกรัม อะไรหนักที่สุด', fin: 'มากที่สุด = หนักที่สุด น้อยที่สุด = เบาที่สุด', say: 'มากที่สุด คือหนักที่สุด น้อยที่สุด คือเบาที่สุด' }),
+    h6dB('เปรียบเทียบน้ำหนัก', [[wt3dDial(5000, 'kd', 'durian', 44, 4, .84, 'coral') + wt3dDial(3000, 'kd', 'pineapple', 202, 4, .84, 'sky'), 'ทุเรียน 5 กก. สับปะรด 3 กก.'], [h6dT(190, 210, '5 > 3 ทุเรียนหนักกว่า', H6C.g, 'r4d-sm'), /* v398 (ผู้ใช้ขอ): ตาชั่งใหญ่ชัด ตัวหนังสือเล็กลง ไม่เกินกรอบ */ 'จำนวนมากกว่า = <b>หนักกว่า</b> จำนวนน้อยกว่า = <b>เบากว่า</b>'],
+      [h6dT(190, 230, 'น้ำหนักเท่ากัน ใช้คำว่า หนักเท่ากับ', H6C.b, 'r4d-sm'), 'น้ำหนักเท่ากัน ใช้คำว่า หนักเท่ากับ']], 'จำนวนมาก หนักกว่า', { W: 380, H: 238 }),
+    r4dShow('หนักที่สุด', { W: 380, H: 170, fig: wt3dDial(2000, 'kd', 'orange', 12, 6, .7, 'coral') + wt3dDial(4000, 'kd', 'mango', 134, 6, .7, 'sky') + wt3dDial(6000, 'kd', 'pumpkin', 256, 6, .7, 'mint'), steps: [{ ink: '', w: 'ส้ม 2 มะม่วง 4 ฟัก 6', n: 'อ่านเข็ม' }, { ink: '', w: '6 มากที่สุด', n: '' }, { ink: '', w: 'ฟักหนักที่สุด', n: '', ans: 1 }], q: 'ส้ม 2 กิโลกรัม มะม่วง 4 กิโลกรัม ฟัก 6 กิโลกรัม อะไรหนักที่สุด', fin: 'มากที่สุด = หนักที่สุด น้อยที่สุด = เบาที่สุด', say: 'มากที่สุด คือหนักที่สุด น้อยที่สุด คือเบาที่สุด' }),
     w3dTry(L, 'เปรียบเทียบน้ำหนัก')],
   244: L => [
     h6dB('ขีด', [[h6dT(180, 36, '10 ขีด = 1 กิโลกรัม', H6C.p, 'r4d-big'), 'ของเบา ๆ ชั่งเป็น <b>ขีด</b>'], [wt3dDial(700, 'kd', 'mango', 90, 64, .8, 'mint'), 'หน้าปัด: ระหว่างตัวเลขมี 10 ขีด นับทีละขีดจาก 0'], [h6dT(290, 164, '7 ขีด', H6C.g, 'r4d-big'), 'เข็มเลย 0 ไป 7 ขีด มะม่วงหนัก <b>7 ขีด</b>']], 'นับขีดเล็กทีละ 1 ขีด', { W: 380, H: 244 }),
@@ -63853,7 +63891,7 @@ const R1W_TEACH = {
     r4dShow('อ่านเป็นขีด', { W: 380, H: 210, fig: wt3dDial(400, 'kd', 'apple', 10, 0, .9, 'sky'), q: 'แอปเปิลหนักกี่ขีด', steps: [{ ink: h6dT(300, 80, 'เริ่มนับจาก 0', H6C.b, 'r4d-sm'), w: 'เริ่มนับที่ 0', n: '' }, { ink: h6dT(300, 116, '1 2 3 4', H6C.o, 'r4d-sm'), w: 'นับขีดเล็ก 1, 2, 3, 4', n: '' }, { ink: '', w: '4 ขีด', n: '', ans: 1 }], fin: 'นับขีดเล็กทีละ 1 ขีด', say: 'นับขีดเล็กทีละหนึ่งขีด' }),
     w3dTry(L, 'น้ำหนักเป็นขีด')],
   245: L => [
-    h6dB('เปรียบเทียบเป็นขีด', [[wt3dDial(800, 'kd', 'mango', 0, 0, .72, 'coral') + wt3dDial(500, 'kd', 'apple', 190, 0, .72, 'sky'), 'มะม่วง 8 ขีด แอปเปิล 5 ขีด'], [h6dT(190, 176, '8 > 5 มะม่วงหนักกว่า', H6C.g, 'r4d-tx'), 'มะม่วงหนักกว่า'], [h6dT(190, 210, 'หนักกว่า 8 − 5 = 3 ขีด', H6C.p, 'r4d-tx'), 'ต่างกันกี่ขีด ใช้การลบ 8 − 5 = <b>3 ขีด</b>']], 'ต่างกันกี่ขีด ใช้ลบ', { W: 380, H: 224 }),
+    h6dB('เปรียบเทียบเป็นขีด', [[wt3dDial(800, 'kd', 'mango', 44, 4, .84, 'coral') + wt3dDial(500, 'kd', 'apple', 202, 4, .84, 'sky'), 'มะม่วง 8 ขีด แอปเปิล 5 ขีด'], [h6dT(190, 210, '8 > 5 มะม่วงหนักกว่า', H6C.g, 'r4d-sm'), 'มะม่วงหนักกว่า'], [h6dT(190, 230, 'หนักกว่า 8 − 5 = 3 ขีด', H6C.p, 'r4d-sm'), 'ต่างกันกี่ขีด ใช้การลบ 8 − 5 = <b>3 ขีด</b>']], 'ต่างกันกี่ขีด ใช้ลบ', { W: 380, H: 238 }),
     f6dEq('ต่างกันกี่ขีด', [{ e: '9 − 4 = □' }, { e: '□ = *5', w: 'ชมพู่หนักกว่าส้ม 5 ขีด', n: 'หนักกว่า → ลบ', ans: 1 }], { q: 'ชมพู่หนัก 9 ขีด ส้มหนัก 4 ขีด ชมพู่หนักกว่าส้มกี่ขีด', fin: 'หนักกว่ากี่ขีด ใช้ลบ', say: 'หนักกว่ากี่ขีด ใช้ลบ' }),
     w3dTry(L, 'เปรียบเทียบเป็นขีด')],
   246: L => [
