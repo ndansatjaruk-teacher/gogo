@@ -19960,7 +19960,8 @@ function simRoute(M, tasks) {
   let k = 0; const box = h('div', { class: 'colstack' }, h6wait()), wrap = h('div', { class: 'p2mwrap ia', html: p2mapSVG(M) }), goal = h('div', { class: 'cap p2goal' }), out = fNote(), done = [];
   const sel = () => [...wrap.querySelectorAll('.p2m-e.on')].map(g => +g.dataset.i).sort((a, b) => a - b);
   const upd = () => { const S = sel(), sum = S.reduce((a, i) => a + M.edges[i][2], 0); out.innerHTML = S.length ? `ถนนที่เลือก: ${S.map(i => fmt(M.edges[i][2])).join(' + ')} = <b>${fmt(sum)} เมตร</b>` : 'แตะถนนทีละเส้นตามเส้นทาง';
-    const T = tasks[k]; if (T && S.join() === [...T.e].sort((a, b) => a - b).join()) { sfx.ok(); done.push(`${T.q}: <b>${fmt(sum)} เมตร</b>`); k++; setTimeout(show, 700); } };
+    const T = tasks[k]; if (T && S.length >= T.e.length && S.join() !== [...T.e].sort((a, b) => a - b).join()) out.innerHTML += `<br><span style="color:#C2185B">ยังไม่ใช่เส้นทาง${T.q} — แตะถนนที่ไม่ได้ผ่านอีกครั้งเพื่อเอาออก (หรือกด ล้างถนน)</span>`; /* v412: เลือกผิดแล้วไม่มีอะไรบอก เด็กค้าง */
+    if (T && S.join() === [...T.e].sort((a, b) => a - b).join()) { sfx.ok(); done.push(`${T.q}: <b>${fmt(sum)} เมตร</b>`); k++; setTimeout(show, 700); } };
   const show = () => { wrap.querySelectorAll('.p2m-e.on').forEach(g => g.classList.remove('on'));
     if (k >= tasks.length) { goal.innerHTML = done.join('<br>') + (tasks.length > 1 ? `<br>→ ${o2(tasks)}` : ''); out.innerHTML = ''; teachDone(box); say('เปรียบเทียบระยะทางแล้ว เส้นทางที่ระยะทางน้อยกว่า ใกล้กว่า', true); return; }
     goal.innerHTML = `ภารกิจ ${k + 1}/${tasks.length}: แตะถนน<b>${tasks[k].q}</b>`; upd(); };
@@ -48433,7 +48434,7 @@ const AD1_GAMES = {
       ask: st => ['หีบใบที่ 1 มีเพชรกี่เม็ด', 'หีบใบที่ 2 มีเพชรกี่เม็ด', 'รวมเพชรทั้งหมดกี่เม็ด'][Math.min(st.step, 2)] + ' เติมในช่อง',
       draw: st => ch(X[0], la, '#B8743E', '#5AAEF2') + ch(X[1], lb, '#9C5F34', '#F25C6B', !b) + ad1T(150, 222, 'หีบใบที่ 1', { s: 15, c: '#8E86B5', th: 1 }) + ad1T(430, 222, 'หีบใบที่ 2', { s: 15, c: '#8E86B5', th: 1 }) +
         ad1Sent(300, 286, [st.step > 0 ? a : st.step === 0 ? '?' : '', '+', st.step > 1 ? b : st.step === 1 ? '?' : '', '=', st.step > 2 ? a + b : st.step === 2 ? '?' : ''], { col: [AD1_BLU, 0, AD1_RED, 0, AD1_GRN] }) +
-        (st.done ? `<g class="ad1-new" transform="translate(560 150) rotate(-30)">` + sk1C(-22, 0, 16, '#FFD23F', '#C98A12', 3) + sk1C(-22, 0, 6, '#FFFDF8', 'none', 0) + sk1R(-8, -5, 46, 10, '#FFD23F', '#C98A12', 3, 2) + '</g>' : ''),
+        (st.done ? `<g class="ad1-new"><g transform="translate(560 150) rotate(-30)">` + sk1C(-22, 0, 16, '#FFD23F', '#C98A12', 3) + sk1C(-22, 0, 6, '#FFFDF8', 'none', 0) + sk1R(-8, -5, 46, 10, '#FFD23F', '#C98A12', 3, 2) + '</g></g>' : ''),
       steps: vals.map(v => ({ ans: v })), dots: st => st.step === 1 ? gb : st.step === 0 ? ga : [...ga, ...gb] }; },
   tower(a, b) { const P = []; for (let i = 0; i < a + b; i++) P.push([300, 300 - i * 26 - 13]);
     return { ready: true, hint: 'แตะบล็อกทีละชิ้นจากล่างขึ้นบน จะขึ้นเลขให้นับ',
@@ -57774,7 +57775,7 @@ LESSONS_P5C4.forEach(L => { const f = T5D_TEACH[L.id]; if (f) { L.__old = L.teac
 const q5dBar = (x, y, w, p, N, unit = '', col = '#7CC4F2', lab = true) => `<rect x="${x}" y="${y}" width="${w}" height="40" fill="#fff" stroke="${H6C.ink}" stroke-width="2"/><rect x="${x}" y="${y}" width="${a4n(w * p / 100)}" height="40" fill="${col}"/>`
   + `<path d="M${a4n(x + w * p / 100)} ${y - 8} V${y + 48}" stroke="${H6C.p}" stroke-width="2.4" stroke-dasharray="5 4"/>` + (lab ? h6dT(x, y - 10, '0%', H6C.ink, 'r4d-sm') + h6dT(x + w, y - 10, '100%', H6C.ink, 'r4d-sm') + h6dT(x, y + 66, '0', H6C.ink, 'r4d-sm') + h6dT(x + w, y + 66, `${fmt(N)}`, H6C.ink, 'r4d-sm') : '');
 const q5dMark = (x, y, w, p, top, bot, col = H6C.p) => h6dT(x + w * p / 100, y - 12, top, col, 'r4d-sm') + h6dT(x + w * p / 100, y + 66, bot, col, 'r4d-sm');
-const q5dChip = (title, cap, vals, lab, draw) => h6dOld(title, el => { const seen = new Set(); el.append(h6dChip(cap, vals.map((_, i) => i), i => { if (i == null) return draw(null); seen.add(i); return { ...draw(vals[i]), ok: true, done: seen.size >= 3 }; }, { lab: i => lab(vals[i]) })); });
+const q5dChip = (title, cap, vals, lab, draw) => h6dOld(title, el => { const seen = new Set(); el.append(h6dChip(cap, vals.map((_, i) => i), i => { if (i == null) return draw(null); seen.add(i); return { ...draw(vals[i]), ok: true, done: seen.size >= Math.min(3, vals.length) } /* v412: มีแค่ 2 หลัก (32 × 3) เดิมต้องแตะ 3 อย่าง ไปต่อไม่ได้ */; }, { lab: i => lab(vals[i]) })); });
 const q5dPS = (id, list, title) => f6dTry(id, () => PS(...pick(list)), title);
 
 const Q5D_TEACH = {
@@ -62701,7 +62702,7 @@ w3dSet(LESSONS_P2C1, N2D_TEACH);
    ========================================================= */
 const bhTh = n => String(n).replace(/\d/g, d => TH_DIG[d]);
 const bhF = n => n >= 1000 ? n.toLocaleString('en-US') : String(n);
-const bhSea = (sand = 210) => `<rect width="600" height="340" fill="#E3F4FF"/><rect y="70" width="600" height="${sand - 70}" fill="#8FD3F4"/><path d="M0 ${sand} Q75 ${sand - 14} 150 ${sand} T300 ${sand} T450 ${sand} T600 ${sand} V340 H0Z" fill="#F6E3B4"/><path d="M0 ${sand - 3} Q75 ${sand - 17} 150 ${sand - 3} T300 ${sand - 3} T450 ${sand - 3} T600 ${sand - 3}" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>`;
+const bhSea = (sand = 210) => `<rect width="600" height="340" fill="#E3F4FF"/><rect y="70" width="600" height="${Math.max(0, sand - 70)}" fill="#8FD3F4"/><path d="M0 ${sand} Q75 ${sand - 14} 150 ${sand} T300 ${sand} T450 ${sand} T600 ${sand} V340 H0Z" fill="#F6E3B4"/><path d="M0 ${sand - 3} Q75 ${sand - 17} 150 ${sand - 3} T300 ${sand - 3} T450 ${sand - 3} T600 ${sand - 3}" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>`;
 const bhSand = () => `<rect width="600" height="340" fill="#F6E3B4"/><path d="M0 0 H600 V46 Q450 64 300 46 T0 46Z" fill="#8FD3F4"/><path d="M0 44 Q150 26 300 44 T600 44" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>`;
 const bhTag = (x, y, t, col = '#2F7BC0', r = 15) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#fff" stroke-width="2.5"/>` + ad1T(x, y + r * .38, t, { s: r * .95, c: '#fff' });
 const bhSign = (x, y, w, t, o = {}) => `<rect x="${x - w / 2}" y="${y - 22}" width="${w}" height="44" rx="12" fill="${o.f || '#FFFDF6'}" stroke="${o.st || '#C98A4B'}" stroke-width="3"/>` + ad1T(x, y + 9, t, { s: o.s || 24, c: o.c || '#6B3E12', th: o.th });
@@ -69785,7 +69786,7 @@ function dp3Leaf(e, root) { if (e.__dp3) return; e.__dp3 = 1; if (e.closest('.dp
   const tag = e.tagName.toLowerCase(), fill = e.getAttribute('fill'), h = dp3Hex(fill), op = +(e.getAttribute('opacity') || e.getAttribute('fill-opacity') || 1), num = n => +(e.getAttribute(n) || 0);
   if (!h || op < .5) return; const white = dp3Lum(h) > .95;
   if (tag === 'circle' || tag === 'ellipse') { const r = tag === 'circle' ? num('r') : Math.min(num('rx'), num('ry')); if (r < 6 || white) return; e.setAttribute('fill', `url(#${dp3Grad(h, 'r')})`); if (r >= 8) e.setAttribute('filter', 'url(#dp3s)'); return; }
-  if (tag === 'rect') { const w = num('width'), hh = num('height'), rx = num('rx'); if (w < 12 || hh < 12) return; if (rx < 3) { if (!white && w >= 14 && hh >= 14 && w * hh < 60000) e.setAttribute('fill', `url(#${dp3Grad(h, 's')})`); return; } /* มุมฉาก (แถบ ตาราง) → ไล่สีอ่อน ไม่มีเงา */ if (white) { if (w >= 40 && hh >= 26 && w * hh < 90000) e.setAttribute('filter', 'url(#dp3S)'); return; }
+  if (tag === 'rect') { const w = num('width'), hh = num('height'), rx = num('rx'); if (w < 12 || hh < 12) return; if (rx < 3) { if (!white && w >= 14 && hh >= 14 && w * hh < 60000) e.setAttribute('fill', `url(#${dp3Grad(h, 's')})`); return; } /* มุมฉาก (แถบ ตาราง) → ไล่สีอ่อน ไม่มีเงา */ if (white) { if (w >= 40 && hh >= 26 && w * hh < 90000) { dp3Defs(); /* v412: Safari ไม่วาดการ์ดขาวที่อ้าง filter ซึ่งยังไม่ถูกสร้าง */ e.setAttribute('filter', 'url(#dp3S)'); } return; }
     e.setAttribute('fill', `url(#${dp3Grad(h, 'l')})`); if (w * hh < 60000) e.setAttribute('filter', 'url(#dp3s)'); return; }
   if ((tag === 'path' || tag === 'polygon') && !white && !e.closest('.t6-svg, .s9-svg')) { const d = e.getAttribute('d') || ''; if (tag === 'path' && !/z\s*$/i.test(d.trim())) return; e.setAttribute('fill', `url(#${dp3Grad(h, 's')})`); e.setAttribute('filter', 'url(#dp3s)'); } }
 const dp3Svg = (svg, from) => (from || svg).querySelectorAll('circle, ellipse, rect, path, polygon').forEach(e => dp3Leaf(e, svg));
@@ -73114,6 +73115,7 @@ function startBoss(li, opt = {}) {
 
 /* ---------------- boot ---------------- */
 ensureArtDefs();
+HFX.ensure(); /* v412 (ผู้ใช้เจอ: เกมเสริมบางเกมภาพว่าง บน iPad/Safari) — เงา filter:url(#hfx-sh) ของ .ad1-tap/.ad1-new ต้องมีตั้งแต่เปิดเกม: Safari ไม่วาดของที่อ้าง filter ที่ยังไม่มี (เดิมสร้างเมื่อมีเกมเรียก sk1* ครั้งแรกเท่านั้น) */
 Scratch.init();
 if (!SAVE.seen) { SAVE.seen = LESSONS.filter((L, i) => unlocked(i)).map(L => L.id); persist(); }
 (document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load("500 40px 'IBM Plex Sans Thai Looped'"), document.fonts.load("700 40px 'IBM Plex Sans Thai Looped'"), document.fonts.load('900 40px Nunito')]), sleep(2500)]).catch(() => { }) : Promise.resolve())
