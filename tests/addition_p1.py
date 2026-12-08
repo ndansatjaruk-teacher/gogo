@@ -10,7 +10,7 @@ fails = []
 def need(ok, msg):
     print(('  ✓ ' if ok else '  ✗ ') + msg)
     if not ok: fails.append(msg)
-LES = {21: ['bakery', 'train'], 22: ['chest', 'tower'], 23: ['rocket'], 24: ['towerMiss'], 25: ['towerSwap'], 26: ['fish', 'monkey'], 27: ['fish', 'monkey']}
+LES = {21: ['rvGather'], 22: ['chest', 'tower'], 23: ['rocket'], 24: ['towerMiss'], 25: ['towerSwap'], 26: ['fish', 'monkey'], 27: ['fish', 'monkey']}
 with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_context(viewport={'width': 1180, 'height': 820}, has_touch=a.touch).new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     tap = (lambda l: l.tap(force=True)) if a.touch else (lambda l: l.click(force=True))
     bad = pg.evaluate(f"""(() => {{ const out = [], L = {LES};
       for (const id in L) for (let t = 0; t < 60; t++) {{ const q = gameFull(LESSONS.find(x => x.id === +id)).pop(); if (q.__kind !== 'addPlay') {{ out.push(id + ' kind'); break; }}
-        q.__ad.forEach(r => {{ if (!L[id].includes(r.kind)) out.push(id + ' ' + r.kind); const g = AD1_GAMES[r.kind](r.a, r.b, id == 27 ? 'story' : id == 26 ? 'sent' : undefined);
+        q.__ad.forEach(r => {{ if (!L[id].includes(r.kind)) out.push(id + ' ' + r.kind); const g = AD1_GAMES[r.kind](r.a, r.b, id == 27 ? 'story' : id == 26 ? 'sent' : undefined, r);
           if (r.kind === 'towerMiss') {{ if (r.a > 10 || r.b >= r.a || r.b < 1) out.push('miss ' + r.a + '/' + r.b); }} else if (r.a + r.b > 10 || r.a < 0 || r.b < 0) out.push(id + ' sum ' + r.a + '+' + r.b);
           if (r.kind === 'rocket' && r.a + r.b !== 10) out.push('rocket');
           g.steps.forEach(sp => {{ const o = sp.opts || ad1Opts(sp.ans); if (!o.map(String).includes(String(sp.ans)) || new Set(o.map(String)).size < 3) out.push(id + ' opts ' + o); }}); }}); }}
@@ -39,7 +39,11 @@ with sync_playwright() as p:
         for rr in range(n):
             st = pg.evaluate(T + ".st()")
             if not st['ready']:
-                if pg.evaluate(T + ".R[" + T + ".now()].kind") == 'train': tap(pg.locator('[data-t="car"]'))
+                if pg.evaluate(T + ".R[" + T + ".now()].kind") == 'rvGather': # v396 เทรวมแล้วนับ: แตะภาชนะเล็กทั้งสองใบ (รอบ 1 แตะนับทุกชิ้นด้วย)
+                    for _ in range(14):
+                        if pg.evaluate(T + ".st().ready"): break
+                        k = pg.evaluate(T + ".g().key(" + T + ".st())"); tap(pg.locator(f'[data-t="{k}"]').first); pg.wait_for_timeout(120)
+                elif pg.evaluate(T + ".R[" + T + ".now()].kind") == 'train': tap(pg.locator('[data-t="car"]'))
                 else:
                     for _ in range(14):
                         if pg.evaluate(T + ".st().ready"): break

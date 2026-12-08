@@ -1,7 +1,7 @@
 /* =========================================================
    v352 (ผู้ใช้ขอ): แบบฝึกหัดเสริม ป.1 บทที่ 1
-   ด่าน 8 (จับคู่เปรียบเทียบ) “ภารกิจล่าสมบัติ” Q.treasureChest — หีบ 2 ใบ เปิดได้ทีละใบ (เปิดใบใหม่ ใบเดิมปิด) แล้วเลือกหีบที่มีเหรียญมากกว่า / น้อยกว่า
-   ด่าน 9 (มากกว่า น้อยกว่า) “นักล่าบอลลูนตัวเลข” Q.balloonPop — บอลลูนตัวเลขลอยขึ้น แตะบอลลูนที่มากกว่า / น้อยกว่าเลขที่กำหนด ถูกแตกเป็นดาว
+   ด่าน 8 (จับคู่เปรียบเทียบ) “ภารกิจล่าสมบัติ” Q.treasureChest — หีบ 2 ใบ แตะเปิดทีละใบ (เปิดแล้วค้างไว้) · v396 (ผู้ใช้ขอ): ต้องเปิดครบทั้ง 2 ใบก่อน ปุ่มเลือกจึงกดได้ แล้วเลือกหีบที่มีเหรียญมากกว่า / น้อยกว่า
+   ด่าน 9 (มากกว่า น้อยกว่า) “นักล่าบอลลูนตัวเลข” Q.balloonPop — บอลลูนตัวเลขลอยไปมา เด้งกลับที่ขอบ อยู่ในกรอบตลอด (v396 ผู้ใช้ขอ — เดิมลอยพ้นจอแล้ววนกลับมา) แตะบอลลูนที่มากกว่า / น้อยกว่าเลขที่กำหนด ถูกแตกเป็นดาว
    สุ่มใหม่ทุกครั้ง · ตอบผิด = ctx.check(false) (ครั้งที่ 3 เฉลย) · ใช้ตัวช่วยวาดจาก p1sk.js · ไฟล์นี้อยู่ก่อน app/lessons.js
    ========================================================= */
 const CM1_K = '#3A3366';
@@ -29,27 +29,27 @@ Object.assign(Q, {
     return { prompt, say: 'ภารกิจล่าสมบัติ เปิดหีบดูเหรียญทีละใบ แล้วเลือกหีบตามคำสั่ง', __kind: 'treasureChest', __tc: R, __sig: 'treasureChest ' + R.map(r => r.L + '-' + r.R).join() + Math.random().toString(36).slice(2, 7),
       mount(bd, ctx) {
         const wrap = h('div', { class: 'cm1 ia' }), top = h('div', { class: 'cm1-top' }), order = h('div', { class: 'cm1-order rvl' }), dots = h('div', { class: 'cw1-dots' });
-        const row = h('div', { class: 'cm1-chests' }), msg = h('div', { class: 'cm1-msg' }, 'แตะหีบเพื่อเปิดดู');
+        const MSG0 = 'แตะหีบเพื่อเปิดดูให้ครบทั้ง 2 ใบ', row = h('div', { class: 'cm1-chests' }), msg = h('div', { class: 'cm1-msg' }, MSG0);
         top.append(dots, order); wrap.append(top, row, msg); wrap.addEventListener('click', e => e.stopPropagation()); bd.append(wrap);
-        let k = 0, openI = -1, over = false; const cols = ['#B8743E', '#9C5F34'];
+        let k = 0, seen = [false, false], over = false; const cols = ['#B8743E', '#9C5F34'];
         const slots = [0, 1].map(i => { const sv = h('div', { class: 'cm1-chest', role: 'button', 'aria-label': `หีบใบที่ ${i + 1}` }), pickB = h('button', { class: 'btn primary cm1-pick' }, `เลือกหีบใบที่ ${i + 1}`), cnt = h('div', { class: 'cm1-cnt' });
-          sv.onclick = e => { e.stopPropagation(); if (over) return; openI = openI === i ? -1 : i; sfx.pop && sfx.pop(i); draw(); };
+          sv.onclick = e => { e.stopPropagation(); if (over || seen[i]) return; seen[i] = true; sfx.pop && sfx.pop(i); if (seen[0] && seen[1]) msg.textContent = 'นับเหรียญทั้ง 2 หีบ แล้วกดเลือกหีบ'; draw(); };
           pickB.onclick = e => { e.stopPropagation(); choose(i); };
           row.append(h('div', { class: 'cm1-slot' }, h('div', { class: 'cm1-lab' }, `หีบใบที่ ${i + 1}`), sv, cnt, pickB)); return { sv, pickB, cnt }; });
         const nOf = i => i ? R[k].R : R[k].L;
         function draw() {
           const r = R[k]; dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('');
           order.innerHTML = `เลือกหีบที่มีเหรียญ<b class="${r.more ? 'more' : 'less'}">${r.more ? 'มากกว่า' : 'น้อยกว่า'}</b>`;
-          slots.forEach((s, i) => { const o = openI === i || over; s.sv.innerHTML = `<svg viewBox="-6 -30 272 256">${p1Ink(cm1Chest(nOf(i), o, cols[i]))}</svg>`; s.sv.classList.toggle('open', o); s.pickB.disabled = over; });
+          const both = seen[0] && seen[1]; slots.forEach((s, i) => { const o = seen[i] || over; s.sv.innerHTML = `<svg viewBox="-6 -30 272 256">${p1Ink(cm1Chest(nOf(i), o, cols[i]))}</svg>`; s.sv.classList.toggle('open', o); s.pickB.disabled = over || !both; s.pickB.textContent = both || over ? `เลือกหีบใบที่ ${i + 1}` : 'เปิดหีบให้ครบก่อน'; });
         }
         function choose(i) {
-          if (over) return; const r = R[k], ok = r.more ? nOf(i) > nOf(1 - i) : nOf(i) < nOf(1 - i);
-          if (!ok) { slots[i].sv.classList.remove('bad'); void slots[i].sv.offsetWidth; slots[i].sv.classList.add('bad'); ctx.check(false, `เปิดหีบทั้งสองใบนับเหรียญอีกครั้ง หีบไหนมีเหรียญ${r.more ? 'มากกว่า' : 'น้อยกว่า'}`); return; }
-          sfx.ok && sfx.ok(); openI = i; draw(); slots[i].sv.classList.add('win'); msg.innerHTML = `ถูกต้อง! หีบใบที่ ${i + 1} มี ${nOf(i)} เหรียญ ${r.more ? 'มากกว่า' : 'น้อยกว่า'} ${nOf(1 - i)} เหรียญ`;
-          over = true; setTimeout(() => { slots[i].sv.classList.remove('win'); k++; if (k >= R.length) { k = R.length - 1; ctx.check(true); return; } over = false; openI = -1; msg.textContent = 'แตะหีบเพื่อเปิดดู'; draw(); }, 1300);
+          if (over || !(seen[0] && seen[1])) return; const r = R[k], ok = r.more ? nOf(i) > nOf(1 - i) : nOf(i) < nOf(1 - i);
+          if (!ok) { slots[i].sv.classList.remove('bad'); void slots[i].sv.offsetWidth; slots[i].sv.classList.add('bad'); ctx.check(false, `จับคู่เหรียญของ 2 หีบทีละ 1 เหรียญ หีบไหนมีเหรียญ${r.more ? 'มากกว่า' : 'น้อยกว่า'}`); return; }
+          sfx.ok && sfx.ok(); draw(); slots[i].sv.classList.add('win'); msg.innerHTML = `ถูกต้อง! หีบใบที่ ${i + 1} มี ${nOf(i)} เหรียญ ${r.more ? 'มากกว่า' : 'น้อยกว่า'} ${nOf(1 - i)} เหรียญ`;
+          over = true; setTimeout(() => { slots[i].sv.classList.remove('win'); k++; if (k >= R.length) { k = R.length - 1; ctx.check(true); return; } over = false; seen = [false, false]; msg.textContent = MSG0; draw(); }, 1300);
         }
-        order.reveal = () => { over = true; openI = -1; draw(); const r = R[k], i = (r.more ? r.L > r.R : r.L < r.R) ? 0 : 1; slots[i].sv.classList.add('win'); msg.textContent = `หีบใบที่ ${i + 1} มี ${nOf(i)} เหรียญ หีบใบที่ ${2 - i} มี ${nOf(1 - i)} เหรียญ`; };
-        wrap.__test = { R, now: () => k, choose, open: i => { openI = i; draw(); } };
+        order.reveal = () => { over = true; draw(); const r = R[k], i = (r.more ? r.L > r.R : r.L < r.R) ? 0 : 1; slots[i].sv.classList.add('win'); msg.textContent = `หีบใบที่ ${i + 1} มี ${nOf(i)} เหรียญ หีบใบที่ ${2 - i} มี ${nOf(1 - i)} เหรียญ`; };
+        wrap.__test = { R, now: () => k, choose, open: i => { seen[i] = true; draw(); }, seen: () => seen.slice() };
         draw();
       } };
   },
@@ -70,7 +70,7 @@ Object.assign(Q, {
         function round() {
           const r = R[k]; popped = 0; dots.innerHTML = R.map((_, i) => `<i class="${i < k ? 'on' : i === k ? 'cur' : ''}"></i>`).join('');
           order.innerHTML = `แตะบอลลูนที่<b class="${r.more ? 'more' : 'less'}">${r.more ? 'มากกว่า' : 'น้อยกว่า'}</b><span class="cm1-num">${r.t}</span>`; left.textContent = `เหลืออีก ${r.need} ลูก`;
-          B = r.vals.map((v, i) => ({ v, x: 60 + (i % 8) * 90 + rnd(-10, 10), y: 150 + ((i * 113) % 270) + Math.random() * 20, /* เริ่มเห็นทุกลูกบนจอ แล้วค่อยลอยขึ้น */ sp: 26 + Math.random() * 18, ph: Math.random() * 6, c: COL[i % COL.length], gone: false }));
+          B = r.vals.map((v, i) => ({ v, x: 60 + (i % 8) * 90 + rnd(-10, 10), y: 150 + ((i * 113) % 260) + Math.random() * 20, /* เริ่มเห็นทุกลูกบนจอ */ vy: (Math.random() < .5 ? -1 : 1) * (22 + Math.random() * 16), vx: (Math.random() < .5 ? -1 : 1) * (14 + Math.random() * 16), ph: Math.random() * 6, c: COL[i % COL.length], gone: false }));
           paint();
         }
         function paint() {
@@ -84,7 +84,8 @@ Object.assign(Q, {
           b.gone = true; popped++; sfx.pop && sfx.pop(popped + 2); burst(b.x + Math.sin(b.ph) * 14, b.y - 68, true); g.remove(); left.textContent = popped >= r.need ? 'ครบแล้ว!' : `เหลืออีก ${r.need - popped} ลูก`;
           if (popped >= r.need) { over = true; sfx.ok && sfx.ok(); setTimeout(() => { k++; if (k >= R.length) { ctx.check(true); return; } over = false; round(); }, 900); } });
         function tick(now) { if (!wrap.isConnected) return; const dt = Math.min(.05, (now - last) / 1000); last = now;
-          if (!svg.__frozen) { B.forEach(b => { if (b.gone) return; b.y -= b.sp * dt; b.ph += dt * 1.3; if (b.y < -10) { b.y = 470 + Math.random() * 60; b.x = 50 + Math.random() * 660; } });
+          if (!svg.__frozen) { B.forEach(b => { if (b.gone) return; b.x += b.vx * dt; b.y += b.vy * dt; b.ph += dt * 1.3; /* เด้งในกรอบ: ตัวบอลลูนสูง ~126 เหนือจุดวาง แกว่งซ้ายขวา ±14 */
+              if (b.x < 58) { b.x = 58; b.vx = Math.abs(b.vx); } if (b.x > 702) { b.x = 702; b.vx = -Math.abs(b.vx); } if (b.y < 132) { b.y = 132; b.vy = Math.abs(b.vy); } if (b.y > 432) { b.y = 432; b.vy = -Math.abs(b.vy); } });
             svg.querySelectorAll('.bp1-b').forEach(g => { const b = B[+g.dataset.i]; g.setAttribute('transform', `translate(${(b.x + Math.sin(b.ph) * 14).toFixed(1)} ${b.y.toFixed(1)})`); }); }
           requestAnimationFrame(tick); }
         order.reveal = () => { over = true; svg.__frozen = true; const r = R[k]; B.forEach((b, i) => { if (b.gone) return; b.y = Math.min(Math.max(b.y, 130), 420); }); paint();

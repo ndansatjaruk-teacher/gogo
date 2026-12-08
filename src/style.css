@@ -5530,3 +5530,9 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 @keyframes qzout{0%{transform:translateX(0);opacity:0}15%{opacity:1}100%{transform:translateX(var(--dx));opacity:1}}
 @media (prefers-reduced-motion: reduce){.qz-drive,.qz-in,.qz-out{animation-duration:.01s;animation-delay:0s}}
 .pw1-o.ad1-sent.bl-long{font-size:20px!important;padding:0 8px!important;white-space:nowrap} /* v380 ป.2 ความยาว: ประโยคความยาว ม. ซม. ยาว */
+
+/* v396 โจทย์ปัญหา ป.1: โจทย์ตัวใหญ่กลางจอ → เลือกประโยคแล้วจึงเห็นรูป */
+.stf{gap:clamp(10px,1.6vh,18px);width:100%}
+.stf-q{max-width:min(860px,92%);padding:clamp(16px,2.6vh,28px) clamp(20px,3vw,40px);border-radius:var(--r-lg);background:#FFFDF6;box-shadow:var(--e2),inset 0 0 0 2px #F2E3BC;font-weight:700;font-size:clamp(24px,3.3vw,38px);line-height:1.5;text-align:center;color:var(--ink)}
+.stf-q.sm{font-size:clamp(17px,2vw,22px);padding:8px 20px;line-height:1.4}
+.stf-cap{font-size:clamp(16px,1.8vw,20px)}

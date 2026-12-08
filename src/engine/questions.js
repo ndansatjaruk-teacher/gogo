@@ -252,6 +252,23 @@ const Q = {
 /* =========================================================
    CHAPTER 2 QUESTION TYPES — addition, sums up to 10
    ========================================================= */
+  /* v396 (ผู้ใช้ขอ ด่าน 7 โจทย์ปัญหาการบวก): ① โจทย์อย่างเดียวตัวใหญ่กลางจอ ประโยคสัญลักษณ์ให้เลือกอยู่ข้างล่าง (ไม่มีรูป)
+   ② เลือกประโยคถูกแล้ว รูปจึงโผล่มาให้เห็นภาพ พร้อมช่องคำนวณหาคำตอบ */
+function q1StoryTF(bd, ctx, { text, a, b, unit, ar, art2, ask, op, ans }) {
+  const card = h('div', { class: 'stf-q' }, text), col = h('div', { class: 'colstack stf' }, card);
+  const wrongs = op === '+' ? [[a, '+', b + 1 > 10 - a ? Math.max(0, b - 1) : b + 1], [Math.max(a, b) + 1 > 9 ? 1 : Math.max(a, b) + 1, '+', Math.min(a, b)], [a, '+', a], [b, '+', b], [a, '+', Math.max(0, b - 2)], [a + 1, '+', b]] : [[a, '+', b], [a, '−', b === a ? b - 1 : b + 1], [b, '−', a]];
+  const ok1 = w => w.join() !== [a, op, b].join() && w[2] >= 0 && !(w[1] === '−' && w[0] < w[2]) && !(w[1] === '+' && w[0] + w[2] > 10), W = wrongs.filter(ok1).filter((o, i, arr) => arr.findIndex(p => p.join() === o.join()) === i);
+  const opts = shuffle([[a, op, b], ...W.slice(0, 2), ...shuffle(W.slice(2)).slice(0, Math.max(0, 2 - W.slice(0, 2).length))]); /* ตัวเลือกถูกอยู่เสมอ · 3 ตัวเลือก ผลบวกไม่เกิน 10 */
+  const lab = h('div', { class: 'cap stf-cap' }, 'เลือกประโยคสัญลักษณ์ที่ตรงกับโจทย์');
+  const e = eqRow([a, op, b, '=', '?']), step2 = h('div', { class: 'colstack stf-2', style: { display: 'none' } });
+  const ch = choices({ check: (ok, hint) => { if (!ok) { ctx.check(false, hint); return; }
+    ch.style.display = 'none'; lab.style.display = 'none'; card.classList.add('sm');
+    const vis = op === '+' ? h('div', { class: 'story' }, groupBox(ar, a, null, { count: true }), h('div', { class: 'verb' }, icon('plus')), groupBox(art2 || ar, b, null, { count: true, delay0: .4 })) : h('div', { class: 'story' }, crossedRow(ar, a, b));
+    step2.prepend(vis); step2.style.display = ''; sfx.pop(5); ctx.say(ask || 'ใช่แล้ว! ดูภาพ แล้วหาคำตอบเลย'); } },
+    opts.map(o => ({ value: o.join(), node: eqRow([o[0], o[1], o[2], '=', '?'], { sm: true }) })), [a, op, b].join(), { hint: op === '+' ? 'โจทย์บอกจำนวนอะไรบ้าง แล้วถามว่า “ทั้งหมด” ใช้การบวก' : 'จำนวนที่มีอยู่ทั้งหมดเป็นตัวตั้ง ใช้การลบ' });
+  step2.append(h('div', { class: 'rowstack' }, e, answerBox(ctx, ans, { hint: op === '+' ? sumHint(a, b) : `เริ่มที่ ${a} แล้วนับถอยหลัง ${b}` }), h('div', { class: 'cap', style: { fontSize: '20px' } }, unit)));
+  col.append(lab, ch, step2); bd.append(col); ctx.onRight = () => e.fill(ans);
+}
 const sumHint = (a, b) => `เริ่มที่ ${Math.max(a, b)} แล้วนับต่ออีก ${Math.min(a, b)} นะ`;
 Object.assign(Q, {
   /* two groups "a รวมกับ b เป็น ?" practice */
@@ -340,7 +357,8 @@ Object.assign(Q, {
     const b = whole - a, toks = [a, '+', b, '=', whole], idx = { a: 0, b: 2, c: 4 }[miss], ans = toks[idx]; toks[idx] = '?';
     return {
       prompt: 'ดูแผนภาพ แล้วเติมประโยคสัญลักษณ์ให้ถูกต้อง',
-      mount(bd, ctx) { const e = eqRow(toks); bd.append(h('div', { class: 'colstack' }, partWhole(whole, a, b, { w: 'clamp(200px,24vw,260px)' }), e), answerBox(ctx, ans, { hint: 'ส่วนย่อย + ส่วนย่อย = ส่วนรวม' })); ctx.onRight = () => e.fill(ans); }
+      mount(bd, ctx) { const e = eqRow(toks), pw = partWhole(whole, a, b, { w: 'clamp(200px,24vw,260px)', q: { a: 'a', b: 'b', c: 'whole' }[miss] }); /* v396 (ผู้ใช้ขอ): สิ่งที่ถามต้องไม่โผล่ในแผนภาพ — ช่องนั้นเป็น ? */
+        bd.append(h('div', { class: 'colstack' }, pw, e), answerBox(ctx, ans, { hint: miss === 'c' ? 'ส่วนย่อย + ส่วนย่อย = ส่วนรวม' : 'นับต่อจากส่วนย่อยที่รู้ จนถึงส่วนรวม' })); ctx.onRight = () => { e.fill(ans); pw.fill(ans); }; }
     };
   },
   /* commutative: a + b = b + ? */
@@ -355,11 +373,12 @@ Object.assign(Q, {
     return { prompt: `ข้อใดมีผลบวกเท่ากับ <span class="hl">${a} + ${b}</span>?`, say: `ข้อใดมีผลบวกเท่ากับ ${WORD[a]} บวก ${WORD[b]}`, mount(bd, ctx) { bd.append(choices(ctx, shuffle(opts).map(o => ({ value: o.join(), node: eqRow([o[0], '+', o[1]], { sm: true }) })), [b, a].join(), { hint: 'สลับที่การบวก ผลบวกเท่าเดิม' })); } };
   },
   /* two-step: story → choose sentence → answer */
-  story({ text, a, b, unit, art: ar = 'apple', art2, ask, op = '+', pic = 'join' }) {
+  story({ text, a, b, unit, art: ar = 'apple', art2, ask, op = '+', pic = 'join', textFirst }) {
     const ans = op === '+' ? a + b : a - b;
     return {
-      prompt: text, say: text,
+      prompt: textFirst ? 'อ่านโจทย์ แล้วเลือกประโยคสัญลักษณ์' : text, say: text, __tf: !!textFirst,
       mount(bd, ctx) {
+        if (textFirst) return q1StoryTF(bd, ctx, { text, a, b, unit, ar, art2, ask, op, ans });
         const vis = op === '+' ? h('div', { class: 'story' }, groupBox(ar, a, null, { count: true }), h('div', { class: 'verb' }, icon('plus')), groupBox(art2 || ar, b, null, { count: true, delay0: .4 }))
           : pic === 'compare' ? pairRows(ar, a, art2 || ar, b, { auto: true }) : h('div', { class: 'story' }, crossedRow(ar, a, b));
         if (op === '−' && pic === 'compare') setTimeout(() => vis.autoPair && vis.autoPair(120), 300);
@@ -479,7 +498,8 @@ Object.assign(Q, {
   },
   pwSub({ whole, a, miss = pick(['b', 'c']) }) {
     const b = whole - a, t = [whole, '−', a, '=', b], idx = miss === 'a' ? 0 : miss === 'b' ? 2 : 4, ans = t[idx]; t[idx] = '?';
-    return { prompt: 'ดูแผนภาพ แล้วเติมประโยคสัญลักษณ์การลบ', mount(bd, ctx) { const e = eqRow(t); bd.append(h('div', { class: 'colstack' }, partWhole(whole, a, b, { w: 'clamp(200px,24vw,260px)' }), e), answerBox(ctx, ans, { hint: 'ส่วนรวม − ส่วนย่อย = ส่วนย่อยอีกส่วน' })); ctx.onRight = () => e.fill(ans); } };
+    return { prompt: 'ดูแผนภาพ แล้วเติมประโยคสัญลักษณ์การลบ', mount(bd, ctx) { const e = eqRow(t), pw = partWhole(whole, a, b, { w: 'clamp(200px,24vw,260px)', q: { a: 'whole', b: 'a', c: 'b' }[miss] }); /* v396: ช่องที่ถามเป็น ? ในแผนภาพด้วย */
+      bd.append(h('div', { class: 'colstack' }, pw, e), answerBox(ctx, ans, { hint: 'ส่วนรวม − ส่วนย่อย = ส่วนย่อยอีกส่วน' })); ctx.onRight = () => { e.fill(ans); pw.fill(ans); }; } };
   },
   /* answer by tapping where you land on the number line */
   lineSub({ a, b }) {

@@ -199,7 +199,7 @@ const LESSONS_CH1 = [
       { t: 'เต็มกรอบเหลือว่าง 1 ช่อง คือ <span class="hl">9</span>', v: el => el.append(tenFrame(9), bigNum(9, 'sm')) },
       { t: 'ในเกม ภาพจะโผล่มา<b>แป๊บเดียว</b> ดูให้ดีนะ!', v: el => el.append(mascot('wow', 'big')) }
     ],
-    game: () => [Q.flash({ n: rnd(2, 5), ms: 1800 }), ...shuffle(range(3, 11)).slice(0, 8).map(n => Q.flashPick({ n })), Q.matchGroups({ nums: shuffle(range(2, 9)).slice(0, 3), flash: true }), Q.matchGroups({ nums: shuffle(range(2, 9)).slice(0, 3), flash: true })] /* v134: ≥ 8 ข้อ · v209: ป.1 ≥ 10 ข้อ */
+    game: () => [Q.flash({ n: rnd(2, 5), ms: 1800 }), ...shuffle(range(3, 10)).slice(0, 8).map(n => Q.flashPick({ n })) /* v396 (ผู้ใช้ขอ): ด่านพิเศษห้ามมี 11 — range รวมปลาย */, Q.matchGroups({ nums: shuffle(range(2, 9)).slice(0, 3), flash: true }), Q.matchGroups({ nums: shuffle(range(2, 9)).slice(0, 3), flash: true })] /* v134: ≥ 8 ข้อ · v209: ป.1 ≥ 10 ข้อ */
   }
 ];
 /* v349b (ผู้ใช้ขอ): แบบฝึกหัดเสริมท้ายเกมของแต่ละด่าน (ภาพสุ่มใหม่ทุกครั้ง เพื่อนช่วยไม่ได้) — p1sk.js · ด่านต่อ ๆ ไปจะมีแบบนี้ทุกด่าน */
@@ -213,6 +213,8 @@ LESSONS_CH1.find(L => L.id === 7).extra = () => [Q.cloudWrite({ nums: [8, 9, 10]
 /* v352 (ผู้ใช้ขอ): ด่าน 8 ภารกิจล่าสมบัติ · ด่าน 9 นักล่าบอลลูนตัวเลข (p1cm.js) */
 LESSONS_CH1.find(L => L.id === 8).extra = () => [Q.treasureChest({ rounds: 4 })];
 LESSONS_CH1.find(L => L.id === 9).extra = () => [Q.balloonPop({ rounds: 3 })];
+/* v396 (ผู้ใช้ขอ): ด่าน 10 บันไดกระต่าย (p1rv.js) */
+LESSONS_CH1.find(L => L.id === 10).extra = () => [Q.addPlay({ kinds: ['rvStair'], rounds: 3, title: 'บันไดกระต่าย เรียงลำดับจำนวน' })];
 /* v353 (ผู้ใช้ขอ): ด่าน 11–12 ส่วนย่อย ส่วนรวม ผสมเกม (p1pw.js) — ไม่มีการบวก */
 LESSONS_CH1.find(L => L.id === 11).extra = () => [Q.partWholePlay({ lo: 0, hi: 5, kinds: ['house', 'fist', 'tree'], rounds: 4 })];
 LESSONS_CH1.find(L => L.id === 12).extra = () => [Q.partWholePlay({ lo: 6, hi: 10, kinds: ['bus', 'cookie', 'tree'], rounds: 4 })];
@@ -280,11 +282,13 @@ function makeTenToy() { // tap counters in a full frame to recolour → a + b = 
   st.forEach((v, i) => { const c = h('span'); const d = h('i', { class: 'dot' + (v ? ' b' : '') }); c.append(d); c.style.cursor = 'pointer'; c.onclick = ev => { ev.stopPropagation(); st[i] ^= 1; d.className = 'dot' + (st[i] ? ' b' : ''); sfx.pop(i); draw(); const a = st.filter(x => !x).length; say(`${WORD[a]} บวก ${WORD[10 - a]} เท่ากับ สิบ`, true); }; f.append(c); });
   draw(); return h('div', { class: 'colstack' }, f, e);
 }
-function dominoFlip(a, b) {
-  let flipped = false; const box = h('div'), e = h('div');
-  const draw = () => { box.innerHTML = ''; const [x, y] = flipped ? [b, a] : [a, b]; box.append(domino(x, y)); e.innerHTML = ''; e.append(eqRow([x, '+', y, '=', a + b])); };
-  const btn = h('button', { class: 'btn info ia', onclick: ev => { ev.stopPropagation(); flipped = !flipped; box.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(180deg)' }], { duration: 400, easing: 'cubic-bezier(.22,1,.36,1)' }); setTimeout(draw, 200); sfx.page(); say(flipped ? `${WORD[b]} บวก ${WORD[a]} ก็เท่ากับ ${WORD[a + b]}` : `${WORD[a]} บวก ${WORD[b]} เท่ากับ ${WORD[a + b]}`, true); } }, icon('replay'), 'หมุนโดมิโน');
-  draw(); return h('div', { class: 'colstack' }, box, e, btn);
+function dominoFlip(a, b) { /* v396 (ผู้ใช้ขอ): หมุนนิ่ง ๆ — หมุนตัวโดมิโนจริง 180° ค้างไว้ (ลายจุดลูกเต๋าหมุนแล้วเหมือนเดิม) ไม่สลับรูปกลางทาง ไม่เด้งกลับ · กดรัวระหว่างหมุนไม่ได้ */
+  let flipped = false, busy = false, rot = 0; const dm = domino(a, b), box = h('div', { style: { display: 'flex', justifyContent: 'center', padding: '6px 0' } }, dm), e = h('div');
+  dm.style.transition = 'transform .7s cubic-bezier(.22,1,.36,1)';
+  const eq = () => { const [x, y] = flipped ? [b, a] : [a, b]; e.innerHTML = ''; e.append(eqRow([x, '+', y, '=', a + b])); };
+  const btn = h('button', { class: 'btn info ia', onclick: ev => { ev.stopPropagation(); if (busy) return; busy = true; btn.disabled = true; flipped = !flipped; rot += 180; dm.style.transform = `rotate(${rot}deg)`; sfx.page();
+    setTimeout(() => { eq(); busy = false; btn.disabled = false; say(flipped ? `${WORD[b]} บวก ${WORD[a]} ก็เท่ากับ ${WORD[a + b]}` : `${WORD[a]} บวก ${WORD[b]} เท่ากับ ${WORD[a + b]}`, true); }, 720); } }, icon('replay'), 'หมุนโดมิโน');
+  eq(); return h('div', { class: 'colstack' }, box, e, btn);
 }
 function liveSplitAdd(n) {
   const e = h('div'), pw = partWhole(n, n - 3, 3, { w: 'clamp(190px,22vw,240px)' });
@@ -375,11 +379,13 @@ const LESSONS_CH2 = [
       { t: '③ เขียน<b>ประโยคสัญลักษณ์</b>: 3 + 4 = ☐', v: el => el.append(eqRow([3, '+', 4, '=', '?'])) },
       { t: '④ หาคำตอบ แล้วตอบให้ครบ: <span class="hl">ปลายมีส้มทั้งหมด 7 ผล</span>', v: el => el.append(eqRow([3, '+', 4, '=', 7]), tenFrame2(3, 4)) }
     ],
-    game: () => shuffle(WORD_PROBLEMS).slice(0, 12).map(p => Q.story(p))
+    game: () => shuffle(WORD_PROBLEMS).slice(0, 12).map(p => Q.story({ ...p, textFirst: true })) /* v396 (ผู้ใช้ขอ): โจทย์อย่างเดียว เลือกประโยคแล้วจึงเห็นรูป */
   }
 ];
 /* v354 (ผู้ใช้ขอ): ป.1 บทที่ 2 การบวก แบบฝึกหัดเสริมท้ายเกม (p1ax.js) */
-[[21, ['bakery', 'train']], [22, ['chest', 'tower']], [23, ['rocket']], [24, ['towerMiss']], [25, ['towerSwap'], 3], [26, ['fish', 'monkey'], 4, 'sent'], [27, ['fish', 'monkey'], 4, 'story']].forEach(([id, kinds, rounds = 4, mode]) => { LESSONS_CH2.find(L => L.id === id).extra = () => [Q.addPlay({ kinds, rounds, mode })]; });
+[[22, ['chest', 'tower']], [23, ['rocket']], [24, ['towerMiss']], [25, ['towerSwap'], 3], [26, ['fish', 'monkey'], 4, 'sent'], [27, ['fish', 'monkey'], 4, 'story']].forEach(([id, kinds, rounds = 4, mode]) => { LESSONS_CH2.find(L => L.id === id).extra = () => [Q.addPlay({ kinds, rounds, mode })]; });
+/* v396 (ผู้ใช้ขอ): ด่าน 21 การรวม เกมใหม่ “เทรวมแล้วนับ” (p1rv.js) แทนร้านขนม/รถไฟ */
+LESSONS_CH2.find(L => L.id === 21).extra = () => [Q.addPlay({ kinds: ['rvGather'], rounds: 3, title: 'เทรวมแล้วนับ รวมของสองกลุ่ม' })];
 /* ---------- Chapter 2 boss: ข้อสอบท้ายหน่วย — แต่งใหม่ทั้งหมด (original items) ---------- */
 const EXAM_CH2 = xrot([
   { q: 'ข้อใด<b>ไม่ถูกต้อง</b>', opts: ['1 + 5 = 6', '3 + 4 = 8', '2 + 6 = 8'], a: 1 },

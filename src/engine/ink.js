@@ -359,17 +359,31 @@ function drawGuide(x, w, h, g, mode, level = 0) {
       x.fillStyle = '#fff'; x.font = '900 13px Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(i + 1, s[0][0], s[0][1] + 1);
     });
   } else {
-    const fs = fitFont(x, g.text, w * .86, h * (g.text.length > 2 ? .66 : .72));
-    x.font = `${g.weight || 500} ${fs}px 'IBM Plex Sans Thai Looped', Thonburi, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    const m = x.measureText(g.text), asc = m.actualBoundingBoxAscent || fs * .7, des = m.actualBoundingBoxDescent || 0;
-    const y = h / 2 + (asc - des) / 2;
-    if (mode === 'mask') { x.fillStyle = '#000'; x.fillText(g.text, w / 2, y); x.lineWidth = fs * .05; x.strokeStyle = '#000'; x.strokeText(g.text, w / 2, y); }
+    /* v396 (ผู้ใช้ขอ): iPad (WebKit) ไม่จัดข้อความไทยกึ่งกลางตาม textAlign — เส้นประเริ่มที่กลางกรอบแล้วล้นขวา เขียนไม่ได้
+       วัดกรอบหมึกจริงของตัวอักษร (inkTBox) แล้ววางชิดซ้ายเองให้อยู่กลางกรอบทั้งแนวนอนและแนวตั้ง */
+    const F = s => `${g.weight || 500} ${s}px 'IBM Plex Sans Thai Looped', Thonburi, sans-serif`, B = inkTBox(g.text, F(100));
+    const fs = Math.min(h * (g.text.length > 2 ? .66 : .72) / ((B.b - B.t) || 1), w * .86 / ((B.r - B.l) || 1)) * 100, k = fs / 100;
+    x.font = F(fs); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    const X = w / 2 - (B.l + B.r) / 2 * k, y = h / 2 - (B.t + B.b) / 2 * k;
+    if (mode === 'mask') { x.fillStyle = '#000'; x.fillText(g.text, X, y); x.lineWidth = fs * .05; x.strokeStyle = '#000'; x.strokeText(g.text, X, y); }
     else {
-      x.fillStyle = '#EEEBFF'; x.fillText(g.text, w / 2, y);
-      x.setLineDash([3, 5]); x.lineWidth = 1.6; x.strokeStyle = '#8E7CF0'; x.strokeText(g.text, w / 2, y); x.setLineDash([]);
+      x.fillStyle = '#EEEBFF'; x.fillText(g.text, X, y);
+      x.setLineDash([3, 5]); x.lineWidth = 1.6; x.strokeStyle = '#8E7CF0'; x.strokeText(g.text, X, y); x.setLineDash([]);
     }
   }
   x.restore();
+}
+/* ink box of `text` drawn left-aligned on the alphabetic baseline at (0, 0) with `font` (100px) — measured from pixels, so it does not depend on textAlign / measureText (WebKit gets both wrong for Thai) */
+const INK_TBOX = {};
+function inkTBox(text, font) {
+  const key = font + '|' + text; if (INK_TBOX[key]) return INK_TBOX[key];
+  const n = [...text].length, W = 150 * n + 240, H = 360, ox = 120, oy = 230, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); x.font = font; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#000'; x.fillText(text, ox, oy);
+  let l = W, r = -1, t = H, b = -1; try { const d = x.getImageData(0, 0, W, H).data; for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) if (d[(yy * W + xx) * 4 + 3] > 40) { if (xx < l) l = xx; if (xx > r) r = xx; if (yy < t) t = yy; if (yy > b) b = yy; } } catch (_) { }
+  let box; if (r < 0) { const m = x.measureText(text); box = { l: 0, r: m.width || 60 * n, t: -(m.actualBoundingBoxAscent || 70), b: m.actualBoundingBoxDescent || 0 }; }
+  else box = { l: l - ox, r: r + 1 - ox, t: t - oy, b: b + 1 - oy };
+  if (r >= 0 && (!document.fonts || document.fonts.status === 'loaded')) INK_TBOX[key] = box; /* วัดตอนฟอนต์ยังโหลดไม่เสร็จ: ไม่เก็บ วัดใหม่ครั้งหน้า */
+  return box;
 }
 function fitFont(x, text, maxW, maxH) {
   const t = 100; x.font = `500 ${t}px 'IBM Plex Sans Thai Looped', Thonburi, sans-serif`;
@@ -553,8 +567,8 @@ const GLYPH_PTS = {};
 function glyphPoints(text, N = 110, font = "'IBM Plex Sans Thai Looped'") {
   const key = font + '|' + text; if (GLYPH_PTS[key]) return GLYPH_PTS[key];
   const W = 360, H = 200, c = document.createElement('canvas'); c.width = W; c.height = H;
-  const x = c.getContext('2d'); const fs = (() => { x.font = `400 100px ${font}, Thonburi, sans-serif`; const m = x.measureText(text); const gh = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || 70; return Math.min(150 / gh, 330 / (m.width || 100)) * 100; })();
-  x.font = `400 ${fs}px ${font}, Thonburi, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#000'; x.fillText(text, W / 2, H / 2);
+  const x = c.getContext('2d'), B = inkTBox(text, `400 100px ${font}, Thonburi, sans-serif`), fs = Math.min(150 / ((B.b - B.t) || 70), 330 / ((B.r - B.l) || 100)) * 100, k = fs / 100; /* v396: วางตามกรอบหมึกจริง (WebKit ไม่จัดกึ่งกลางข้อความไทย → แม่แบบล้นขอบ ตรวจลายมือผิด) */
+  x.font = `400 ${fs}px ${font}, Thonburi, sans-serif`; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#000'; x.fillText(text, W / 2 - (B.l + B.r) / 2 * k, H / 2 - (B.t + B.b) / 2 * k);
   const d = x.getImageData(0, 0, W, H).data, P = [];
   for (let yy = 0; yy < H; yy += 2) for (let xx = 0; xx < W; xx += 2) if (d[(yy * W + xx) * 4 + 3] > 120) P.push([xx, yy]);
   const out = []; const step = Math.max(1, P.length / N); for (let k = 0; k < P.length && out.length < N; k += step) out.push(P[Math.floor(k)]);

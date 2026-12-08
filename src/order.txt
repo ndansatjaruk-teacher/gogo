@@ -141,6 +141,7 @@ grades/p1/p1cm.js
 grades/p1/p1pw.js
 grades/p1/p1ax.js
 grades/p1/p1sx.js
+grades/p1/p1rv.js
 grades/p1/p1tx.js
 grades/p1/p1fv.js
 grades/p1/p1cx.js
