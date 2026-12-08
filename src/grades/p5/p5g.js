@@ -73,7 +73,7 @@ function dragFig(state, render, o = {}) {
     if (drag === 't') { const c = G.X[0].p; let a = Math.atan2(c[1] - y, x - c[0]) * 180 / Math.PI; if (a < 0) a += 180; state.phi = Math.max(o.minPhi || 25, Math.min(o.maxPhi || 155, Math.round(a))); }
     else { const i = +drag.slice(1), c = [((state.W || 600) / 2), state.lines[i].y]; let a = Math.atan2(c[1] - y, x - c[0]) * 180 / Math.PI; a = Math.max(-18, Math.min(18, Math.round(a))); if (Math.abs(a) <= 1) a = 0; state.lines[i].t = a; }
     draw(); o.onChange && o.onChange(state); });
-  const up = () => { if (drag) sfx.pop(3); drag = null; }; box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  let moves = 0; const up = () => { if (drag) { sfx.pop(3); if (++moves >= 2 && typeof teachDone === 'function') teachDone(box); } drag = null; }; /* v414: เดิมตัวปรับ +/− ถูกถอดออก หน้าลากจุดเลยไม่มีอะไรปลดล็อก “ถัดไป” (ถ้ำเส้นขนาน ด่าน 621–628) — ลาก 2 ครั้งแล้วไปต่อได้ */ box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
   box.draw = draw; draw(); return box;
 }
 const g6step = (lab, get, set, lo, hi, after) => stepper(lab, get, set, () => lo, () => hi, after);
