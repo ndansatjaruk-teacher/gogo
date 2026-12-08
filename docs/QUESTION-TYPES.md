@@ -275,17 +275,17 @@
 | `Q.mUnit` | `{ e, name, cm, ori, m }` | [`app/lessons.js:1859`](../src/app/lessons.js#L1859) |
 | `Q.numToWord` | `{ n, from = 'digit' }` | [`engine/questions.js:630`](../src/engine/questions.js#L630) |
 | `Q.objSolid` | `{ obj, kind, name }` | [`engine/questions.js:1240`](../src/engine/questions.js#L1240) |
-| `Q.p2build` | `{ cm }` | [`grades/p2/p2l.js:308`](../src/grades/p2/p2l.js#L308) |
-| `Q.p2cmpWord` | `{ a, b, words, pre = '', hint }` | [`grades/p2/p2l.js:320`](../src/grades/p2/p2l.js#L320) |
-| `Q.p2conv` | `{ cm, to }` | [`grades/p2/p2l.js:314`](../src/grades/p2/p2l.js#L314) |
-| `Q.p2mapQ` | `{ M, q, a, opts }` | [`grades/p2/p2l.js:327`](../src/grades/p2/p2l.js#L327) |
-| `Q.p2mcCol` | `{ a, b, op, text }` | [`grades/p2/p2l.js:332`](../src/grades/p2/p2l.js#L332) |
-| `Q.p2mcStory` | `{ text, a, b, op, fig, why }` | [`grades/p2/p2l.js:336`](../src/grades/p2/p2l.js#L336) |
-| `Q.p2rulCmp` | `{ a, b, max }` | [`grades/p2/p2l.js:279`](../src/grades/p2/p2l.js#L279) |
-| `Q.p2rulLen` | `{ it, max }` | [`grades/p2/p2l.js:274`](../src/grades/p2/p2l.js#L274) |
-| `Q.p2tool` | `{ task, ok, opts }` | [`grades/p2/p2l.js:270`](../src/grades/p2/p2l.js#L270) |
-| `Q.p2wall` | `{ items, o, i, j, ask = 'h', words }` | [`grades/p2/p2l.js:287`](../src/grades/p2/p2l.js#L287) |
-| `Q.p2wallTap` | `{ items, o, ask }` | [`grades/p2/p2l.js:298`](../src/grades/p2/p2l.js#L298) |
+| `Q.p2build` | `{ cm }` | [`grades/p2/p2l.js:309`](../src/grades/p2/p2l.js#L309) |
+| `Q.p2cmpWord` | `{ a, b, words, pre = '', hint }` | [`grades/p2/p2l.js:321`](../src/grades/p2/p2l.js#L321) |
+| `Q.p2conv` | `{ cm, to }` | [`grades/p2/p2l.js:315`](../src/grades/p2/p2l.js#L315) |
+| `Q.p2mapQ` | `{ M, q, a, opts }` | [`grades/p2/p2l.js:328`](../src/grades/p2/p2l.js#L328) |
+| `Q.p2mcCol` | `{ a, b, op, text }` | [`grades/p2/p2l.js:333`](../src/grades/p2/p2l.js#L333) |
+| `Q.p2mcStory` | `{ text, a, b, op, fig, why }` | [`grades/p2/p2l.js:337`](../src/grades/p2/p2l.js#L337) |
+| `Q.p2rulCmp` | `{ a, b, max }` | [`grades/p2/p2l.js:280`](../src/grades/p2/p2l.js#L280) |
+| `Q.p2rulLen` | `{ it, max }` | [`grades/p2/p2l.js:275`](../src/grades/p2/p2l.js#L275) |
+| `Q.p2tool` | `{ task, ok, opts }` | [`grades/p2/p2l.js:271`](../src/grades/p2/p2l.js#L271) |
+| `Q.p2wall` | `{ items, o, i, j, ask = 'h', words }` | [`grades/p2/p2l.js:288`](../src/grades/p2/p2l.js#L288) |
+| `Q.p2wallTap` | `{ items, o, ask }` | [`grades/p2/p2l.js:299`](../src/grades/p2/p2l.js#L299) |
 | `Q.p3colFill` | `{ a, b, op }` | [`grades/p3/p3b.js:16`](../src/grades/p3/p3b.js#L16) |
 | `Q.p4Calc` | `{ expr }` | [`grades/p4/p4b.js:213`](../src/grades/p4/p4b.js#L213) |
 | `Q.p4Div` | `{ D, k, fig, label }` | [`grades/p4/p4m.js:251`](../src/grades/p4/p4m.js#L251) |
@@ -361,7 +361,7 @@
 | `Q.s6Next` | `{ seq, hint }` | [`grades/p6/p6s.js:91`](../src/grades/p6/p6s.js#L91) |
 | `Q.s6PatN` | `{ kind, n }` | [`grades/p6/p6s.js:97`](../src/grades/p6/p6s.js#L97) |
 | `Q.s6Seq` | `{ seq, blanks, hint }` | [`grades/p6/p6s.js:81`](../src/grades/p6/p6s.js#L81) |
-| `Q.s9Num` | `{ fig, q, a, unit = '', hint }` | [`grades/p6/p6m.js:453`](../src/grades/p6/p6m.js#L453) |
+| `Q.s9Num` | `{ fig, q, a, unit = '', hint }` | [`grades/p6/p6m.js:454`](../src/grades/p6/p6m.js#L454) |
 | `Q.sameSum` | `{ a, b }` | [`engine/questions.js:374`](../src/engine/questions.js#L374) |
 | `Q.scalesCmp` | `{ a, b, va, vb, unit = 'kg', diff = false }` | [`engine/questions.js:1112`](../src/engine/questions.js#L1112) |
 | `Q.scalesExtreme` | `{ items, unit = 'kg', which = 'max' }` | [`engine/questions.js:1122`](../src/engine/questions.js#L1122) |

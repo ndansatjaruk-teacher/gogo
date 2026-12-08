@@ -209,6 +209,11 @@ grades/p4/p4qb.js
 grades/p4/p4qm.js
 grades/p4/p4qo.js
 grades/p4/p4qt.js
+grades/p4/p4qf.js
+grades/p4/p4qe.js
+grades/p4/p4qa.js
+grades/p4/p4qr.js
+grades/p4/p4qg.js
 grades/p2/p2nd.js
 grades/p2/p2bh.js
 grades/p2/p2bb.js
