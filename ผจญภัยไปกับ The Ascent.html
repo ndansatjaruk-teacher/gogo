@@ -5576,11 +5576,14 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 @keyframes c8dmove{from{transform:translateX(var(--L,0))}to{transform:none}}
 @keyframes c8dspin{from{transform:rotate(-360deg)}to{transform:rotate(0deg)}}
 @keyframes c8ddraw{to{stroke-dashoffset:0}}
+.c8d-fr{opacity:0;animation:c8dshow .22s linear 0s 1 none}
+.c8d-frl{opacity:0;animation:c8dshow .3s linear 0s 1 forwards}
+@keyframes c8dshow{from{opacity:1}to{opacity:1}}
 .c8d-fly{transform-box:view-box;animation:c8dfly 1.3s .9s cubic-bezier(.45,.05,.4,1) both}
 @keyframes c8dfly{from{transform:translate(var(--tx,0),var(--ty,0)) rotate(var(--r,0deg))}to{transform:none}}
 .c8d-peel{animation:c8dpeel 2.6s .9s cubic-bezier(.45,.05,.55,.95) both}
 @keyframes c8dpeel{from{stroke-dashoffset:0}to{stroke-dashoffset:var(--C,0)}}
-@media (prefers-reduced-motion: reduce){.c8d-move,.c8d-spin,.c8d-draw,.c8d-peel,.c8d-fly{animation:none}.c8d-peel{opacity:0}.c8d-draw{stroke-dashoffset:0!important}}
+@media (prefers-reduced-motion: reduce){.c8d-move,.c8d-spin,.c8d-draw,.c8d-peel,.c8d-fly,.c8d-fr,.c8d-frl{animation:none}.c8d-frl{opacity:1}.c8d-peel{opacity:0}.c8d-draw{stroke-dashoffset:0!important}}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -13155,7 +13158,7 @@ function dragFig(state, render, o = {}) {
     if (drag === 't') { const c = G.X[0].p; let a = Math.atan2(c[1] - y, x - c[0]) * 180 / Math.PI; if (a < 0) a += 180; state.phi = Math.max(o.minPhi || 25, Math.min(o.maxPhi || 155, Math.round(a))); }
     else { const i = +drag.slice(1), c = [((state.W || 600) / 2), state.lines[i].y]; let a = Math.atan2(c[1] - y, x - c[0]) * 180 / Math.PI; a = Math.max(-18, Math.min(18, Math.round(a))); if (Math.abs(a) <= 1) a = 0; state.lines[i].t = a; }
     draw(); o.onChange && o.onChange(state); });
-  const up = () => { if (drag) sfx.pop(3); drag = null; }; box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  let moves = 0; const up = () => { if (drag) { sfx.pop(3); if (++moves >= 2 && typeof teachDone === 'function') teachDone(box); } drag = null; }; /* v414: เดิมตัวปรับ +/− ถูกถอดออก หน้าลากจุดเลยไม่มีอะไรปลดล็อก “ถัดไป” (ถ้ำเส้นขนาน ด่าน 621–628) — ลาก 2 ครั้งแล้วไปต่อได้ */ box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
   box.draw = draw; draw(); return box;
 }
 const g6step = (lab, get, set, lo, hi, after) => stepper(lab, get, set, () => lo, () => hi, after);
@@ -39960,7 +39963,7 @@ function d1dBoardDo(o) {
   const step = () => { tm = null; if (!root.isConnected) return; if (k >= S.length) { end(); return; } const b = S[k]; dots.children[k].className = 'on'; k++; phase = 'ink'; cur = b; tip.classList.remove('wait');
     if (b.hide && b.hide.length) { const c = {}; b.hide.forEach(x => { c[x] = (c[x] || 0) + 1; }); lay.querySelectorAll('*').forEach(e => { if (e.__k && c[e.__k] > 0) { c[e.__k]--; e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 }); } }); } /* v272: ส่วนที่รูปถัดไปไม่มีแล้ว ค่อย ๆ หายไป (รูปเดิมอยู่ต่อ ไม่วาดใหม่) */
     if (b.off) b.off.forEach(sel => svg.querySelectorAll(sel).forEach(e => A(e, [{ opacity: 1 }, { opacity: .12 }], { duration: 300 })));
-    let old = null; if (b.clear) { old = [...lay.querySelectorAll('.d1b-ink')].filter(g => !g.__gone).flatMap(g => { g.__gone = 1; return leaf(g); }).filter(e => !e.__hid && e.__sig); if (!b.ink) old.forEach(e => { e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); }); } /* v271: รูปใหม่ทั้งรูป → รูปเดิมหายไป · v322: ยกเว้นชิ้นที่เหมือนเดิม */
+    let old = null; if (b.clear) { old = [...lay.querySelectorAll('.d1b-ink')].filter(g => !g.__gone).flatMap(g => { g.__gone = 1; g.querySelectorAll('.d1b-live').forEach(x => A(x, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 })); /* v414: ภาพเคลื่อนไหวของรูปเดิมจางออกเมื่อเปลี่ยนรูป */ return leaf(g); }).filter(e => !e.__hid && e.__sig); if (!b.ink) old.forEach(e => { e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); }); } /* v271: รูปใหม่ทั้งรูป → รูปเดิมหายไป · v322: ยกเว้นชิ้นที่เหมือนเดิม */
     const d1 = b.ink ? ink(b.ink, b.ink ? old : null) : 0; speak(b.t); /* v396 (ผู้ใช้ขอ): คำอธิบายขึ้นพร้อมดินสอเริ่มเขียน — ข้อความใต้กระดานตรงกับสิ่งที่ดินสอกำลังเขียน ไม่ค้างของขั้นก่อน */
     tm = setTimeout(() => { if (!root.isConnected) return; pen.classList.remove('on'); phase = 'talk'; tip.classList.add('wait'); }, d1 * F()); }; /* v272 (ผู้ใช้ขอ): ไม่ไปขั้นถัดไปเอง — รอแตะ / Space / ถัดไป */
   const again = h('button', { class: 'btn sm ia d1b-again', style: { display: 'none' }, onclick: e => { e.stopPropagation(); clearTimeout(tm); svg.querySelectorAll('*').forEach(x => x.getAnimations && x.getAnimations().forEach(a => a.cancel())); lay.innerHTML = ''; k = 0; pF = [W * .92, H * .9];
@@ -58116,7 +58119,7 @@ const R5D_TEACH = {
   /* 11 สูตรพื้นที่ด้านขนาน */
   641: L => [
     h6dB('ตัดแล้วย้าย ได้ผืนผ้า', [[k7dPath([[60, 180], [260, 180], [320, 70], [120, 70]], R5C.para) + h6dT(160, 204, 'ฐาน', H6C.ink, 'r4d-sm'), 'สี่เหลี่ยมด้านขนาน'], [`<path d="M120 70 V180" stroke="${H6C.p}" stroke-width="2.4" stroke-dasharray="5 4"/>` + h6dT(108, 130, 'สูง', H6C.p, 'r4d-sm', 'end'), 'ลากความสูงตั้งฉากกับฐาน'],
-      [k7dPath([[60, 180], [120, 180], [120, 70]], '#FFD27A') + k7dPath([[260, 180], [320, 180], [320, 70]], '#FFD27A'), 'ตัดสามเหลี่ยมซ้ายไปต่อด้านขวา'], [`<rect x="120" y="70" width="200" height="110" fill="none" stroke="${H6C.g}" stroke-width="4"/>` + h6dT(220, 236, 'พื้นที่ = ฐาน × สูง', H6C.g, 'r4d-tx'), 'ได้ผืนผ้า กว้าง = สูง ยาว = ฐาน → พื้นที่ = ฐาน × สูง']], 'พื้นที่สี่เหลี่ยมด้านขนาน = ฐาน × ความสูง', { H: 250 }),
+      [`<path d="M60 180 L120 180 L120 70 Z" fill="#fff" stroke="${H6C.ink}" stroke-width="1.6" stroke-dasharray="5 4"/>` + `<g class="d1b-live"><g class="c8d-fly" style="--tx:-200px;--ty:0px;--r:0deg;animation-duration:1.6s">${k7dPath([[260, 180], [320, 180], [320, 70]], '#FFD27A')}</g></g>`, 'ตัดสามเหลี่ยมซ้ายออก แล้วเลื่อนไปต่อด้านขวา'] /* v414: เห็นการเลื่อนจริง */, [`<rect x="120" y="70" width="200" height="110" fill="none" stroke="${H6C.g}" stroke-width="4"/>` + h6dT(220, 236, 'พื้นที่ = ฐาน × สูง', H6C.g, 'r4d-tx'), 'ได้ผืนผ้า กว้าง = สูง ยาว = ฐาน → พื้นที่ = ฐาน × สูง']], 'พื้นที่สี่เหลี่ยมด้านขนาน = ฐาน × ความสูง', { H: 250 }),
     r5dChip('แตะเลือกความเอียง', 'ฐาน 6 ซม. สูง 4 ซม. แตะเลือก<b>ความเอียง</b>', [0, 1, 2, 3], o => `เอียง ${o}`, o => o == null ? { s: h6dT(200, 90, 'ฐาน 6 สูง 4', '#8E86B0', 'r4d-tx'), H: 190, note: 'แตะความเอียงด้านล่าง' } : { s: r5dCm([[0, 0], [6, 0], [6 + o, 4], [o, 4]], 200, 92, 22, R5C.para) + h6dT(200, 184, '6 × 4 = 24 ตร.ซม.', H6C.g, 'r4d-tx'), H: 198, note: `เอียงเท่าไรก็ได้ พื้นที่ยังเป็น <b>6 × 4 = 24 ตร.ซม.</b>` }),
     f6dEq('พื้นที่สี่เหลี่ยมด้านขนาน', [{ e: 'ฐาน 12 สูง 5' }, { e: '12 × 5 = *60', w: 'พื้นที่ 60 ตร.ซม.', n: 'ด้านเอียงไม่ใช้', ans: 1 }], { q: 'สี่เหลี่ยมด้านขนานฐานยาว 12 ซม. สูง 5 ซม. ด้านเอียงยาว 6 ซม. มีพื้นที่เท่าใด', fin: 'ใช้ฐานกับความสูงที่ตั้งฉากกัน', say: 'ใช้ฐานกับความสูงที่ตั้งฉากกัน' }),
     f6dTry(641, () => q5num({ fig: q5para(7, 5, 2, { b: '7 ซม.', h: '5 ซม.', s: '5.4 ซม.' }), a: '35', unit: 'ตร.ซม.', hint: '7 × 5 (ด้านเอียงไม่ใช้)' }, 'หาพื้นที่ของรูปสี่เหลี่ยมด้านขนาน'), 'พื้นที่ด้านขนาน')],
@@ -58136,7 +58139,7 @@ const R5D_TEACH = {
   /* 14 คางหมู */
   644: L => [
     h6dB('คางหมู 2 รูปต่อกัน', [[k7dPath([[40, 180], [200, 180], [160, 100], [80, 100]], R5C.trap) + h6dT(120, 200, 'b', H6C.ink, 'r4d-sm') + h6dT(120, 92, 'a', H6C.ink, 'r4d-sm'), 'คางหมู ด้านคู่ขนาน a กับ b สูง h'],
-      [k7dPath([[200, 180], [280, 180], [320, 100], [160, 100]], '#FFB38A') + h6dT(240, 92, 'b', H6C.ink, 'r4d-sm') + h6dT(240, 200, 'a', H6C.ink, 'r4d-sm'), 'หมุนอีกรูปมาต่อ ได้สี่เหลี่ยมด้านขนาน ฐาน a + b'], [h6dT(200, 40, 'คางหมู = ½ × (a + b) × h', H6C.g, 'r4d-big'), 'คางหมูเป็นครึ่งหนึ่ง: ½ × (a + b) × h']], 'พื้นที่คางหมู = ½ × ผลบวกด้านคู่ขนาน × สูง', { H: 220 }),
+      [`<g class="d1b-live"><g class="c8d-fly" style="--r:180deg;transform-origin:180px 140px;animation-duration:1.6s">${k7dPath([[200, 180], [280, 180], [320, 100], [160, 100]], '#FFB38A')}</g></g>` + h6dT(240, 92, 'b', H6C.ink, 'r4d-sm') + h6dT(240, 200, 'a', H6C.ink, 'r4d-sm'), 'หมุนอีกรูปที่เหมือนกันครึ่งรอบมาต่อ ได้สี่เหลี่ยมด้านขนาน ฐาน a + b'] /* v414: เห็นการหมุนจริง */, [h6dT(200, 40, 'คางหมู = ½ × (a + b) × h', H6C.g, 'r4d-big'), 'คางหมูเป็นครึ่งหนึ่ง: ½ × (a + b) × h']], 'พื้นที่คางหมู = ½ × ผลบวกด้านคู่ขนาน × สูง', { H: 220 }),
     r5dChip('แตะเลือกด้านบน', 'ฐาน 8 ซม. สูง 3 ซม. แตะเลือก<b>ด้านบน</b>', [2, 4, 6], a => `${a} ซม.`, a => a == null ? { s: h6dT(200, 90, 'ด้านบน = ?', '#8E86B0', 'r4d-tx'), H: 190, note: 'แตะด้านบนด้านล่าง' } : { s: r5dCm([[0, 0], [8, 0], [1 + a, 3], [1, 3]], 200, 88, 24, R5C.trap) + h6dT(200, 180, `½ × (${a} + 8) × 3 = ${(a + 8) * 3 / 2}`, H6C.g, 'r4d-tx'), H: 196, note: `พื้นที่ = ½ × (${a} + 8) × 3 = <b>${fmtDec(String((a + 8) * 1.5))} ตร.ซม.</b>` }),
     f6dEq('พื้นที่คางหมู', [{ e: 'a = 5 , b = 9 , h = 4' }, { e: '{1|2} × (5 + 9) × 4', w: 'ด้านคู่ขนาน 5 และ 9', n: '' }, { e: '= {1|2} × 14 × 4 = *28', w: 'พื้นที่ 28 ตร.ซม.', n: '', ans: 1 }], { q: 'คางหมูด้านคู่ขนานยาว 5 ซม. และ 9 ซม. สูง 4 ซม. มีพื้นที่เท่าใด', fin: 'บวกด้านคู่ขนานก่อน คูณสูง แล้วหารครึ่ง', say: 'บวกด้านคู่ขนานก่อน คูณสูง แล้วหารครึ่ง' }),
     f6dTry(644, () => q5num({ fig: q5trap(4, 10, 5, 2, 'ซม.'), a: '35', unit: 'ตร.ซม.', hint: '½ × (4 + 10) × 5' }, 'หาพื้นที่ของรูปสี่เหลี่ยมคางหมู'), 'พื้นที่คางหมู')],
@@ -58190,6 +58193,9 @@ const v5dCube = (G, o = {}) => s9fig([s9under(0, -.06, 0, G[0].length, .06, G.le
 const v5dLay = (w, l, hh) => v5dCube(Array.from({ length: w }, () => Array(l).fill(hh)), { layer: true });
 const v5dGlass = (L, W, Hh, lv, s = .1) => s9fig([s9glass(s9box(0, 0, 0, L * s, Hh * s, W * s)), ...(lv > 0 ? [s9box(0, 0, 0, L * s, lv * s, W * s, '#6FB2F5')] : [])], { W: 400, H: 260, yaw: .5, pitch: .4, hidden: true,
   labels: [{ a: [0, 0, W * s], b: [L * s, 0, W * s], t: `${L} ซม.` }, { a: [L * s, 0, 0], b: [L * s, 0, W * s], t: `${W}` }, { a: [L * s, 0, W * s], b: [L * s, Hh * s, W * s], t: `${Hh}` }] });
+/* v414 (ผู้ใช้ขอ: ให้เห็นการเคลื่อนไหวจริง) เติมน้ำ: ภาพทีละเฟรม ระดับน้ำ from → lv (แต่ละเฟรมโผล่ช่วงสั้น ๆ เฟรมสุดท้ายค้างไว้) */
+const v5dFill = (L, W, Hh, lv, from, x, y, sc, F = 9) => `<g class="d1b-live">` + Array.from({ length: F + 1 }, (_, k) => { const last = k === F, w = from + (lv - from) * k / F;
+  return `<g class="${last ? 'c8d-frl' : 'c8d-fr'}" style="animation-delay:${(.8 + k * .22).toFixed(2)}s${last ? '' : ';animation-duration:.22s'}">${s9dG(v5dGlass(L, W, Hh, w), x, y, sc)}</g>`; }).join('') + '</g>';
 const v5dPairs = (a, b, c) => { const m = s9box(0, 0, 0, a, c, b, '#8EC5FA'), cols = ['#FFB38A', '#FFB38A', '#7EDDB8', '#7EDDB8', '#C4B5FD', '#C4B5FD']; m.F.forEach((f, i) => f.col = cols[i]); return s9fig([m], { W: 400, H: 260, yaw: .55, pitch: .42, hidden: true }); };
 const v5dN = n => c8dComma(n);
 const v5dSt = (id, list, title) => f6dTry(id, () => p6st(D6S(...pick(list))), title);
@@ -58259,8 +58265,8 @@ const V5D_TEACH = {
 
   /* 7 ความจุ */
   667: L => [
-    h6dB('ความจุ = ปริมาตรน้ำที่ใส่ได้เต็ม', [[s9dG(v5dGlass(30, 20, 25, 0), -20, 0, .74), 'ตู้แก้ววัดด้านใน ยาว 30 กว้าง 20 สูง 25 ซม.'], [s9dG(v5dGlass(30, 20, 25, 10), -20, 0, .74) + h6dT(350, 70, 'น้ำสูง 10', H6C.b, 'r4d-sm') + h6dT(350, 98, '30 × 20 × 10', H6C.b, 'r4d-sm') + h6dT(350, 124, '= 6,000', H6C.b, 'r4d-sm'), 'น้ำสูง 10 ซม.: ปริมาตรน้ำ 30 × 20 × 10 = 6,000 ลบ.ซม.'],
-      { ink: s9dG(v5dGlass(30, 20, 25, 25), -20, 0, .74) + h6dT(350, 70, 'เต็มพอดี', H6C.g, 'r4d-sm') + h6dT(350, 98, '30 × 20 × 25', H6C.g, 'r4d-sm') + h6dT(350, 124, '= 15,000', H6C.g, 'r4d-tx'), t: 'น้ำเต็มพอดี = <b>ความจุ</b> 15,000 ลบ.ซม.', clear: 1 }], 'ความจุ = กว้าง × ยาว × สูง ด้านใน', { W: 440, H: 200 }),
+    h6dB('ความจุ = ปริมาตรน้ำที่ใส่ได้เต็ม', [[s9dG(v5dGlass(30, 20, 25, 0), -20, 0, .74), 'ตู้แก้ววัดด้านใน ยาว 30 กว้าง 20 สูง 25 ซม.'], [v5dFill(30, 20, 25, 10, 0, -20, 0, .74) + h6dT(350, 70, 'น้ำสูง 10', H6C.b, 'r4d-sm') + h6dT(350, 98, '30 × 20 × 10', H6C.b, 'r4d-sm') + h6dT(350, 124, '= 6,000', H6C.b, 'r4d-sm'), 'น้ำสูง 10 ซม.: ปริมาตรน้ำ 30 × 20 × 10 = 6,000 ลบ.ซม.'],
+      { ink: v5dFill(30, 20, 25, 25, 10, -20, 0, .74) + h6dT(350, 70, 'เต็มพอดี', H6C.g, 'r4d-sm') + h6dT(350, 98, '30 × 20 × 25', H6C.g, 'r4d-sm') + h6dT(350, 124, '= 15,000', H6C.g, 'r4d-tx'), t: 'น้ำเต็มพอดี = <b>ความจุ</b> 15,000 ลบ.ซม.', clear: 1 }], 'ความจุ = กว้าง × ยาว × สูง ด้านใน', { W: 440, H: 200 }),
     r5dChip('แตะเลือกระดับน้ำ', 'ตู้ 30 × 20 × 25 ซม. แตะเลือก<b>ระดับน้ำ</b>', [10, 20, 25], w => `${w} ซม.`, w => w == null ? { s: s9dG(v5dGlass(30, 20, 25, 0), 0, 0, .66) + h6dT(330, 90, 'น้ำสูง ?', '#8E86B0', 'r4d-tx'), H: 180, note: 'แตะระดับน้ำด้านล่าง' } :
       { s: s9dG(v5dGlass(30, 20, 25, w), 0, 0, .66) + h6dT(330, 70, `30 × 20 × ${w}`, H6C.ink, 'r4d-sm') + h6dT(330, 100, `= ${v5dN(600 * w)}`, H6C.b, 'r4d-tx') + h6dT(330, 134, w === 25 ? 'เต็ม = ความจุ' : `เติมอีก ${v5dN(600 * (25 - w))}`, w === 25 ? H6C.g : H6C.p, 'r4d-sm'), H: 180, note: w === 25 ? 'น้ำเต็มพอดี: <b>ความจุ 15,000 ลบ.ซม.</b>' : `น้ำ ${v5dN(600 * w)} ลบ.ซม. ต้องเติมอีก <b>${v5dN(600 * (25 - w))} ลบ.ซม.</b>` }),
     f6dEq('ความจุกล่อง', [{ e: 'ด้านใน 10 × 20 × 15' }, { e: '10 × 20 × 15 = *3,000', w: 'ความจุ 3,000 ลบ.ซม.', n: 'ขนาดด้านใน', ans: 1 }], { q: 'กล่องวัดด้านในกว้าง 10 ซม. ยาว 20 ซม. สูง 15 ซม. มีความจุเท่าใด', fin: 'ความจุใช้ขนาดภายใน', say: 'ความจุใช้ขนาดภายใน' }),
