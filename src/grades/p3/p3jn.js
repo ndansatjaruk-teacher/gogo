@@ -14,7 +14,7 @@ const j3Bg = (o = {}) => `<rect width="600" height="340" fill="#DDF3D4"/><path d
 /* ตัวเลือกจำนวน (สตริงมีจุลภาค) ไม่ซ้ำ ไม่ติดลบ ไม่เกิน 100,000 เรียงน้อยไปมาก */
 const j3Opts = (ans, cand, n = 4) => { const o = [ans]; [...cand, ans + 1, ans - 1, ans + 10, ans - 10, ans + 100].forEach(v => { if (o.length < n && Number.isInteger(v) && v >= 0 && v <= 100000 && !o.includes(v)) o.push(v); }); return o.sort((a, b) => a - b).map(fmt); };
 const j3Num = (ans, cand) => ({ ans: fmt(ans), opts: j3Opts(ans, cand), wide: ans >= 1000 });
-const j3Words = (ans, cand) => ({ ans: thaiWords(ans), opts: shuffle([...new Set([ans, ...cand])].slice(0, 3).map(thaiWords)), wide: true, cls: 'bl-long' });
+const j3Words = (ans, cand) => ({ ans: thaiWords(ans), opts: shuffle([...new Set([ans, ...cand.filter(v => Number.isInteger(v) && v >= 0 && v <= 100000), ans + 100, ans + 1000])].slice(0, 3).map(thaiWords)), wide: true, cls: 'bl-long' });
 const j3Card = (t, x, y, w, h, on, inner, o = {}) => `<g${t ? ` data-t="${t}" class="ad1-tap"` : ''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${on ? '#FFE08A' : o.f || '#FFFDF6'}" stroke="${on ? '#E5A92E' : o.st || '#C9B07A'}" stroke-width="${on ? 4 : 2.5}"/>${inner}</g>`;
 const j3Digs = n => String(n).split('').map(Number);
 const J3_PL = ['หน่วย', 'สิบ', 'ร้อย', 'พัน', 'หมื่น'];
