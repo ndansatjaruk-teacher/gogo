@@ -5547,7 +5547,7 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .tf .dot.gone{opacity:.35;position:relative}
 .tf .dot.gone::after{content:'';position:absolute;left:-14%;right:-14%;top:44%;height:13%;background:#E04D5E;border-radius:4px;transform:rotate(-45deg)}
 /* v398 ตาชั่ง ป.1 ด่าน 243–244: หน้าปัดใหญ่ชัด ตัวหนังสือรอบ ๆ เล็กลง */
-.sscale.big{--ss:clamp(190px,27cqw,290px)}
+.sscale.big{--ss:clamp(170px,23cqw,250px)}
 .wq-sc{gap:clamp(28px,6cqw,80px)}
 .wq-sm .sentence{font-size:clamp(18px,2.2vw,24px)}
 .wq-sm .opts .opt{font-size:clamp(17px,2vw,22px)}
@@ -8042,7 +8042,8 @@ function writeDemo(d, size = 220) {
   const cv = h('canvas', { class: 'demo', style: { width: size * .85 + 'px', height: size + 'px' } });
   const btn = h('button', { class: 'btn sm info ia', onclick: e => { e.stopPropagation(); go(); } }, icon('replay'), 'ดูอีกครั้ง');
   let stop = null; const go = () => { stop && stop(); stop = animateDigit(cv, d); };
-  requestAnimationFrame(() => setTimeout(go, 300));
+  requestAnimationFrame(() => setTimeout(go, 300)); /* v406 (ผู้ใช้: บางหน้ากดต่อไม่ได้) หน้าดูวิธีเขียนเป็นหน้าดูอย่างเดียว — เขียนจบรอบแรกแล้วปลดล็อก “ถัดไป” (เดิมต้องแตะภาพ 2 ครั้ง ซึ่งเด็กไม่รู้) */
+  setTimeout(() => { if (cv.isConnected && typeof teachDone === 'function') teachDone(cv); }, 2400);
   return h('div', { class: 'trace' }, cv, btn);
 }
 
@@ -52216,7 +52217,7 @@ const D = (label, e, n) => ({ label, e, n });
 const C_VEG = { title: 'จำนวนผักชนิดต่าง ๆ', orient: 'v', unit: 'หัว', unitName: 'ผัก', data: [D('บร็อกโคลี', 'broccoli', 3), D('ฟักทอง', 'pumpkin', 3), D('แคร์รอต', 'carrot', 4), D('มะเขือเทศ', 'tomato', 5)] };
 const C_SEA = { title: 'จำนวนสัตว์น้ำชนิดต่าง ๆ', orient: 'v', unit: 'ตัว', unitName: 'สัตว์', data: [D('หมึก', 'squid', 5), D('ปลาดาว', 'starfishA', 3), D('ปลา', 'fish', 4), D('ปลาปักเป้า', 'puffer', 2), D('ม้าน้ำ', 'seahorse', 2)] };
 const C_FLOWER = { title: 'จำนวนดอกไม้ชนิดต่าง ๆ', orient: 'v', unit: 'ดอก', unitName: 'ดอกไม้', data: [D('ลิลลี่', 'lily', 2), D('กุหลาบ', 'rose', 5), D('ดอกบัว', 'lotus', 1), D('บานชื่น', 'flower', 4) /* v212 (ผู้ใช้ขอ): ดอกสีขาวสังเกตยาก → ดอกบานชื่นสีชมพู · ลิลลี่เป็นสีส้ม */, D('ทานตะวัน', 'sunflower', 3), D('กล้วยไม้', 'orchid', 2)] };
-const C_LOLLI = { title: 'จำนวนสติกเกอร์ที่ครูให้นักเรียนใน 5 วัน', unit: 'ชิ้น', unitName: 'อมยิ้ม', keyE: 'lollipop', data: [D('วันจันทร์', 'lollipop', 7), D('วันอังคาร', 'lollipop', 9), D('วันพุธ', 'lollipop', 5), D('วันพฤหัสบดี', 'lollipop', 8), D('วันศุกร์', 'lollipop', 6)] };
+const C_LOLLI = { title: 'จำนวนอมยิ้มที่ครูแจกนักเรียนใน 5 วัน', unit: 'ชิ้น', unitName: 'อมยิ้ม', keyE: 'lollipop', data: [D('วันจันทร์', 'lollipop', 7), D('วันอังคาร', 'lollipop', 9), D('วันพุธ', 'lollipop', 5), D('วันพฤหัสบดี', 'lollipop', 8), D('วันศุกร์', 'lollipop', 6)] };
 const C_SHOP = { title: 'จำนวนสินค้าที่ขายในร้านค้าแห่งหนึ่ง', unit: 'ชิ้น', unitName: 'สินค้า', data: [D('เค้ก', 'cake', 5), D('โดนัท', 'donut', 3), D('ครัวซองต์', 'croissant', 4), D('แซนด์วิช', 'sandwich', 1), D('คุกกี้', 'cookie', 6)] };
 const C_MEDAL = { title: 'จำนวนเหรียญรางวัลที่นักเรียนได้รับจากกีฬาต่าง ๆ', unit: 'เหรียญ', unitName: 'เหรียญ', keyE: 'medal', data: [D('วิ่ง 100 เมตร', 'medal', 6), D('กระโดดไกล', 'medal', 8), D('ว่ายน้ำ', 'medal', 5), D('ฟุตบอล', 'medal', 1), D('บาสเกตบอล', 'medal', 3)] };
 const C_FRUIT = { title: 'จำนวนนักเรียนหญิง ป.1 ที่ชอบกินผลไม้ชนิดต่าง ๆ', orient: 'v', unit: 'คน', unitName: 'นักเรียนหญิง', keyE: 'girl', data: [D('แตงโม', 'girl', 3), D('กล้วย', 'girl', 2), D('องุ่น', 'girl', 8), D('ส้ม', 'girl', 1), D('แอปเปิล', 'girl', 3)] };
@@ -53058,10 +53059,11 @@ function alignSim(items) {
 }
 /* tap two figures to compare their height */
 function tallTap(items, o = {}) {
-  const hb = heightBoard(items, { unit: o.unit || 'none', guides: o.guides }), out = h('div', { class: 'word', style: { fontSize: 'clamp(16px,2vw,22px)', minHeight: '1.6em' } }, 'แตะ 2 คนเพื่อเปรียบเทียบความสูง'); let pick = [];
-  hb.classList.add('ia'); hb.querySelectorAll('.hb-col').forEach(c => { c.style.cursor = 'pointer'; c.onclick = e => { e.stopPropagation(); const i = +c.dataset.i; pick = [...pick.filter(x => x !== i), i].slice(-2); hb.querySelectorAll('.hb-col').forEach(x => x.classList.toggle('on', pick.includes(+x.dataset.i))); sfx.pop(pick.length);
-    if (pick.length === 2) { const [a, b] = pick.map(k => items[k]); out.innerHTML = a.h === b.h ? bul(`${a.name} สูง<b class="hl">เท่ากับ</b> ${b.name}`) : bul(`${a.name} <b class="hl">${a.h > b.h ? 'สูงกว่า' : 'เตี้ยกว่า'}</b> ${b.name}`, `${b.name} <b class="hl2">${a.h > b.h ? 'เตี้ยกว่า' : 'สูงกว่า'}</b> ${a.name}`); say(out.textContent, true); } }; });
-  const ext = h('button', { class: 'btn info ia', onclick: e => { e.stopPropagation(); const mx = Math.max(...items.map(x => x.h)), mn = Math.min(...items.map(x => x.h)); hb.querySelectorAll('.hb-col').forEach(c => { const v = items[+c.dataset.i].h; c.classList.toggle('top', v === mx); c.classList.toggle('low', v === mn); });
+  const hb = heightBoard(items, { unit: o.unit || 'none', guides: o.guides }), out = h('div', { class: 'word', style: { fontSize: 'clamp(16px,2vw,22px)', minHeight: '1.6em' } }, `แตะทีละคนให้ครบทั้ง ${items.length} (เทียบทีละ 2)`); let pick = []; const seen = new Set(); /* v411 (ผู้ใช้เจอ: แตะ 2 คนแล้วไปต่อไม่ได้) — ประตูหน้าสอนต้องแตะครบทุกคน: บอกให้ชัดและนับให้เห็น */
+  hb.classList.add('ia'); hb.querySelectorAll('.hb-col').forEach(c => { c.style.cursor = 'pointer'; c.onclick = e => { e.stopPropagation(); const i = +c.dataset.i; seen.add(i); pick = [...pick.filter(x => x !== i), i].slice(-2); hb.querySelectorAll('.hb-col').forEach(x => x.classList.toggle('on', pick.includes(+x.dataset.i))); sfx.pop(pick.length);
+    if (pick.length === 2) { const [a, b] = pick.map(k => items[k]); out.innerHTML = a.h === b.h ? bul(`${a.name} สูง<b class="hl">เท่ากับ</b> ${b.name}`) : bul(`${a.name} <b class="hl">${a.h > b.h ? 'สูงกว่า' : 'เตี้ยกว่า'}</b> ${b.name}`, `${b.name} <b class="hl2">${a.h > b.h ? 'เตี้ยกว่า' : 'สูงกว่า'}</b> ${a.name}`); say(out.textContent, true); }
+      if (seen.size < items.length) out.insertAdjacentHTML('beforeend', `<div class="tt-left" style="font-size:.8em;color:#8C84A8">แตะแล้ว ${seen.size} / ${items.length} — แตะ${items.filter((_, k) => !seen.has(k)).map(x => x.name).join(', ')}ด้วย</div>`); }; });
+  const ext = h('button', { class: 'btn info ia', onclick: e => { e.stopPropagation(); const mx = Math.max(...items.map(x => x.h)), mn = Math.min(...items.map(x => x.h)); hb.querySelectorAll('.hb-col').forEach(c => { c.dataset.tapped = 1; seen.add(+c.dataset.i); const v = items[+c.dataset.i].h; c.classList.toggle('top', v === mx); c.classList.toggle('low', v === mn); });
     out.innerHTML = bul(`<b class="hl">สูงที่สุด</b>: ${items.filter(x => x.h === mx).map(x => x.name).join(', ')}${o.unit && o.unit !== 'none' ? ` (${mx} หน่วย)` : ''}`, `<b class="hl2">เตี้ยที่สุด</b>: ${items.filter(x => x.h === mn).map(x => x.name).join(', ')}${o.unit && o.unit !== 'none' ? ` (${mn} หน่วย)` : ''}`); sfx.ok(); say(out.textContent, true); } }, icon('sparkle'), 'หาสูงที่สุด เตี้ยที่สุด');
   return h('div', { class: 'colstack' }, hb, ext, out);
 }
@@ -53167,7 +53169,7 @@ const LESSONS_CH11 = [
     goal: 'เปรียบเทียบความยาวและความสูงโดยตรง ใช้คำว่า ยาวกว่า สั้นกว่า สูงกว่า เตี้ยกว่า ยาวที่สุด สูงที่สุด',
     teach: [
       { t: 'ยินดีต้อนรับสู่ <b>เมืองไม้บรรทัด</b>! จะเปรียบเทียบความยาว ต้อง<b>ให้ปลายข้างหนึ่งเริ่มที่เส้นเดียวกัน</b>', s: 'ยินดีต้อนรับสู่เมืองไม้บรรทัด จะเปรียบเทียบความยาว ต้องให้ปลายข้างหนึ่งเริ่มที่เส้นเดียวกัน', v: el => el.append(alignSim(WS11_PEN)) },
-      { t: 'เปรียบเทียบความสูง: ยืนบนพื้นเดียวกันแล้วดูยอดศีรษะ — <b>แตะ 2 คน</b>', s: 'เปรียบเทียบความสูง ยืนบนพื้นเดียวกันแล้วดูยอดศีรษะ แตะสองคน', v: el => el.append(tallTap(WS11_KIDS)) }
+      { t: 'เปรียบเทียบความสูง: ยืนบนพื้นเดียวกันแล้วดูยอดศีรษะ — <b>แตะทีละคนให้ครบทุกคน</b>', s: 'เปรียบเทียบความสูง ยืนบนพื้นเดียวกันแล้วดูยอดศีรษะ แตะทีละคนให้ครบทุกคน', v: el => el.append(tallTap(WS11_KIDS)) }
     ],
     game: () => [Q.lenExtreme({ items: reshuffle(WS11_PEN), ask: 'long' }), Q.lenExtreme({ items: reshuffle(WS11_BENPON), ask: 'tall', vis: 'h' }), Q.lenExtreme({ items: reshuffle(WS11_KIDS), ask: 'tall', vis: 'h' }), Q.lenExtreme({ items: reshuffle(WS11_KIDS), ask: 'low', vis: 'h' }),
       Q.tallerWord({ a: WS11_KIDS[0], b: WS11_KIDS[1] }), Q.tallerWord({ a: WS11_KIDS[3], b: WS11_KIDS[2] }), Q.tallerWord({ a: WS11_KIDS[1], b: WS11_KIDS[3] }),
@@ -53186,7 +53188,7 @@ const LESSONS_CH11 = [
     goal: 'เปรียบเทียบความยาวและความสูงจากจำนวนหน่วยที่วัดได้ และบอกว่ายาวกว่าหรือสั้นกว่ากันอยู่กี่หน่วย',
     teach: [
       { t: 'นับหน่วยของแต่ละสิ่ง: <b>จำนวนหน่วยมากกว่า = ยาวกว่า</b>', s: 'นับหน่วยของแต่ละสิ่ง จำนวนหน่วยมากกว่า ยาวกว่า', v: el => el.append(h('div', { class: 'colstack' }, lenBoard(WS11_KITCHEN, { unit: 'cube', guides: true }), h('div', { html: bul('<b>ตะหลิว</b> 13 หน่วย → <b class="hl">ยาวที่สุด</b>', '<b>กระทะ</b> 6 หน่วย → <b class="hl2">สั้นที่สุด</b>', '<b>มีด</b> กับ <b>ช้อน</b> 7 หน่วยเท่ากัน → <b>ยาวเท่ากัน</b>') }))) },
-      { t: 'ความสูงก็เหมือนกัน — แตะ 2 อย่างเพื่อเปรียบเทียบ', s: 'ความสูงก็เหมือนกัน แตะสองอย่างเพื่อเปรียบเทียบ', v: el => el.append(tallTap(WS11_TALL, { unit: 'cube', guides: true })) }
+      { t: 'ความสูงก็เหมือนกัน — แตะทีละอย่างให้ครบทุกอย่าง เพื่อเปรียบเทียบ', s: 'ความสูงก็เหมือนกัน แตะทีละอย่างให้ครบทุกอย่าง เพื่อเปรียบเทียบ', v: el => el.append(tallTap(WS11_TALL, { unit: 'cube', guides: true })) }
     ],
     game: () => [Q.unitCount({ item: WS11_TALL[0], unit: 'cube', vis: 'h', max: 9 }), Q.unitCount({ item: WS11_TALL[3], unit: 'cube', vis: 'h', max: 9 }), Q.lenExtreme({ items: reshuffle(WS11_TALL), ask: 'tall', vis: 'h', unit: 'cube' }), Q.lenExtreme({ items: reshuffle(WS11_KITCHEN), ask: 'long', unit: 'cube' }), Q.lenExtreme({ items: reshuffle(WS11_KITCHEN), ask: 'short', unit: 'cube' }),
       Q.lenDiff({ a: WS11_KITCHEN[2], b: WS11_KITCHEN[0], unit: 'cube', vis: 'len' }), Q.lenDiff({ a: WS11_KITCHEN[3], b: WS11_KITCHEN[1], unit: 'cube', vis: 'len' }),
@@ -53274,7 +53276,7 @@ const T12 = [[35, 4], [65, 2], [22, 12], [48, 31], [77, 6], [87, 5], [35, 44], [
 function addBlocksSim(a, b) { /* v203 (ผู้ใช้ขอ: แบบเมืองลบร้อย) เด็กนับเอง และกดทดเอง */
   const carry = a % 10 + b % 10 >= 10, eq = eqRow([a, '+', b, '=', '?']), note = h('div', { class: 'cap tm-note', html: carry ? 'หน่วยรวมกัน<b>ครบ 10</b> → กด <b>รวม 10 หน่วย → 1 สิบ (ทด)</b> ก่อน แล้วนับสิบ นับหน่วย' : 'นับ<b>สิบ</b>รวมกับสิบ แล้วนับ<b>หน่วย</b>รวมกับหน่วย (แตะเพื่อติ๊กที่นับแล้ว)' });
   const lab = addLab(a, b);
-  const btn = h('button', { class: 'btn info ia', onclick: e => { e.stopPropagation(); const st = lab.state(); if (st.u >= 10) { note.innerHTML = `หน่วยมี <b>${st.u}</b> ครบ 10 แล้ว — กด <b>รวม 10 หน่วย → 1 สิบ</b> ก่อนนะ`; sfx.no(); return; }
+  const btn = h('button', { class: 'btn info ia', onclick: e => { e.stopPropagation(); const st = lab.state(); if (st.u >= 10) { note.innerHTML = `หน่วยมี <b>${st.u}</b> ครบ 10 แล้ว — กด <b>รวม 10 หน่วย → 1 สิบ</b> ก่อนนะ`; sfx.no(); const bk = lab.querySelector('.blab-brk'); /* v411: ชี้ปุ่มทดให้เห็น (ปุ่ม ? ชี้มาที่ “นับแล้ว ดูคำตอบ” ก่อน) */ bk && bk.animate && bk.animate([{ transform: 'scale(1)', boxShadow: '0 0 0 0 #FFC94A' }, { transform: 'scale(1.12)', boxShadow: '0 0 0 10px #FFC94A88' }, { transform: 'scale(1)', boxShadow: '0 0 0 0 #FFC94A00' }], { duration: 650, iterations: 3 }); return; }
     eq.fill(a + b); note.innerHTML = bul(`ได้ <b>${st.t} สิบ</b> กับ <b>${st.u} หน่วย</b>`, carry ? '10 หน่วยรวมเป็น 1 สิบ = <b>การทด</b>' : '', `${a} + ${b} = <b class="hl">${a + b}</b>`); note.classList.add('fres'); btn.dataset.done = 1; btn.remove(); sfx.ok(); say(`${thaiWords(a)} บวก ${thaiWords(b)} เท่ากับ ${thaiWords(a + b)}`, true); } }, icon('check'), h('span', null, 'นับแล้ว ดูคำตอบ'));
   return h('div', { class: 'colstack' }, lab, eq, note, btn);
 }
@@ -59959,18 +59961,18 @@ function j3dSteps(N, d) { const D = String(N).split('').map(Number), S = []; let
 /* กระดานหารยาวแบบไทย: d ) N · ผลหารอยู่บนเส้น · ทุกขั้นมีผลคูณ เส้น และผลลบ (ดึงหลักถัดไปลงมา)
    o.upto = แสดงกี่ขั้น · o.hide = { key: true } ช่องที่บังด้วยใบไม้ · o.cur = key ช่องที่กำลังเติม · o.part = 'p' แสดงแค่ผลคูณของขั้นสุดท้าย · ตำแหน่ง x0 y0 cw rh */
 function j3dLD(N, d, o = {}) { const D = String(N).split('').map(Number), L = D.length, S = j3dSteps(N, d), cw = o.cw || 36, rh = o.rh || 32, x0 = o.x0 || 210, y0 = o.y0 || 66, X = c => x0 + c * cw, n = o.upto == null ? S.length : o.upto;
-  const cells = []; let s = `<path d="M${X(0) - 22} ${y0 - 30} q12 22 0 44 M${X(0) - 16} ${y0 - 30} H${X(L - 1) + 20}" fill="none" stroke="#2B2550" stroke-width="3"/>` + ad1T(X(0) - 36, y0 + 1, d, { s: 28, c: '#2F7BC0' });
+  const cells = []; let s = `<path d="M${X(0) - 22} ${y0 - 30} q12 22 0 44 M${X(0) - 16} ${y0 - 30} H${X(L - 1) + 20}" fill="none" stroke="#2B2550" stroke-width="3"/>` + ad1T(X(0) - 25, y0 + 1, d, { s: 28, c: '#2F7BC0', a: 'end' }); /* v408: ตัวหารหลายหลักชิดขวาก่อนวงเล็บ */
   D.forEach((x, i) => { cells.push({ k: 'n' + i, x: X(i), y: y0, v: x }); });
   S.forEach((t, k) => { if (k >= n) return; cells.push({ k: 'q' + t.col, x: X(t.col), y: y0 - 40, v: t.q, c: '#C2185B' });
     const py = y0 + rh * (2 * k + 1), ry = py + rh, ps = String(t.prod), cs = String(t.cur);
     if (o.part === 'q' && k === n - 1) return;
     ps.split('').forEach((x, j) => cells.push({ k: `p${k}_${j}`, x: X(t.col - ps.length + 1 + j), y: py, v: +x, c: '#6B3E12' }));
-    s += `<path d="M${X(t.col - cs.length + 1) - 18} ${py + 9} H${X(t.col) + 18}" stroke="#2B2550" stroke-width="2.5"/>` + ad1T(X(t.col - cs.length + 1) - 26, py - 4, '−', { s: 20, c: '#7E6ED6' });
+    s += `<path d="M${X(t.col - cs.length + 1) - 18} ${py + 9} H${X(t.col) + 18}" stroke="#2B2550" stroke-width="2.5"/>` + ad1T(X(t.col - cs.length + 1) - (o.fs ? cw * .72 : 26), py - (o.fs ? 2 : 4), '−', { s: o.fs ? o.fs * .8 : 20, c: '#7E6ED6' });
     if (o.part === 'p' && k === n - 1) return;
     const last = k === S.length - 1 || (o.part === 'r' && k === n - 1), rs = String(t.rem) + (last ? '' : String(D[t.col + 1])), start = last ? t.col - String(t.rem).length + 1 : t.col + 1 - rs.length + 1;
     rs.split('').forEach((x, j) => { const isLead = !last && rs.length > 1 && j === 0 && x === '0'; if (isLead) return; cells.push({ k: `r${k}_${j}`, x: X(start + j), y: ry, v: +x, c: !last && j === rs.length - 1 ? '#2F7BC0' : '#2B2550' }); }); });
-  cells.forEach(c => { if (o.hide && o.hide[c.k]) s += `<rect x="${c.x - 15}" y="${c.y - 24}" width="30" height="32" rx="7" fill="${o.cur === c.k ? '#FFF0B8' : '#fff'}" stroke="${o.cur === c.k ? '#E5A92E' : '#C9C3E3'}" stroke-width="${o.cur === c.k ? 3 : 2}"${o.cur === c.k ? '' : ' stroke-dasharray="4 3"'}/>` + (o.leaf && o.cur !== c.k ? p1Art('leafG', c.x, c.y + 6, 26) : '');
-    else s += ad1T(c.x, c.y, c.v, { s: 26, c: c.c || '#2B2550' }); });
+  cells.forEach(c => { if (o.hide && o.hide[c.k]) s += `<rect x="${c.x - 15}" y="${c.y - (o.fs ? o.fs * .9 : 24)}" width="30" height="${o.fs ? o.fs * 1.2 : 32}" rx="7" fill="${o.cur === c.k ? '#FFF0B8' : '#fff'}" stroke="${o.cur === c.k ? '#E5A92E' : '#C9C3E3'}" stroke-width="${o.cur === c.k ? 3 : 2}"${o.cur === c.k ? '' : ' stroke-dasharray="4 3"'}/>` + (o.leaf && o.cur !== c.k ? p1Art('leafG', c.x, c.y + 6, 26) : '');
+    else s += ad1T(c.x, c.y, c.v, { s: o.fs || 26, c: c.c || '#2B2550' }); });
   return { s, S, cells }; }
 const j3dPad = (y = 292, x0 = 54) => Array.from({ length: 10 }, (_, k) => `<g data-t="k${k}" class="ad1-tap"><rect x="${x0 + k * 50}" y="${y}" width="44" height="44" rx="10" fill="#EEF6FF" stroke="#2F7BC0" stroke-width="2.5"/>${ad1T(x0 + 22 + k * 50, y + 31, k, { s: 22, c: '#1F5F94' })}</g>`).join('');
 const j3dRemOpts = (rem, d) => [...new Set([rem, rem + 1, Math.max(0, rem - 1), d, (rem + 2) % d])].filter(v => v >= 0).slice(0, 4).sort((a, b) => a - b);
@@ -61596,6 +61598,968 @@ Object.assign(AD1_GAMES, {
 
 { const L13 = LESSONS_CH1.find(L => L.id === 13); if (L13) L13.extra = () => [Q.addPlay({ kinds: ['c1bFlash'], rounds: 3, title: 'ตาไว บอกจำนวนไม่ต้องนับ' })];
   const L938 = LESSONS_P2C5.find(L => L.id === 938); if (L938) L938.extra = () => [Q.addPlay({ kinds: ['c2bFact'], rounds: 3, title: 'เกมเชาวน์ บ้านผลคูณ' })]; }
+
+/* =========================================================
+   v406 (ผู้ใช้ขอ: เกมเสริม ป.4 ที่เป็นโจทย์เชาวน์ เน้นให้เห็นภาพ) แบบฝึกหัดเสริม ป.4 บทที่ 1 จำนวนนับที่มากกว่า 100,000 (ด่าน 401–409) · Q.addPlay · คำนำหน้า q4 (กลาง ป.4) / q4n · ชนิดเกม c4n*
+   ธีมทะเลทราย: q4Bg() ฉากหลังทราย · q4Pad() แป้นตัวเลข · q4Opts() ตัวเลือกจำนวน (สตริงมีจุลภาค ไม่ซ้ำ ไม่ติดลบ)
+   401 c4nAbacus  ลูกคิดทะเลทราย: อ่านจำนวนจากตัวหนังสือ แตะใส่ลูกคิดทีละหลัก (เกิน = ผิด) → เขียนเป็นตัวเลข / ตัวเลขไทย
+   402 c4nBank    ธนาคารทะเลทราย: มีกล่อง 1 แสน 10 กล่องขึ้นไปต้องแลกเป็นลัง 1 ล้าน (หลักละไม่เกิน 9) → อ่านจำนวน
+   403 c4nTrain   รถไฟค่าประจำหลัก: แตะการ์ดค่าของเลขโดดเรียงเข้าตู้ (ตัวลวงผิดหลัก) → รูปกระจาย → ค่าของเลขโดดที่ถาม
+   404 c4nCamel   อูฐถือป้าย: แตะจากน้อยไปมาก หลักที่ต่างกันครั้งแรกขึ้นสี → เติม > < =
+   405–408 c4nHill10 / c4nHill100 / c4nHill1000 / c4nHillBig  เนินทรายปัดเศษ: แตะเนินที่จำนวนอยู่ระหว่าง แล้วแตะว่าลูกบอลกลิ้งไปทางไหน (ยอดเนิน = ครึ่ง ปัดขึ้น) → ค่าประมาณ
+   409 c4nTruck   รถบรรทุกทะเลทราย: ปัดน้ำหนักของแต่ละกล่อง → รวมโดยประมาณ → พอดีกับรถไหม
+   ไฟล์นี้อยู่ท้ายสุดของ ป.3 (หลัง p1bn.js) จึงใช้ตัวช่วยของ ป.1–ป.3 ได้ทุกตัว
+   ========================================================= */
+const q4Bg = (o = {}) => `<rect width="600" height="340" fill="#FFF4DC"/><path d="M0 0 H600 V70 Q300 44 0 70Z" fill="#FFE3B0"/><circle cx="${o.sun || 540}" cy="44" r="24" fill="#FFC94A" opacity=".85"/>` + (o.cactus === false ? '' : p1Art('cactus', 28, 300, 64) + p1Art('cactus', 574, 296, 52)) + `<path d="M0 300 Q150 276 300 296 T600 292 V340 H0Z" fill="#F2C97E"/><path d="M0 322 Q200 306 400 322 T600 318 V340 H0Z" fill="#E3B262"/>`;
+const q4Opts = (ans, cand, n = 4) => { const o = [ans]; [...cand, ans + 10, ans - 10, ans + 100, ans + 1000].forEach(v => { if (o.length < n && Number.isInteger(v) && v >= 0 && !o.includes(v)) o.push(v); }); return o.sort((a, b) => a - b).map(fmt); };
+const q4Pad = (y = 292, x0 = 54) => Array.from({ length: 10 }, (_, k) => `<g data-t="k${k}" class="ad1-tap"><rect x="${x0 + k * 50}" y="${y}" width="44" height="44" rx="10" fill="#FFF6E2" stroke="#C98A4B" stroke-width="2.5"/>${ad1T(x0 + 22 + k * 50, y + 31, k, { s: 22, c: '#8A5A1E' })}</g>`).join('');
+const Q4_PL = ['หน่วย', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน', 'ล้าน', 'สิบล้าน'];
+const Q4_COL = ['#7FC8F0', '#9CCB5A', '#F2C66A', '#F49AC1', '#C9B4F2', '#E58A5A', '#5FB8A8', '#8E7CF0'];
+const q4Dig = n => String(n).split('').reverse().map(Number); /* หลักหน่วยก่อน */
+/* ค่าประมาณ: place = 10, 100, … (ปัดขึ้นเมื่อหลักถัดลงมา ≥ 5) */
+const q4Round = (n, p) => Math.floor(n / p + .5) * p;
+
+Object.assign(AD1_GEN, Object.fromEntries(['c4nAbacus', 'c4nBank', 'c4nTrain', 'c4nCamel', 'c4nHill10', 'c4nHill100', 'c4nHill1000', 'c4nHillBig', 'c4nTruck'].map(k => [k, i => [i, 0, i % 3]])));
+
+/* เนินทรายปัดเศษ: n อยู่ระหว่าง lo กับ lo + p · ยอดเนินอยู่ที่ครึ่ง (lo + p/2) — ตรงยอดพอดี “ปัดขึ้น” */
+function q4Hill(p, r) { const lv = r.lv || 0; let n;
+  for (let t = 0; t < 99; t++) { const big = p >= 10000 ? rnd(p * 3, p * 40) : p === 1000 ? rnd(20, 999) * 1000 : rnd(100, 9999) * p; n = big + rnd(1, p - 1); if (lv === 2) n = Math.floor(n / p) * p + p / 2; if (lv === 0 && n % p === p / 2) continue; if (n <= 99999999) break; }
+  const lo = Math.floor(n / p) * p, hi = lo + p, ans = q4Round(n, p), nm = { 10: 'สิบ', 100: 'ร้อย', 1000: 'พัน', 10000: 'หมื่น', 100000: 'แสน', 1000000: 'ล้าน' }[p], look = Q4_PL[Math.log10(p) - 1];
+  const C = shuffle([[lo, hi], [lo - p, lo], [hi, hi + p]].filter(([a]) => a >= 0)), X = v => 80 + (v - lo) / p * 440, cy = 222, H = 104;
+  return { ready: false, init(st) { st.br = null; st.dir = null; },
+    ask: st => st.br == null ? `${fmt(n)} อยู่ระหว่างจำนวนเต็ม${nm}คู่ไหน — แตะป้าย` : !st.ready ? `ลูกบอลอยู่ที่ ${fmt(n)} จะกลิ้งไปทางไหน (ยอดเนิน = ${fmt(lo + p / 2)})` : st.done ? `ค่าประมาณเป็นจำนวนเต็ม${nm}ของ ${fmt(n)} คือ ${fmt(ans)}` : `ค่าประมาณเป็นจำนวนเต็ม${nm}ของ ${fmt(n)} คือเท่าใด`,
+    hint: st => st.br == null ? `ตัดหลักที่ต่ำกว่าหลัก${look}ออก: ${fmt(lo)} แล้วอีกจำนวนคือ ${fmt(lo)} + ${fmt(p)}` : !st.ready ? `ดูเลขในหลัก${Q4_PL[Math.log10(p) - 1 - 1] || 'หน่วย'}: น้อยกว่า 5 กลิ้งไปทางซ้าย (ปัดลง) · ตั้งแต่ 5 กลิ้งไปทางขวา (ปัดขึ้น)` : 'ดูว่าลูกบอลกลิ้งไปตกที่จำนวนไหน',
+    draw(st) { let s = q4Bg({ cactus: false });
+      if (st.br == null) { s += qzTag(300, 96, fmt(n), { s: 30, ...QZ_BLU, w: 220 });
+        C.forEach(([a, b], j) => { s += `<g data-t="b${j}" class="ad1-tap"><rect x="${48 + j * 182}" y="160" width="166" height="70" rx="14" fill="#FFFDF6" stroke="#C98A4B" stroke-width="2.5"/>${ad1T(131 + j * 182, 190, `${fmt(a)}`, { s: 16, c: '#6B3E12' })}${ad1T(131 + j * 182, 216, `ถึง ${fmt(b)}`, { s: 16, c: '#6B3E12' })}</g>`; });
+        return s; }
+      s += `<path d="M${X(lo) - 20} ${cy} ${range(0, 40).map(k => `L${X(lo + k * p / 40).toFixed(1)} ${(cy - H * Math.sin(k / 40 * Math.PI)).toFixed(1)}`).join(' ')} L${X(hi) + 20} ${cy} V300 H${X(lo) - 20}Z" fill="#E8C07A" stroke="#B88A3E" stroke-width="3"/>`;
+      for (let k = 1; k < 10; k++) s += `<circle cx="${X(lo + k * p / 10)}" cy="${cy - H * Math.sin(k / 10 * Math.PI) + 8}" r="3" fill="#8A6A3A"/>`;
+      s += `<path d="M${X(lo)} ${cy} v14 M${X(hi)} ${cy} v14 M${X(lo + p / 2)} ${cy - H} v-12" stroke="#6B3E12" stroke-width="3"/>` + qzTag(X(lo), cy + 34, fmt(lo), { s: 17, ...(st.ready && ans === lo ? QZ_GRN : QZ_BLU), w: 130 }) + qzTag(X(hi), cy + 34, fmt(hi), { s: 17, ...(st.ready && ans === hi ? QZ_GRN : QZ_BLU), w: 130 }) + ad1T(X(lo + p / 2), cy - H - 18, `ยอด ${fmt(lo + p / 2)}`, { s: 13, c: '#8A5A1E', th: 1 });
+      const t = (n - lo) / p, bx = st.ready ? X(ans) : X(n), by = st.ready ? cy - 14 : cy - H * Math.sin(t * Math.PI) - 14;
+      s += `<circle cx="${bx}" cy="${by}" r="14" fill="#E5487A" stroke="#fff" stroke-width="3"/>` + (st.ready ? '' : ad1T(bx, by - 22, fmt(n), { s: 15, c: '#C2185B' }));
+      if (!st.ready) s += bvlBtn('L', 30, 26, 170, 48, '← กลิ้งซ้าย', '#2F7BC0', 17) + bvlBtn('R', 400, 26, 170, 48, 'กลิ้งขวา →', '#2F7BC0', 17);
+      return s; },
+    tap(id, st) { if (st.ready) return;
+      if (st.br == null) { const [a] = C[+id.slice(1)]; if (a !== lo) return { bad: `${fmt(n)} ไม่ได้อยู่ระหว่าง ${fmt(a)} กับ ${fmt(a + p)}` }; st.br = 1; sfx.pop && sfx.pop(4); return; }
+      if (id !== 'L' && id !== 'R') return; const want = ans === hi ? 'R' : 'L'; if (id !== want) { const dg = Math.floor(n % p / (p / 10)); return { bad: `หลัก${Q4_PL[Math.log10(p) - 1] === 'สิบ' ? 'หน่วย' : Q4_PL[Math.log10(p) - 2]}เป็น ${dg} ${dg >= 5 ? '(ตั้งแต่ 5) ลูกบอลข้ามยอดไปทางขวา' : '(น้อยกว่า 5) ยังไม่ถึงยอด กลิ้งกลับทางซ้าย'}` }; } st.ready = true; sfx.pop && sfx.pop(6); },
+    key: st => st.br == null ? 'b' + C.findIndex(([a]) => a === lo) : ans === hi ? 'R' : 'L', solve(st) { st.br = 1; st.ready = true; },
+    steps: [{ ans: fmt(ans), opts: q4Opts(ans, [ans === hi ? lo : hi, q4Round(n, p * 10) === ans ? ans + p * 10 : q4Round(n, p * 10), q4Round(n, p / 10 >= 1 ? p / 10 : 1)].filter(v => v !== ans)), wide: ans >= 100000 }], dots: () => [],
+    doneMsg: () => `ถูกต้อง! ${fmt(n)} ≈ ${fmt(ans)} (เลขหลัก${Q4_PL[Math.log10(p) - 2] || 'หน่วย'}เป็น ${Math.floor(n % p / (p / 10))} → ปัด${ans === hi ? 'ขึ้น' : 'ลง'})` }; }
+
+Object.assign(AD1_GAMES, {
+  /* 401 ลูกคิดทะเลทราย */
+  c4nAbacus(_i, _b, _m, r) { const lv = r.lv || 0; let N; do { N = rnd(100001, 999999); } while (lv === 2 ? !/0/.test(String(N).slice(1, 5)) : /0/.test(String(N)) && lv === 0);
+    const D = q4Dig(N), K = 6, X = c => 70 + (K - 1 - c) * 92;
+    return { ready: false, init(st) { st.v = [0, 0, 0, 0, 0, 0]; },
+      ask: st => !st.ready ? `“${thaiWords(N)}” — แตะเสาลูกคิดเพื่อใส่ลูกปัดทีละหลักให้ครบ` : st.done ? `${thaiWords(N)} = ${fmt(N)}` : lv === 1 ? 'เขียนเป็นตัวเลขไทยได้อย่างไร' : 'เขียนเป็นตัวเลขฮินดูอารบิกได้อย่างไร',
+      hint: st => !st.ready ? `อ่านทีละหลัก: ${D.slice().reverse().map((d, j) => `${Q4_PL[K - 1 - j]} ${d}`).join(' · ')}` : 'หลักที่ไม่มีคำอ่าน ให้เขียน 0',
+      draw(st) { let s = q4Bg({ cactus: false }) + `<rect x="24" y="78" width="552" height="16" rx="6" fill="#8A5A2E"/><rect x="24" y="262" width="552" height="18" rx="6" fill="#8A5A2E"/>`;
+        for (let c = 0; c < K; c++) { const x = X(c), full = st.v[c] === D[c]; s += `<g${st.ready ? '' : ` data-t="c${c}" class="ad1-tap"`}><rect x="${x - 40}" y="94" width="80" height="168" fill="transparent"/><path d="M${x} 94 V262" stroke="#6B3E12" stroke-width="5"/>`;
+          for (let b = 0; b < st.v[c]; b++) s += `<ellipse cx="${x}" cy="${250 - b * 17}" rx="26" ry="8" fill="${Q4_COL[c]}" stroke="#4A3A2A" stroke-width="1.5"/>`;
+          s += '</g>' + ad1T(x, 304, Q4_PL[c], { s: 15, c: '#6B3E12', th: 1 }) + ad1T(x, 70, st.v[c], { s: 20, c: full ? '#1E9C70' : '#8A5A1E' }); }
+        return s + `<rect x="0" y="0" width="600" height="44" fill="#FFF8E8" opacity=".92"/>` + ad1T(300, 30, thaiWords(N), { s: 18, c: '#6B3E12', th: 1 }); },
+      tap(id, st) { if (st.ready) return; const c = +id.slice(1); if (st.v[c] >= D[c]) return { bad: `หลัก${Q4_PL[c]}ต้องมี ${D[c]} ลูก${D[c] === 0 ? ' (ไม่มีคำอ่านหลักนี้)' : ''}` }; st.v[c]++; sfx.pop && sfx.pop(st.v[c] + 1); if (st.v.every((v, i) => v === D[i])) st.ready = true; },
+      key: st => 'c' + st.v.findIndex((v, i) => v < D[i]), solve(st) { st.v = D.slice(); st.ready = true; },
+      steps: [lv === 1 ? { ans: thai(fmt(N)), opts: shuffle([thai(fmt(N)), thai(fmt(+String(N).split('').reverse().join('') % 1000000 || N + 1)), thai(fmt(N + 10000))]).filter((v, i, a) => a.indexOf(v) === i), wide: true } : { ans: fmt(N), opts: q4Opts(N, [N + 100000 > 999999 ? N - 100000 : N + 100000, +String(N).replace(/0/g, '') || N + 1, N + 1000].filter(v => v !== N && v > 0)), wide: true }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${thaiWords(N)} เขียนเป็น ${fmt(N)} (${thai(fmt(N))})` }; },
+
+  /* 402 ธนาคารทะเลทราย: แลก 10 อันเป็น 1 อันของหลักถัดไป */
+  c4nBank(_i, _b, _m, r) { const lv = r.lv || 0, U = [[1000000, 'ล้าน', '#8E7CF0'], [100000, 'แสน', '#E58A5A'], [10000, 'หมื่น', '#C9B4F2'], [1000, 'พัน', '#F49AC1']], C0 = [rnd(1, 4), rnd(lv === 0 ? 10 : 11, lv === 2 ? 14 : 12), rnd(0, 9), rnd(lv === 2 ? 10 : 0, lv === 2 ? 12 : 9)], N = C0.reduce((a, c, i) => a + c * U[i][0], 0);
+    const fix = c => { const out = c.slice(); for (let i = 3; i > 0; i--) { out[i - 1] += Math.floor(out[i] / 10); out[i] %= 10; } return out; }, F = fix(C0);
+    return { ready: false, init(st) { st.c = C0.slice(); },
+      ask: st => !st.ready ? 'กองไหนมีตั้งแต่ 10 ห่อ แตะกองนั้นเพื่อแลกเป็น 1 ห่อของหลักที่ใหญ่กว่า (ทุกกองต้องเหลือไม่เกิน 9) แล้วแตะ “นับแล้ว”' : st.done ? `${fmt(N)} — ${thaiWords(N)}` : 'เงินในธนาคารมีเท่าใด',
+      hint: st => !st.ready ? '10 พัน = 1 หมื่น · 10 หมื่น = 1 แสน · 10 แสน = 1 ล้าน' : `${F.map((c, i) => `${c} ${U[i][1]}`).join(' ')}`,
+      draw(st) { let s = q4Bg();
+        U.forEach(([v, nm, col], i) => { const x = 90 + i * 140, n = st.c[i], big = n >= 10; s += `<g${st.ready ? '' : ` data-t="p${i}" class="ad1-tap"`}><rect x="${x - 62}" y="56" width="124" height="216" rx="14" fill="${big ? '#FFF0D0' : '#FFFDF6'}" stroke="${big ? '#E5A92E' : '#C9C3E3'}" stroke-width="${big ? 3.5 : 2}"/>`;
+          for (let k = 0; k < Math.min(n, 15); k++) s += `<rect x="${x - 44 + (k % 3) * 30}" y="${236 - Math.floor(k / 3) * 30}" width="26" height="22" rx="4" fill="${col}" stroke="#4A3A2A" stroke-width="1.2"/>`;
+          s += '</g>' + ad1T(x, 82, `ห่อละ 1 ${nm}`, { s: 13, c: '#6B3E12', th: 1 }) + ad1T(x, 296, `${n} ห่อ`, { s: 17, c: big ? '#C2185B' : '#1F5F94', th: 1 }); });
+        if (!st.ready) s += bvlBtn('ok', 420, 6, 170, 42, 'นับแล้ว', '#7E6ED6', 16);
+        return s; },
+      tap(id, st) { if (st.ready) return;
+        if (id === 'ok') { if (st.c.some(c => c >= 10)) return { bad: 'ยังมีกองที่มีตั้งแต่ 10 ห่อ ต้องแลกก่อน' }; st.ready = true; return; }
+        const i = +id.slice(1); if (st.c[i] < 10) return { bad: `กอง${U[i][1]}มี ${st.c[i]} ห่อ ยังไม่ถึง 10 แลกไม่ได้` }; if (i === 0) return { bad: 'ล้านเป็นหลักใหญ่ที่สุดในเกมนี้' }; st.c[i] -= 10; st.c[i - 1]++; sfx.pop && sfx.pop(5); },
+      key: st => { const i = st.c.findIndex(c => c >= 10); return i >= 0 ? 'p' + i : 'ok'; }, solve(st) { st.c = F.slice(); st.ready = true; },
+      steps: [{ ans: fmt(N), opts: q4Opts(N, [C0.reduce((a, c, i) => a + +String(c).slice(-1) * U[i][0], 0), N + 1000000, N - 100000].filter(v => v > 0 && v !== N)), wide: true }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${F.map((c, i) => `${c} ${U[i][1]}`).join(' ')} = ${fmt(N)}` }; },
+
+  /* 403 รถไฟค่าประจำหลัก */
+  c4nTrain(_i, _b, _m, r) { const lv = r.lv || 0; let N; do { N = lv === 0 ? rnd(100000, 999999) : rnd(1000000, 9999999); } while (String(N).split('').filter(d => d !== '0').length < 4 || String(N).split('').filter(d => d !== '0').length > 6);
+    const D = q4Dig(N), parts = D.map((d, i) => d * 10 ** i).filter(v => v).reverse(), traps = shuffle(parts.map(v => v >= 100 ? v / 10 : v * 10)).slice(0, 2).filter(v => !parts.includes(v)), cards = shuffle([...parts, ...traps]);
+    const qi = pick(D.map((d, i) => [d, i]).filter(([d, i]) => d && i >= 2)), [qd, qp] = qi;
+    return { ready: false, init(st) { st.k = 0; st.used = []; },
+      ask: st => !st.ready ? `${fmt(N)} — แตะค่าของเลขโดดเรียงเข้าตู้รถไฟ จากหลักซ้ายไปขวา` : st.done ? `${fmt(N)} = ${parts.map(fmt).join(' + ')}` : `เลขโดด ${qd} ในหลัก${Q4_PL[qp]} มีค่าเท่าใด`,
+      hint: st => !st.ready ? `เลข ${String(parts[st.k] || '').charAt(0)} อยู่หลัก${Q4_PL[String(parts[st.k] || 1).length - 1]} ค่าของมันคือ ${String(parts[st.k] || '').charAt(0)} ตามด้วย 0 ${String(parts[st.k] || 1).length - 1} ตัว` : `${qd} × ${fmt(10 ** qp)}`,
+      draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 40, fmt(N), { s: 28, ...QZ_BLU, w: 240 }); const W = Math.min(100, 520 / parts.length), x0 = 300 - parts.length * W / 2;
+        s += `<path d="M20 172 H580" stroke="#8A5A2E" stroke-width="4"/><rect x="${x0 - 56}" y="108" width="52" height="56" rx="8" fill="#E5487A"/>`;
+        parts.forEach((v, j) => { const x = x0 + j * W; s += `<rect x="${x + 2}" y="112" width="${W - 6}" height="52" rx="6" fill="${j < st.k ? '#D9F2E7' : '#FFFDF6'}" stroke="#8A5A2E" stroke-width="2"/><circle cx="${x + 16}" cy="170" r="7" fill="#4A3A2A"/><circle cx="${x + W - 18}" cy="170" r="7" fill="#4A3A2A"/>` + (j < st.k ? ad1T(x + W / 2, 145, fmt(v), { s: v >= 1000000 ? 13 : 15, c: '#1E7A58' }) : ad1T(x + W / 2, 145, '?', { s: 18, c: '#C9C3E3' })); });
+        cards.forEach((v, j) => { const used = st.used.includes(j), x = 70 + (j % 4) * 152, y = 214 + Math.floor(j / 4) * 58; if (!used && !st.ready) s += `<g data-t="d${j}" class="ad1-tap"><rect x="${x - 66}" y="${y - 24}" width="132" height="48" rx="12" fill="#FFF0D0" stroke="#C98A4B" stroke-width="2.5"/>${ad1T(x, y + 8, fmt(v), { s: 18, c: '#6B3E12' })}</g>`; });
+        return s; },
+      tap(id, st) { if (st.ready) return; const j = +id.slice(1), v = cards[j]; if (v !== parts[st.k]) return { bad: `${fmt(v)} ไม่ใช่ค่าของเลขโดดตัวถัดไป — ตัวถัดไปคือเลข ${String(parts[st.k]).charAt(0)} ในหลัก${Q4_PL[String(parts[st.k]).length - 1]}` }; st.used.push(j); st.k++; sfx.pop && sfx.pop(st.k + 2); if (st.k === parts.length) st.ready = true; },
+      key: st => 'd' + cards.findIndex((v, j) => v === parts[st.k] && !st.used.includes(j)), solve(st) { st.k = parts.length; st.ready = true; },
+      steps: [{ ans: fmt(qd * 10 ** qp), opts: q4Opts(qd * 10 ** qp, [qd * 10 ** (qp - 1), qd * 10 ** (qp + 1), qd]), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${qd} อยู่หลัก${Q4_PL[qp]} มีค่า ${fmt(qd * 10 ** qp)}` }; },
+
+  /* 404 อูฐถือป้าย เรียงน้อยไปมาก */
+  c4nCamel(_i, _b, _m, r) { const lv = r.lv || 0, base = lv === 0 ? rnd(100, 999) * 1000 : rnd(1000, 9999) * 1000; let V;
+    do { V = [0, 1, 2, 3].map(() => base + rnd(0, lv === 2 ? 99 : 9) * (lv === 2 ? 10 : 100) + rnd(0, 9)); if (lv === 2) V[rnd(0, 3)] += 1000; } while (new Set(V).size < 4);
+    const ORD = [0, 1, 2, 3].sort((a, b) => V[a] - V[b]), first = (a, b) => { const A = String(a), B = String(b); for (let i = 0; i < A.length; i++) if (A[i] !== B[i]) return i; return -1; }, [pa, pb] = shuffle([0, 1, 2, 3]).slice(0, 2), sg = V[pa] > V[pb] ? '>' : '<';
+    return { ready: false, init(st) { st.o = []; },
+      ask: st => !st.ready ? `แตะอูฐเรียงจากจำนวนน้อยไปมาก (${st.o.length} / 4)` : st.done ? `${fmt(V[pa])} ${sg} ${fmt(V[pb])}` : `${fmt(V[pa])} ○ ${fmt(V[pb])} — เติมเครื่องหมายใด`,
+      hint: st => !st.ready ? 'จำนวนหลักเท่ากัน → เทียบทีละหลักจากซ้าย หลักแรกที่ต่างกันบอกว่าใครมากกว่า' : `หลักแรกที่ต่างกัน: ${String(V[pa])[first(V[pa], V[pb])]} กับ ${String(V[pb])[first(V[pa], V[pb])]}`,
+      draw(st) { let s = q4Bg({ cactus: false });
+        V.forEach((v, j) => { const x = 80 + j * 146, rk = st.o.indexOf(j), on = rk >= 0, fi = on && rk > 0 ? first(V[st.o[rk - 1]], v) : -1;
+          s += `<g${st.ready || on ? '' : ` data-t="c${j}" class="ad1-tap"`}><rect x="${x - 68}" y="56" width="136" height="240" fill="transparent"/>${p1Move('p1-bob', j3wArt('camel', x, 292, 130), -j * .3)}<rect x="${x - 66}" y="58" width="132" height="48" rx="10" fill="${on ? '#D9F2E7' : '#FFFDF6'}" stroke="${on ? '#1E9C70' : '#C98A4B'}" stroke-width="2.5"/>${ad1T(x, 90, fmt(v), { s: 18, c: '#2B2550' })}`;
+          if (fi >= 0) s += ad1T(x, 124, `ต่างกันที่หลัก${Q4_PL[String(v).length - 1 - fi]}`, { s: 11, c: '#C2185B', th: 1 });
+          s += '</g>' + (on ? `<circle cx="${x + 56}" cy="58" r="15" fill="#1E9C70"/>` + ad1T(x + 56, 64, rk + 1, { s: 16, c: '#fff' }) : ''); });
+        return s + ad1T(300, 36, 'น้อย → มาก', { s: 15, c: '#8A5A1E', th: 1 }); },
+      tap(id, st) { if (st.ready) return; const j = +id.slice(1); if (st.o.includes(j)) return; if (j !== ORD[st.o.length]) { const m = ORD[st.o.length]; return { bad: `${fmt(V[j])} ยังมากกว่า ${fmt(V[m])} — ดูหลัก${Q4_PL[String(V[j]).length - 1 - first(V[j], V[m])]}` }; } st.o.push(j); sfx.pop && sfx.pop(st.o.length + 3); if (st.o.length === 4) st.ready = true; },
+      key: st => 'c' + ORD[st.o.length], solve(st) { st.o = ORD.slice(); st.ready = true; },
+      steps: [{ ans: sg, opts: ['>', '<', '='] }], dots: () => [], doneMsg: () => `ถูกต้อง! ${fmt(V[pa])} ${sg} ${fmt(V[pb])}` }; },
+
+  c4nHill10: (_i, _b, _m, r) => q4Hill(10, r), c4nHill100: (_i, _b, _m, r) => q4Hill(100, r), c4nHill1000: (_i, _b, _m, r) => q4Hill(1000, r), c4nHillBig: (_i, _b, _m, r) => q4Hill([10000, 100000, 1000000][r.lv || 0], { lv: rnd(0, 1) }),
+
+  /* 409 รถบรรทุกทะเลทราย */
+  c4nTruck(_i, _b, _m, r) { const lv = r.lv || 0, p = lv === 2 ? 10000 : 1000, cap = lv === 2 ? pick([100000, 150000]) : pick([20000, 30000]), n = 3; let W;
+    do { W = range(1, n).map(() => rnd(p * (lv === 2 ? 2 : 2), cap / 2.2 | 0)); } while (W.some(w => w % p === 0 || w % p === p / 2) || Math.abs(W.reduce((a, w) => a + q4Round(w, p), 0) - cap) < p);
+    const R = W.map(w => q4Round(w, p)), est = R.reduce((a, b) => a + b, 0), fits = est <= cap, nm = p === 1000 ? 'พัน' : 'หมื่น';
+    return { ready: false, init(st) { st.k = 0; },
+      ask: st => !st.ready ? `ปัดน้ำหนักกล่องที่ ${st.k + 1} เป็นจำนวนเต็ม${nm} — แตะป้ายที่ถูก` : st.done ? `รวมประมาณ ${fmt(est)} กก. → ${fits ? 'ขนได้' : 'ขนไม่ได้'}` : st.step === 0 ? 'รวมน้ำหนักโดยประมาณได้เท่าใด' : `รถรับได้ไม่เกิน ${fmt(cap)} กก. ขนครั้งเดียวได้ไหม`,
+      hint: st => !st.ready ? `ดูเลขหลัก${p === 1000 ? 'ร้อย' : 'พัน'}: ตั้งแต่ 5 ปัดขึ้น` : st.step === 0 ? R.map(fmt).join(' + ') : `เทียบ ${fmt(est)} กับ ${fmt(cap)}`,
+      draw(st) { let s = q4Bg({ cactus: false }) + `<rect x="330" y="160" width="240" height="96" rx="10" fill="#E5487A" stroke="#8A2A4A" stroke-width="3"/><rect x="270" y="190" width="64" height="66" rx="10" fill="#C2185B"/><rect x="282" y="200" width="40" height="26" rx="4" fill="#BFE7F7"/><circle cx="310" cy="268" r="20" fill="#3A3366"/><circle cx="520" cy="268" r="20" fill="#3A3366"/>` + ad1T(450, 246, `รับได้ไม่เกิน ${fmt(cap)} กก.`, { s: 13, c: '#fff', th: 1 });
+        W.forEach((w, j) => { const x = 380 + j * 64, on = j < st.k; if (on) s += `<rect x="${x - 28}" y="${118 - (j % 2) * 4}" width="56" height="42" rx="6" fill="#C98A4B" stroke="#6B3E12" stroke-width="2"/>` + ad1T(x, 144, fmt(R[j]), { s: 10, c: '#fff' }); });
+        W.forEach((w, j) => { const x = 70 + j * 0, y = 76 + j * 64, on = j < st.k; s += `<rect x="20" y="${y}" width="230" height="52" rx="10" fill="${on ? '#D9F2E7' : j === st.k ? '#FFF6E2' : '#F6F2EA'}" stroke="${j === st.k ? '#E5A92E' : '#C9C3E3'}" stroke-width="2"/>` + ad1T(80, y + 32, `กล่อง ${j + 1}`, { s: 14, th: 1, c: '#6B3E12' }) + ad1T(180, y + 33, on ? `≈ ${fmt(R[j])}` : `${fmt(w)} กก.`, { s: 16, c: on ? '#1E7A58' : '#2B2550' }); void x; });
+        if (!st.ready) { const w = W[st.k], c = shuffle([q4Round(w, p), Math.floor(w / p) * p === q4Round(w, p) ? q4Round(w, p) + p : Math.floor(w / p) * p, q4Round(w, p * 10)]).filter((v, i, a) => a.indexOf(v) === i); c.forEach((v, j) => { s += `<g data-t="r${v}" class="ad1-tap"><rect x="${30 + j * 130}" y="282" width="118" height="46" rx="12" fill="#2F7BC0"/>${ad1T(89 + j * 130, 312, fmt(v), { s: 17, c: '#fff' })}</g>`; }); }
+        return s; },
+      tap(id, st) { if (st.ready) return; const v = +id.slice(1), w = W[st.k]; if (v !== R[st.k]) return { bad: `${fmt(w)} ≈ ${fmt(R[st.k])} ไม่ใช่ ${fmt(v)}` }; st.k++; sfx.pop && sfx.pop(st.k + 3); if (st.k === n) st.ready = true; },
+      key: st => 'r' + R[st.k], solve(st) { st.k = n; st.ready = true; },
+      steps: [{ ans: fmt(est), opts: q4Opts(est, [est + p, est - p, W.reduce((a, b) => a + b, 0)].filter(v => v !== est)), wide: true }, { ans: fits ? 'ขนได้' : 'ขนไม่ได้', opts: ['ขนได้', 'ขนไม่ได้'], wide: true }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${R.map(fmt).join(' + ')} = ${fmt(est)} ${fits ? '≤' : '>'} ${fmt(cap)}` }; }
+});
+
+/* ด่าน 401–409 */
+[[401, 'c4nAbacus', 'ลูกคิดทะเลทราย'], [402, 'c4nBank', 'ธนาคารทะเลทราย'], [403, 'c4nTrain', 'รถไฟค่าประจำหลัก'], [404, 'c4nCamel', 'อูฐเรียงจำนวน'], [405, 'c4nHill10', 'เนินทรายปัดเศษ'], [406, 'c4nHill100', 'เนินทรายปัดเศษ'], [407, 'c4nHill1000', 'เนินทรายปัดเศษ'], [408, 'c4nHillBig', 'เนินทรายปัดเศษ'], [409, 'c4nTruck', 'รถบรรทุกทะเลทราย']].forEach(([id, kind, title]) => { const L = LESSONS_P4C1.find(x => x.id === id); if (L) L.extra = () => [Q.addPlay({ kinds: [kind], rounds: 3, title: 'เกมเชาวน์ ' + title })]; });
+
+/* =========================================================
+   v407 (ผู้ใช้ขอ: เกมเสริม ป.4 โจทย์เชาวน์ เน้นภาพ) แบบฝึกหัดเสริม ป.4 บทที่ 2 การบวกและการลบจำนวนนับที่มากกว่า 100,000 (ด่าน 421–433) · Q.addPlay · คำนำหน้า q4b · ชนิดเกม c4b*
+   421 c4bCarry   กองเหรียญประจำหลัก: เทเหรียญสองจำนวนรวมกัน หลักไหนครบ 10 แตะรวมเป็น 1 ส่งไปหลักซ้าย (การทดเห็นเป็นภาพ) → ผลบวก
+   422 c4bBorrow  หยิบเหรียญออกทีละหลักจากหลักหน่วย ไม่พอ → แตะหลักซ้ายที่ใกล้ที่สุดที่มีเหรียญเพื่อแตก 1 เป็น 10 (ข้ามศูนย์ได้) → ผลลบ
+   423 c4bEst     อูฐกดเครื่องคิดเลข: ปัดแต่ละจำนวน → ผลโดยประมาณ → คำตอบของอูฐสมเหตุสมผลไหม
+   424 c4bCalc    เครื่องคิดเลข: กดปุ่มตามโจทย์ทีละปุ่ม (กดผิด = ช่วย) แล้วกด = → อ่านผลลัพธ์
+   425 c4bTank    ถังน้ำกับประโยคการลบ □ − b = c / a − □ = c: แตะส่วนของแถบที่เป็น □ → ประโยคที่ใช้หา □ → □
+   426 c4bCaravan กองคาราวานกับประโยคการบวก □ + b = c / a + □ = c: แตะส่วนที่เป็น □ → ประโยค → □
+   427 c4bAsk     อ่านโจทย์: แตะชิ้นข้อความที่ “ถาม” แล้วแตะข้อมูลที่ “บอก” (มีข้อมูลเกินที่ไม่ต้องใช้) → ประโยค → คำตอบ
+   428 c4bMore    “มากกว่า” อาจบวกหรือลบ: แตะส่วนที่ไม่รู้บนแผนภาพเปรียบเทียบ (จำนวนมาก / จำนวนน้อย / ผลต่าง) → ประโยค → คำตอบ
+   429 c4bLess    “น้อยกว่า” แบบเดียวกัน
+   430 c4bBus     รถโดยสารทะเลทราย: ผู้โดยสารขึ้นลงหลายป้าย หาจำนวนหลังผ่านแต่ละป้าย
+   431 c4bShow    แสดงวิธีทำ: แตะการ์ด ถาม → บอก → ประโยคสัญลักษณ์ → วิธีทำ → ตอบ ตามลำดับ → คำตอบ
+   432 c4bMakeS   สร้างโจทย์จากประโยคสัญลักษณ์: แตะการ์ดโจทย์ที่ตรง → คำตอบ
+   433 c4bMakeP   สร้างโจทย์จากภาพ: แตะชิ้นตัวเลข/เครื่องหมายเติม □ ○ □ จากภาพ → คำตอบ
+   ใช้ตัวช่วยกลาง q4* ของ p4qn.js · ไฟล์นี้อยู่หลัง p4qn.js
+   ========================================================= */
+const q4bD = (n, c) => Math.floor(n / 10 ** c) % 10;
+const q4bNm = () => pick(['ฟ้าใส', 'ภูผา', 'ใบเตย', 'ต้นกล้า', 'น้ำหวาน', 'ดาวเหนือ']);
+/* คอลัมน์เหรียญประจำหลัก: cnt[c] จำนวนเหรียญหลัก c (หน่วย = 0) · W คอลัมน์ · คืน svg */
+function q4bCols(cnt, W, st, o = {}) { const cw = 560 / W, X = c => 20 + (W - 1 - c) * cw; let s = '';
+  for (let c = 0; c < W; c++) { const x = X(c), n = cnt[c], hot = o.hot && o.hot(c), cur = o.cur === c;
+    s += `<g${o.tap ? ` data-t="c${c}" class="ad1-tap"` : ''}><rect x="${x + 3}" y="60" width="${cw - 6}" height="196" rx="12" fill="${hot ? '#FFF0D0' : cur ? '#EEF6FF' : '#FFFDF6'}" stroke="${hot ? '#E5A92E' : cur ? '#2F7BC0' : '#D9CBB0'}" stroke-width="${hot || cur ? 3 : 2}"/>`;
+    const per = 4; for (let k = 0; k < n; k++) { const cx = x + cw / 2 - (per - 1) * 8 + (k % per) * 16, cy = 238 - Math.floor(k / per) * 17; s += `<circle cx="${cx}" cy="${cy}" r="7" fill="${o.col ? o.col(c, k) : Q4_COL[c % Q4_COL.length]}" stroke="#4A3A2A" stroke-width="1.2"/>`; }
+    s += '</g>' + ad1T(x + cw / 2, 82, Q4_PL[c], { s: 13, c: '#6B3E12', th: 1 }) + ad1T(x + cw / 2, 280, n, { s: 20, c: n >= 10 ? '#C2185B' : '#1F5F94' }) + (o.lab ? o.lab(c, x + cw / 2) : ''); }
+  return s; }
+/* แผนภาพแถบ ส่วนย่อย–ส่วนรวม: whole บน, parts ล่าง · q = 'W' | 'A' | 'B' ส่วนที่เป็น □ · ids สำหรับแตะ */
+function q4bBar(a, b, q, st, o = {}) { const W = a + b, L = 70, R = 530, X = v => L + v / W * (R - L), y1 = o.y || 120, tap = !st.ready && o.tap, show = (k, v) => k === q && !st.done ? '□' : fmt(v), fill = k => st.ready && k === q ? '#FFE08A' : null;
+  return `<g${tap ? ' data-t="pW" class="ad1-tap"' : ''}><rect x="${L}" y="${y1}" width="${R - L}" height="44" rx="8" fill="${fill('W') || o.cw || '#F2C66A'}" stroke="#8A5A1E" stroke-width="2.5"/>${ad1T((L + R) / 2, y1 + 29, show('W', W), { s: 18, c: '#4A2E10' })}</g>`
+    + `<g${tap ? ' data-t="pA" class="ad1-tap"' : ''}><rect x="${L}" y="${y1 + 62}" width="${X(a) - L}" height="44" rx="8" fill="${fill('A') || o.ca || '#9CC9F2'}" stroke="#2F6FA0" stroke-width="2.5"/>${ad1T((L + X(a)) / 2, y1 + 91, show('A', a), { s: 17, c: '#1F3F64' })}</g>`
+    + `<g${tap ? ' data-t="pB" class="ad1-tap"' : ''}><rect x="${X(a)}" y="${y1 + 62}" width="${R - X(a)}" height="44" rx="8" fill="${fill('B') || o.cb || '#F49AC1'}" stroke="#B5345F" stroke-width="2.5"/>${ad1T((X(a) + R) / 2, y1 + 91, show('B', b), { s: 17, c: '#6A1F3A' })}</g>`
+    + (o.la ? ad1T((L + X(a)) / 2, y1 + 128, o.la, { s: 13, c: '#2F6FA0', th: 1 }) + ad1T((X(a) + R) / 2, y1 + 128, o.lb, { s: 13, c: '#B5345F', th: 1 }) + ad1T(L - 8, y1 + 28, o.lw, { s: 13, c: '#8A5A1E', a: 'end', th: 1 }) : ''); }
+
+Object.assign(AD1_GEN, Object.fromEntries(['c4bCarry', 'c4bBorrow', 'c4bEst', 'c4bCalc', 'c4bTank', 'c4bCaravan', 'c4bAsk', 'c4bMore', 'c4bLess', 'c4bBus', 'c4bShow', 'c4bMakeS', 'c4bMakeP'].map(k => [k, i => [i, 0, i % 3]])));
+
+/* 425 / 426: ประโยคที่มีตัวไม่ทราบค่า */
+function q4bUnk(op, r) { const lv = r.lv || 0; let a, b; do { a = rnd(12, 89) * 1000 + rnd(1, 999); b = rnd(5, 60) * 1000 + rnd(1, 999); } while (a === b);
+  const F = op === '−' ? [{ e: `□ − ${fmt(b)} = ${fmt(a)}`, q: 'W', ans: a + b, right: `${fmt(a)} + ${fmt(b)}`, w: [`${fmt(a)} − ${fmt(b)}`, `${fmt(b)} − ${fmt(a)}`] }, { e: `${fmt(a + b)} − □ = ${fmt(a)}`, q: 'B', ans: b, right: `${fmt(a + b)} − ${fmt(a)}`, w: [`${fmt(a + b)} + ${fmt(a)}`, `${fmt(a)} − ${fmt(b)}`] }, { e: `${fmt(a + b)} − ${fmt(b)} = □`, q: 'A', ans: a, right: `${fmt(a + b)} − ${fmt(b)}`, w: [`${fmt(a + b)} + ${fmt(b)}`, `${fmt(b)} + ${fmt(a)}`] }][lv === 2 ? rnd(0, 1) : lv]
+    : [{ e: `□ + ${fmt(b)} = ${fmt(a + b)}`, q: 'A', ans: a, right: `${fmt(a + b)} − ${fmt(b)}`, w: [`${fmt(a + b)} + ${fmt(b)}`, `${fmt(b)} − ${fmt(a)}`] }, { e: `${fmt(a)} + □ = ${fmt(a + b)}`, q: 'B', ans: b, right: `${fmt(a + b)} − ${fmt(a)}`, w: [`${fmt(a + b)} + ${fmt(a)}`, `${fmt(a)} + ${fmt(b)}`] }, { e: `${fmt(a + b)} = ${fmt(a)} + □`, q: 'B', ans: b, right: `${fmt(a + b)} − ${fmt(a)}`, w: [`${fmt(a + b)} + ${fmt(a)}`, `${fmt(a)} − ${fmt(b)}`] }][lv];
+  const tank = op === '−', LB = tank ? { lw: 'มีน้ำ', la: 'เหลือ', lb: 'ใช้ไป' } : { lw: 'รวม', la: 'กลุ่มแรก', lb: 'มาเพิ่ม' }, NM = { W: tank ? 'น้ำทั้งหมด (ส่วนรวม)' : 'ทั้งหมด (ส่วนรวม)', A: 'ส่วนย่อยข้างซ้าย', B: 'ส่วนย่อยข้างขวา' };
+  return { ready: false, init(st) { },
+    ask: st => !st.ready ? `${F.e} — □ คือส่วนไหนของแถบ แตะแถบนั้น` : st.done ? `□ = ${fmt(F.ans)}` : st.step === 0 ? 'ใช้ประโยคใดหา □' : '□ เท่ากับเท่าใด',
+    hint: st => !st.ready ? `ตัวตั้งของการลบคือส่วนรวม · ในการบวก ผลบวกคือส่วนรวม` : st.step === 0 ? (F.q === 'W' ? 'หาส่วนรวม → นำส่วนย่อยมาบวกกัน' : 'หาส่วนย่อย → นำส่วนรวมลบส่วนย่อยที่รู้') : 'ตั้งแล้วคิดทีละหลัก',
+    draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 50, st.done ? F.e.replace('□', fmt(F.ans)) : F.e, { s: 24, ...QZ_BLU, w: 380 });
+      s += tank ? `<rect x="548" y="118" width="40" height="150" rx="8" fill="#BFE7F7" stroke="#2F6FA0" stroke-width="2.5"/><rect x="548" y="186" width="40" height="82" rx="6" fill="#5AAEF2"/>` : j3wArt('camel', 548, 280, 80);
+      return s + q4bBar(a, b, F.q, st, { tap: true, y: 118, ...LB, cw: tank ? '#BFE7F7' : '#F2C66A' }); },
+    tap(id, st) { if (st.ready) return; const k = id.slice(1); if (k !== F.q) return { bad: `ไม่ใช่ — □ ในประโยคนี้คือ${NM[F.q] === NM[k] ? '' : NM[F.q]}` }; st.ready = true; sfx.pop && sfx.pop(5); },
+    key: () => 'p' + F.q, solve(st) { st.ready = true; },
+    steps: [{ ans: `□ = ${F.right}`, opts: shuffle([`□ = ${F.right}`, ...F.w.map(x => `□ = ${x}`)]), wide: true }, { ans: fmt(F.ans), opts: q4Opts(F.ans, [F.ans + 1000, F.ans - 10, a + b + (F.q === 'W' ? 1000 : 0)].filter(v => v > 0 && v !== F.ans)), wide: true }], dots: () => [],
+    doneMsg: () => `ถูกต้อง! □ = ${F.right} = ${fmt(F.ans)} — ตรวจ: ${F.e.replace('□', fmt(F.ans))}` }; }
+
+/* 428 / 429: “มากกว่า” / “น้อยกว่า” */
+function q4bCmpWord(word, r) { const lv = r.lv || 0, big = rnd(150, 800) * 1000 + rnd(1, 999), d = rnd(20, 140) * 1000 + rnd(1, 999), sm = big - d, nmB = 'คาราวานสีส้ม', nmS = 'คาราวานสีฟ้า', more = word === 'มากกว่า';
+  const T = [{ q: 'BIG', L: more ? [`${nmS}ขนอินทผลัม ${fmt(sm)} ผล`, `${nmB}ขนมากกว่า ${fmt(d)} ผล ${nmB}ขนกี่ผล`] : [`${nmS}ขนอินทผลัม ${fmt(sm)} ผล`, `ซึ่งน้อยกว่า${nmB} ${fmt(d)} ผล ${nmB}ขนกี่ผล`], sent: `${fmt(sm)} + ${fmt(d)}`, w: `${fmt(sm)} − ${fmt(d)}`, ans: big },
+    { q: 'SM', L: more ? [`${nmB}ขนอินทผลัม ${fmt(big)} ผล`, `ซึ่งมากกว่า${nmS} ${fmt(d)} ผล ${nmS}ขนกี่ผล`] : [`${nmB}ขนอินทผลัม ${fmt(big)} ผล`, `${nmS}ขนน้อยกว่า ${fmt(d)} ผล ${nmS}ขนกี่ผล`], sent: `${fmt(big)} − ${fmt(d)}`, w: `${fmt(big)} + ${fmt(d)}`, ans: sm },
+    { q: 'D', L: more ? [`${nmB}ขน ${fmt(big)} ผล ${nmS}ขน ${fmt(sm)} ผล`, `${nmB}ขนมากกว่า${nmS}กี่ผล`] : [`${nmB}ขน ${fmt(big)} ผล ${nmS}ขน ${fmt(sm)} ผล`, `${nmS}ขนน้อยกว่า${nmB}กี่ผล`], sent: `${fmt(big)} − ${fmt(sm)}`, w: `${fmt(big)} + ${fmt(sm)}`, ans: d }][lv];
+  const NM = { BIG: `แถบ${nmB} (จำนวนมาก)`, SM: `แถบ${nmS} (จำนวนน้อย)`, D: 'ส่วนที่ต่างกัน (ผลต่าง)' };
+  return { ready: false, init(st) { },
+    ask: st => !st.ready ? `${T.L.join(' ')} — แตะส่วนที่ไม่รู้บนแผนภาพ` : st.done ? `ตอบ ${fmt(T.ans)} ผล` : st.step === 0 ? 'เขียนประโยคสัญลักษณ์ได้อย่างไร' : 'ตอบกี่ผล',
+    hint: st => !st.ready ? 'ดูว่าโจทย์ถามจำนวนที่มาก จำนวนที่น้อย หรือผลต่าง' : st.step === 0 ? (T.q === 'BIG' ? 'ไม่รู้จำนวนมาก → จำนวนน้อย + ผลต่าง' : T.q === 'SM' ? 'ไม่รู้จำนวนน้อย → จำนวนมาก − ผลต่าง' : 'ไม่รู้ผลต่าง → จำนวนมาก − จำนวนน้อย') + ` (คำว่า “${word}” ไม่ได้บอกว่าต้องบวกหรือลบ)` : 'ตั้งแล้วคิดทีละหลัก',
+    draw(st) { const L = 140, R = 540, X = v => L + v / big * (R - L), hid = k => T.q === k && !st.done, on = k => st.ready && T.q === k; let s = q4Bg({ cactus: false }) + bmzStory(T.L, 8);
+      s += ad1T(L - 10, 162, 'สีส้ม', { s: 14, a: 'end', c: '#B85A0A', th: 1 }) + ad1T(L - 10, 226, 'สีฟ้า', { s: 14, a: 'end', c: '#1F5F94', th: 1 });
+      s += `<g${st.ready ? '' : ' data-t="tBIG" class="ad1-tap"'}><rect x="${L}" y="134" width="${R - L}" height="42" rx="8" fill="${on('BIG') ? '#FFE08A' : '#F7B26B'}" stroke="#B85A0A" stroke-width="2.5"/>${ad1T((L + R) / 2, 162, hid('BIG') ? '?' : fmt(big), { s: 17, c: '#4A2E10' })}</g>`;
+      s += `<g${st.ready ? '' : ' data-t="tSM" class="ad1-tap"'}><rect x="${L}" y="198" width="${X(sm) - L}" height="42" rx="8" fill="${on('SM') ? '#FFE08A' : '#9CC9F2'}" stroke="#2F6FA0" stroke-width="2.5"/>${ad1T((L + X(sm)) / 2, 226, hid('SM') ? '?' : fmt(sm), { s: 17, c: '#1F3F64' })}</g>`;
+      s += `<g${st.ready ? '' : ' data-t="tD" class="ad1-tap"'}><rect x="${X(sm)}" y="198" width="${R - X(sm)}" height="42" rx="8" fill="${on('D') ? '#FFE08A' : '#FFFDF6'}" stroke="#C2185B" stroke-width="2.5" stroke-dasharray="7 4"/>${ad1T((X(sm) + R) / 2, 226, hid('D') ? '?' : fmt(d), { s: 15, c: '#C2185B' })}</g>` + ad1T((X(sm) + R) / 2, 262, 'ต่างกัน', { s: 13, c: '#C2185B', th: 1 });
+      return s; },
+    tap(id, st) { if (st.ready) return; const k = id.slice(1); if (k !== T.q) return { bad: `ส่วนนี้โจทย์บอกแล้ว — ที่ไม่รู้คือ${NM[T.q]}` }; st.ready = true; sfx.pop && sfx.pop(5); },
+    key: () => 't' + T.q, solve(st) { st.ready = true; },
+    steps: [{ ans: T.sent, opts: shuffle([T.sent, T.w]), wide: true }, { ans: fmt(T.ans), opts: q4Opts(T.ans, [T.q === 'BIG' ? sm - d : big + d, T.ans + 10000, T.ans - 1000].filter(v => v > 0 && v !== T.ans)), wide: true }], dots: () => [],
+    doneMsg: () => `ถูกต้อง! ${T.sent} = ${fmt(T.ans)}` }; }
+
+Object.assign(AD1_GAMES, {
+  /* 421 กองเหรียญประจำหลัก: การทด */
+  c4bCarry(_i, _b, _m, r) { const lv = r.lv || 0; let A, B; do { A = rnd(100000, 799999); B = rnd(100000, lv === 2 ? 899999 : 199999 + lv * 300000); } while ([0, 1, 2, 3, 4, 5].filter(c => q4bD(A, c) + q4bD(B, c) >= 10).length < (lv === 0 ? 1 : 2) || A + B > 9999999);
+    const S = A + B, W = String(S).length > 6 ? 7 : 6, C0 = range(0, W - 1).map(c => q4bD(A, c) + q4bD(B, c)), noCarry = +range(0, 5).map(c => (q4bD(A, c) + q4bD(B, c)) % 10).reverse().join('');
+    return { ready: false, init(st) { st.c = C0.slice(); st.car = range(0, W - 1).map(() => 0); },
+      ask: st => !st.ready ? `${fmt(A)} + ${fmt(B)} — เทเหรียญรวมกันแล้ว หลักไหนมีตั้งแต่ 10 เหรียญ แตะเพื่อรวม 10 เป็น 1 ส่งไปหลักซ้าย แล้วแตะ “นับ”` : st.done ? `${fmt(A)} + ${fmt(B)} = ${fmt(S)}` : 'ผลบวกเท่ากับเท่าใด',
+      hint: st => !st.ready ? 'เริ่มจากหลักขวาสุด 10 เหรียญในหลักหนึ่ง = 1 เหรียญของหลักทางซ้าย (การทด)' : 'อ่านจำนวนเหรียญแต่ละหลักจากซ้ายไปขวา',
+      draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 30, `${fmt(A)} + ${fmt(B)}`, { s: 20, ...QZ_BLU, w: 300 });
+        s += q4bCols(st.c, W, st, { tap: !st.ready, hot: c => st.c[c] >= 10 && st.help, col: (c, k) => k < st.car[c] ? '#2FBF8C' : Q4_COL[c % Q4_COL.length] });
+        if (!st.ready) s += bvlBtn('ok', 470, 290, 120, 44, 'นับ', '#7E6ED6', 17);
+        return s; },
+      tap(id, st) { if (st.ready) return; if (id === 'ok') { if (st.c.some(v => v >= 10)) return { bad: 'ยังมีหลักที่มีตั้งแต่ 10 เหรียญ ต้องรวมก่อน' }; st.ready = true; return; }
+        const c = +id.slice(1); if (st.c[c] < 10) return { bad: `หลัก${Q4_PL[c]}มี ${st.c[c]} เหรียญ ยังไม่ครบ 10` }; if (c + 1 >= W) return { bad: 'หลักนี้รวมต่อไม่ได้' }; st.c[c] -= 10; st.c[c + 1]++; st.car[c + 1]++; sfx.pop && sfx.pop(c + 3); },
+      key: st => { const c = st.c.findIndex(v => v >= 10); return c >= 0 ? 'c' + c : 'ok'; }, solve(st) { const d = q4Dig(S); st.c = range(0, W - 1).map(c => d[c] || 0); st.ready = true; },
+      steps: [{ ans: fmt(S), opts: q4Opts(S, [noCarry, S - 10 ** ([0, 1, 2, 3, 4, 5].find(c => q4bD(A, c) + q4bD(B, c) >= 10) + 1), S + 100000].filter(v => v > 0 && v !== S)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${fmt(A)} + ${fmt(B)} = ${fmt(S)}` }; },
+
+  /* 422 หยิบเหรียญออก: การกระจาย */
+  c4bBorrow(_i, _b, _m, r) { const lv = r.lv || 0; let A, B;
+    do { A = lv === 2 ? rnd(1, 9) * 100000 + rnd(0, 9) * 10 + rnd(0, 9) : rnd(200000, 999999); B = rnd(10000, A - 1000); } while ([0, 1, 2, 3, 4, 5].filter(c => { let a = A, b = B; return q4bD(a, c) < q4bD(b, c); }).length < (lv === 0 ? 1 : 2) || String(B).length < 5);
+    const R = A - B, W = 6, need = range(0, W - 1).map(c => q4bD(B, c));
+    return { ready: false, init(st) { st.c = range(0, W - 1).map(c => q4bD(A, c)); st.k = 0; st.brk = 0; },
+      ask: st => !st.ready ? `${fmt(A)} − ${fmt(B)} — หลัก${Q4_PL[st.k]}ต้องหยิบออก ${need[st.k]} เหรียญ: แตะหลักนั้น (ไม่พอให้แตะหลักซ้ายที่มีเหรียญเพื่อแตก 1 เป็น 10)` : st.done ? `${fmt(A)} − ${fmt(B)} = ${fmt(R)}` : 'ผลลบเท่ากับเท่าใด',
+      hint: st => !st.ready ? (st.c[st.k] >= need[st.k] ? `มี ${st.c[st.k]} เหรียญ พอหยิบ ${need[st.k]}` : `มี ${st.c[st.k]} ไม่พอ ${need[st.k]} → แตกเหรียญจากหลักซ้ายที่ใกล้ที่สุดที่มีเหรียญ (ถ้าหลักถัดไปเป็น 0 ต้องแตกจากหลักที่ไกลกว่าก่อน)`) : 'อ่านเหรียญที่เหลือแต่ละหลัก',
+      draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 30, `${fmt(A)} − ${fmt(B)}`, { s: 20, ...QZ_BLU, w: 300 });
+        s += q4bCols(st.c, W, st, { tap: !st.ready, cur: st.ready ? -1 : st.k, lab: (c, x) => c >= st.k && !st.ready ? ad1T(x, 104, `หยิบ ${need[c]}`, { s: 12, c: c === st.k ? '#C2185B' : '#9A93B8', th: 1 }) : c < st.k ? ad1T(x, 104, '✓', { s: 16, c: '#1E9C70' }) : '' });
+        return s; },
+      tap(id, st) { if (st.ready) return; const c = +id.slice(1), k = st.k;
+        if (c === k) { if (st.c[k] < need[k]) return { bad: `มี ${st.c[k]} เหรียญ ไม่พอหยิบ ${need[k]} — ต้องแตกเหรียญจากหลักซ้ายก่อน` }; st.c[k] -= need[k]; st.k++; sfx.pop && sfx.pop(k + 3); if (st.k === W) st.ready = true; return; }
+        if (c < k) return { bad: 'หลักนี้ทำเสร็จแล้ว' };
+        if (st.c[k] >= need[k]) return { bad: `หลัก${Q4_PL[k]}พอหยิบแล้ว ไม่ต้องแตก` };
+        if (!st.c[c]) return { bad: `หลัก${Q4_PL[c]}ไม่มีเหรียญให้แตก` };
+        if (range(k + 1, c - 1).some(j => st.c[j] > 0)) return { bad: 'แตกจากหลักที่อยู่ใกล้ที่สุดก่อน' };
+        st.c[c]--; st.c[c - 1] += 10; st.brk++; sfx.pop && sfx.pop(4); },
+      key: st => { const k = st.k; if (st.c[k] >= need[k]) return 'c' + k; for (let j = k + 1; j < W; j++) if (st.c[j] > 0) return 'c' + j; return 'c' + k; }, solve(st) { st.c = q4Dig(R).concat([0, 0, 0, 0, 0, 0]).slice(0, W); st.k = W; st.ready = true; },
+      steps: [{ ans: fmt(R), opts: q4Opts(R, [+range(0, 5).map(c => Math.abs(q4bD(A, c) - q4bD(B, c))).reverse().join(''), R + 10000, R - 100].filter(v => v > 0 && v !== R)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${fmt(A)} − ${fmt(B)} = ${fmt(R)}` }; },
+
+  /* 423 ประมาณเพื่อตรวจคำตอบ */
+  c4bEst(_i, _b, _m, r) { const lv = r.lv || 0, p = lv === 2 ? 100000 : 10000, op = lv === 1 ? '−' : '+'; let A, B;
+    do { A = rnd(lv === 2 ? 200000 : 30000, lv === 2 ? 899999 : 89999); B = rnd(lv === 2 ? 100000 : 10000, lv === 2 ? 599999 : 49999); } while ((op === '−' && A - B < p) || A % p < p * .1 || B % p < p * .1 || Math.abs(A % p - p / 2) < p * .1 || Math.abs(B % p - p / 2) < p * .1);
+    const T = op === '+' ? A + B : A - B, ok = rnd(0, 1) === 1, shown = ok ? T : T + pick([-1, 1]) * (op === '−' ? Math.min(p * 3, A - B - 1 > p * 3 ? p * 3 : p * 3) : p * 3) + rnd(1, 9) * 10, sh = shown > 0 ? shown : T + p * 3, RA = q4Round(A, p), RB = q4Round(B, p), E = op === '+' ? RA + RB : RA - RB, nm = p === 10000 ? 'หมื่น' : 'แสน', reasonable = Math.abs(sh - E) < p;
+    return { ready: false, init(st) { st.k = 0; },
+      ask: st => !st.ready ? `อูฐกดเครื่องคิดเลข ${fmt(A)} ${op} ${fmt(B)} ได้ ${fmt(sh)} — ปัดจำนวนที่ ${st.k + 1} เป็นจำนวนเต็ม${nm}` : st.done ? `ประมาณ ${fmt(RA)} ${op} ${fmt(RB)} = ${fmt(E)} → ${reasonable ? 'สมเหตุสมผล' : 'ไม่สมเหตุสมผล'}` : st.step === 0 ? `${fmt(RA)} ${op} ${fmt(RB)} ได้เท่าใด` : `คำตอบของอูฐ ${fmt(sh)} สมเหตุสมผลไหม`,
+      hint: st => !st.ready ? `ดูหลัก${p === 10000 ? 'พัน' : 'หมื่น'}: ตั้งแต่ 5 ปัดขึ้น` : st.step === 0 ? `${fmt(RA)} ${op} ${fmt(RB)}` : `ค่าประมาณ ${fmt(E)} ใกล้กับ ${fmt(sh)} ไหม`,
+      draw(st) { let s = q4Bg() + `<rect x="330" y="60" width="200" height="230" rx="20" fill="#5B6170" stroke="#2B2550" stroke-width="3"/><rect x="348" y="78" width="164" height="50" rx="8" fill="#D9F2C8"/>` + ad1T(500, 112, fmt(sh), { s: 22, c: '#1E3A1E', a: 'end' });
+        for (let k = 0; k < 12; k++) s += `<rect x="${352 + (k % 4) * 40}" y="${142 + Math.floor(k / 4) * 46}" width="32" height="36" rx="6" fill="#8A93A6"/>`;
+        s += p1Move('p1-bob', j3wArt('camel', 560, 300, 70), -.3);
+        [A, B].forEach((v, j) => { const done = j < st.k; s += `<rect x="20" y="${70 + j * 80}" width="290" height="64" rx="12" fill="${done ? '#D9F2E7' : j === st.k && !st.ready ? '#FFF6E2' : '#F6F2EA'}" stroke="${j === st.k && !st.ready ? '#E5A92E' : '#C9C3E3'}" stroke-width="2"/>` + ad1T(100, 110 + j * 80, fmt(v), { s: 20 }) + ad1T(240, 110 + j * 80, done ? `≈ ${fmt([RA, RB][j])}` : '≈ ?', { s: 18, c: done ? '#1E7A58' : '#B0A8D0' }); });
+        if (!st.ready) { const v = [A, B][st.k], c = shuffle([q4Round(v, p), q4Round(v, p) === Math.floor(v / p) * p ? q4Round(v, p) + p : Math.floor(v / p) * p, q4Round(v, p / 10)]); c.forEach((x, j) => { s += `<g data-t="r${x}" class="ad1-tap"><rect x="${20 + j * 100}" y="240" width="92" height="44" rx="12" fill="#2F7BC0"/>${ad1T(66 + j * 100, 268, fmt(x), { s: 14, c: '#fff' })}</g>`; }); }
+        else s += qzTag(165, 262, `≈ ${fmt(RA)} ${op} ${fmt(RB)}`, { s: 15, ...QZ_GRN, w: 280 });
+        return s; },
+      tap(id, st) { if (st.ready || id[0] !== 'r') return; const x = +id.slice(1), want = [RA, RB][st.k]; if (x !== want) return { bad: `${fmt([A, B][st.k])} ≈ ${fmt(want)} ไม่ใช่ ${fmt(x)}` }; st.k++; sfx.pop && sfx.pop(st.k + 3); if (st.k === 2) st.ready = true; },
+      key: st => 'r' + [RA, RB][st.k], solve(st) { st.k = 2; st.ready = true; },
+      steps: [{ ans: fmt(E), opts: q4Opts(E, [E + p, Math.abs(E - p), T].filter(v => v !== E)), wide: true }, { ans: reasonable ? 'สมเหตุสมผล' : 'ไม่สมเหตุสมผล', opts: ['สมเหตุสมผล', 'ไม่สมเหตุสมผล'], wide: true }], dots: () => [],
+      doneMsg: () => `ถูกต้อง! ประมาณได้ ${fmt(E)} · คำตอบจริง ${fmt(T)}${reasonable ? '' : ` (อูฐกดผิด ได้ ${fmt(sh)})`}` }; },
+
+  /* 424 เครื่องคิดเลข */
+  c4bCalc(_i, _b, _m, r) { const lv = r.lv || 0; let a, b, op;
+    if (lv === 0) { a = rnd(100000, 899999); b = rnd(10000, 99999); op = '+'; } else if (lv === 1) { a = rnd(300000, 999999); b = rnd(100000, a - 10000); op = '−'; } else { a = rnd(1200, 9800); b = rnd(12, 98); op = pick(['×', '÷']); if (op === '÷') { a = a * b; } }
+    const res = op === '+' ? a + b : op === '−' ? a - b : op === '×' ? a * b : a / b, tgt = `${a}${op}${b}`, K = ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', 'C', '0', '=', '+'];
+    return { ready: false, init(st) { st.buf = ''; },
+      ask: st => !st.ready ? `ใช้เครื่องคิดเลขหา ${fmt(a)} ${op} ${fmt(b)} — กดปุ่มทีละปุ่ม (ไม่ต้องกดจุลภาค) แล้วกด =` : st.done ? `${fmt(a)} ${op} ${fmt(b)} = ${fmt(res)}` : 'จอแสดงผลลัพธ์เท่าใด',
+      hint: st => !st.ready ? `ปุ่มต่อไป: ${st.buf.length < tgt.length ? tgt[st.buf.length] : '='}` : 'อ่านตัวเลขบนจอ แล้วใส่จุลภาคทุก 3 หลักจากขวา',
+      draw(st) { let s = q4Bg({ cactus: false }) + qzTag(150, 60, `${fmt(a)} ${op} ${fmt(b)}`, { s: 20, ...QZ_BLU, w: 260 }) + p1Move('p1-bob', j3wArt('camel', 140, 300, 120), -.3);
+        s += `<rect x="300" y="14" width="280" height="316" rx="22" fill="#3E4660" stroke="#2B2550" stroke-width="3"/><rect x="318" y="30" width="244" height="54" rx="8" fill="#D9F2C8" stroke="#2B2550" stroke-width="1.5"/>` + ad1T(552, 68, st.ready ? String(res) : st.buf.replace(/[×÷+−]/g, m => ` ${m} `) || '0', { s: st.buf.length > 14 ? 16 : 22, c: '#1E3A1E', a: 'end' });
+        K.forEach((k, j) => { const x = 322 + (j % 4) * 62, y = 98 + Math.floor(j / 4) * 58, op_ = '÷×−+='.includes(k); s += `<g${st.ready ? '' : ` data-t="b${j}" class="ad1-tap"`}><rect x="${x}" y="${y}" width="54" height="50" rx="10" fill="${k === '=' ? '#2FBF8C' : k === 'C' ? '#E5487A' : op_ ? '#F2C66A' : '#E8ECF4'}"/>${ad1T(x + 27, y + 34, k, { s: 22, c: '#2B2550' })}</g>`; });
+        return s; },
+      tap(id, st) { if (st.ready) return; const k = K[+id.slice(1)]; if (k === 'C') { st.buf = ''; return; }
+        if (k === '=') { if (st.buf !== tgt) return { bad: `ยังกดไม่ครบตามโจทย์ (กดแล้ว ${st.buf || 'ไม่มี'})` }; st.ready = true; sfx.pop && sfx.pop(7); return; }
+        const want = tgt[st.buf.length]; if (k !== want) return { bad: st.buf.length >= tgt.length ? 'กดครบแล้ว กด = ได้เลย' : `ปุ่มต่อไปต้องเป็น ${want}` }; st.buf += k; sfx.pop && sfx.pop(st.buf.length % 8 + 2); },
+      key: st => st.buf === tgt ? 'b14' : 'b' + K.indexOf(tgt[st.buf.length]), solve(st) { st.buf = tgt; st.ready = true; },
+      steps: [{ ans: fmt(res), opts: q4Opts(res, [res * 10, Math.floor(res / 10), res + 1000].filter(v => v > 0 && v !== res)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${fmt(a)} ${op} ${fmt(b)} = ${fmt(res)}` }; },
+
+  c4bTank: (_i, _b, _m, r) => q4bUnk('−', r), c4bCaravan: (_i, _b, _m, r) => q4bUnk('+', r),
+
+  /* 427 อ่านโจทย์: ถามอะไร บอกอะไร */
+  c4bAsk(_i, _b, _m, r) { const lv = r.lv || 0, nm = q4bNm(); let a, b, T;
+    if (lv === 0) { a = rnd(150, 600) * 1000 + rnd(1, 999); b = rnd(20, 140) * 1000 + rnd(1, 999); T = { C: [`ฟาร์ม${nm}มีอินทผลัม ${fmt(a)} ผล`, `เก็บเพิ่มอีก ${fmt(b)} ผล`, `ใช้รถ 3 คันขน`, `มีอินทผลัมทั้งหมดกี่ผล`], ask: 3, give: [0, 1], sent: `${fmt(a)} + ${fmt(b)}`, w: [`${fmt(a)} − ${fmt(b)}`, `${fmt(a)} + ${fmt(b)} + 3`], ans: a + b }; }
+    else if (lv === 1) { a = rnd(300, 900) * 1000 + rnd(1, 999); b = rnd(50, 280) * 1000 + rnd(1, 999); T = { C: [`โอเอซิสมีน้ำ ${fmt(a)} ลิตร`, `อูฐ 25 ตัวมาดื่มน้ำ`, `ใช้น้ำไป ${fmt(b)} ลิตร`, `เหลือน้ำกี่ลิตร`], ask: 3, give: [0, 2], sent: `${fmt(a)} − ${fmt(b)}`, w: [`${fmt(a)} + ${fmt(b)}`, `${fmt(a)} − 25`], ans: a - b }; }
+    else { a = rnd(200, 700) * 1000 + rnd(1, 999); b = rnd(100, a / 1000 - 30) * 1000 + rnd(1, 999); T = { C: [`ปีที่แล้วมีนักท่องเที่ยว ${fmt(a)} คน`, `ปีนี้มี ${fmt(b)} คน`, `เปิดให้เที่ยว 12 เดือน`, `ปีที่แล้วมากกว่าปีนี้กี่คน`], ask: 3, give: [0, 1], sent: `${fmt(a)} − ${fmt(b)}`, w: [`${fmt(a)} + ${fmt(b)}`, `${fmt(b)} − 12`], ans: a - b }; }
+    const P = shuffle([0, 1, 2, 3]);
+    return { ready: false, init(st) { st.ph = 0; st.got = []; },
+      ask: st => st.ph === 0 ? 'โจทย์<b>ถาม</b>อะไร — แตะข้อความที่เป็นคำถาม' : !st.ready ? `โจทย์<b>บอก</b>อะไรที่ต้องใช้ — แตะข้อมูลที่ต้องใช้ให้ครบ (${st.got.length} / 2)` : st.done ? `${T.sent} = ${fmt(T.ans)}` : st.step === 0 ? 'เขียนประโยคสัญลักษณ์ได้อย่างไร' : 'ตอบเท่าไร',
+      hint: st => st.ph === 0 ? 'คำถามมักลงท้ายด้วย “กี่…” หรือ “เท่าไร”' : !st.ready ? 'ข้อมูลบางข้อไม่ได้ใช้ในการหาคำตอบ' : 'ทำตามประโยคสัญลักษณ์',
+      draw(st) { let s = q4Bg({ cactus: false });
+        P.forEach((ci, j) => { const y = 34 + j * 64, isAsk = st.ph > 0 && ci === T.ask, isG = st.got.includes(ci); s += `<g${st.ready || isAsk || isG ? '' : ` data-t="t${ci}" class="ad1-tap"`}><rect x="40" y="${y}" width="520" height="54" rx="14" fill="${isAsk ? '#FFE3EC' : isG ? '#D9F2E7' : '#FFFDF6'}" stroke="${isAsk ? '#E5487A' : isG ? '#1E9C70' : '#C9B07A'}" stroke-width="${isAsk || isG ? 3 : 2}"/>${ad1T(300, y + 35, T.C[ci], { s: 18, th: 1 })}${isAsk ? ad1T(70, y + 34, 'ถาม', { s: 13, c: '#C2185B', th: 1 }) : isG ? ad1T(70, y + 34, 'บอก', { s: 13, c: '#1E7A58', th: 1 }) : ''}</g>`; });
+        if (st.ready) s += qzTag(300, 310, st.done ? `${T.sent} = ${fmt(T.ans)}` : 'ข้อมูลที่ไม่ได้ใช้: ' + T.C.find((c, i) => i !== T.ask && !T.give.includes(i)), { s: 15, ...QZ_GRN, w: 440, th: 1 });
+        return s; },
+      tap(id, st) { if (st.ready) return; const ci = +id.slice(1);
+        if (st.ph === 0) { if (ci !== T.ask) return { bad: 'ข้อความนี้เป็นสิ่งที่โจทย์บอก ไม่ใช่คำถาม' }; st.ph = 1; sfx.pop && sfx.pop(4); return; }
+        if (!T.give.includes(ci)) return { bad: 'ข้อมูลนี้ไม่ได้ใช้ในการหาคำตอบ (ข้อมูลเกิน)' }; if (!st.got.includes(ci)) st.got.push(ci); sfx.pop && sfx.pop(5); if (st.got.length === 2) st.ready = true; },
+      key: st => 't' + (st.ph === 0 ? T.ask : T.give.find(g => !st.got.includes(g))), solve(st) { st.ph = 1; st.got = T.give.slice(); st.ready = true; },
+      steps: [{ ans: T.sent, opts: shuffle([T.sent, ...T.w]), wide: true }, { ans: fmt(T.ans), opts: q4Opts(T.ans, [T.ans + 1000, T.ans - 100, a + b === T.ans ? a - b : a + b].filter(v => v > 0 && v !== T.ans)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${T.sent} = ${fmt(T.ans)}` }; },
+
+  c4bMore: (_i, _b, _m, r) => q4bCmpWord('มากกว่า', r), c4bLess: (_i, _b, _m, r) => q4bCmpWord('น้อยกว่า', r),
+
+  /* 430 รถโดยสารหลายป้าย */
+  c4bBus(_i, _b, _m, r) { const lv = r.lv || 0, big = lv === 2, N0 = big ? rnd(120, 400) * 1000 + rnd(1, 999) : rnd(20, 60), ops = [['+', big ? rnd(30, 90) * 1000 + rnd(1, 999) : rnd(5, 25)], ['−', big ? rnd(20, 80) * 1000 + rnd(1, 999) : rnd(5, 18)], [lv === 0 ? '+' : '−', big ? rnd(10, 60) * 1000 + rnd(1, 999) : rnd(3, 12)]], V = [N0]; ops.forEach(([o, v]) => V.push(o === '+' ? V[V.length - 1] + v : V[V.length - 1] - v));
+    const unit = big ? 'ใบ' : 'คน', what = big ? 'จดหมายในรถไปรษณีย์' : 'ผู้โดยสาร', act = o => big ? (o === '+' ? 'รับเพิ่ม' : 'ส่งออก') : (o === '+' ? 'ขึ้น' : 'ลง');
+    return { ready: true,
+      ask: st => st.done ? `ถึงป้ายสุดท้ายมี${what} ${fmt(V[3])} ${unit}` : `เริ่มต้นมี${what} ${fmt(N0)} ${unit} — หลังผ่านป้ายที่ ${st.step + 1} (${act(ops[st.step][0])} ${fmt(ops[st.step][1])}) มีกี่${unit}`,
+      hint: st => `${fmt(V[st.step])} ${ops[st.step][0]} ${fmt(ops[st.step][1])}`,
+      draw(st) { const k = st.done ? 3 : st.step, X = j => 70 + j * 150; let s = q4Bg({ cactus: false }) + `<path d="M30 230 H580" stroke="#8A6A3A" stroke-width="10" stroke-linecap="round"/><path d="M30 230 H580" stroke="#F6E7C8" stroke-width="2" stroke-dasharray="12 10"/>`;
+        for (let j = 0; j <= 3; j++) { s += `<rect x="${X(j) - 3}" y="140" width="6" height="90" fill="#7A5F44"/><rect x="${X(j) - 40}" y="118" width="80" height="30" rx="8" fill="#FFFDF6" stroke="#7A5F44" stroke-width="2"/>` + ad1T(X(j), 139, j ? `ป้าย ${j}` : 'เริ่ม', { s: 13, th: 1, c: '#6B3E12' });
+          if (j) s += ad1T(X(j), 106, `${ops[j - 1][0] === '+' ? '▲' : '▼'} ${act(ops[j - 1][0])} ${fmt(ops[j - 1][1])}`, { s: 13, c: ops[j - 1][0] === '+' ? '#1E7A58' : '#C2185B', th: 1 });
+          s += ad1T(X(j), 292, j <= k ? fmt(V[j]) : '?', { s: 17, c: j <= k ? '#1F5F94' : '#B0A8D0' }); }
+        const bx = X(k); s += `<g transform="translate(${bx - 50} 176)"><rect width="100" height="48" rx="12" fill="#E5487A" stroke="#8A2A4A" stroke-width="2.5"/>${range(0, 3).map(w => `<rect x="${8 + w * 22}" y="8" width="16" height="16" rx="3" fill="#BFE7F7"/>`).join('')}<circle cx="22" cy="52" r="9" fill="#3A3366"/><circle cx="78" cy="52" r="9" fill="#3A3366"/></g>`;
+        return s; },
+      steps: ops.map(([o, v], j) => ({ ans: fmt(V[j + 1]), opts: q4Opts(V[j + 1], [o === '+' ? V[j] - v : V[j] + v, V[j + 1] + 10, V[j + 1] - 1].filter(x => x >= 0 && x !== V[j + 1])), wide: big })), dots: () => [],
+      doneMsg: () => `ถูกต้อง! ${fmt(N0)} ${ops.map(([o, v]) => `${o} ${fmt(v)}`).join(' ')} = ${fmt(V[3])}` }; },
+
+  /* 431 แสดงวิธีทำ: เรียงการ์ด */
+  c4bShow(_i, _b, _m, r) { const lv = r.lv || 0, a = rnd(120, 680) * 1000 + rnd(1, 999), b = rnd(30, 110) * 1000 + rnd(1, 999), add = lv !== 1, ans = add ? a + b : a - b, nm = q4bNm();
+    const story = add ? `ร้าน${nm}ขายอินทผลัมเดือนแรก ${fmt(a)} บาท เดือนที่สองขายได้มากกว่าเดือนแรก ${fmt(b)} บาท เดือนที่สองขายได้เท่าไร` : `ทะเลทรายมีนักท่องเที่ยว ${fmt(a)} คน กลับไปแล้ว ${fmt(b)} คน เหลือกี่คน`;
+    const C = [['ถาม', add ? 'เดือนที่สองขายได้เท่าไร' : 'เหลือนักท่องเที่ยวกี่คน'], ['บอก', add ? `เดือนแรก ${fmt(a)} บาท มากกว่า ${fmt(b)} บาท` : `มี ${fmt(a)} คน กลับไป ${fmt(b)} คน`], ['ประโยค', `${fmt(a)} ${add ? '+' : '−'} ${fmt(b)} = □`], ['วิธีทำ', `${fmt(a)} ${add ? '+' : '−'} ${fmt(b)} = ${fmt(ans)}`], ['ตอบ', `${fmt(ans)} ${add ? 'บาท' : 'คน'}`]], P = shuffle([0, 1, 2, 3, 4]);
+    return { ready: false, init(st) { st.k = 0; },
+      ask: st => !st.ready ? `${story} — แตะการ์ดเรียงขั้นแสดงวิธีทำ (${st.k} / 5)` : st.done ? `ตอบ ${fmt(ans)} ${add ? 'บาท' : 'คน'}` : 'คำตอบคือเท่าใด',
+      hint: () => 'ลำดับ: ถาม → บอก → ประโยคสัญลักษณ์ → วิธีทำ → ตอบ',
+      draw(st) { let s = q4Bg({ cactus: false });
+        P.forEach((ci, j) => { const y = 16 + j * 62, done = ci < st.k; s += `<g${st.ready || done ? '' : ` data-t="s${ci}" class="ad1-tap"`}><rect x="30" y="${y}" width="540" height="54" rx="12" fill="${done ? '#D9F2E7' : '#FFFDF6'}" stroke="${done ? '#1E9C70' : '#C9B07A'}" stroke-width="2.5"/><rect x="40" y="${y + 10}" width="84" height="34" rx="8" fill="${done ? '#1E9C70' : '#F2C66A'}"/>${ad1T(82, y + 33, done ? `${ci + 1}. ${C[ci][0]}` : C[ci][0], { s: 14, c: done ? '#fff' : '#6B3E12', th: 1 })}${ad1T(345, y + 35, st.done || done || ci < 3 ? C[ci][1] : ci === 3 ? C[ci][1].replace(/= [\d,]+$/, '= …') : 'ตอบ …', { s: 16, th: 1 })}</g>`; });
+        return s; },
+      tap(id, st) { if (st.ready) return; const ci = +id.slice(1); if (ci !== st.k) return { bad: `ขั้นที่ ${st.k + 1} คือ “${C[st.k][0]}”` }; st.k++; sfx.pop && sfx.pop(st.k + 2); if (st.k === 5) st.ready = true; },
+      key: st => 's' + st.k, solve(st) { st.k = 5; st.ready = true; },
+      steps: [{ ans: fmt(ans), opts: q4Opts(ans, [add ? a - b : a + b, ans + 1000, ans - 10].filter(v => v > 0 && v !== ans)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${C[3][1]} ตอบ ${C[4][1]}` }; },
+
+  /* 432 สร้างโจทย์จากประโยค */
+  c4bMakeS(_i, _b, _m, r) { const lv = r.lv || 0, a = rnd(150, 800) * 1000 + rnd(1, 999), b = rnd(20, 140) * 1000 + rnd(1, 999), nm = q4bNm(), add = lv !== 1, e = `${fmt(a)} ${add ? '+' : '−'} ${fmt(b)} = □`, ans = add ? a + b : a - b;
+    const S = add ? [`มีทราย ${fmt(a)} กิโลกรัม ขนมาเพิ่ม ${fmt(b)} กิโลกรัม มีทรายทั้งหมดเท่าไร`, `มีทราย ${fmt(a)} กิโลกรัม ขนออกไป ${fmt(b)} กิโลกรัม เหลือทรายเท่าไร`, `มีทราย ${fmt(b)} กิโลกรัม น้อยกว่ากองใหญ่ ${fmt(a)} กิโลกรัม`]
+      : [`สวน${nm}เก็บอินทผลัมได้ ${fmt(a)} ผล ขายไป ${fmt(b)} ผล เหลือกี่ผล`, `สวน${nm}เก็บอินทผลัมได้ ${fmt(a)} ผล เก็บเพิ่ม ${fmt(b)} ผล รวมกี่ผล`, `สวน${nm}มีอินทผลัม ${fmt(b)} ผล ซื้อเพิ่มจนมี ${fmt(a)} ผล ซื้อมากี่ผล`];
+    if (lv === 2) S[2] = add ? `ปีนี้มีผู้มาเที่ยว ${fmt(a)} คน ปีหน้าคาดว่ามากกว่าปีนี้ ${fmt(b)} คน ปีหน้ามีกี่คน` : S[2];
+    const right = lv === 2 ? S[2] : S[0], C = shuffle(lv === 2 ? [S[2], S[1], `ปีนี้มีผู้มาเที่ยว ${fmt(a)} คน ปีหน้าน้อยกว่าปีนี้ ${fmt(b)} คน ปีหน้ามีกี่คน`] : S);
+    return { ready: false, init(st) { st.on = null; },
+      ask: st => !st.ready ? `โจทย์ใดเขียนเป็น ${e} ได้ — แตะการ์ด` : st.done ? e.replace('□', fmt(ans)) : '□ เท่ากับเท่าใด',
+      hint: () => add ? 'ประโยคบวก → โจทย์ที่มีการรวม เพิ่ม หรือ “มากกว่า” ที่หาจำนวนมาก' : 'ประโยคลบ → โจทย์ที่เอาออก เหลือ หรือหาผลต่าง',
+      draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 34, e, { s: 22, ...QZ_BLU, w: 340 });
+        C.forEach((t, j) => { const y = 70 + j * 84, ok = st.ready && t === right, on = st.on === j, w = t.split(' '), mid = Math.ceil(w.length / 2); s += `<g${st.ready ? '' : ` data-t="c${j}" class="ad1-tap"`}><rect x="20" y="${y}" width="560" height="74" rx="14" fill="${ok ? '#D9F2E7' : '#FFFDF6'}" stroke="${ok ? '#1E9C70' : on ? '#E04D5E' : '#C9C3E3'}" stroke-width="${ok || on ? 3 : 2}"/>${ad1T(300, y + 31, w.slice(0, mid).join(' '), { s: 15, th: 1 })}${ad1T(300, y + 56, w.slice(mid).join(' '), { s: 15, th: 1 })}</g>`; });
+        return s; },
+      tap(id, st) { if (st.ready) return; const j = +id.slice(1); st.on = j; if (C[j] !== right) return { bad: 'โจทย์นี้ใช้การคำนวณไม่ตรงกับประโยค' }; st.ready = true; },
+      key: () => 'c' + C.indexOf(right), solve(st) { st.ready = true; },
+      steps: [{ ans: fmt(ans), opts: q4Opts(ans, [add ? a - b : a + b, ans + 1000, ans - 100].filter(v => v > 0 && v !== ans)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${e.replace('□', fmt(ans))}` }; },
+
+  /* 433 สร้างโจทย์จากภาพ: เติม □ ○ □ */
+  c4bMakeP(_i, _b, _m, r) { const lv = r.lv || 0, a = rnd(40, 95) * 1000 + rnd(1, 999), b = rnd(10, 35) * 1000 + rnd(1, 999), add = lv === 0, T = add ? [a, '+', b] : [a, '−', b], ans = add ? a + b : a - b, extra = lv === 2 ? rnd(2, 9) * 100 : null;
+    const story = add ? `โอเอซิสมีน้ำ ${fmt(a)} ลิตร ฝนตกเติมน้ำอีก ${fmt(b)} ลิตร` : `โอเอซิสมีน้ำ ${fmt(a)} ลิตร อูฐดื่มไป ${fmt(b)} ลิตร`, chips = shuffle([a, b, ...(extra ? [extra] : [])]).map(v => ({ v })).concat([{ v: '+', op: 1 }, { v: '−', op: 1 }]);
+    return { ready: false, init(st) { st.f = []; st.used = []; },
+      ask: st => !st.ready ? `ดูภาพแล้วสร้างประโยคสัญลักษณ์ — แตะชิ้นเติมช่อง □ ○ □ (โจทย์ถามว่า${add ? 'ตอนนี้มีน้ำเท่าไร' : 'เหลือน้ำเท่าไร'})` : st.done ? `${fmt(a)} ${T[1]} ${fmt(b)} = ${fmt(ans)}` : 'ผลลัพธ์เท่ากับเท่าใด',
+      hint: st => !st.ready ? `เริ่มจากน้ำที่มีอยู่ก่อน ${fmt(a)} แล้ว${add ? 'เติมเพิ่ม → +' : 'ดื่มไป → −'}` : 'ตั้งแล้วคิดทีละหลัก',
+      draw(st) { let s = q4Bg() + `<ellipse cx="170" cy="150" rx="130" ry="46" fill="#7FC8F0" stroke="#2F6FA0" stroke-width="3"/>` + ad1T(170, 158, `${fmt(a)} ลิตร`, { s: 18, c: '#1F3F64' }) + j3wArt('palm', 52, 150, 90);
+        s += add ? range(0, 6).map(k => `<path d="M${330 + k * 30} ${60 + (k % 2) * 16} q-6 14 0 20 q6 -6 0 -20z" fill="#5AAEF2"/>`).join('') + `<g fill="#E8ECF4"><ellipse cx="405" cy="52" rx="60" ry="20"/><ellipse cx="385" cy="40" rx="30" ry="20"/><ellipse cx="425" cy="38" rx="26" ry="18"/></g>` + ad1T(420, 130, `ฝน +${fmt(b)} ลิตร`, { s: 15, c: '#1F5F94', th: 1 }) : j3wArt('camel', 440, 192, 96) + ad1T(440, 70, `ดื่ม ${fmt(b)} ลิตร`, { s: 15, c: '#C2185B', th: 1 });
+        if (extra) s += ad1T(548, 150, `อูฐ ${extra / 100} ตัว`, { s: 13, c: '#8A5A1E', th: 1 });
+        const X = [130, 250, 370]; X.forEach((x, k) => { const v = st.f[k]; s += k === 1 ? `<circle cx="${x}" cy="226" r="24" fill="${v != null ? '#FFE08A' : '#fff'}" stroke="#C9C3E3" stroke-width="2.5"/>` + (v != null ? ad1T(x, 236, v, { s: 26, c: '#C2185B' }) : '') : `<rect x="${x - 56}" y="202" width="112" height="48" rx="10" fill="${v != null ? '#DCEBFF' : '#fff'}" stroke="#C9C3E3" stroke-width="2.5"/>` + (v != null ? ad1T(x, 234, fmt(v), { s: 18, c: '#1F5F94' }) : ''); });
+        s += ad1T(450, 236, st.done ? `= ${fmt(ans)}` : '= □', { s: 22 });
+        if (!st.ready) { chips.forEach((c, j) => { const x = 60 + j * 100, used = !c.op && st.used.includes(j); s += `<g data-t="k${j}" class="ad1-tap" opacity="${used ? .35 : 1}"><rect x="${x - 44}" y="270" width="88" height="48" rx="12" fill="${c.op ? '#FFF0F5' : '#EEF6FF'}" stroke="${c.op ? '#E5487A' : '#2F7BC0'}" stroke-width="2.5"/>${ad1T(x, 302, c.op ? c.v : fmt(c.v), { s: c.op ? 26 : 16, c: c.op ? '#C2185B' : '#1F5F94' })}</g>`; }); s += `<g data-t="clr" class="ad1-tap"><rect x="520" y="204" width="66" height="44" rx="12" fill="#8C84A8"/>${ad1T(553, 233, 'ล้าง', { s: 15, c: '#fff', th: 1 })}</g>`; }
+        return s; },
+      tap(id, st) { if (st.ready) return; if (id === 'clr') { st.f = []; st.used = []; return; } const j = +id.slice(1), c = chips[j], pos = st.f.length; if (pos >= 3) return;
+        if (!!c.op !== (pos === 1)) return { bad: pos === 1 ? 'ช่องกลางต้องเป็นเครื่องหมาย' : 'ช่องนี้ต้องเป็นตัวเลข' }; if (!c.op && st.used.includes(j)) return { bad: 'ใช้ตัวเลขนี้แล้ว' };
+        if (c.v !== T[pos]) { st.f = []; st.used = []; return { bad: pos === 1 ? `${add ? 'ฝนเติมน้ำเพิ่ม' : 'อูฐดื่มน้ำออกไป'} ต้องใช้เครื่องหมาย ${T[1]}` : c.v === extra ? 'จำนวนอูฐไม่เกี่ยวกับปริมาณน้ำ' : `เริ่มจากน้ำที่มีอยู่ก่อน แล้วจึง${add ? 'เติม' : 'ดื่ม'}` }; }
+        st.f.push(c.v); if (!c.op) st.used.push(j); sfx.pop && sfx.pop(pos + 3); if (st.f.length === 3) st.ready = true; },
+      key: st => 'k' + chips.findIndex((c, j) => c.v === T[st.f.length] && !st.used.includes(j)), solve(st) { st.f = T.slice(); st.ready = true; },
+      steps: [{ ans: fmt(ans), opts: q4Opts(ans, [add ? a - b : a + b, ans + 1000, ans - 100].filter(v => v > 0 && v !== ans)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${story} → ${fmt(a)} ${T[1]} ${fmt(b)} = ${fmt(ans)}` }; }
+});
+
+/* ด่าน 421–433 */
+[[421, 'c4bCarry', 'กองเหรียญทด'], [422, 'c4bBorrow', 'แตกเหรียญกระจาย'], [423, 'c4bEst', 'อูฐกดเครื่องคิดเลข'], [424, 'c4bCalc', 'เครื่องคิดเลข'], [425, 'c4bTank', 'ถังน้ำ □'], [426, 'c4bCaravan', 'คาราวาน □'], [427, 'c4bAsk', 'ถามอะไร บอกอะไร'], [428, 'c4bMore', 'มากกว่า บวกหรือลบ'], [429, 'c4bLess', 'น้อยกว่า บวกหรือลบ'], [430, 'c4bBus', 'รถหลายป้าย'], [431, 'c4bShow', 'แสดงวิธีทำ'], [432, 'c4bMakeS', 'สร้างโจทย์จากประโยค'], [433, 'c4bMakeP', 'สร้างโจทย์จากภาพ']].forEach(([id, kind, title]) => { const L = LESSONS_P4C2.find(x => x.id === id); if (L) L.extra = () => [Q.addPlay({ kinds: [kind], rounds: 3, title: 'เกมเชาวน์ ' + title })]; });
+
+/* =========================================================
+   v408 (ผู้ใช้ขอ: เกมเสริม ป.4 โจทย์เชาวน์ เน้นภาพ) แบบฝึกหัดเสริม ป.4 บทที่ 3 การคูณและการหารจำนวนนับ (ด่าน 441–460) · Q.addPlay · คำนำหน้า q4m · ชนิดเกม c4m*
+   441 / 442 / 444 c4mArea1 / c4mArea2 / c4mArea3  แปลงสี่เหลี่ยมพื้นที่: แยกตัวคูณตามหลัก แตะผลคูณย่อยของแต่ละช่องทีละช่อง → รวมเป็นผลคูณ
+   443 c4mZero    เติมศูนย์: คูณเลขที่ไม่ใช่ 0 ก่อน แล้วแตะเติม 0 ให้ครบจำนวน (เกิน = ผิด) → ผลคูณ
+   445 c4mCheck   อูฐคิดผลคูณ: ปัดตัวคูณทั้งสอง → ผลคูณโดยประมาณ → คำตอบสมเหตุสมผลไหม
+   446 / 450 / 452 c4mLeaf1 / c4mLeaf2 / c4mLeaf3  ใบปาล์มบังเลขในหารยาว (ตัวหาร 1 / 2 / 3 หลัก): เติมช่องที่บังทีละช่องด้วยแป้นเลข
+   447 c4mShort   หารสั้นตัวตั้ง 5–6 หลัก: เติมผลหารทีละหลัก เห็นเศษตัวเล็กไปหน้าหลักถัดไป
+   448 / 449 / 451 c4mGuess10 / c4mGuess2 / c4mGuess3  เดาผลหารทีละหลัก (ตัวหารเป็นพหุคูณของ 10 / 2 หลัก / 3 หลัก): ปัดตัวหารช่วยเดา กระดานคูณ-ลบบอกว่ามากไป/น้อยไป
+   453 c4mFamily  บ้านตระกูลคูณหาร: แตะประโยคทุกประโยคที่เป็นครอบครัวเดียวกัน → ตรวจการหารด้วยการคูณ
+   454 c4mUnkMul  แปลงผักรูปสี่เหลี่ยม: □ × b = c — แตะด้านที่ไม่รู้ → ประโยคที่ใช้หา □ → □
+   455 c4mUnkDiv  แบ่งอินทผลัมใส่กล่อง: □ ÷ b = c / a ÷ □ = c — แตะส่วนที่ไม่รู้ → ประโยค → □
+   456 c4mHop     จิงโจ้ทะเลทรายกระโดดทีละเท่า ๆ กัน: กระโดดให้ใกล้เป้าที่สุดแต่ไม่เกิน → □ มากที่สุดเท่าไร
+   457 c4mPat     แบบรูป: แตะลูกศรกฎ (× หรือ ÷ เท่าไร) → จำนวนที่หายไป
+   458 c4mAsk     อ่านโจทย์คูณหาร: ถาม/บอก (มีข้อมูลเกิน) → ประโยค → คำตอบ
+   459 c4mShow    แสดงวิธีทำโจทย์คูณหาร: เรียงการ์ด → คำตอบ
+   460 c4mMake    สร้างโจทย์จากประโยค × / ÷ : แตะการ์ดโจทย์ที่ตรง → คำตอบ
+   ใช้ j3dLD / j3dSteps ของ p3jd.js และตัวช่วยกลาง q4* · ไฟล์นี้อยู่หลัง p4qb.js
+   ========================================================= */
+/* แปลงสี่เหลี่ยมพื้นที่ A × B: แยก A, B ตามหลัก (ส่วนที่ไม่ใช่ 0) */
+function q4mArea(A, B, r) { const parts = n => q4Dig(n).map((d, i) => d * 10 ** i).filter(v => v).reverse(), PA = parts(A), PB = parts(B), cells = []; PB.forEach((b, i) => PA.forEach((a, j) => cells.push([i, j, a, b])));
+  const P = A * B, W = 440, Hh = PB.length > 1 ? 150 : 90, x0 = 120, y0 = 92, sw0 = PA.map(a => Math.max(64, W * Math.sqrt(a) / PA.reduce((s, x) => s + Math.sqrt(x), 0))), sw = sw0.map(v => v * W / sw0.reduce((s, x) => s + x, 0)), sh0 = PB.map(b => PB.length > 1 ? Math.max(46, Hh * Math.sqrt(b) / PB.reduce((s, x) => s + Math.sqrt(x), 0)) : Hh), sh = sh0.map(v => v * Hh / sh0.reduce((s, x) => s + x, 0)), cx = j => x0 + sw.slice(0, j).reduce((s, x) => s + x, 0), cy = i => y0 + sh.slice(0, i).reduce((s, x) => s + x, 0);
+  const optsFor = ([, , a, b]) => shuffle([a * b, a * b * 10, Math.max(1, a * b / 10)].filter((v, k, arr) => Number.isInteger(v) && arr.indexOf(v) === k));
+  return { ready: false, init(st) { st.k = 0; st.op = optsFor(cells[0]); },
+    ask: st => !st.ready ? `${fmt(A)} × ${fmt(B)} — แยกเป็นช่อง ๆ แตะผลคูณของช่องสีเหลือง (${st.k + 1} / ${cells.length})` : st.done ? `${fmt(A)} × ${fmt(B)} = ${fmt(P)}` : 'รวมผลคูณทุกช่องได้เท่าใด',
+    hint: st => !st.ready ? (() => { const [, , a, b] = cells[st.k]; return `${fmt(a)} × ${fmt(b)}: คูณเลขที่ไม่ใช่ 0 (${String(a).replace(/0+$/, '')} × ${String(b).replace(/0+$/, '')}) แล้วเติม 0 รวม ${(String(a).match(/0+$/) || [''])[0].length + (String(b).match(/0+$/) || [''])[0].length} ตัว`; })() : cells.map(([, , a, b]) => fmt(a * b)).join(' + '),
+    draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 36, `${fmt(A)} × ${fmt(B)}`, { s: 22, ...QZ_BLU, w: 300 });
+      PA.forEach((a, j) => { s += ad1T(cx(j) + sw[j] / 2, y0 - 10, fmt(a), { s: 15, c: '#B85A0A' }); }); PB.forEach((b, i) => { s += ad1T(x0 - 10, cy(i) + sh[i] / 2 + 6, fmt(b), { s: 15, c: '#1F5F94', a: 'end' }); });
+      cells.forEach(([i, j, a, b], k) => { const done = k < st.k, cur = k === st.k && !st.ready; s += `<rect x="${cx(j)}" y="${cy(i)}" width="${sw[j]}" height="${sh[i]}" fill="${done ? '#D9F2E7' : cur ? '#FFE08A' : '#FFFDF6'}" stroke="#8A6A3A" stroke-width="2"/>` + ad1T(cx(j) + sw[j] / 2, cy(i) + sh[i] / 2 + 6, done ? fmt(a * b) : cur ? `${fmt(a)}×${fmt(b)}` : '', { s: sw[j] < 80 ? 11 : 13, c: done ? '#1E7A58' : '#6B3E12' }); });
+      if (!st.ready) st.op.forEach((v, j) => { s += `<g data-t="v${v}" class="ad1-tap"><rect x="${70 + j * 160}" y="276" width="140" height="48" rx="12" fill="#2F7BC0"/>${ad1T(140 + j * 160, 307, fmt(v), { s: 17, c: '#fff' })}</g>`; });
+      else s += qzTag(300, 296, cells.map(([, , a, b]) => fmt(a * b)).join(' + ').slice(0, 64), { s: 14, ...QZ_GRN, w: 520 });
+      return s; },
+    tap(id, st) { if (st.ready) return; const v = +id.slice(1), [, , a, b] = cells[st.k]; if (v !== a * b) return { bad: `${fmt(a)} × ${fmt(b)} ไม่ใช่ ${fmt(v)} — นับจำนวน 0 ให้ดี` }; st.k++; sfx.pop && sfx.pop(st.k + 2); if (st.k === cells.length) st.ready = true; else st.op = optsFor(cells[st.k]); },
+    key: st => 'v' + cells[st.k][2] * cells[st.k][3], solve(st) { st.k = cells.length; st.ready = true; },
+    steps: [{ ans: fmt(P), opts: q4Opts(P, [P + 10 ** (String(B).length), P - A, A * (B + 1)].filter(v => v > 0 && v !== P)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${fmt(A)} × ${fmt(B)} = ${fmt(P)}` }; }
+/* หารยาว — ใบปาล์มบังเลข */
+function q4mLeaf(N, d, lv) { const base = j3dLD(N, d), pool = base.cells.filter(c => lv === 0 ? c.k[0] === 'q' : c.k[0] !== 'n'), K = shuffle(pool).slice(0, Math.min(lv === 0 ? 3 : 4, pool.length)).sort((a, b) => a.y - b.y || a.x - b.x).map(c => c.k), V = Object.fromEntries(base.cells.map(c => [c.k, c.v])), S = j3dSteps(N, d), q = Math.floor(N / d), rem = N % d, rh = S.length > 4 ? 20 : 24;
+  return { ready: false, init(st) { st.k = 0; },
+    ask: st => !st.ready ? `${fmt(N)} ÷ ${d} — ใบปาล์มบังเลขไว้ เติมช่องสีเหลืองทีละช่อง` : st.done ? `${fmt(N)} ÷ ${d} = ${fmt(q)}${rem ? ` เศษ ${rem}` : ''}` : 'ผลหารคือเท่าใด',
+    hint: st => { const k = K[Math.min(st.k, K.length - 1)]; return k[0] === 'q' ? `ผลหารหลักนี้: ${d} × ? ต้องใกล้แต่ไม่เกินจำนวนที่กำลังหาร` : k[0] === 'p' ? 'ผลคูณ = ผลหารหลักนั้น × ตัวหาร' : 'ผลลบ = จำนวนข้างบน − ผลคูณ แล้วดึงหลักถัดไปลงมา'; },
+    draw(st) { const hide = Object.fromEntries(K.slice(st.k).map(k => [k, 1])); let s = q4Bg({ cactus: false }) + `<rect x="120" y="4" width="360" height="282" rx="16" fill="#FFFDF6" stroke="#C9B07A" stroke-width="2.5"/>`;
+      s += j3dLD(N, d, { hide, cur: st.ready ? '' : K[st.k], leaf: false, x0: 250 - (String(N).length - 4) * 14, y0: 70, rh, cw: 30, fs: rh < 22 ? 17 : 20 }).s; if (!st.ready) s += q4Pad(294); else s += qzTag(540, 140, `= ${fmt(q)}`, { s: 17, ...QZ_GRN, w: 110 }) + (rem ? qzTag(540, 186, `เศษ ${rem}`, { s: 16, ...QZ_RED, w: 100 }) : '');
+      return s; },
+    tap(id, st) { if (st.ready) return; const v = +id.slice(1), k = K[st.k]; if (v !== V[k]) return { bad: k[0] === 'q' ? `${d} × ${v} = ${fmt(d * v)} — ลองใหม่` : k[0] === 'p' ? 'ลองคูณผลหารหลักนั้นกับตัวหารอีกครั้ง' : 'ลองลบอีกครั้ง' }; st.k++; sfx.pop && sfx.pop(st.k + 2); if (st.k >= K.length) st.ready = true; },
+    key: st => 'k' + V[K[st.k]], solve(st) { st.k = K.length; st.ready = true; },
+    steps: [{ ans: fmt(q), opts: q4Opts(q, [q * 10, Math.floor(q / 10), q + 1].filter(v => v > 0 && v !== q)), wide: q >= 1000 }], dots: () => [], doneMsg: () => `ถูกต้อง! ${fmt(N)} ÷ ${d} = ${fmt(q)}${rem ? ` เศษ ${rem}` : ''}` }; }
+/* เดาผลหารทีละหลัก (ตัวหารหลายหลัก) */
+function q4mGuess(N, d) { const S = j3dSteps(N, d), q = Math.floor(N / d), rem = N % d, rd = d >= 100 ? q4Round(d, 100) : q4Round(d, 10), rh = S.length > 3 ? 23 : 27;
+  return { ready: false, init(st) { st.k = 0; st.g = null; st.tried = []; },
+    ask: st => !st.ready ? `${fmt(N)} ÷ ${fmt(d)} — ผลหารหลักที่ ${st.k + 1}: ${fmt(S[st.k].cur)} ÷ ${fmt(d)} ได้เท่าใด แตะเลข (ปัด ${d} เป็น ${fmt(rd)} ช่วยเดา)` : st.done ? `${fmt(N)} ÷ ${fmt(d)} = ${fmt(q)}${rem ? ` เศษ ${fmt(rem)}` : ''}` : 'เศษคือเท่าใด',
+    hint: st => !st.ready ? `${fmt(S[st.k].cur)} ÷ ${fmt(rd)} ≈ ${Math.floor(S[st.k].cur / rd)} → ลองแล้วปรับ: ลบไม่ได้ = มากไป · เหลือมากกว่าตัวหาร = น้อยไป` : 'เศษคือตัวสุดท้ายข้างล่าง',
+    draw(st) { let s = q4Bg({ cactus: false }) + `<rect x="20" y="4" width="380" height="330" rx="16" fill="#FFFDF6" stroke="#C9B07A" stroke-width="2.5"/>`;
+      s += j3dLD(N, d, { upto: st.k, x0: 200 - (String(N).length - 4) * 12, y0: 74, rh, cw: 30, fs: rh < 24 ? 18 : 21 }).s;
+      if (!st.ready && st.g != null) { const t = S[st.k], p = st.g * d, rm = t.cur - p; s += `<rect x="410" y="12" width="180" height="94" rx="12" fill="${rm < 0 ? '#FFE3E6' : rm >= d ? '#FFF0D0' : '#D9F2E7'}" stroke="#C9B07A" stroke-width="2"/>` + ad1T(500, 40, `${fmt(d)} × ${st.g} = ${fmt(p)}`, { s: 15 }) + ad1T(500, 66, rm < 0 ? 'มากไป ลบไม่ได้' : `${fmt(t.cur)} − ${fmt(p)} = ${fmt(rm)}`, { s: 14, c: rm < 0 ? '#C2185B' : '#2B2550' }) + ad1T(500, 92, rm < 0 ? '' : rm >= d ? 'เหลือมากกว่าตัวหาร น้อยไป' : 'พอดี!', { s: 13, c: rm >= d ? '#B85A0A' : '#1E7A58', th: 1 }); }
+      if (!st.ready) for (let k = 0; k <= 9; k++) { const x = 432 + (k % 3) * 52, y = 122 + Math.floor(k / 3) * 50, t = st.tried.includes(k); if (k === 9) continue; s += `<g data-t="g${k}" class="ad1-tap"><ellipse cx="${x + 18}" cy="${y + 20}" rx="23" ry="19" fill="${t ? '#E8D3A6' : '#5FAE48'}" stroke="#2E7D32" stroke-width="2.5"/>${ad1T(x + 18, y + 28, k, { s: 20, c: t ? '#8A6A3A' : '#fff' })}</g>`; }
+      if (!st.ready) s += `<g data-t="g9" class="ad1-tap"><ellipse cx="502" cy="312" rx="23" ry="19" fill="${st.tried.includes(9) ? '#E8D3A6' : '#5FAE48'}" stroke="#2E7D32" stroke-width="2.5"/>${ad1T(502, 320, 9, { s: 20, c: '#fff' })}</g>`;
+      return s; },
+    tap(id, st) { if (st.ready) return; const g = +id.slice(1), t = S[st.k], rm = t.cur - g * d; st.g = g; if (!st.tried.includes(g)) st.tried.push(g);
+      if (rm < 0) return { bad: `${fmt(d)} × ${g} = ${fmt(g * d)} มากกว่า ${fmt(t.cur)} — ผลหารต้องน้อยกว่า ${g}` }; if (rm >= d) return { bad: `เหลือ ${fmt(rm)} ยังมากกว่าหรือเท่ากับ ${fmt(d)} — ผลหารต้องมากกว่า ${g}` };
+      st.k++; st.g = null; st.tried = []; sfx.pop && sfx.pop(st.k + 3); if (st.k === S.length) st.ready = true; },
+    key: st => 'g' + S[st.k].q, solve(st) { st.k = S.length; st.ready = true; },
+    steps: [{ ans: fmt(rem), opts: q4Opts(rem, [rem + d, rem + 1, Math.abs(rem - 1)].filter(v => v >= 0 && v !== rem)) }], dots: () => [], doneMsg: () => `ถูกต้อง! ${fmt(N)} ÷ ${fmt(d)} = ${fmt(q)}${rem ? ` เศษ ${fmt(rem)}` : ''} — ตรวจ: ${fmt(q)} × ${fmt(d)}${rem ? ` + ${fmt(rem)}` : ''} = ${fmt(N)}` }; }
+const q4mDivN = (lo, hi, d, exact) => { let N; do { N = rnd(lo, hi); if (exact) N -= N % d; } while (N < lo || Math.floor(N / d) < 10); return N; };
+
+Object.assign(AD1_GEN, Object.fromEntries(['c4mArea1', 'c4mArea2', 'c4mArea3', 'c4mZero', 'c4mCheck', 'c4mLeaf1', 'c4mLeaf2', 'c4mLeaf3', 'c4mShort', 'c4mGuess10', 'c4mGuess2', 'c4mGuess3', 'c4mFamily', 'c4mUnkMul', 'c4mUnkDiv', 'c4mHop', 'c4mPat', 'c4mAsk', 'c4mShow', 'c4mMake'].map(k => [k, i => [i, 0, i % 3]])));
+
+/* ตัวแบบโจทย์คูณหาร (458–460) */
+const q4mStory = lv => { const nm = q4bNm(); if (lv === 0) { const a = rnd(120, 480), n = rnd(12, 48); return { op: '×', a, n, ans: a * n, info: [`อูฐ 1 ตัวขนอินทผลัมได้ ${fmt(a)} ผล`, `มีอูฐ ${n} ตัว`, `เดินทาง 3 วัน`, `อูฐทั้งหมดขนอินทผลัมได้กี่ผล`], give: [0, 1], extra: 2, sent: `${fmt(a)} × ${n}`, w: [`${fmt(a)} + ${n}`, `${fmt(a)} ÷ ${n}`], u: 'ผล', story: `อูฐ 1 ตัวขนอินทผลัมได้ ${fmt(a)} ผล มีอูฐ ${n} ตัว ขนได้ทั้งหมดกี่ผล` }; }
+  if (lv === 1) { const k = rnd(12, 36), q = rnd(120, 950), T = k * q; return { op: '÷', a: T, n: k, ans: q, info: [`โรงงานผลิตขวดน้ำ ${fmt(T)} ขวด`, `บรรจุลังละ ${k} ขวด`, `มีพนักงาน 8 คน`, `ได้กี่ลัง`], give: [0, 1], extra: 2, sent: `${fmt(T)} ÷ ${k}`, w: [`${fmt(T)} × ${k}`, `${fmt(T)} − ${k}`], u: 'ลัง', story: `${nm}มีขวดน้ำ ${fmt(T)} ขวด บรรจุลังละ ${k} ขวด ได้กี่ลัง` }; }
+  const k = rnd(15, 45), q = rnd(150, 900), T = k * q; return { op: '÷', a: T, n: k, ans: q, info: [`เงินรางวัล ${fmt(T)} บาท`, `แบ่งให้นักกีฬา ${k} คนเท่า ๆ กัน`, `แข่งเมื่อวันเสาร์`, `ได้คนละกี่บาท`], give: [0, 1], extra: 2, sent: `${fmt(T)} ÷ ${k}`, w: [`${fmt(T)} × ${k}`, `${fmt(T)} − ${k}`], u: 'บาท', story: `เงินรางวัล ${fmt(T)} บาท แบ่งให้นักกีฬา ${k} คนเท่า ๆ กัน ได้คนละกี่บาท` }; };
+
+Object.assign(AD1_GAMES, {
+  c4mArea1: (_i, _b, _m, r) => { const lv = r.lv || 0; let A; do { A = rnd(10000, 99999); } while (q4Dig(A).filter(x => x).length < 4 || q4Dig(A).filter(x => x).length > 5); return q4mArea(A, rnd(lv === 0 ? 2 : 4, 9), r); },
+  c4mArea2: (_i, _b, _m, r) => { let A, B; do { A = rnd(101, 999); B = rnd(11, 99); } while (q4Dig(A).filter(x => x).length < 3 || q4Dig(B).filter(x => x).length < 2); return q4mArea(A, B, r); },
+  c4mArea3: (_i, _b, _m, r) => { const lv = r.lv || 0; let A, B; do { A = rnd(101, lv === 2 ? 9999 : 999); B = rnd(101, 999); } while (q4Dig(A).filter(x => x).length * q4Dig(B).filter(x => x).length > 6 || q4Dig(A).filter(x => x).length < 2 || q4Dig(B).filter(x => x).length < 2); return q4mArea(A, B, r); },
+
+  /* 443 เติมศูนย์ */
+  c4mZero(_i, _b, _m, r) { const lv = r.lv || 0, a = rnd(12, 99), b = rnd(2, 9), z = [2, 3, 4][lv], B = b * 10 ** z, core = a * b, P = a * B;
+    return { ready: false, init(st) { st.ph = 0; st.z = 0; },
+      ask: st => st.ph === 0 ? `${a} × ${fmt(B)} — ขั้นแรก คูณเลขที่ไม่ใช่ 0: ${a} × ${b} = ?` : !st.ready ? `แตะ “เติม 0” ให้ครบจำนวน 0 ใน ${fmt(B)} แล้วแตะ “เสร็จ”` : st.done ? `${a} × ${fmt(B)} = ${fmt(P)}` : 'ผลคูณเท่ากับเท่าใด',
+      hint: st => st.ph === 0 ? `${a} × ${b}` : `${fmt(B)} มี 0 อยู่ ${z} ตัว`,
+      draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 40, `${a} × ${fmt(B)}`, { s: 26, ...QZ_BLU, w: 260 }); const digits = String(st.ph ? core : '?') + '0'.repeat(st.z);
+        s += `<rect x="90" y="96" width="420" height="80" rx="14" fill="#FFFDF6" stroke="#C9B07A" stroke-width="2.5"/>` + ad1T(300, 152, st.ph ? (st.ready ? fmt(+digits) : digits) : '?', { s: 40, c: st.ready ? '#1E7A58' : '#2B2550' });
+        for (let k = 0; k < z; k++) s += `<circle cx="${210 + k * 60}" cy="214" r="22" fill="${k < st.z ? '#E8D3A6' : '#FFE08A'}" stroke="#B88A3E" stroke-width="2.5"/>` + ad1T(210 + k * 60, 222, '0', { s: 22, c: k < st.z ? '#B8A07A' : '#8A5A1E' });
+        if (st.ph === 0) [core, core + b, a + b].filter((v, i, arr) => arr.indexOf(v) === i).sort(() => Math.random() - .5).forEach((v, j) => { s += `<g data-t="c${v}" class="ad1-tap"><rect x="${80 + j * 150}" y="262" width="130" height="50" rx="12" fill="#2F7BC0"/>${ad1T(145 + j * 150, 295, v, { s: 22, c: '#fff' })}</g>`; });
+        else if (!st.ready) s += bvlBtn('z', 140, 262, 150, 50, 'เติม 0', '#E5A92E', 18) + bvlBtn('ok', 310, 262, 150, 50, 'เสร็จ', '#7E6ED6', 18);
+        return s; },
+      tap(id, st) { if (st.ready) return; if (st.ph === 0) { if (id[0] !== 'c') return; if (+id.slice(1) !== core) return { bad: `${a} × ${b} ไม่ใช่ ${id.slice(1)}` }; st.ph = 1; sfx.pop && sfx.pop(4); return; }
+        if (id === 'z') { if (st.z >= z) return { bad: `${fmt(B)} มี 0 แค่ ${z} ตัว` }; st.z++; sfx.pop && sfx.pop(st.z + 4); return; } if (id === 'ok') { if (st.z < z) return { bad: `ยังเติม 0 ไม่ครบ ${z} ตัว` }; st.ready = true; } },
+      key: st => st.ph === 0 ? 'c' + core : st.z < z ? 'z' : 'ok', solve(st) { st.ph = 1; st.z = z; st.ready = true; },
+      steps: [{ ans: fmt(P), opts: q4Opts(P, [P * 10, P / 10, core * 10 ** (z - 1) === P / 10 ? P * 100 : core]), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${a} × ${b} = ${core} แล้วเติม 0 อีก ${z} ตัว = ${fmt(P)}` }; },
+
+  /* 445 ตรวจผลคูณด้วยค่าประมาณ */
+  c4mCheck(_i, _b, _m, r) { const lv = r.lv || 0; let A, B; do { A = rnd(lv === 2 ? 1100 : 110, lv === 2 ? 8900 : 890); B = rnd(lv === 0 ? 12 : 110, lv === 0 ? 89 : 890); } while (Math.abs(A % 100 - 50) < 15 || Math.abs((B >= 100 ? B % 100 : B % 10 * 10) - 50) < 15);
+    const pa = A >= 1000 ? 1000 : 100, pb = B >= 100 ? 100 : 10, RA = q4Round(A, pa), RB = q4Round(B, pb), E = RA * RB, T = A * B, ok = rnd(0, 1) === 1, sh = ok ? T : pick([T * 10, Math.floor(T / 10)]), reasonable = sh === T;
+    return { ready: false, init(st) { st.k = 0; },
+      ask: st => !st.ready ? `อูฐคิด ${fmt(A)} × ${fmt(B)} ได้ ${fmt(sh)} — ปัดตัวคูณที่ ${st.k + 1}` : st.done ? `ประมาณ ${fmt(RA)} × ${fmt(RB)} = ${fmt(E)} → ${reasonable ? 'สมเหตุสมผล' : 'ไม่สมเหตุสมผล'}` : st.step === 0 ? `${fmt(RA)} × ${fmt(RB)} ได้เท่าใด` : `คำตอบ ${fmt(sh)} สมเหตุสมผลไหม`,
+      hint: st => !st.ready ? `ปัดเป็นจำนวนเต็ม${st.k === 0 ? (pa === 1000 ? 'พัน' : 'ร้อย') : (pb === 100 ? 'ร้อย' : 'สิบ')}` : st.step === 0 ? `คูณเลขหน้าแล้วเติม 0 ให้ครบ` : `${fmt(sh)} ใกล้ ${fmt(E)} ไหม (จำนวนหลักเท่ากันไหม)`,
+      draw(st) { let s = q4Bg() + p1Move('p1-bob', j3wArt('camel', 520, 300, 110), -.3) + `<rect x="330" y="40" width="250" height="60" rx="14" fill="#FFF6E2" stroke="#C98A4B" stroke-width="2.5"/>` + ad1T(455, 78, `อูฐตอบ ${fmt(sh)}`, { s: 18, c: '#8A5A1E', th: 1 });
+        [A, B].forEach((v, j) => { const done = j < st.k; s += `<rect x="20" y="${60 + j * 80}" width="290" height="64" rx="12" fill="${done ? '#D9F2E7' : j === st.k && !st.ready ? '#FFF6E2' : '#F6F2EA'}" stroke="${j === st.k && !st.ready ? '#E5A92E' : '#C9C3E3'}" stroke-width="2"/>` + ad1T(100, 100 + j * 80, fmt(v), { s: 20 }) + ad1T(240, 100 + j * 80, done ? `≈ ${fmt([RA, RB][j])}` : '≈ ?', { s: 18, c: done ? '#1E7A58' : '#B0A8D0' }); });
+        if (!st.ready) { const v = [A, B][st.k], p = [pa, pb][st.k], c = shuffle([q4Round(v, p), q4Round(v, p) === Math.floor(v / p) * p ? q4Round(v, p) + p : Math.floor(v / p) * p, q4Round(v, p * 10) || p * 10].filter((x, i, a) => a.indexOf(x) === i)); c.forEach((x, j) => { s += `<g data-t="r${x}" class="ad1-tap"><rect x="${20 + j * 100}" y="236" width="92" height="44" rx="12" fill="#2F7BC0"/>${ad1T(66 + j * 100, 264, fmt(x), { s: 15, c: '#fff' })}</g>`; }); }
+        else s += qzTag(165, 258, `≈ ${fmt(RA)} × ${fmt(RB)}`, { s: 16, ...QZ_GRN, w: 260 });
+        return s; },
+      tap(id, st) { if (st.ready || id[0] !== 'r') return; const x = +id.slice(1), want = [RA, RB][st.k]; if (x !== want) return { bad: `${fmt([A, B][st.k])} ≈ ${fmt(want)}` }; st.k++; sfx.pop && sfx.pop(st.k + 3); if (st.k === 2) st.ready = true; },
+      key: st => 'r' + [RA, RB][st.k], solve(st) { st.k = 2; st.ready = true; },
+      steps: [{ ans: fmt(E), opts: q4Opts(E, [E * 10, E / 10, E + RA].filter(v => Number.isInteger(v) && v !== E)), wide: true }, { ans: reasonable ? 'สมเหตุสมผล' : 'ไม่สมเหตุสมผล', opts: ['สมเหตุสมผล', 'ไม่สมเหตุสมผล'], wide: true }], dots: () => [],
+      doneMsg: () => `ถูกต้อง! ประมาณ ${fmt(E)} · ผลคูณจริง ${fmt(T)}` }; },
+
+  c4mLeaf1: (_i, _b, _m, r) => { const d = rnd(3, 9); return q4mLeaf(q4mDivN(10000, 99999, d, (r.lv || 0) === 0), d, r.lv || 0); },
+  c4mLeaf2: (_i, _b, _m, r) => { const d = rnd(12, 79); return q4mLeaf(q4mDivN(10000, 99999, d, (r.lv || 0) === 0), d, r.lv || 0); },
+  c4mLeaf3: (_i, _b, _m, r) => { const d = rnd(112, 499); return q4mLeaf(q4mDivN(10000, 99999, d, (r.lv || 0) === 0), d, Math.min(1, r.lv || 0)); },
+
+  /* 447 หารสั้น 5–6 หลัก */
+  c4mShort(_i, _b, _m, r) { const lv = r.lv || 0, d = rnd(3, 9); let N, Q, C;
+    for (let t = 0; t < 500; t++) { N = lv === 2 ? rnd(100000, 999999) : rnd(10000, 99999); const D = String(N).split('').map(Number); Q = []; C = []; let c = 0; D.forEach(x => { const cur = c * 10 + x; Q.push(Math.floor(cur / d)); C.push(c); c = cur % d; }); if ((lv === 1) === Q.slice(1).includes(0)) break; }
+    const D = String(N).split('').map(Number), start = Q[0] === 0 ? 1 : 0, rem = N % d, q = Math.floor(N / d), cw = 50, x0 = 300 - (D.length - 1) * cw / 2, X = i => x0 + i * cw;
+    return { ready: false, init(st) { st.k = start; },
+      ask: st => !st.ready ? `หารสั้น ${fmt(N)} ÷ ${d} — เติมผลหารใต้เส้นทีละหลัก` : st.done ? `${fmt(N)} ÷ ${d} = ${fmt(q)}${rem ? ` เศษ ${rem}` : ''}` : 'เศษคือเท่าใด',
+      hint: st => { const i = Math.min(st.k, D.length - 1), cur = C[i] * 10 + D[i]; return !st.ready ? `${C[i] ? `เศษ ${C[i]} กับ ${D[i]} เป็น ${cur}` : `หลักนี้ ${D[i]}`} ÷ ${d} ได้ ${Q[i]}${cur % d ? ` เศษ ${cur % d}` : ''}` : 'เศษตัวสุดท้าย'; },
+      draw(st) { let s = q4Bg({ cactus: false }) + `<rect x="${X(0) - 110}" y="40" width="${D.length * cw + 170}" height="172" rx="16" fill="#FFFDF6" stroke="#C9B07A" stroke-width="2.5"/>` + ad1T(X(0) - 56, 112, d, { s: 34, c: '#2F7BC0' }) + `<path d="M${X(0) - 40} 76 q14 24 0 50" fill="none" stroke="#2B2550" stroke-width="3"/><path d="M${X(0) - 24} 128 H${X(D.length - 1) + 26}" stroke="#2B2550" stroke-width="3"/>`;
+        D.forEach((x, i) => { s += ad1T(X(i), 114, x, { s: 34 }); if (i > start && i <= st.k && C[i]) s += ad1T(X(i) - 17, 92, C[i], { s: 15, c: '#E5487A' }); if (i < start) return; if (i < st.k) s += ad1T(X(i), 180, Q[i], { s: 34, c: '#C2185B' }); else if (i === st.k && !st.ready) s += `<rect x="${X(i) - 20}" y="146" width="40" height="44" rx="9" fill="#FFF0B8" stroke="#E5A92E" stroke-width="3"/>`; });
+        if (!st.ready) s += q4Pad(286); else if (rem) s += qzTag(X(D.length - 1) + 30, 236, 'เศษ ?', { s: 15, ...QZ_RED, w: 90, th: 1 });
+        return s; },
+      tap(id, st) { if (st.ready) return; const v = +id.slice(1); if (v !== Q[st.k]) { const cur = C[st.k] * 10 + D[st.k]; return { bad: `${cur} ÷ ${d} ไม่ได้ ${v}` }; } st.k++; sfx.pop && sfx.pop(st.k + 2); if (st.k >= D.length) st.ready = true; },
+      key: st => 'k' + Q[st.k], solve(st) { st.k = D.length; st.ready = true; },
+      steps: [{ ans: rem, opts: j3dRemOpts(rem, d) }], dots: () => [], doneMsg: () => `ถูกต้อง! ${fmt(N)} ÷ ${d} = ${fmt(q)}${rem ? ` เศษ ${rem}` : ''}` }; },
+
+  c4mGuess10: (_i, _b, _m, r) => { const d = rnd(2, 9) * 10; return q4mGuess(rnd(1000, 9999), d); },
+  c4mGuess2: (_i, _b, _m, r) => { const d = rnd(12, 89); return q4mGuess(rnd(d * 10 + 1, 9999), d); },
+  c4mGuess3: (_i, _b, _m, r) => { const d = rnd(112, 489); return q4mGuess(rnd(d * 10 + 1, 9999), d); },
+
+  /* 453 บ้านตระกูลคูณหาร */
+  c4mFamily(_i, _b, _m, r) { const lv = r.lv || 0, a = rnd(12, 48), b = a + rnd(3, 30), c = a * b, F = [`${b} × ${a} = ${fmt(c)}`, `${fmt(c)} ÷ ${a} = ${b}`, `${fmt(c)} ÷ ${b} = ${a}`], W = [`${a} ÷ ${b} = ${fmt(c)}`, `${fmt(c)} × ${a} = ${b}`, `${a} + ${b} = ${fmt(c)}`], C = shuffle([...F, ...W]), q = rnd(120, 480), d = rnd(12, 38), rem = lv === 2 ? rnd(1, d - 1) : 0, N = q * d + rem;
+    return { ready: false, init(st) { st.got = []; },
+      ask: st => !st.ready ? `${a} × ${b} = ${fmt(c)} — แตะประโยคที่อยู่ในครอบครัวเดียวกันให้ครบ 3 ประโยค (${st.got.length} / 3)` : st.done ? `${fmt(N)} ÷ ${d} = ${q}${rem ? ` เศษ ${rem}` : ''} ถูก เพราะ ${q} × ${d}${rem ? ` + ${rem}` : ''} = ${fmt(N)}` : `ตรวจ ${fmt(N)} ÷ ${d} = ${q}${rem ? ` เศษ ${rem}` : ''} ด้วยประโยคใด`,
+      hint: st => !st.ready ? 'ใช้ตัวเลขชุดเดิม: ผลคูณ ÷ ตัวคูณตัวหนึ่ง = ตัวคูณอีกตัว' : 'ผลหาร × ตัวหาร + เศษ = ตัวตั้ง',
+      draw(st) { let s = q4Bg({ cactus: false }) + `<path d="M300 14 L470 70 H130Z" fill="#E58A5A" stroke="#8A3A1A" stroke-width="3"/>` + ad1T(300, 58, `${a} × ${b} = ${fmt(c)}`, { s: 18, c: '#fff' });
+        C.forEach((t, j) => { const x = 110 + (j % 3) * 190, y = 118 + Math.floor(j / 3) * 74, on = st.got.includes(t); s += `<g${st.ready || on ? '' : ` data-t="f${j}" class="ad1-tap"`}><rect x="${x - 86}" y="${y - 28}" width="172" height="56" rx="12" fill="${on ? '#D9F2E7' : '#FFFDF6'}" stroke="${on ? '#1E9C70' : '#C9B07A'}" stroke-width="${on ? 3 : 2}"/>${ad1T(x, y + 7, t, { s: 16 })}</g>`; });
+        return s; },
+      tap(id, st) { if (st.ready) return; const t = C[+id.slice(1)]; if (!F.includes(t)) return { bad: `${t} ไม่ถูก — ใช้ ${a}, ${b}, ${fmt(c)} แบบเดียวกับประโยคบนหลังคา` }; if (!st.got.includes(t)) st.got.push(t); sfx.pop && sfx.pop(st.got.length + 3); if (st.got.length === 3) st.ready = true; },
+      key: st => 'f' + C.findIndex(t => F.includes(t) && !st.got.includes(t)), solve(st) { st.got = F.slice(); st.ready = true; },
+      steps: [{ ans: `${q} × ${d}${rem ? ` + ${rem}` : ''} = ${fmt(N)}`, opts: shuffle([`${q} × ${d}${rem ? ` + ${rem}` : ''} = ${fmt(N)}`, `${fmt(N)} × ${d} = ${q}`, `${q} + ${d}${rem ? ` + ${rem}` : ''} = ${fmt(N)}`]), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${q} × ${d}${rem ? ` + ${rem}` : ''} = ${fmt(N)}` }; },
+
+  /* 454 □ × b = c (แปลงผักรูปสี่เหลี่ยม) */
+  c4mUnkMul(_i, _b, _m, r) { const lv = r.lv || 0, a = rnd(12, 95), b = rnd(12, 48), c = a * b, F = lv === 1 ? { e: `${a} × □ = ${fmt(c)}`, ans: b, side: 'H', right: `${fmt(c)} ÷ ${a}`, w: [`${fmt(c)} × ${a}`, `${fmt(c)} − ${a}`] } : { e: `□ × ${b} = ${fmt(c)}`, ans: a, side: 'W', right: `${fmt(c)} ÷ ${b}`, w: [`${fmt(c)} × ${b}`, `${b} ÷ ${fmt(c)}`] };
+    if (lv === 2) F.e = `${fmt(c)} = □ × ${b}`;
+    return { ready: false, init(st) { },
+      ask: st => !st.ready ? `${F.e} — แปลงผักกว้าง × ยาว = จำนวนต้นผัก แตะด้านที่เป็น □` : st.done ? `□ = ${F.ans}` : st.step === 0 ? 'ใช้ประโยคใดหา □' : '□ เท่ากับเท่าใด',
+      hint: st => !st.ready ? 'ผลคูณคือพื้นที่ทั้งแปลง ด้านที่ไม่รู้คือ □' : st.step === 0 ? 'ไม่รู้ตัวคูณตัวหนึ่ง → นำผลคูณหารด้วยตัวคูณที่รู้' : 'หารยาว',
+      draw(st) { const W = 300, H = 150, x = 150, y = 92, on = k => st.ready && F.side === k; let s = q4Bg({ cactus: false }) + qzTag(300, 40, st.done ? F.e.replace('□', F.ans) : F.e, { s: 22, ...QZ_BLU, w: 320 });
+        s += `<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="#9CCB5A" stroke="#4E7A2A" stroke-width="3"/>` + range(1, 9).map(k => `<path d="M${x + k * W / 10} ${y} V${y + H}" stroke="#7FAE48" stroke-width="1.5"/>`).join('') + range(1, 4).map(k => `<path d="M${x} ${y + k * H / 5} H${x + W}" stroke="#7FAE48" stroke-width="1.5"/>`).join('') + ad1T(x + W / 2, y + H / 2 + 8, `${fmt(c)} ต้น`, { s: 22, c: '#1E4A12' });
+        s += `<g${st.ready ? '' : ' data-t="sW" class="ad1-tap"'}><rect x="${x}" y="${y - 44}" width="${W}" height="36" rx="8" fill="${on('W') ? '#FFE08A' : '#FFFDF6'}" stroke="#B85A0A" stroke-width="2"/>${ad1T(x + W / 2, y - 19, F.side === 'W' && !st.done ? '□ แถว' : `${a} แถว`, { s: 16, c: '#B85A0A' })}</g>`;
+        s += `<g${st.ready ? '' : ' data-t="sH" class="ad1-tap"'}><rect x="${x - 112}" y="${y}" width="104" height="${H}" rx="8" fill="${on('H') ? '#FFE08A' : '#FFFDF6'}" stroke="#1F5F94" stroke-width="2"/>${ad1T(x - 60, y + H / 2 + 6, F.side === 'H' && !st.done ? '□ ต้น' : `แถวละ ${b}`, { s: 15, c: '#1F5F94' })}</g>`;
+        s += `<g${st.ready ? '' : ' data-t="sA" class="ad1-tap"'}><rect x="${x + W + 8}" y="${y + H / 2 - 24}" width="100" height="48" rx="8" fill="#FFF0F5" stroke="#C2185B" stroke-width="2"/>${ad1T(x + W + 58, y + H / 2 + 7, 'ผลคูณ', { s: 15, c: '#C2185B', th: 1 })}</g>`;
+        return s; },
+      tap(id, st) { if (st.ready) return; const k = id.slice(1); if (k !== F.side) return { bad: k === 'A' ? `จำนวนต้นทั้งหมด (${fmt(c)}) โจทย์บอกแล้ว` : 'ด้านนี้โจทย์บอกแล้ว' }; st.ready = true; sfx.pop && sfx.pop(5); },
+      key: () => 's' + F.side, solve(st) { st.ready = true; },
+      steps: [{ ans: `□ = ${F.right}`, opts: shuffle([`□ = ${F.right}`, ...F.w.map(x => `□ = ${x}`)]), wide: true }, { ans: F.ans, opts: [...new Set([F.ans, F.ans + 1, F.ans - 1, F.ans + 10])].sort((x, y) => x - y) }], dots: () => [], doneMsg: () => `ถูกต้อง! □ = ${F.right} = ${F.ans}` }; },
+
+  /* 455 □ ÷ b = c / a ÷ □ = c */
+  c4mUnkDiv(_i, _b, _m, r) { const lv = r.lv || 0, b = rnd(12, 36), c = rnd(15, 85), a = b * c, F = lv === 1 ? { e: `${fmt(a)} ÷ □ = ${c}`, ans: b, q: 'B', right: `${fmt(a)} ÷ ${c}`, w: [`${fmt(a)} × ${c}`, `${c} ÷ ${fmt(a)}`] } : { e: `□ ÷ ${b} = ${c}`, ans: a, q: 'A', right: `${c} × ${b}`, w: [`${c} ÷ ${b}`, `${c} + ${b}`] };
+    if (lv === 2) { F.e = `□ ÷ ${b} = ${c} เศษ 5`; F.ans = a + 5; F.right = `${c} × ${b} + 5`; F.w = [`${c} × ${b} − 5`, `${c} ÷ ${b} + 5`]; }
+    return { ready: false, init(st) { },
+      ask: st => !st.ready ? `${F.e} — แบ่งอินทผลัมใส่กล่อง แตะส่วนที่เป็น □` : st.done ? `□ = ${fmt(F.ans)}` : st.step === 0 ? 'ใช้ประโยคใดหา □' : '□ เท่ากับเท่าใด',
+      hint: st => !st.ready ? 'ตัวตั้ง = อินทผลัมทั้งหมด · ตัวหาร = จำนวนกล่อง · ผลหาร = กล่องละ' : st.step === 0 ? (F.q === 'A' ? 'ไม่รู้ตัวตั้ง → ผลหาร × ตัวหาร (+ เศษ)' : 'ไม่รู้ตัวหาร → ตัวตั้ง ÷ ผลหาร') : 'คิดทีละขั้น',
+      draw(st) { const on = k => st.ready && F.q === k; let s = q4Bg({ cactus: false }) + qzTag(300, 34, st.done ? F.e.replace('□', fmt(F.ans)) : F.e, { s: 22, ...QZ_BLU, w: 360 });
+        s += `<g${st.ready ? '' : ' data-t="tA" class="ad1-tap"'}><rect x="30" y="80" width="170" height="170" rx="16" fill="${on('A') ? '#FFE08A' : '#F6E7C8'}" stroke="#C98A4B" stroke-width="2.5"/>${range(0, 14).map(k => p1Art('mangoG', 58 + (k % 5) * 28, 140 + Math.floor(k / 5) * 34, 26)).join('')}${ad1T(115, 236, F.q === 'A' && !st.done ? 'ทั้งหมด □' : `ทั้งหมด ${fmt(lv === 2 ? a + 5 : a)}`, { s: 14, c: '#6B3E12', th: 1 })}</g>`;
+        s += `<g${st.ready ? '' : ' data-t="tB" class="ad1-tap"'}><rect x="226" y="80" width="170" height="170" rx="16" fill="${on('B') ? '#FFE08A' : '#FFFDF6'}" stroke="#2F7BC0" stroke-width="2.5"/>${range(0, 5).map(k => `<rect x="${244 + (k % 3) * 50}" y="${104 + Math.floor(k / 3) * 56}" width="40" height="40" rx="6" fill="#C98A4B" stroke="#6B3E12" stroke-width="2"/>`).join('')}${ad1T(311, 236, F.q === 'B' && !st.done ? '□ กล่อง' : `${b} กล่อง`, { s: 14, c: '#1F5F94', th: 1 })}</g>`;
+        s += `<g${st.ready ? '' : ' data-t="tC" class="ad1-tap"'}><rect x="422" y="80" width="150" height="170" rx="16" fill="#FFFDF6" stroke="#1E9C70" stroke-width="2.5"/><rect x="467" y="120" width="60" height="60" rx="8" fill="#C98A4B" stroke="#6B3E12" stroke-width="2"/>${ad1T(497, 158, c, { s: 20, c: '#fff' })}${ad1T(497, 236, `กล่องละ ${c}`, { s: 14, c: '#1E7A58', th: 1 })}</g>`;
+        return s + ad1T(213, 170, '÷', { s: 28, c: '#C2185B' }) + ad1T(409, 170, '=', { s: 28, c: '#C2185B' }); },
+      tap(id, st) { if (st.ready) return; const k = id.slice(1); if (k !== F.q) return { bad: 'ส่วนนี้โจทย์บอกแล้ว' }; st.ready = true; sfx.pop && sfx.pop(5); },
+      key: () => 't' + F.q, solve(st) { st.ready = true; },
+      steps: [{ ans: `□ = ${F.right}`, opts: shuffle([`□ = ${F.right}`, ...F.w.map(x => `□ = ${x}`)]), wide: true }, { ans: fmt(F.ans), opts: q4Opts(F.ans, [F.ans + 10, F.ans - 1, F.ans + b].filter(v => v > 0 && v !== F.ans)) }], dots: () => [], doneMsg: () => `ถูกต้อง! □ = ${F.right} = ${fmt(F.ans)}` }; },
+
+  /* 456 จิงโจ้กระโดด: ผลคูณใกล้เคียงแต่ไม่เกิน */
+  c4mHop(_i, _b, _m, r) { const lv = r.lv || 0, k = lv === 0 ? rnd(12, 25) : rnd(23, 75), n = rnd(6, 12), T = k * n + rnd(1, k - 1), X = v => 30 + v / (T * 1.12) * 540;
+    return { ready: false, init(st) { st.h = 0; },
+      ask: st => !st.ready ? `${k} × □ ต้องใกล้ ${fmt(T)} มากที่สุดแต่ไม่เกิน — แตะ “กระโดด” ครั้งละ ${k} แล้วแตะ “หยุด”` : st.done ? `${k} × ${n} = ${fmt(k * n)} ใกล้ ${fmt(T)} ที่สุดโดยไม่เกิน` : '□ มากที่สุดเป็นเท่าใด',
+      hint: st => !st.ready ? `กระโดดอีกครั้งจะไปถึง ${fmt((st.h + 1) * k)} — เกิน ${fmt(T)} ไหม` : `กระโดดได้ ${n} ครั้ง`,
+      draw(st) { let s = q4Bg({ cactus: false }) + `<path d="M30 230 H580" stroke="#8A6A3A" stroke-width="4"/>` + `<path d="M${X(T)} 120 V240" stroke="#E5487A" stroke-width="4"/><path d="M${X(T)} 120 l26 10 l-26 10z" fill="#E5487A"/>` + ad1T(X(T), 262, fmt(T), { s: 15, c: '#C2185B' }) + ad1T(30, 262, 0, { s: 14 });
+        for (let j = 1; j <= st.h; j++) s += `<path d="M${X((j - 1) * k)} 228 Q${(X((j - 1) * k) + X(j * k)) / 2} 180 ${X(j * k)} 228" fill="none" stroke="#2F7BC0" stroke-width="2.5"/>` + (j === st.h ? ad1T(X(j * k), Math.abs(X(j * k) - X(T)) < 44 ? 200 : 248, fmt(j * k), { s: 12, c: '#1F5F94' }) : '');
+        s += p1Art('rabbit', X(st.h * k), 226, 44) + ad1T(300, 60, `${k} × ${st.h} = ${fmt(st.h * k)}`, { s: 22, c: '#1F5F94' });
+        if (!st.ready) s += bvlBtn('hop', 140, 282, 160, 46, `กระโดด +${k}`, '#2F7BC0', 17) + bvlBtn('stop', 320, 282, 140, 46, 'หยุด', '#7E6ED6', 17);
+        return s; },
+      tap(id, st) { if (st.ready) return; if (id === 'hop') { if ((st.h + 1) * k > T) return { bad: `กระโดดอีกครั้งจะไปถึง ${fmt((st.h + 1) * k)} ซึ่งเกิน ${fmt(T)}` }; st.h++; sfx.pop && sfx.pop(st.h % 8 + 2); return; } if (id === 'stop') { if ((st.h + 1) * k <= T) return { bad: 'ยังกระโดดได้อีกโดยไม่เกินเป้า' }; st.ready = true; } },
+      key: st => (st.h + 1) * k <= T ? 'hop' : 'stop', solve(st) { st.h = n; st.ready = true; },
+      steps: [{ ans: n, opts: [n - 1, n, n + 1, n + 2] }], dots: () => [], doneMsg: () => `ถูกต้อง! ${k} × ${n} = ${fmt(k * n)} ≤ ${fmt(T)} แต่ ${k} × ${n + 1} = ${fmt(k * (n + 1))} เกิน` }; },
+
+  /* 457 แบบรูปการคูณการหาร */
+  c4mPat(_i, _b, _m, r) { const lv = r.lv || 0, m = pick([2, 3, 4, 5]), start = lv === 1 ? m ** 4 * rnd(2, 9) : rnd(2, 9), seq = lv === 1 ? range(0, 4).map(i => start / m ** i) : range(0, 4).map(i => start * m ** i), miss = lv === 2 ? 4 : rnd(1, 3), rule = lv === 1 ? `÷ ${m}` : `× ${m}`, R = shuffle([rule, lv === 1 ? `× ${m}` : `÷ ${m}`, `+ ${seq[1] - seq[0] > 0 ? seq[1] - seq[0] : m}`, `${lv === 1 ? '÷' : '×'} ${m + 1}`].filter((v, i, a) => a.indexOf(v) === i)).slice(0, 4);
+    return { ready: false, init(st) { },
+      ask: st => !st.ready ? 'จำนวนในแบบรูปเปลี่ยนไปอย่างไร — แตะกฎบนลูกศร' : st.done ? `กฎ ${rule} → ${fmt(seq[miss])}` : 'จำนวนที่หายไปคือเท่าใด',
+      hint: st => !st.ready ? `${fmt(seq[0])} → ${fmt(seq[1])}: ${lv === 1 ? 'เล็กลงกี่เท่า' : 'ใหญ่ขึ้นกี่เท่า'}` : `${fmt(seq[miss - 1])} ${rule}`,
+      draw(st) { let s = q4Bg({ cactus: false }); seq.forEach((v, i) => { const x = 66 + i * 117; s += `<rect x="${x - 50}" y="80" width="100" height="62" rx="14" fill="${i === miss ? (st.done ? '#D9F2E7' : '#FFF0B8') : '#FFFDF6'}" stroke="#C98A4B" stroke-width="2.5"/>` + ad1T(x, 120, i === miss && !st.done ? '?' : fmt(v), { s: v >= 10000 ? 17 : 22 }); if (i < 4) s += `<path d="M${x + 30} 74 Q${x + 58} 40 ${x + 88} 74" fill="none" stroke="#2F7BC0" stroke-width="2.5"/>` + ad1T(x + 58, 48, st.ready ? rule : '?', { s: 14, c: '#1F5F94' }); });
+        if (!st.ready) R.forEach((t, j) => { s += `<g data-t="r${j}" class="ad1-tap"><rect x="${50 + j * 128}" y="210" width="116" height="54" rx="14" fill="#2F7BC0"/>${ad1T(108 + j * 128, 245, t, { s: 20, c: '#fff' })}</g>`; });
+        return s; },
+      tap(id, st) { if (st.ready) return; const t = R[+id.slice(1)]; if (t !== rule) return { bad: `ลองใช้ ${t} กับ ${fmt(seq[0])} → ได้ ${fmt(seq[1])} ไหม` }; st.ready = true; sfx.pop && sfx.pop(5); },
+      key: () => 'r' + R.indexOf(rule), solve(st) { st.ready = true; },
+      steps: [{ ans: fmt(seq[miss]), opts: q4Opts(seq[miss], [seq[miss] * m, Math.floor(seq[miss] / m) || seq[miss] + 1, seq[miss] + m].filter(v => v > 0 && v !== seq[miss])) }], dots: () => [], doneMsg: () => `ถูกต้อง! แบบรูปนี้ ${rule} ทุกครั้ง` }; },
+
+  /* 458 อ่านโจทย์คูณหาร */
+  c4mAsk(_i, _b, _m, r) { const T = q4mStory(r.lv || 0), P = shuffle([0, 1, 2, 3]), askI = 3;
+    return { ready: false, init(st) { st.ph = 0; st.got = []; },
+      ask: st => st.ph === 0 ? 'โจทย์<b>ถาม</b>อะไร — แตะข้อความที่เป็นคำถาม' : !st.ready ? `โจทย์<b>บอก</b>อะไรที่ต้องใช้ (${st.got.length} / 2)` : st.done ? `${T.sent} = ${fmt(T.ans)}` : st.step === 0 ? 'เขียนประโยคสัญลักษณ์ได้อย่างไร' : 'ตอบเท่าไร',
+      hint: st => st.ph === 0 ? 'คำถามมักมีคำว่า กี่ / เท่าไร' : !st.ready ? 'บางข้อเป็นข้อมูลเกิน ไม่ต้องใช้' : st.step === 0 ? (T.op === '×' ? 'หลายกลุ่ม กลุ่มละเท่ากัน → คูณ' : 'แบ่งเท่า ๆ กัน → หาร') : 'คิดทีละขั้น',
+      draw(st) { let s = q4Bg({ cactus: false }); P.forEach((ci, j) => { const y = 34 + j * 64, isAsk = st.ph > 0 && ci === askI, isG = st.got.includes(ci); s += `<g${st.ready || isAsk || isG ? '' : ` data-t="t${ci}" class="ad1-tap"`}><rect x="40" y="${y}" width="520" height="54" rx="14" fill="${isAsk ? '#FFE3EC' : isG ? '#D9F2E7' : '#FFFDF6'}" stroke="${isAsk ? '#E5487A' : isG ? '#1E9C70' : '#C9B07A'}" stroke-width="${isAsk || isG ? 3 : 2}"/>${ad1T(300, y + 35, T.info[ci], { s: 18, th: 1 })}${isAsk ? ad1T(70, y + 34, 'ถาม', { s: 13, c: '#C2185B', th: 1 }) : isG ? ad1T(70, y + 34, 'บอก', { s: 13, c: '#1E7A58', th: 1 }) : ''}</g>`; });
+        if (st.ready) s += qzTag(300, 310, 'ข้อมูลเกิน: ' + T.info[T.extra], { s: 15, ...QZ_GRN, w: 400, th: 1 }); return s; },
+      tap(id, st) { if (st.ready) return; const ci = +id.slice(1); if (st.ph === 0) { if (ci !== askI) return { bad: 'ข้อความนี้เป็นสิ่งที่โจทย์บอก ไม่ใช่คำถาม' }; st.ph = 1; return; } if (!T.give.includes(ci)) return { bad: 'ข้อมูลนี้ไม่ได้ใช้หาคำตอบ' }; if (!st.got.includes(ci)) st.got.push(ci); if (st.got.length === 2) st.ready = true; },
+      key: st => 't' + (st.ph === 0 ? askI : T.give.find(g => !st.got.includes(g))), solve(st) { st.ph = 1; st.got = T.give.slice(); st.ready = true; },
+      steps: [{ ans: T.sent, opts: shuffle([T.sent, ...T.w]), wide: true }, { ans: fmt(T.ans), opts: q4Opts(T.ans, [T.ans + 10, T.ans * 10, T.ans - 1].filter(v => v > 0 && v !== T.ans)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${T.sent} = ${fmt(T.ans)} ${T.u}` }; },
+
+  /* 459 แสดงวิธีทำโจทย์คูณหาร */
+  c4mShow(_i, _b, _m, r) { const T = q4mStory(r.lv || 0), C = [['ถาม', T.info[3]], ['บอก', `${T.info[0]} · ${T.info[1]}`], ['ประโยค', `${T.sent} = □`], ['วิธีทำ', `${T.sent} = ${fmt(T.ans)}`], ['ตอบ', `${fmt(T.ans)} ${T.u}`]], P = shuffle([0, 1, 2, 3, 4]);
+    return { ready: false, init(st) { st.k = 0; },
+      ask: st => !st.ready ? `${T.story} — แตะการ์ดเรียงขั้นแสดงวิธีทำ (${st.k} / 5)` : st.done ? `ตอบ ${fmt(T.ans)} ${T.u}` : 'คำตอบคือเท่าใด',
+      hint: () => 'ลำดับ: ถาม → บอก → ประโยคสัญลักษณ์ → วิธีทำ → ตอบ',
+      draw(st) { let s = q4Bg({ cactus: false }); P.forEach((ci, j) => { const y = 16 + j * 62, done = ci < st.k; s += `<g${st.ready || done ? '' : ` data-t="s${ci}" class="ad1-tap"`}><rect x="30" y="${y}" width="540" height="54" rx="12" fill="${done ? '#D9F2E7' : '#FFFDF6'}" stroke="${done ? '#1E9C70' : '#C9B07A'}" stroke-width="2.5"/><rect x="40" y="${y + 10}" width="84" height="34" rx="8" fill="${done ? '#1E9C70' : '#F2C66A'}"/>${ad1T(82, y + 33, done ? `${ci + 1}. ${C[ci][0]}` : C[ci][0], { s: 14, c: done ? '#fff' : '#6B3E12', th: 1 })}${ad1T(345, y + 35, st.done || done || ci < 3 ? C[ci][1] : ci === 3 ? C[ci][1].replace(/= [\d,]+$/, '= …') : 'ตอบ …', { s: 15, th: 1 })}</g>`; }); return s; },
+      tap(id, st) { if (st.ready) return; const ci = +id.slice(1); if (ci !== st.k) return { bad: `ขั้นที่ ${st.k + 1} คือ “${C[st.k][0]}”` }; st.k++; sfx.pop && sfx.pop(st.k + 2); if (st.k === 5) st.ready = true; },
+      key: st => 's' + st.k, solve(st) { st.k = 5; st.ready = true; },
+      steps: [{ ans: fmt(T.ans), opts: q4Opts(T.ans, [T.ans + 10, T.ans * 10, T.ans - 1].filter(v => v > 0 && v !== T.ans)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${T.sent} = ${fmt(T.ans)} ตอบ ${fmt(T.ans)} ${T.u}` }; },
+
+  /* 460 สร้างโจทย์ × ÷ จากประโยค */
+  c4mMake(_i, _b, _m, r) { const lv = r.lv || 0, nm = q4bNm(); let e, ans, S, right;
+    if (lv === 0) { const a = rnd(125, 480), n = rnd(12, 36); e = `${fmt(a)} × ${n} = □`; ans = a * n; S = [`ขนม 1 กล่องมี ${fmt(a)} ชิ้น มี ${n} กล่อง มีขนมทั้งหมดกี่ชิ้น`, `มีขนม ${fmt(a)} ชิ้น แบ่งใส่ ${n} กล่องเท่า ๆ กัน ได้กล่องละกี่ชิ้น`, `มีขนม ${fmt(a)} ชิ้น ซื้อเพิ่ม ${n} ชิ้น มีขนมกี่ชิ้น`]; }
+    else { const k = rnd(12, 36), q = rnd(120, 650), T = k * q; e = `${fmt(T)} ÷ ${k} = □`; ans = q; S = lv === 1 ? [`${nm}มีลูกปัด ${fmt(T)} เม็ด ร้อยสร้อยเส้นละ ${k} เม็ด ได้กี่เส้น`, `${nm}มีลูกปัด ${fmt(T)} เม็ด ทำสร้อย ${k} เส้น เส้นละเท่ากัน ใช้ลูกปัดทั้งหมดกี่เม็ด`, `${nm}มีลูกปัด ${k} ถุง ถุงละ ${fmt(T)} เม็ด มีลูกปัดกี่เม็ด`] : [`เงิน ${fmt(T)} บาท แบ่งให้ ${k} คนเท่า ๆ กัน ได้คนละกี่บาท`, `เงิน ${fmt(T)} บาท ใช้ไป ${k} บาท เหลือเท่าไร`, `มีเงินคนละ ${fmt(T)} บาท ${k} คน รวมเท่าไร`]; }
+    right = S[0]; const C = shuffle(S);
+    return { ready: false, init(st) { st.on = null; },
+      ask: st => !st.ready ? `โจทย์ใดเขียนเป็น ${e} ได้ — แตะการ์ด` : st.done ? e.replace('□', fmt(ans)) : '□ เท่ากับเท่าใด',
+      hint: () => e.includes('×') ? 'คูณ = หลายกลุ่ม กลุ่มละเท่ากัน หาทั้งหมด' : 'หาร = แบ่งเท่า ๆ กัน หากลุ่มละ หรือ หาจำนวนกลุ่ม',
+      draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 34, e, { s: 22, ...QZ_BLU, w: 320 });
+        C.forEach((t, j) => { const y = 70 + j * 84, ok = st.ready && t === right, on = st.on === j, w = t.split(' '); let mid = Math.ceil(w.length / 2); while (mid < w.length - 1 && /^[\d,]+$/.test(w[mid - 1])) mid++; s += `<g${st.ready ? '' : ` data-t="c${j}" class="ad1-tap"`}><rect x="20" y="${y}" width="560" height="74" rx="14" fill="${ok ? '#D9F2E7' : '#FFFDF6'}" stroke="${ok ? '#1E9C70' : on ? '#E04D5E' : '#C9C3E3'}" stroke-width="${ok || on ? 3 : 2}"/>${ad1T(300, y + 31, w.slice(0, mid).join(' '), { s: 15, th: 1 })}${ad1T(300, y + 56, w.slice(mid).join(' '), { s: 15, th: 1 })}</g>`; });
+        return s; },
+      tap(id, st) { if (st.ready) return; const j = +id.slice(1); st.on = j; if (C[j] !== right) return { bad: 'โจทย์นี้ใช้การคำนวณไม่ตรงกับประโยค' }; st.ready = true; },
+      key: () => 'c' + C.indexOf(right), solve(st) { st.ready = true; },
+      steps: [{ ans: fmt(ans), opts: q4Opts(ans, [ans * 10, ans + 10, ans - 1].filter(v => v > 0 && v !== ans)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${e.replace('□', fmt(ans))}` }; }
+});
+
+/* ด่าน 441–460 */
+[[441, 'c4mArea1', 'แปลงคูณ 1 หลัก'], [442, 'c4mArea2', 'แปลงคูณ 2 หลัก'], [443, 'c4mZero', 'เติมศูนย์'], [444, 'c4mArea3', 'แปลงคูณหลายหลัก'], [445, 'c4mCheck', 'ตรวจผลคูณ'], [446, 'c4mLeaf1', 'ใบปาล์มบังเลข'], [447, 'c4mShort', 'หารสั้น'], [448, 'c4mGuess10', 'เดาผลหาร'], [449, 'c4mGuess2', 'เดาผลหาร'], [450, 'c4mLeaf2', 'ใบปาล์มบังเลข'], [451, 'c4mGuess3', 'เดาผลหาร 3 หลัก'], [452, 'c4mLeaf3', 'ใบปาล์มบังเลข'], [453, 'c4mFamily', 'บ้านตระกูลคูณหาร'], [454, 'c4mUnkMul', 'แปลงผัก □'], [455, 'c4mUnkDiv', 'แบ่งกล่อง □'], [456, 'c4mHop', 'จิงโจ้กระโดด'], [457, 'c4mPat', 'แบบรูปคูณหาร'], [458, 'c4mAsk', 'ถามอะไร บอกอะไร'], [459, 'c4mShow', 'แสดงวิธีทำ'], [460, 'c4mMake', 'สร้างโจทย์']].forEach(([id, kind, title]) => { const L = LESSONS_P4C3.find(x => x.id === id); if (L) L.extra = () => [Q.addPlay({ kinds: [kind], rounds: 3, title: 'เกมเชาวน์ ' + title })]; });
+
+/* =========================================================
+   v409 (ผู้ใช้ขอ: เกมเสริม ป.4 โจทย์เชาวน์ เน้นภาพ) แบบฝึกหัดเสริม ป.4 บทที่ 4 การบวก ลบ คูณ หารจำนวนนับ (ด่าน 471–484) · Q.addPlay · คำนำหน้า q4o · ชนิดเกม c4o*
+   471–476 c4oBr3 / c4oBr4 / c4oAS / c4oMD / c4oMix3 / c4oMix4  ลำดับการคำนวณ: แตะเครื่องหมายที่ต้องคิด “ก่อน” ทีละตัว ตัวที่คิดแล้วยุบเป็นผลลัพธ์ (วงเล็บก่อน → × ÷ จากซ้าย → + − จากซ้าย) → ผลลัพธ์
+   477 c4oPair    มีและไม่มีวงเล็บ: ตัวเลขชุดเดียวกันสองแถว (A ไม่มีวงเล็บ / B มีวงเล็บ) แตะลำดับการคิดทั้งสองแถว → แถวไหนมากกว่า → ต่างกันเท่าไร
+   478 c4oPlan    โจทย์ 2 ขั้นตอน: ขั้นแรกต้องหาอะไร (แตะการ์ด) → ประโยคสัญลักษณ์ → คำตอบ
+   479 c4oBar     แผนภาพแถบ 2 ขั้น: แตะส่วนของแถบที่ต้องหาก่อน → ขั้นที่ 1 → คำตอบ
+   480 c4oShow    แสดงวิธีทำ 2 ขั้นตอน: เรียงการ์ด ถาม → บอก → ประโยค → ขั้นที่ 1 → ขั้นที่ 2 → ตอบ
+   481 c4oMakeS   สร้างโจทย์ 2 ขั้นตอนจากประโยค: แตะการ์ดโจทย์ที่ตรง → คำตอบ
+   482 c4oMakeP   สร้างโจทย์ 2 ขั้นตอนจากภาพ: ต่อประโยค ( □ ○ □ ) ○ □ ด้วยชิ้นตัวเลข/เครื่องหมาย (bmzBuilder) → คำตอบ
+   483 c4oLevel   เกลี่ยกองทรายให้เท่ากัน: แตะกองสูงแล้วกองต่ำ ย้ายทีละก้อนจนเท่ากัน (ค่าเฉลี่ยเห็นเป็นภาพ) → ค่าเฉลี่ย → ประโยค
+   484 c4oAvg     โจทย์ค่าเฉลี่ย: หาค่าเฉลี่ย / หาผลรวมจากค่าเฉลี่ย / หาจำนวนที่หายไป พร้อมแท่งภาพ
+   ไฟล์นี้อยู่หลัง p4qm.js
+   ========================================================= */
+const Q4O_OP = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };
+/* ลำดับการคำนวณ: index ของเครื่องหมายที่ต้องทำก่อนใน tokens (ตัวเลข / '+' / '(' …) */
+const q4oNext = T => { let lo = 0, hi = T.length; const o = T.lastIndexOf('('); if (o >= 0) { lo = o + 1; hi = T.indexOf(')', o); }
+  for (let i = lo; i < hi; i++) if (T[i] === '×' || T[i] === '÷') return i; for (let i = lo; i < hi; i++) if (T[i] === '+' || T[i] === '−') return i; return -1; };
+const q4oDo = (T, i) => { const v = Q4O_OP[T[i]](T[i - 1], T[i + 1]); let N = [...T.slice(0, i - 1), v, ...T.slice(i + 2)]; const k = i - 1; if (N[k - 1] === '(' && N[k + 1] === ')') N = [...N.slice(0, k - 1), N[k], ...N.slice(k + 2)]; return N; };
+const q4oVal = T => { let t = T.slice(); for (let g = 0; g < 20 && t.length > 1; g++) { const i = q4oNext(t); if (i < 0) break; t = q4oDo(t, i); } return t[0]; };
+const q4oL2R = T => { const t = T.filter(x => x !== '(' && x !== ')'); let v = t[0]; for (let i = 1; i < t.length; i += 2) v = Q4O_OP[t[i]](v, t[i + 1]); return v; };
+const q4oTxt = T => T.map((x, i) => typeof x === 'number' ? fmt(x) : x).join(' ').replace(/\( /g, '(').replace(/ \)/g, ')');
+/* แถวนิพจน์: ตัวเลขเป็นบัตร เครื่องหมายเป็นวงกลมแตะได้ (id = pre + index) */
+const q4oRow = (T, x0w, y, w, pre, last) => { const n = T.length, W = Math.min(86, w / n), x0 = x0w + w / 2 - (n - 1) * W / 2; let s = '';
+  T.forEach((x, i) => { const cx = x0 + i * W, isOp = typeof x === 'string' && '+−×÷'.includes(x), isN = typeof x === 'number', hot = last === i && isN;
+    s += isOp ? `<g${pre ? ` data-t="${pre}${i}" class="ad1-tap"` : ''}><circle cx="${cx}" cy="${y}" r="${Math.min(24, W / 2 - 2)}" fill="#FFF0F5" stroke="#E5487A" stroke-width="3"/>${ad1T(cx, y + 10, x, { s: 26, c: '#C2185B' })}</g>` : isN ? `<rect x="${cx - W / 2 + 3}" y="${y - 25}" width="${W - 6}" height="50" rx="10" fill="${hot ? '#FFE08A' : '#FFFDF6'}" stroke="${hot ? '#E5A92E' : '#C9B07A'}" stroke-width="${hot ? 3 : 2}"/>` + ad1T(cx, y + 7, fmt(x), { s: x >= 10000 ? (W > 80 ? 17 : 14) : x >= 1000 ? (W > 70 ? 19 : 16) : 20 }) : ad1T(cx, y + 12, x, { s: 38, c: '#7C5CE0' }); }); return s; };
+/* สร้างนิพจน์ตามแบบ (ค่าทุกขั้นเป็นจำนวนนับ) */
+function q4oMake(kind) { for (let t = 0; t < 400; t++) { const r = (a, b) => rnd(a, b); let T;
+    if (kind === 'Br3') T = pick([['(', r(120, 900), '+', r(50, 400), ')', '×', r(2, 9)], [r(800, 3000), '−', '(', r(20, 90), '×', r(2, 9), ')'], ['(', r(200, 900), '−', r(20, 150), ')', '÷', pick([2, 4, 5])]]);
+    else if (kind === 'Br4') T = pick([['(', r(100, 500), '+', r(100, 500), ')', '×', '(', r(12, 30), '−', r(2, 9), ')'], [r(2000, 9000), '−', '(', r(12, 40), '×', r(10, 50), ')', '+', r(100, 900)], ['(', r(100, 600), '×', r(2, 9), ')', '÷', '(', r(2, 6), '+', r(1, 4), ')']]);
+    else if (kind === 'AS') T = [r(2000, 9000), pick(['+', '−']), r(100, 1500), pick(['+', '−']), r(100, 1500), pick(['+', '−']), r(50, 900)];
+    else if (kind === 'MD') T = pick([[r(12, 60), '×', r(2, 9), '÷', pick([2, 3, 4, 6])], [r(200, 900) * 6, '÷', pick([2, 3, 6]), '×', r(2, 9)], [r(10, 40) * 12, '÷', 4, '÷', 3, '×', r(2, 9)]]);
+    else if (kind === 'Mix3') T = pick([[r(100, 900), '+', r(12, 60), '×', r(2, 9)], [r(500, 3000), '−', r(200, 900), '÷', pick([2, 4, 5])], [r(12, 60), '×', r(2, 9), '−', r(10, 90)]]);
+    else T = pick([[r(500, 2000), '+', r(12, 40), '×', r(2, 9), '−', r(200, 900), '÷', pick([2, 4, 5])], [r(12, 50), '×', r(10, 40), '−', r(100, 300), '+', r(600, 1800), '÷', 3], [r(2000, 6000), '−', r(100, 400), '×', r(2, 9), '+', r(50, 99)]]);
+    let ok = true, s = T.slice(); for (let g = 0; g < 10 && s.length > 1; g++) { const i = q4oNext(s); if (i < 0) break; const v = Q4O_OP[s[i]](s[i - 1], s[i + 1]); if (!Number.isInteger(v) || v < 0) { ok = false; break; } s = q4oDo(s, i); }
+    const L = q4oL2R(T); if (ok && s.length === 1 && Number.isInteger(s[0]) && (kind === 'AS' || kind === 'MD' || L !== s[0])) return T; }
+  return [100, '+', 20, '×', 3]; }
+function q4oOrder(kind, r) { const T0 = q4oMake(kind), ans = q4oVal(T0), l2r = q4oL2R(T0), rule = { Br3: 'ทำในวงเล็บก่อน', Br4: 'ทำในวงเล็บก่อน (วงเล็บไหนก่อนก็ได้ เริ่มจากซ้าย)', AS: 'มีแต่ + − ทำจากซ้ายไปขวา', MD: 'มีแต่ × ÷ ทำจากซ้ายไปขวา', Mix3: 'ไม่มีวงเล็บ: × ÷ ก่อน + −', Mix4: 'ไม่มีวงเล็บ: × ÷ ก่อน (จากซ้าย) แล้วจึง + − (จากซ้าย)' }[kind];
+  const nextL = T => { if (kind !== 'Br4') return q4oNext(T); const o = T.indexOf('('); if (o < 0) return q4oNext(T); const c = T.indexOf(')', o), sub = T.slice(o + 1, c); let j = -1; for (let i = 0; i < sub.length; i++) if (sub[i] === '×' || sub[i] === '÷') { j = i; break; } if (j < 0) for (let i = 0; i < sub.length; i++) if (sub[i] === '+' || sub[i] === '−') { j = i; break; } return o + 1 + j; };
+  return { ready: false, init(st) { st.T = T0.slice(); st.last = null; st.log = []; },
+    ask: st => !st.ready ? `${q4oTxt(T0)} — แตะเครื่องหมายที่ต้องคิดก่อน (${rule})` : st.done ? `${q4oTxt(T0)} = ${fmt(ans)}` : 'ผลลัพธ์เท่ากับเท่าใด',
+    hint: st => !st.ready ? rule : `คิดตามลำดับที่แตะได้ ${fmt(ans)}`,
+    draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 40, q4oTxt(T0), { s: 18, ...QZ_BLU, w: Math.min(560, q4oTxt(T0).length * 11 + 40), th: 1 }) + q4oRow(st.T, 20, 120, 560, st.ready ? null : 'o', st.last);
+      (st.log || []).forEach((t, j) => { s += qzTag(300, 186 + j * 36, `ขั้นที่ ${j + 1}: ${t}`, { s: 15, ...QZ_GRN, w: 330, th: 1 }); });
+      return s; },
+    tap(id, st) { if (st.ready) return; const i = +id.slice(1), want = nextL(st.T); if (i !== want) { return { bad: `${rule} — ${fmt(st.T[i - 1])} ${st.T[i]} ${fmt(st.T[i + 1])} ยังไม่ใช่ตัวที่ต้องคิดก่อน` }; }
+      const v = Q4O_OP[st.T[i]](st.T[i - 1], st.T[i + 1]); (st.log = st.log || []).push(`${fmt(st.T[i - 1])} ${st.T[i]} ${fmt(st.T[i + 1])} = ${fmt(v)}`); st.T = q4oDo(st.T, i); st.last = st.T.indexOf(v); sfx.pop && sfx.pop(st.T.length % 8 + 2); if (st.T.length === 1) st.ready = true; },
+    key: st => 'o' + nextL(st.T), solve(st) { st.log = st.log || []; for (let g = 0; g < 10 && st.T.length > 1; g++) { const i = nextL(st.T); st.log.push(`${fmt(st.T[i - 1])} ${st.T[i]} ${fmt(st.T[i + 1])} = ${fmt(Q4O_OP[st.T[i]](st.T[i - 1], st.T[i + 1]))}`); st.T = q4oDo(st.T, i); } st.ready = true; },
+    steps: [{ ans: fmt(ans), opts: q4Opts(ans, [l2r, ans + 10, ans + 100].filter(v => Number.isInteger(v) && v >= 0 && v !== ans)), wide: ans >= 10000 }], dots: () => [], doneMsg: () => `ถูกต้อง! ${q4oTxt(T0)} = ${fmt(ans)}${l2r !== ans && Number.isInteger(l2r) ? ` (ถ้าคิดจากซ้ายไปขวาตรง ๆ จะได้ ${fmt(l2r)} ซึ่งผิด)` : ''}` }; }
+
+/* โจทย์ 2 ขั้นตอน (478–482) */
+const q4oStory = lv => { const nm = q4bNm();
+  if (lv === 0) { const n = rnd(12, 36), p = rnd(15, 85), pay = Math.ceil((n * p + 100) / 1000) * 1000; return { t: [pay, '−', n, '×', p], br: 'R', L: [`${nm}ซื้อสมุด ${n} เล่ม ราคาเล่มละ ${p} บาท`, `จ่ายเงิน ${fmt(pay)} บาท ได้เงินทอนเท่าไร`], first: 'ราคาสมุดทั้งหมด', fw: ['เงินทอน', 'ราคาสมุด 1 เล่ม'], s1: `${n} × ${p} = ${fmt(n * p)}`, s2: `${fmt(pay)} − ${fmt(n * p)} = ${fmt(pay - n * p)}`, ans: pay - n * p, u: 'บาท', bars: { whole: pay, parts: [n * p, pay - n * p], q: 0, a: 'p1', nm: ['เงินที่จ่าย', 'ราคาสมุดทั้งหมด', 'เงินทอน'] } }; }
+  if (lv === 1) { const a = rnd(1200, 4800), b = rnd(800, 3600), k = pick([4, 5, 6, 8]); const tot = a + b - (a + b) % k; return { t: [tot - b, '+', b, '÷', k], br: 'L', L: [`ฟาร์มเก็บไข่ได้ ${fmt(tot - b)} ฟอง และ ${fmt(b)} ฟอง`, `แบ่งใส่ ${k} ลังเท่า ๆ กัน ได้ลังละกี่ฟอง`], first: 'ไข่ทั้งหมด', fw: ['ไข่ 1 ลัง', 'จำนวนลัง'], s1: `${fmt(tot - b)} + ${fmt(b)} = ${fmt(tot)}`, s2: `${fmt(tot)} ÷ ${k} = ${fmt(tot / k)}`, ans: tot / k, u: 'ฟอง', bars: { whole: tot, parts: [tot - b, b], q: 2, a: '', nm: ['ไข่ทั้งหมด', 'ชุดแรก', 'ชุดที่สอง'] } }; }
+  const x = rnd(1500, 6000), d = rnd(200, 900); return { t: [x, '+', x, '−', d], br: 'R', L: [`ปีที่แล้วมีนักท่องเที่ยว ${fmt(x)} คน ปีนี้น้อยกว่าปีที่แล้ว ${fmt(d)} คน`, 'สองปีมีนักท่องเที่ยวรวมกี่คน'], first: 'นักท่องเที่ยวปีนี้', fw: ['นักท่องเที่ยวรวม', 'นักท่องเที่ยวปีที่แล้ว'], s1: `${fmt(x)} − ${fmt(d)} = ${fmt(x - d)}`, s2: `${fmt(x)} + ${fmt(x - d)} = ${fmt(x + x - d)}`, ans: x + x - d, u: 'คน', bars: { whole: x + x - d, parts: [x, x - d], q: 1, a: 'w', nm: ['รวมสองปี', 'ปีที่แล้ว', 'ปีนี้'] } }; };
+const q4oSent = T => bmzTxt(T.t, T.br).replace(/\d+/g, d => fmt(+d));
+
+Object.assign(AD1_GEN, Object.fromEntries(['c4oBr3', 'c4oBr4', 'c4oAS', 'c4oMD', 'c4oMix3', 'c4oMix4', 'c4oPair', 'c4oPlan', 'c4oBar', 'c4oShow', 'c4oMakeS', 'c4oMakeP', 'c4oLevel', 'c4oAvg'].map(k => [k, i => [i, 0, i % 3]])));
+
+Object.assign(AD1_GAMES, {
+  c4oBr3: (_i, _b, _m, r) => q4oOrder('Br3', r), c4oBr4: (_i, _b, _m, r) => q4oOrder('Br4', r), c4oAS: (_i, _b, _m, r) => q4oOrder('AS', r), c4oMD: (_i, _b, _m, r) => q4oOrder('MD', r), c4oMix3: (_i, _b, _m, r) => q4oOrder('Mix3', r), c4oMix4: (_i, _b, _m, r) => q4oOrder('Mix4', r),
+
+  /* 477 มีและไม่มีวงเล็บ: ตัวเลขชุดเดียวกัน ผลต่างกัน */
+  c4oPair(_i, _b, _m, r) { const lv = r.lv || 0; let A, B; for (let t = 0; t < 200; t++) { const a = rnd(20, 90), b = rnd(10, 60), c = rnd(2, 9);
+      if (lv === 0) { A = [a, '+', b, '×', c]; B = ['(', a, '+', b, ')', '×', c]; } else if (lv === 1) { const k = c * rnd(10, 40); A = [k + b, '−', b, '÷', c]; B = ['(', k + b, '−', b, ')', '÷', c]; if (b % c) continue; } else { A = [a * 10, '−', b, '−', c * 5]; B = [a * 10, '−', '(', b, '−', c * 5, ')']; if (b <= c * 5) continue; }
+      if (Number.isInteger(q4oVal(A)) && Number.isInteger(q4oVal(B)) && q4oVal(A) !== q4oVal(B)) break; }
+    const vA = q4oVal(A), vB = q4oVal(B), big = vA > vB ? 'A' : 'B';
+    return { ready: false, init(st) { st.T = [A.slice(), B.slice()]; st.row = 0; st.last = [null, null]; },
+      ask: st => !st.ready ? `ตัวเลขชุดเดียวกัน — แถว ${st.row ? 'B' : 'A'}: แตะเครื่องหมายที่ต้องคิดก่อน` : st.done ? `A = ${fmt(vA)} · B = ${fmt(vB)} ต่างกัน ${fmt(Math.abs(vA - vB))}` : st.step === 0 ? 'แถวไหนได้ผลลัพธ์มากกว่า' : 'ผลลัพธ์ต่างกันเท่าไร',
+      hint: st => !st.ready ? (st.row ? 'มีวงเล็บ ทำในวงเล็บก่อน' : 'ไม่มีวงเล็บ: × ÷ ก่อน + −, ถ้ามีแต่ + − ทำจากซ้าย') : st.step === 0 ? 'ดูผลลัพธ์ทั้งสองแถว' : `${fmt(Math.max(vA, vB))} − ${fmt(Math.min(vA, vB))}`,
+      draw(st) { let s = q4Bg({ cactus: false }); [A, B].forEach((T0, k) => { const y = 70 + k * 130, T = st.T[k], on = !st.ready && st.row === k; s += `<rect x="14" y="${y - 50}" width="572" height="116" rx="16" fill="${on ? '#FFF8E1' : '#FFFFFFAA'}" stroke="${on ? '#E5A92E' : '#E0D6B8'}" stroke-width="${on ? 3 : 2}"/>` + ad1T(40, y - 22, k ? 'B' : 'A', { s: 22, c: k ? '#C2185B' : '#2F7BC0' }) + ad1T(320, y - 22, q4oTxt(T0), { s: 16, c: '#6B5A3A', th: 1 }) + q4oRow(T, 40, y + 16, 520, on ? 'ab'[k] : null, st.last[k]);
+          if (T.length === 1) s += qzTag(510, y - 22, `= ${fmt(T[0])}`, { s: 17, ...QZ_GRN, w: 100 }); }); return s; },
+      tap(id, st) { if (st.ready) return; const k = 'ab'.indexOf(id[0]); if (k !== st.row) return { bad: `ทำแถว ${st.row ? 'B' : 'A'} ก่อน` }; const T = st.T[k], i = +id.slice(1), want = q4oNext(T);
+        if (i !== want) return { bad: k ? 'มีวงเล็บ — ทำในวงเล็บก่อน' : (T.includes('×') || T.includes('÷')) && !'×÷'.includes(T[i]) ? 'ไม่มีวงเล็บ — × ÷ ก่อน + −' : 'ทำจากซ้ายไปขวา' };
+        const v = Q4O_OP[T[i]](T[i - 1], T[i + 1]); st.T[k] = q4oDo(T, i); st.last[k] = st.T[k].indexOf(v); sfx.pop && sfx.pop(st.T[k].length % 8 + 2); if (st.T[k].length === 1) { if (k === 0) st.row = 1; else st.ready = true; } },
+      key: st => 'ab'[st.row] + q4oNext(st.T[st.row]), solve(st) { st.T = [[vA], [vB]]; st.ready = true; },
+      steps: [{ ans: big, opts: ['A', 'B'] }, { ans: fmt(Math.abs(vA - vB)), opts: q4Opts(Math.abs(vA - vB), [Math.abs(vA - vB) + 10, vA + vB, Math.abs(vA - vB) * 2].filter(v => v !== Math.abs(vA - vB))), wide: true }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! วงเล็บเปลี่ยนลำดับการคิด จึงได้ผลต่างกัน (${fmt(vA)} กับ ${fmt(vB)})` }; },
+
+  /* 478 วางแผน 2 ขั้น */
+  c4oPlan(_i, _b, _m, r) { const T = q4oStory(r.lv || 0), sent = q4oSent(T), wrongS = bmzTxt(T.t, T.br === 'L' ? 'R' : 'L').replace(/\d+/g, d => fmt(+d));
+    return { ready: true,
+      ask: st => st.done ? `${sent} = ${fmt(T.ans)}` : st.step === 0 ? `${T.L.join(' ')} — ขั้นแรกต้องหาอะไร` : st.step === 1 ? 'เขียนประโยคสัญลักษณ์ได้อย่างไร' : 'ตอบเท่าไร',
+      hint: st => st.step === 0 ? 'สิ่งที่โจทย์ยังไม่บอกแต่ต้องใช้ หาก่อน' : st.step === 1 ? 'สิ่งที่หาก่อนอยู่ในวงเล็บ' : `${T.s1} แล้ว ${T.s2.split('=')[0]}`,
+      draw(st) { let s = q4Bg({ cactus: false }) + bmzStory(T.L, 8); if (st.step >= 1 || st.done) s += qzTag(300, 140, `ขั้นที่ 1: ${T.s1}`, { s: 18, ...QZ_BLU, w: 380 }); if (st.step >= 2 || st.done) s += qzTag(300, 190, sent + ' = □', { s: 18, ...QZ_BLU, w: 380 }); if (st.done) s += qzTag(300, 240, `ขั้นที่ 2: ${T.s2}`, { s: 18, ...QZ_GRN, w: 380 });
+        return s + p1Move('p1-bob', j3wArt('camel', 540, 310, 80), -.3); },
+      steps: [{ ans: T.first, opts: shuffle([T.first, ...T.fw]), wide: true }, { ans: sent, opts: shuffle([sent, wrongS, sent.replace(T.t[1], T.t[1] === '+' ? '−' : '+')]).filter((v, i, a) => a.indexOf(v) === i), wide: true }, { ans: fmt(T.ans), opts: q4Opts(T.ans, [T.ans + 10, T.ans * 2, T.ans + 100].filter(v => v !== T.ans)), wide: true }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${T.s1} → ${T.s2}` }; },
+
+  /* 479 แผนภาพแถบ 2 ขั้น */
+  c4oBar(_i, _b, _m, r) { const T = q4oStory(r.lv || 0), B = T.bars, L = 60, R = 540, mid = L + Math.min(.7, Math.max(.3, B.parts[0] / B.whole)) * (R - L);
+    const firstK = T.bars.q === 0 ? 'p0' : T.bars.q === 1 ? 'p1' : 'w';
+    return { ready: false, init(st) { },
+      ask: st => !st.ready ? `${T.L.join(' ')} — แตะส่วนของแถบที่ต้องหาก่อน (${T.first})` : st.done ? `ตอบ ${fmt(T.ans)} ${T.u}` : st.step === 0 ? `ขั้นที่ 1: ${T.first}เท่าไร` : 'ตอบเท่าไร',
+      hint: st => !st.ready ? `${T.first} อยู่ส่วนไหนของแถบ` : st.step === 0 ? T.s1 : T.s2,
+      draw(st) { let s = q4Bg({ cactus: false }) + bmzStory(T.L, 8); const on = k => st.ready && k === firstK, lab = (k, v) => (k === firstK && !(st.step >= 1 || st.done)) || (k === B.a && !st.done) ? '?' : fmt(v);
+        s += `<g${st.ready ? '' : ' data-t="w" class="ad1-tap"'}><rect x="${L}" y="134" width="${R - L}" height="44" rx="8" fill="${on('w') ? '#FFE08A' : '#F2C66A'}" stroke="#8A5A1E" stroke-width="2.5"/>${ad1T((L + R) / 2, 150, B.nm[0], { s: 12, c: '#4A2E10', th: 1 })}${ad1T((L + R) / 2, 171, lab('w', B.whole), { s: 16, c: '#4A2E10' })}</g>`;
+        s += `<g${st.ready ? '' : ' data-t="p0" class="ad1-tap"'}><rect x="${L}" y="196" width="${mid - L}" height="44" rx="8" fill="${on('p0') ? '#FFE08A' : '#9CC9F2'}" stroke="#2F6FA0" stroke-width="2.5"/>${ad1T((L + mid) / 2, 212, B.nm[1], { s: 12, c: '#1F3F64', th: 1 })}${ad1T((L + mid) / 2, 233, lab('p0', B.parts[0]), { s: 15, c: '#1F3F64' })}</g>`;
+        s += `<g${st.ready ? '' : ' data-t="p1" class="ad1-tap"'}><rect x="${mid}" y="196" width="${R - mid}" height="44" rx="8" fill="${on('p1') ? '#FFE08A' : '#F49AC1'}" stroke="#B5345F" stroke-width="2.5"/>${ad1T((mid + R) / 2, 212, B.nm[2], { s: 12, c: '#6A1F3A', th: 1 })}${ad1T((mid + R) / 2, 233, lab('p1', B.parts[1]), { s: 15, c: '#6A1F3A' })}</g>`;
+        if (st.done) s += qzTag(300, 290, `${T.s1} → ${T.s2}`, { s: 14, ...QZ_GRN, w: 540, th: 1 });
+        return s; },
+      tap(id, st) { if (st.ready) return; if (id !== firstK) return { bad: `ส่วนนี้ยังหาไม่ได้หรือโจทย์บอกแล้ว — ต้องหา${T.first}ก่อน` }; st.ready = true; sfx.pop && sfx.pop(5); },
+      key: () => firstK, solve(st) { st.ready = true; },
+      steps: [{ ans: T.s1.split(' = ').pop(), opts: q4Opts(+T.s1.split(' = ').pop().replace(/,/g, ''), [+T.s1.split(' = ').pop().replace(/,/g, '') + 10, +T.s1.split(' = ').pop().replace(/,/g, '') + 100]), wide: true }, { ans: fmt(T.ans), opts: q4Opts(T.ans, [T.ans + 10, T.ans + 100].filter(v => v !== T.ans)), wide: true }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${T.s1} → ${T.s2}` }; },
+
+  /* 480 แสดงวิธีทำ 2 ขั้นตอน */
+  c4oShow(_i, _b, _m, r) { const T = q4oStory(r.lv || 0), sent = q4oSent(T), C = [['ถาม', T.L[1]], ['บอก', T.L[0]], ['ประโยค', `${sent} = □`], ['ขั้นที่ 1', T.s1], ['ขั้นที่ 2', T.s2], ['ตอบ', `${fmt(T.ans)} ${T.u}`]], P = shuffle([0, 1, 2, 3, 4, 5]);
+    return { ready: false, init(st) { st.k = 0; },
+      ask: st => !st.ready ? `แตะการ์ดเรียงขั้นแสดงวิธีทำ (${st.k} / 6)` : st.done ? `ตอบ ${fmt(T.ans)} ${T.u}` : 'คำตอบคือเท่าใด',
+      hint: () => 'ถาม → บอก → ประโยคสัญลักษณ์ → ขั้นที่ 1 → ขั้นที่ 2 → ตอบ',
+      draw(st) { let s = q4Bg({ cactus: false }); P.forEach((ci, j) => { const y = 8 + j * 54, done = ci < st.k; s += `<g${st.ready || done ? '' : ` data-t="s${ci}" class="ad1-tap"`}><rect x="20" y="${y}" width="560" height="48" rx="12" fill="${done ? '#D9F2E7' : '#FFFDF6'}" stroke="${done ? '#1E9C70' : '#C9B07A'}" stroke-width="2.5"/><rect x="28" y="${y + 8}" width="92" height="32" rx="8" fill="${done ? '#1E9C70' : '#F2C66A'}"/>${ad1T(74, y + 30, done ? `${ci + 1}. ${C[ci][0]}` : C[ci][0], { s: 13, c: done ? '#fff' : '#6B3E12', th: 1 })}${ad1T(345, y + 31, st.done || done || ci < 4 ? C[ci][1] : ci === 4 ? C[ci][1].replace(/= [\d,]+$/, '= …') : 'ตอบ …', { s: 14, th: 1 })}</g>`; }); return s; },
+      tap(id, st) { if (st.ready) return; const ci = +id.slice(1); if (ci !== st.k) return { bad: `ขั้นที่ ${st.k + 1} คือ “${C[st.k][0]}”` }; st.k++; sfx.pop && sfx.pop(st.k + 2); if (st.k === 6) st.ready = true; },
+      key: st => 's' + st.k, solve(st) { st.k = 6; st.ready = true; },
+      steps: [{ ans: fmt(T.ans), opts: q4Opts(T.ans, [T.ans + 10, T.ans + 100].filter(v => v !== T.ans)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${T.s1} → ${T.s2}` }; },
+
+  /* 481 สร้างโจทย์ 2 ขั้นตอนจากประโยค */
+  c4oMakeS(_i, _b, _m, r) { const lv = r.lv || 0, a = rnd(12, 40), b = rnd(15, 60), c = rnd(100, 900), nm = q4bNm(); let t, br, S;
+    if (lv === 0) { t = [a, '×', b, '+', c]; br = 'L'; S = [`ร้านมีน้ำ ${a} แพ็ก แพ็กละ ${b} ขวด และมีขวดเดี่ยวอีก ${c} ขวด มีน้ำกี่ขวด`, `ร้านมีน้ำ ${a} แพ็ก แพ็กละ ${b} ขวด ขายไป ${c} ขวด เหลือกี่ขวด`, `ร้านมีน้ำ ${a} ขวด ซื้อเพิ่ม ${b} ขวด และอีก ${c} ขวด มีกี่ขวด`]; }
+    else if (lv === 1) { const k = pick([2, 3, 4, 5]), tot = k * rnd(120, 450); t = [tot - b * 5, '+', b * 5, '÷', k]; br = 'L'; S = [`มีกล่อง ${fmt(tot - b * 5)} ใบ ได้มาอีก ${b * 5} ใบ แบ่งให้ ${k} ห้องเท่า ๆ กัน ได้ห้องละกี่ใบ`, `มีกล่อง ${fmt(tot - b * 5)} ใบ แบ่งให้ ${k} ห้อง แล้วได้มาอีก ${b * 5} ใบ`, `มีกล่อง ${fmt(tot - b * 5)} ใบ ให้ไป ${b * 5} ใบ ที่เหลือแบ่ง ${k} ห้อง`]; }
+    else { const pay = Math.ceil((a * b + 50) / 100) * 100 + 100; t = [pay, '−', a, '×', b]; br = 'R'; S = [`${nm}มีเงิน ${fmt(pay)} บาท ซื้อปากกา ${a} ด้าม ด้ามละ ${b} บาท เหลือเงินกี่บาท`, `${nm}มีเงิน ${fmt(pay)} บาท ได้เพิ่ม ${a} บาท แล้วซื้อของ ${b} บาท`, `${nm}มีเงิน ${fmt(pay)} บาท ซื้อปากกา ${a} ด้าม ด้ามละ ${b} บาท จ่ายไปทั้งหมดกี่บาท`]; }
+    const sent = bmzTxt(t, br).replace(/\d+/g, d => fmt(+d)), val = bmzVal(t, br), right = S[0], C = shuffle(S);
+    return { ready: false, init(st) { st.on = null; },
+      ask: st => !st.ready ? `โจทย์ใดเขียนเป็น ${sent} = □ ได้ — แตะการ์ด` : st.done ? `${sent} = ${fmt(val)}` : '□ เท่ากับเท่าใด',
+      hint: () => 'ดูว่าโจทย์ทำอะไรก่อน (ในวงเล็บ) แล้วทำอะไรต่อ',
+      draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 34, `${sent} = □`, { s: 20, ...QZ_BLU, w: 360 }); C.forEach((txt, j) => { const y = 66 + j * 86, ok = st.ready && txt === right, on = st.on === j, w = txt.split(' '); let mid = Math.ceil(w.length / 2); while (mid < w.length - 1 && /^[\d,]+$/.test(w[mid - 1])) mid++; s += `<g${st.ready ? '' : ` data-t="c${j}" class="ad1-tap"`}><rect x="20" y="${y}" width="560" height="76" rx="14" fill="${ok ? '#D9F2E7' : '#FFFDF6'}" stroke="${ok ? '#1E9C70' : on ? '#E04D5E' : '#C9C3E3'}" stroke-width="${ok || on ? 3 : 2}"/>${ad1T(300, y + 31, w.slice(0, mid).join(' '), { s: 15, th: 1 })}${ad1T(300, y + 57, w.slice(mid).join(' '), { s: 15, th: 1 })}</g>`; }); return s; },
+      tap(id, st) { if (st.ready) return; const j = +id.slice(1); st.on = j; if (C[j] !== right) return { bad: 'โจทย์นี้ลำดับหรือเครื่องหมายไม่ตรงกับประโยค' }; st.ready = true; },
+      key: () => 'c' + C.indexOf(right), solve(st) { st.ready = true; },
+      steps: [{ ans: fmt(val), opts: q4Opts(val, [bmzVal(t, br === 'L' ? 'R' : 'L'), val + 10, val + 100].filter(v => Number.isInteger(v) && v > 0 && v !== val)), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${sent} = ${fmt(val)}` }; },
+
+  /* 482 สร้างโจทย์ 2 ขั้นตอนจากภาพ */
+  c4oMakeP(_i, _b, _m, r) { const lv = r.lv || 0, a = rnd(3, 6), b = rnd(12, 30), c = rnd(5, a * b - 5); let T;
+    if (lv === 0) T = { t: [a, '×', b, '−', c], br: 'L', L: [`อูฐ ${a} ตัว ขนอินทผลัมตัวละ ${b} กล่อง`, `ระหว่างทางกล่องหล่นหาย ${c} กล่อง เหลือกี่กล่อง`], pic: 'camel' };
+    else if (lv === 1) T = { t: [a, '×', b, '+', c], br: 'L', L: [`อูฐ ${a} ตัว ขนอินทผลัมตัวละ ${b} กล่อง`, `และรถขนมาอีก ${c} กล่อง มีกี่กล่อง`], pic: 'camel' };
+    else { const k = pick([2, 3, 4]), q = rnd(10, 30); T = { t: [k * q - 6, '+', 6, '÷', k], br: 'L', L: [`มีอินทผลัม ${k * q - 6} กล่อง ได้มาอีก 6 กล่อง`, `แบ่งให้ ${k} หมู่บ้านเท่า ๆ กัน ได้หมู่บ้านละกี่กล่อง`], pic: 'house', k }; }
+    const val = bmzVal(T.t, T.br), B = bmzBuilder(T.t, T.br, ['+', '−', '×', '÷'], T.t[0] + T.t[2]);
+    return { ready: false, init(st) { st.fill = []; },
+      ask: st => !st.ready ? `${T.L.join(' ')} — ต่อประโยคสัญลักษณ์จากภาพ` : st.done ? `${bmzTxt(T.t, T.br)} = ${val}` : 'ตอบเท่าไร',
+      hint: st => !st.ready ? 'สิ่งที่เกิดก่อนอยู่ในวงเล็บ' : `ในวงเล็บได้ ${j3xIn(T.t, T.br)}`,
+      draw(st) { let s = q4Bg({ cactus: false }) + bmzStory(T.L, 6);
+        if (T.pic === 'camel') for (let j = 0; j < a; j++) s += j3wArt('camel', 110 + j * 80, 196, 64) + `<rect x="${92 + j * 80}" y="132" width="36" height="22" rx="4" fill="#C98A4B"/>`; else for (let j = 0; j < T.k; j++) s += p1Art('house', 160 + j * 120, 196, 66);
+        if (!st.ready) s += B.draw(st, 210); else s += qzTag(300, 262, bmzTxt(T.t, T.br) + (st.done ? ` = ${val}` : ' = ?'), { s: 22, ...QZ_BLU, w: 360 });
+        return s; },
+      tap(id, st) { if (st.ready) return; return B.tap(id, st); },
+      key: st => B.key(st), solve(st) { st.fill = T.t.slice(); st.ready = true; },
+      steps: [{ ans: val, opts: [...new Set([val, bmzVal(T.t, T.br === 'L' ? 'R' : 'L'), val + 1, val + 10])].filter(v => Number.isInteger(v) && v > 0).slice(0, 4).sort((x, y) => x - y) }], dots: () => [], doneMsg: () => `ถูกต้อง! ${bmzTxt(T.t, T.br)} = ${val}` }; },
+
+  /* 483 เกลี่ยกองทรายให้เท่ากัน */
+  c4oLevel(_i, _b, _m, r) { const lv = r.lv || 0, n = lv === 0 ? 3 : lv === 1 ? 4 : 5, avg = rnd(4, 8); let H; do { H = range(1, n).map(() => rnd(Math.max(1, avg - 4), avg + 4)); const d = n * avg - H.reduce((a, b) => a + b, 0); H[0] += d; } while (H.some(h => h < 1 || h > 12) || H.every(h => h === avg));
+    const tot = n * avg, NM = ['กอง ก', 'กอง ข', 'กอง ค', 'กอง ง', 'กอง จ'].slice(0, n), u = 22;
+    return { ready: false, init(st) { st.h = H.slice(); st.src = null; },
+      ask: st => !st.ready ? `กองทราย ${n} กองสูงไม่เท่ากัน — แตะกองที่สูงกว่าแล้วแตะกองที่ต่ำกว่า เพื่อย้ายทีละก้อนจนทุกกองเท่ากัน` : st.done ? `ค่าเฉลี่ย = ${tot} ÷ ${n} = ${avg}` : st.step === 0 ? 'เมื่อเท่ากันแล้ว แต่ละกองสูงกี่ก้อน (ค่าเฉลี่ย)' : 'หาค่าเฉลี่ยด้วยประโยคใด',
+      hint: st => !st.ready ? 'ย้ายจากกองที่สูงที่สุดไปกองที่ต่ำที่สุด' : st.step === 0 ? 'นับก้อนในกองหนึ่ง' : 'ค่าเฉลี่ย = ผลรวม ÷ จำนวนข้อมูล',
+      draw(st) { let s = q4Bg({ cactus: false }); const W = 520 / n;
+        st.h.forEach((h, j) => { const x = 40 + j * W + W / 2, sel = st.src === j; s += `<g${st.ready ? '' : ` data-t="h${j}" class="ad1-tap"`}><rect x="${x - W / 2 + 6}" y="20" width="${W - 12}" height="276" rx="12" fill="${sel ? '#FFF0B8' : 'transparent'}" stroke="${sel ? '#E5A92E' : 'none'}" stroke-width="3"/>`;
+          for (let k = 0; k < h; k++) s += `<rect x="${x - 26}" y="${270 - (k + 1) * u}" width="52" height="${u - 2}" rx="4" fill="${k < avg ? '#E8C07A' : '#F2A65A'}" stroke="#8A5A1E" stroke-width="1.5"/>`;
+          s += '</g>' + ad1T(x, 292, NM[j], { s: 12, c: '#6B3E12', th: 1 }) + ad1T(x, 270 - h * u - 8, h, { s: 16, c: '#1F5F94' }); });
+        if (st.ready) s += `<path d="M30 ${270 - avg * u} H570" stroke="#1E9C70" stroke-width="3" stroke-dasharray="10 6"/>`;
+        return s; },
+      tap(id, st) { if (st.ready) return; const j = +id.slice(1);
+        if (st.src == null) { if (st.h[j] <= Math.min(...st.h)) return { bad: 'เลือกกองที่สูงกว่าก่อน (ย้ายทรายออก)' }; st.src = j; sfx.pop && sfx.pop(3); return; }
+        if (j === st.src) { st.src = null; return; } if (st.h[j] >= st.h[st.src]) { st.src = null; return { bad: 'ย้ายไปกองที่ต่ำกว่าเท่านั้น' }; }
+        st.h[st.src]--; st.h[j]++; st.src = null; sfx.pop && sfx.pop(5); if (st.h.every(h => h === avg)) st.ready = true; },
+      key: st => { if (st.src == null) { const m = Math.max(...st.h); return 'h' + st.h.indexOf(m); } const m = Math.min(...st.h); return 'h' + st.h.indexOf(m); }, solve(st) { st.h = range(1, n).map(() => avg); st.ready = true; },
+      steps: [{ ans: avg, opts: [avg - 1, avg, avg + 1, avg + 2] }, { ans: `${H.join(' + ')} = ${tot} แล้ว ${tot} ÷ ${n} = ${avg}`, opts: shuffle([`${H.join(' + ')} = ${tot} แล้ว ${tot} ÷ ${n} = ${avg}`, `${H.join(' + ')} = ${tot} แล้ว ${tot} × ${n}`, `${Math.max(...H)} − ${Math.min(...H)} = ${Math.max(...H) - Math.min(...H)}`]), wide: true, cls: 'bl-long' }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! เกลี่ยแล้วกองละ ${avg} ก้อน = ${tot} ÷ ${n}` }; },
+
+  /* 484 โจทย์ค่าเฉลี่ย */
+  c4oAvg(_i, _b, _m, r) { const lv = r.lv || 0, nm = q4bNm(); let T;
+    if (lv === 0) { const n = rnd(4, 6), avg = rnd(35, 90), V = range(1, n).map(() => avg); for (let k = 0; k < n - 1; k++) { const d = rnd(1, 9); V[k] += d; V[k + 1] -= d; } T = { L: [`${nm}อ่านหนังสือ ${n} วัน วันละ ${V.join(', ')} หน้า`, 'เฉลี่ยวันละกี่หน้า'], sent: `(${V.join(' + ')}) ÷ ${n}`, w: [`(${V.join(' + ')}) × ${n}`, `${Math.max(...V)} − ${Math.min(...V)}`], ans: avg, V, u: 'หน้า' }; }
+    else if (lv === 1) { const n = rnd(5, 9), avg = rnd(120, 480); T = { L: [`ร้านขายน้ำได้เฉลี่ยวันละ ${avg} ขวด`, `${n} วันขายได้ทั้งหมดกี่ขวด`], sent: `${avg} × ${n}`, w: [`${avg} ÷ ${n}`, `${avg} + ${n}`], ans: avg * n, V: range(1, n).map(() => avg), u: 'ขวด' }; }
+    else { const avg = rnd(70, 90), a = avg + rnd(-8, 8), b = avg + rnd(-8, 8), c = avg * 3 - a - b; T = { L: [`${nm}สอบ 3 ครั้ง ได้คะแนนเฉลี่ย ${avg} คะแนน ครั้งแรก ${a} ครั้งที่สอง ${b}`, 'ครั้งที่สามได้กี่คะแนน'], sent: `(${avg} × 3) − (${a} + ${b})`, w: [`(${avg} × 3) + (${a} + ${b})`, `${avg} − ${a} − ${b}`], ans: c, V: [a, b, c], u: 'คะแนน', miss: 2 }; }
+    const mx = Math.max(...T.V) * 1.15;
+    return { ready: true,
+      ask: st => st.done ? `ตอบ ${fmt(T.ans)} ${T.u}` : st.step === 0 ? `${T.L.join(' ')} — เขียนประโยคสัญลักษณ์ได้อย่างไร` : 'ตอบเท่าไร',
+      hint: st => st.step === 0 ? (lv === 0 ? 'ค่าเฉลี่ย = ผลรวม ÷ จำนวนวัน' : lv === 1 ? 'ผลรวม = ค่าเฉลี่ย × จำนวนวัน' : 'ผลรวมทั้งหมด = ค่าเฉลี่ย × 3 แล้วลบคะแนนที่รู้') : 'คิดในวงเล็บก่อน',
+      draw(st) { let s = q4Bg({ cactus: false }) + bmzStory(T.L, 6); const n = T.V.length, W = Math.min(70, 440 / n);
+        T.V.forEach((v, j) => { const x = 300 - (n - 1) * W / 2 + j * W, h = v / mx * 150, hide = T.miss === j && !st.done; s += `<rect x="${x - W / 2 + 6}" y="${290 - h}" width="${W - 12}" height="${h}" rx="6" fill="${hide ? '#FFF0B8' : '#9CC9F2'}" stroke="${hide ? '#E5A92E' : '#2F6FA0'}" stroke-width="2" ${hide ? 'stroke-dasharray="6 4"' : ''}/>` + ad1T(x, 282 - h, hide ? '?' : lv === 1 && !st.done ? '' : fmt(v), { s: 13, c: '#1F3F64' }); });
+        if (lv !== 1 || st.done) { const ay = 290 - (lv === 1 ? T.V[0] : T.ans === T.V[0] ? T.ans : (T.V.reduce((a, b) => a + b, 0) / n)) / mx * 150; s += `<path d="M60 ${ay} H540" stroke="#E5487A" stroke-width="2.5" stroke-dasharray="8 5"/>` + ad1T(560, ay + 5, 'เฉลี่ย', { s: 12, c: '#C2185B', th: 1, a: 'end' }); }
+        return s; },
+      steps: [{ ans: T.sent, opts: shuffle([T.sent, ...T.w]), wide: true }, { ans: fmt(T.ans), opts: q4Opts(T.ans, [T.ans + 1, T.ans + 10, Math.max(1, T.ans - 5)].filter(v => v !== T.ans)) }], dots: () => [], doneMsg: () => `ถูกต้อง! ${T.sent} = ${fmt(T.ans)}` }; }
+});
+
+/* ด่าน 471–484 */
+[[471, 'c4oBr3', 'ลำดับการคิด (วงเล็บ)'], [472, 'c4oBr4', 'ลำดับการคิด (หลายวงเล็บ)'], [473, 'c4oAS', 'บวกลบจากซ้าย'], [474, 'c4oMD', 'คูณหารจากซ้าย'], [475, 'c4oMix3', 'คูณหารก่อน'], [476, 'c4oMix4', 'คูณหารก่อน (หลายตัว)'], [477, 'c4oPair', 'มีและไม่มีวงเล็บ'], [478, 'c4oPlan', 'วางแผน 2 ขั้น'], [479, 'c4oBar', 'แถบ 2 ขั้น'], [480, 'c4oShow', 'แสดงวิธีทำ'], [481, 'c4oMakeS', 'สร้างโจทย์จากประโยค'], [482, 'c4oMakeP', 'สร้างโจทย์จากภาพ'], [483, 'c4oLevel', 'เกลี่ยกองทราย'], [484, 'c4oAvg', 'โจทย์ค่าเฉลี่ย']].forEach(([id, kind, title]) => { const L = LESSONS_P4C4.find(x => x.id === id); if (L) L.extra = () => [Q.addPlay({ kinds: [kind], rounds: 3, title: 'เกมเชาวน์ ' + title })]; });
+
+/* =========================================================
+   v410 (ผู้ใช้ขอ: เกมเสริม ป.4 โจทย์เชาวน์ เน้นภาพ) แบบฝึกหัดเสริม ป.4 บทที่ 5 เวลา (ด่าน 491–498) · Q.addPlay · คำนำหน้า q4t · ชนิดเกม c4t*
+   491 c4tSand   นาฬิกาทราย: 1 ใบ = 1 นาที = 60 วินาที — แตะปุ่มที่ถูก (60 ไม่ใช่ 100 / 10) เททรายทีละใบ: วินาที → นาที วินาที / นาที วินาที → วินาที
+   492 c4tJump   คาราวานกระโดดบนเส้นเวลา +1 ชม. / +10 / +5 นาที จากเวลาเริ่มถึงเวลาถึง (ระดับ 3 ข้ามเที่ยงคืน) → ระยะเวลา → คิดเป็นนาที
+   493 c4tCal    ปฏิทิน: แตะแถวที่ครบ 7 วัน (1 สัปดาห์) / 12 เดือน (1 ปี) → กี่สัปดาห์กี่วัน / กี่ปีกี่เดือน
+   494 c4tRace   แข่งอูฐ: เวลาคนละหน่วย — แตะป้ายเปลี่ยนเป็นหน่วยเดียวกัน แล้วแตะอูฐจากเร็วไปช้า → เร็วกว่ากันเท่าไร
+   495 c4tTable  ตารางเรียน: แตะทุกช่องของวิชาที่ถาม → สัปดาห์ละกี่คาบ → รวมเวลาเรียน
+   496 c4tBus    ตารางเวลารถ: แตะป้ายขึ้นแล้วป้ายลง → ถึงกี่โมง → ใช้เวลาเท่าไร (ระดับ 3 รถไฟกลางคืนข้ามเที่ยงคืน)
+   497 c4tPlan   วางกิจกรรมบนเส้นเวลาตามลำดับในโจทย์ → เสร็จกี่โมง
+   498 c4tShow   แสดงวิธีทำโจทย์เวลา: เรียงการ์ด ถาม → บอก → ขั้นที่ 1 → ขั้นที่ 2 → ตอบ
+   ใช้ j3tJump j3tD j3tOpt (p3jt.js) และ t3dotM (p3t.js) · ไฟล์นี้อยู่หลัง p4qo.js
+   ========================================================= */
+const q4tGlass = (x, y, full) => `<rect x="${x - 19}" y="${y - 36}" width="38" height="7" rx="3" fill="#8A5A1E"/><rect x="${x - 19}" y="${y + 29}" width="38" height="7" rx="3" fill="#8A5A1E"/><path d="M${x - 14} ${y - 29} L${x + 14} ${y - 29} L${x + 2} ${y} L${x + 14} ${y + 29} L${x - 14} ${y + 29} L${x - 2} ${y} Z" fill="#EEF7FC" stroke="#5C7A93" stroke-width="2"/>` + (full ? `<path d="M${x - 12} ${y + 27} L${x + 12} ${y + 27} L${x + 3} ${y + 6} L${x - 3} ${y + 6} Z" fill="#E8B866"/>` : `<path d="M${x - 11} ${y - 27} L${x + 11} ${y - 27} L${x + 2} ${y - 6} L${x - 2} ${y - 6} Z" fill="#F7E2B8" opacity=".5"/>`);
+const q4tU = (v, F, big, small) => v >= F ? `${Math.floor(v / F)} ${big}${v % F ? ` ${v % F} ${small}` : ''}` : `${v} ${small}`;
+const q4tUniq = (ans, L) => [ans, ...L.filter(x => x !== ans)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4);
+const Q4T_SUB = ['คณิต', 'ไทย', 'อังกฤษ', 'วิทย์', 'สังคม', 'ศิลปะ', 'พละ', 'ดนตรี'], Q4T_DAY = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์'];
+const Q4T_STOP = ['บ่อน้ำ', 'ตลาด', 'เนินทราย', 'โอเอซิส', 'หอนาฬิกา', 'ปลายทาง'];
+
+Object.assign(AD1_GEN, Object.fromEntries(['c4tSand', 'c4tJump', 'c4tCal', 'c4tRace', 'c4tTable', 'c4tBus', 'c4tPlan', 'c4tShow'].map(k => [k, i => [i, 0, i % 3]])));
+
+Object.assign(AD1_GAMES, {
+  /* 491 นาฬิกาทราย */
+  c4tSand(_i, _b, _m, r) { const lv = r.lv || 0, A = lv < 2, m = lv === 0 ? rnd(2, 4) : rnd(5, 8), s = rnd(5, 55), S = m * 60 + s, B = shuffle([60, 100, 10]);
+    return { ready: false, init(st) { st.f = A ? 0 : m; st.c = A ? S : s; },
+      ask: st => !st.ready ? (A ? `ทราย ${fmt(S)} วินาที เทใส่นาฬิกาทราย (1 ใบ = 1 นาที) ได้กี่ใบ — แตะปุ่มที่ถูกเพื่อเททีละใบ` : `${m} นาที ${s} วินาที เป็นกี่วินาที — แตะปุ่มที่ถูกเพื่อเทนาฬิกาทรายออกมานับทีละใบ`) : st.done ? (A ? `${fmt(S)} วินาที = ${m} นาที ${s} วินาที` : `${m} นาที ${s} วินาที = ${fmt(S)} วินาที`) : A ? `${fmt(S)} วินาที เท่ากับเท่าใด` : `${m} นาที ${s} วินาที เป็นกี่วินาที`,
+      hint: st => !st.ready ? '1 นาที = 60 วินาที' : A ? `เทได้ ${m} ใบ เหลือ ${s} วินาที` : `${m} × 60 + ${s}`,
+      draw(st) { let s2 = q4Bg({ cactus: false }); const X = i => 300 - (m - 1) * 31 + i * 62;
+        for (let i = 0; i < m; i++) s2 += q4tGlass(X(i), 132, i < st.f) + (i < st.f ? ad1T(X(i), 190, '1 นาที', { s: 12, c: '#6B3E12', th: 1 }) : '');
+        s2 += `<ellipse cx="300" cy="238" rx="${40 + Math.min(st.c, 400) / 8}" ry="16" fill="#E8C07A" stroke="#B5863F" stroke-width="2"/>` + qzTag(300, 230, `${A ? 'ทรายเหลือ' : 'นับได้'} ${fmt(st.c)} วินาที`, { s: 17, ...QZ_BLU, w: 240 });
+        if (!st.ready) B.forEach((v, j) => { s2 += bvlBtn('b' + v, 40 + j * 180, 278, 160, 46, `1 ใบ = ${v} วินาที`, ['#2F7BC0', '#1E9C70', '#E5A92E'][j], 16); });
+        return s2; },
+      tap(id, st) { if (st.ready) return; const v = +id.slice(1); if (v !== 60) return { bad: `1 นาที = 60 วินาที (ไม่ใช่ ${v} วินาที)` };
+        if (A) { st.c -= 60; st.f++; if (st.c < 60) st.ready = true; } else { st.f--; st.c += 60; if (st.f === 0) st.ready = true; } sfx.pop && sfx.pop(st.f % 8 + 2); },
+      key: () => 'b60', solve(st) { st.f = A ? m : 0; st.c = A ? s : S; st.ready = true; },
+      steps: [A ? { ans: `${m} นาที ${s} วินาที`, opts: shuffle(q4tUniq(`${m} นาที ${s} วินาที`, [`${Math.floor(S / 100)} นาที ${S % 100} วินาที`, `${m + 1} นาที ${s} วินาที`, `${m} นาที ${s + (s < 50 ? 10 : -10)} วินาที`])), wide: true } : { ans: fmt(S), opts: q4Opts(S, [m * 100 + s, S + 60, S - 60]), wide: true }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${m} × 60 + ${s} = ${fmt(S)} วินาที` }; },
+
+  /* 492 คาราวานบนเส้นเวลา */
+  c4tJump(_i, _b, _m, r) { const lv = r.lv || 0, t0 = lv === 2 ? rnd(21, 22) * 60 + rnd(1, 11) * 5 : rnd(6, 13) * 60 + rnd(1, 11) * 5, d = lv === 0 ? rnd(14, 30) * 5 : lv === 1 ? rnd(30, 56) * 5 : rnd(20, 44) * 5, t1 = t0 + d;
+    const J = j3tJump(t0, t1, { ch: [60, 10, 5] }), act = lv === 2 ? pick(['รถไฟกลางคืนข้ามทะเลทราย', 'คาราวานเดินทางตอนกลางคืน']) : pick(['คาราวานเดินทางไปตลาด', 'อบขนมปังในเตาดิน', 'ซ่อมกระโจม']);
+    const naive = Math.abs((Math.floor(t1 / 60) - Math.floor(t0 / 60)) * 100 + (t1 % 60 - t0 % 60));
+    return { ready: false, init: J.init,
+      ask: st => !st.ready ? `${act} เริ่ม ${t3dotM(t0)} ถึง ${t3dotM(t1)} — แตะกระโดดบนเส้นเวลาให้ถึงพอดี` : st.done ? `ใช้เวลา ${j3tD(d)} = ${fmt(d)} นาที` : st.step === 0 ? 'ใช้เวลาเท่าใด' : `${j3tD(d)} คิดเป็นกี่นาที`,
+      hint: st => !st.ready ? (t0 % 60 ? `กระโดดให้ถึงชั่วโมงเต็มก่อน (${t3dotM(t0 - t0 % 60 + 60)})` : 'กระโดดทีละชั่วโมงก่อน') + (lv === 2 ? ' · เลยเที่ยงคืน 24.00 น. คือ 00.00 น. ของวันใหม่' : '') : st.step === 0 ? `รวมช่วงที่กระโดด: ${st.J.map(([p, q]) => j3tD(q - p)).join(' + ')}` : `${Math.floor(d / 60)} × 60 + ${d % 60}`,
+      draw: st => q4Bg({ cactus: false }) + qzTag(300, 50, `${act}  ${t3dotM(t0)} → ${t3dotM(t1)}`, { s: 16, ...QZ_BLU, w: 470, th: 1 }) + J.draw(st),
+      tap: J.tap, key: J.key, solve: J.solve,
+      steps: [j3tOpt(d, [d + 40, d - 40, naive].filter(v => v > 0 && v !== d), j3tD), { ans: fmt(d), opts: q4Opts(d, [Math.floor(d / 60) * 100 + d % 60, d + 60, d - 10].filter(v => v > 0 && v !== d)), wide: true }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${t3dotM(t0)} ถึง ${t3dotM(t1)} ใช้เวลา ${j3tD(d)} = ${fmt(d)} นาที` }; },
+
+  /* 493 ปฏิทิน: จัดกลุ่มแถว */
+  c4tCal(_i, _b, _m, r) { const lv = r.lv || 0, G = lv === 2 ? 12 : 7, q = lv === 0 ? rnd(2, 3) : lv === 1 ? rnd(4, 6) : rnd(2, 4), rem = rnd(1, G - 1), N = q * G + rem, U = G === 7 ? 'สัปดาห์' : 'ปี', u = G === 7 ? 'วัน' : 'เดือน', rows = q + 1;
+    const MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], cw = G === 7 ? 56 : 38, ch = Math.min(38, 236 / rows), x0 = 300 - G * cw / 2 - 40, y0 = 76;
+    const story = G === 7 ? `กระบองเพชรออกดอกภายใน ${N} วัน` : `คาราวานเดินทางรวม ${N} เดือน`, ans = `${q} ${U} ${rem} ${u}`;
+    return { ready: false, init(st) { st.c = []; },
+      ask: st => !st.ready ? `${story} — แตะแถวที่ครบ ${G} ${u} (= 1 ${U}) ให้ครบทุกแถว` : st.done ? `${N} ${u} = ${ans}` : `${N} ${u} เป็นกี่${U}กี่${u}`,
+      hint: st => !st.ready ? `1 ${U} = ${G} ${u} · แถวสุดท้ายยังไม่ครบ` : `ครบ ${q} แถว เหลือ ${rem} ${u}`,
+      draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 34, story, { s: 17, ...QZ_BLU, w: 420, th: 1 });
+        for (let i = 0; i < rows; i++) { const y = y0 + i * (ch + 4), full = i < q, on = st.c.includes(i), n = full ? G : rem;
+          s += `<g${st.ready ? '' : ` data-t="r${i}" class="ad1-tap"`}><rect x="${x0 - 6}" y="${y - 2}" width="${G * cw + 12}" height="${ch + 4}" rx="10" fill="${on ? '#D9F2E7' : '#FFFFFF00'}" stroke="${on ? '#1E9C70' : 'none'}" stroke-width="3"/>`;
+          for (let k = 0; k < n; k++) { const v = i * G + k; s += `<rect x="${x0 + k * cw + 2}" y="${y}" width="${cw - 4}" height="${ch}" rx="6" fill="${G === 7 && k >= 5 ? '#FFE0E6' : '#FFFDF6'}" stroke="#C9B07A" stroke-width="1.5"/>` + ad1T(x0 + k * cw + cw / 2, y + ch / 2 + 5, G === 7 ? v + 1 : MON[k], { s: G === 7 ? 14 : 11, c: '#4A3A20', th: 1 }); }
+          s += '</g>' + (on ? qzTag(x0 + G * cw + 50, y + ch / 2, `1 ${U}`, { s: 14, ...QZ_GRN, w: 70 }) : !full && st.ready ? qzTag(x0 + G * cw + 50, y + ch / 2, `${rem} ${u}`, { s: 14, ...QZ_RED, w: 70 }) : ''); }
+        return s; },
+      tap(id, st) { if (st.ready) return; const i = +id.slice(1); if (i >= q) return { bad: `แถวนี้มีแค่ ${rem} ${u} ยังไม่ครบ 1 ${U} (${G} ${u})` }; if (st.c.includes(i)) return; st.c.push(i); sfx.pop && sfx.pop(st.c.length + 2); if (st.c.length === q) st.ready = true; },
+      key: st => 'r' + range(0, q - 1).find(i => !st.c.includes(i)), solve(st) { st.c = range(0, q - 1); st.ready = true; },
+      steps: [{ ans, opts: shuffle(q4tUniq(ans, [`${Math.floor(N / 10)} ${U} ${N % 10} ${u}`, `${q + 1} ${U} ${rem} ${u}`, `${q} ${U} ${rem === G - 1 ? rem - 1 : rem + 1} ${u}`, `${q - 1} ${U} ${rem} ${u}`])), wide: true }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${q} × ${G} + ${rem} = ${N} ${u}` }; },
+
+  /* 494 แข่งอูฐ */
+  c4tRace(_i, _b, _m, r) { const lv = r.lv || 0, [F, big, small, lo, hi] = [[60, 'นาที', 'วินาที', 100, 220], [60, 'ชั่วโมง', 'นาที', 70, 170], [24, 'วัน', 'ชั่วโมง', 30, 70]][lv];
+    let V; do { const a = rnd(lo, hi); V = [a, a + rnd(3, 18), a - rnd(3, 18)]; } while (new Set(V).size < 3 || V.some(v => v <= F || v % F === 0));
+    V = shuffle(V); const sm = rnd(0, 2), txt = V.map((v, i) => i === sm ? `${v} ${small}` : q4tU(v, F, big, small)), order = [0, 1, 2].sort((a, b) => V[a] - V[b]), NM = ['อูฐแดง', 'อูฐฟ้า', 'อูฐเขียว'], COL = ['#E5487A', '#2F7BC0', '#1E9C70'];
+    return { ready: false, init(st) { st.cv = []; st.rk = []; },
+      ask: st => !st.ready ? (st.cv.length < 3 ? `อูฐแข่งวิ่ง ใครใช้เวลาน้อยที่สุด — แตะป้ายเวลาเปลี่ยนเป็น${small}ให้ครบ` : 'แตะอูฐจากเร็วที่สุด (ใช้เวลาน้อย) ไปช้าที่สุด') : st.done ? `${NM[order[0]]}เร็วกว่า${NM[order[2]]} ${V[order[2]] - V[order[0]]} ${small}` : `${NM[order[0]]}เร็วกว่า${NM[order[2]]}กี่${small}`,
+      hint: st => !st.ready ? (st.cv.length < 3 ? `1 ${big} = ${F} ${small}` : 'ใช้เวลาน้อยกว่า = ถึงก่อน = เร็วกว่า') : `${V[order[2]]} − ${V[order[0]]}`,
+      draw(st) { let s = q4Bg({ cactus: false }) + `<path d="M584 20 V320" stroke="#2B2550" stroke-width="4" stroke-dasharray="10 8"/>`;
+        [0, 1, 2].forEach(i => { const y = 70 + i * 96, rk = st.rk.indexOf(i);
+          s += `<path d="M20 ${y + 40} H580" stroke="#E0C690" stroke-width="2"/><g${st.ready ? '' : ` data-t="c${i}" class="ad1-tap"`}><rect x="30" y="${y - 32}" width="130" height="80" fill="#FFFFFF00"/>${j3wArt('camel', 95, y + 34, 70)}<circle cx="44" cy="${y - 18}" r="11" fill="${COL[i]}"/></g>` + ad1T(100, y + 54, NM[i], { s: 13, c: COL[i], th: 1 });
+          s += `<g${st.ready || st.cv.includes(i) ? '' : ` data-t="v${i}" class="ad1-tap"`}>${qzTag(300, y + 4, txt[i], { s: 17, ...(st.cv.includes(i) ? QZ_GRN : QZ_BLU), w: 220, th: 1 })}</g>`;
+          if (st.cv.includes(i)) s += ad1T(420, y + 10, `= ${V[i]} ${small}`, { s: 17, c: '#1E9C70', th: 1, a: 'start' });
+          if (rk >= 0) s += `<circle cx="540" cy="${y + 4}" r="22" fill="${['#FFC94A', '#C9D3E0', '#E0A26A'][rk]}" stroke="#8A5A1E" stroke-width="2"/>` + ad1T(540, y + 12, rk + 1, { s: 22 }); });
+        return s; },
+      tap(id, st) { if (st.ready) return; const i = +id.slice(1);
+        if (id[0] === 'v') { if (!st.cv.includes(i)) { st.cv.push(i); sfx.pop && sfx.pop(st.cv.length + 2); } return; }
+        if (st.cv.length < 3) return { bad: `เปลี่ยนเวลาทุกตัวเป็น${small}ก่อน แล้วจึงเทียบ` }; if (st.rk.includes(i)) return;
+        if (i !== order[st.rk.length]) return { bad: `ยังไม่ใช่ตัวที่ใช้เวลาน้อยที่สุดที่เหลือ — ใช้เวลาน้อย = เร็ว` }; st.rk.push(i); sfx.pop && sfx.pop(st.rk.length + 4); if (st.rk.length === 3) st.ready = true; },
+      key: st => st.cv.length < 3 ? 'v' + [0, 1, 2].find(i => !st.cv.includes(i)) : 'c' + order[st.rk.length], solve(st) { st.cv = [0, 1, 2]; st.rk = order.slice(); st.ready = true; },
+      steps: [{ ans: fmt(V[order[2]] - V[order[0]]), opts: q4Opts(V[order[2]] - V[order[0]], [V[order[1]] - V[order[0]], V[order[2]] - V[order[1]], V[order[2]] - V[order[0]] + F].filter(v => v > 0 && v !== V[order[2]] - V[order[0]])) }],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${txt[order[0]]} น้อยที่สุด จึงเร็วที่สุด` }; },
+
+  /* 495 ตารางเรียน */
+  c4tTable(_i, _b, _m, r) { const lv = r.lv || 0, X = pick(Q4T_SUB), k = rnd(3, 5), L = lv === 2 ? 60 : 50, P = lv === 2 ? [480, 540, 600, 660, 780] : [510, 560, 610, 660, 780], rest = Q4T_SUB.filter(s => s !== X);
+    const D = shuffle(range(0, 4)).slice(0, k), G = range(0, 4).map(d => range(0, 4).map(() => pick(rest))); D.forEach(d => { G[d][rnd(0, 4)] = X; });
+    const tgt = []; G.forEach((row, d) => row.forEach((v, p) => { if (v === X) tgt.push(d + '_' + p); })); const n = tgt.length, tot = n * L;
+    return { ready: false, init(st) { st.f = []; },
+      ask: st => !st.ready ? `ตารางเรียน (คาบละ ${L} นาที) — แตะทุกช่องที่เรียนวิชา${X}` : st.done ? `วิชา${X} ${n} คาบ รวม ${j3tD(tot)}` : st.step === 0 ? `เรียนวิชา${X}สัปดาห์ละกี่คาบ` : `เรียนวิชา${X}รวมสัปดาห์ละกี่ชั่วโมงกี่นาที`,
+      hint: st => !st.ready ? `มองหาคำว่า “${X}” ทีละแถว (ทีละวัน)` : st.step === 0 ? 'นับช่องสีเขียว' : `${n} × ${L} = ${tot} นาที แล้วเปลี่ยนเป็นชั่วโมง`,
+      draw(st) { let s = `<rect width="600" height="340" fill="#FFF8EA"/>`; const x0 = 96, cw = 98, y0 = 58, rh = 54;
+        s += `<rect x="8" y="8" width="584" height="44" rx="8" fill="#F2C66A"/>` + ad1T(52, 36, 'วัน', { s: 14, c: '#4A2E10', th: 1 });
+        P.forEach((t, p) => { s += ad1T(x0 + p * cw + cw / 2, 26, `คาบ ${p + 1}`, { s: 13, c: '#4A2E10', th: 1 }) + ad1T(x0 + p * cw + cw / 2, 45, t3dotM(t).replace(' น.', ''), { s: 12, c: '#6B3E12' }); });
+        G.forEach((row, d) => { const y = y0 + d * rh; s += ad1T(52, y + rh / 2 + 5, Q4T_DAY[d], { s: 13, c: '#4A2E10', th: 1 });
+          row.forEach((v, p) => { const id = d + '_' + p, on = st.f.includes(id) || (st.ready && v === X); s += `<g${st.ready ? '' : ` data-t="g${id}" class="ad1-tap"`}><rect x="${x0 + p * cw + 2}" y="${y + 3}" width="${cw - 4}" height="${rh - 6}" rx="8" fill="${on ? '#D9F2E7' : '#FFFDF6'}" stroke="${on ? '#1E9C70' : '#D8C9A0'}" stroke-width="${on ? 3 : 1.5}"/>${ad1T(x0 + p * cw + cw / 2, y + rh / 2 + 6, v, { s: 16, c: on ? '#146B4C' : '#2B2550', th: 1 })}</g>`; }); });
+        return s; },
+      tap(id, st) { if (st.ready) return; const c = id.slice(1), [d, p] = c.split('_').map(Number); if (G[d][p] !== X) return { bad: `ช่องนี้เป็นวิชา${G[d][p]} — หาวิชา${X}` }; if (st.f.includes(c)) return; st.f.push(c); sfx.pop && sfx.pop(st.f.length + 2); if (st.f.length === n) st.ready = true; },
+      key: st => 'g' + tgt.find(c => !st.f.includes(c)), solve(st) { st.f = tgt.slice(); st.ready = true; },
+      steps: [{ ans: n, opts: [n - 1, n, n + 1, n + 2] }, ...(lv ? [j3tOpt(tot, [tot + L, tot - L, n * 100].filter(v => v > 0 && v !== tot), j3tD)] : [])],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${n} คาบ × ${L} นาที = ${j3tD(tot)}` }; },
+
+  /* 496 ตารางเวลารถ */
+  c4tBus(_i, _b, _m, r) { const lv = r.lv || 0; let T, a, b; do { const t0 = lv === 2 ? rnd(21, 22) * 60 + rnd(0, 11) * 5 : rnd(6, 14) * 60 + rnd(0, 11) * 5; T = [t0]; for (let i = 1; i < 5; i++) T.push(T[i - 1] + (lv === 2 ? rnd(7, 13) * 5 : rnd(3, 10) * 5));
+      a = rnd(0, 3); b = rnd(a + 1, 4); } while (b - a < (lv ? 2 : 1) || (lv === 2 && (T[b] < 1440 || T[a] >= 1440)));
+    const S = Q4T_STOP.slice(0, 5), veh = lv === 2 ? 'รถไฟกลางคืน' : 'รถบัสทะเลทราย', d = T[b] - T[a];
+    return { ready: false, init(st) { st.k = 0; st.at = 0; },
+      ask: st => !st.ready ? `${veh} — ขึ้นที่ป้าย${S[a]} ลงที่ป้าย${S[b]}: แตะป้ายขึ้นแล้วแตะป้ายลง` : st.done ? `ถึง${S[b]} ${t3dotM(T[b])} ใช้เวลา ${j3tD(d)}` : st.step === 0 ? `ถึงป้าย${S[b]}เวลาใด` : `จาก${S[a]}ถึง${S[b]}ใช้เวลาเท่าใด`,
+      hint: st => !st.ready ? 'อ่านชื่อป้ายในโจทย์ แล้วหาบนเส้นทาง' : st.step === 0 ? 'ดูช่องเวลาใต้ป้ายนั้นในตาราง' : `${t3dotM(T[a])} → ${t3dotM(T[b])}${lv === 2 ? ' (ข้ามเที่ยงคืน)' : ''}`,
+      draw(st) { let s = q4Bg({ cactus: false, sun: lv === 2 ? 700 : 540 }) + (lv === 2 ? `<rect width="600" height="160" fill="#2B2E5C" opacity=".85"/><circle cx="540" cy="40" r="16" fill="#FFF3C4"/>` : ''); const X = i => 70 + i * 115;
+        s += `<path d="M${X(0)} 92 H${X(4)}" stroke="#8A6A3F" stroke-width="8" stroke-linecap="round"/>`; if (st.k >= 1) s += `<path d="M${X(a)} 92 H${X(st.k >= 2 ? b : a)}" stroke="#E5A92E" stroke-width="8" stroke-linecap="round"/>`;
+        S.forEach((n, i) => { const on = (st.k >= 1 && i === a) || (st.k >= 2 && i === b); s += `<g${st.ready ? '' : ` data-t="s${i}" class="ad1-tap"`}><rect x="${X(i) - 52}" y="60" width="104" height="80" fill="#FFFFFF00"/><circle cx="${X(i)}" cy="92" r="16" fill="${on ? '#E5A92E' : '#fff'}" stroke="#5C3D25" stroke-width="3"/>${ad1T(X(i), 130, n, { s: 15, c: lv === 2 ? '#FFF3C4' : '#3E2A16', th: 1 })}</g>`; });
+        if (st.k >= 1) s += `<g transform="translate(${X(st.k >= 2 ? b : a) - 22} 52)"><rect width="44" height="24" rx="6" fill="${lv === 2 ? '#7C5CE0' : '#E5487A'}"/><rect x="5" y="5" width="10" height="8" fill="#DCEBFF"/><rect x="18" y="5" width="10" height="8" fill="#DCEBFF"/><circle cx="10" cy="25" r="4" fill="#2B2550"/><circle cx="34" cy="25" r="4" fill="#2B2550"/></g>`;
+        s += `<rect x="12" y="170" width="576" height="130" rx="12" fill="#fff" stroke="#C9B07A" stroke-width="2"/>` + ad1T(300, 194, `ตารางเวลา${veh}`, { s: 15, c: '#6B3E12', th: 1 });
+        S.forEach((n, i) => { const x = 70 + i * 115, hi = st.ready && (i === a || i === b); s += `<rect x="${x - 54}" y="206" width="108" height="40" rx="6" fill="#F2C66A"/>` + ad1T(x, 232, n, { s: 14, c: '#4A2E10', th: 1 }) + `<rect x="${x - 54}" y="250" width="108" height="40" rx="6" fill="${hi ? '#FFE08A' : '#FFFDF6'}" stroke="${hi ? '#E5A92E' : '#D8C9A0'}" stroke-width="${hi ? 3 : 1.5}"/>` + ad1T(x, 276, t3dotM(T[i]), { s: 15 }); });
+        return s; },
+      tap(id, st) { if (st.ready) return; const i = +id.slice(1), want = st.k === 0 ? a : b; if (i !== want) return { bad: st.k === 0 ? `ขึ้นรถที่ป้าย${S[a]}` : `ลงรถที่ป้าย${S[b]}` }; st.k++; sfx.pop && sfx.pop(st.k + 3); if (st.k === 2) st.ready = true; },
+      key: st => 's' + (st.k === 0 ? a : b), solve(st) { st.k = 2; st.ready = true; },
+      steps: [{ ans: t3dotM(T[b]), opts: shuffle(q4tUniq(t3dotM(T[b]), [T[b - 1], T[Math.min(4, b + 1)], T[b] + 10, T[b] - 10].map(m => t3dotM(m)))), wide: true }, j3tOpt(d, [d + 10, d - 10, T[b] - T[0]].filter(v => v > 0 && v !== d), j3tD)],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${t3dotM(T[a])} ถึง ${t3dotM(T[b])} ใช้เวลา ${j3tD(d)}` }; },
+
+  /* 497 วางกิจกรรมบนเส้นเวลา */
+  c4tPlan(_i, _b, _m, r) { const lv = r.lv || 0, nm = q4bNm(), n = lv === 0 ? 2 : 3, ACT = shuffle(['ทำการบ้าน', 'ป้อนอาหารอูฐ', 'รดน้ำต้นไม้', 'อาบน้ำ', 'อ่านหนังสือ', 'เก็บกระโจม']).slice(0, n), DUR = ACT.map(() => rnd(lv === 2 ? 5 : 3, lv === 2 ? 11 : 9) * 5);
+    const t0 = lv === 2 ? rnd(10, 11) * 60 + rnd(4, 11) * 5 : rnd(8, 16) * 60 + rnd(0, 11) * 5, sum = DUR.reduce((x, y) => x + y, 0), t1 = t0 + sum, P = shuffle(range(0, n - 1)), COL = ['#9CC9F2', '#F49AC1', '#A8E0B0'];
+    return { ready: false, init(st) { st.k = 0; },
+      ask: st => !st.ready ? `${nm}เริ่ม ${t3dotM(t0)} ${ACT.map((a, i) => `${i ? 'ต่อด้วย' : ''}${a} ${DUR[i]} นาที`).join(' ')} — แตะกิจกรรมตามลำดับวางบนเส้นเวลา` : st.done ? `เสร็จเวลา ${t3dotM(t1)}` : 'ทำทุกอย่างเสร็จเวลาใด',
+      hint: st => !st.ready ? `เริ่มจาก${ACT[st.k]}` : `รวม ${DUR.join(' + ')} = ${sum} นาที แล้วนับต่อจาก ${t3dotM(t0)}`,
+      draw(st) { let s = q4Bg({ cactus: false }) + bmzStory([`${nm}เริ่มเวลา ${t3dotM(t0)} ทำกิจกรรมตามลำดับนี้`, ACT.map((a, i) => `${a} ${DUR[i]} นาที`).join(' → ')], 4); const L = 50, W = 500, X = t => L + (t - t0) / sum * W;
+        s += `<path d="M${L} 140 H${L + W}" stroke="#5C3D25" stroke-width="5" stroke-linecap="round"/>` + qzTag(L, 182, t3dotM(t0), { s: 14, ...QZ_BLU, w: 96 }) + qzTag(L + W, 182, st.done ? t3dotM(t1) : '?', { s: 14, ...(st.done ? QZ_GRN : QZ_RED), w: 96 });
+        let t = t0; for (let i = 0; i < st.k; i++) { s += `<rect x="${X(t) + 1}" y="96" width="${DUR[i] / sum * W - 2}" height="40" rx="6" fill="${COL[i]}" stroke="#2B2550" stroke-width="1.5"/>` + ad1T(X(t) + DUR[i] / sum * W / 2, 122, DUR[i] / sum * W > 70 ? `${DUR[i]} นาที` : DUR[i], { s: 13, th: 1 }); t += DUR[i]; s += `<path d="M${X(t)} 132 V150" stroke="#5C3D25" stroke-width="2"/>`; }
+        P.forEach((i, j) => { if (i < st.k) return; const x = 300 - n * 90 + j * 180 + 5; s += `<g${st.ready ? '' : ` data-t="a${i}" class="ad1-tap"`}><rect x="${x}" y="222" width="170" height="64" rx="12" fill="${COL[i]}" stroke="#2B2550" stroke-width="2"/>${ad1T(x + 85, 248, ACT[i], { s: 15, th: 1 })}${ad1T(x + 85, 274, `${DUR[i]} นาที`, { s: 14, c: '#3E2A16' })}</g>`; });
+        return s; },
+      tap(id, st) { if (st.ready) return; const i = +id.slice(1); if (i !== st.k) return { bad: `ทำตามลำดับในโจทย์ — ตอนนี้ต้อง${ACT[st.k]}` }; st.k++; sfx.pop && sfx.pop(st.k + 3); if (st.k === n) st.ready = true; },
+      key: st => 'a' + st.k, solve(st) { st.k = n; st.ready = true; },
+      steps: [j3tOpt(t1, [t1 + 10, t1 - 10, t0 + Math.floor(sum / 100) * 60 + sum % 100 === t1 ? t1 + 60 : t0 + Math.floor(sum / 100) * 60 + sum % 100].filter(v => v !== t1), m => t3dotM(m))],
+      dots: () => [], doneMsg: () => `ถูกต้อง! ${t3dotM(t0)} + ${j3tD(sum)} = ${t3dotM(t1)}` }; },
+
+  /* 498 แสดงวิธีทำโจทย์เวลา */
+  c4tShow(_i, _b, _m, r) { const lv = r.lv || 0, nm = q4bNm(); let C, ans, opts;
+    if (lv === 0) { const t0 = rnd(7, 15) * 60 + rnd(0, 11) * 5, d1 = rnd(4, 9) * 5, d2 = rnd(4, 9) * 5, t1 = t0 + d1 + d2; ans = t3dotM(t1); opts = j3tOpt(t1, [t1 + 10, t1 - 10], m => t3dotM(m)).opts;
+      C = [['ถาม', 'ทำทั้งสองอย่างเสร็จเวลาใด'], ['บอก', `เริ่ม ${t3dotM(t0)} ทาสีกระโจม ${d1} นาที แล้วล้างแปรง ${d2} นาที`], ['ขั้นที่ 1', `เวลารวม ${d1} + ${d2} = ${d1 + d2} นาที`], ['ขั้นที่ 2', `${t3dotM(t0)} ผ่านไป ${j3tD(d1 + d2)} = ${ans}`], ['ตอบ', `เสร็จเวลา ${ans}`]]; }
+    else if (lv === 1) { const t0 = rnd(6, 9) * 60 + rnd(7, 11) * 5, t1 = (Math.floor(t0 / 60) + rnd(2, 3)) * 60 + rnd(1, 8) * 5, a = 60 - t0 % 60, h = Math.floor(t1 / 60) - Math.floor(t0 / 60) - 1, d = t1 - t0; ans = j3tD(d); opts = j3tOpt(d, [d + 40, d - 40, d + 10], j3tD).opts;
+      C = [['ถาม', 'ใช้เวลาเดินทางนานเท่าใด'], ['บอก', `${nm}ออกเดินทาง ${t3dotM(t0)} ถึงโอเอซิส ${t3dotM(t1)}`], ['ขั้นที่ 1', `${t3dotM(t0)} → ${t3dotM(t0 + a)} = ${a} นาที`], ['ขั้นที่ 2', `${t3dotM(t0 + a)} → ${t3dotM(t1)} = ${j3tD(t1 - t0 - a)}`], ['ตอบ', `${a} นาที + ${j3tD(t1 - t0 - a)} = ${ans}`]]; void h; }
+    else { const x = rnd(70, 110), y = x + rnd(15, 40), w = rnd(0, 1); ans = j3tD(y - x); opts = j3tOpt(y - x, [y - x + 10, y - x + 60, y + x], j3tD).opts;
+      C = [['ถาม', 'ใครใช้เวลามากกว่า และมากกว่ากี่นาที'], ['บอก', `${nm}วาดรูป ${j3tD(x)} พี่วาด ${y} นาที`], ['ขั้นที่ 1', `${j3tD(x)} = ${x} นาที`], ['ขั้นที่ 2', `${y} − ${x} = ${y - x} นาที`], ['ตอบ', `พี่ใช้เวลามากกว่า ${ans}`]]; void w; }
+    const P = shuffle([0, 1, 2, 3, 4]);
+    return { ready: false, init(st) { st.k = 0; },
+      ask: st => !st.ready ? `แตะการ์ดเรียงขั้นแสดงวิธีทำ (${st.k} / 5)` : st.done ? C[4][1] : 'คำตอบคือเท่าใด',
+      hint: () => 'ถาม → บอก → ขั้นที่ 1 → ขั้นที่ 2 → ตอบ',
+      draw(st) { let s = q4Bg({ cactus: false }); P.forEach((ci, j) => { const y = 12 + j * 62, done = ci < st.k; s += `<g${st.ready || done ? '' : ` data-t="s${ci}" class="ad1-tap"`}><rect x="20" y="${y}" width="560" height="54" rx="12" fill="${done ? '#D9F2E7' : '#FFFDF6'}" stroke="${done ? '#1E9C70' : '#C9B07A'}" stroke-width="2.5"/><rect x="28" y="${y + 10}" width="92" height="34" rx="8" fill="${done ? '#1E9C70' : '#F2C66A'}"/>${ad1T(74, y + 33, done ? `${ci + 1}. ${C[ci][0]}` : C[ci][0], { s: 13, c: done ? '#fff' : '#6B3E12', th: 1 })}${ad1T(348, y + 34, st.done || done || ci < 3 ? C[ci][1] : ci === 3 ? C[ci][1].replace(/= [^=]+$/, '= …') : 'ตอบ …', { s: 15, th: 1 })}</g>`; }); return s; },
+      tap(id, st) { if (st.ready) return; const ci = +id.slice(1); if (ci !== st.k) return { bad: `ขั้นที่ ${st.k + 1} คือ “${C[st.k][0]}”` }; st.k++; sfx.pop && sfx.pop(st.k + 2); if (st.k === 5) st.ready = true; },
+      key: st => 's' + st.k, solve(st) { st.k = 5; st.ready = true; },
+      steps: [{ ans, opts, wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${C[4][1]}` }; }
+});
+
+/* ด่าน 491–498 */
+[[491, 'c4tSand', 'นาฬิกาทราย'], [492, 'c4tJump', 'คาราวานเส้นเวลา'], [493, 'c4tCal', 'ปฏิทินจัดกลุ่ม'], [494, 'c4tRace', 'แข่งอูฐ'], [495, 'c4tTable', 'ตารางเรียน'], [496, 'c4tBus', 'ตารางเวลารถ'], [497, 'c4tPlan', 'วางกิจกรรม'], [498, 'c4tShow', 'แสดงวิธีทำ']].forEach(([id, kind, title]) => { const L = LESSONS_P4C5.find(x => x.id === id); if (L) L.extra = () => [Q.addPlay({ kinds: [kind], rounds: 3, title: 'เกมเชาวน์ ' + title })]; });
 
 /* =========================================================
    ป.2 บทที่ 1 จำนวนนับไม่เกิน 1,000 และ 0 (ชายหาด ด่าน 41–52) — หน้าสอนและเกมเรียงใหม่ (v309 · ผู้ใช้ขอ) · prefix n2d
