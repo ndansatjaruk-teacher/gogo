@@ -18,18 +18,18 @@ function j3dSteps(N, d) { const D = String(N).split('').map(Number), S = []; let
 /* กระดานหารยาวแบบไทย: d ) N · ผลหารอยู่บนเส้น · ทุกขั้นมีผลคูณ เส้น และผลลบ (ดึงหลักถัดไปลงมา)
    o.upto = แสดงกี่ขั้น · o.hide = { key: true } ช่องที่บังด้วยใบไม้ · o.cur = key ช่องที่กำลังเติม · o.part = 'p' แสดงแค่ผลคูณของขั้นสุดท้าย · ตำแหน่ง x0 y0 cw rh */
 function j3dLD(N, d, o = {}) { const D = String(N).split('').map(Number), L = D.length, S = j3dSteps(N, d), cw = o.cw || 36, rh = o.rh || 32, x0 = o.x0 || 210, y0 = o.y0 || 66, X = c => x0 + c * cw, n = o.upto == null ? S.length : o.upto;
-  const cells = []; let s = `<path d="M${X(0) - 22} ${y0 - 30} q12 22 0 44 M${X(0) - 16} ${y0 - 30} H${X(L - 1) + 20}" fill="none" stroke="#2B2550" stroke-width="3"/>` + ad1T(X(0) - 36, y0 + 1, d, { s: 28, c: '#2F7BC0' });
+  const cells = []; let s = `<path d="M${X(0) - 22} ${y0 - 30} q12 22 0 44 M${X(0) - 16} ${y0 - 30} H${X(L - 1) + 20}" fill="none" stroke="#2B2550" stroke-width="3"/>` + ad1T(X(0) - 25, y0 + 1, d, { s: 28, c: '#2F7BC0', a: 'end' }); /* v408: ตัวหารหลายหลักชิดขวาก่อนวงเล็บ */
   D.forEach((x, i) => { cells.push({ k: 'n' + i, x: X(i), y: y0, v: x }); });
   S.forEach((t, k) => { if (k >= n) return; cells.push({ k: 'q' + t.col, x: X(t.col), y: y0 - 40, v: t.q, c: '#C2185B' });
     const py = y0 + rh * (2 * k + 1), ry = py + rh, ps = String(t.prod), cs = String(t.cur);
     if (o.part === 'q' && k === n - 1) return;
     ps.split('').forEach((x, j) => cells.push({ k: `p${k}_${j}`, x: X(t.col - ps.length + 1 + j), y: py, v: +x, c: '#6B3E12' }));
-    s += `<path d="M${X(t.col - cs.length + 1) - 18} ${py + 9} H${X(t.col) + 18}" stroke="#2B2550" stroke-width="2.5"/>` + ad1T(X(t.col - cs.length + 1) - 26, py - 4, '−', { s: 20, c: '#7E6ED6' });
+    s += `<path d="M${X(t.col - cs.length + 1) - 18} ${py + 9} H${X(t.col) + 18}" stroke="#2B2550" stroke-width="2.5"/>` + ad1T(X(t.col - cs.length + 1) - (o.fs ? cw * .72 : 26), py - (o.fs ? 2 : 4), '−', { s: o.fs ? o.fs * .8 : 20, c: '#7E6ED6' });
     if (o.part === 'p' && k === n - 1) return;
     const last = k === S.length - 1 || (o.part === 'r' && k === n - 1), rs = String(t.rem) + (last ? '' : String(D[t.col + 1])), start = last ? t.col - String(t.rem).length + 1 : t.col + 1 - rs.length + 1;
     rs.split('').forEach((x, j) => { const isLead = !last && rs.length > 1 && j === 0 && x === '0'; if (isLead) return; cells.push({ k: `r${k}_${j}`, x: X(start + j), y: ry, v: +x, c: !last && j === rs.length - 1 ? '#2F7BC0' : '#2B2550' }); }); });
-  cells.forEach(c => { if (o.hide && o.hide[c.k]) s += `<rect x="${c.x - 15}" y="${c.y - 24}" width="30" height="32" rx="7" fill="${o.cur === c.k ? '#FFF0B8' : '#fff'}" stroke="${o.cur === c.k ? '#E5A92E' : '#C9C3E3'}" stroke-width="${o.cur === c.k ? 3 : 2}"${o.cur === c.k ? '' : ' stroke-dasharray="4 3"'}/>` + (o.leaf && o.cur !== c.k ? p1Art('leafG', c.x, c.y + 6, 26) : '');
-    else s += ad1T(c.x, c.y, c.v, { s: 26, c: c.c || '#2B2550' }); });
+  cells.forEach(c => { if (o.hide && o.hide[c.k]) s += `<rect x="${c.x - 15}" y="${c.y - (o.fs ? o.fs * .9 : 24)}" width="30" height="${o.fs ? o.fs * 1.2 : 32}" rx="7" fill="${o.cur === c.k ? '#FFF0B8' : '#fff'}" stroke="${o.cur === c.k ? '#E5A92E' : '#C9C3E3'}" stroke-width="${o.cur === c.k ? 3 : 2}"${o.cur === c.k ? '' : ' stroke-dasharray="4 3"'}/>` + (o.leaf && o.cur !== c.k ? p1Art('leafG', c.x, c.y + 6, 26) : '');
+    else s += ad1T(c.x, c.y, c.v, { s: o.fs || 26, c: c.c || '#2B2550' }); });
   return { s, S, cells }; }
 const j3dPad = (y = 292, x0 = 54) => Array.from({ length: 10 }, (_, k) => `<g data-t="k${k}" class="ad1-tap"><rect x="${x0 + k * 50}" y="${y}" width="44" height="44" rx="10" fill="#EEF6FF" stroke="#2F7BC0" stroke-width="2.5"/>${ad1T(x0 + 22 + k * 50, y + 31, k, { s: 22, c: '#1F5F94' })}</g>`).join('');
 const j3dRemOpts = (rem, d) => [...new Set([rem, rem + 1, Math.max(0, rem - 1), d, (rem + 2) % d])].filter(v => v >= 0).slice(0, 4).sort((a, b) => a - b);

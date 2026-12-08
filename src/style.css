@@ -5540,7 +5540,7 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .tf .dot.gone{opacity:.35;position:relative}
 .tf .dot.gone::after{content:'';position:absolute;left:-14%;right:-14%;top:44%;height:13%;background:#E04D5E;border-radius:4px;transform:rotate(-45deg)}
 /* v398 ตาชั่ง ป.1 ด่าน 243–244: หน้าปัดใหญ่ชัด ตัวหนังสือรอบ ๆ เล็กลง */
-.sscale.big{--ss:clamp(190px,27cqw,290px)}
+.sscale.big{--ss:clamp(170px,23cqw,250px)}
 .wq-sc{gap:clamp(28px,6cqw,80px)}
 .wq-sm .sentence{font-size:clamp(18px,2.2vw,24px)}
 .wq-sm .opts .opt{font-size:clamp(17px,2vw,22px)}

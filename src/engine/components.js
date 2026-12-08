@@ -436,7 +436,8 @@ function writeDemo(d, size = 220) {
   const cv = h('canvas', { class: 'demo', style: { width: size * .85 + 'px', height: size + 'px' } });
   const btn = h('button', { class: 'btn sm info ia', onclick: e => { e.stopPropagation(); go(); } }, icon('replay'), 'ดูอีกครั้ง');
   let stop = null; const go = () => { stop && stop(); stop = animateDigit(cv, d); };
-  requestAnimationFrame(() => setTimeout(go, 300));
+  requestAnimationFrame(() => setTimeout(go, 300)); /* v406 (ผู้ใช้: บางหน้ากดต่อไม่ได้) หน้าดูวิธีเขียนเป็นหน้าดูอย่างเดียว — เขียนจบรอบแรกแล้วปลดล็อก “ถัดไป” (เดิมต้องแตะภาพ 2 ครั้ง ซึ่งเด็กไม่รู้) */
+  setTimeout(() => { if (cv.isConnected && typeof teachDone === 'function') teachDone(cv); }, 2400);
   return h('div', { class: 'trace' }, cv, btn);
 }
 
