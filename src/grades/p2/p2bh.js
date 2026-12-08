@@ -89,7 +89,7 @@ Object.assign(AD1_GAMES, {
           s += `<g data-t="i${j}" class="ad1-tap"><rect x="${x - 50}" y="${y - 90}" width="100" height="100" fill="#fff" opacity="0"/>${k >= 0 ? art : p1Move('p1-bob', art, -j * .3)}</g>`;
           if (k >= 0) s += `<g class="ad1-new">${bhTag(x + 36, y - 74, K * (k + 1), '#E5487A', 18)}</g>`; }
         s += bhSign(300, 36, 220, `นับทีละ ${K}`, { th: 1, s: 22, f: '#fff', st: '#2F7BC0', c: '#2F7BC0' });
-        if (st.done) s += qzTag(300, 326, `${T.w} ${tot} ${T.u}`, { s: 20, th: 1, ...QZ_GRN, w: 210 }); return s; },
+        if (st.done) s += qzTag(300, 314, `${T.w} ${tot} ${T.u}`, { s: 20, th: 1, ...QZ_GRN, w: 210 }); return s; },
       tap(t, st) { if (st.ready) return; const j = +t.slice(1); if (st.on.includes(j)) return 'ชิ้นนี้นับแล้ว'; st.on.push(j); sfx.pop && sfx.pop(st.on.length % 8); if (st.on.length === n) st.ready = true; },
       key: st => 'i' + [...Array(n).keys()].find(j => !st.on.includes(j)), solve(st) { st.on = [...Array(n).keys()]; },
       steps: [{ ans: tot, opts: bhOpts(tot, [tot + K, tot - K, n]) }], dots: () => [], doneMsg: () => `ถูกต้อง! นับทีละ ${K} ได้ ${tot} ${T.u}` }; },

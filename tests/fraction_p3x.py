@@ -47,6 +47,8 @@ with sync_playwright() as p:
                 if first:
                     key = pg.evaluate(T + ".g().key(" + T + ".st())"); ids = pg.evaluate("[...document.querySelectorAll('.ad1-scene [data-t]')].map(e => e.dataset.t)")
                     skipw = False
+                    if lid == 1361:  # v399: ระบายส่วนไหนก็ได้ (ไม่ผิด) — ผิดคือกด “เสร็จ” ทั้งที่ยังไม่ได้ระบาย
+                        tap(pg.locator('.ad1-scene [data-t="ok"]').first); pg.wait_for_timeout(300); ids = []
                     if lid == 9420:  # ถังเต็มแล้วใส่อีก = ผิด
                         for _ in range(12):
                             pg.evaluate(T + ".tap('k0')"); pg.wait_for_timeout(60)

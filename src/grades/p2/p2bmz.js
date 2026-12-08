@@ -17,22 +17,22 @@ const bmzNum = (ans, cand, hi = 1000) => ({ ans, opts: bqOpts(ans, cand.filter(v
 const bmzName = () => pick(BTM_NM);
 
 /* ตัวสร้างประโยค: แตะชิ้นตัวเลข/เครื่องหมายลงช่อง ( □ ○ □ ) ○ □ หรือ □ ○ ( □ ○ □ ) */
-function bmzBuilder(t, br, ops, extra) { const nums = [t[0], t[2], t[4]], chips = shuffle([...new Set([...nums, extra])]).map(v => ({ v })).concat(ops.map(v => ({ v, op: 1 }))), val = bmzVal(t, br);
+function bmzBuilder(t, br, ops, extra) { const nums = [t[0], t[2], t[4]], chips = shuffle([...nums, ...(nums.includes(extra) ? [] : [extra])]).map(v => ({ v })) /* v399: เลขซ้ำกัน (เช่น 4 กับ 4) มีชิ้นครบทุกตัว — เดิมรวมเหลือชิ้นเดียว ต่อประโยคไม่ได้ */.concat(ops.map(v => ({ v, op: 1 }))), val = bmzVal(t, br);
   return { chips, val,
-    tap(id, st) { if (id === 'clr') { st.fill = []; return; } const c = chips[+id.slice(1)], pos = st.fill.length; if (pos >= 5) return;
+    tap(id, st) { const U = st.used = st.used || []; if (id === 'clr') { st.fill = []; U.length = 0; return; } const j = +id.slice(1), c = chips[j], pos = st.fill.length; if (pos >= 5) return;
       if (!!c.op !== (pos % 2 === 1)) return { bad: pos % 2 ? 'ช่องนี้ต้องเป็นเครื่องหมาย + − × ÷' : 'ช่องนี้ต้องเป็นตัวเลข' };
-      if (!c.op && st.fill.includes(c.v)) return { bad: 'ใช้ตัวเลขนี้ไปแล้ว' };
-      st.fill.push(c.v); sfx.pop && sfx.pop(pos + 2);
+      if (!c.op && U.includes(j)) return { bad: 'ใช้ตัวเลขนี้ไปแล้ว' };
+      st.fill.push(c.v); if (!c.op) U.push(j); sfx.pop && sfx.pop(pos + 2);
       if (st.fill.length === 5) { const f = st.fill, ok = [f[0], f[2], f[4]].sort().join() === nums.slice().sort().join() && Math.abs(bmzVal(f, br) - val) < 1e-9;
-        if (!ok) { const got = bmzVal(f, br); st.fill = []; return { bad: `${bmzTxt(f, br)}${Number.isInteger(got) && got >= 0 ? ` = ${got}` : ''} ไม่ตรงกับเรื่อง — อ่านอีกครั้งว่าเกิดอะไรก่อน` }; }
+        if (!ok) { const got = bmzVal(f, br); st.fill = []; U.length = 0; return { bad: `${bmzTxt(f, br)}${Number.isInteger(got) && got >= 0 ? ` = ${got}` : ''} ไม่ตรงกับเรื่อง — อ่านอีกครั้งว่าเกิดอะไรก่อน` }; }
         st.ready = true; } },
-    key: st => st.fill.some((v, k) => v !== t[k]) ? 'clr' : 'k' + chips.findIndex(c => c.v === t[st.fill.length] && !!c.op === (st.fill.length % 2 === 1)),
+    key: st => st.fill.some((v, k) => v !== t[k]) ? 'clr' : 'k' + chips.findIndex((c, j) => c.v === t[st.fill.length] && !!c.op === (st.fill.length % 2 === 1) && !(st.used || []).includes(j)),
     draw(st, y) { let s = ''; const X = br === 'L' ? [100, 180, 260, 370, 450] : [70, 150, 260, 340, 420], bx = br === 'L' ? [40, 318] : [205, 478];
       s += ad1T(bx[0], y + 12, '(', { s: 46, c: '#7C5CE0' }) + ad1T(bx[1], y + 12, ')', { s: 46, c: '#7C5CE0' });
       X.forEach((x, k) => { const v = st.fill[k], xx = x; s += k % 2 ? `<circle cx="${xx}" cy="${y}" r="24" fill="${v != null ? '#FFE08A' : '#fff'}" stroke="#C9C3E3" stroke-width="2.5" stroke-dasharray="${v != null ? '' : '5 4'}"/>` + (v != null ? ad1T(xx, y + 10, v, { s: 28, c: '#C2185B' }) : '')
         : `<rect x="${xx - 36}" y="${y - 28}" width="72" height="56" rx="12" fill="${v != null ? '#DCEBFF' : '#fff'}" stroke="#C9C3E3" stroke-width="2.5" stroke-dasharray="${v != null ? '' : '5 4'}"/>` + (v != null ? ad1T(xx, y + 10, v, { s: 24, c: '#1F5F94' }) : ''); });
       s += st.done ? qzTag(540, y + 4, `= ${val}`, { s: 22, ...QZ_GRN, w: 100 }) : st.ready ? '' : `<g data-t="clr" class="ad1-tap"><rect x="510" y="${y - 24}" width="74" height="48" rx="12" fill="#8C84A8"/>${ad1T(547, y + 8, 'ล้าง', { s: 16, c: '#fff', th: 1 })}</g>`;
-      if (!st.ready) { const n = chips.length, W = Math.min(76, 560 / n); chips.forEach((c, j) => { const x = 300 + (j - (n - 1) / 2) * W, used = !c.op && st.fill.includes(c.v);
+      if (!st.ready) { const n = chips.length, W = Math.min(76, 560 / n); chips.forEach((c, j) => { const x = 300 + (j - (n - 1) / 2) * W, used = !c.op && (st.used || []).includes(j);
           s += `<g data-t="k${j}" class="ad1-tap" opacity="${used ? .35 : 1}"><rect x="${x - W / 2 + 4}" y="${y + 54}" width="${W - 8}" height="54" rx="12" fill="${c.op ? '#FFF0F5' : '#EEF6FF'}" stroke="${c.op ? '#E5487A' : '#2F7BC0'}" stroke-width="2.5"/>${ad1T(x, y + 91, c.v, { s: c.op ? 28 : 22, c: c.op ? '#C2185B' : '#1F5F94' })}</g>`; }); }
       return s; } }; }
 
@@ -71,7 +71,7 @@ Object.assign(AD1_GAMES, {
       { t: [a, '−', b, '+', c], br: 'R', L: [`${n}มีเงิน ${a} บาท ซื้อหมวก ${b} บาท`, `และซื้อแว่นกันแดด ${c} บาท`], q: 'เหลือเงินกี่บาท', u: 'บาท' }];
     const P = lv === 1 ? pick(TP.slice(0, 2)) : lv === 2 ? TP[2] : TP[0], B = bmzBuilder(P.t, P.br, ['+', '−'], b + c), val = bmzVal(P.t, P.br);
     const C3 = lv === 0 ? shuffle([0, 1, 2]) : [], ok = C3.indexOf(0);
-    return { ready: false, init(st) { st.fill = []; },
+    return { ready: false, init(st) { st.fill = []; st.used = []; },
       ask: st => lv === 0 ? (!st.ready ? `ประโยค ${bmzTxt(TP[0].t, 'L')} ตรงกับเรื่องไหน (แตะ)` : st.done ? `${bmzTxt(TP[0].t, 'L')} = ${val}` : `${TP[0].q}`) : !st.ready ? 'แตะตัวเลขและเครื่องหมายลงช่องให้ตรงกับเรื่อง' : st.done ? `${bmzTxt(P.t, P.br)} = ${val} ${P.u}` : P.q,
       hint: st => !st.ready ? (lv === 0 ? 'เรื่องที่เกิดก่อน (ในวงเล็บ) คือ ได้เพิ่ม แล้วจึงให้ไป' : lv === 2 ? 'ซื้อสองอย่าง รวมราคาก่อน (ในวงเล็บ) แล้วเอาไปลบจากเงินที่มี' : 'เรื่องที่เกิดก่อนอยู่ในวงเล็บ · ได้เพิ่ม = บวก · ให้ไป/ขายไป = ลบ') : 'คำนวณในวงเล็บก่อน',
       draw(st) { let s = `<rect width="600" height="340" fill="#F6E3B4"/>`;
@@ -113,7 +113,7 @@ Object.assign(AD1_GAMES, {
     else if (lv === 1) { const k = rnd(3, 9), q = rnd(5, 10), N = k * q, m = rnd(2, q - 2); P = { t: [N, '÷', k, '−', m], br: 'L', L: [`มีส้ม ${N} ลูก ใส่ถุง ถุงละ ${k} ลูก`, `ขายไป ${m} ถุง`], q: 'เหลือส้มกี่ถุง', u: 'ถุง', art: 'orange', x: N - m }; }
     else { const k = rnd(3, 6), q = rnd(3, 8), N = k * q, p = rnd(3, 9) * 10; P = { t: [N, '÷', k, '×', p], br: 'L', L: [`มีมะพร้าว ${N} ลูก แบ่งใส่ตะกร้า ตะกร้าละ ${k} ลูก`, `ขายตะกร้าละ ${p} บาท`], q: 'ขายได้เงินกี่บาท', u: 'บาท', art: 'coconut', x: N * p > 999 ? p + k : q + p }; }
     const B = bmzBuilder(P.t, P.br, ['+', '−', '×', '÷'], P.x), val = bmzVal(P.t, P.br), alt = P.br === 'L' ? bmzVal(P.t, 'R') : bmzVal(P.t, 'L');
-    return { ready: false, init(st) { st.fill = []; },
+    return { ready: false, init(st) { st.fill = []; st.used = []; },
       ask: st => !st.ready ? 'แตะตัวเลขและเครื่องหมายลงช่องให้ตรงกับเรื่อง' : st.done ? `${bmzTxt(P.t, P.br)} = ${val} ${P.u}` : P.q,
       hint: st => !st.ready ? (lv === 0 ? 'หลายกลุ่ม กลุ่มละเท่า ๆ กัน → คูณ' : 'ใส่ถุงละเท่า ๆ กัน → หาร หาจำนวนถุงก่อน') : 'คำนวณในวงเล็บก่อน',
       draw(st) { let s = `<rect width="600" height="340" fill="#F6E3B4"/>` + bmzStory([...P.L, `? ${P.q}`]);

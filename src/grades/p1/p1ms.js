@@ -165,7 +165,7 @@ Object.assign(AD1_GAMES, {
           : `<path d="M${x} ${base} V${base - v * k + 16}" stroke="#3BA55C" stroke-width="6"/><path d="M${x} ${base - v * k * .5} q-26 -12 -30 6 q20 8 30 -6 M${x} ${base - v * k * .7} q26 -12 30 6 q-20 8 -30 -6" ${txF('green')}/>` + `<circle cx="${x}" cy="${base - v * k + 10}" r="13" ${txF('yellow')}/>` + `<path d="M${x - 30} ${base} h60 l-8 -24 h-44 z" ${txL(kk)}/>`;
         s += p1Move('p1-sway', plant(170, a, NM[0][1]), -.2) + p1Move('p1-sway', plant(440, b, NM[1][1]), -1.3);
         if (st.step >= 1 || st.done) { s += `<path d="M120 ${base - a * k} H560 M390 ${base - b * k} H560" stroke="#8E7CF0" stroke-width="2" stroke-dasharray="6 5"/><path d="M548 ${base - a * k} V${base - b * k}" stroke="#E5505E" stroke-width="4"/>` + ad1T(540, base - (a + b) / 2 * k + 6, st.done ? d : '?', { s: 20, c: '#E5505E', a: 'end' }); }
-        s += txBadge(170, 322, `${a} ${u}`, '#3F8BDB') + txBadge(440, 322, `${b} ${u}`, '#E0962B');
+        s += txBadge(170, 316, `${a} ${u}`, '#3F8BDB') + txBadge(440, 316, `${b} ${u}`, '#E0962B');
         return s; },
       steps: [{ ans: NM[hi][0], opts: [NM[0][0], NM[1][0], 'สูงเท่ากัน'] }, { ans: d, opts: msOpts(d, [a + b > 20 ? Math.max(a, b) : a + b, Math.max(a, b), d + 1]) }], dots: () => [], doneMsg: () => `ถูกต้อง! ${NM[hi][0]}สูงกว่า ${d} ${U} (${Math.max(a, b)} − ${Math.min(a, b)} = ${d})` }; },
 

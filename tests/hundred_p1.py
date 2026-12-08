@@ -45,8 +45,10 @@ with sync_playwright() as p:
             if pg.evaluate(T + ".g().steps.length") == 0:
                 if first:
                     key = pg.evaluate(T + ".g().key(" + T + ".st())"); ids = pg.evaluate("[...document.querySelectorAll('.ad1-scene [data-t]')].map(e => e.dataset.t)")
-                    w = [i for i in ids if i != key][0]; tap(pg.locator(f'.ad1-scene [data-t="{w}"]').first)
-                    pg.wait_for_timeout(400); first = False
+                    for w in [i for i in ids if i != key][:8]:  # v399: ที่นั่งที่มีคนนั่งแล้วแตะได้แค่ข้อความ ไม่นับผิด — แตะไปจนเจอที่ผิด
+                        tap(pg.locator(f'.ad1-scene [data-t="{w}"]').first); pg.wait_for_timeout(400)
+                        if pg.evaluate(T + ".st().wrong"): break
+                    first = False
                     need(pg.evaluate(T + ".st().help") and pg.evaluate(T + ".st().wrong") == 1 and not pg.evaluate(T + ".st().done"), f'lesson {lid}: wrong tap in picture → help, counted as a try')
                 for _ in range(20):
                     if pg.evaluate(T + ".st().done"): break

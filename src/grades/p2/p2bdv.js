@@ -39,7 +39,7 @@ Object.assign(AD1_GAMES, {
       doneMsg: () => `ถูกต้อง! ${N} แบ่งเป็นกลุ่ม กลุ่มละ ${k} ได้ ${q} กลุ่ม → ${N} ÷ ${k} = ${q}` }; },
 
   /* 942 แจกขนมให้เพื่อนเท่ากัน */
-  c2vShare(_i, _b, _m, r) { const lv = r.lv || 0, [N, n, q] = lv === 0 ? bdvFact(2, 3, 2, 3) : lv === 1 ? bdvFact(3, 4, 2, 4) : bdvFact(4, 5, 3, 4), XS = j => 300 - (n - 1) * 66 + j * 132, it = pick(['cookie', 'donut', 'cupcake']);
+  c2vShare(_i, _b, _m, r) { const lv = r.lv || 0, [N, n, q] = lv === 0 ? bdvFact(2, 3, 2, 3) : lv === 1 ? bdvFact(3, 4, 2, 4) : bdvFact(4, 5, 3, 4), SP = Math.min(132, 470 / Math.max(1, n - 1)), XS = j => 300 - (n - 1) * SP / 2 + j * SP, /* v399: เพื่อน 5 คนเดิมล้นขอบขวา */ it = pick(['cookie', 'donut', 'cupcake']);
     return { ready: false, init(st) { st.c = Array(n).fill(0); },
       ask: st => !st.ready ? `แจกขนม ${N} ชิ้นให้เพื่อน ${n} คนเท่า ๆ กัน — แตะเพื่อนทีละคนเพื่อให้ขนม 1 ชิ้น` : st.done ? `${N} ÷ ${n} = ${q}` : st.step === 0 ? 'ได้คนละกี่ชิ้น' : 'เขียนเป็นประโยคการหารได้อย่างไร',
       hint: st => !st.ready ? 'แจกวนให้ทุกคนคนละชิ้นก่อน แล้วค่อยวนรอบใหม่' : st.step === 0 ? 'นับขนมของเพื่อน 1 คน' : `แบ่ง ${N} ให้ ${n} คนเท่า ๆ กัน → ${N} ÷ ${n}`,

@@ -41,7 +41,7 @@ Object.assign(AD1_GAMES, {
         let s = `<rect width="600" height="340" fill="#FFF7EC"/><rect y="250" width="600" height="90" fill="#F3E6C8"/>`;
         if (!st.ready) s += `<ellipse cx="146" cy="214" rx="140" ry="118" fill="#F2E8FB" stroke="#C9BEFF" stroke-width="2.4" stroke-dasharray="8 6"/>`; else s += p1Move('p1-bob', p1Art('rabbit', 130, 268, 110), -.6) + p1Move('p1-sway', p1Art('flowers', 40, 300, 44), -1.2);
         s += `<rect x="292" y="296" width="296" height="18" rx="5" ${txL('grey')}/>` + range(0, 11).map(i => `<rect x="${300 + i * 25}" y="291" width="12" height="6" rx="2" ${txL('grey')}/>`).join('') + `<rect x="318" y="14" width="250" height="34" rx="12" fill="#FFFDF8" stroke="#DCD6EA" stroke-width="2"/>` + ad1T(443, 37, 'จำนวนตัวต่อแต่ละสี', { s: 16, th: 1 }) +
-          C6_COL.map(([k, n], i) => `<circle cx="${CX[i] - 24}" cy="330" r="6" fill="${PAL[k][1]}" stroke="${PAL[k][3]}" stroke-width="1.4"/>` + ad1T(CX[i] + 2, 336, n.replace('สี', ''), { s: 15, th: 1 })).join('');
+          C6_COL.map(([k, n], i) => `<circle cx="${CX[i] - 24}" cy="322" r="6" fill="${PAL[k][1]}" stroke="${PAL[k][3]}" stroke-width="1.4"/>` + ad1T(CX[i] + 2, 328, n.replace('สี', ''), { s: 15, th: 1 })).join('');
         const cnt = [0, 0, 0, 0]; B.forEach((b, i) => { if (!st.on.includes(i)) return; });
         st.on.forEach(i => { const b = B[i], j = cnt[b.k]++, [x, y] = pos(b.k, j), br = c6Brick(x, y, C6_COL[b.k][0]); s += i === st.last ? `<g class="sx-fly" style="--fx:${b.x - x}px;--fy:${b.y - y}px">${br}</g>` : br; });
         B.forEach((b, i) => { if (st.on.includes(i)) return; s += `<g data-t="p${i}" class="ad1-tap"><rect x="${b.x - 4}" y="${b.y - 10}" width="60" height="34" fill="transparent"/>${c6Brick(b.x, b.y, C6_COL[b.k][0], b.rot)}</g>`; });

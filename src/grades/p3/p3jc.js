@@ -46,7 +46,7 @@ Object.assign(AD1_GAMES, {
       ask: st => lv < 2 ? (!st.ready ? `แตะรูปของแถว “${labs[i]}” ทีละรูป นับเพิ่มทีละ ${K}${V[i] % K ? ` (ครึ่งรูป = ${K / 2})` : ''}` : st.done ? `${labs[i]} ${V[i]} ${T.u}` : `${labs[i]} มีกี่${T.u}`)
         : !st.ready ? `แตะแถวที่มากที่สุด และแถวที่น้อยที่สุด (${st.on.length}/2)` : st.done ? `ต่างกัน ${V[mx] - V[mn]} ${T.u}` : `แถวที่มากที่สุดมากกว่าแถวที่น้อยที่สุดกี่${T.u} (1 รูปแทน 4)`,
       hint: st => lv < 2 ? `1 รูปแทน ${K}` : !st.ready ? 'แถวที่รูปยาวที่สุดและสั้นที่สุด' : `ต่างกัน ${(V[mx] - V[mn]) / K} รูป × ${K}`,
-      draw: st => bpcChart(T, rows, K, lv < 2 ? { tapIco: st.ready ? -1 : i, cnt: st.cnt, hl: i, vals: st.done } : { tapRow: !st.ready, hl: st.ready ? mx : -1, vals: st.done }) + (lv === 2 && st.on.length ? st.on.map(j => qzTag(560, 66 + j * 54.5 + 27, j === mx ? 'มาก' : 'น้อย', { s: 12, ...QZ_GRN, w: 44 })).join('') : ''),
+      draw: st => bpcChart(T, rows, K, lv < 2 ? { tapIco: st.ready ? -1 : i, cnt: st.cnt, hl: i, vals: st.done } : { tapRow: !st.ready, hl: st.ready ? mx : -1, vals: st.done }) + (lv === 2 && st.on.length && !st.done ? st.on.map(j => qzTag(560, 66 + j * 54.5 + 27, j === mx ? 'มาก' : 'น้อย', { s: 12, ...QZ_GRN, w: 44 })).join('') : ''),
       tap(id, st) { if (st.ready) return; const j = +id.slice(1);
         if (lv < 2) { if (j !== st.cnt) return { bad: 'นับจากรูปแรกทางซ้ายไปทีละรูป' }; st.cnt++; sfx.pop && sfx.pop(st.cnt + 1); if (st.cnt === n) st.ready = true; return; }
         if (st.on.includes(j)) return; if (j !== mx && j !== mn) return { bad: `${labs[j]} ไม่ใช่แถวที่มากที่สุดหรือน้อยที่สุด` }; st.on.push(j); sfx.pop && sfx.pop(4); if (st.on.length === 2) st.ready = true; },

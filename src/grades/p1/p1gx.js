@@ -109,7 +109,7 @@ Object.assign(AD1_GAMES, {
           const a = p1Move('p1-breathe', p1Art(CU[c], 80, 300, 104)); s += st.mv ? `<g class="sx-in" style="--fx:-160px;--fy:0px">${a}</g>` : a; }
         else s += ad1Bubble(110, 80, 190, 'ขอบคุณจ้า!') + p1Move('p1-bob', p1Art(CU[1], 80, 300, 104));
         s += `<path d="M128 262 h84 l-8 40 h-68 z" ${txL('tan')}/><path d="M138 262 q32 -36 64 0" fill="none" stroke="${PAL.tan[3]}" stroke-width="4"/>` + st.got.map((i, n) => { const a = p1Art(IT[i][0], 150 + n * 38, 272, 38); return i === st.last ? `<g class="sx-in" style="--fx:${IX(i) - 150 - n * 38}px;--fy:${IY(i) - 272}px">${a}</g>` : a; }).join('');
-        if (st.c < 2) s += txBadge(170, 324, `${st.got.length} / 2`, '#2FBF8C');
+        if (st.c < 2) s += txBadge(170, 316, `${st.got.length} / 2`, '#2FBF8C');
         s += `<rect x="236" y="20" width="350" height="280" rx="12" ${txL('tan')}/><rect x="248" y="30" width="326" height="260" rx="8" fill="#FFF6E6"/>` + [150, 286].map(y => `<rect x="244" y="${y}" width="334" height="10" rx="4" ${txF('tan')}/>`).join('');
         const glow = st.help && st.wrong >= 2 && st.c < 2 ? IT.findIndex((o, i) => o[2] === k && !st.sold.includes(i)) : -1;
         IT.forEach((o, i) => { const x = IX(i), y = IY(i); if (st.sold.includes(i)) { s += `<rect x="${x - 26}" y="${y - 54}" width="52" height="52" rx="10" fill="none" stroke="#C9C3DD" stroke-width="2" stroke-dasharray="6 5"/>`; return; }

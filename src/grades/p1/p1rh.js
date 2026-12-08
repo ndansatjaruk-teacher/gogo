@@ -147,7 +147,7 @@ Object.assign(AD1_GAMES, {
         if (mode === 'join') { s += out ? '' : p1Move('p1-float', ball(260, 40, t * 10, 'sky') + ball(340, 40, o, 'orange'), -.2); s += `<path d="M300 224 v34" stroke="#9C97B6" stroke-width="10" stroke-linecap="round"/>`; if (out) s += st.done ? ball(300, 292, n, 'coral', 'tx-pop') : `<g class="sx-in" style="--fx:0px;--fy:-90px">${q(300, 292)}</g>`; }
         else { s += out ? '' : p1Move('p1-float', ball(300, 40, n, 'coral'), -.2); s += `<path d="M260 224 l-60 44 M340 224 l60 44" stroke="#9C97B6" stroke-width="10" stroke-linecap="round"/>`;
           if (out) { const L = mode === 'tens' ? (st.done ? ball(180, 292, t * 10, 'sky', 'tx-pop') : q(180, 292)) : ball(180, 292, t * 10, 'sky'), R = mode === 'ones' ? (st.done ? ball(420, 292, o, 'orange', 'tx-pop') : q(420, 292)) : ball(420, 292, o, 'orange');
-            s += `<g class="sx-in" style="--fx:120px;--fy:-90px">${L}</g><g class="sx-in" style="--fx:-120px;--fy:-90px">${R}</g>` + ad1T(180, 336, 'หลักสิบ', { s: 12, c: '#3F8BDB', th: 1 }) + ad1T(420, 336, 'หลักหน่วย', { s: 12, c: '#E0962B', th: 1 }); } }
+            s += `<g class="sx-in" style="--fx:120px;--fy:-90px">${L}</g><g class="sx-in" style="--fx:-120px;--fy:-90px">${R}</g>` + ad1T(180, 333, 'หลักสิบ', { s: 12, c: '#3F8BDB', th: 1 }) + ad1T(420, 333, 'หลักหน่วย', { s: 12, c: '#E0962B', th: 1 }); } }
         if (out) s += rhCard(440, 26, 150, 60) + ad1T(515, 64, st.done ? eq.replace('?', ans) : eq, { s: 19 });
         if (st.help && out) s += rhCard(10, 26, 170, 60) + ad1T(95, 50, `${n} มี`, { s: 13, c: '#9C97B6', th: 1 }) + ad1T(95, 74, `${t} สิบ ${o} หน่วย`, { s: 16, c: '#1E9C70', th: 1 });
         return s; },
