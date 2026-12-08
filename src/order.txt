@@ -202,6 +202,7 @@ grades/p2/p2bmx.js
 grades/p2/p2dd.js
 grades/p2/p2bdv.js
 grades/p2/p2td.js
+grades/p2/p2btm.js
 grades/p2/p2vd.js
 grades/p2/p2gd.js
 grades/p2/p2od.js
