@@ -582,6 +582,9 @@ function freeWriteCheck(strokes, target, kind) {
   if (!strokes.length) return { ok: false, empty: true };
   if (kind === 'digit') { const r = recognizeNumber(strokes, String(target).length > 1 && target !== '10' ? range(0, 99).map(String) : undefined); return { ok: !!r && r.value === String(target) && r.score < .2, read: r && r.value, score: r && r.score }; }
   const W10 = WORD.slice(0, 11), cands = kind === 'thai' ? (THAI_DIGIT_CANDS.includes(target) ? THAI_DIGIT_CANDS : range(0, 20).map(n => thai(n))) : (W10.includes(target) ? W10 : WORD.slice(0, 21));
+  { const P = strokes.flatMap(s => s.pts), xs = P.map(p => p.x), ys = P.map(p => p.y), D = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) || 1;
+    const L = strokes.reduce((a, s) => a + s.pts.reduce((b, p, i) => i ? b + Math.hypot(p.x - s.pts[i - 1].x, p.y - s.pts[i - 1].y) : 0, 0), 0);
+    if (L < D * 1.8) return { ok: false, read: '', score: 1 }; } /* v397: ขีดเส้นตรงเส้นเดียวเคยผ่านเป็น “สิบสอง” — ตัวเลขไทย/คำไทยต้องมีเส้นโค้งวนมากกว่าเส้นตรง */
   const ranked = freeScorePts(normPts(samplePts(strokes, 110)), cands);
   const tgt = ranked.find(r => r.t === target);
   const ok = tgt.s < .14 && (ranked[0].t === target || tgt.s <= ranked[0].s * 1.06);

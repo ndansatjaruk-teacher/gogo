@@ -30,14 +30,14 @@ function r4dDo(o) {
   const show = (p, on) => p.classList.toggle('on', on);
   /* draw one step's ink: lines are drawn by the pencil, filled shapes pop in one by one, writing appears where the pencil goes */
   const ink = s => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'r4d-ink'); g.innerHTML = s.ink; lay.append(g);
-    const els = [...g.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse, text, [data-grp]')].filter(e => !e.closest('defs, pattern') && !(e.parentElement && e.parentElement.closest('[data-grp]'))); let t = 160; const kf = [{ ...pct(pF), offset: 0, t: 0 }];
+    const els = [...g.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse, text, [data-grp], svg')].filter(e => !e.closest('defs, pattern') && !(e.parentElement && e.parentElement.closest('[data-grp]')) && e.parentNode.closest('svg') === svg); /* v397: svg ซ้อนขึ้นทั้งชิ้น */ let t = 160; const kf = [{ ...pct(pF), offset: 0, t: 0 }];
     const pops = els.filter(e => e.tagName !== 'text' && (e.hasAttribute('data-pop') || !(e.getAttribute('stroke') && (e.getAttribute('fill') || 'none') === 'none' && !e.getAttribute('stroke-dasharray')))).length, popD = Math.max(45, Math.min(130, 1500 / Math.max(1, pops)));
-    els.forEach(e => { let bb = null; try { bb = e.getBBox(); } catch (_) { } const tag = e.tagName.toLowerCase(), st = e.getAttribute('stroke'), fl = e.getAttribute('fill') || (tag === 'text' ? '' : 'none'), dash = e.getAttribute('stroke-dasharray');
+    els.forEach(e => { const bb = d1dBB(svg, e, W, H); /* v397: พิกัดกระดานจริง (svg ซ้อน) */ const tag = e.tagName.toLowerCase(), st = e.getAttribute('stroke'), fl = e.getAttribute('fill') || (tag === 'text' ? '' : 'none'), dash = e.getAttribute('stroke-dasharray');
       if (tag === 'text') { const d = Math.min(700, 170 + 45 * (e.textContent || '').length); A(e, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: d, delay: t });
         if (bb) { kf.push({ ...pct([bb.x, bb.y + bb.height * .9]), t }); kf.push({ ...pct([bb.x + bb.width, bb.y + bb.height * .9]), t: t + d }); } t += d; return; }
       if (st && st !== 'none' && fl === 'none' && !dash && !e.hasAttribute('data-pop') && e.getTotalLength) { let L = 0; try { L = e.getTotalLength(); } catch (_) { }
         if (L > 1) { const d = Math.max(200, Math.min(900, L * 2.4)); e.style.strokeDasharray = `${L} ${L + 2}`; A(e, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: d, delay: t, easing: 'ease-in-out' });
-          for (let j = 0; j <= 4; j++) { let q = null; try { q = e.getPointAtLength(L * j / 4); } catch (_) { } if (q) kf.push({ ...pct([q.x, q.y]), t: t + d * j / 4 }); } t += d; return; } }
+          for (let j = 0; j <= 4; j++) { let q = null; try { q = e.getPointAtLength(L * j / 4); } catch (_) { } if (q) kf.push({ ...pct(d1dPt(svg, e, q, W, H)), t: t + d * j / 4 }); } t += d; return; } }
       const d = tag === 'path' && dash ? 420 : popD, op = +(e.getAttribute('opacity') || 1); A(e, [{ opacity: 0 }, { opacity: op }], { duration: Math.max(160, d * 1.6), delay: t }); if (bb) kf.push({ ...pct([bb.x + bb.width / 2, bb.y + bb.height / 2]), t: t + d / 2 }); t += d; });
     const last = kf[kf.length - 1]; if (kf.length > 1) { pF = [parseFloat(last.left) / 100 * W, parseFloat(last.top) / 100 * H]; show(penF, true); A(penF, kf.map(f => ({ left: f.left, top: f.top, offset: Math.min(1, f.t / (t || 1)) })), { duration: t, easing: 'linear' }); }
     return t + 120; };

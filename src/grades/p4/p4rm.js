@@ -151,7 +151,7 @@ const r4vH = s => `<g class="r4v-hl">${s}</g>`;
 const r4vR = (x, y, w, hh) => [[x, y], [x + w, y], [x + w, y + hh], [x, y + hh]];
 const r4vMk = P => r4PolyS(P, { fill: 'none', stroke: 'none', sw: 0 });
 const r4vSd = (P, cols, sw = 6) => P.map((p, i) => { const q = P[(i + 1) % P.length]; return cols[i] ? `<path d="M${a4n(p[0])} ${a4n(p[1])} L${a4n(q[0])} ${a4n(q[1])}" stroke="${cols[i]}" stroke-width="${sw}" stroke-linecap="round"/>` : ''; }).join('');
-const r4vT = (x, y, t, col = R4VC.ink, cls = 'r4v-tx', anc = 'middle') => `<text x="${a4n(x)}" y="${a4n(y)}" class="${cls}" text-anchor="${anc}" style="fill:${col}">${t}</text>`;
+const r4vT = (x, y, t, col = R4VC.ink, cls = 'r4v-tx', anc = 'middle') => `<text x="${a4n(x)}" y="${a4n(y)}" class="${cls}" text-anchor="${anc}" style="fill:${col}${/\S {2,}\S/.test(String(t)) ? ';white-space:pre' : ''}">${t}</text>`; /* v397: ช่องว่างหลายตัวคั่นกลุ่ม (เช่น 1 + 9   2 + 8) ไม่ยุบเหลือตัวเดียว */
 const r4vRect = (x, y, w, hh, fill = 'none', st = R4VC.ink, sw = 2.6, dash = '') => `<rect x="${a4n(x)}" y="${a4n(y)}" width="${a4n(w)}" height="${a4n(hh)}" fill="${fill}" stroke="${st}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
 const r4vLn = (a, b, col = R4VC.ink, sw = 3, dash = '') => `<path d="M${a4n(a[0])} ${a4n(a[1])} L${a4n(b[0])} ${a4n(b[1])}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
 const r4vDot = (p, col = R4VC.p, r = 5) => `<circle cx="${a4n(p[0])}" cy="${a4n(p[1])}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;

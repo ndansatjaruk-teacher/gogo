@@ -254,21 +254,24 @@ const Q = {
    ========================================================= */
   /* v396 (ผู้ใช้ขอ ด่าน 7 โจทย์ปัญหาการบวก): ① โจทย์อย่างเดียวตัวใหญ่กลางจอ ประโยคสัญลักษณ์ให้เลือกอยู่ข้างล่าง (ไม่มีรูป)
    ② เลือกประโยคถูกแล้ว รูปจึงโผล่มาให้เห็นภาพ พร้อมช่องคำนวณหาคำตอบ */
-function q1StoryTF(bd, ctx, { text, a, b, unit, ar, art2, ask, op, ans }) {
+function q1StoryTF(bd, ctx, { text, a, b, unit, ar, art2, ask, op, ans, opts0, mkVis, hintAns }) { /* v397: ใช้กับ story20 (≤ 20) ด้วย — opts0 ตัวเลือกที่คิดมาแล้ว · mkVis รูปหลังเลือกถูก */
   const card = h('div', { class: 'stf-q' }, text), col = h('div', { class: 'colstack stf' }, card);
   const wrongs = op === '+' ? [[a, '+', b + 1 > 10 - a ? Math.max(0, b - 1) : b + 1], [Math.max(a, b) + 1 > 9 ? 1 : Math.max(a, b) + 1, '+', Math.min(a, b)], [a, '+', a], [b, '+', b], [a, '+', Math.max(0, b - 2)], [a + 1, '+', b]] : [[a, '+', b], [a, '−', b === a ? b - 1 : b + 1], [b, '−', a]];
   const ok1 = w => w.join() !== [a, op, b].join() && w[2] >= 0 && !(w[1] === '−' && w[0] < w[2]) && !(w[1] === '+' && w[0] + w[2] > 10), W = wrongs.filter(ok1).filter((o, i, arr) => arr.findIndex(p => p.join() === o.join()) === i);
-  const opts = shuffle([[a, op, b], ...W.slice(0, 2), ...shuffle(W.slice(2)).slice(0, Math.max(0, 2 - W.slice(0, 2).length))]); /* ตัวเลือกถูกอยู่เสมอ · 3 ตัวเลือก ผลบวกไม่เกิน 10 */
+  const opts = opts0 || shuffle([[a, op, b], ...W.slice(0, 2), ...shuffle(W.slice(2)).slice(0, Math.max(0, 2 - W.slice(0, 2).length))]); /* ตัวเลือกถูกอยู่เสมอ · 3 ตัวเลือก ผลบวกไม่เกิน 10 */
   const lab = h('div', { class: 'cap stf-cap' }, 'เลือกประโยคสัญลักษณ์ที่ตรงกับโจทย์');
   const e = eqRow([a, op, b, '=', '?']), step2 = h('div', { class: 'colstack stf-2', style: { display: 'none' } });
   const ch = choices({ check: (ok, hint) => { if (!ok) { ctx.check(false, hint); return; }
     ch.style.display = 'none'; lab.style.display = 'none'; card.classList.add('sm');
-    const vis = op === '+' ? h('div', { class: 'story' }, groupBox(ar, a, null, { count: true }), h('div', { class: 'verb' }, icon('plus')), groupBox(art2 || ar, b, null, { count: true, delay0: .4 })) : h('div', { class: 'story' }, crossedRow(ar, a, b));
+    const vis = mkVis ? mkVis() : op === '+' ? h('div', { class: 'story' }, groupBox(ar, a, null, { count: true }), h('div', { class: 'verb' }, icon('plus')), groupBox(art2 || ar, b, null, { count: true, delay0: .4 })) : h('div', { class: 'story' }, crossedRow(ar, a, b));
     step2.prepend(vis); step2.style.display = ''; sfx.pop(5); ctx.say(ask || 'ใช่แล้ว! ดูภาพ แล้วหาคำตอบเลย'); } },
     opts.map(o => ({ value: o.join(), node: eqRow([o[0], o[1], o[2], '=', '?'], { sm: true }) })), [a, op, b].join(), { hint: op === '+' ? 'โจทย์บอกจำนวนอะไรบ้าง แล้วถามว่า “ทั้งหมด” ใช้การบวก' : 'จำนวนที่มีอยู่ทั้งหมดเป็นตัวตั้ง ใช้การลบ' });
-  step2.append(h('div', { class: 'rowstack' }, e, answerBox(ctx, ans, { hint: op === '+' ? sumHint(a, b) : `เริ่มที่ ${a} แล้วนับถอยหลัง ${b}` }), h('div', { class: 'cap', style: { fontSize: '20px' } }, unit)));
+  step2.append(h('div', { class: 'rowstack' }, e, answerBox(ctx, ans, { hint: hintAns || (op === '+' ? sumHint(a, b) : `เริ่มที่ ${a} แล้วนับถอยหลัง ${b}`) }), h('div', { class: 'cap', style: { fontSize: '20px' } }, unit)));
   col.append(lab, ch, step2); bd.append(col); ctx.onRight = () => e.fill(ans);
 }
+/* v397: รูปช่วยคิดโจทย์ไม่เกิน 20 — กรอบสิบ 2 กรอบ · บวก: แดง a ฟ้า b · ลบ: มี a จุด ขีดฆ่า b จุดท้าย */
+function q1Frames20(a, b, op) { const n = op === '+' ? a + b : a, col = i => op === '+' ? (i < a ? '' : 'b') : (i >= a - b ? 'gone' : ''), fr = k => { const f = tenFrame(Math.max(0, Math.min(10, n - k * 10)), { w: 'clamp(190px,22vw,250px)', color: i => col(i + k * 10) }); return f; };
+  return h('div', { class: 'rowstack stf-tf' }, fr(0), n > 10 ? fr(1) : null); }
 const sumHint = (a, b) => `เริ่มที่ ${Math.max(a, b)} แล้วนับต่ออีก ${Math.min(a, b)} นะ`;
 Object.assign(Q, {
   /* two groups "a รวมกับ b เป็น ?" practice */
@@ -986,11 +989,12 @@ Object.assign(Q, {
           answerBox(ctx, ans, { hint: op === '+' ? 'ส่วนรวม − ส่วนย่อยที่รู้ = ส่วนย่อยที่หายไป' : x === '?' ? 'ตัวตั้ง = ผลลบ + ตัวลบ' : 'ตัวลบ = ตัวตั้ง − ผลลบ' })); ctx.onRight = () => e.fill(ans); } };
   },
   /* word problem: choose the sentence, then answer */
-  story20({ text, a, b, op, unit }) {
+  story20({ text, a, b, op, unit, textFirst }) {
     const o = op === '+' ? '+' : '−', ans = op === '+' ? a + b : a - b, other = op === '+' ? '−' : '+';
     const opts = shuffle([[a, o, b], [a, other, b], [a, o, b === 1 ? 2 : b - 1]].filter(x => !(x[1] === '−' && x[0] < x[2]))).map(x => x.join(' '));
-    return { prompt: text, say: text,
-      mount(bd, ctx) { const step2 = h('div', { class: 'colstack', style: { display: 'none' } }), e = eqRow([a, o, b, '=', '?']);
+    return { prompt: textFirst ? 'อ่านโจทย์ แล้วเลือกประโยคสัญลักษณ์' : text, say: text, __tf: !!textFirst,
+      mount(bd, ctx) {
+        if (textFirst) return q1StoryTF(bd, ctx, { text, a, b: b, unit, op: o, ans, opts0: opts.map(s => s.split(' ').map((t, i) => i === 1 ? t : +t)), mkVis: () => q1Frames20(a, b, o), hintAns: op === '+' ? `เริ่มที่ ${Math.max(a, b)} แล้วนับต่อ` : `นับต่อจาก ${b} ไปถึง ${a}` }); /* v397 (ผู้ใช้ขอ): แบบเดียวกับด่าน 27 */ const step2 = h('div', { class: 'colstack', style: { display: 'none' } }), e = eqRow([a, o, b, '=', '?']);
         const ch = choices({ check: (ok, hint) => { if (ok) { ch.style.display = 'none'; step2.style.display = ''; sfx.pop(5); ctx.say('ใช่แล้ว! หาคำตอบเลย'); } else ctx.check(false, hint); } }, opts.map(s => { const p = s.split(' '); return { value: s, node: eqRow([p[0], p[1], p[2], '=', '?'], { sm: true }) }; }), [a, o, b].join(' '), { hint: op === '+' ? 'โจทย์ถามว่ารวมกันหรือเพิ่มขึ้น ใช้การบวก' : 'โจทย์ถามว่าเหลือหรือมากกว่ากี่ ใช้การลบ' });
         step2.append(e, h('div', { class: 'rowstack' }, answerBox(ctx, ans, { hint: op === '+' ? `เริ่มที่ ${Math.max(a, b)} แล้วนับต่อ` : `นับต่อจาก ${b} ไปถึง ${a}` }), h('div', { class: 'cap', style: { fontSize: '20px' } }, unit)));
         bd.append(h('div', { class: 'colstack' }, h('div', { class: 'cap' }, '① เลือกประโยคสัญลักษณ์'), ch, step2)); ctx.onRight = () => e.fill(ans); } };
@@ -1023,17 +1027,17 @@ Object.assign(Q, {
       key: [`1 รูป แทนจำนวนกี่${u}?`, 1, 'ดูที่บรรทัด “กำหนดให้” ใต้แผนภูมิ']
     };
     if (P[ask]) { const [q, ans, hint] = P[ask];
-      return { prompt: q, say: q, mount(bd, ctx) { bd.append(chartNode(c, { hl: ['count', 'total', 'diff'].includes(ask) ? (ask === 'count' ? [a] : [a, b]) : null }), answerBox(ctx, ans, { hint })); } }; }
+      return { prompt: q, say: q, mount(bd, ctx) { bd.append(chartNode(c), answerBox(ctx, ans, { hint })); /* v397 (ผู้ใช้ขอ): ไม่ระบายแถวที่ถามเป็นแถบเหลือง ให้เด็กหาเอง */ } }; }
     if (ask === 'most' || ask === 'least') { const r = uniqExt(c, ask === 'most' ? Math.max : Math.min), q = `ข้อใด${ask === 'most' ? 'มากที่สุด' : 'น้อยที่สุด'}?`;
       return { prompt: q, say: q, mount(bd, ctx) { bd.append(chartNode(c)); labelChoices(bd, ctx, c, r.label, ask === 'most' ? 'แถวที่มีรูปยาวที่สุด' : 'แถวที่มีรูปสั้นที่สุด'); } }; }
     if (ask === 'cmp') { const rel = A.n > B.n ? 'มากกว่า' : A.n < B.n ? 'น้อยกว่า' : 'เท่ากับ';
       return { prompt: `จำนวน${A.label} ... จำนวน${B.label}`, say: `จำนวน${A.label} กับจำนวน${B.label} เลือกคำ`, mount(bd, ctx) { const blank = h('span', { class: 'blank' }, '?');
-        bd.append(h('div', { class: 'colstack' }, chartNode(c, { hl: [a, b] }), h('div', { class: 'sentence' }, h('span', { class: 'lab' }, A.label), blank, h('span', { class: 'lab' }, B.label)), choices(ctx, ['มากกว่า', 'น้อยกว่า', 'เท่ากับ'].map(w => ({ value: w, label: w })), rel, { onRight: o => { blank.textContent = o.value; blank.classList.add('filled'); }, hint: 'เทียบความยาวของสองแถว' }))); } }; }
+        bd.append(h('div', { class: 'colstack' }, chartNode(c), h('div', { class: 'sentence' }, h('span', { class: 'lab' }, A.label), blank, h('span', { class: 'lab' }, B.label)), choices(ctx, ['มากกว่า', 'น้อยกว่า', 'เท่ากับ'].map(w => ({ value: w, label: w })), rel, { onRight: o => { blank.textContent = o.value; blank.classList.add('filled'); }, hint: 'เทียบความยาวของสองแถว' }))); } }; }
     if (ask === 'equal') { // data may be shuffled (mixChart) → pick a bigger row and derive how many to add
       if (!c.data.some((d, i) => i !== a && d.n === A.n + k)) { const bigger = c.data.map((d, i) => [d, i]).filter(([d, i]) => i !== a && d.n > A.n);
         if (bigger.length) k = pick(bigger)[0].n - A.n; else { const lo = c.data.map((d, i) => [d, i]).filter(([d]) => d.n < A.n).sort((x, y) => x[0].n - y[0].n)[0]; a = lo[1]; A = c.data[a]; k = c.data.reduce((m, d) => Math.max(m, d.n), 0) - A.n; } }
       const tgt = A.n + k, r = c.data.find((d, i) => i !== a && d.n === tgt), q = `ถ้า${A.label}เพิ่มอีก ${k} ${u} จะเท่ากับข้อใด?`;
-      return { prompt: q, say: q, mount(bd, ctx) { bd.append(chartNode(c, { hl: [a] })); labelChoices(bd, ctx, c, r.label, `${A.n} + ${k} = ${tgt} หาแถวที่มี ${tgt}`, c.data.filter((d, i) => i !== a)); } }; }
+      return { prompt: q, say: q, mount(bd, ctx) { bd.append(chartNode(c)); labelChoices(bd, ctx, c, r.label, `${A.n} + ${k} = ${tgt} หาแถวที่มี ${tgt}`, c.data.filter((d, i) => i !== a)); } }; }
     if (ask === 'same') { const pair = c.data.filter(d => c.data.filter(x => x.n === d.n).length > 1), q = 'ข้อใดมีจำนวนเท่ากัน?';
       const right = pair.map(d => d.label).join(' กับ '), wrongs = shuffle(c.data.filter(d => !pair.includes(d))).slice(0, 2).map((d, i) => `${d.label} กับ ${pair[i % pair.length].label}`);
       return { prompt: q, say: q, mount(bd, ctx) { bd.append(chartNode(c)); bd.append(choices(ctx, shuffle([right, ...wrongs]).map(s => ({ value: s, label: s })), right, { hint: 'หาสองแถวที่มีรูปยาวเท่ากัน' })); bd.querySelectorAll('.opt').forEach(o => o.classList.add('txt')); } }; }

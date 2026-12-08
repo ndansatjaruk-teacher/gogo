@@ -19,7 +19,7 @@ function c7Bal(cx, py, tilt, t0, left, right) {
   return `<path d="M${cx} ${py} L${cx + 56} ${py + 96} H${cx - 56} Z" ${txF('yellow')} stroke-linejoin="round"/><circle cx="${cx - 12}" cy="${py + 58}" r="3.4" fill="#2B2550"/><circle cx="${cx + 12}" cy="${py + 58}" r="3.4" fill="#2B2550"/><path d="M${cx - 7} ${py + 68} q7 6 14 0" stroke="#2B2550" stroke-width="2" fill="none" stroke-linecap="round"/>` +
     `<g class="c7-tilt" style="--t0:${t0}deg;--t1:${tilt}deg;transform-origin:${cx}px ${py}px"><rect x="${cx - r - 6}" y="${py - 6}" width="${2 * r + 12}" height="12" rx="6" ${txL('orange')}/>${pan(cx - r)}${pan(cx + r)}${left(cx - r, py - 10)}${right(cx + r, py - 10)}</g><circle cx="${cx}" cy="${py}" r="8" fill="#fff" stroke="${PAL.yellow[3]}" stroke-width="2.4"/>`;
 }
-const c7TiltOf = d => d === 0 ? 0 : Math.sign(d) * Math.min(10, 4 + Math.abs(d) * 1.6);
+const c7TiltOf = d => d === 0 ? 0 : Math.sign(d) * Math.min(14, 2 + Math.abs(d) * 1.4); /* v397 (ผู้ใช้เจอบั๊ก): เดิมเกิน 4 ลูกคานไม่ขยับเลย ดูเหมือนกดแล้วไม่เกิดอะไร → ทุกลูกที่ใส่คานขยับให้เห็น */
 const c7Marbles = (x, y, n) => range(0, n - 1).map(i => p1Art('marble', x - 40 + (i % 5) * 20, y - Math.floor(i / 5) * 17, 22)).join('');
 const c7Box = (x, y, w, hh, k, lab) => `<rect x="${x - w / 2}" y="${y - hh}" width="${w}" height="${hh}" rx="6" ${txL(k)}/><path d="M${x - w / 2} ${y - hh + 12} h${w}" stroke="${PAL[k][3]}" stroke-width="1.4" opacity=".6"/><rect x="${x - 6}" y="${y - hh}" width="12" height="${hh}" fill="#fff" opacity=".35"/>` + (lab != null ? ad1T(x, y - hh / 2 + 8, lab, { s: 18, c: '#fff' }) : '');
 const c7Truck = (x, y, cargo = '') => `<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="150" height="62" rx="8" ${txL('sky')}/><rect x="150" y="-52" width="54" height="44" rx="10" ${txL('coral')}/><rect x="164" y="-46" width="28" height="18" rx="4" fill="#CFE6FF"/>${cargo}` + txWheel(34, -6, 14) + txWheel(120, -6, 14) + txWheel(180, -6, 14) + '</g>';
@@ -66,7 +66,7 @@ Object.assign(AD1_GAMES, {
         return s; },
       tap(t, st) { if (st.ready) return; const i = +t.slice(1); if (st.sel.length === 2) st.sel = []; if (st.sel.includes(i)) return; st.sel.push(i); sfx.pop && sfx.pop(st.sel.length + 2);
         if (st.sel.length === 2) { const [p, q] = st.sel; if (!st.log.some(([x, y]) => (x === p && y === q) || (x === q && y === p))) st.log.push([p, q]); if (known(st)) st.ready = true; } },
-      solve(st) { st.log = [[0, 1], [1, 2], [0, 2]]; st.sel = []; }, key: st => 'f' + [0, 1, 2].find(i => !st.sel.includes(i)),
+      solve(st) { st.log = [[0, 1], [1, 2], [0, 2]]; st.sel = []; }, key: st => { const done = (p, q) => st.log.some(([x, y]) => (x === p && y === q) || (x === q && y === p)), pr = [[0, 1], [0, 2], [1, 2]].find(([p, q]) => !done(p, q)) || [0, 1]; return 'f' + (st.sel.length === 1 ? (st.sel[0] === pr[0] ? pr[1] : st.sel[0] === pr[1] ? pr[0] : pr[0]) : pr[0]); }, /* v397: ทดสอบเลือกคู่ที่ยังไม่ได้ชั่ง */
       steps: [{ ans: N[ansI], opts: N }], dots: () => [], doneMsg: () => `ถูกต้อง! ${N[ansI]}${most ? 'หนัก' : 'เบา'}ที่สุด` }; },
 
   /* 242 ชั่งเป็นกิโลกรัม: ร้านผลไม้ชั่งตามสั่ง · lv 1 คาดคะเนหนัก/เบากว่า 1 กก. */

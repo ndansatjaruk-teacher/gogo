@@ -537,7 +537,7 @@ const LESSONS_CH3 = [
       { t: '② โจทย์<b>ถาม</b>: <span class="hl2">ภูยังมีลูกอมอยู่กี่เม็ด</span> → คำว่า “แบ่งให้” และ “เหลือ” บอกว่าต้องลบ', v: el => el.append(h('div', { class: 'chips' }, h('span', { class: 'kchip sub' }, 'ให้ไป'), h('span', { class: 'kchip sub' }, 'เหลือ'))) },
       { t: '③ ประโยคสัญลักษณ์ <b>8 − 6 = ☐</b>  ④ ตอบ <span class="hl2">ภูเหลือลูกอม 2 เม็ด</span>', v: el => el.append(eqRow([8, '−', 6, '=', 2]), tenCrossed(8, 6)) }
     ],
-    game: () => shuffle(SUB_PROBLEMS).slice(0, 12).map(p => Q.story(p))
+    game: () => shuffle(SUB_PROBLEMS).slice(0, 12).map(p => Q.story({ ...p, textFirst: true })) /* v397 (ผู้ใช้ขอ): แบบเดียวกับด่าน 27 */
   }
 ];
 /* v356 (ผู้ใช้ขอ): ป.1 บทที่ 3 เมืองลบเลข แบบฝึกหัดเสริมท้ายเกม มีการเคลื่อนไหว (p1sx.js ใช้โครง Q.addPlay) */
@@ -867,7 +867,7 @@ const LESSONS_CH5 = [
       { t: '"มีอยู่ … เพิ่มอีกเท่าไรจึงจะครบ" ใช้การลบ: ข้าวหอมเก็บเงินไว้ 10 บาท ต้องเก็บเพิ่มอีกกี่บาทจึงครบ 20 บาท', v: el => el.append(eqRow([20, '−', 10, '=', 10])) },
       { t: 'เปรียบเทียบ: <b>"มากกว่ากี่ตัว"</b> ใช้การลบ', v: el => el.append(h('div', { class: 'stmt' }, 'ฟาร์มของลุงมีนก 18 ตัว มีเป็ด 15 ตัว จำนวนนกมากกว่าเป็ดกี่ตัว'), eqRow([18, '−', 15, '=', 3])) }
     ],
-    game: () => [Q.story20(WS5_STORY[0]), Q.story20(WS5_STORY[1]), Q.story20(WS5_STORY[2]), Q.story20(WS5_STORY[3]), Q.story20(pick(WS5_STORY.slice(4)))] },
+    game: () => [Q.story20({ ...WS5_STORY[0], textFirst: true }), Q.story20({ ...WS5_STORY[1], textFirst: true }), Q.story20({ ...WS5_STORY[2], textFirst: true }), Q.story20({ ...WS5_STORY[3], textFirst: true }), Q.story20({ ...pick(WS5_STORY.slice(4)), textFirst: true })] }, /* v397 โจทย์กลางจอ เลือกประโยคแล้วจึงเห็นรูป */
   { id: 219, title: 'โจทย์ปัญหาการบวก และโจทย์ปัญหาการลบ (2)', short: 'โจทย์ปัญหา (2)', tone: 'red',
     goal: 'แสดงวิธีหาคำตอบของโจทย์ปัญหาการบวกและการลบ และสร้างโจทย์ปัญหาจากภาพหรือประโยคสัญลักษณ์ได้',
     teach: [
@@ -875,7 +875,7 @@ const LESSONS_CH5 = [
       { t: '"ปลูกมะพร้าว<b>มากกว่า</b>มะขามอยู่ 5 ต้น" ถามว่าปลูกมะพร้าวกี่ต้น → ใช้การ<b>บวก</b>', v: el => el.append(h('div', { class: 'stmt' }, 'สวนของตามีต้นมะขาม 9 ต้น มีต้นมะพร้าวมากกว่าต้นมะขาม 5 ต้น สวนนี้มีต้นมะพร้าวกี่ต้น'), eqRow([9, '+', 5, '=', 14])) },
       { t: '<b>สร้างโจทย์</b>จากประโยคสัญลักษณ์ 20 − 6 = 14 เช่น "มีลูกโป่ง 20 ลูก แตกไป 6 ลูก เหลือ 14 ลูก"', v: el => el.append(eqRow([20, '−', 6, '=', 14]), h('div', { class: 'stmt' }, 'มีลูกโป่ง 20 ลูก แตกไป 6 ลูก เหลือลูกโป่งกี่ลูก')) }
     ],
-    game: () => { const mk = shuffle(WS5_MAKE); return [Q.story20(WS5_STORY[4]), Q.story20(WS5_STORY[5]), Q.pickStory(mk[0]), Q.story20(WS5_STORY[6]), Q.story20(WS5_STORY[7]), Q.pickStory(mk[1])]; } }
+    game: () => { const mk = shuffle(WS5_MAKE); const T = p => Q.story20({ ...p, textFirst: true }); return [T(WS5_STORY[4]), T(WS5_STORY[5]), Q.pickStory(mk[0]), T(WS5_STORY[6]), T(WS5_STORY[7]), Q.pickStory(mk[1])]; } }
 ];
 /* v358 แบบฝึกหัดเสริม ป.1 บทที่ 5 การบวกลบไม่เกิน 20 (p1fv.js) — ต่อท้ายเกมของแต่ละด่าน มีการเคลื่อนไหว สุ่มใหม่ทุกครั้ง */
 [[211, 'c5Piggy', 4, 'กระปุกออมสิน นับต่อจากจำนวนที่มากกว่า'], [212, 'c5Lift', 4, 'ลิฟต์ตึก 20 ชั้น'], [213, 'c5Bus', 3, 'รถบัสครบสิบ'], [214, 'c5Cupcake', 3, 'ร้านคัพเค้ก ขีดฆ่าชิ้นที่กิน'], [215, 'c5Ball', 4, 'ลูกบอลกลิ้งถอยหลัง'],
@@ -974,7 +974,10 @@ const LESSONS_CH6 = [
       { t: 'เปรียบเทียบ: นักเรียนชอบองุ่นมากกว่าแอปเปิลกี่คน?', v: el => el.append(compareRows(C_FRUIT, 2, 4)) },
       { t: 'เรียงจาก<b>มากไปน้อย</b>: หาแถวที่ยาวที่สุดก่อน แล้วไล่ลงไป', v: el => el.append(chartNode(C_SHOP, { sm: true }), h('div', { class: 'word', style: { fontSize: 'clamp(18px,2.2vw,24px)' } }, 'คุกกี้ · เค้ก · ครัวซองต์ · โดนัท · แซนด์วิช')) }
     ],
-    game: () => [Q.chartAsk({ chart: mixChart(C_LOLLI), ask: 'title' }), Q.chartAsk({ chart: mixChart(C_LOLLI), ask: 'count', a: 3 }), Q.chartAsk({ chart: mixChart(C_SHOP), ask: 'most' }), Q.chartAsk({ chart: mixChart(C_SHOP), ask: 'total', a: 1, b: 0 }), Q.chartAsk({ chart: mixChart(C_LOLLI), ask: 'diff', a: 0, b: 4 }), Q.chartAsk({ chart: mixChart(C_MEDAL), ask: 'equal', a: 2, k: 3 }), Q.chartAsk({ chart: mixChart(C_FRUIT), ask: 'total', a: 1, b: 4 }), Q.chartAsk({ chart: mixChart(C_FRUIT), ask: 'cmp', a: 0, b: 1 }), Q.chartAsk({ chart: mixChart(C_FRUIT), ask: 'least' }), Q.chartAsk({ chart: mixChart(C_SHOP), ask: 'order' })] },
+    gameN: 10, /* v397 (ผู้ใช้ขอ): เกมซ้ำ → 10 ข้อ แต่ละข้อถามคนละแบบ แผนภูมิไม่ซ้ำกันติด ๆ และจำนวนในแผนภูมิสุ่มใหม่ทุกข้อ */
+    game: () => { const F = (c, hi = 9) => { const v = shuffle(range(1, hi)).slice(0, c.data.length); return { ...c, data: shuffle(c.data.map((d, i) => ({ ...d, n: v[i] }))) }; }, ab = () => shuffle([0, 1, 2, 3, 4]).slice(0, 2);
+      return [Q.chartAsk({ chart: F(C_LOLLI), ask: 'title' }), Q.chartAsk({ chart: F(C_MEDAL), ask: 'count', a: rnd(0, 4) }), Q.chartAsk({ chart: F(C_SHOP), ask: 'most' }), Q.chartAsk({ chart: F(C_FRUIT, 8), ask: 'key' }), Q.chartAsk((([a, b]) => ({ chart: F(C_LOLLI), ask: 'total', a, b }))(ab())),
+        Q.chartAsk((([a, b]) => ({ chart: F(C_SHOP), ask: 'diff', a, b }))(ab())), Q.chartAsk({ chart: F(C_MEDAL), ask: 'equal', a: rnd(0, 4), k: 2 }), Q.chartAsk({ chart: F(C_FRUIT, 8), ask: 'least' }), Q.chartAsk((([a, b]) => ({ chart: F(C_LOLLI), ask: 'cmp', a, b }))(ab())), Q.chartAsk({ chart: F(C_MEDAL), ask: 'order' })].map((q, n) => (q.__kind = 'chart232-' + n, q)); } }, /* แต่ละข้อเป็นคนละชนิด → เกมเลือกครบ 10 แบบ ไม่ซ้ำ */
   { id: 233, title: 'รอยขีดกับแผนภูมิรูปภาพ', short: 'รอยขีดกับแผนภูมิ', tone: 'orange',
     goal: 'ใช้รอยขีดบันทึกจำนวน อ่านจำนวนจากรอยขีด และนำข้อมูลจากรอยขีดมาเขียนแผนภูมิรูปภาพได้',
     teach: [

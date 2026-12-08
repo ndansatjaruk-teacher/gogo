@@ -43,6 +43,10 @@ const d1dChips = (y, list, cx = 180) => { const w = list.map(t => Math.max(54, e
 /* ---------- ① กระดาน (v269 · ผู้ใช้ขอ): ประเด็นเดียวเต็มหน้า ค่อย ๆ ขึ้นทีละอย่างพร้อมคำพูดของครู (เล่นเอง ไม่ต้องกด)
    ปากกาเขียนเส้น/ตัวหนังสือลงกระดานทีละชิ้น แล้วคำอธิบายของจังหวะนั้นขึ้นใต้กระดาน (พูดออกเสียง) รอให้อ่านจบจึงขึ้นจังหวะถัดไป
    ครบทุกจังหวะแล้วปุ่ม "ถัดไป" จึงกดได้ · ปุ่ม "ดูอีกครั้ง" เล่นใหม่ · window.__D1B_FAST (ทดสอบ) คูณเวลาทั้งหมด ---------- */
+/* v397 (ผู้ใช้ขอ — ดินสอบั๊ก): ตำแหน่งชิ้นส่วนในพิกัดกระดาน — รูปที่ซ้อนเป็น <svg> ข้างใน (หน้าปัดเครื่องชั่ง ไอคอน) getBBox ให้พิกัดของ svg ลูก ดินสอเลยไปค้างผิดที่ · วัดจากตำแหน่งบนจอแทน */
+function d1dBB(svg, e, W, H) { const R = svg.getBoundingClientRect(); if (!R.width) { try { return e.getBBox(); } catch (_) { return null; } } const r = e.getBoundingClientRect(); if (!r.width && !r.height) { try { return e.getBBox(); } catch (_) { return null; } }
+  const k = W / R.width, kh = H / R.height; return { x: (r.left - R.left) * k, y: (r.top - R.top) * kh, width: r.width * k, height: r.height * kh }; }
+function d1dPt(svg, e, q, W, H) { const R = svg.getBoundingClientRect(), m = e.getScreenCTM && e.getScreenCTM(); if (!R.width || !m) return [q.x, q.y]; const p = new DOMPoint(q.x, q.y).matrixTransform(m); return [(p.x - R.left) * W / R.width, (p.y - R.top) * H / R.height]; }
 function d1dBoardDo(o) {
   const W = o.W || 400, H = o.H || 200, S = o.beats, F = () => window.__D1B_FAST || 1;
   const root = h('div', { class: 'd1b ia' }), bd = h('div', { class: 'd1b-bd', style: { maxWidth: `min(1000px, calc((100cqh - 112px) * ${(W / H).toFixed(3)}))` } }), /* v271: รูปทุกขนาด (กระดานของทุกบท) */ cap = h('div', { class: 'd1b-say' }),  dots = h('div', { class: 'd1b-dots' }, ...S.map(() => h('i')));
@@ -52,20 +56,20 @@ function d1dBoardDo(o) {
   const A = (el, kf, op) => el.animate ? el.animate(kf, { fill: 'both', ...op, duration: op.duration * F(), delay: (op.delay || 0) * F() }) : null;
   const pct = ([x, y]) => ({ left: `${(x / W * 100).toFixed(2)}%`, top: `${(y / H * 100).toFixed(2)}%` });
   /* v322 (ผู้ใช้ขอ): รูปใหม่ทั้งรูป (clear) ไม่วาดใหม่หมด — ชิ้นที่เหมือนเดิมทุกอย่างอยู่กับที่ ขึ้นเฉพาะชิ้นที่เพิ่ม/เปลี่ยน ชิ้นที่ไม่มีแล้วค่อย ๆ หายไป */
-  const LEAF = 'path, line, polyline, polygon, rect, circle, ellipse, text', aSig = p => p.tagName + '[' + [...p.attributes].filter(a => a.name !== 'style').map(a => a.name + '=' + a.value).join(',') + ']';
+  const LEAF = 'path, line, polyline, polygon, rect, circle, ellipse, text, svg', leaf = g => { const big = [...g.querySelectorAll('.s9-svg')].filter(x => x.querySelectorAll('path, line, rect, circle, text').length > 24); return [...g.querySelectorAll(LEAF), ...big].filter(e => e.parentNode.closest('svg') === svg && !big.some(x => x !== e && x.contains(e))); } /* v397 (ผู้ใช้ขอ — ดินสอบั๊ก): รูปที่ซ้อนเป็น <svg> (ไอคอน) และรูปละเอียดมาก (หน้าปัดเครื่องชั่ง > 24 ชิ้น) ขึ้นทั้งชิ้นทีเดียว ดินสอไม่ไล่ทีละขีด */, aSig = p => p.tagName + '[' + [...p.attributes].filter(a => a.name !== 'style').map(a => a.name + '=' + a.value).join(',') + ']';
   const sig = (e, root) => { let k = '', p = e.parentNode; while (p && p !== root && p.attributes) { k = aSig(p) + '>' + k; p = p.parentNode; } const c = e.cloneNode(true); c.removeAttribute('style'); return k + c.outerHTML; };
   const ink = (s, old) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'd1b-ink'); g.innerHTML = s; if (typeof sbKeys === 'function') sbKeys(g).forEach(([e, key]) => { e.__k = key; }); lay.append(g);
-    const all = [...g.querySelectorAll(LEAF)]; all.forEach(e => { e.__sig = sig(e, g); });
+    const all = leaf(g); all.forEach(e => { e.__sig = sig(e, g); });
     let els = all; if (old) { const pool = new Map(); old.forEach(e => { if (!pool.has(e.__sig)) pool.set(e.__sig, []); pool.get(e.__sig).push(e); });
       els = all.filter(e => { const L = pool.get(e.__sig); if (!L || !L.length) return true; const o0 = L.pop(); o0.getAnimations && o0.getAnimations().forEach(a => a.cancel()); o0.style.visibility = 'hidden'; o0.__hid = 1; return false; });
       [...pool.values()].flat().forEach(e => { e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); }); }
     let t = 120; const kf = [{ ...pct(pF), t: 0 }];
-    els.forEach(e => { let bb = null; try { bb = e.getBBox(); } catch (_) { } const tag = e.tagName.toLowerCase(), st = e.getAttribute('stroke'), fl = e.getAttribute('fill') || (tag === 'text' ? '' : 'none'), dash = e.getAttribute('stroke-dasharray');
+    els.forEach(e => { const bb = d1dBB(svg, e, W, H); const tag = e.tagName.toLowerCase(), st = e.getAttribute('stroke'), fl = e.getAttribute('fill') || (tag === 'text' ? '' : 'none'), dash = e.getAttribute('stroke-dasharray');
       if (tag === 'text') { const d = Math.min(650, 150 + 40 * (e.textContent || '').length); A(e, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: d, delay: t });
         if (bb) { kf.push({ ...pct([bb.x, bb.y + bb.height * .9]), t }); kf.push({ ...pct([bb.x + bb.width, bb.y + bb.height * .9]), t: t + d }); } t += d; return; }
       if (st && st !== 'none' && fl === 'none' && !dash && e.getTotalLength) { let L = 0; try { L = e.getTotalLength(); } catch (_) { }
         if (L > 1) { const d = Math.max(220, Math.min(900, L * 3)); e.style.strokeDasharray = `${L} ${L + 2}`; A(e, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: d, delay: t, easing: 'ease-in-out' });
-          for (let j = 0; j <= 4; j++) { let q = null; try { q = e.getPointAtLength(L * j / 4); } catch (_) { } if (q) kf.push({ ...pct([q.x, q.y]), t: t + d * j / 4 }); } t += d; return; } }
+          for (let j = 0; j <= 4; j++) { let q = null; try { q = e.getPointAtLength(L * j / 4); } catch (_) { } if (q) kf.push({ ...pct(d1dPt(svg, e, q, W, H)), t: t + d * j / 4 }); } t += d; return; } }
       const d = Math.max(40, Math.min(160, 1600 / els.length)), op = +(e.getAttribute('opacity') || 1); A(e, [{ opacity: 0 }, { opacity: op }], { duration: Math.max(180, d * 1.6), delay: t }); if (bb) kf.push({ ...pct([bb.x + bb.width / 2, bb.y + bb.height / 2]), t: t + d / 2 }); t += d; });
     if (kf.length > 1) { const last = kf[kf.length - 1]; pF = [parseFloat(last.left) / 100 * W, parseFloat(last.top) / 100 * H]; pen.classList.add('on'); A(pen, kf.map(f => ({ left: f.left, top: f.top, offset: Math.min(1, f.t / (t || 1)) })), { duration: t, easing: 'linear' }); }
     return t + 150; };
@@ -73,7 +77,7 @@ function d1dBoardDo(o) {
   const step = () => { tm = null; if (!root.isConnected) return; if (k >= S.length) { end(); return; } const b = S[k]; dots.children[k].className = 'on'; k++; phase = 'ink'; cur = b; tip.classList.remove('wait');
     if (b.hide && b.hide.length) { const c = {}; b.hide.forEach(x => { c[x] = (c[x] || 0) + 1; }); lay.querySelectorAll('*').forEach(e => { if (e.__k && c[e.__k] > 0) { c[e.__k]--; e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 }); } }); } /* v272: ส่วนที่รูปถัดไปไม่มีแล้ว ค่อย ๆ หายไป (รูปเดิมอยู่ต่อ ไม่วาดใหม่) */
     if (b.off) b.off.forEach(sel => svg.querySelectorAll(sel).forEach(e => A(e, [{ opacity: 1 }, { opacity: .12 }], { duration: 300 })));
-    let old = null; if (b.clear) { old = [...lay.querySelectorAll('.d1b-ink')].filter(g => !g.__gone).flatMap(g => { g.__gone = 1; return [...g.querySelectorAll(LEAF)]; }).filter(e => !e.__hid && e.__sig); if (!b.ink) old.forEach(e => { e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); }); } /* v271: รูปใหม่ทั้งรูป → รูปเดิมหายไป · v322: ยกเว้นชิ้นที่เหมือนเดิม */
+    let old = null; if (b.clear) { old = [...lay.querySelectorAll('.d1b-ink')].filter(g => !g.__gone).flatMap(g => { g.__gone = 1; return leaf(g); }).filter(e => !e.__hid && e.__sig); if (!b.ink) old.forEach(e => { e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); }); } /* v271: รูปใหม่ทั้งรูป → รูปเดิมหายไป · v322: ยกเว้นชิ้นที่เหมือนเดิม */
     const d1 = b.ink ? ink(b.ink, b.ink ? old : null) : 0; speak(b.t); /* v396 (ผู้ใช้ขอ): คำอธิบายขึ้นพร้อมดินสอเริ่มเขียน — ข้อความใต้กระดานตรงกับสิ่งที่ดินสอกำลังเขียน ไม่ค้างของขั้นก่อน */
     tm = setTimeout(() => { if (!root.isConnected) return; pen.classList.remove('on'); phase = 'talk'; tip.classList.add('wait'); }, d1 * F()); }; /* v272 (ผู้ใช้ขอ): ไม่ไปขั้นถัดไปเอง — รอแตะ / Space / ถัดไป */
   const again = h('button', { class: 'btn sm ia d1b-again', style: { display: 'none' }, onclick: e => { e.stopPropagation(); clearTimeout(tm); svg.querySelectorAll('*').forEach(x => x.getAnimations && x.getAnimations().forEach(a => a.cancel())); lay.innerHTML = ''; k = 0; pF = [W * .92, H * .9];
