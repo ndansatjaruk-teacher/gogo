@@ -183,6 +183,7 @@ grades/p3/p3jb.js
 grades/p3/p3tmd.js
 grades/p3/p3jt.js
 grades/p3/p3sd.js
+grades/p3/p3js.js
 grades/p3/p3cd.js
 grades/p3/p3fd.js
 grades/p3/p3kd.js
