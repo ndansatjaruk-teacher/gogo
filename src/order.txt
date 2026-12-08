@@ -194,6 +194,7 @@ grades/p3/p3jk.js
 grades/p3/p3dd.js
 grades/p3/p3jd.js
 grades/p3/p3ld.js
+grades/p3/p3jl.js
 grades/p3/p3wd.js
 grades/p3/p3vd.js
 grades/p3/p3md.js
