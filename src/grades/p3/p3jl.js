@@ -13,7 +13,7 @@
    1331 c3lStory  โจทย์คูณหาร: วิ่งรอบสนาม / ตัดเชือกเป็นเส้นละ 50 ซม. (ต้องเปลี่ยนหน่วยก่อน) / แบ่งริบบิ้น
    ไฟล์นี้อยู่หลัง p3ld.js · ตัวเลขไม่เกิน 100,000
    ========================================================= */
-const j3lU2 = (a, b, U0, U1) => b ? `${fmt(a)} ${U0} ${fmt(b)} ${U1}` : `${fmt(a)} ${U0}`;
+const j3lU2 = (a, b, U0, U1) => !a && b ? `${fmt(b)} ${U1}` : b ? `${fmt(a)} ${U0} ${fmt(b)} ${U1}` : `${fmt(a)} ${U0}`;
 const j3lKM = v => v >= 1000 ? j3lU2(Math.floor(v / 1000), v % 1000, 'กม.', 'ม.') : `${fmt(v)} ม.`;
 const j3lMC = v => v >= 100 ? j3lU2(Math.floor(v / 100), v % 100, 'ม.', 'ซม.') : `${v} ซม.`;
 const j3lCM = v => j3lU2(Math.floor(v / 10), v % 10, 'ซม.', 'มม.');
@@ -29,6 +29,23 @@ const J3L_TOOL = [['ความยาวของดินสอ', 'pencil', 'r
   ['รอบเอวของน้องฟ้า', 'girl', 'tape', 'ซม.', ['มม.', 'กม.']], ['รอบลำต้นของต้นไม้', 'tree', 'tape', 'ซม.', ['มม.', 'กม.']]];
 const J3L_UNIT = [['ความหนาของเหรียญ', 'coin', 'มม.', ['ม.', 'กม.']], ['ความยาวของเต่าทอง', 'ladybug', 'มม.', ['ม.', 'กม.']], ['ระยะทางจากบ้านไปตลาด', 'map', 'กม.', ['มม.', 'ซม.']], ['ระยะทางจากกรุงเทพฯ ไปเชียงใหม่', 'car', 'กม.', ['ซม.', 'มม.']], ['ความสูงของตึก', 'building', 'ม.', ['มม.', 'กม.']]];
 const J3L_UN = ['กม.', 'ม.', 'ซม.', 'มม.'], J3L_F = [1000, 100, 10];
+
+/* เกมตั้งบวก/ลบสองหน่วย (U = [หน่วยใหญ่, หน่วยเล็ก, อัตรา]) · ขั้น 1 หน่วยเล็ก (ตัวเลือก = ข้อผิดพลาดที่พบบ่อย) · ขั้น 2 คำตอบ · deco(svg) แต่งภาพ — ใช้ในบทความยาว น้ำหนัก ปริมาตร เงิน */
+function j3lColG(U, A0, A1, B0, B1, op, deco = s => s) { const R = U[2];
+    const f = (a, b) => j3lU2(a, b, U[0], U[1]), sm = A1 + B1, tp = A1 + R, bt = tp - B1, X1 = op === '+' ? sm - R : bt, X0 = op === '+' ? A0 + B0 + 1 : A0 - 1 - B0;
+    const s0 = op === '+' ? { ans: `${fmt(sm - R)} ${U[1]} ทด 1 ${U[0]}`, w: [`${fmt(sm)} ${U[1]}`, `${fmt(sm - R)} ${U[1]} ไม่ต้องทด`] } : { ans: `กระจาย ${fmt(tp)} − ${fmt(B1)} = ${fmt(bt)} ${U[1]}`, w: [`${fmt(B1)} − ${fmt(A1)} = ${fmt(B1 - A1)} ${U[1]}`, `${fmt(A1)} − ${fmt(B1)} ไม่ได้ ตอบ 0 ${U[1]}`] };
+    const fin = f(X0, X1), wr = op === '+' ? [f(A0 + B0, X1), f(A0 + B0, sm)] : [f(A0 - B0, B1 - A1), f(A0 - B0, X1)];
+    return { ready: true,
+      ask: st => st.done ? `${f(A0, A1)} ${op} ${f(B0, B1)} = ${fin}` : st.step === 0 ? `เริ่มที่หน่วยเล็ก (${U[1]}) — ข้อใดถูก` : `${f(A0, A1)} ${op} ${f(B0, B1)} เท่ากับเท่าใด`,
+      hint: st => st.step === 0 ? (op === '+' ? `${A1} + ${B1} = ${sm} ครบ ${fmt(R)} ${U[1]} = 1 ${U[0]} ต้องทด` : `${A1} ลบ ${B1} ไม่ได้ กระจาย 1 ${U[0]} = ${fmt(R)} ${U[1]} → ${fmt(tp)} − ${fmt(B1)}`) : op === '+' ? `${U[0]}: ${A0} + ${B0} + 1 (ที่ทด)` : `${U[0]}: ${A0} − 1 (กระจายไปแล้ว) − ${B0}`,
+      draw(st) { const x1 = 260, x2 = 400; let s = j3Bg() + `<rect x="130" y="24" width="340" height="250" rx="18" fill="#FFFDF6" stroke="#C9B07A" stroke-width="2.5"/>` + ad1T(x1, 56, U[0], { s: 17, c: '#2F7BC0', th: 1 }) + ad1T(x2, 56, U[1], { s: 17, c: '#2F7BC0', th: 1 }) + `<path d="M${(x1 + x2) / 2} 40 V246" stroke="#D9D3EC" stroke-width="2"/>`;
+        const dim = op === '−' && st.step >= 1; s += ad1T(x1, 104, fmt(A0), { s: 28, c: dim ? '#A9A3C3' : '#2B2550' }) + ad1T(x2, 104, fmt(A1), { s: 28, c: dim ? '#A9A3C3' : '#2B2550' });
+        if (dim) s += `<path d="M${x1 - 24} 108 L${x1 + 24} 80 M${x2 - 30} 108 L${x2 + 30} 80" stroke="#E5487A" stroke-width="2.5"/>` + ad1T(x1, 76, fmt(A0 - 1), { s: 17, c: '#E5487A' }) + ad1T(x2, 76, fmt(tp), { s: 17, c: '#E5487A' });
+        if (op === '+' && st.step >= 1) s += ad1T(x1, 76, '+1', { s: 17, c: '#E5487A' });
+        s += ad1T(170, 154, op, { s: 28 }) + ad1T(x1, 154, fmt(B0), { s: 28 }) + ad1T(x2, 154, fmt(B1), { s: 28 }) + `<path d="M150 172 H450" stroke="#2B2550" stroke-width="3"/>`;
+        if (st.step >= 1) s += ad1T(x2, 220, fmt(X1), { s: 28, c: '#1E9C70' }); if (st.done) s += ad1T(x1, 220, fmt(X0), { s: 28, c: '#1E9C70' });
+        return deco(s); },
+      steps: [{ ans: s0.ans, opts: shuffle([s0.ans, ...s0.w]), wide: true }, { ans: fin, opts: j3lUniq(fin, [...wr, f(X0 + (op === '+' ? -1 : 1), X1)]), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${f(A0, A1)} ${op} ${f(B0, B1)} = ${fin}` }; }
 
 Object.assign(AD1_GEN, Object.fromEntries(['c3lCut', 'c3lMeter', 'c3lTrail', 'c3lTool', 'c3lSpan', 'c3lStair', 'c3lSnake', 'c3lJoin', 'c3lFence', 'c3lMap', 'c3lStory'].map(k => [k, i => [i, 0, i % 3]])));
 
@@ -170,20 +187,7 @@ Object.assign(AD1_GAMES, {
   /* 1328 ตั้งบวก / ลบ สองหน่วย */
   c3lJoin(_i, _b, _m, r) { const lv = r.lv || 0, op = lv === 1 || (lv === 2 && rnd(0, 1)) ? '−' : '+', U = lv === 0 ? ['ซม.', 'มม.', 10] : lv === 1 ? ['ม.', 'ซม.', 100] : ['กม.', 'ม.', 1000], R = U[2];
     let A0, A1, B0, B1; do { A0 = lv === 2 ? rnd(2, 9) : rnd(12, 68); B0 = lv === 2 ? rnd(1, A0 - 1) : rnd(5, A0 - 3); A1 = rnd(1, R - 1); B1 = rnd(1, R - 1); } while (op === '+' ? A1 + B1 < R || A1 + B1 === R : A1 >= B1);
-    const f = (a, b) => j3lU2(a, b, U[0], U[1]), sm = A1 + B1, tp = A1 + R, bt = tp - B1, X1 = op === '+' ? sm - R : bt, X0 = op === '+' ? A0 + B0 + 1 : A0 - 1 - B0;
-    const s0 = op === '+' ? { ans: `${fmt(sm - R)} ${U[1]} ทด 1 ${U[0]}`, w: [`${fmt(sm)} ${U[1]}`, `${fmt(sm - R)} ${U[1]} ไม่ต้องทด`] } : { ans: `กระจาย ${fmt(tp)} − ${fmt(B1)} = ${fmt(bt)} ${U[1]}`, w: [`${fmt(B1)} − ${fmt(A1)} = ${fmt(B1 - A1)} ${U[1]}`, `${fmt(A1)} − ${fmt(B1)} ไม่ได้ ตอบ 0 ${U[1]}`] };
-    const fin = f(X0, X1), wr = op === '+' ? [f(A0 + B0, X1), f(A0 + B0, sm)] : [f(A0 - B0, B1 - A1), f(A0 - B0, X1)];
-    return { ready: true,
-      ask: st => st.done ? `${f(A0, A1)} ${op} ${f(B0, B1)} = ${fin}` : st.step === 0 ? `เริ่มที่หน่วยเล็ก (${U[1]}) — ข้อใดถูก` : `${f(A0, A1)} ${op} ${f(B0, B1)} เท่ากับเท่าใด`,
-      hint: st => st.step === 0 ? (op === '+' ? `${A1} + ${B1} = ${sm} ครบ ${fmt(R)} ${U[1]} = 1 ${U[0]} ต้องทด` : `${A1} ลบ ${B1} ไม่ได้ กระจาย 1 ${U[0]} = ${fmt(R)} ${U[1]} → ${fmt(tp)} − ${fmt(B1)}`) : op === '+' ? `${U[0]}: ${A0} + ${B0} + 1 (ที่ทด)` : `${U[0]}: ${A0} − 1 (กระจายไปแล้ว) − ${B0}`,
-      draw(st) { const x1 = 260, x2 = 400; let s = j3Bg() + `<rect x="130" y="24" width="340" height="250" rx="18" fill="#FFFDF6" stroke="#C9B07A" stroke-width="2.5"/>` + ad1T(x1, 56, U[0], { s: 17, c: '#2F7BC0', th: 1 }) + ad1T(x2, 56, U[1], { s: 17, c: '#2F7BC0', th: 1 }) + `<path d="M${(x1 + x2) / 2} 40 V246" stroke="#D9D3EC" stroke-width="2"/>`;
-        const dim = op === '−' && st.step >= 1; s += ad1T(x1, 104, fmt(A0), { s: 28, c: dim ? '#A9A3C3' : '#2B2550' }) + ad1T(x2, 104, fmt(A1), { s: 28, c: dim ? '#A9A3C3' : '#2B2550' });
-        if (dim) s += `<path d="M${x1 - 24} 108 L${x1 + 24} 80 M${x2 - 30} 108 L${x2 + 30} 80" stroke="#E5487A" stroke-width="2.5"/>` + ad1T(x1, 76, fmt(A0 - 1), { s: 17, c: '#E5487A' }) + ad1T(x2, 76, fmt(tp), { s: 17, c: '#E5487A' });
-        if (op === '+' && st.step >= 1) s += ad1T(x1, 76, '+1', { s: 17, c: '#E5487A' });
-        s += ad1T(170, 154, op, { s: 28 }) + ad1T(x1, 154, fmt(B0), { s: 28 }) + ad1T(x2, 154, fmt(B1), { s: 28 }) + `<path d="M150 172 H450" stroke="#2B2550" stroke-width="3"/>`;
-        if (st.step >= 1) s += ad1T(x2, 220, fmt(X1), { s: 28, c: '#1E9C70' }); if (st.done) s += ad1T(x1, 220, fmt(X0), { s: 28, c: '#1E9C70' });
-        return s + p1Move('p1-sway', p1Art('frog', 530, 280, 52), -.3); },
-      steps: [{ ans: s0.ans, opts: shuffle([s0.ans, ...s0.w]), wide: true }, { ans: fin, opts: j3lUniq(fin, [...wr, f(X0 + (op === '+' ? -1 : 1), X1)]), wide: true }], dots: () => [], doneMsg: () => `ถูกต้อง! ${f(A0, A1)} ${op} ${f(B0, B1)} = ${fin}` }; },
+    return j3lColG(U, A0, A1, B0, B1, op, s => s + p1Move('p1-sway', p1Art('frog', 530, 280, 52), -.3)); },
 
   /* 1329 รั้วไม้ไผ่ (คูณ) / แบ่งเชือก (หาร) */
   c3lFence(_i, _b, _m, r) { const lv = r.lv || 0;
