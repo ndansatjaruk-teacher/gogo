@@ -2017,6 +2017,7 @@ button.h6-node.btn{min-height:0}
 .pz-svg .pz-t{font:800 18px var(--font-th,inherit);fill:var(--ink)}
 .pz-svg .pz-n{font:700 15px var(--font-th,inherit);fill:#2B2550}
 .pz-svg .pz-v{font:800 16px var(--font-num);fill:#2B2550}
+.pz-svg text,.pz-svg .pz-n,.pz-svg .pz-v{pointer-events:none} /* v413: แตะตัวเลข/ชื่อบนชิ้นวงกลม = แตะชิ้นนั้น (เดิมตัวหนังสือบังการแตะ) */
 .pz-svg .pz-o{font:700 14.5px var(--font-th,inherit);fill:#2B2550}
 .pz-svg .pz-sec.ia,.pz-svg .pz-hit{cursor:pointer}
 .pz-h{cursor:grab}
@@ -5567,6 +5568,19 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .shq-row{gap:clamp(20px,3vw,44px);align-items:center}
 .shq-row .opts{flex-direction:column}
 .sc-nm{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);white-space:nowrap;padding:3px 10px;border-radius:999px;background:#2B2550;color:#fff;font-size:clamp(13px,1.4vw,16px);font-weight:700;pointer-events:none;z-index:3;animation:popIn .35s var(--spring)}
+
+/* v413 ล้อกลิ้ง 1 รอบ (p6od.js c8dRoll anim) */
+.c8d-move{animation:c8dmove 2.6s .9s cubic-bezier(.45,.05,.55,.95) both}
+.c8d-spin{transform-box:view-box;animation:c8dspin 2.6s .9s cubic-bezier(.45,.05,.55,.95) both}
+.c8d-draw{animation:c8ddraw 2.6s .9s cubic-bezier(.45,.05,.55,.95) both}
+@keyframes c8dmove{from{transform:translateX(var(--L,0))}to{transform:none}}
+@keyframes c8dspin{from{transform:rotate(-360deg)}to{transform:rotate(0deg)}}
+@keyframes c8ddraw{to{stroke-dashoffset:0}}
+.c8d-fly{transform-box:view-box;animation:c8dfly 1.3s .9s cubic-bezier(.45,.05,.4,1) both}
+@keyframes c8dfly{from{transform:translate(var(--tx,0),var(--ty,0)) rotate(var(--r,0deg))}to{transform:none}}
+.c8d-peel{animation:c8dpeel 2.6s .9s cubic-bezier(.45,.05,.55,.95) both}
+@keyframes c8dpeel{from{stroke-dashoffset:0}to{stroke-dashoffset:var(--C,0)}}
+@media (prefers-reduced-motion: reduce){.c8d-move,.c8d-spin,.c8d-draw,.c8d-peel,.c8d-fly{animation:none}.c8d-peel{opacity:0}.c8d-draw{stroke-dashoffset:0!important}}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -16496,7 +16510,8 @@ function simNetOne(kind, n) { // prism | pyr
   let t = 0, raf = 0, yaw = .5, pitch = .95, drag = null, opened = 0, folded = 0; const wait = h6wait(), fig = h('div', { class: 't6-board ia drag s9-view' }), notes = s9Notes('กด “คลี่ออก” แล้วดูว่ามีรูปอะไรบ้าง');
   const N = kind === 'prism' ? s9netPrism(n) : s9netPyr(n), T3 = S9_TH[n];
   const draw = () => { fig.innerHTML = s9faces(s9fold(N, t), { yaw, pitch, W: 420, H: 300 }); };
-  const anim = (to, then) => { cancelAnimationFrame(raf); const t0 = performance.now(), from = t; const f = x => { const q = Math.min(1, (x - t0) / 1300); t = from + (to - from) * (q < .5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2); draw(); if (q < 1) raf = requestAnimationFrame(f); else then && then(); }; raf = requestAnimationFrame(f); };
+  let pend = null; /* v413: กด “พับ” ระหว่างกำลังคลี่ (หรือกลับกัน) — เดิมงานของปุ่มแรกหายไป ต้องกดใหม่ทั้งคู่ */
+  const anim = (to, then) => { cancelAnimationFrame(raf); if (pend) { const p0 = pend; pend = null; p0(); } pend = then || null; const t0 = performance.now(), from = t; const f = x => { const q = Math.min(1, (x - t0) / 1300); t = from + (to - from) * (q < .5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2); draw(); if (q < 1) raf = requestAnimationFrame(f); else { const p0 = pend; pend = null; p0 && p0(); } }; raf = requestAnimationFrame(f); };
   fig.addEventListener('pointerdown', e => { e.preventDefault(); drag = [e.clientX, e.clientY, yaw, pitch]; try { fig.setPointerCapture(e.pointerId); } catch (_) { } });
   fig.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * .012; pitch = Math.max(-.2, Math.min(1.5, drag[3] + (e.clientY - drag[1]) * .01)); draw(); });
   fig.addEventListener('pointerup', () => { drag = null; });
@@ -16534,7 +16549,7 @@ function simCubeNet() {
     else anim(.42, 900, () => { sfx.no(); fig.classList.remove('s9-shake'); void fig.offsetWidth; fig.classList.add('s9-shake');
       res(false, '✗ <b>พับไม่ได้</b> — มีหน้าชนกัน/ซ้อนกัน และมีด้านที่ไม่มีหน้าปิด รูปคลี่นี้<b>ใช้ไม่ได้</b>');
       setTimeout(() => anim(1, 700, () => { busy = false; fig.classList.remove('s9-shake'); tried.add(kind); done(); }), 650); }); };
-  const done = () => { if ([...tried].some(k => s9isCube(s9netCube(S9_CUBENETS[k]))) && [...tried].some(k => !s9isCube(s9netCube(S9_CUBENETS[k])))) teachDone(wait); };
+  const done = () => { const g = [...tried].some(k => s9isCube(s9netCube(S9_CUBENETS[k]))), b = [...tried].some(k => !s9isCube(s9netCube(S9_CUBENETS[k]))); if (g && b) teachDone(wait); else out.insertAdjacentHTML('beforeend', `<br><span style="color:#7E6ED6">ลองเลือกอีกแบบที่คิดว่า<b>${g ? 'พับไม่ได้' : 'พับได้'}</b> แล้วกด “พับ” ดูด้วย</span>`); }; /* v413: บอกว่าต้องลองอีกแบบ — เดิมพับแต่แบบที่ได้ ปุ่มถัดไปไม่ปลดล็อกโดยไม่บอกเหตุผล */
   const keys = ['t1', 't2', 't5', 't6', 'x1', 'x3'];
   const pick = h('div', { class: 'k7-cards s9-netpick' }, ...keys.map((k, i) => h('button', { class: 'k7-card ia' + (k === kind ? ' on' : ''), html: s9netSVG(s9netCube(S9_CUBENETS[k]), { W: 200, H: 130, mono: true }) + `<span class="k7-q">แบบ ${i + 1}</span>`,
     onclick: e => { e.stopPropagation(); if (busy) return; kind = k; t = 1; sfx.page(); pick.querySelectorAll('.k7-card').forEach(c => c.classList.toggle('on', c === e.currentTarget)); res(true, ''); out.className = 's9-res'; draw(); } })));
@@ -39924,7 +39939,7 @@ function d1dBoardDo(o) {
   const A = (el, kf, op) => el.animate ? el.animate(kf, { fill: 'both', ...op, duration: op.duration * F(), delay: (op.delay || 0) * F() }) : null;
   const pct = ([x, y]) => ({ left: `${(x / W * 100).toFixed(2)}%`, top: `${(y / H * 100).toFixed(2)}%` });
   /* v322 (ผู้ใช้ขอ): รูปใหม่ทั้งรูป (clear) ไม่วาดใหม่หมด — ชิ้นที่เหมือนเดิมทุกอย่างอยู่กับที่ ขึ้นเฉพาะชิ้นที่เพิ่ม/เปลี่ยน ชิ้นที่ไม่มีแล้วค่อย ๆ หายไป */
-  const LEAF = 'path, line, polyline, polygon, rect, circle, ellipse, text, svg', leaf = g => { const big = [...g.querySelectorAll('.s9-svg')].filter(x => x.querySelectorAll('path, line, rect, circle, text').length > 24); return [...g.querySelectorAll(LEAF), ...big].filter(e => e.parentNode.closest('svg') === svg && !big.some(x => x !== e && x.contains(e))); } /* v397 (ผู้ใช้ขอ — ดินสอบั๊ก): รูปที่ซ้อนเป็น <svg> (ไอคอน) และรูปละเอียดมาก (หน้าปัดเครื่องชั่ง > 24 ชิ้น) ขึ้นทั้งชิ้นทีเดียว ดินสอไม่ไล่ทีละขีด */, aSig = p => p.tagName + '[' + [...p.attributes].filter(a => a.name !== 'style').map(a => a.name + '=' + a.value).join(',') + ']';
+  const LEAF = 'path, line, polyline, polygon, rect, circle, ellipse, text, svg', leaf = g => { const big = [...g.querySelectorAll('.s9-svg')].filter(x => x.querySelectorAll('path, line, rect, circle, text').length > 24); return [...g.querySelectorAll(LEAF), ...big].filter(e => e.parentNode.closest('svg') === svg && !e.closest('.d1b-live') && !big.some(x => x !== e && x.contains(e))); } /* v413: .d1b-live = ภาพที่เคลื่อนไหวเอง (ล้อกลิ้ง) ไม่ต้องให้ดินสอวาด */ /* v397 (ผู้ใช้ขอ — ดินสอบั๊ก): รูปที่ซ้อนเป็น <svg> (ไอคอน) และรูปละเอียดมาก (หน้าปัดเครื่องชั่ง > 24 ชิ้น) ขึ้นทั้งชิ้นทีเดียว ดินสอไม่ไล่ทีละขีด */, aSig = p => p.tagName + '[' + [...p.attributes].filter(a => a.name !== 'style').map(a => a.name + '=' + a.value).join(',') + ']';
   const sig = (e, root) => { let k = '', p = e.parentNode; while (p && p !== root && p.attributes) { k = aSig(p) + '>' + k; p = p.parentNode; } const c = e.cloneNode(true); c.removeAttribute('style'); return k + c.outerHTML; };
   const ink = (s, old) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'd1b-ink'); g.innerHTML = s; if (typeof sbKeys === 'function') sbKeys(g).forEach(([e, key]) => { e.__k = key; }); lay.append(g);
     const all = leaf(g); all.forEach(e => { e.__sig = sig(e, g); });
@@ -55304,6 +55319,12 @@ XA(579, () => [...xChartQs(C3_PASS, 'ร้อยละ', 2), ...xChartQs(C3_DAM
    ========================================================= */
 const H6C = { ink: '#2B2550', p: '#E5487A', b: '#2F7BC0', g: '#1B8862', o: '#EC7F1E', v: '#7C5CE0', fade: '#B7AED3', y: '#FFE7A8', sky: '#DCEBFA', m: '#FDE2EA', bad: '#D9534F', mint: '#DDF5EA' };
 const h6dT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => r4dTx(x, y, t, col, cls, anc);
+/* v413 (ผู้ใช้ขอ: ให้เห็นการเคลื่อนไหวจริง) คลี่รอบรูป: แต่ละด้านของรูป P หลุดออกมาหมุนวางต่อกันบนเส้นตรง y เริ่มที่ x0 ทีละด้าน (ยาวเท่าด้านจริงในภาพ) */
+const h6dUnroll = (P, y, x0, cols, labs = []) => { let x = x0, s = '', t = '';
+  P.forEach((A, i) => { const B = P[(i + 1) % P.length], len = Math.hypot(B[0] - A[0], B[1] - A[1]), ang = Math.atan2(B[1] - A[1], B[0] - A[0]) * 180 / Math.PI;
+    s += `<g class="d1b-live"><g class="c8d-fly" style="--tx:${a4n(A[0] - x)}px;--ty:${a4n(A[1] - y)}px;--r:${a4n(ang)}deg;transform-origin:${a4n(x)}px ${y}px;animation-delay:${(.9 + i * .75).toFixed(2)}s"><path d="M${a4n(x)} ${y} H${a4n(x + len)}" stroke="${cols[i % cols.length]}" stroke-width="6" stroke-linecap="round"/></g></g>`;
+    if (labs[i] != null) t += h6dT(x + len / 2, y + 24, labs[i], H6C.ink, 'r4d-sm'); x += len; });
+  return `<path d="M${a4n(x0 - 6)} ${y + 10} V${y - 10}" stroke="${H6C.ink}" stroke-width="2"/><path d="M${a4n(x + 6)} ${y + 10} V${y - 10}" stroke="${H6C.ink}" stroke-width="2"/>` + s + t; };
 const h6dB = (title, beats, fin, o = {}) => d1dBoard(title, { W: o.W || 400, H: o.H || 240, fig: o.fig || '', beats, fin });
 const h6dTry = (id, mk, title) => g5dTry(id, mk, title);
 const h6dDot = (x, y, col = H6C.b, r = 8) => `<circle cx="${a4n(x)}" cy="${a4n(y)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="2"/>`;
@@ -56385,9 +56406,12 @@ const G6D_TEACH = {
 
   /* ด่าน 6 มุมภายใน */
   806: L => { const COL = ['#FF7B86', '#6FB2F5', '#4FD1A1'], P = [[150, 40], [50, 160], [300, 160]], inf = t6info(P), cx = 200, cy = 214, r = 44; let a = 180, wed = '';
-    inf.A.forEach((v, i) => { const a2 = a - v, p1 = [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)], p2 = [cx + r * Math.cos(a2 * Math.PI / 180), cy - r * Math.sin(a2 * Math.PI / 180)]; wed += `<path d="M${cx} ${cy} L${a4n(p1[0])} ${a4n(p1[1])} A${r} ${r} 0 0 1 ${a4n(p2[0])} ${a4n(p2[1])} Z" fill="${COL[i]}" fill-opacity=".8" stroke="#fff" stroke-width="1.4"/>`; a = a2; });
+    inf.A.forEach((v, i) => { const a2 = a - v, p1 = [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)], p2 = [cx + r * Math.cos(a2 * Math.PI / 180), cy - r * Math.sin(a2 * Math.PI / 180)];
+      /* v413 (ผู้ใช้ขอ: ให้เห็นการเคลื่อนไหวจริง) มุมแต่ละมุมเริ่มอยู่ที่มุมของรูปสามเหลี่ยม แล้วลอย + หมุนมาต่อกันบนเส้นตรงทีละมุม */
+      const V = P[i], ang = q => Math.atan2(-(q[1] - V[1]), q[0] - V[0]) * 180 / Math.PI, o = P.filter((_, j) => j !== i), t1 = ang(o[0]), t2 = ang(o[1]), lo = Math.abs(((t2 - t1 + 360) % 360) - v) < 2 ? t1 : t2, dl = (a2 - lo + 720) % 360;
+      wed += `<g class="d1b-live"><g class="c8d-fly" style="--tx:${a4n(V[0] - cx)}px;--ty:${a4n(V[1] - cy)}px;--r:${a4n(dl)}deg;transform-origin:${cx}px ${cy}px;animation-delay:${(.9 + i * 1.1).toFixed(1)}s"><path d="M${cx} ${cy} L${a4n(p1[0])} ${a4n(p1[1])} A${r} ${r} 0 0 1 ${a4n(p2[0])} ${a4n(p2[1])} Z" fill="${COL[i]}" fill-opacity=".8" stroke="#fff" stroke-width="1.4"/></g></g>`; a = a2; });
     return [
-      h6dB('ฉีกมุม 3 มุมมาเรียงกัน', [[g6dTri(P, { names: ['A', 'B', 'C'], arcs: [0, 1, 2], arcCol: COL, angles: [true, true, true] }), `มุม ${inf.A.join('°, ')}°`], [wed + `<path d="M120 ${cy} H280" stroke="${H6C.ink}" stroke-width="2.4"/>`, 'ฉีกมุมทั้งสามมาวางต่อกัน ได้<b>เส้นตรง</b> (มุมตรง)'],
+      h6dB('ฉีกมุม 3 มุมมาเรียงกัน', [[g6dTri(P, { names: ['A', 'B', 'C'], arcs: [0, 1, 2], arcCol: COL, angles: [true, true, true] }), `มุม ${inf.A.join('°, ')}°`], [`<path d="M120 ${cy} H280" stroke="${H6C.ink}" stroke-width="2.4"/>` + wed, 'ฉีกมุมทั้งสามมาวางต่อกัน ได้<b>เส้นตรง</b> (มุมตรง)'],
         [h6dT(330, 210, '= 180°', H6C.g, 'r4d-big'), `${inf.A.join('° + ')}° = <b>180°</b>`]], 'มุมภายในของรูปสามเหลี่ยมรวมกันได้ 180° เสมอ', { H: 236 }),
       ...h6dHands(L, /simAngleSum/),
       f6dEq('หาขนาดมุมที่หายไป', [{ e: '∠A = 48° , ∠B = 67°' }, { e: '∠C = 180° − 48° − 67°', w: 'มุมรวม 180°', n: '' }, { e: '= 180° − 115°', w: '48 + 67 = 115', n: '' }, { e: '= *65°', w: '∠C = 65°', n: 'ตรวจ 48 + 67 + 65 = 180 ✓', ans: 1 }],
@@ -56438,10 +56462,10 @@ const G6D_TEACH = {
       f6dTry(809, () => pick(t6ConQs('ASA')), 'สร้างจากมุม ด้าน มุม')]; },
 
   /* ด่าน 10 ความยาวรอบรูป */
-  810: L => { const P = [[200, 26], [130, 120], [270, 120]];
+  810: L => { const P = [[200, 14], [161, 124], [239, 124]]; /* v413: วาดตามมาตราส่วน (9 : 6 : 9) ด้านที่คลี่ออกจะได้ยาวตรงกับตัวเลข */
     return [
       h6dB('คลี่รอบรูปเป็นเส้นตรง', [[g6dTri(P, { sides: ['9 ซม.', '6 ซม.', '9 ซม.'], ticks: [1, 0, 1] }), 'สามเหลี่ยมหน้าจั่ว ด้าน 9, 9 และฐาน 6 ซม.'],
-        [`<path d="M40 176 H175" stroke="#FF7B86" stroke-width="6"/><path d="M175 176 H265" stroke="#6FB2F5" stroke-width="6"/><path d="M265 176 H370" stroke="#4FD1A1" stroke-width="6"/>` + h6dT(108, 198, '9', H6C.ink, 'r4d-sm') + h6dT(220, 198, '6', H6C.ink, 'r4d-sm') + h6dT(318, 198, '9', H6C.ink, 'r4d-sm'), 'คลี่ด้านทั้งสามต่อกันเป็นเส้นตรง'],
+        [h6dUnroll(P, 176, 44, ['#FF7B86', '#6FB2F5', '#4FD1A1'], ['9', '6', '9']), 'คลี่ด้านทั้งสามออกมาต่อกันเป็นเส้นตรง (ดูทีละด้าน)'],
         [h6dT(200, 236, '9 + 6 + 9 = 24 ซม.', H6C.g, 'r4d-big'), 'ความยาวรอบรูป = 9 + 6 + 9 = <b>24 ซม.</b>']], 'ความยาวรอบรูป = ผลบวกความยาวด้านทั้งสาม', { H: 250 }),
       r4dShow('ความยาวรอบรูปแต่ละแบบ', { W: 380, H: 200, q: 'หาความยาวรอบรูป', fig: '', steps: [{ ink: h6dT(20, 50, 'ด้านเท่า ด้านละ 7 ม.: 3 × 7 = 21 ม.', H6C.b, 'r4d-tx', 'start'), w: '3 × 7 = 21 ม.', n: 'ด้านเท่า คูณ 3 ได้' },
         { ink: h6dT(20, 104, 'หน้าจั่ว 8, 8, 5 ซม.: 8 + 8 + 5 = 21 ซม.', H6C.g, 'r4d-tx', 'start'), w: '8 + 8 + 5 = 21 ซม.', n: 'ด้านที่เท่ากันนับ 2 ครั้ง' }, { ink: h6dT(20, 158, 'ด้านไม่เท่า 4.5 + 6 + 7.5 = 18 ซม.', H6C.p, 'r4d-tx', 'start'), w: '4.5 + 6 + 7.5 = 18 ซม.', n: '', ans: 1 }],
@@ -56554,11 +56578,11 @@ const K7D_TEACH = {
       f6dTry(823, () => { const n = pick([7, 9, 10]); return Q.hNum({ q: `${K7N(n)}มีผลบวกของขนาดของมุมภายในกี่องศา`, head: '<span class="fsign">?</span> องศา', a: (n - 2) * 180, hint: `(${n} − 2) × 180` }); }, 'ผลบวกของมุมภายใน')]; },
 
   /* ด่าน 4 ความยาวรอบรูป */
-  824: L => { const P5 = k7dReg(5, 100, 112, 74);
+  824: L => { const P5 = k7dReg(5, 100, 112, 56); /* v413: เล็กลงให้คลี่ 5 ด้านต่อกันพอดีกระดาน */
     return [
       h6dB('คลี่รอบรูปห้าเหลี่ยม', [[k7dPath(P5, '#CFE6FF') + P5.map((P, i) => { const Q = P5[(i + 1) % 5], mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2; return h6dT(mx + (mx - 100) * .32, my + (my - 112) * .32 + 6, '6', H6C.b, 'r4d-sm'); }).join(''), 'ห้าเหลี่ยมด้านเท่า ด้านละ 6 ซม.'],
-        [[0, 1, 2, 3, 4].map(i => `<path d="M${200 + i * 36} 214 H${236 + i * 36}" stroke="${K7COL[i]}" stroke-width="6"/>`).join('') + h6dT(290, 196, '6 + 6 + 6 + 6 + 6', H6C.ink, 'r4d-sm'), 'คลี่ด้านทั้ง 5 ต่อกันเป็นเส้นตรง'],
-        [h6dT(290, 244, '5 × 6 = 30 ซม.', H6C.g, 'r4d-big'), 'ด้านเท่ากัน คูณได้: 5 × 6 = <b>30 ซม.</b>']], 'ความยาวรอบรูป = ผลบวกความยาวทุกด้าน', { H: 256 }),
+        [h6dUnroll(P5, 214, 40, K7COL, ['6', '6', '6', '6', '6']) + h6dT(300, 112, '6 + 6 + 6 + 6 + 6', H6C.ink, 'r4d-sm'), 'คลี่ด้านทั้ง 5 ออกมาต่อกันเป็นเส้นตรง (ดูทีละด้าน)'],
+        [h6dT(300, 150, '5 × 6 = 30 ซม.', H6C.g, 'r4d-big'), 'ด้านเท่ากัน คูณได้: 5 × 6 = <b>30 ซม.</b>']], 'ความยาวรอบรูป = ผลบวกความยาวทุกด้าน', { H: 256 }),
       f6dEq('รอบรูปห้าเหลี่ยมด้านไม่เท่า', [{ e: '4.5 + 6 + 3.8 + 5.2 + 7' }, { e: '4.5 + 5.2 = 9.7', w: 'จับคู่บวกง่าย', n: '' }, { e: '6 + 7 = 13', w: '', n: '' }, { e: '9.7 + 13 + 3.8 = *26.5', w: 'รอบรูป 26.5 ซม.', n: 'ตรวจว่าครบ 5 ด้าน', ans: 1 }],
         { q: 'รูปห้าเหลี่ยมมีด้านยาว 4.5, 6, 3.8, 5.2 และ 7 ซม. ความยาวรอบรูปเท่าใด', fin: 'บวกทุกด้าน นับให้ครบจำนวนด้าน', say: 'บวกทุกด้าน นับให้ครบจำนวนด้าน' }),
       f6dTry(824, () => { const n = pick([6, 8]), s = pick([4.5, 7, 12]); return Q.t6Num({ fig: polySVG(k7reg(n, { r: 100 }), { sides: Array(n).fill(`${s} ซม.`) }), q: 'หาความยาวรอบรูปของรูปหลายเหลี่ยม', a: String(n * s), unit: 'ซม.', hint: `${n} × ${s}` }); }, 'ความยาวรอบรูป')]; },
@@ -56567,7 +56591,7 @@ const K7D_TEACH = {
   825: L => { const T1 = [[40, 180], [200, 180], [160, 100], [80, 100]], T2 = [[200, 180], [360, 180], [320, 100], [240, 100]];
     return [
       h6dB('คางหมู 2 รูปต่อเป็นสี่เหลี่ยมด้านขนาน', [[k7dPath(T1, '#7EDDB8') + h6dT(110, 200, 'ฐานล่าง b', H6C.ink, 'r4d-sm') + h6dT(120, 92, 'ฐานบน a', H6C.ink, 'r4d-sm'), 'คางหมู ด้านคู่ขนาน a กับ b สูง h'],
-        [k7dPath([[200, 180], [280, 180], [320, 100], [160, 100]], '#FFD98A') + h6dT(240, 92, 'b', H6C.ink, 'r4d-sm') + h6dT(240, 200, 'a', H6C.ink, 'r4d-sm'), 'หมุนอีกรูปมาต่อกลับหัว'],
+        [`<g class="d1b-live"><g class="c8d-fly" style="--r:180deg;transform-origin:180px 140px;animation-duration:1.6s">${k7dPath([[200, 180], [280, 180], [320, 100], [160, 100]], '#FFD98A')}</g></g>` + h6dT(240, 92, 'b', H6C.ink, 'r4d-sm') + h6dT(240, 200, 'a', H6C.ink, 'r4d-sm'), 'หมุนอีกรูปที่เหมือนกัน (สีเหลือง) ครึ่งรอบ มาต่อกลับหัว'], /* v413: เห็นการหมุนจริง — เริ่มทับรูปแรกแล้วหมุน 180° รอบจุดกลางด้านเอียง */
         [`<path d="M40 180 H280 L320 100 H80 Z" fill="none" stroke="${H6C.p}" stroke-width="3"/>` + h6dT(180, 230, 'ฐาน a + b สูง h', H6C.p, 'r4d-tx'), 'ได้สี่เหลี่ยมด้านขนาน ฐาน a + b สูง h'],
         [h6dT(200, 40, 'คางหมู = ½ × (a + b) × h', H6C.g, 'r4d-big'), 'คางหมูเป็นครึ่งหนึ่ง: ½ × ผลบวกด้านคู่ขนาน × สูง']], 'พื้นที่คางหมู = ½ × ผลบวกด้านคู่ขนาน × ความสูง', { H: 244 }),
       f6dEq('พื้นที่คางหมู', [{ e: 'a = 5 , b = 9 , h = 4' }, { e: '{1|2} × (5 + 9) × 4', w: 'ด้านคู่ขนาน 5 และ 9', n: 'ด้านเอียง 4.5 ไม่ใช้' }, { e: '= {1|2} × 14 × 4', w: '', n: '' }, { e: '= *28', w: 'พื้นที่ 28 ตร.ซม.', n: '', ans: 1 }],
@@ -56668,19 +56692,25 @@ const c8dComp = (cx, cy, R, U) => { const top = [cx + R / 2, cy - 92], y = cy + 
   return s + `<path d="M${a4n(cx)} ${a4n(cy)} V${a4n(y)} M${a4n(cx + R)} ${a4n(cy)} V${a4n(y)}" stroke="#C98612" stroke-width="1.2" stroke-dasharray="3 4"/>` + c8dL([cx, cy], [cx + R, cy], C8DC.d, 2.4, 1)
     + `<path d="M${a4n(cx)} ${a4n(cy)} L${a4n(top[0])} ${a4n(top[1])} L${a4n(cx + R)} ${a4n(cy)}" fill="none" stroke="#6B6489" stroke-width="5" stroke-linecap="round"/><circle cx="${a4n(top[0])}" cy="${a4n(top[1])}" r="7" fill="#7E6ED6"/>`; };
 /* ชิ้นวงกลม n ชิ้น และชิ้นที่เรียงสลับ (จาก simSectors) */
-const c8dSect = (n, C, R, x0, yb, arr = true, lab = true) => { const th = 2 * Math.PI / n, hs = R * Math.sin(th / 2), hc = R * Math.cos(th / 2), A = '#6FB2F5', B = '#FFB38A'; let s = '';
+const c8dSect = (n, C, R, x0, yb, arr = true, lab = true, o = {}) => { /* v413 o.fade: วงกลมเดิมจาง · o.anim: ชิ้นลอย + หมุนจากวงกลมไปเรียงทีละชิ้น */ const th = 2 * Math.PI / n, hs = R * Math.sin(th / 2), hc = R * Math.cos(th / 2), A = '#6FB2F5', B = '#FFB38A'; let s = '';
   for (let i = 0; i < n; i++) { const a1 = i * th, a2 = (i + 1) * th, p1 = [C[0] + R * Math.cos(a1), C[1] - R * Math.sin(a1)], p2 = [C[0] + R * Math.cos(a2), C[1] - R * Math.sin(a2)];
-    s += `<path d="M${a4n(C[0])} ${a4n(C[1])} L${a4n(p1[0])} ${a4n(p1[1])} A${R} ${R} 0 0 0 ${a4n(p2[0])} ${a4n(p2[1])} Z" fill="${i < n / 2 ? A : B}" stroke="#2B2550" stroke-width="1.2"/>`; }
+    s += `<path d="M${a4n(C[0])} ${a4n(C[1])} L${a4n(p1[0])} ${a4n(p1[1])} A${R} ${R} 0 0 0 ${a4n(p2[0])} ${a4n(p2[1])} Z" fill="${i < n / 2 ? A : B}"${o.fade ? ' fill-opacity=".18" stroke-opacity=".35"' : ''} stroke="#2B2550" stroke-width="1.2"/>`; }
   if (!arr) return s;
+  const fly = (k, apex, mid, shape) => { if (!o.anim) return shape; const i = mid === 90 ? k : n / 2 + k, ph = (i + .5) * th * 180 / Math.PI, r = ((mid - ph) % 360 + 360) % 360, rr = r > 180 ? r - 360 : r;
+    return `<g class="d1b-live"><g class="c8d-fly" style="--tx:${a4n(C[0] - apex[0])}px;--ty:${a4n(C[1] - apex[1])}px;--r:${a4n(rr)}deg;transform-origin:${a4n(apex[0])}px ${a4n(apex[1])}px;animation-delay:${(.9 + (mid === 90 ? 2 * k : 2 * k + 1) * .32).toFixed(2)}s;animation-duration:1.1s">${shape}</g></g>`; };
   const yt = yb - hc; let sx = x0;
   for (let i = 0; i < n / 2; i++) { const x = x0 + i * 2 * hs + hs, xd = x + hs;
-    s += `<path d="M${a4n(x - hs)} ${a4n(yt)} A${R} ${R} 0 0 1 ${a4n(x + hs)} ${a4n(yt)} L${a4n(x)} ${a4n(yb)} Z" fill="${A}" stroke="#2B2550" stroke-width="1.2"/><path d="M${a4n(xd - hs)} ${a4n(yb)} A${R} ${R} 0 0 0 ${a4n(xd + hs)} ${a4n(yb)} L${a4n(xd)} ${a4n(yt)} Z" fill="${B}" stroke="#2B2550" stroke-width="1.2"/>`; sx = xd + hs; }
+    s += fly(i, [x, yb], 90, `<path d="M${a4n(x - hs)} ${a4n(yt)} A${R} ${R} 0 0 1 ${a4n(x + hs)} ${a4n(yt)} L${a4n(x)} ${a4n(yb)} Z" fill="${A}" stroke="#2B2550" stroke-width="1.2"/>`) + fly(i, [xd, yt], 270, `<path d="M${a4n(xd - hs)} ${a4n(yb)} A${R} ${R} 0 0 0 ${a4n(xd + hs)} ${a4n(yb)} L${a4n(xd)} ${a4n(yt)} Z" fill="${B}" stroke="#2B2550" stroke-width="1.2"/>`); sx = xd + hs; }
   if (lab) s += c8dL([x0 + hs, yb + 14], [sx - hs, yb + 14], C8DC.d, 2) + h6dT((x0 + sx) / 2, yb + 34, 'ยาว ≈ πr', C8DC.d, 'r4d-sm') + c8dL([x0 - 8, yb], [x0 - 8, yt], C8DC.r, 2) + h6dT(x0 - 14, (yb + yt) / 2 + 6, 'r', C8DC.r, 'r4d-sm', 'end');
   return s; };
 /* ล้อกลิ้ง 1 รอบ: ล้อเส้นผ่านศูนย์กลาง d (หน่วย U) ไปจบที่ปลายเส้นสีชมพู */
-const c8dRoll = (d, U, x0, y0, ticks = true) => { const R = d * U / 2, L = Math.PI * d * U, x = x0 + L; let s = `<path d="M${x0 - 14} ${y0} H${a4n(x + R + 14)}" stroke="${H6C.ink}" stroke-width="2"/>` + c8dL([x0, y0], [x, y0], C8DC.d, 6);
+/* v413 (ผู้ใช้ขอ: ให้เห็นการกลิ้งจริง) anim: ล้อเริ่มที่จุดต้น หมุนครบ 1 รอบพร้อมเลื่อนไปทางขวา เส้นสีชมพูค่อย ๆ ยาวตามใต้ล้อ จุดแดงบนขอบล้อแตะพื้นตอนเริ่มและตอนจบ (CSS animation — เริ่มเองทุกครั้งที่ภาพถูกวาด) */
+const c8dRoll = (d, U, x0, y0, ticks = true, anim = false, peel = false) => { const R = d * U / 2, L = Math.PI * d * U, x = x0 + L, cy = y0 - R, T = 2.6;
+  let s = `<path d="M${x0 - 14} ${y0} H${a4n(x + R + 14)}" stroke="${H6C.ink}" stroke-width="2"/>` + (anim ? `<g class="d1b-live"><path d="M${x0} ${y0} H${a4n(x)}" stroke="${C8DC.d}" stroke-width="6" stroke-linecap="round" fill="none" class="c8d-draw" style="stroke-dasharray:${a4n(L + 1)};stroke-dashoffset:${a4n(L + 1)};animation-duration:${T}s"/></g>` : c8dL([x0, y0], [x, y0], C8DC.d, 6));
   if (ticks) for (let i = 0; i < 3; i++) s += `<path d="M${a4n(x0 + i * d * U + 2)} ${y0 + 14} H${a4n(x0 + (i + 1) * d * U - 2)}" stroke="${C8DC.r}" stroke-width="5" stroke-linecap="round"/>` + h6dT(x0 + (i + .5) * d * U, y0 + 34, 'd', C8DC.r, 'r4d-sm');
-  return s + c8dC(x, y0 - R, R, C8DC.fill, H6C.ink, 2.6, .8) + c8dL([x - R, y0 - R], [x + R, y0 - R], C8DC.r, 2, 1) + `<circle cx="${a4n(x)}" cy="${y0}" r="5" fill="${C8DC.d}"/>` + `<circle cx="${x0}" cy="${y0}" r="5" fill="${C8DC.d}"/>`; };
+  const wheel = c8dC(x, cy, R, C8DC.fill, H6C.ink, 2.6, .8) + c8dL([x - R, cy], [x + R, cy], C8DC.r, 2, 1) + `<path d="M${a4n(x)} ${a4n(cy)} V${y0}" stroke="${H6C.ink}" stroke-width="1.6" opacity=".35"/><circle cx="${a4n(x)}" cy="${y0}" r="6" fill="#E5487A" stroke="#fff" stroke-width="2"/>` + (peel ? `<path d="M${a4n(x)} ${y0} A${a4n(R)} ${a4n(R)} 0 0 0 ${a4n(x)} ${a4n(cy - R)} A${a4n(R)} ${a4n(R)} 0 0 0 ${a4n(x)} ${y0}" fill="none" stroke="${C8DC.d}" stroke-width="6" class="c8d-peel" style="stroke-dasharray:${a4n(L)} ${a4n(L)};animation-duration:${T}s;--C:${a4n(-L)}"/>` : '');  /* peel: ขอบล้อสีชมพูค่อย ๆ ลอกออกมาเป็นเส้นตรงบนพื้น (คลี่เส้นรอบวง) */
+  s += anim ? `<g class="d1b-live"><g class="c8d-move" style="--L:${a4n(-L)}px;animation-duration:${T}s"><g class="c8d-spin" style="transform-origin:${a4n(x)}px ${a4n(cy)}px;animation-duration:${T}s">${wheel}</g></g></g>` : wheel;
+  return s + `<circle cx="${x0}" cy="${y0}" r="5" fill="${C8DC.d}"/>`; };
 const c8dPi = r => r % 7 === 0 ? { t: '22/7', v: 22 / 7 } : { t: '3.14', v: 3.14 };
 const c8dN = x => fmtDec(String(Math.round(x * 100) / 100));
 const c8dComma = x => Number(x).toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -56739,12 +56769,12 @@ const C8D_TEACH = {
   /* ด่าน 4 π */
   844: L => [
     h6dB('ล้อกลิ้ง 1 รอบ', [[c8dC(70, 112, 40, C8DC.fill, H6C.ink, 2.6, .8) + c8dL([30, 112], [110, 112], C8DC.r, 2, 1) + h6dT(70, 104, 'd', C8DC.r, 'r4d-sm') + `<path d="M16 152 H390" stroke="${H6C.ink}" stroke-width="2"/>`, 'ล้อมีเส้นผ่านศูนย์กลาง d'],
-      [`<rect x="14" y="60" width="140" height="94" fill="#fff"/>` + c8dRoll(2, 40, 70, 152, false), 'กลิ้งครบ 1 รอบ ระยะทางที่ได้ (สีชมพู) = <b>เส้นรอบวง</b>'],
+      [`<rect x="14" y="60" width="140" height="94" fill="#fff"/>` + c8dRoll(2, 40, 70, 152, false, true), 'ล้อกลิ้งครบ 1 รอบ (จุดแดงบนขอบล้อกลับมาแตะพื้นอีกครั้ง) ระยะทางที่ได้ (สีชมพู) = <b>เส้นรอบวง</b>'],
       [c8dRoll(2, 40, 70, 152, true), 'วาง d ได้ 3 ครั้ง แล้วเหลืออีกเล็กน้อย'], [h6dT(200, 222, 'เส้นรอบวง ÷ d ≈ 3.14 = π', H6C.g, 'r4d-tx'), 'ทุกวง: เส้นรอบวง ÷ เส้นผ่านศูนย์กลาง ≈ 3.14 เรียกว่า <b>π (พาย)</b> ใช้ 22/7 หรือ 3.14']],
       'เส้นรอบวง ≈ 3.14 เท่าของเส้นผ่านศูนย์กลาง', { H: 236 }),
     h6dOld('แตะเลือกขนาดล้อ กลิ้ง 1 รอบ', el => { const seen = new Set();
       el.append(h6dChip('แตะเลือก<b>เส้นผ่านศูนย์กลาง</b> ของล้อ แล้วดูระยะที่กลิ้ง 1 รอบ', [1, 2, 3, 4], d => { if (d == null) return { s: c8dC(60, 120, 30, C8DC.fill) + `<path d="M16 150 H390" stroke="${H6C.ink}" stroke-width="2"/>` + h6dT(220, 110, 'ล้อขนาดเท่าไร?', '#8E86B0', 'r4d-tx'), H: 200, note: 'แตะขนาดล้อด้านล่าง' };
-        seen.add(d); return { s: c8dRoll(d, 22, 36, 150, true) + h6dT(200, 210, `${c8dN(Math.PI * d)} ÷ ${d} ≈ 3.14`, H6C.g, 'r4d-sm'), H: 220, ok: true, done: seen.size >= 3, note: `ล้อ ${d} ซม. กลิ้ง 1 รอบ ≈ <b>${c8dN(Math.PI * d)} ซม.</b> หารด้วย ${d} ได้ ≈ 3.14 ทุกขนาด` }; }, { lab: d => `d = ${d} ซม.` })); }),
+        seen.add(d); return { s: c8dRoll(d, 22, 36, 150, true, true) + h6dT(200, 210, `${c8dN(Math.PI * d)} ÷ ${d} ≈ 3.14`, H6C.g, 'r4d-sm'), H: 220, ok: true, done: seen.size >= 3, note: `ล้อ ${d} ซม. กลิ้ง 1 รอบ ≈ <b>${c8dN(Math.PI * d)} ซม.</b> หารด้วย ${d} ได้ ≈ 3.14 ทุกขนาด` }; }, { lab: d => `d = ${d} ซม.` })); }),
     f6dEq('วัดรอบแล้วหารด้วยเส้นผ่านศูนย์กลาง', [{ e: 'เส้นรอบวง ÷ d = π' }, { e: '62.8 ÷ 20 = 3.14', w: 'จาน ได้ 3.14', n: 'd 20 · รอบ 62.8' }, { e: '94.2 ÷ 30 = *3.14', w: 'ฝาหม้อ ได้ 3.14', n: 'd 30 · รอบ 94.2', ans: 1 }],
       { q: 'จานเส้นผ่านศูนย์กลาง 20 ซม. วัดรอบได้ 62.8 ซม. ฝาหม้อเส้นผ่านศูนย์กลาง 30 ซม. วัดรอบได้ 94.2 ซม. หาเส้นรอบวง ÷ เส้นผ่านศูนย์กลาง', fin: 'วงเล็กหรือวงใหญ่ หารแล้วได้ประมาณ 3.14 เท่ากัน', say: 'วงเล็กหรือวงใหญ่ หารแล้วได้ประมาณสามจุดหนึ่งสี่เท่ากัน' }),
     f6dTry(844, () => pick([Q.t6Num({ q: 'ล้อเส้นผ่านศูนย์กลาง 21 ซม. กลิ้งไป 1 รอบ ได้ระยะทางกี่เซนติเมตร (π = 22/7)', a: '66', unit: 'ซม.', hint: '22/7 × 21' }), Q.t6Num({ q: 'ล้อเส้นผ่านศูนย์กลาง 15 ซม. กลิ้งไป 1 รอบ ได้ระยะทางกี่เซนติเมตร (π = 3.14)', a: '47.1', unit: 'ซม.', hint: '3.14 × 15' })]), 'เส้นรอบวงกับ π')],
@@ -56752,9 +56782,9 @@ const C8D_TEACH = {
   /* ด่าน 5 เส้นรอบวง */
   845: L => [
     h6dB('คลี่เส้นรอบวงออก', [[c8dC(90, 100, 70) + c8dL([90, 100], [160, 100], C8DC.r, 3) + h6dT(125, 92, 'r', C8DC.r, 'r4d-sm') + h6dDot(90, 100, C8DC.d, 4), 'วงกลมรัศมี r'],
-      [c8dC(90, 100, 70, 'none', C8DC.d, 5, 1) + c8dL([24, 206], [24 + 2 * Math.PI * 70 * .8, 206], C8DC.d, 6) + h6dT(200, 196, 'เส้นรอบวง', C8DC.d, 'r4d-sm'), 'คลี่เส้นรอบวงออกเป็นเส้นตรง'],
-      [h6dT(292, 70, '= π × d', H6C.g, 'r4d-tx') + h6dT(292, 104, '= 2 × π × r', H6C.g, 'r4d-tx'), 'เส้นรอบวง = π × เส้นผ่านศูนย์กลาง = 2 × π × รัศมี'],
-      [h6dT(292, 140, 'r หาร 7 ลงตัว → 22/7', H6C.p, 'r4d-sm'), 'รัศมีหาร 7 ลงตัว ใช้ π = 22/7 · นอกนั้นใช้ 3.14 (หรือตามที่โจทย์บอก)']], 'เส้นรอบวง = 2 × π × รัศมี', { H: 226 }),
+      { ink: c8dRoll(2, 45, 56, 186, false, true, true) + h6dT(56 + Math.PI * 45, 212, 'เส้นรอบวง', C8DC.d, 'r4d-sm'), t: 'กลิ้งวงกลม 1 รอบ ขอบวงกลม (สีชมพู) ค่อย ๆ คลี่ออกมาเป็นเส้นตรง = <b>เส้นรอบวง</b>', clear: true },
+      [h6dT(200, 40, 'เส้นรอบวง = π × d', H6C.g, 'r4d-tx') + h6dT(200, 72, '= 2 × π × r', H6C.g, 'r4d-tx'), 'เส้นรอบวง = π × เส้นผ่านศูนย์กลาง = 2 × π × รัศมี'],
+      [h6dT(200, 104, 'r หาร 7 ลงตัว → 22/7', H6C.p, 'r4d-sm'), 'รัศมีหาร 7 ลงตัว ใช้ π = 22/7 · นอกนั้นใช้ 3.14 (หรือตามที่โจทย์บอก)']], 'เส้นรอบวง = 2 × π × รัศมี', { H: 226 }),
     h6dOld('แตะเลือกรัศมี ดูความยาวเส้นรอบวง', el => { const seen = new Set();
       el.append(h6dChip('แตะเลือก<b>รัศมี</b> แล้วดูความยาวเส้นรอบวง', [5, 7, 10, 14], r => { if (r == null) return { s: c8dC(90, 100, 60, '#EEF2F8') + h6dT(260, 104, 'r = ?', '#8E86B0', 'r4d-big'), H: 230, note: 'แตะรัศมีด้านล่าง' };
         seen.add(r); const p = c8dPi(r), R = 5.6 * r, Cv = 2 * p.v * r;
@@ -56768,12 +56798,12 @@ const C8D_TEACH = {
 
   /* ด่าน 6 ที่มาของสูตรพื้นที่ */
   846: L => [
-    h6dB('ตัดวงกลม เรียงเป็นสี่เหลี่ยม', [[c8dSect(8, [74, 112], 58, 0, 0, false), 'ตัดวงกลมเป็น 8 ชิ้นเท่า ๆ กัน (ครึ่งบนสีฟ้า ครึ่งล่างสีส้ม)'], [c8dSect(8, [74, 112], 58, 170, 150, true, false), 'เรียงชิ้นสลับหัวท้าย ได้รูปคล้ายสี่เหลี่ยมด้านขนาน'],
-      [c8dSect(8, [74, 112], 58, 170, 150, true, true), 'ด้านยาว ≈ <b>ครึ่งหนึ่งของเส้นรอบวง = πr</b> · ด้านกว้าง ≈ <b>r</b>'], [h6dT(200, 222, 'พื้นที่ = πr × r = π × r × r', H6C.g, 'r4d-tx'), 'ยิ่งตัดมาก ยิ่งใกล้สี่เหลี่ยมผืนผ้า → พื้นที่วงกลม = π × r × r']],
+    h6dB('ตัดวงกลม เรียงเป็นสี่เหลี่ยม', [[c8dSect(8, [74, 112], 58, 0, 0, false), 'ตัดวงกลมเป็น 8 ชิ้นเท่า ๆ กัน (ครึ่งบนสีฟ้า ครึ่งล่างสีส้ม)'], { ink: c8dSect(8, [74, 112], 58, 170, 150, true, false, { fade: true, anim: true }), t: 'ย้ายชิ้นมาเรียงสลับหัวท้ายทีละชิ้น ได้รูปคล้ายสี่เหลี่ยมด้านขนาน', clear: true },
+      [c8dSect(8, [74, 112], 58, 170, 150, true, true, { fade: true }), 'ด้านยาว ≈ <b>ครึ่งหนึ่งของเส้นรอบวง = πr</b> · ด้านกว้าง ≈ <b>r</b>'], [h6dT(200, 222, 'พื้นที่ = πr × r = π × r × r', H6C.g, 'r4d-tx'), 'ยิ่งตัดมาก ยิ่งใกล้สี่เหลี่ยมผืนผ้า → พื้นที่วงกลม = π × r × r']],
       'พื้นที่วงกลม = π × รัศมี × รัศมี', { H: 236 }),
     h6dOld('แตะเลือกจำนวนชิ้น แล้วเรียงสลับ', el => { const seen = new Set();
       el.append(h6dChip('แตะเลือก<b>จำนวนชิ้น</b> แล้วดูรูปที่เรียงได้', [4, 8, 16, 32], n => { if (n == null) return { s: c8dC(74, 112, 58, '#EEF2F8') + h6dT(270, 116, 'ตัดกี่ชิ้น?', '#8E86B0', 'r4d-tx'), H: 210, note: 'แตะจำนวนชิ้นด้านล่าง' };
-        seen.add(n); return { s: c8dSect(n, [74, 112], 58, 170, 150), H: 210, ok: true, done: seen.size >= 3, note: n >= 16 ? `${n} ชิ้น: เกือบเป็น<b>สี่เหลี่ยมผืนผ้า</b> ยาว πr กว้าง r` : `${n} ชิ้น: ยังเป็นลอนอยู่ ลองตัดให้มากขึ้น` }; }, { lab: n => `${n} ชิ้น` })); }),
+        seen.add(n); return { s: c8dSect(n, [74, 112], 58, 170, 150, true, true, { fade: true, anim: n <= 16 }), H: 210, ok: true, done: seen.size >= 3, note: n >= 16 ? `${n} ชิ้น: เกือบเป็น<b>สี่เหลี่ยมผืนผ้า</b> ยาว πr กว้าง r` : `${n} ชิ้น: ยังเป็นลอนอยู่ ลองตัดให้มากขึ้น` }; }, { lab: n => `${n} ชิ้น` })); }),
     f6dEq('คิดพื้นที่จากรูปที่เรียงได้', [{ e: 'r = 4' }, { e: 'ยาว = 3.14 × 4 = 12.56', w: 'ยาว = πr', n: 'ครึ่งเส้นรอบวง' }, { e: 'กว้าง = 4', w: 'กว้าง = r', n: '' }, { e: '12.56 × 4 = *50.24', w: 'พื้นที่ 50.24 ตร.ซม.', n: 'ได้เท่ากับ π × r × r', ans: 1 }],
       { q: 'ตัดวงกลมรัศมี 4 ซม. แล้วเรียงเป็นรูปคล้ายสี่เหลี่ยมผืนผ้า หาพื้นที่ (π = 3.14)', fin: 'ยาว πr × กว้าง r = π × r × r', say: 'ยาว พายอาร์ คูณ กว้าง อาร์ เท่ากับ พาย คูณ อาร์ คูณ อาร์' }),
     f6dTry(846, () => pick([Q.dPick({ q: 'ตัดวงกลมรัศมี 10 ซม. แล้วเรียงเป็นรูปคล้ายสี่เหลี่ยมผืนผ้า ด้านยาวประมาณเท่าใด (π = 3.14)', opts: ['31.4 ซม.', '62.8 ซม.', '10 ซม.'], right: '31.4 ซม.', hint: 'ครึ่งหนึ่งของเส้นรอบวง = π × r' }),
@@ -72290,7 +72320,7 @@ function teachGate(vis, onDone) {
   vis.addEventListener('pointerdown', e => { if (e.target.closest('canvas, .piece, .drag, .lb-knob')) { taps++; requestAnimationFrame(check); } }, true);
   vis.addEventListener('teachdone', finish);
   if (!interactive) requestAnimationFrame(() => requestAnimationFrame(() => { if (vis.querySelector('.stg-next')) check(); else finish(); })); else requestAnimationFrame(check); // explanation steps the child opens one by one (v98)
-  return { isDone: () => done, next: () => [...seq].find(b => b.isConnected && b.offsetParent !== null && !b.disabled && !fin(b)) || exp().find((e, k) => !isT(e, k)) || (cnt().length <= 16 ? cnt().find(e => !e.dataset.c) : null), left: () => exp().filter((e, k) => !isT(e, k)).length || (cnt().length <= 16 ? cnt().filter(e => !e.dataset.c).length : 0) };
+  return { isDone: () => done, next: () => (() => { const nb = [...seq].filter(b => b.isConnected && b.offsetParent !== null && !b.disabled && !fin(b)); return nb.find(b => !b.classList.contains('shake') && !b.classList.contains('bad')) || nb[0]; })() /* v413: ปุ่ม ? ไม่ชี้ปุ่มตัวเลือกที่เด็กกดผิดไปแล้ว (เคยชี้ “× 100” ซ้ำ ๆ จนไปต่อไม่ได้) */ || exp().find((e, k) => !isT(e, k)) || (cnt().length <= 16 ? cnt().find(e => !e.dataset.c) : null), left: () => exp().filter((e, k) => !isT(e, k)).length || (cnt().length <= 16 ? cnt().filter(e => !e.dataset.c).length : 0) };
 }
 /* a sim with a “new numbers” button (.nxp): the clone page clicks it c times before it is shown, then the button is removed */
 const quietly = fn => { const m = SET.mute; SET.mute = true; try { return fn(); } finally { SET.mute = m; } };
