@@ -9,6 +9,12 @@
    ========================================================= */
 const H6C = { ink: '#2B2550', p: '#E5487A', b: '#2F7BC0', g: '#1B8862', o: '#EC7F1E', v: '#7C5CE0', fade: '#B7AED3', y: '#FFE7A8', sky: '#DCEBFA', m: '#FDE2EA', bad: '#D9534F', mint: '#DDF5EA' };
 const h6dT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => r4dTx(x, y, t, col, cls, anc);
+/* v413 (ผู้ใช้ขอ: ให้เห็นการเคลื่อนไหวจริง) คลี่รอบรูป: แต่ละด้านของรูป P หลุดออกมาหมุนวางต่อกันบนเส้นตรง y เริ่มที่ x0 ทีละด้าน (ยาวเท่าด้านจริงในภาพ) */
+const h6dUnroll = (P, y, x0, cols, labs = []) => { let x = x0, s = '', t = '';
+  P.forEach((A, i) => { const B = P[(i + 1) % P.length], len = Math.hypot(B[0] - A[0], B[1] - A[1]), ang = Math.atan2(B[1] - A[1], B[0] - A[0]) * 180 / Math.PI;
+    s += `<g class="d1b-live"><g class="c8d-fly" style="--tx:${a4n(A[0] - x)}px;--ty:${a4n(A[1] - y)}px;--r:${a4n(ang)}deg;transform-origin:${a4n(x)}px ${y}px;animation-delay:${(.9 + i * .75).toFixed(2)}s"><path d="M${a4n(x)} ${y} H${a4n(x + len)}" stroke="${cols[i % cols.length]}" stroke-width="6" stroke-linecap="round"/></g></g>`;
+    if (labs[i] != null) t += h6dT(x + len / 2, y + 24, labs[i], H6C.ink, 'r4d-sm'); x += len; });
+  return `<path d="M${a4n(x0 - 6)} ${y + 10} V${y - 10}" stroke="${H6C.ink}" stroke-width="2"/><path d="M${a4n(x + 6)} ${y + 10} V${y - 10}" stroke="${H6C.ink}" stroke-width="2"/>` + s + t; };
 const h6dB = (title, beats, fin, o = {}) => d1dBoard(title, { W: o.W || 400, H: o.H || 240, fig: o.fig || '', beats, fin });
 const h6dTry = (id, mk, title) => g5dTry(id, mk, title);
 const h6dDot = (x, y, col = H6C.b, r = 8) => `<circle cx="${a4n(x)}" cy="${a4n(y)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="2"/>`;

@@ -613,7 +613,7 @@ function teachGate(vis, onDone) {
   vis.addEventListener('pointerdown', e => { if (e.target.closest('canvas, .piece, .drag, .lb-knob')) { taps++; requestAnimationFrame(check); } }, true);
   vis.addEventListener('teachdone', finish);
   if (!interactive) requestAnimationFrame(() => requestAnimationFrame(() => { if (vis.querySelector('.stg-next')) check(); else finish(); })); else requestAnimationFrame(check); // explanation steps the child opens one by one (v98)
-  return { isDone: () => done, next: () => [...seq].find(b => b.isConnected && b.offsetParent !== null && !b.disabled && !fin(b)) || exp().find((e, k) => !isT(e, k)) || (cnt().length <= 16 ? cnt().find(e => !e.dataset.c) : null), left: () => exp().filter((e, k) => !isT(e, k)).length || (cnt().length <= 16 ? cnt().filter(e => !e.dataset.c).length : 0) };
+  return { isDone: () => done, next: () => (() => { const nb = [...seq].filter(b => b.isConnected && b.offsetParent !== null && !b.disabled && !fin(b)); return nb.find(b => !b.classList.contains('shake') && !b.classList.contains('bad')) || nb[0]; })() /* v413: ปุ่ม ? ไม่ชี้ปุ่มตัวเลือกที่เด็กกดผิดไปแล้ว (เคยชี้ “× 100” ซ้ำ ๆ จนไปต่อไม่ได้) */ || exp().find((e, k) => !isT(e, k)) || (cnt().length <= 16 ? cnt().find(e => !e.dataset.c) : null), left: () => exp().filter((e, k) => !isT(e, k)).length || (cnt().length <= 16 ? cnt().filter(e => !e.dataset.c).length : 0) };
 }
 /* a sim with a “new numbers” button (.nxp): the clone page clicks it c times before it is shown, then the button is removed */
 const quietly = fn => { const m = SET.mute; SET.mute = true; try { return fn(); } finally { SET.mute = m; } };

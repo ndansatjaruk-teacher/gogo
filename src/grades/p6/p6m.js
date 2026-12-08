@@ -380,7 +380,8 @@ function simNetOne(kind, n) { // prism | pyr
   let t = 0, raf = 0, yaw = .5, pitch = .95, drag = null, opened = 0, folded = 0; const wait = h6wait(), fig = h('div', { class: 't6-board ia drag s9-view' }), notes = s9Notes('กด “คลี่ออก” แล้วดูว่ามีรูปอะไรบ้าง');
   const N = kind === 'prism' ? s9netPrism(n) : s9netPyr(n), T3 = S9_TH[n];
   const draw = () => { fig.innerHTML = s9faces(s9fold(N, t), { yaw, pitch, W: 420, H: 300 }); };
-  const anim = (to, then) => { cancelAnimationFrame(raf); const t0 = performance.now(), from = t; const f = x => { const q = Math.min(1, (x - t0) / 1300); t = from + (to - from) * (q < .5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2); draw(); if (q < 1) raf = requestAnimationFrame(f); else then && then(); }; raf = requestAnimationFrame(f); };
+  let pend = null; /* v413: กด “พับ” ระหว่างกำลังคลี่ (หรือกลับกัน) — เดิมงานของปุ่มแรกหายไป ต้องกดใหม่ทั้งคู่ */
+  const anim = (to, then) => { cancelAnimationFrame(raf); if (pend) { const p0 = pend; pend = null; p0(); } pend = then || null; const t0 = performance.now(), from = t; const f = x => { const q = Math.min(1, (x - t0) / 1300); t = from + (to - from) * (q < .5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2); draw(); if (q < 1) raf = requestAnimationFrame(f); else { const p0 = pend; pend = null; p0 && p0(); } }; raf = requestAnimationFrame(f); };
   fig.addEventListener('pointerdown', e => { e.preventDefault(); drag = [e.clientX, e.clientY, yaw, pitch]; try { fig.setPointerCapture(e.pointerId); } catch (_) { } });
   fig.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * .012; pitch = Math.max(-.2, Math.min(1.5, drag[3] + (e.clientY - drag[1]) * .01)); draw(); });
   fig.addEventListener('pointerup', () => { drag = null; });
@@ -418,7 +419,7 @@ function simCubeNet() {
     else anim(.42, 900, () => { sfx.no(); fig.classList.remove('s9-shake'); void fig.offsetWidth; fig.classList.add('s9-shake');
       res(false, '✗ <b>พับไม่ได้</b> — มีหน้าชนกัน/ซ้อนกัน และมีด้านที่ไม่มีหน้าปิด รูปคลี่นี้<b>ใช้ไม่ได้</b>');
       setTimeout(() => anim(1, 700, () => { busy = false; fig.classList.remove('s9-shake'); tried.add(kind); done(); }), 650); }); };
-  const done = () => { if ([...tried].some(k => s9isCube(s9netCube(S9_CUBENETS[k]))) && [...tried].some(k => !s9isCube(s9netCube(S9_CUBENETS[k])))) teachDone(wait); };
+  const done = () => { const g = [...tried].some(k => s9isCube(s9netCube(S9_CUBENETS[k]))), b = [...tried].some(k => !s9isCube(s9netCube(S9_CUBENETS[k]))); if (g && b) teachDone(wait); else out.insertAdjacentHTML('beforeend', `<br><span style="color:#7E6ED6">ลองเลือกอีกแบบที่คิดว่า<b>${g ? 'พับไม่ได้' : 'พับได้'}</b> แล้วกด “พับ” ดูด้วย</span>`); }; /* v413: บอกว่าต้องลองอีกแบบ — เดิมพับแต่แบบที่ได้ ปุ่มถัดไปไม่ปลดล็อกโดยไม่บอกเหตุผล */
   const keys = ['t1', 't2', 't5', 't6', 'x1', 'x3'];
   const pick = h('div', { class: 'k7-cards s9-netpick' }, ...keys.map((k, i) => h('button', { class: 'k7-card ia' + (k === kind ? ' on' : ''), html: s9netSVG(s9netCube(S9_CUBENETS[k]), { W: 200, H: 130, mono: true }) + `<span class="k7-q">แบบ ${i + 1}</span>`,
     onclick: e => { e.stopPropagation(); if (busy) return; kind = k; t = 1; sfx.page(); pick.querySelectorAll('.k7-card').forEach(c => c.classList.toggle('on', c === e.currentTarget)); res(true, ''); out.className = 's9-res'; draw(); } })));

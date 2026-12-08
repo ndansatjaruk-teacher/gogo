@@ -87,9 +87,12 @@ const G6D_TEACH = {
 
   /* ด่าน 6 มุมภายใน */
   806: L => { const COL = ['#FF7B86', '#6FB2F5', '#4FD1A1'], P = [[150, 40], [50, 160], [300, 160]], inf = t6info(P), cx = 200, cy = 214, r = 44; let a = 180, wed = '';
-    inf.A.forEach((v, i) => { const a2 = a - v, p1 = [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)], p2 = [cx + r * Math.cos(a2 * Math.PI / 180), cy - r * Math.sin(a2 * Math.PI / 180)]; wed += `<path d="M${cx} ${cy} L${a4n(p1[0])} ${a4n(p1[1])} A${r} ${r} 0 0 1 ${a4n(p2[0])} ${a4n(p2[1])} Z" fill="${COL[i]}" fill-opacity=".8" stroke="#fff" stroke-width="1.4"/>`; a = a2; });
+    inf.A.forEach((v, i) => { const a2 = a - v, p1 = [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)], p2 = [cx + r * Math.cos(a2 * Math.PI / 180), cy - r * Math.sin(a2 * Math.PI / 180)];
+      /* v413 (ผู้ใช้ขอ: ให้เห็นการเคลื่อนไหวจริง) มุมแต่ละมุมเริ่มอยู่ที่มุมของรูปสามเหลี่ยม แล้วลอย + หมุนมาต่อกันบนเส้นตรงทีละมุม */
+      const V = P[i], ang = q => Math.atan2(-(q[1] - V[1]), q[0] - V[0]) * 180 / Math.PI, o = P.filter((_, j) => j !== i), t1 = ang(o[0]), t2 = ang(o[1]), lo = Math.abs(((t2 - t1 + 360) % 360) - v) < 2 ? t1 : t2, dl = (a2 - lo + 720) % 360;
+      wed += `<g class="d1b-live"><g class="c8d-fly" style="--tx:${a4n(V[0] - cx)}px;--ty:${a4n(V[1] - cy)}px;--r:${a4n(dl)}deg;transform-origin:${cx}px ${cy}px;animation-delay:${(.9 + i * 1.1).toFixed(1)}s"><path d="M${cx} ${cy} L${a4n(p1[0])} ${a4n(p1[1])} A${r} ${r} 0 0 1 ${a4n(p2[0])} ${a4n(p2[1])} Z" fill="${COL[i]}" fill-opacity=".8" stroke="#fff" stroke-width="1.4"/></g></g>`; a = a2; });
     return [
-      h6dB('ฉีกมุม 3 มุมมาเรียงกัน', [[g6dTri(P, { names: ['A', 'B', 'C'], arcs: [0, 1, 2], arcCol: COL, angles: [true, true, true] }), `มุม ${inf.A.join('°, ')}°`], [wed + `<path d="M120 ${cy} H280" stroke="${H6C.ink}" stroke-width="2.4"/>`, 'ฉีกมุมทั้งสามมาวางต่อกัน ได้<b>เส้นตรง</b> (มุมตรง)'],
+      h6dB('ฉีกมุม 3 มุมมาเรียงกัน', [[g6dTri(P, { names: ['A', 'B', 'C'], arcs: [0, 1, 2], arcCol: COL, angles: [true, true, true] }), `มุม ${inf.A.join('°, ')}°`], [`<path d="M120 ${cy} H280" stroke="${H6C.ink}" stroke-width="2.4"/>` + wed, 'ฉีกมุมทั้งสามมาวางต่อกัน ได้<b>เส้นตรง</b> (มุมตรง)'],
         [h6dT(330, 210, '= 180°', H6C.g, 'r4d-big'), `${inf.A.join('° + ')}° = <b>180°</b>`]], 'มุมภายในของรูปสามเหลี่ยมรวมกันได้ 180° เสมอ', { H: 236 }),
       ...h6dHands(L, /simAngleSum/),
       f6dEq('หาขนาดมุมที่หายไป', [{ e: '∠A = 48° , ∠B = 67°' }, { e: '∠C = 180° − 48° − 67°', w: 'มุมรวม 180°', n: '' }, { e: '= 180° − 115°', w: '48 + 67 = 115', n: '' }, { e: '= *65°', w: '∠C = 65°', n: 'ตรวจ 48 + 67 + 65 = 180 ✓', ans: 1 }],
@@ -140,10 +143,10 @@ const G6D_TEACH = {
       f6dTry(809, () => pick(t6ConQs('ASA')), 'สร้างจากมุม ด้าน มุม')]; },
 
   /* ด่าน 10 ความยาวรอบรูป */
-  810: L => { const P = [[200, 26], [130, 120], [270, 120]];
+  810: L => { const P = [[200, 14], [161, 124], [239, 124]]; /* v413: วาดตามมาตราส่วน (9 : 6 : 9) ด้านที่คลี่ออกจะได้ยาวตรงกับตัวเลข */
     return [
       h6dB('คลี่รอบรูปเป็นเส้นตรง', [[g6dTri(P, { sides: ['9 ซม.', '6 ซม.', '9 ซม.'], ticks: [1, 0, 1] }), 'สามเหลี่ยมหน้าจั่ว ด้าน 9, 9 และฐาน 6 ซม.'],
-        [`<path d="M40 176 H175" stroke="#FF7B86" stroke-width="6"/><path d="M175 176 H265" stroke="#6FB2F5" stroke-width="6"/><path d="M265 176 H370" stroke="#4FD1A1" stroke-width="6"/>` + h6dT(108, 198, '9', H6C.ink, 'r4d-sm') + h6dT(220, 198, '6', H6C.ink, 'r4d-sm') + h6dT(318, 198, '9', H6C.ink, 'r4d-sm'), 'คลี่ด้านทั้งสามต่อกันเป็นเส้นตรง'],
+        [h6dUnroll(P, 176, 44, ['#FF7B86', '#6FB2F5', '#4FD1A1'], ['9', '6', '9']), 'คลี่ด้านทั้งสามออกมาต่อกันเป็นเส้นตรง (ดูทีละด้าน)'],
         [h6dT(200, 236, '9 + 6 + 9 = 24 ซม.', H6C.g, 'r4d-big'), 'ความยาวรอบรูป = 9 + 6 + 9 = <b>24 ซม.</b>']], 'ความยาวรอบรูป = ผลบวกความยาวด้านทั้งสาม', { H: 250 }),
       r4dShow('ความยาวรอบรูปแต่ละแบบ', { W: 380, H: 200, q: 'หาความยาวรอบรูป', fig: '', steps: [{ ink: h6dT(20, 50, 'ด้านเท่า ด้านละ 7 ม.: 3 × 7 = 21 ม.', H6C.b, 'r4d-tx', 'start'), w: '3 × 7 = 21 ม.', n: 'ด้านเท่า คูณ 3 ได้' },
         { ink: h6dT(20, 104, 'หน้าจั่ว 8, 8, 5 ซม.: 8 + 8 + 5 = 21 ซม.', H6C.g, 'r4d-tx', 'start'), w: '8 + 8 + 5 = 21 ซม.', n: 'ด้านที่เท่ากันนับ 2 ครั้ง' }, { ink: h6dT(20, 158, 'ด้านไม่เท่า 4.5 + 6 + 7.5 = 18 ซม.', H6C.p, 'r4d-tx', 'start'), w: '4.5 + 6 + 7.5 = 18 ซม.', n: '', ans: 1 }],

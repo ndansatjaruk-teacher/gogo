@@ -17,19 +17,25 @@ const c8dComp = (cx, cy, R, U) => { const top = [cx + R / 2, cy - 92], y = cy + 
   return s + `<path d="M${a4n(cx)} ${a4n(cy)} V${a4n(y)} M${a4n(cx + R)} ${a4n(cy)} V${a4n(y)}" stroke="#C98612" stroke-width="1.2" stroke-dasharray="3 4"/>` + c8dL([cx, cy], [cx + R, cy], C8DC.d, 2.4, 1)
     + `<path d="M${a4n(cx)} ${a4n(cy)} L${a4n(top[0])} ${a4n(top[1])} L${a4n(cx + R)} ${a4n(cy)}" fill="none" stroke="#6B6489" stroke-width="5" stroke-linecap="round"/><circle cx="${a4n(top[0])}" cy="${a4n(top[1])}" r="7" fill="#7E6ED6"/>`; };
 /* ชิ้นวงกลม n ชิ้น และชิ้นที่เรียงสลับ (จาก simSectors) */
-const c8dSect = (n, C, R, x0, yb, arr = true, lab = true) => { const th = 2 * Math.PI / n, hs = R * Math.sin(th / 2), hc = R * Math.cos(th / 2), A = '#6FB2F5', B = '#FFB38A'; let s = '';
+const c8dSect = (n, C, R, x0, yb, arr = true, lab = true, o = {}) => { /* v413 o.fade: วงกลมเดิมจาง · o.anim: ชิ้นลอย + หมุนจากวงกลมไปเรียงทีละชิ้น */ const th = 2 * Math.PI / n, hs = R * Math.sin(th / 2), hc = R * Math.cos(th / 2), A = '#6FB2F5', B = '#FFB38A'; let s = '';
   for (let i = 0; i < n; i++) { const a1 = i * th, a2 = (i + 1) * th, p1 = [C[0] + R * Math.cos(a1), C[1] - R * Math.sin(a1)], p2 = [C[0] + R * Math.cos(a2), C[1] - R * Math.sin(a2)];
-    s += `<path d="M${a4n(C[0])} ${a4n(C[1])} L${a4n(p1[0])} ${a4n(p1[1])} A${R} ${R} 0 0 0 ${a4n(p2[0])} ${a4n(p2[1])} Z" fill="${i < n / 2 ? A : B}" stroke="#2B2550" stroke-width="1.2"/>`; }
+    s += `<path d="M${a4n(C[0])} ${a4n(C[1])} L${a4n(p1[0])} ${a4n(p1[1])} A${R} ${R} 0 0 0 ${a4n(p2[0])} ${a4n(p2[1])} Z" fill="${i < n / 2 ? A : B}"${o.fade ? ' fill-opacity=".18" stroke-opacity=".35"' : ''} stroke="#2B2550" stroke-width="1.2"/>`; }
   if (!arr) return s;
+  const fly = (k, apex, mid, shape) => { if (!o.anim) return shape; const i = mid === 90 ? k : n / 2 + k, ph = (i + .5) * th * 180 / Math.PI, r = ((mid - ph) % 360 + 360) % 360, rr = r > 180 ? r - 360 : r;
+    return `<g class="d1b-live"><g class="c8d-fly" style="--tx:${a4n(C[0] - apex[0])}px;--ty:${a4n(C[1] - apex[1])}px;--r:${a4n(rr)}deg;transform-origin:${a4n(apex[0])}px ${a4n(apex[1])}px;animation-delay:${(.9 + (mid === 90 ? 2 * k : 2 * k + 1) * .32).toFixed(2)}s;animation-duration:1.1s">${shape}</g></g>`; };
   const yt = yb - hc; let sx = x0;
   for (let i = 0; i < n / 2; i++) { const x = x0 + i * 2 * hs + hs, xd = x + hs;
-    s += `<path d="M${a4n(x - hs)} ${a4n(yt)} A${R} ${R} 0 0 1 ${a4n(x + hs)} ${a4n(yt)} L${a4n(x)} ${a4n(yb)} Z" fill="${A}" stroke="#2B2550" stroke-width="1.2"/><path d="M${a4n(xd - hs)} ${a4n(yb)} A${R} ${R} 0 0 0 ${a4n(xd + hs)} ${a4n(yb)} L${a4n(xd)} ${a4n(yt)} Z" fill="${B}" stroke="#2B2550" stroke-width="1.2"/>`; sx = xd + hs; }
+    s += fly(i, [x, yb], 90, `<path d="M${a4n(x - hs)} ${a4n(yt)} A${R} ${R} 0 0 1 ${a4n(x + hs)} ${a4n(yt)} L${a4n(x)} ${a4n(yb)} Z" fill="${A}" stroke="#2B2550" stroke-width="1.2"/>`) + fly(i, [xd, yt], 270, `<path d="M${a4n(xd - hs)} ${a4n(yb)} A${R} ${R} 0 0 0 ${a4n(xd + hs)} ${a4n(yb)} L${a4n(xd)} ${a4n(yt)} Z" fill="${B}" stroke="#2B2550" stroke-width="1.2"/>`); sx = xd + hs; }
   if (lab) s += c8dL([x0 + hs, yb + 14], [sx - hs, yb + 14], C8DC.d, 2) + h6dT((x0 + sx) / 2, yb + 34, 'ยาว ≈ πr', C8DC.d, 'r4d-sm') + c8dL([x0 - 8, yb], [x0 - 8, yt], C8DC.r, 2) + h6dT(x0 - 14, (yb + yt) / 2 + 6, 'r', C8DC.r, 'r4d-sm', 'end');
   return s; };
 /* ล้อกลิ้ง 1 รอบ: ล้อเส้นผ่านศูนย์กลาง d (หน่วย U) ไปจบที่ปลายเส้นสีชมพู */
-const c8dRoll = (d, U, x0, y0, ticks = true) => { const R = d * U / 2, L = Math.PI * d * U, x = x0 + L; let s = `<path d="M${x0 - 14} ${y0} H${a4n(x + R + 14)}" stroke="${H6C.ink}" stroke-width="2"/>` + c8dL([x0, y0], [x, y0], C8DC.d, 6);
+/* v413 (ผู้ใช้ขอ: ให้เห็นการกลิ้งจริง) anim: ล้อเริ่มที่จุดต้น หมุนครบ 1 รอบพร้อมเลื่อนไปทางขวา เส้นสีชมพูค่อย ๆ ยาวตามใต้ล้อ จุดแดงบนขอบล้อแตะพื้นตอนเริ่มและตอนจบ (CSS animation — เริ่มเองทุกครั้งที่ภาพถูกวาด) */
+const c8dRoll = (d, U, x0, y0, ticks = true, anim = false, peel = false) => { const R = d * U / 2, L = Math.PI * d * U, x = x0 + L, cy = y0 - R, T = 2.6;
+  let s = `<path d="M${x0 - 14} ${y0} H${a4n(x + R + 14)}" stroke="${H6C.ink}" stroke-width="2"/>` + (anim ? `<g class="d1b-live"><path d="M${x0} ${y0} H${a4n(x)}" stroke="${C8DC.d}" stroke-width="6" stroke-linecap="round" fill="none" class="c8d-draw" style="stroke-dasharray:${a4n(L + 1)};stroke-dashoffset:${a4n(L + 1)};animation-duration:${T}s"/></g>` : c8dL([x0, y0], [x, y0], C8DC.d, 6));
   if (ticks) for (let i = 0; i < 3; i++) s += `<path d="M${a4n(x0 + i * d * U + 2)} ${y0 + 14} H${a4n(x0 + (i + 1) * d * U - 2)}" stroke="${C8DC.r}" stroke-width="5" stroke-linecap="round"/>` + h6dT(x0 + (i + .5) * d * U, y0 + 34, 'd', C8DC.r, 'r4d-sm');
-  return s + c8dC(x, y0 - R, R, C8DC.fill, H6C.ink, 2.6, .8) + c8dL([x - R, y0 - R], [x + R, y0 - R], C8DC.r, 2, 1) + `<circle cx="${a4n(x)}" cy="${y0}" r="5" fill="${C8DC.d}"/>` + `<circle cx="${x0}" cy="${y0}" r="5" fill="${C8DC.d}"/>`; };
+  const wheel = c8dC(x, cy, R, C8DC.fill, H6C.ink, 2.6, .8) + c8dL([x - R, cy], [x + R, cy], C8DC.r, 2, 1) + `<path d="M${a4n(x)} ${a4n(cy)} V${y0}" stroke="${H6C.ink}" stroke-width="1.6" opacity=".35"/><circle cx="${a4n(x)}" cy="${y0}" r="6" fill="#E5487A" stroke="#fff" stroke-width="2"/>` + (peel ? `<path d="M${a4n(x)} ${y0} A${a4n(R)} ${a4n(R)} 0 0 0 ${a4n(x)} ${a4n(cy - R)} A${a4n(R)} ${a4n(R)} 0 0 0 ${a4n(x)} ${y0}" fill="none" stroke="${C8DC.d}" stroke-width="6" class="c8d-peel" style="stroke-dasharray:${a4n(L)} ${a4n(L)};animation-duration:${T}s;--C:${a4n(-L)}"/>` : '');  /* peel: ขอบล้อสีชมพูค่อย ๆ ลอกออกมาเป็นเส้นตรงบนพื้น (คลี่เส้นรอบวง) */
+  s += anim ? `<g class="d1b-live"><g class="c8d-move" style="--L:${a4n(-L)}px;animation-duration:${T}s"><g class="c8d-spin" style="transform-origin:${a4n(x)}px ${a4n(cy)}px;animation-duration:${T}s">${wheel}</g></g></g>` : wheel;
+  return s + `<circle cx="${x0}" cy="${y0}" r="5" fill="${C8DC.d}"/>`; };
 const c8dPi = r => r % 7 === 0 ? { t: '22/7', v: 22 / 7 } : { t: '3.14', v: 3.14 };
 const c8dN = x => fmtDec(String(Math.round(x * 100) / 100));
 const c8dComma = x => Number(x).toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -88,12 +94,12 @@ const C8D_TEACH = {
   /* ด่าน 4 π */
   844: L => [
     h6dB('ล้อกลิ้ง 1 รอบ', [[c8dC(70, 112, 40, C8DC.fill, H6C.ink, 2.6, .8) + c8dL([30, 112], [110, 112], C8DC.r, 2, 1) + h6dT(70, 104, 'd', C8DC.r, 'r4d-sm') + `<path d="M16 152 H390" stroke="${H6C.ink}" stroke-width="2"/>`, 'ล้อมีเส้นผ่านศูนย์กลาง d'],
-      [`<rect x="14" y="60" width="140" height="94" fill="#fff"/>` + c8dRoll(2, 40, 70, 152, false), 'กลิ้งครบ 1 รอบ ระยะทางที่ได้ (สีชมพู) = <b>เส้นรอบวง</b>'],
+      [`<rect x="14" y="60" width="140" height="94" fill="#fff"/>` + c8dRoll(2, 40, 70, 152, false, true), 'ล้อกลิ้งครบ 1 รอบ (จุดแดงบนขอบล้อกลับมาแตะพื้นอีกครั้ง) ระยะทางที่ได้ (สีชมพู) = <b>เส้นรอบวง</b>'],
       [c8dRoll(2, 40, 70, 152, true), 'วาง d ได้ 3 ครั้ง แล้วเหลืออีกเล็กน้อย'], [h6dT(200, 222, 'เส้นรอบวง ÷ d ≈ 3.14 = π', H6C.g, 'r4d-tx'), 'ทุกวง: เส้นรอบวง ÷ เส้นผ่านศูนย์กลาง ≈ 3.14 เรียกว่า <b>π (พาย)</b> ใช้ 22/7 หรือ 3.14']],
       'เส้นรอบวง ≈ 3.14 เท่าของเส้นผ่านศูนย์กลาง', { H: 236 }),
     h6dOld('แตะเลือกขนาดล้อ กลิ้ง 1 รอบ', el => { const seen = new Set();
       el.append(h6dChip('แตะเลือก<b>เส้นผ่านศูนย์กลาง</b> ของล้อ แล้วดูระยะที่กลิ้ง 1 รอบ', [1, 2, 3, 4], d => { if (d == null) return { s: c8dC(60, 120, 30, C8DC.fill) + `<path d="M16 150 H390" stroke="${H6C.ink}" stroke-width="2"/>` + h6dT(220, 110, 'ล้อขนาดเท่าไร?', '#8E86B0', 'r4d-tx'), H: 200, note: 'แตะขนาดล้อด้านล่าง' };
-        seen.add(d); return { s: c8dRoll(d, 22, 36, 150, true) + h6dT(200, 210, `${c8dN(Math.PI * d)} ÷ ${d} ≈ 3.14`, H6C.g, 'r4d-sm'), H: 220, ok: true, done: seen.size >= 3, note: `ล้อ ${d} ซม. กลิ้ง 1 รอบ ≈ <b>${c8dN(Math.PI * d)} ซม.</b> หารด้วย ${d} ได้ ≈ 3.14 ทุกขนาด` }; }, { lab: d => `d = ${d} ซม.` })); }),
+        seen.add(d); return { s: c8dRoll(d, 22, 36, 150, true, true) + h6dT(200, 210, `${c8dN(Math.PI * d)} ÷ ${d} ≈ 3.14`, H6C.g, 'r4d-sm'), H: 220, ok: true, done: seen.size >= 3, note: `ล้อ ${d} ซม. กลิ้ง 1 รอบ ≈ <b>${c8dN(Math.PI * d)} ซม.</b> หารด้วย ${d} ได้ ≈ 3.14 ทุกขนาด` }; }, { lab: d => `d = ${d} ซม.` })); }),
     f6dEq('วัดรอบแล้วหารด้วยเส้นผ่านศูนย์กลาง', [{ e: 'เส้นรอบวง ÷ d = π' }, { e: '62.8 ÷ 20 = 3.14', w: 'จาน ได้ 3.14', n: 'd 20 · รอบ 62.8' }, { e: '94.2 ÷ 30 = *3.14', w: 'ฝาหม้อ ได้ 3.14', n: 'd 30 · รอบ 94.2', ans: 1 }],
       { q: 'จานเส้นผ่านศูนย์กลาง 20 ซม. วัดรอบได้ 62.8 ซม. ฝาหม้อเส้นผ่านศูนย์กลาง 30 ซม. วัดรอบได้ 94.2 ซม. หาเส้นรอบวง ÷ เส้นผ่านศูนย์กลาง', fin: 'วงเล็กหรือวงใหญ่ หารแล้วได้ประมาณ 3.14 เท่ากัน', say: 'วงเล็กหรือวงใหญ่ หารแล้วได้ประมาณสามจุดหนึ่งสี่เท่ากัน' }),
     f6dTry(844, () => pick([Q.t6Num({ q: 'ล้อเส้นผ่านศูนย์กลาง 21 ซม. กลิ้งไป 1 รอบ ได้ระยะทางกี่เซนติเมตร (π = 22/7)', a: '66', unit: 'ซม.', hint: '22/7 × 21' }), Q.t6Num({ q: 'ล้อเส้นผ่านศูนย์กลาง 15 ซม. กลิ้งไป 1 รอบ ได้ระยะทางกี่เซนติเมตร (π = 3.14)', a: '47.1', unit: 'ซม.', hint: '3.14 × 15' })]), 'เส้นรอบวงกับ π')],
@@ -101,9 +107,9 @@ const C8D_TEACH = {
   /* ด่าน 5 เส้นรอบวง */
   845: L => [
     h6dB('คลี่เส้นรอบวงออก', [[c8dC(90, 100, 70) + c8dL([90, 100], [160, 100], C8DC.r, 3) + h6dT(125, 92, 'r', C8DC.r, 'r4d-sm') + h6dDot(90, 100, C8DC.d, 4), 'วงกลมรัศมี r'],
-      [c8dC(90, 100, 70, 'none', C8DC.d, 5, 1) + c8dL([24, 206], [24 + 2 * Math.PI * 70 * .8, 206], C8DC.d, 6) + h6dT(200, 196, 'เส้นรอบวง', C8DC.d, 'r4d-sm'), 'คลี่เส้นรอบวงออกเป็นเส้นตรง'],
-      [h6dT(292, 70, '= π × d', H6C.g, 'r4d-tx') + h6dT(292, 104, '= 2 × π × r', H6C.g, 'r4d-tx'), 'เส้นรอบวง = π × เส้นผ่านศูนย์กลาง = 2 × π × รัศมี'],
-      [h6dT(292, 140, 'r หาร 7 ลงตัว → 22/7', H6C.p, 'r4d-sm'), 'รัศมีหาร 7 ลงตัว ใช้ π = 22/7 · นอกนั้นใช้ 3.14 (หรือตามที่โจทย์บอก)']], 'เส้นรอบวง = 2 × π × รัศมี', { H: 226 }),
+      { ink: c8dRoll(2, 45, 56, 186, false, true, true) + h6dT(56 + Math.PI * 45, 212, 'เส้นรอบวง', C8DC.d, 'r4d-sm'), t: 'กลิ้งวงกลม 1 รอบ ขอบวงกลม (สีชมพู) ค่อย ๆ คลี่ออกมาเป็นเส้นตรง = <b>เส้นรอบวง</b>', clear: true },
+      [h6dT(200, 40, 'เส้นรอบวง = π × d', H6C.g, 'r4d-tx') + h6dT(200, 72, '= 2 × π × r', H6C.g, 'r4d-tx'), 'เส้นรอบวง = π × เส้นผ่านศูนย์กลาง = 2 × π × รัศมี'],
+      [h6dT(200, 104, 'r หาร 7 ลงตัว → 22/7', H6C.p, 'r4d-sm'), 'รัศมีหาร 7 ลงตัว ใช้ π = 22/7 · นอกนั้นใช้ 3.14 (หรือตามที่โจทย์บอก)']], 'เส้นรอบวง = 2 × π × รัศมี', { H: 226 }),
     h6dOld('แตะเลือกรัศมี ดูความยาวเส้นรอบวง', el => { const seen = new Set();
       el.append(h6dChip('แตะเลือก<b>รัศมี</b> แล้วดูความยาวเส้นรอบวง', [5, 7, 10, 14], r => { if (r == null) return { s: c8dC(90, 100, 60, '#EEF2F8') + h6dT(260, 104, 'r = ?', '#8E86B0', 'r4d-big'), H: 230, note: 'แตะรัศมีด้านล่าง' };
         seen.add(r); const p = c8dPi(r), R = 5.6 * r, Cv = 2 * p.v * r;
@@ -117,12 +123,12 @@ const C8D_TEACH = {
 
   /* ด่าน 6 ที่มาของสูตรพื้นที่ */
   846: L => [
-    h6dB('ตัดวงกลม เรียงเป็นสี่เหลี่ยม', [[c8dSect(8, [74, 112], 58, 0, 0, false), 'ตัดวงกลมเป็น 8 ชิ้นเท่า ๆ กัน (ครึ่งบนสีฟ้า ครึ่งล่างสีส้ม)'], [c8dSect(8, [74, 112], 58, 170, 150, true, false), 'เรียงชิ้นสลับหัวท้าย ได้รูปคล้ายสี่เหลี่ยมด้านขนาน'],
-      [c8dSect(8, [74, 112], 58, 170, 150, true, true), 'ด้านยาว ≈ <b>ครึ่งหนึ่งของเส้นรอบวง = πr</b> · ด้านกว้าง ≈ <b>r</b>'], [h6dT(200, 222, 'พื้นที่ = πr × r = π × r × r', H6C.g, 'r4d-tx'), 'ยิ่งตัดมาก ยิ่งใกล้สี่เหลี่ยมผืนผ้า → พื้นที่วงกลม = π × r × r']],
+    h6dB('ตัดวงกลม เรียงเป็นสี่เหลี่ยม', [[c8dSect(8, [74, 112], 58, 0, 0, false), 'ตัดวงกลมเป็น 8 ชิ้นเท่า ๆ กัน (ครึ่งบนสีฟ้า ครึ่งล่างสีส้ม)'], { ink: c8dSect(8, [74, 112], 58, 170, 150, true, false, { fade: true, anim: true }), t: 'ย้ายชิ้นมาเรียงสลับหัวท้ายทีละชิ้น ได้รูปคล้ายสี่เหลี่ยมด้านขนาน', clear: true },
+      [c8dSect(8, [74, 112], 58, 170, 150, true, true, { fade: true }), 'ด้านยาว ≈ <b>ครึ่งหนึ่งของเส้นรอบวง = πr</b> · ด้านกว้าง ≈ <b>r</b>'], [h6dT(200, 222, 'พื้นที่ = πr × r = π × r × r', H6C.g, 'r4d-tx'), 'ยิ่งตัดมาก ยิ่งใกล้สี่เหลี่ยมผืนผ้า → พื้นที่วงกลม = π × r × r']],
       'พื้นที่วงกลม = π × รัศมี × รัศมี', { H: 236 }),
     h6dOld('แตะเลือกจำนวนชิ้น แล้วเรียงสลับ', el => { const seen = new Set();
       el.append(h6dChip('แตะเลือก<b>จำนวนชิ้น</b> แล้วดูรูปที่เรียงได้', [4, 8, 16, 32], n => { if (n == null) return { s: c8dC(74, 112, 58, '#EEF2F8') + h6dT(270, 116, 'ตัดกี่ชิ้น?', '#8E86B0', 'r4d-tx'), H: 210, note: 'แตะจำนวนชิ้นด้านล่าง' };
-        seen.add(n); return { s: c8dSect(n, [74, 112], 58, 170, 150), H: 210, ok: true, done: seen.size >= 3, note: n >= 16 ? `${n} ชิ้น: เกือบเป็น<b>สี่เหลี่ยมผืนผ้า</b> ยาว πr กว้าง r` : `${n} ชิ้น: ยังเป็นลอนอยู่ ลองตัดให้มากขึ้น` }; }, { lab: n => `${n} ชิ้น` })); }),
+        seen.add(n); return { s: c8dSect(n, [74, 112], 58, 170, 150, true, true, { fade: true, anim: n <= 16 }), H: 210, ok: true, done: seen.size >= 3, note: n >= 16 ? `${n} ชิ้น: เกือบเป็น<b>สี่เหลี่ยมผืนผ้า</b> ยาว πr กว้าง r` : `${n} ชิ้น: ยังเป็นลอนอยู่ ลองตัดให้มากขึ้น` }; }, { lab: n => `${n} ชิ้น` })); }),
     f6dEq('คิดพื้นที่จากรูปที่เรียงได้', [{ e: 'r = 4' }, { e: 'ยาว = 3.14 × 4 = 12.56', w: 'ยาว = πr', n: 'ครึ่งเส้นรอบวง' }, { e: 'กว้าง = 4', w: 'กว้าง = r', n: '' }, { e: '12.56 × 4 = *50.24', w: 'พื้นที่ 50.24 ตร.ซม.', n: 'ได้เท่ากับ π × r × r', ans: 1 }],
       { q: 'ตัดวงกลมรัศมี 4 ซม. แล้วเรียงเป็นรูปคล้ายสี่เหลี่ยมผืนผ้า หาพื้นที่ (π = 3.14)', fin: 'ยาว πr × กว้าง r = π × r × r', say: 'ยาว พายอาร์ คูณ กว้าง อาร์ เท่ากับ พาย คูณ อาร์ คูณ อาร์' }),
     f6dTry(846, () => pick([Q.dPick({ q: 'ตัดวงกลมรัศมี 10 ซม. แล้วเรียงเป็นรูปคล้ายสี่เหลี่ยมผืนผ้า ด้านยาวประมาณเท่าใด (π = 3.14)', opts: ['31.4 ซม.', '62.8 ซม.', '10 ซม.'], right: '31.4 ซม.', hint: 'ครึ่งหนึ่งของเส้นรอบวง = π × r' }),
