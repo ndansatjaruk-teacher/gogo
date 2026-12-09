@@ -9,7 +9,7 @@
 Object.assign(Q, {
   /* pairs: [[leftHTML, rightHTML]] — identical right labels share one key, so any of them is accepted */
   ixMatch({ q, say: sy, pairs, hint, wide, rows }) {
-    return { prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
+    return { __ix: 'match', prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
       const key = r => String(r).replace(/<[^>]+>/g, '');
       const m = matchBoard(ctx, shuffle(pairs.map(([l, r]) => ({ key: key(r), label: l }))), shuffle(pairs.map(([, r]) => ({ key: key(r), label: r }))), { hint: hint || (rows ? 'ลากเส้นหรือแตะการ์ดบนแล้วแตะการ์ดล่างที่เป็นคู่กัน' : 'ลากเส้นหรือแตะการ์ดซ้ายแล้วแตะการ์ดขวาที่เป็นคู่กัน'), rows });
       m.classList.add('ixm'); if (wide) m.classList.add('ixw');
@@ -29,7 +29,7 @@ Object.assign(Q, {
   /* true/false list: statements top-to-bottom, ✓ / ✗ buttons on the right of each row, then ตรวจ */
   ixTF({ q, say: sy, bins, items, hint }) {
     const lab = (bins || ['ถูก', 'ผิด']).map(b => String(b).replace(/[✓✗]/g, '').trim());
-    return { prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
+    return { __ix: 'tf', prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
       let done = false; const rows = shuffle(items).map(it => ({ it, v: null }));
       const list = h('div', { class: 'tfl rvl' }, h('div', { class: 'tfl-h' }, h('span'), h('b', { class: 'tfl-ht' }, lab[0]), h('b', { class: 'tfl-hf' }, lab[1])));
       const paint = r => { r.bt.classList.toggle('on', r.v === 0); r.bf.classList.toggle('on', r.v === 1); r.el.classList.toggle('set', r.v != null); };

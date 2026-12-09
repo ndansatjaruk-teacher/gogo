@@ -276,4 +276,5 @@ app/nbkvis.js
 app/nbklearn.js
 app/nbkcss.js
 app/nbk.js
+app/gameclean.js
 app/app.js

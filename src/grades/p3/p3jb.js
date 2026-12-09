@@ -42,6 +42,7 @@ function j3bColGame(op, mode, r) { const lv = r.lv || 0; let A, B, R, blanks;
   if (mode === 'plain') { [A, B, R] = j3bPair(op, 0, lv === 0 ? { ahi: 59999, bhi: 30000 } : {}); blanks = lv < 2 ? j3bRes(R) : (op === '+' ? [[0, 3], [1, 1], [0, 0]] : [[1, 3], [1, 2], [1, 0]]); }
   else if (op === '+') { [A, B, R] = j3bPair('+', lv === 0 ? 1 : lv === 1 ? 'any' : 'any', { ahi: 69999 }); blanks = lv < 2 ? j3bRes(R) : [[0, 1], [1, 0], [2, 3]]; }
   else { if (lv === 2) { A = rnd(2, 9) * 10000; B = rnd(1, A / 10000 - 1) * 10000 + rnd(1000, 9999); R = A - B; } else [A, B, R] = j3bPair('−', lv === 0 ? 1 : 'any'); blanks = j3bRes(R); }
+  blanks.sort((p, q) => p[1] - q[1] || p[0] - q[0]); /* v423 ถามจากหลักขวา (หน่วย) ไปซ้ายเสมอ ตามลำดับการบวก/ลบทีละหลัก (ทด/กระจาย) */
   const marks = blanks[0][0] === 2, carryCols = [], W = Math.max(j3bLen(A), j3bLen(B));
   { let cin = 0; for (let c = 0; c < W; c++) { if (op === '+') { const s = j3bD(A, c) + j3bD(B, c) + cin; cin = s >= 10 ? 1 : 0; } else { const need = j3bD(A, c) - cin < j3bD(B, c); cin = need ? 1 : 0; } if (cin) carryCols.push(c); } }
   const colHint = c => { if (op === '+') { let cin = 0; for (let k = 0; k < c; k++) cin = j3bD(A, k) + j3bD(B, k) + cin >= 10 ? 1 : 0; const s = j3bD(A, c) + j3bD(B, c) + cin; return `${j3bD(A, c)} + ${j3bD(B, c)}${cin ? ' + 1 (ทด)' : ''} = ${s}${s >= 10 ? ` เขียน ${s % 10} ทด 1` : ''}`; }
