@@ -4847,6 +4847,7 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .cnsf-tools .btn{min-height:50px} /* v274 UX: ≥ 44 px after the screen zooms to fit */
 .r4d-q .fq{font-size:1.12em} /* v274 UX: เศษส่วนในโจทย์บนกระดาษไม่เล็กเกินไป (≥ 13 px) */
 .xqt:has(.fq){line-height:1.72} /* v274 UX: โจทย์บอสที่มีเศษส่วนซ้อนสองบรรทัด ไม่ให้ตัวเศษทับบรรทัดบน */
+.xqt:has(.e3p sup){line-height:1.66} /* v435: โจทย์ยาวที่มีเลขยกกำลังสองบรรทัด ไม่ให้เลขชี้กำลังชนบรรทัดบน */
 .hpl{font-size:14px} /* v274 UX: ป้ายพลังบอสอ่านได้ (เดิม 12 px) */
 .rp-card{min-height:46px} /* v274 UX: การ์ดที่แตะได้สูงพอสำหรับนิ้ว */
 .mgb .btn.info,.cnsf .btn.info{min-height:54px}

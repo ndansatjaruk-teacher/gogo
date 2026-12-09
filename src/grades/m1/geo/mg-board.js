@@ -251,7 +251,7 @@ function mgBoard(T, cb = {}) {
 /* ---------- static figure (questions, cards) ---------- */
 function mgFig(f, o = {}) {
   const P = {}; Object.entries(f.pts || {}).forEach(([n, p]) => P[n] = p); const at = v => typeof v === 'string' ? P[v] : v;
-  const all = Object.values(P).slice(); (f.arcs || []).forEach(([c, r]) => { const C = at(c); all.push([C[0] - r, C[1] - r], [C[0] + r, C[1] + r]); }); (f.extra || []).forEach(p => all.push(p));
+  const all = Object.values(P).slice(); (f.arcs || []).forEach(([c, r, a0 = 0, a1 = 360]) => { const C = at(c); if (a1 - a0 >= 359) { all.push([C[0] - r, C[1] - r], [C[0] + r, C[1] + r]); return; } for (let t = a0; ; t = Math.min(a1, t + 10)) { all.push(mgP(C, t, r)); if (t >= a1) break; } }); /* v435: ขอบรูปตามส่วนโค้งจริง (เดิมเผื่อทั้งวงกลม รูปร่องรอยเล็กและมีที่ว่างมาก) */ (f.extra || []).forEach(p => all.push(p));
   const xs = all.map(p => p[0]), ys = all.map(p => p[1]), pad = o.pad ?? .9, x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad, K = 40, Wd = (x1 - x0) * K, Ht = (y1 - y0) * K;
   const Xp = p => [(p[0] - x0) * K, (y1 - p[1]) * K], L = (a, b, w = 2.6, c = '#2B2550', ex = '') => `<path d="M${Xp(a)} L${Xp(b)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${ex}/>`;
   const arw = (p, d) => { const a = Xp(p), u = mgU(d); const b = (s, t) => [a[0] - u[0] * s + u[1] * t, a[1] + u[1] * s + u[0] * t]; return `<path d="M${b(11, 5.5)} L${a} L${b(11, -5.5)}" fill="none" stroke="#2B2550" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`; };

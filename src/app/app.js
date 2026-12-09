@@ -1223,7 +1223,7 @@ function finalReveal(grade) {
 /* ---------------- BOSS (exam) ---------------- */
 const LETTERS = ['ก', 'ข', 'ค', 'ง'];
 function examOpt(o) {
-  if (typeof o === 'string') return h('span', { class: 'xt' + (/^[\d\s<>=≠๐-๙]+$/.test(o) ? ' num' : '') }, o);
+  if (typeof o === 'string') return h('span', { class: 'xt' + (/^[\d\s<>=≠๐-๙]+$/.test(o) || /^[−-]?\d[\d,]*(\.\d+)?$/.test(o) ? ' num' : '') }, o); /* v435: −43, 1,250, 2.5 ใช้ฟอนต์ตัวเลขเดียวกับ 43 (เดิม −43 เป็นอีกฟอนต์) */
   if (o.pic) return objRow(o.pic[0], o.pic[1], { size: 'clamp(28px,3.6vw,42px)', max: '340px' });
   if (o.frames != null) return twoFrames(o.frames, { w: 'clamp(120px,14vw,160px)' });
   if (o.tally != null) return tally(o.tally, { scale: 1.1 });
@@ -1246,7 +1246,7 @@ function examOrder(L, ex) {
 }
 function startBoss(li, opt = {}) {
   GAME_LID = LESSONS[li].id;
-  const L = LESSONS[li]; if (L.examGen && !(opt.fromStory && L._ex)) L._ex = L.examGen(); const ex = L.bossKind === 'mega' ? L.exam : examOrder(L, L.exam), N = ex.length; let i = 0, score = 0; const answers = [];
+  const L = LESSONS[li]; if (L.examGen && !(opt.fromStory && L._ex)) L._ex = L.examGen(); const ex = L.bossKind === 'mega' || L.examKeep ? L.exam : examOrder(L, L.exam) /* v435: examKeep = ใช้ลำดับที่เขียนไว้ (ง่าย → ยาก) */, N = ex.length; let i = 0, score = 0; const answers = [];
   const mega = L.bossKind === 'mega', T0 = Date.now(); let left = L.timeLimit || 0, tick = null, timedOut = false;
   const pbar = h('div', { class: 'pbar' }, h('b', { style: { width: '0%' } })), cnt = h('div');
   const quit = h('button', { class: 'btn', onclick: () => showMap(L.city) }, icon('map'), h('span', { class: 'lbl-r' }, 'ออก'));
