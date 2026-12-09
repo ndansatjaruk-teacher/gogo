@@ -269,13 +269,13 @@ Object.assign(AD1_GAMES, {
       steps: S, onStep(st) { k5Mk(st); }, dots: () => [], doneMsg: () => lv === 1 ? `ถูกต้อง! (${per} − ${g}) × ${k} = ${FEN} ม.` : `ถูกต้อง! ${per} × ${k} = ${per * k} ม.${lv === 2 ? ` × ${q} = ${fmt(per * k * q)} บาท` : ''}` }; },
 
   /* 831 เลือกสูตรให้ตรงกับรูป */
-  c6kForm: (_i, _b, _m, r) => { const lv = r.lv || 0, kind = lv === 0 ? pick(['trap', 'rhom']) : pick(['trap', 'rhom', 'kite', 'tri', 'rect']), q = pick([20, 25, 30, 40, 50]); let F, A, P0, LB, nm, miss;
+  c6kForm: (_i, _b, _m, r) => { const lv = r.lv || 0, kind = lv === 0 ? pick(['trap', 'rhom']) : pick(['trap', 'rhom', 'kite', 'tri', 'rect']); let q = pick([20, 25, 30, 40, 50]), F, A, P0, LB, nm, miss;
     const FM = { trap: '½ × (บน + ล่าง) × สูง', diag: '½ × ทแยง × ทแยง', tri: '½ × ฐาน × สูง', rect: 'กว้าง × ยาว' };
     if (kind === 'trap') { const h = 2 * rnd(2, 6), a = rnd(4, 12), b = a + rnd(3, 8); A = (a + b) * h / 2; P0 = [[0, 0], [b, 0], [b - 2, -h], [b - 2 - a, -h]]; LB = [[0, `${b} ม.`], [2, `${a} ม.`]]; F = 'trap'; nm = 'บ่อปลารูปสี่เหลี่ยมคางหมู'; miss = { v: h, t: 'สูง', calc: `${A} × 2 ÷ ${a + b}` }; P0.h = h; }
     else if (kind === 'rhom' || kind === 'kite') { const d1 = 2 * rnd(3, 9), d2 = 2 * rnd(2, 7); A = d1 * d2 / 2; P0 = kind === 'rhom' ? [[0, -d1 / 2], [d2 / 2, 0], [0, d1 / 2], [-d2 / 2, 0]] : [[0, -d1 * .3], [d2 / 2, 0], [0, d1 * .7], [-d2 / 2, 0]]; F = 'diag'; nm = kind === 'rhom' ? 'ป้ายรูปสี่เหลี่ยมขนมเปียกปูน' : 'แผ่นป้ายรูปว่าว'; LB = []; P0.d = [d1, d2]; miss = { v: d2, t: 'ทแยงแนวนอน', calc: `${A} × 2 ÷ ${d1}` }; }
     else if (kind === 'tri') { const b = 2 * rnd(3, 10), h = rnd(4, 12); A = b * h / 2; P0 = [[0, 0], [b, 0], [b * .35, -h]]; LB = [[0, `${b} ม.`]]; F = 'tri'; nm = 'แปลงดอกไม้รูปสามเหลี่ยม'; P0.h = h; miss = { v: h, t: 'สูง', calc: `${A} × 2 ÷ ${b}` }; }
     else { const L = rnd(6, 16), W = rnd(3, L - 1); A = L * W; P0 = [[0, 0], [L, 0], [L, -W], [0, -W]]; LB = [[0, `${L} ม.`], [1, `${W} ม.`]]; F = 'rect'; nm = 'ลานรูปสี่เหลี่ยมผืนผ้า'; miss = { v: W, t: 'กว้าง', calc: `${A} ÷ ${L}` }; }
-    const P = k6tFit(P0, 80, 100, 260, 180), G = k6kG(P), ORD = shuffle(Object.keys(FM)), C = A * q;
+    const P = k6tFit(P0, 80, 100, 260, 180), G = k6kG(P), ORD = shuffle(Object.keys(FM)); if (A * q > 9000) q = pick([5, 10, 20].filter(x => A * x <= 9000)) || 5; const C = A * q;
     const S = lv < 2 ? [k6tOI(A, [A * 2, A + 10, Math.round(A / 2) !== A / 2 ? A + 4 : A / 2]), k6tOI(C, [A + q, C + q, (A + 1) * q])] : [k6tOI(A, [C - q, A * 2, A + q]), k6tOI(miss.v, [miss.v * 2, miss.v + 2, A - miss.v > 0 ? A - miss.v : miss.v + 4])];
     return { ready: false, init(st) { st.t = ''; },
       ask: st => st.done ? `${nm} พื้นที่ ${A} ตร.ม.${lv < 2 ? ` ค่าใช้จ่าย ${fmt(C)} บาท` : ''}` : !st.ready ? `${nm} — แตะสูตรที่ใช้หาพื้นที่ของรูปนี้` : lv < 2 ? (st.step === 0 ? `${nm}มีพื้นที่กี่ตารางเมตร` : `ค่าตกแต่ง ตร.ม. ละ ${q} บาท ต้องจ่ายกี่บาท`) : (st.step === 0 ? `จ่ายค่าตกแต่งทั้งหมด ${fmt(C)} บาท (ตร.ม. ละ ${q} บาท) พื้นที่กี่ตารางเมตร` : `ความยาว “${miss.t}” ที่หายไปยาวกี่เมตร`),

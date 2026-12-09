@@ -183,7 +183,7 @@ Object.assign(AD1_GAMES, {
       steps: S, dots: () => [], doneMsg: () => `ถูกต้อง! วัน 2 = ${T(d2)} รวม ${T(w)} เหลือ ${T(left)} กม.` }; },
 
   /* 760 หิมะบังวิธีทำทศนิยม */
-  c6zFill: (_i, _b, _m, r) => { const lv = r.lv || 0, nm = k5Nm(), k = rnd(2, 6), p = k6zDec(5, lv ? 40 : 20, 2), m = rnd(2, 5), q = k6zDec(8, lv ? 60 : 30, 2), Z = lv === 2 ? 1000 : 500, x1 = k6zR(k * p), x2 = k6zR(m * q), tt = k6zR(x1 + x2), ch = k6zR(Z - tt);
+  c6zFill: (_i, _b, _m, r) => { const lv = r.lv || 0, nm = k5Nm(), k = rnd(2, 6), p = k6zDec(5, lv ? 40 : 20, 2), m = rnd(2, 5), q = k6zDec(8, lv ? 60 : 30, 2), x1 = k6zR(k * p), x2 = k6zR(m * q), tt = k6zR(x1 + x2), Z = lv === 2 || tt >= 480 ? 1000 : 500, ch = k6zR(Z - tt);
     const VAL = { x1, x2, tt, ch }, M = v => k6zM(v), LN = [[`ปากกา ${k} × ${M(p)} = `, 'x1', ' บาท'], [`สมุด ${m} × ${M(q)} = `, 'x2', ' บาท'], ['รวม ', 'x1', ' + ', 'x2', ' = ', 'tt', ' บาท'], [`เงินทอน ${fmt(Z)} − `, 'tt', ' = ', 'ch', ' บาท']];
     const BL = lv === 0 ? ['x1', 'tt', 'ch'] : ['x1', 'x2', 'tt', 'ch'], WR = { x1: [x1 * 10, x1 / 10, k6zR(x1 + p)], x2: [x2 * 10, x2 / 10, k6zR(x2 + q)], tt: [tt * 10, k6zR(tt + 1), k6zR(x1 + q)], ch: [k6zR(ch + 1), k6zR(Z - x1), ch / 10] };
     const S = BL.map(b => k5eO(M(VAL[b]), WR[b].map(M)));
