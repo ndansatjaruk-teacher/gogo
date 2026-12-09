@@ -230,6 +230,7 @@ grades/p6/p6es.js
 grades/p6/p6eb.js
 grades/p6/p6ey.js
 grades/p6/p6ez.js
+grades/p6/p6ew.js
 grades/p2/p2nd.js
 grades/p2/p2bh.js
 grades/p2/p2bb.js
