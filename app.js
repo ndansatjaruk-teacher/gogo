@@ -15,14 +15,14 @@ const norm=s=>String(s||'').toLowerCase().trim();
 const pad=n=>String(n).padStart(2,'0');
 const TZ='Asia/Bangkok', HORIZON=182;
 /* 24 dark colours: solid calendar blocks with white text. Old keys (blue, red, …) are part of the set. */
-const PALETTE=[['wine','#8E1F4F'],['pink','#C2185B'],['coral','#C4553F'],['red','#C62828'],['tomato','#DD4B1A'],['orange','#D45F00'],['amber','#B86E00'],['yellow','#A67C00'],['olive','#7D8A12'],['lime','#5E8C1F'],['green','#2E7D32'],['forest','#1B5E3B'],['teal','#00796B'],['cyan','#00838F'],['sky','#1976D2'],['blue','#2F55D4'],['navy','#283593'],['indigo','#4C3FB5'],['purple','#6A3FB5'],['grape','#8E24AA'],['plum','#7B2D6B'],['brown','#6D4C41'],['slate','#455A64'],['gray','#5F5F66']];
+const PALETTE=[['wine','#B83270'],['pink','#E91E63'],['coral','#E5674F'],['red','#E53935'],['tomato','#F4511E'],['orange','#F57C00'],['amber','#E39400'],['yellow','#D4A20B'],['olive','#A0A824'],['lime','#7CB342'],['green','#43A047'],['forest','#2E8B57'],['teal','#00A08A'],['cyan','#00ACC1'],['sky','#1E88E5'],['blue','#3F6FF0'],['navy','#3F51B5'],['indigo','#6656E0'],['purple','#8A5CD6'],['grape','#AB47BC'],['plum','#A84393'],['brown','#8D6E63'],['slate','#607D8B'],['gray','#7A7A82']];
 const COLORS=PALETTE.map(p=>p[0]);
 const CALIAS={};
 const ckey=c=>CALIAS[c]||c;
 const STUDENT_ORDER=['blue','red','green','purple','orange','teal','pink','navy','amber','grape','lime','tomato','sky','wine','olive','indigo','coral','forest','cyan','plum','yellow','brown','slate','gray'];
 (function(){
   const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-  const dark=h=>'#'+rgb(h).map(v=>Math.round(v*.72).toString(16).padStart(2,'0')).join('');
+  const dark=h=>'#'+rgb(h).map(v=>Math.round(v*.78).toString(16).padStart(2,'0')).join('');
   const rule=(k,h)=>`.c-${k}{--ebg:${h};--ebd:${dark(h)};--eink:#ffffff;--ehex:${h}}`;
   let css=PALETTE.map(([k,h])=>rule(k,h)).join('');
   for(const a in CALIAS)css+=rule(a,PALETTE.find(p=>p[0]===CALIAS[a])[1]);
