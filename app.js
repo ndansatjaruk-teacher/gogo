@@ -741,9 +741,13 @@ function evHTML(e,h0,hh){
   const rep=s.seriesId?ic('repeat',11):'';
   const style=`top:${top}px;height:${ht}px;left:calc(${e.col/e.n*100}% + 2px);width:calc(${100/e.n}% - 4px)`;
   const label=`${title}${who?' · '+who:''} · ${s.start}–${s.end} · ${t('st_'+s.status)}`;
+  /* line 1: student (largest) · line 2: time · line 3: fee — short blocks merge lines */
+  const name=who||title,fee=+s.fee?`<span class="fe">${fmtB(s.fee)}</span>`:'',ow=owe?'<i class="owe"></i>':'';
   return`<div class="ev c-${c} st-${s.status}" data-id="${esc(s.id)}" style="${style}" role="button" tabindex="0" aria-label="${esc(label)}"><div class="rz t" data-edge="t"></div>${compact
-    ?`<div class="et"><span class="tm">${s.start}</span><span class="en">${esc(title)}</span>${rep}${owe?'<i class="owe"></i>':''}</div>`
-    :`<div class="et"><span class="tm">${s.start}–${s.end}</span>${rep}</div><div class="en">${esc(title)}</div>${ht>56?`<div class="em">${esc(who)}${who&&+s.fee?' · ':''}${+s.fee?fmtB(s.fee):''}${owe?'<i class="owe"></i>':''}</div>`:''}`}<div class="rz b" data-edge="b"></div></div>`;
+    ?`<div class="et"><span class="nm">${esc(name)}</span><span class="tm">${s.start}</span>${ow}</div>`
+    :ht>58
+      ?`<div class="nm">${esc(name)}</div><div class="et"><span class="tm">${s.start}–${s.end}</span>${rep}</div>${fee?`<div class="em">${fee}${ow}</div>`:ow}`
+      :`<div class="nm">${esc(name)}</div><div class="et"><span class="tm">${s.start}–${s.end}</span>${fee?' · '+fee:''}${ow}</div>`}<div class="rz b" data-edge="b"></div></div>`;
 }
 function monthHTML(days){
   const idx=byDate(),td=today(),mo=UI.cursor.slice(0,7);
@@ -751,7 +755,7 @@ function monthHTML(days){
   const lim=innerWidth<600?2:3;
   const cells=days.map(d=>{
     const l=idx.get(d)||[];
-    const evs=l.slice(0,lim).map(s=>`<div class="mev c-${colorOf(s)} st-${s.status}" data-id="${esc(s.id)}" role="button" tabindex="0"><b class="num">${s.start}</b><span>${esc(titleOf(s))}</span></div>`).join('');
+    const evs=l.slice(0,lim).map(s=>`<div class="mev c-${colorOf(s)} st-${s.status}" data-id="${esc(s.id)}" role="button" tabindex="0"><b>${esc(stuName(s.studentId)||titleOf(s))}</b><span class="mt num">${s.start}</span></div>`).join('');
     const more=l.length>lim?`<button class="mmore" data-act="goday" data-date="${d}">${t('more_n',l.length-lim)}</button>`:'';
     return`<div class="mcell ${d.slice(0,7)!==mo?'out':''} ${d===td?'today':''}" data-date="${d}"><button class="mnum" data-act="goday" data-date="${d}">${D(d).getUTCDate()}</button>${evs}${more}</div>`;
   }).join('');
