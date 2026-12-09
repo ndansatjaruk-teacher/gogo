@@ -103,6 +103,9 @@ sync_off:['ออฟไลน์ · จะบันทึกขึ้นระ�
 load_err:['โหลดข้อมูลไม่สำเร็จ','Couldn’t load your data'],retry:['ลองอีกครั้ง','Try again'],
 acct:['บัญชี','Account'],acct_p:['ข้อมูลทั้งหมดผูกกับอีเมลนี้ เข้าสู่ระบบด้วยอีเมลเดียวกันจากเครื่องไหนก็เห็นข้อมูลชุดเดียวกัน','All data belongs to this email. Sign in with it on any device to see the same data.'],
 signout:['ออกจากระบบ','Sign out'],so_t:['ยังบันทึกไม่ครบ','Some changes aren’t saved yet'],so_pending:['ยังมี {0} รายการที่ยังไม่ได้บันทึกขึ้นระบบ ถ้าออกจากระบบตอนนี้ รายการเหล่านี้จะหายไป','{0} changes haven’t reached the server yet. Signing out now will lose them.'],
+anon_t:['ใช้งานโดยไม่ต้องล็อกอิน','Using without sign-in'],sync_anon:['บันทึกขึ้นระบบแล้ว','Saved online'],anon_p:['ข้อมูลบันทึกขึ้นระบบออนไลน์ และผูกกับเบราว์เซอร์นี้ คนอื่นมองไม่เห็น','Data is saved online and tied to this browser. Nobody else can see it.'],
+anon_warn:['ถ้าล้างประวัติ/ข้อมูลเว็บของเบราว์เซอร์นี้ หรือเปิดจากเครื่องอื่น จะเริ่มเป็นบัญชีใหม่ว่าง ๆ ให้กด “สำรองข้อมูล (JSON)” ไว้เป็นระยะ และเปิดเว็บอย่างน้อยสัปดาห์ละครั้ง','Clearing this browser’s website data, or opening on another device, starts a new empty account. Back up regularly and open the site at least once a week.'],
+anonoff_p:['ยังบันทึกขึ้นระบบไม่ได้ ตอนนี้เก็บข้อมูลไว้ในเบราว์เซอร์นี้ก่อน','Can’t save online yet — keeping data in this browser for now'],anonoff_how:['เปิด Supabase → Authentication → Sign In / Providers → เปิด “Allow anonymous sign-ins” แล้วกด Save จากนั้นรีเฟรชหน้านี้ จะมีปุ่มให้ย้ายข้อมูลขึ้นระบบ','In Supabase → Authentication → Sign In / Providers, turn on “Allow anonymous sign-ins”, save, then refresh this page — you’ll be offered to move this data online.'],
 demo_t:['โหมดทดลอง','Demo mode'],demo_p:['ยังไม่ได้เชื่อมฐานข้อมูล ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น','No database connected yet — data stays in this browser only'],demo_how:['ใส่ค่าใน config.js ตามคู่มือ README แล้วจะมีหน้าเข้าสู่ระบบด้วยอีเมลและซิงก์ทุกเครื่อง','Fill in config.js as the README explains to get email sign-in and sync across devices.'],
 lg_title:['เข้าสู่ระบบ','Sign in'],lg_lead:['กรอกอีเมล แล้วเราจะส่งลิงก์และรหัสเข้าสู่ระบบไปให้ ไม่ต้องตั้งรหัสผ่าน ครั้งต่อไปเครื่องนี้จะจำไว้ให้','Enter your email and we’ll send a sign-in link and code — no password. This device will remember you.'],
 lg_email:['อีเมล','Email'],lg_send:['ส่งลิงก์เข้าสู่ระบบ','Email me a sign-in link'],lg_wait:['กำลังดำเนินการ…','Working…'],
@@ -236,6 +239,22 @@ async function signOut(){
   if(id){lsWrite(CACHE+id,null);lsWrite(PENDK+id,null)}
   signedOut();
 }
+/* Sign-in mode (config.js → loginMode):
+   'anonymous' (default) — no login screen; Supabase creates a private anonymous account for this browser.
+   'email'               — email sign-in screen (magic link / code).
+   If anonymous sign-ins are switched off in Supabase, the app falls back to this-browser storage. */
+const LOGIN_MODE=CFG.loginMode==='email'?'email':'anonymous';
+let anonBusy=false;
+async function startAnon(){
+  if(anonBusy||P.user)return;anonBusy=true;
+  let r;try{r=await SB.auth.signInAnonymously()}catch(e){r={error:e}}
+  anonBusy=false;
+  if(r&&!r.error)return; /* onAuthStateChange takes it from here */
+  const e=r&&r.error;
+  if(netErr(e)){P.auth='in';P.ready=false;P.loadErr=t('lg_net');render();setTimeout(startAnon,8000);return}
+  P.mode='local';P.auth='none';P.ready=true;P.anonOff=true;P.anonMsg=String(e&&(e.message||e)||'');
+  loadInto(lsGet());render();extendOpenSeries();
+}
 function initAuth(){
   if(!SB){P.stash=null;loadInto(lsGet());render();extendOpenSeries();return}
   P.stash=lsGet();
@@ -244,11 +263,12 @@ function initAuth(){
     setTimeout(()=>{
       if(u&&(!P.user||P.user.id!==u.id)){P.user=u;P.auth='in';P.errShown=false;UI.login=null;if(/access_token|error_description/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);routeFromHash();loadCloud()}
       else if(u){P.user=u}
-      else if(P.user)signedOut();
+      else if(P.user){signedOut();if(LOGIN_MODE==='anonymous')startAnon()}
+      else if(LOGIN_MODE==='anonymous'){if(P.mode==='cloud')startAnon()}
       else if(P.auth!=='out'){P.auth='out';render()}
     },0);
   });
-  SB.auth.getSession().then(r=>{if(!r||!r.data||!r.data.session){if(P.auth==='checking'){P.auth='out';render()}}}).catch(()=>{if(P.auth==='checking'){P.auth='out';render()}});
+  SB.auth.getSession().then(r=>{if(!r||!r.data||!r.data.session){if(LOGIN_MODE==='anonymous')startAnon();else if(P.auth==='checking'){P.auth='out';render()}}}).catch(()=>{if(LOGIN_MODE==='anonymous')startAnon();else if(P.auth==='checking'){P.auth='out';render()}});
 }
 /* login screen */
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -545,13 +565,14 @@ function renderSide(){
 function renderSync(){
   const el=$('#sync');if(!el)return;
   let cls='',txt;
-  if(P.mode==='local'){cls='err';txt=t('sync_local')}
+  if(P.anonOff){cls='busy';txt=t('anonoff_p')}
+  else if(P.mode==='local'){cls='err';txt=t('sync_local')}
   else if(!P.user){txt=''}
   else if(P.offline){cls='busy';txt=Q.pending.size?t('sync_off_n',Q.pending.size):t('sync_off')}
   else if(P.err){cls='err';txt=t('sync_err')}
   else if(!P.ready){cls='busy';txt=P.slow?t('sync_slow'):t('sync_conn')}
   else if(Q.pending.size||flushing){cls='busy';txt=t('sync_saving')}
-  else{cls='ok';txt=t('sync_db')}
+  else{cls='ok';txt=P.user&&P.user.is_anonymous?t('sync_anon'):t('sync_db')}
   el.className='sync '+cls;el.innerHTML=`<i></i><span>${esc(txt)}</span>`;
 }
 
@@ -1184,8 +1205,10 @@ function settingsHTML(){
  ${S.colorMode==='session'?`<span class="lbl">${t('set_labels')}</span><div class="lbl-grid">${COLORS.map(c=>`<label class="c-${c}"><i class="dot"></i><input class="inp" data-label="${c}" value="${esc(S.colorLabels?.[c]||'')}" placeholder="${t('c_'+c)}"></label>`).join('')}</div>`:''}
  ${S.colorMode==='subject'&&subjects.length?`<span class="lbl">${t('set_subj')}</span>${subjects.map(sb=>`<div class="field" style="width:100%"><span>${esc(sb)}</span>${swatches(subjColor(sb),'subjcolor').replace(/data-act="subjcolor"/g,`data-act="subjcolor" data-s="${esc(sb)}"`)}</div>`).join('')}`:''}</div></div>
 <div class="set-sec"><div><h3>${t('set_income')}</h3><p>${t('set_income_p')}</p></div><div class="ctl"><label class="switch"><input type="checkbox" data-set="countNoShow" ${S.countNoShow?'checked':''}>${t('set_noshow')}</label></div></div>
-${P.mode==='cloud'&&P.user?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('acct_p')}</p></div><div class="ctl"><div class="inline">${ic('user',16)}<b>${esc(P.user.email||'')}</b></div><button class="btn" data-act="signout">${t('signout')}</button></div></div>`:''}
-${P.mode==='local'?`<div class="set-sec"><div><h3>${t('demo_t')}</h3><p>${t('demo_p')}</p></div><div class="ctl"><p class="hint">${t('demo_how')}</p></div></div>`:''}
+${P.mode==='cloud'&&P.user&&!P.user.is_anonymous&&P.user.email?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('acct_p')}</p></div><div class="ctl"><div class="inline">${ic('user',16)}<b>${esc(P.user.email||'')}</b></div><button class="btn" data-act="signout">${t('signout')}</button></div></div>`:''}
+${P.mode==='cloud'&&P.user&&(P.user.is_anonymous||!P.user.email)?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('anon_p')}</p></div><div class="ctl"><div class="inline">${ic('user',16)}<b>${t('anon_t')}</b></div><p class="hint">${t('anon_warn')}</p></div></div>`:''}
+${P.anonOff?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('anonoff_p')}</p></div><div class="ctl"><p class="hint">${t('anonoff_how')}</p>${P.anonMsg?`<p class="hint">${esc(P.anonMsg)}</p>`:''}</div></div>`:''}
+${P.mode==='local'&&!P.anonOff?`<div class="set-sec"><div><h3>${t('demo_t')}</h3><p>${t('demo_p')}</p></div><div class="ctl"><p class="hint">${t('demo_how')}</p></div></div>`:''}
 <div class="set-sec"><div><h3>${t('set_data')}</h3><p id="sync-p">${esc(P.mode==='cloud'?t('sync_db'):t('sync_local'))}</p></div><div class="ctl">
  <div class="inline"><button class="btn" data-act="backup">${ic('download',16)} ${t('backup')}</button><button class="btn ghost" data-act="backupcopy">${ic('copy',16)} ${t('copy_backup')}</button></div>
  <label class="btn">${ic('archive',16)} ${t('restore')}<input type="file" accept="application/json,.json" data-act-file="restore" hidden></label>
@@ -1255,7 +1278,7 @@ async function onClick(e){
     case'lg-resend':UI.login.step='email';sendLink();break;
     case'lg-back':UI.login={step:'email',email:UI.login.email};render();setTimeout(()=>$('#lg-email')?.focus(),30);break;
     case'signout':signOut();break;
-    case'retry':loadCloud();break;
+    case'retry':if(P.user)loadCloud();else startAnon();break;
     case'migrate':{const o=P.stash||{};begin();COLLS.forEach(c=>(o[c]||[]).forEach(x=>x&&x.id&&put(c,x)));commit(t('imported'));lsSet(null);P.stash=null;break}
     case'migdismiss':UI.migDismissed=true;render();break;
     case'pclose':closePop();break;
