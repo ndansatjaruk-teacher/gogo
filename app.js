@@ -100,7 +100,7 @@ all_status:['ทุกสถานะ','All statuses'],all_pay:['ทุกกา
 no_rows:['ไม่มีคาบสอนในช่วงนี้','No sessions in this range'],no_data:['ยังไม่มีรายได้ในช่วงนี้','No income in this range yet'],from:['จาก','From'],to:['ถึง','To'],dl_fail:['ดาวน์โหลดไม่ได้ในหน้านี้ คัดลอกให้แล้วแทน','Download isn’t available here, copied instead'],
 set_lang:['ภาษา','Language'],set_lang_p:['วันที่และเวลาแสดงตามรูปแบบไทย (พ.ศ.) หรืออังกฤษ','Dates follow Thai (Buddhist year) or English formatting'],
 set_cal:['ปฏิทิน','Calendar'],set_cal_p:['เขตเวลา Asia/Bangkok · สกุลเงินบาท','Time zone Asia/Bangkok · Thai Baht'],set_week:['สัปดาห์เริ่มวัน','Week starts on'],
-set_hours:['ช่วงเวลาที่แสดง','Visible hours'],set_defs:['ค่าเริ่มต้นของคาบใหม่','New session defaults'],set_defs_p:['ใช้เมื่อยังไม่ได้เลือกคลาส','Used before a class is picked'],
+set_hours:['เลื่อนไปที่เวลานี้เมื่อเปิดปฏิทิน','Scroll to this hour when opening'],set_hours_h:['ปฏิทินแสดงครบ 24 ชั่วโมง เลื่อนขึ้นลงเพื่อกดช่วงเวลาไหนก็ได้','The calendar shows all 24 hours — scroll to tap any time'],set_defs:['ค่าเริ่มต้นของคาบใหม่','New session defaults'],set_defs_p:['ใช้เมื่อยังไม่ได้เลือกคลาส','Used before a class is picked'],
 set_defdur:['ระยะเวลา (นาที)','Length (min)'],set_deffee:['ค่าสอน (บาท)','Fee (THB)'],set_defstart:['เวลาเริ่ม เมื่อคลิกในมุมมองเดือน','Start time when adding in Month view'],
 set_color:['สีในปฏิทิน','Calendar colors'],set_color_p:['เลือกว่าจะแยกสีคาบตามอะไร สีที่เลือกเองในคาบใดคาบหนึ่งจะใช้แทนเสมอ','Choose what colors represent. A color picked on a single session always wins.'],
 cm_student:['นักเรียน','Student'],cm_class:['คลาส','Class'],cm_subject:['วิชา','Subject'],cm_session:['หมวดหมู่ที่กำหนดเอง','Custom category'],set_labels:['ชื่อหมวดหมู่ของแต่ละสี','Category name per color'],set_subj:['สีของแต่ละวิชา','Color per subject'],
@@ -730,7 +730,8 @@ function layout(list){
 }
 function gridHTML(days){
   const idx=byDate(),td=today(),hh=UI.hh;
-  let h0=+ST.settings.dayStart,h1=+ST.settings.dayEnd;
+  /* full day: every hour 00:00–24:00 can be tapped; dayStart only sets where the view scrolls to */
+  let h0=0,h1=24;
   for(const d of days)for(const s of idx.get(d)||[]){h0=Math.min(h0,Math.floor(toMin(s.start)/60));h1=Math.max(h1,Math.ceil(toMin(s.end)/60))}
   h0=Math.max(0,Math.min(h0,23));h1=Math.min(24,Math.max(h1,h0+1));UI.h0=h0;
   const head=days.map(d=>{const l=idx.get(d)||[],sum=l.filter(s=>s.status!=='cancelled').reduce((a,s)=>a+(+s.fee||0),0);return`<button class="dh ${d===td?'today':''}" data-act="goday" data-date="${d}"><span class="dn">${esc(WD(dow(d)))}</span><span class="dd">${D(d).getUTCDate()}</span><span class="ds num">${sum?fmtB(sum):''}</span></button>`}).join('');
@@ -772,7 +773,7 @@ function monthHTML(days){
 }
 function afterCalendar(){
   const sc=$('#scroller');if(!sc)return;
-  if(UI.scroll==null){const now=nowBKK(),inView=calDays().includes(today());const target=inView?Math.max(now.min/60-1.5,UI.h0):Math.max(+ST.settings.dayStart,UI.h0)+0;UI.scroll=Math.max(0,(target-UI.h0)*UI.hh)}
+  if(UI.scroll==null){const now=nowBKK(),inView=calDays().includes(today());const target=inView?Math.max(now.min/60-1.5,0):Math.max(0,Math.min(23,+ST.settings.dayStart||0));UI.scroll=Math.max(0,(target-UI.h0)*UI.hh)}
   sc.scrollTop=UI.scroll;
   sc.addEventListener('scroll',()=>{UI.scroll=sc.scrollTop},{passive:true});
 }
@@ -939,6 +940,7 @@ function swatches(cur,act,auto){
 }
 function comboHTML(name,label,color,ph){return`<div class="combo" data-combo="${name}">${color?`<span class="dot c-${color}"></span>`:''}<input class="inp" autocomplete="off" role="combobox" aria-expanded="false" data-combo-input="${name}" value="${esc(label)}" placeholder="${esc(ph)}"><div class="combo-list" role="listbox" hidden></div></div>`}
 function renderSessionForm(){
+  if(!F||UI.drawer!=='session')return;
   const s=F.s,ser=!F.isNew&&s.seriesId&&ST.series.get(s.seriesId);
   const st=stu(s.studentId),c=cls(s.classId);
   COMBO.student={items:()=>[...ST.students.values()].filter(x=>!x.archived||x.id===s.studentId).map(x=>({id:x.id,label:x.name,sub:x.grade||'',color:x.color})),
@@ -978,6 +980,7 @@ function renderSessionForm(){
   renderRepeat();updSum();
 }
 function renderRepeat(){
+  if(!F)return;
   const r=F.rule,el=$('#frep');if(!el)return;
   const showDays=r.freq==='weekly'||r.freq==='biweekly'||(r.freq==='custom'&&r.unit==='week');
   const ws=+ST.settings.weekStart,order=[0,1,2,3,4,5,6].map(i=>(i+ws)%7);
@@ -996,6 +999,7 @@ function updPreview(){
   el.textContent=r.endType==='never'?t('rp_open',fmtDS(ds[0]||r.start)):t('rp_prev',ds.length,ds[0]?fmtDS(ds[0]):'–',ds.length?fmtDS(ds.at(-1)):'–');
 }
 function updSum(){
+  if(!F)return;
   const s=F.s,el=$('#fsum');if(!el)return;
   const d=toMin(s.end)-toMin(s.start);
   el.innerHTML=`<div>${t('f_duration')}<b class="num">${d>0?fmtH(d):'–'}</b></div><div>${t('f_per')}<b class="num">${fmtB(s.fee)}</b></div><div>${t('f_calc')}<b class="num">${fmtB(s.rate)} × ${d>0?fmtN(d/60,2):0} ${t('hrs')}</b></div>`;
@@ -1300,7 +1304,7 @@ function settingsHTML(){
 <div class="set-sec"><div><h3>${t('set_lang')}</h3><p>${t('set_lang_p')}</p></div><div class="ctl"><div class="seg" role="group"><button data-act="lang" data-v="th" aria-pressed="${lang()==='th'}">ไทย</button><button data-act="lang" data-v="en" aria-pressed="${lang()==='en'}">English</button></div></div></div>
 <div class="set-sec"><div><h3>${t('set_cal')}</h3><p>${t('set_cal_p')}</p></div><div class="ctl">
  <div class="field"><label>${t('set_week')}</label>${sel('weekStart',[[1,WD(1,'long')],[0,WD(0,'long')]])}</div>
- <div class="field"><label>${t('set_hours')}</label><div class="inline">${sel('dayStart',hours.slice(0,24).map(h=>[h,pad(h)+':00']))}<span>–</span>${sel('dayEnd',hours.slice(1).map(h=>[h,pad(h)+':00']))}</div></div>
+ <div class="field"><label>${t('set_hours')}</label>${sel('dayStart',hours.slice(0,24).map(h=>[h,pad(h)+':00']))}<span class="hint">${t('set_hours_h')}</span></div>
  <div class="field"><label>${t('set_defstart')}</label><input class="inp" type="time" data-set="defaultStart" value="${esc(S.defaultStart)}"></div></div></div>
 <div class="set-sec"><div><h3>${t('set_defs')}</h3><p>${t('set_defs_p')}</p></div><div class="ctl"><div class="r2" style="width:100%;max-width:420px"><div class="field"><label>${t('set_defdur')}</label><input class="inp num" type="number" min="15" step="15" data-set="defaultDuration" value="${+S.defaultDuration||60}"></div><div class="field"><label>${t('set_defrate')}</label><div class="money"><input class="inp num" type="number" min="0" step="50" data-set="defaultRate" value="${+S.defaultRate||0}"></div></div></div></div></div>
 <div class="set-sec"><div><h3>${t('set_color')}</h3><p>${t('set_color_p')}</p></div><div class="ctl">
@@ -1471,7 +1475,7 @@ function onFocusIn(e){const n=e.target.dataset.comboInput;if(n)comboOpen(n,'')}
 function onFocusOut(e){
   const n=e.target.dataset.comboInput;if(!n)return;
   const v=e.target.value.trim();
-  setTimeout(()=>{if(Date.now()-lastPick<600)return;const box=$(`[data-combo="${n}"]`);if(!box||box.contains(document.activeElement))return;comboClose(n);COMBO[n]?.blur(v)},150);
+  const fo=F;setTimeout(()=>{if(Date.now()-lastPick<600||!F||F!==fo)return;const box=$(`[data-combo="${n}"]`);if(!box||!box.isConnected||box.contains(document.activeElement))return;comboClose(n);COMBO[n]?.blur(v)},150);
 }
 function onKey(e){
   const tag=(e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable;
