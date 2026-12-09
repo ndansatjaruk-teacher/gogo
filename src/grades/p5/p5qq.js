@@ -50,11 +50,12 @@ function k5qBuild(c) { const NM = c.names || ['A', 'B', 'C', 'D'];
     ask: st => !st.ready ? `${c.ask} — แตะจุด ${c.need[st.k].nm}` : st.done ? c.doneAsk : c.qs[st.step],
     hint: st => !st.ready ? c.need[st.k].why : c.hs[st.step],
     draw(st) { let s = k5Bg({ gem: false }) + `<rect x="30" y="62" width="364" height="252" rx="14" fill="#fff" stroke="#DCD2EE" stroke-width="2"/>` + k5qGrid(!st.ready); const J = k5J(st), pts = c.given.map(g => g.p).concat(st.got);
+      const FL = st.ready && c.full ? c.order || ['A', 'B', 'C', 'D'] : []; s += '<g pointer-events="none">'; /* v434: เส้น/จุด/ป้ายไม่บังจุดบนกระดาน; ป้ายจุดยอดของรูปเต็มมาจาก k5qDraw ชุดเดียว (เดิมใช้ names → undefined, ป้ายซ้อน) */
       (c.lines || []).forEach(([a, b, col, dsh]) => { const A = k5qP(a), B = k5qP(b); s += k5kSeg(A, B, col || '#E5487A', 3, dsh ? ' stroke-dasharray="6 4"' : ''); });
-      if (st.ready && c.full) s += `<g class="${J ? 'k5-pop' : ''}">${k5qDraw(c.full(st), { marks: true, lab: c.order || NM })}</g>`;
+      if (st.ready && c.full) s += `<g class="${J ? 'k5-pop' : ''}">${k5qDraw(c.full(st), { marks: true, lab: FL })}</g>`;
       else { const G = c.given.map(g => g.p).concat(st.got); for (let i = 1; i < G.length && c.chain !== false; i++) s += k5kSeg(k5qP(G[i - 1]), k5qP(G[i]), '#6A55D6', 3); }
-      c.given.forEach(g => { const q = k5qP(g.p); s += `<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#6A55D6"/>` + ad1T(q[0] + (g.dx || -12), q[1] + (g.dy || -10), g.nm, { s: 16, c: '#4A3F7A' }); });
-      st.got.forEach((p, i) => { const q = k5qP(p); s += `<g class="${J && i === st.got.length - 1 ? 'k5-pop' : ''}"><circle cx="${q[0]}" cy="${q[1]}" r="7" fill="#E5487A"/>${ad1T(q[0] + 12, q[1] - 10, c.need[i].nm, { s: 16, c: '#C2185B' })}</g>`; });
+      c.given.forEach(g => { const q = k5qP(g.p); s += `<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#6A55D6"/>` + (FL.includes(g.nm) ? '' : ad1T(q[0] + (g.dx || -12), q[1] + (g.dy || -10), g.nm, { s: 16, c: '#4A3F7A' })); });
+      st.got.forEach((p, i) => { const q = k5qP(p); s += `<g class="${J && i === st.got.length - 1 ? 'k5-pop' : ''}"><circle cx="${q[0]}" cy="${q[1]}" r="7" fill="#E5487A"/>${FL.includes(c.need[i].nm) ? '' : ad1T(q[0] + 12, q[1] - 10, c.need[i].nm, { s: 16, c: '#C2185B' })}</g>`; }); s += '</g>';
       s += k5Card(404, 62, 186, 252, '#C9B4F2', '#FBF8FF'); (c.panel || []).forEach((t, i) => { s += k5Line(497, 94 + i * 30, t, 14.5, i === 0 ? '#5B3FB8' : '#2B2550'); });
       return s; },
     tap(id, st) { if (st.ready) return; const p = id.slice(1).split('_').map(Number), nd = c.need[st.k], ok = nd.ok ? nd.ok(p, st) : p[0] === nd.p[0] && p[1] === nd.p[1]; if (!ok) return { bad: nd.why }; st.got.push(p); st.k++; k5Mk(st); sfx.pop && sfx.pop(st.k + 4); if (st.k === c.need.length) st.ready = true; },
@@ -67,7 +68,7 @@ function k5qHeights(P, base) { const A = P[base], B = P[(base + 1) % 4], d = k5q
 
 Object.assign(AD1_GAMES, {
   /* 631 ชนิดของรูปสี่เหลี่ยม */
-  c5qKind: (_i, _b, _m, r) => { const lv = r.lv || 0, T = shuffle(lv === 0 ? ['sq', 're', 'pa', 'tr'] : lv === 1 ? ['rh', 'ki', 'pa', 're'] : shuffle(K5Q_T).slice(0, 4)), S = T.map(t => k5qMake(t, { W: 11 })), q2 = pick(['tr', 'ki', 'rh']);
+  c5qKind: (_i, _b, _m, r) => { const lv = r.lv || 0, T = shuffle(lv === 0 ? ['sq', 're', 'pa', 'tr'] : lv === 1 ? ['rh', 'ki', 'pa', 're'] : shuffle(K5Q_T).slice(0, 4)), S = T.map(t => k5qMake(t, { W: 11, H: 7 }).map(([x, y]) => [x, y + 1])) /* v434: เว้นแถวล่างสุดไว้ ป้ายจุดยอดไม่ทับป้ายคำตอบ */, q2 = pick(['tr', 'ki', 'rh']);
     const why = (t, j) => ({ sq: 'ด้านยาวเท่ากันทุกด้าน และมุมทุกมุมเป็นมุมฉาก', re: 'มุมทุกมุมเป็นมุมฉาก แต่ด้านยาวไม่เท่ากันทุกด้าน', rh: 'ด้านยาวเท่ากันทุกด้าน แต่มุมไม่ใช่มุมฉาก', pa: 'ด้านตรงข้ามขนานกัน 2 คู่ แต่ไม่มีมุมฉาก และด้านไม่เท่ากันทุกด้าน', tr: 'มีด้านขนานกันเพียง 1 คู่', ki: 'ด้านประชิดยาวเท่ากัน 2 คู่ ไม่มีด้านขนาน' })[t];
     return { ready: false, init(st) { st.k = 0; },
       ask: st => !st.ready ? `รูปที่ ${st.k + 1}/4 เป็นรูปสี่เหลี่ยมชนิดใด — แตะชื่อที่เจาะจงที่สุด` : st.done ? 'ถูกต้อง' : { tr: 'รูปสี่เหลี่ยมที่มีด้านขนานกันเพียง 1 คู่ เรียกว่าอะไร', ki: 'รูปสี่เหลี่ยมที่มีด้านประชิดยาวเท่ากัน 2 คู่ เรียกว่าอะไร', rh: 'รูปสี่เหลี่ยมที่ด้านยาวเท่ากันทุกด้านแต่ไม่มีมุมฉาก เรียกว่าอะไร' }[q2],
@@ -191,7 +192,7 @@ Object.assign(AD1_GAMES, {
    649 c5qPA    เชือกล้อมรูป: แบ่งเชือกตามลำดับ (จัตุรัส 4 ส่วน / ผืนผ้า ตัดด้านกว้างก่อน) → ด้าน → พื้นที่
    650 c5qComp  รูปตัว L: แตะด้านที่ยังไม่รู้ความยาว (หาจากด้านตรงข้าม) → ความยาวรอบรูป → พื้นที่
    ========================================================= */
-const k5qLab = (P, i, t, o = {}) => { const Q = P.map(k5qP), a = Q[i], b = Q[(i + 1) % P.length], cx = Q.reduce((s, q) => s + q[0], 0) / Q.length, cy = Q.reduce((s, q) => s + q[1], 0) / Q.length, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(m[0] - cx, m[1] - cy) || 1; return qzTag(m[0] + (m[0] - cx) / d * (o.off || 18), m[1] + (m[1] - cy) / d * (o.off || 18), t, { s: 13, f: '#fff', st: o.c || '#C9B4F2', c: o.c || '#4A3F7A', w: o.w || Math.max(40, String(t).length * 8 + 16), th: 1 }); };
+const k5qLab = (P, i, t, o = {}) => { const Q = P.map(k5qP), a = Q[i], b = Q[(i + 1) % P.length], cx = Q.reduce((s, q) => s + q[0], 0) / Q.length, cy = Q.reduce((s, q) => s + q[1], 0) / Q.length, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(m[0] - cx, m[1] - cy) || 1; return '<g pointer-events="none">' + qzTag(m[0] + (m[0] - cx) / d * (o.off || 18), m[1] + (m[1] - cy) / d * (o.off || 18), t, { s: 13, f: '#fff', st: o.c || '#C9B4F2', c: o.c || '#4A3F7A', w: o.w || Math.max(40, String(t).length * 8 + 16), th: 1 }) + '</g>'; }; /* v434: ป้ายความยาวไม่บังการแตะด้าน */
 function k5qHPick(c) { /* แตะความสูงที่ถูก: c = { P, fig (svg ต่อท้าย), cand: [{ a, b, ok, why, lab }], ask, panel(st), qs, hs, doneAsk, steps, msg } */
   const C = shuffle(c.cand.map((x, i) => ({ ...x, i }))), okI = C.findIndex(x => x.ok), NM = ['ก', 'ข', 'ค'];
   return { ready: false, init(st) { st.p = -1; },
@@ -304,7 +305,7 @@ Object.assign(AD1_GAMES, {
       hint: st => !st.f ? 'ส่วนเส้นประที่มุม' : st.step === 0 ? `${Wk} × ${Hk}` : `${big} − ส่วนที่เติม ${CW} × ${CH} = ${sm}`,
       draw(st) { let s = k5Bg({ gem: false }) + `<rect x="30" y="62" width="364" height="252" rx="14" fill="#fff" stroke="#DCD2EE" stroke-width="2"/>` + k5qGrid(false); const J = k5J(st);
         s += `<path d="${poly(P)}" fill="#EDE6FB" stroke="#6A55D6" stroke-width="3"/>` + `<g${st.f ? '' : ' data-t="m" class="ad1-tap"'}><path class="${st.f && J ? 'k5-pop' : ''}" d="${poly(M)}" fill="${st.f ? '#F7A8C8' : 'rgba(255,241,201,.7)'}" stroke="#E5487A" stroke-width="2.5" stroke-dasharray="6 4"/></g>` + `<g data-t="b" class="ad1-tap"><rect x="${k5qX(x0 + .3)}" y="${k5qY(y0 + .8)}" width="${K5Q_G * 1.2}" height="${K5Q_G * .5}" fill="transparent"/></g>`;
-        s += ad1T(k5qX(x0 + W / 2), k5qY(y0) + 20, `${Wk} ม.`, { s: 13, c: '#A87A0C', th: 1 }) + ad1T(k5qX(x0) - 6, k5qY(y0 + H / 2), `${Hk} ม.`, { s: 13, c: '#A87A0C', th: 1, a: 'end' }) + ad1T(k5qX(M[0][0] + cw / 2), k5qY(M[0][1] + ch / 2) + 5, `${CW} × ${CH}`, { s: 12, c: '#C2185B' });
+        s += '<g pointer-events="none">' + ad1T(k5qX(x0 + W / 2), k5qY(y0) + 20, `${Wk} ม.`, { s: 13, c: '#A87A0C', th: 1 }) + ad1T(k5qX(x0) - 6, k5qY(y0 + H / 2), `${Hk} ม.`, { s: 13, c: '#A87A0C', th: 1, a: 'end' }) + ad1T(k5qX(M[0][0] + cw / 2), k5qY(M[0][1] + ch / 2) + 5, `${CW} × ${CH}`, { s: 12, c: '#C2185B' }) + '</g>';
         s += k5Card(404, 62, 186, 252, '#C9B4F2', '#FBF8FF') + k5Line(497, 92, 'เติมแล้วลบ', 15, '#5B3FB8') + (st.f ? k5Line(497, 136, `เต็มรูป ${Wk} × ${Hk} = ${st.step > 0 || st.done ? big : '?'}`, 14) + k5Line(497, 168, `ส่วนที่เติม ${CW} × ${CH} = ${sm}`, 14, '#C2185B') + k5Line(497, 220, `รูปเดิม = ${st.done ? big - sm : '?'}`, 15, '#1E9C70') : '');
         return s; },
       tap(id, st) { if (st.f) return; if (id !== 'm') return { bad: 'แตะส่วนเส้นประที่มุมที่หายไป' }; st.f = true; st.ready = true; k5Mk(st); sfx.pop && sfx.pop(6); },

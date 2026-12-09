@@ -24,7 +24,7 @@ const k5vCube = (o, i, j, k, c = '#8EC5FA', cls = '', st = '') => `<g${cls ? ` c
 const k5vCubes = (o, A) => A.slice().sort((a, b) => (a.i + a.j + a.k) - (b.i + b.j + b.k) || a.k - b.k).map(c => k5vCube(o, c.i, c.j, c.k, c.c, c.cls, c.st)).join('');
 /* กล่อง L × W × H: x = { fill, st, op, hid (เส้นประ), tap (คำนำหน้า data-t ของหน้า t/r/l), fc (สีแต่ละหน้า), sw, cls } */
 function k5vBox(o, L, W, H, x = {}) { const P = (i, j, k) => k5vP(o, i, j, k), f = x.fill || '#DDEBFA', stc = x.st || '#3E6FB0', op = x.op == null ? 1 : x.op, k0 = x.k0 || 0;
-  const hid = () => [[[0, 0, k0], [L, 0, k0]], [[0, 0, k0], [0, W, k0]], [[0, 0, k0], [0, 0, H]]].map(([a, b]) => `<path d="M${k5vPt([P(...a), P(...b)])}" stroke="${stc}" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>`).join('');
+  const hid = () => '<g pointer-events="none">' + [[[0, 0, k0], [L, 0, k0]], [[0, 0, k0], [0, W, k0]], [[0, 0, k0], [0, 0, H]]].map(([a, b]) => `<path d="M${k5vPt([P(...a), P(...b)])}" stroke="${stc}" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>`).join('') + '</g>'; /* v434: เส้นประด้านหลังไม่บังการแตะหน้า */
   const F = { t: [[0, 0, H], [L, 0, H], [L, W, H], [0, W, H]], r: [[L, 0, H], [L, W, H], [L, W, k0], [L, 0, k0]], l: [[0, W, H], [L, W, H], [L, W, k0], [0, W, k0]] };
   let s = x.hid && op < 1 ? hid() : '';
   ['t', 'r', 'l'].forEach(k => { if (x.skip && x.skip.includes(k)) return; s += `<path${x.tap ? ` data-t="${x.tap}${k}" class="ad1-tap"` : ''} d="M${k5vPt(F[k].map(p => P(...p)))}Z" fill="${(x.fc && x.fc[k]) || k5vSh(f, k === 't' ? .3 : k === 'r' ? 0 : -.12)}" fill-opacity="${op}" stroke="${stc}" stroke-width="${x.sw || 2.2}" stroke-linejoin="round"/>`; });
@@ -99,7 +99,7 @@ Object.assign(AD1_GAMES, {
       steps: [k5vO(nm, Object.values(K5V_PN)), k5vO(Q[1], Q[2])], dots: () => [], doneMsg: () => `ถูกต้อง! ${nm} มีหน้า ${n + 2} สัน ${3 * n} จุดยอด ${2 * n}` }; },
 
   /* 663 ทรงสี่เหลี่ยมมุมฉาก: นับจุดยอด / สัน / หน้า */
-  c5vBox: (_i, _b, _m, r) => { const lv = r.lv || 0, L = rnd(3, 5), W = rnd(2, 3), H = rnd(2, 3), o = k5vFit(L, W, H, { x: 60, y: 82, w: 300, h: 210 }), X = [0, L], Y = [0, W], Z = [0, H];
+  c5vBox: (_i, _b, _m, r) => { const lv = r.lv || 0; let L, W, H, o; for (let t = 0; t < 60; t++) { L = rnd(3, 5); W = rnd(2, 3); H = rnd(2, 3); o = k5vFit(L, W, H, { x: 60, y: 82, w: 300, h: 210 }); const p0 = k5vP(o, 0, 0, 0), p7 = k5vP(o, L, W, H); if (Math.hypot(p0[0] - p7[0], p0[1] - p7[1]) > 34) break; } /* v434: จุดยอดด้านหลังไม่ทับจุดยอดหน้า */ const X = [0, L], Y = [0, W], Z = [0, H];
     const VT = []; X.forEach(i => Y.forEach(j => Z.forEach(k => VT.push([i, j, k])))); const ED = []; VT.forEach((a, p) => VT.forEach((b, q) => { if (q > p && [0, 1, 2].filter(d => a[d] !== b[d]).length === 1) ED.push([a, b]); }));
     const hidV = p => p[0] === 0 && p[1] === 0 && p[2] === 0, hidE = e => hidV(e[0]) || hidV(e[1]), dir = e => [0, 1, 2].find(d => e[0][d] !== e[1][d]), DC = ['#E5A92E', '#2F7BD0', '#1E9C70'], FC = { t: '#FFD27A', r: '#8EC5FA', l: '#7EDDB8' };
     const N = [8, 12, 3][lv], what = ['จุดยอด', 'สัน', 'หน้าที่มองเห็น'][lv], unit = ['จุด', 'เส้น', 'หน้า'][lv];
@@ -114,7 +114,7 @@ Object.assign(AD1_GAMES, {
         if (lv === 1) ED.forEach((e, q) => { const a = P(e[0]), b = P(e[1]), on = st.on.includes(q); s += `<g${on || st.ready ? '' : ` data-t="e${q}" class="ad1-tap"`}><path d="M${k5vPt([a, b])}" stroke="transparent" stroke-width="18"/><path class="${on && q === last && J ? 'k5-pop' : ''}" d="M${k5vPt([a, b])}" stroke="${on ? DC[dir(e)] : '#3E5F8A'}" stroke-width="${on ? 5 : 2.4}" stroke-dasharray="${hidE(e) ? '6 4' : ''}"/></g>`; });
         if (lv === 0) { s += [[0, 0, 0]].map(h0 => [[L, 0, 0], [0, W, 0], [0, 0, H]].map(b => `<path d="M${k5vPt([P(h0), P(b)])}" stroke="#3E5F8A" stroke-width="1.8" stroke-dasharray="5 4"/>`).join('')).join('');
           VT.forEach((v, q) => { const p = P(v), on = st.on.includes(q), nth = st.on.indexOf(q) + 1; s += `<g${on || st.ready ? '' : ` data-t="v${q}" class="ad1-tap"`}><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="16" fill="transparent"/><circle class="${on && q === last && J ? 'k5-pop' : ''}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${on ? 11 : 7}" fill="${on ? '#1E9C70' : hidV(v) ? '#fff' : '#E5487A'}" stroke="${on ? '#fff' : '#E5487A'}" stroke-width="2.4" stroke-dasharray="${hidV(v) && !on ? '3 2' : ''}"/>${on ? ad1T(p[0], p[1] + 4.5, nth, { s: 12, c: '#fff', th: 1 }) : ''}</g>`; }); }
-        if (lv === 2) st.on.forEach(f => { const c = { t: [L / 2, W / 2, H], r: [L, W / 2, H / 2], l: [L / 2, W, H / 2] }[f], p = P(c); s += `<g class="${f === last && J ? 'k5-pop' : ''}">${qzTag(p[0], p[1], '+ ตรงข้าม', { s: 11, f: '#fff', st: '#5B3FB8', c: '#5B3FB8', w: 74, th: 1 })}</g>`; });
+        if (lv === 2) st.on.forEach(f => { const c = { t: [L / 2, W / 2, H], r: [L, W / 2, H / 2], l: [L / 2, W, H / 2] }[f], p = P(c); s += `<g pointer-events="none" class="${f === last && J ? 'k5-pop' : ''}">${qzTag(p[0], p[1], '+ ตรงข้าม', { s: 11, f: '#fff', st: '#5B3FB8', c: '#5B3FB8', w: 74, th: 1 })}</g>`; });
         const cnt = lv === 2 ? st.on.length * 2 : st.on.length;
         s += k5vPanel([['นับจุดยอด', 'นับสัน', 'นับหน้า'][lv], lv === 2 ? `มองเห็น ${st.on.length} หน้า` : `นับได้ ${cnt} ${unit}`, lv === 2 ? `รวมตรงข้าม = ${cnt}` : '', ...(lv === 1 ? ['สีเหลือง: ยาว', 'สีฟ้า: กว้าง', 'สีเขียว: สูง'] : lv === 2 ? ['', 'หน้าที่อยู่ตรงข้าม', 'เท่ากันทุกประการ'] : ['', 'จุดขาวเส้นประ', 'คือจุดด้านหลัง'])], { c: [0, '#1E9C70', '#1E9C70', lv === 1 ? DC[0] : '#8E86B5', lv === 1 ? DC[1] : '#8E86B5', lv === 1 ? DC[2] : '#8E86B5'] });
         return s; },
@@ -202,7 +202,7 @@ Object.assign(AD1_GAMES, {
 
   /* 668 ความจุภายใน (หักความหนา) */
   c5vInner: (_i, _b, _m, r) => { const lv = r.lv || 0, t = lv === 0 ? 1 : pick([1, 2]), lid = lv === 2, iL = pick([20, 25, 30, 40]), iW = pick([10, 15, 20]), iH = pick([10, 15, 20]), oL = iL + 2 * t, oW = iW + 2 * t, oH = iH + (lid ? 2 : 1) * t, V = iL * iW * iH;
-    const ROW = [['ยาว', oL, 2], ['กว้าง', oW, 2], ['สูง', oH, lid ? 2 : 1]], o = k5vFit(oL / 10, oW / 10, oH / 10, { x: 44, y: 100, w: 220, h: 186, max: 44 }), l = oL / 10, w = oW / 10, h = oH / 10, tt = t / 10;
+    const ROW = [['ยาว', oL, 2], ['กว้าง', oW, 2], ['สูง', oH, lid ? 2 : 1]], o = k5vFit(oL / 10, oW / 10, oH / 10, { x: 44, y: 96, w: 190, h: 170, max: 44 }) /* v434: เว้นที่ให้ป้ายความยาวไม่ทับคำบรรยาย/ไม่ล้นกรอบ */, l = oL / 10, w = oW / 10, h = oH / 10, tt = t / 10;
     return { ready: false, init(st) { st.k = 0; },
       ask: st => !st.ready ? `กล่อง${lid ? 'มีฝาปิด' : 'ไม่มีฝา'} หนา ${t} ซม. — ด้าน${ROW[st.k][0]}ภายในต้องลบความหนาออกเท่าไร` : st.done ? `ความจุ ${fmt(V)} ลบ.ซม.` : 'ความจุภายในกี่ลูกบาศก์เซนติเมตร',
       hint: st => !st.ready ? (st.k < 2 ? `ผนังมีทั้งสองข้าง (${t} + ${t})` : lid ? 'มีทั้งก้นกล่องและฝา' : 'ไม่มีฝา มีแค่ก้นกล่องด้านล่าง') : `${iW} × ${iL} × ${iH}`,
@@ -210,7 +210,7 @@ Object.assign(AD1_GAMES, {
         s += k5vBox(o, l, w, h, { fill: '#E7C9A0', st: '#8A5A1E' });
         const inner = [[tt, tt, h], [l - tt, tt, h], [l - tt, w - tt, h], [tt, w - tt, h]].map(p => P(...p)); s += `<path d="M${k5vPt(inner)}Z" fill="${lid ? '#E7C9A0' : '#6B4A24'}" stroke="#8A5A1E" stroke-width="1.6"/>`;
         if (lid) { const o2 = { ...o, y: o.y - 26 }; s += k5vBox(o2, l, w, h + tt * 0, { fill: '#F0D9B5', st: '#8A5A1E', k0: h - tt * 1.4, sw: 1.8 }); s += ad1T(...k5vP(o2, l / 2, 0, h + .3), 'ฝาปิด', { s: 12, c: '#8A5A1E', th: 1 }); }
-        s += k5vLab(o, [0, w, 0], [l, w, 0], `${oL}`, -20, 16, '#8A5A1E') + k5vLab(o, [l, 0, 0], [l, w, 0], `${oW}`, 22, 16, '#8A5A1E') + k5vLab(o, [l, 0, 0], [l, 0, h], `${oH}`, 26, 0, '#8A5A1E') + ad1T(155, 300, `วัดภายนอก (ซม.) · หนา ${t} ซม.`, { s: 12, c: '#8A5A1E', th: 1 });
+        s += k5vLab(o, [0, w, 0], [l, w, 0], `${oL}`, -20, 16, '#8A5A1E') + k5vLab(o, [l, 0, 0], [l, w, 0], `${oW}`, 22, 16, '#8A5A1E') + k5vLab(o, [l, 0, 0], [l, 0, h], `${oH}`, 26, 0, '#8A5A1E') + ad1T(155, 306, `วัดภายนอก (ซม.) · หนา ${t} ซม.`, { s: 12, c: '#8A5A1E', th: 1 });
         s += k5Card(290, 62, 300, 252, '#C9B4F2', '#FBF8FF') + k5Line(440, 88, 'ขนาดภายใน (ซม.)', 15, '#5B3FB8');
         ROW.forEach(([nm, ov, m], q) => { const y = 106 + q * 66, dn = q < st.k; s += k5Line(368, y + 26, `${nm} ${ov}`, 15, '#2B2550');
           if (dn) s += `<g class="${J && q === st.k - 1 ? 'k5-pop' : ''}">${k5Line(505, y + 26, `${ov} − ${m * t} = ${ov - m * t}`, 15, '#1E9C70')}</g>`;

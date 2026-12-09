@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""ตรวจเกมภาพในแบบฝึกหัดเสริม ป.6 ทุกด่าน (701–876) แบบสุ่มเล่นจำนวนมาก — v433
-  python3 tests/extras_audit_p6.py [--n 12] [--only c6t]
+"""ตรวจเกมภาพในแบบฝึกหัดเสริม ป.6 ทุกด่าน (701–876) แบบสุ่มเล่นจำนวนมาก — v433 (ป.5 ด่าน 501–672: --grade 5, v434)
+  python3 tests/extras_audit_p6.py [--n 12] [--only c6t] [--grade 5]
+  ป.5: ระดับ = รอบที่ 0/1/2 ของ AD1_GEN (เกม ป.5 ไม่มีชนิด <kind>0/1/2); เป้าผ่านถ้าจุดกลางของกลุ่ม หรือจุดกลางของชิ้นลูกชิ้นใดชิ้นหนึ่ง แตะโดนเป้านั้น (เส้น: จุด 25/50/75% ตามความยาว)
   ทุกชนิดเกม × 3 ระดับ × n ครั้ง (วาดลง SVG ขนาดจริง 600 × 340):
     · จุดกลางของเป้าแตะ (ชิ้นแรกของ data-t นั้น) ต้องแตะโดนเป้าเดียวกัน — ไม่ถูกป้าย/รูปอื่นบัง
     · ข้อความทุกบรรทัดอยู่ในกรอบภาพ · ไม่มี NaN / undefined / Infinity ในภาพ คำถาม ตัวช่วย ตัวเลือก
@@ -10,13 +11,13 @@
 import argparse, json, pathlib, sys
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-ap = argparse.ArgumentParser(); ap.add_argument('--n', type=int, default=12); ap.add_argument('--only', default=''); a = ap.parse_args()
-JS = r"""([N, ONLY]) => { const out = [], kinds = new Set();
-  LESSONS.filter(L => L.id >= 701 && L.id <= 899 && L.extra).forEach(L => L.extra()[0].__ad.forEach(r => kinds.add(r.kind)));
+ap = argparse.ArgumentParser(); ap.add_argument('--n', type=int, default=12); ap.add_argument('--only', default=''); ap.add_argument('--grade', type=int, default=6); a = ap.parse_args()
+JS = r"""([N, ONLY, GR]) => { const [LO, HI] = GR === 5 ? [501, 699] : [701, 899]; const out = [], kinds = new Set();
+  LESSONS.filter(L => L.id >= LO && L.id <= HI && L.extra).forEach(L => L.extra()[0].__ad.forEach(r => kinds.add(r.kind)));
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 600 340'); svg.setAttribute('width', '600'); svg.setAttribute('height', '340');
   svg.style.cssText = 'position:fixed;left:0;top:0;z-index:999999;background:#fff'; document.body.append(svg); const R = svg.getBoundingClientRect(); const css = document.createElement('style'); css.textContent = '*{animation:none!important;transition:none!important}'; document.head.append(css);
   const BAD = /NaN|undefined|Infinity|\[object/;
-  const mk = (k, lv, t) => { const g = AD1_GAMES[k](t, 0, undefined, { kind: k, a: t, b: 0, lv }), st = { step: 0, ready: g.ready, done: false, help: false, wrong: 0, pc: 0 }; g.init && g.init(st); return [g, st]; };
+  const mk = (k, lv, t) => { const v = GR === 5 && AD1_GEN[k] ? AD1_GEN[k](lv) : [t, 0, lv], g = AD1_GAMES[k](v[0], v[1], undefined, { kind: k, a: v[0], b: v[1], lv: v[2] }), st = { step: 0, ready: g.ready, done: false, help: false, wrong: 0, pc: 0 }; g.init && g.init(st); return [g, st]; };
   const clone = st => JSON.parse(JSON.stringify(st));
   const check = (k, lv, g, st, tag) => { const s = g.draw(st); if (BAD.test(s)) out.push(`${k}${lv} ${tag}: NaN/undefined in picture`); svg.innerHTML = s; const msg = [];
     [...svg.querySelectorAll('text')].forEach(t => { if (!t.textContent.trim()) return; const b = t.getBoundingClientRect(); if (b.width && (b.left < R.left - 3 || b.right > R.right + 3 || b.top < R.top - 3 || b.bottom > R.bottom + 3)) msg.push(`text out of frame "${t.textContent.slice(0, 20)}"`); });
@@ -24,7 +25,9 @@ JS = r"""([N, ONLY]) => { const out = [], kinds = new Set();
     for (let i = 0; i < TB.length; i++) for (let j = i + 1; j < TB.length; j++) { const [ta, a] = TB[i], [tb, b] = TB[j], w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
       if (w > 4 && h > 4 && w * h > .35 * Math.min(a.width * a.height, b.width * b.height)) msg.push(`text overlaps "${ta.textContent.slice(0, 14)}" / "${tb.textContent.slice(0, 14)}"`); }
     const seen = new Set(); [...svg.querySelectorAll('[data-t]')].forEach(el => { const id = el.dataset.t; if (seen.has(id)) return; seen.add(id); const b = el.getBoundingClientRect(); if (!b.width && !b.height) return;
-      const x = b.left + b.width / 2, y = b.top + b.height / 2, hit = document.elementFromPoint(x, y), h = hit && hit.closest && hit.closest('[data-t]'); if (!h || h.dataset.t !== id) msg.push(`tap centre of ${id} hits ${h ? h.dataset.t : (hit ? hit.tagName : 'nothing')}`); });
+      const at = q => { const x = q.left + q.width / 2, y = q.top + q.height / 2, hit = document.elementFromPoint(x, y), h = hit && hit.closest && hit.closest('[data-t]'); return [h && h.dataset.t === id, h ? h.dataset.t : (hit ? hit.tagName : 'nothing')]; };
+      const along = c => { if (c.tagName !== 'path' || !c.getTotalLength) return false; const n = c.getTotalLength(), M = c.getScreenCTM(); return [.25, .5, .75].some(f => { const pt = c.getPointAtLength(n * f), x = M.a * pt.x + M.c * pt.y + M.e, y = M.b * pt.x + M.d * pt.y + M.f; return at({ left: x, top: y, width: 0, height: 0 })[0]; }); };
+      const r0 = at(b); if (r0[0] || (GR === 5 && [...el.children].some(c => { const q = c.getBoundingClientRect(); return (q.width || q.height) && (at(q)[0] || along(c)); }))) return; msg.push(`tap centre of ${id} hits ${r0[1]}`); });
     msg.forEach(m => out.push(`${k}${lv} ${tag}: ${m}`)); return [...seen]; };
   [...kinds].filter(k => !ONLY || k.startsWith(ONLY)).forEach(k => { for (let lv = 0; lv < 3; lv++) for (let t = 0; t < N; t++) { try {
     let [g, st] = mk(k, lv, t); const txt = () => [g.ask(st), typeof g.hint === 'function' ? g.hint(st) : g.hint].join(' '); if (BAD.test(txt())) out.push(`${k}${lv}: NaN/undefined in ask/hint "${txt().slice(0, 60)}"`);
@@ -44,7 +47,7 @@ with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1180, 'height': 820})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto((ROOT / 'dist' / 'index.html').as_uri()); pg.wait_for_timeout(1200)
-    r = pg.evaluate(JS, [a.n, a.only])
+    r = pg.evaluate(JS, [a.n, a.only, a.grade])
     print(f"{r['kinds']} kinds × 3 levels × {a.n}")
     for m in r['problems'][:80]: print('  ✗', m)
     if errs: print('  ✗ page error:', errs[0])
