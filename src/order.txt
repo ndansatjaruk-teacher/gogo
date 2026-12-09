@@ -222,6 +222,11 @@ grades/p5/p5qp.js
 grades/p5/p5qk.js
 grades/p5/p5qq.js
 grades/p5/p5qv.js
+grades/p6/p6eh.js
+grades/p6/p6ef.js
+grades/p6/p6ed.js
+grades/p6/p6ep.js
+grades/p6/p6es.js
 grades/p2/p2nd.js
 grades/p2/p2bh.js
 grades/p2/p2bb.js
