@@ -10641,7 +10641,7 @@ function colWalk(nums0, op, o = {}) {
 Object.assign(Q, {
   /* pairs: [[leftHTML, rightHTML]] — identical right labels share one key, so any of them is accepted */
   ixMatch({ q, say: sy, pairs, hint, wide, rows }) {
-    return { prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
+    return { __ix: 'match', prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
       const key = r => String(r).replace(/<[^>]+>/g, '');
       const m = matchBoard(ctx, shuffle(pairs.map(([l, r]) => ({ key: key(r), label: l }))), shuffle(pairs.map(([, r]) => ({ key: key(r), label: r }))), { hint: hint || (rows ? 'ลากเส้นหรือแตะการ์ดบนแล้วแตะการ์ดล่างที่เป็นคู่กัน' : 'ลากเส้นหรือแตะการ์ดซ้ายแล้วแตะการ์ดขวาที่เป็นคู่กัน'), rows });
       m.classList.add('ixm'); if (wide) m.classList.add('ixw');
@@ -10661,7 +10661,7 @@ Object.assign(Q, {
   /* true/false list: statements top-to-bottom, ✓ / ✗ buttons on the right of each row, then ตรวจ */
   ixTF({ q, say: sy, bins, items, hint }) {
     const lab = (bins || ['ถูก', 'ผิด']).map(b => String(b).replace(/[✓✗]/g, '').trim());
-    return { prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
+    return { __ix: 'tf', prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
       let done = false; const rows = shuffle(items).map(it => ({ it, v: null }));
       const list = h('div', { class: 'tfl rvl' }, h('div', { class: 'tfl-h' }, h('span'), h('b', { class: 'tfl-ht' }, lab[0]), h('b', { class: 'tfl-hf' }, lab[1])));
       const paint = r => { r.bt.classList.toggle('on', r.v === 0); r.bf.classList.toggle('on', r.v === 1); r.el.classList.toggle('set', r.v != null); };
@@ -36250,7 +36250,7 @@ function e4dColDo(a, b, op, o = {}) { const C = e4dColS(a, b, op, o), { P, X, Y 
   P.steps.forEach(s => { if (op === '−' && s.auto) return; let ink = col(s.i), w, n;
     if (op === '+') { if (s.auto) { ink += tx(s.i, Y.r, String(s.out)); w = 'ทด 1 ลงมา'; n = 'หลักซ้ายสุด'; }
       else { ink += tx(s.i, Y.r, String(s.out)) + (s.carry ? tx(s.i + 1, Y.mk, '1', E4DC.o, 'e4d-sm') : ''); w = `${s.d1} + ${s.d2}${s.c ? ' + 1' : ''} = ${s.s}`; n = nm(s.i) + (s.carry ? ` เขียน ${s.out} ทด 1` : ''); } }
-    else { Object.entries(s.cross).forEach(([j, v]) => { const x = X(+j); if (marked[j]) ink += `<path d="M${a4n(x - 9)} ${Y.mk - 5} H${a4n(x + 9)}" fill="none" stroke="${E4DC.o}" stroke-width="2"/>` + tx(+j, Y.mk2, String(v), E4DC.o, 'e4d-sm'); else ink += `<path d="M${a4n(x - 10)} ${Y.a - 4} L${a4n(x + 10)} ${Y.a - 20}" fill="none" stroke="${E4DC.o}" stroke-width="2.4"/>` + tx(+j, Y.mk, String(v), E4DC.o, 'e4d-sm'); marked[j] = 1; });
+    else { Object.entries(s.cross).sort((u, w) => w[0] - u[0]).forEach(([j, v]) => { /* v423: ขีดหลักที่ให้กระจาย (ซ้าย) ก่อน แล้วไล่มาทางขวา */ const x = X(+j); if (marked[j]) ink += `<path d="M${a4n(x - 9)} ${Y.mk - 5} H${a4n(x + 9)}" fill="none" stroke="${E4DC.o}" stroke-width="2"/>` + tx(+j, Y.mk2, String(v), E4DC.o, 'e4d-sm'); else ink += `<path d="M${a4n(x - 10)} ${Y.a - 4} L${a4n(x + 10)} ${Y.a - 20}" fill="none" stroke="${E4DC.o}" stroke-width="2.4"/>` + tx(+j, Y.mk, String(v), E4DC.o, 'e4d-sm'); marked[j] = 1; });
       ink += tx(s.i, Y.r, String(s.out)); w = `${s.d1} − ${s.d2} = ${s.s}`; n = s.borrow != null ? `${s.d0} ลบ ${s.d2} ไม่ได้ → กระจาย` : nm(s.i); }
     if (p && s.i === p - 1) ink += `<text x="${a4n(C.ptX)}" y="${Y.r}" class="e4d-dg" text-anchor="middle" style="fill:${E4DC.p}">.</text>`;
     steps.push({ off: ['.r4d-colhl'], ink, w, n }); });
@@ -55456,8 +55456,14 @@ const H6D_TEACH = {
         [h6dDots(161, 126, 2, 4, 26, H6C.o, 9) + h6dT(56, 146, '8', H6C.p, 'r4d-big') + h6dT(200, 192, 'จัดได้ 2 × 4 อีกแบบ ตัวประกอบ 1, 2, 4, 8', H6C.o, 'r4d-sm'), 'แต่ 8 จุด จัดเป็น <b>2 แถว แถวละ 4</b> ได้อีกแบบ'],
         [h6dT(200, 226, '7 เป็นจำนวนเฉพาะ   8 ไม่เป็น', H6C.g, 'r4d-tx'), '7 มีตัวประกอบ<b>เพียง 2 ตัว</b> คือ 1 กับตัวมันเอง จึงเป็น<b>จำนวนเฉพาะ</b>']],
         '1 มีตัวประกอบตัวเดียว จึงไม่ใช่จำนวนเฉพาะ และ 2 เป็นจำนวนเฉพาะที่เป็นจำนวนคู่เพียงตัวเดียว'),
+      h6dB('ทำไม 1 ไม่ใช่จำนวนเฉพาะ', [ /* v423 */
+        [h6dT(200, 40, 'จำนวนเฉพาะ = มีตัวประกอบ 2 ตัวพอดี', H6C.p, 'r4d-tx'), '<b>จำนวนเฉพาะ</b> คือ จำนวนนับที่มีตัวประกอบ<b>เพียง 2 ตัว</b> คือ 1 กับตัวมันเอง'],
+        [h6dT(50, 98, '1', H6C.p, 'r4d-big') + h6dDots(100, 90, 1, 1, 26, H6C.b, 9) + h6dT(270, 96, 'ตัวประกอบ: 1 → มีตัวเดียว', H6C.bad, 'r4d-sm'), 'ตัวประกอบของ 1 มี<b>ตัวเดียว</b> คือ 1 ไม่ครบ 2 ตัว → <b>1 ไม่ใช่จำนวนเฉพาะ</b>'],
+        [h6dT(50, 156, '5', H6C.p, 'r4d-big') + h6dDots(100, 148, 1, 5, 26, H6C.g, 9) + h6dT(312, 154, '1, 5 → 2 ตัว ✓', H6C.g, 'r4d-sm'), '5 มีตัวประกอบ 2 ตัวพอดี คือ 1 กับ 5 → <b>เป็นจำนวนเฉพาะ</b>'],
+        [h6dT(50, 214, '6', H6C.p, 'r4d-big') + h6dDots(100, 194, 2, 3, 26, H6C.o, 9) + h6dT(290, 212, '1, 2, 3, 6 → 4 ตัว', H6C.o, 'r4d-sm'), '6 มีตัวประกอบ<b>มากกว่า 2 ตัว</b> → ไม่เป็นจำนวนเฉพาะ']],
+        '1 มีตัวประกอบน้อยกว่า 2 ตัว จึงไม่ใช่จำนวนเฉพาะ — จำนวนเฉพาะตัวแรกคือ 2'),
       h6dB('ตะแกรงหาจำนวนเฉพาะ 1 ถึง 30', [
-        [h6dX(SX(0), SY(0) - 6, 12, H6C.fade), '1 ไม่ใช่จำนวนเฉพาะ ขีดฆ่าออก'],
+        [h6dX(SX(0), SY(0) - 6, 12, H6C.fade), 'ขีดฆ่า 1 ออกก่อน เพราะ 1 มีตัวประกอบตัวเดียว จึงไม่ใช่จำนวนเฉพาะ'],
         [OS([2]) + XS([4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]), 'วง 2 ไว้ แล้วขีดฆ่า<b>พหุคูณของ 2</b> (4, 6, 8, …)'],
         [OS([3]) + XS([9, 15, 21, 27]), 'วง 3 แล้วขีดฆ่าพหุคูณของ 3 ที่ยังเหลือ (9, 15, 21, 27)'],
         [OS([5]) + XS([25]), 'วง 5 แล้วขีดฆ่า 25'],
@@ -58743,6 +58749,7 @@ function j3bColGame(op, mode, r) { const lv = r.lv || 0; let A, B, R, blanks;
   if (mode === 'plain') { [A, B, R] = j3bPair(op, 0, lv === 0 ? { ahi: 59999, bhi: 30000 } : {}); blanks = lv < 2 ? j3bRes(R) : (op === '+' ? [[0, 3], [1, 1], [0, 0]] : [[1, 3], [1, 2], [1, 0]]); }
   else if (op === '+') { [A, B, R] = j3bPair('+', lv === 0 ? 1 : lv === 1 ? 'any' : 'any', { ahi: 69999 }); blanks = lv < 2 ? j3bRes(R) : [[0, 1], [1, 0], [2, 3]]; }
   else { if (lv === 2) { A = rnd(2, 9) * 10000; B = rnd(1, A / 10000 - 1) * 10000 + rnd(1000, 9999); R = A - B; } else [A, B, R] = j3bPair('−', lv === 0 ? 1 : 'any'); blanks = j3bRes(R); }
+  blanks.sort((p, q) => p[1] - q[1] || p[0] - q[0]); /* v423 ถามจากหลักขวา (หน่วย) ไปซ้ายเสมอ ตามลำดับการบวก/ลบทีละหลัก (ทด/กระจาย) */
   const marks = blanks[0][0] === 2, carryCols = [], W = Math.max(j3bLen(A), j3bLen(B));
   { let cin = 0; for (let c = 0; c < W; c++) { if (op === '+') { const s = j3bD(A, c) + j3bD(B, c) + cin; cin = s >= 10 ? 1 : 0; } else { const need = j3bD(A, c) - cin < j3bD(B, c); cin = need ? 1 : 0; } if (cin) carryCols.push(c); } }
   const colHint = c => { if (op === '+') { let cin = 0; for (let k = 0; k < c; k++) cin = j3bD(A, k) + j3bD(B, k) + cin >= 10 ? 1 : 0; const s = j3bD(A, c) + j3bD(B, c) + cin; return `${j3bD(A, c)} + ${j3bD(B, c)}${cin ? ' + 1 (ทด)' : ''} = ${s}${s >= 10 ? ` เขียน ${s % 10} ทด 1` : ''}`; }
@@ -65969,17 +65976,19 @@ Object.assign(AD1_GAMES, {
   c6hSieve: (_i, _b, _m, r) => { const lv = r.lv || 0, N = lv === 0 ? 30 : 50, P = lv === 0 ? [2, 3, 5] : [2, 3, 5, 7], PR = range(2, N).filter(k6Pr);
     let X = 42; for (let t = 0; t < 50; t++) { X = rnd(12, 50); if (new Set(k6Pf(X)).size >= 2 && !k6Pr(X)) break; } const XP = [...new Set(k6Pf(X))];
     const ST = lv === 0 ? [`จำนวนเฉพาะที่ไม่เกิน ${N} มีกี่จำนวน`, PR.length, [PR.length + 1, PR.length - 1, 15, 12], 'นับช่องสีทองทั้งหมด'] : lv === 1 ? ['จำนวนเฉพาะที่อยู่ระหว่าง 30 กับ 50 มีกี่จำนวน', PR.filter(p => p > 30).length, [4, 6, 3, 7], '31 37 41 43 47'] : [`ตัวประกอบเฉพาะของ ${X} คือข้อใด`, XP.join(' และ '), [k6hDiv(X).filter(d => d > 1 && d < X && !k6Pr(d)).slice(0, 1).concat(XP.slice(0, 1)).join(' และ '), XP.concat([XP.includes(7) ? 5 : 7]).join(' และ '), XP.slice(0, 1).join('') || '1'], `${X} = ${k6Mul(k6Pf(X))}`];
-    const crossed = k => { const S = new Set([1]); P.slice(0, k).forEach(p => { for (let m = 2 * p; m <= N; m += p) S.add(m); }); return S; };
-    return { ready: false, init(st) { st.k = 0; },
-      ask: st => !st.ready ? (st.k === 0 ? `ตะแกรงหาจำนวนเฉพาะ 1–${N}: แตะ 2 จำนวนเฉพาะตัวแรก แล้วพหุคูณจะถูกขีดฆ่า` : `แตะจำนวนเฉพาะตัวถัดไปที่ยังไม่ถูกขีดฆ่า (${st.k}/${P.length})`) : st.done ? `ช่องสีทองคือจำนวนเฉพาะ` : ST[0],
-      hint: st => !st.ready ? `จำนวนที่น้อยที่สุดที่ยังไม่ถูกขีดฆ่า คือ ${P[st.k]}` : ST[3],
-      draw(st) { let s = k5Bg({ gem: false }) + k6Left(); const J = k5J(st), C = crossed(st.k), rows = N / 10, ch = Math.min(40, 220 / rows), cw = 33;
+    const crossed = (k, one = true) => { const S = new Set(one ? [1] : []); P.slice(0, k).forEach(p => { for (let m = 2 * p; m <= N; m += p) S.add(m); }); return S; };
+    return { ready: false, init(st) { st.k = 0; st.one = false; },
+      ask: st => !st.one ? 'ก่อนเริ่ม: 1 เป็นจำนวนเฉพาะหรือไม่ — แตะคำตอบ' : !st.ready ? (st.k === 0 ? `ตะแกรงหาจำนวนเฉพาะ 1–${N}: แตะ 2 จำนวนเฉพาะตัวแรก แล้วพหุคูณจะถูกขีดฆ่า` : `แตะจำนวนเฉพาะตัวถัดไปที่ยังไม่ถูกขีดฆ่า (${st.k}/${P.length})`) : st.done ? `ช่องสีทองคือจำนวนเฉพาะ` : ST[0],
+      hint: st => !st.one ? 'จำนวนเฉพาะต้องมีตัวประกอบ 2 ตัวพอดี คือ 1 กับตัวมันเอง — 1 มีตัวประกอบกี่ตัว?' : !st.ready ? `จำนวนที่น้อยที่สุดที่ยังไม่ถูกขีดฆ่า คือ ${P[st.k]}` : ST[3],
+      draw(st) { let s = k5Bg({ gem: false }) + k6Left(); const J = k5J(st), C = crossed(st.k, st.one), rows = N / 10, ch = Math.min(40, 220 / rows), cw = 33;
         for (let v = 1; v <= N; v++) { const c = (v - 1) % 10, rr = Math.floor((v - 1) / 10), x = 47 + c * cw, y = 78 + rr * ch, x2 = C.has(v), pd = P.slice(0, st.k).includes(v), gold = st.ready && !x2, nw = J && st.k > 0 && !crossed(st.k - 1).has(v) && x2;
-          s += `<g${st.ready ? '' : ` data-t="n${v}" class="ad1-tap"`}><rect x="${x}" y="${y}" width="${cw - 3}" height="${ch - 4}" rx="7" fill="${gold || pd ? '#FFE8A3' : x2 ? '#EEF2F7' : '#F6FAFF'}" stroke="${gold || pd ? '#D9A21E' : '#C7D6E6'}" stroke-width="${pd ? 2.5 : 1.4}"/>${ad1T(x + (cw - 3) / 2, y + ch / 2 + 3, v, { s: 14, c: x2 ? '#A9B6C6' : '#1C2D48' })}${x2 ? `<path class="${nw ? 'k5-growx' : ''}" d="M${x + 4} ${y + ch - 9} L${x + cw - 7} ${y + 5}" stroke="#E5487A" stroke-width="2"/>` : ''}</g>`; }
-        s += k6Panel(['ตะแกรงจำนวนเฉพาะ', ...P.map((p, i) => i < st.k ? `ขีดพหุคูณของ ${p} ✓` : i === st.k ? `ต่อไป: ${'?'}` : ''), st.ready ? 'ที่เหลือเป็นจำนวนเฉพาะ' : ''], { c: [0, '#1E9C70', '#1E9C70', '#1E9C70', '#1E9C70', '#B5850F'] });
+          s += `<g${st.ready || !st.one ? '' : ` data-t="n${v}" class="ad1-tap"`}><rect x="${x}" y="${y}" width="${cw - 3}" height="${ch - 4}" rx="7" fill="${gold || pd ? '#FFE8A3' : x2 ? '#EEF2F7' : '#F6FAFF'}" stroke="${gold || pd ? '#D9A21E' : '#C7D6E6'}" stroke-width="${pd ? 2.5 : 1.4}"/>${ad1T(x + (cw - 3) / 2, y + ch / 2 + 3, v, { s: 14, c: x2 ? '#A9B6C6' : '#1C2D48' })}${x2 ? `<path class="${nw ? 'k5-growx' : ''}" d="M${x + 4} ${y + ch - 9} L${x + cw - 7} ${y + 5}" stroke="#E5487A" stroke-width="2"/>` : ''}</g>`; }
+        s += k5Card(404, 62, 186, 252, '#C9B4F2', '#FBF8FF') + k5Line(497, 86, 'จำนวนเฉพาะ คือ', 13.5, '#5B3FB8') + k5Line(497, 108, 'จำนวนที่มีตัวประกอบ', 12.5, '#2B2550') + k5Line(497, 128, '2 ตัวพอดี: 1 กับตัวมันเอง', 12.5, '#C2185B');
+        if (!st.one) s += k5Line(497, 166, '1 มีตัวประกอบ: 1', 13, '#245A9C') + bvlBtn('o1', 414, 184, 166, 52, '1 เป็นจำนวนเฉพาะ', '#8A7FC4', 14) + bvlBtn('o0', 414, 246, 166, 52, '1 ไม่ใช่จำนวนเฉพาะ', '#3D7CC9', 14);
+        else s += k5Line(497, 160, '1 มีตัวประกอบตัวเดียว', 12.5, '#7890AC') + k5Line(497, 178, '→ ไม่ใช่จำนวนเฉพาะ ✗', 12.5, '#7890AC') + P.map((p, i) => i < st.k ? k5Line(497, 206 + i * 22, `ขีดพหุคูณของ ${p} ✓`, 13, '#1E9C70') : '').join('') + (st.ready ? k5Line(497, 300, 'ที่เหลือเป็นจำนวนเฉพาะ', 12.5, '#B5850F') : '');
         return s; },
-      tap(id, st) { if (st.ready) return; const v = +id.slice(1), C = crossed(st.k), p = P[st.k]; if (v === p) { st.k++; k5Mk(st); sfx.pop && sfx.pop(st.k + 3); if (st.k === P.length) st.ready = true; return; } if (v === 1) return { bad: '1 ไม่ใช่จำนวนเฉพาะ (มีตัวประกอบตัวเดียว)' }; if (C.has(v)) return { bad: `${v} ถูกขีดฆ่าแล้ว เพราะเป็นพหุคูณของ ${P.find(q => v % q === 0)}` }; if (P.slice(0, st.k).includes(v)) return; return { bad: `เลือกจำนวนที่น้อยที่สุดที่ยังไม่ถูกขีดฆ่าก่อน คือ ${p}` }; },
-      key: st => 'n' + P[st.k], solve(st) { st.k = P.length; st.ready = true; },
+      tap(id, st) { if (st.ready) return; if (!st.one) { if (id === 'o1') return { bad: '1 มีตัวประกอบแค่ตัวเดียว คือ 1 ไม่ครบ 2 ตัว จึงไม่ใช่จำนวนเฉพาะ' }; if (id !== 'o0') return; st.one = true; k5Mk(st); sfx.pop && sfx.pop(4); return; } const v = +id.slice(1), C = crossed(st.k), p = P[st.k]; if (v === p) { st.k++; k5Mk(st); sfx.pop && sfx.pop(st.k + 3); if (st.k === P.length) st.ready = true; return; } if (v === 1) return { bad: '1 ไม่ใช่จำนวนเฉพาะ (มีตัวประกอบตัวเดียว)' }; if (C.has(v)) return { bad: `${v} ถูกขีดฆ่าแล้ว เพราะเป็นพหุคูณของ ${P.find(q => v % q === 0)}` }; if (P.slice(0, st.k).includes(v)) return; return { bad: `เลือกจำนวนที่น้อยที่สุดที่ยังไม่ถูกขีดฆ่าก่อน คือ ${p}` }; },
+      key: st => !st.one ? 'o0' : 'n' + P[st.k], solve(st) { st.one = true; st.k = P.length; st.ready = true; },
       steps: [k6O(ST[1], ST[2])], dots: () => [], doneMsg: () => lv === 2 ? `ถูกต้อง! ${X} = ${k6Mul(k6Pf(X))}` : `ถูกต้อง! จำนวนเฉพาะ: ${PR.filter(p => lv === 0 || p > 30).join(' ')}` }; },
 
   /* 703 ต้นไม้แยกตัวประกอบ */
@@ -76003,6 +76012,15 @@ function nbkClose() { if (!HOST) return; closeAll(); sepObs && sepObs.disconnect
 window.nbkClose = nbkClose;
 return nbkOpen;
 })();
+
+/* =========================================================
+   v423 (ผู้ใช้ขอ: เรื่องการหาร ในเกมปกติให้มีแค่การตั้งหาร ไม่เอาข้อถูก/ผิด ไม่เอาจับคู่ เพราะต้องไปทดแยกแล้วใช้เวลานาน)
+   ด่านที่ข้อจับคู่ (Q.ixMatch) / ถูก-ผิด (Q.ixTF) ต้องคิดการหารหลายข้อ — ตัดสองแบบนี้ออกจากเกมปกติ (หน้าสอนและเกมเชาวน์ไม่เปลี่ยน)
+   ป.2 944 945 947 1021 · ป.3 1249 1268 1288 1329 · ป.4 474 475 — ไฟล์นี้อยู่ก่อน app.js
+   ========================================================= */
+const GC_DIV_NOTFM = [944, 945, 947, 1021, 1249, 1268, 1288, 1329, 474, 475];
+GC_DIV_NOTFM.forEach(id => { const L = LESSONS.find(x => x.id === id); if (!L || typeof L.game !== 'function') return; const g0 = L.game;
+  L.game = () => { const out = g0().filter(q => !(q && (q.__ix === 'match' || q.__ix === 'tf'))).map(q => { if (q && q.mx) { const c = { ...q }; delete c.mx; return c; } return q; }); /* mx = ixBundle จะรวมหลายข้อเป็นถูก/ผิดหรือจับคู่ — เอาออกให้เป็นข้อเดี่ยว */ return out.length ? out : g0(); }; });
 
 'use strict';
 /* =========================================================
