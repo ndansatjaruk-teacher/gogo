@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""ป.6 เกมภาพใหม่ในแบบฝึกหัดเสริม (v424–v425): ห.ร.ม. ค.ร.น. c6x* (p6eb.js) · เศษส่วน c6y* (p6ey.js) · ทศนิยม c6z* (p6ez.js)
+  python3 tests/newx_p6.py
+  ตรวจ: แบบฝึกหัดเสริมของด่าน 701–714 731–742 751–760 = ชุดเดียว 4 รอบ สลับ เกมเชาวน์เดิม / เกมใหม่ (แบบ ป.1)
+        ไม่มีด่านพิเศษ 72xx 73xx เหลืออยู่ · เกมใหม่ทุกชนิดทุกระดับ × 40 ครั้ง: ตัวเลขไม่เกิน 10,000 ไม่ติดลบ
+        คำตอบอยู่ในตัวเลือก (≥ 3 ตัวเลือกไม่ซ้ำ) · แตะตามคีย์จนจบ · วาดได้ทุกสถานะ
+  การเล่นจริง (แตะผิด ตอบผิด พอดีจอ) อยู่ใน tests/hcf_p6x.py fraction_p6x.py decimal_p6x.py
+"""
+import pathlib, sys
+from playwright.sync_api import sync_playwright
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+fails = []
+def need(ok, msg):
+    print(('  ✓ ' if ok else '  ✗ ') + msg)
+    if not ok: fails.append(msg)
+NEW = {**{700 + i: k for i, k in enumerate(['c6xRain', 'c6xPop', 'c6xLock', 'c6xLadder', 'c6xVennB', 'c6xFix', 'c6xGear', 'c6xTower', 'c6xSnowL', 'c6xArea', 'c6xTile', 'c6xCal', 'c6xGate', 'c6xClimb'], 1)},
+       **{730 + i: k for i, k in enumerate(['c6yMul', 'c6yTank', 'c6yBreak', 'c6yStone', 'c6yRaft', 'c6yCake', 'c6yBrk', 'c6yDetect', 'c6yRace', 'c6yBag', 'c6yPizza', 'c6yFill'], 1)},
+       **{750 + i: k for i, k in enumerate(['c6zGrid', 'c6zFrac', 'c6zSame', 'c6zCheck', 'c6zPoint', 'c6zBottle', 'c6zPrice', 'c6zBag', 'c6zTrip', 'c6zFill'], 1)}}
+with sync_playwright() as p:
+    br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1180, 'height': 820})
+    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto((ROOT / 'dist' / 'index.html').as_uri()); pg.wait_for_timeout(1200)
+    need(not pg.evaluate("LESSONS.some(L => L.id >= 7201 && L.id <= 7399)"), 'no separate ด่านพิเศษ 72xx / 73xx left (extras live at the end of each lesson, like ป.1)')
+    bad = pg.evaluate(f"""(() => {{ const out = [], N = {NEW};
+      for (const id in N) {{ const L = LESSONS.find(x => x.id === +id); if (!L || !L.extra) {{ out.push(id + ' no extra'); continue; }} const x = L.extra(); const ks = x[0].__ad.map(r => r.kind);
+        if (x.length !== 1 || ks.length !== 4 || ks[1] !== N[id] || ks[3] !== N[id] || ks[0] !== ks[2] || ks[0] === N[id] || !/ และ/.test(x[0].prompt)) out.push(id + ' extra ' + ks.join(',') + ' ' + x[0].prompt);
+        for (let lv = 0; lv < 3; lv++) for (let t = 0; t < 40; t++) {{ const k = N[id] + lv, g = AD1_GAMES[k](t, 0, undefined, {{ kind: k, a: t, b: 0, lv }}), st = {{ step: 0, ready: g.ready, done: false, help: false, wrong: 0, pc: 0 }};
+          try {{ g.init && g.init(st); const txt = g.steps.map(sp => [sp.ans, ...(sp.opts || [])].join(' ')).join(' ') + ' ' + g.ask(st);
+            (txt.replace(/\\d+\\.\\d\\d น\\./g, '').replace(/(\\d),(?=\\d{{3}})/g, '$1').match(/-?\\d+(\\.\\d+)?/g) || []).map(Number).forEach(v => {{ if (v > 10000 || v < 0) out.push(id + ' lv' + lv + ' number ' + v + ' in ' + txt.slice(0, 90)); }});
+            g.steps.forEach(sp => {{ const o = (sp.opts || []).map(String); if (!o.includes(String(sp.ans)) || new Set(o).size < 3 || new Set(o).size !== o.length) out.push(id + ' lv' + lv + ' opts ' + o + ' / ' + sp.ans); }});
+            g.draw(st); st.help = true; st.wrong = 1; g.draw(st); g.hint(st);
+            if (!g.ready) {{ for (let q = 0; q < 60 && !st.ready; q++) {{ const w = g.tap(g.key(st), st); if (w && typeof w === 'object') throw new Error('key tap bad: ' + JSON.stringify(w)); }} if (!st.ready) out.push(id + ' lv' + lv + ' key never finishes'); }}
+            g.draw(st); g.steps.forEach((_, q) => {{ st.step = q; g.ask(st); g.hint(st); g.draw(st); g.onStep && g.onStep(st); }}); st.done = true; st.step = g.steps.length; g.draw(st); g.ask(st); g.doneMsg(st);
+          }} catch (e) {{ out.push(id + ' lv' + lv + ' ' + e.message); }} }} }}
+      return [...new Set(out)].slice(0, 10); }})()""")
+    need(not bad, f'{len(NEW)} lessons: extra = old + new game × 4 rounds; new games × 3 levels × 40: numbers sane, answers among choices, key taps finish, every state draws' + ('' if not bad else ' — ' + ' | '.join(bad)))
+    need(not errs, 'no page errors' + ('' if not errs else ': ' + errs[0]))
+print('\n' + ('all good ✓' if not fails else f'{len(fails)} problem(s)')); sys.exit(1 if fails else 0)

@@ -28,8 +28,6 @@ grades/p6/p6d.js
 grades/p6/p6p.js
 grades/p6/p6s.js
 grades/p6/p6t.js
-grades/p6/p6hb.js
-grades/p6/p6fb.js
 grades/p6/p6k.js
 grades/p6/p6o.js
 grades/p6/p6m.js
@@ -231,6 +229,7 @@ grades/p6/p6ep.js
 grades/p6/p6es.js
 grades/p6/p6eb.js
 grades/p6/p6ey.js
+grades/p6/p6ez.js
 grades/p2/p2nd.js
 grades/p2/p2bh.js
 grades/p2/p2bb.js

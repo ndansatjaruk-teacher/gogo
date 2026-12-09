@@ -12,7 +12,7 @@ fails = []
 def need(ok, msg):
     print(('  ✓ ' if ok else '  ✗ ') + msg)
     if not ok: fails.append(msg)
-KIND = {731: 'c6fClimb', 732: 'c6fLine', 733: 'c6fPack', 734: 'c6fOrder', 735: 'c6fAdd', 736: 'c6fMixOp', 737: 'c6fBrk', 738: 'c6fNoBrk', 739: 'c6fBoth', 740: 'c6fTwo', 741: 'c6fStage', 742: 'c6fShow'}
+KIND = {731: 'c6fClimb c6yMul', 732: 'c6fLine c6yTank', 733: 'c6fPack c6yBreak', 734: 'c6fOrder c6yStone', 735: 'c6fAdd c6yRaft', 736: 'c6fMixOp c6yCake', 737: 'c6fBrk c6yBrk', 738: 'c6fNoBrk c6yDetect', 739: 'c6fBoth c6yRace', 740: 'c6fTwo c6yBag', 741: 'c6fStage c6yPizza', 742: 'c6fShow c6yFill'}  # v425: เกมเชาวน์เดิม + เกมภาพใหม่ ชุดเดียวกัน 4 รอบ
 ANY = (733, 741)  # แตะได้หลายลำดับ / ไม่มีชิ้นที่ผิดตายตัว
 TAPWIN = set()
 with sync_playwright() as p:

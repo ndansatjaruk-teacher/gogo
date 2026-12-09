@@ -12,8 +12,8 @@ fails = []
 def need(ok, msg):
     print(('  ✓ ' if ok else '  ✗ ') + msg)
     if not ok: fails.append(msg)
-KIND = {701: 'c6hRect', 702: 'c6hSieve', 703: 'c6hTree', 704: 'c6hVenn', 705: 'c6hBeads', 706: 'c6hLadH', 707: 'c6hFrog', 708: 'c6hBag', 709: 'c6hLadL', 710: 'c6hScale', 711: 'c6hCut', 712: 'c6hBlink', 713: 'c6hWhich', 714: 'c6hShow'}
-ANY = (703,)  # 703 ต้นไม้แยกตัวประกอบ: หารด้วยจำนวนเฉพาะใดก่อนก็ได้
+KIND = {701: 'c6hRect c6xRain', 702: 'c6hSieve c6xPop', 703: 'c6hTree c6xLock', 704: 'c6hVenn c6xLadder', 705: 'c6hBeads c6xVennB', 706: 'c6hLadH c6xFix', 707: 'c6hFrog c6xGear', 708: 'c6hBag c6xTower', 709: 'c6hLadL c6xSnowL', 710: 'c6hScale c6xArea', 711: 'c6hCut c6xTile', 712: 'c6hBlink c6xCal', 713: 'c6hWhich c6xGate', 714: 'c6hShow c6xClimb'}  # v425: เกมเชาวน์เดิม + เกมภาพใหม่ ชุดเดียวกัน 4 รอบ
+ANY = (703,)  # (เกมใหม่ 703 ประตูรหัสก็แตะลูกปัดตัวใดก่อนได้)  # 703 ต้นไม้แยกตัวประกอบ: หารด้วยจำนวนเฉพาะใดก่อนก็ได้
 TAPWIN = set()
 with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_context(viewport={'width': 1180, 'height': 820}, has_touch=a.touch).new_page()
