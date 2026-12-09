@@ -107,8 +107,8 @@ textarea.inp{min-height:76px;resize:vertical}
 .gut{position:relative}
 .gut span{position:absolute;right:8px;font-size:11px;color:var(--faint);transform:translateY(-50%);font-variant-numeric:tabular-nums}
 .col{position:relative;border-left:1px solid var(--line2);touch-action:pan-y;cursor:cell;
- background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px);
- background-size:100% calc(var(--hh)/2),100% var(--hh);background-position:0 0,0 0}
+ background-image:linear-gradient(var(--line) 1px,transparent 1px);
+ background-size:100% var(--hh);background-position:0 0}
 .col.today{background-color:color-mix(in oklab,var(--acc) 3.5%,transparent)}
 .col.wknd{background-color:color-mix(in oklab,var(--ink) 1.5%,transparent)}
 .ev{position:absolute;border-radius:8px;background:var(--ebg);color:var(--eink);border-left:3px solid var(--ebd);padding:3px 6px 3px 7px;font-size:12px;line-height:1.3;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .15s}
