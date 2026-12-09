@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ป.6 เกมภาพใหม่ในแบบฝึกหัดเสริม (v424–v425): ห.ร.ม. ค.ร.น. c6x* (p6eb.js) · เศษส่วน c6y* (p6ey.js) · ทศนิยม c6z* (p6ez.js) · ร้อยละ c6w* (p6ew.js) · แบบรูป c6v* (p6ev.js)
+"""ป.6 เกมภาพใหม่ในแบบฝึกหัดเสริม (v424–v428): รูปสามเหลี่ยม c6t* (p6et.js, ด่าน 801–815 เกมใหม่ 4 รอบ) · ห.ร.ม. ค.ร.น. c6x* (p6eb.js) · เศษส่วน c6y* (p6ey.js) · ทศนิยม c6z* (p6ez.js) · ร้อยละ c6w* (p6ew.js) · แบบรูป c6v* (p6ev.js)
   python3 tests/newx_p6.py
   ตรวจ: แบบฝึกหัดเสริมของด่าน 701–714 731–742 751–760 771–785 791–795 = ชุดเดียว 4 รอบ สลับ เกมเชาวน์เดิม / เกมใหม่ (แบบ ป.1)
         ไม่มีด่านพิเศษ 72xx 73xx เหลืออยู่ · เกมใหม่ทุกชนิดทุกระดับ × 40 ครั้ง: ตัวเลขไม่เกิน 10,000 ไม่ติดลบ
@@ -17,15 +17,17 @@ NEW = {**{700 + i: k for i, k in enumerate(['c6xRain', 'c6xPop', 'c6xLock', 'c6x
        **{730 + i: k for i, k in enumerate(['c6yMul', 'c6yTank', 'c6yBreak', 'c6yStone', 'c6yRaft', 'c6yCake', 'c6yBrk', 'c6yDetect', 'c6yRace', 'c6yBag', 'c6yPizza', 'c6yFill'], 1)},
        **{750 + i: k for i, k in enumerate(['c6zGrid', 'c6zFrac', 'c6zSame', 'c6zCheck', 'c6zPoint', 'c6zBottle', 'c6zPrice', 'c6zBag', 'c6zTrip', 'c6zFill'], 1)},
        **{770 + i: k for i, k in enumerate(['c6wBatt', 'c6wSeed', 'c6wSort', 'c6wFill', 'c6wShop', 'c6wForm', 'c6wFill2', 'c6wBar', 'c6wFill3', 'c6wBead', 'c6wTable', 'c6wRecipe', 'c6wZoo', 'c6wShrink', 'c6wRoute'], 1)},
-       **{790 + i: k for i, k in enumerate(['c6vOdd', 'c6vJump', 'c6vTree', 'c6vDots', 'c6vFence'], 1)}}
+       **{790 + i: k for i, k in enumerate(['c6vOdd', 'c6vJump', 'c6vTree', 'c6vDots', 'c6vFence'], 1)},
+       **{800 + i: k for i, k in enumerate(['c6tAng', 'c6tSide', 'c6tBoth', 'c6tPart', 'c6tHigh', 'c6tSum', 'c6tSSS', 'c6tSAS', 'c6tASA', 'c6tPer', 'c6tRect', 'c6tForm', 'c6tMiss', 'c6tFlag', 'c6tGarden'], 1)}}
+SOLO = list(range(801, 816))  # v428 บทที่ 6 รูปสามเหลี่ยม: ไม่มีเกมเชาวน์เดิม → เกมใหม่ 4 รอบ ระดับ 0 1 1 2
 with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1180, 'height': 820})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto((ROOT / 'dist' / 'index.html').as_uri()); pg.wait_for_timeout(1200)
     need(not pg.evaluate("LESSONS.some(L => L.id >= 7201 && L.id <= 7399)"), 'no separate ด่านพิเศษ 72xx / 73xx left (extras live at the end of each lesson, like ป.1)')
-    bad = pg.evaluate(f"""(() => {{ const out = [], N = {NEW};
+    bad = pg.evaluate(f"""(() => {{ const out = [], N = {NEW}, SOLO = {SOLO};
       for (const id in N) {{ const L = LESSONS.find(x => x.id === +id); if (!L || !L.extra) {{ out.push(id + ' no extra'); continue; }} const x = L.extra(); const ks = x[0].__ad.map(r => r.kind);
-        if (x.length !== 1 || ks.length !== 4 || ks[1] !== N[id] || ks[3] !== N[id] || ks[0] !== ks[2] || ks[0] === N[id] || !/ และ/.test(x[0].prompt)) out.push(id + ' extra ' + ks.join(',') + ' ' + x[0].prompt);
+        if (SOLO.includes(+id) ? (x.length !== 1 || ks.join() !== [N[id], N[id], N[id], N[id]].join() || x[0].__ad.map(r => r.lv).join() !== '0,1,1,2') : (x.length !== 1 || ks.length !== 4 || ks[1] !== N[id] || ks[3] !== N[id] || ks[0] !== ks[2] || ks[0] === N[id] || !/ และ/.test(x[0].prompt))) out.push(id + ' extra ' + ks.join(',') + ' ' + x[0].prompt);
         for (let lv = 0; lv < 3; lv++) for (let t = 0; t < 40; t++) {{ const k = N[id] + lv, g = AD1_GAMES[k](t, 0, undefined, {{ kind: k, a: t, b: 0, lv }}), st = {{ step: 0, ready: g.ready, done: false, help: false, wrong: 0, pc: 0 }};
           try {{ g.init && g.init(st); const txt = g.steps.map(sp => [sp.ans, ...(sp.opts || [])].join(' ')).join(' ') + ' ' + g.ask(st);
             (txt.replace(/\\d+\\.\\d\\d น\\./g, '').replace(/(\\d),(?=\\d{{3}})/g, '$1').match(/-?\\d+(\\.\\d+)?/g) || []).map(Number).forEach(v => {{ if (v > 10000 || v < 0) out.push(id + ' lv' + lv + ' number ' + v + ' in ' + txt.slice(0, 90)); }});

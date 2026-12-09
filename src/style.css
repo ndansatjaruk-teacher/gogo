@@ -5531,6 +5531,7 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 @keyframes qzout{0%{transform:translateX(0);opacity:0}15%{opacity:1}100%{transform:translateX(var(--dx));opacity:1}}
 @media (prefers-reduced-motion: reduce){.qz-drive,.qz-in,.qz-out{animation-duration:.01s;animation-delay:0s}}
 .pw1-o.ad1-sent.bl-long{font-size:20px!important;padding:0 8px!important;white-space:nowrap} /* v380 ป.2 ความยาว: ประโยคความยาว ม. ซม. ยาว */
+.pw1-o.ad1-sent.k6t-long{font-size:19px!important;line-height:1.25!important;height:auto!important;min-height:56px;white-space:normal!important;padding:6px 12px!important} /* v428 ป.6 รูปสามเหลี่ยม: ตัวเลือกเป็นประโยค (ได้/ไม่ได้ เพราะ…) */
 
 /* v396 โจทย์ปัญหา ป.1: โจทย์ตัวใหญ่กลางจอ → เลือกประโยคแล้วจึงเห็นรูป */
 .stf{gap:clamp(10px,1.6vh,18px);width:100%}
