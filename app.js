@@ -58,7 +58,7 @@ hrs:['ชม.','hrs'],min:['นาที','min'],more_n:['+{0} รายกา�
 st_scheduled:['นัดไว้','Scheduled'],st_completed:['สอนแล้ว','Completed'],st_cancelled:['ยกเลิก','Cancelled'],st_noshow:['นักเรียนขาด','No-show'],
 pay_paid:['ชำระแล้ว','Paid'],pay_unpaid:['ยังไม่ชำระ','Unpaid'],pay_partial:['ชำระบางส่วน','Partially paid'],pay_none:['ไม่มีค่าสอน','No fee'],
 f_new:['คาบสอนใหม่','New session'],f_edit:['แก้ไขคาบสอน','Edit session'],f_student:['นักเรียน','Student'],f_class:['คลาส / วิชา','Class / subject'],f_date:['วันที่','Date'],f_start:['เริ่ม','Start'],f_end:['สิ้นสุด','End'],
-f_fee:['ค่าสอน','Fee'],f_loc:['สถานที่สอน','Location'],f_color:['สีของคาบนี้','Session color'],f_color_stu:['สีของน้องคนนี้','This student’s colour'],f_color_stu_h:['ใช้สีนี้กับทุกคาบของน้องคนนี้ตลอด','Used for every session of this student'],f_auto:['อัตโนมัติ','Auto'],f_repeat:['ทำซ้ำ','Repeat'],f_notes:['บันทึก','Notes'],
+f_fee:['ค่าสอน','Fee'],f_loc:['สถานที่สอน','Location'],f_color:['สีของคาบนี้','Session color'],k_expect:['คาดการณ์ทั้งเดือน','Expected this month'],m_head:['รายได้รายเดือน (คาดการณ์)','Income by month (expected)'],m_sub:['คาดการณ์ = ได้แล้ว + คาบที่นัดไว้ในเดือนนั้น (ไม่นับคาบที่ยกเลิก)','Expected = received + sessions booked that month (cancelled not counted)'],m_month:['เดือน','Month'],m_got:['ได้แล้ว','Received'],m_left:['ยังจะได้','Still to come'],m_total:['คาดการณ์','Expected'],m_owe:['ค้าง','owed'],set_auto:['คาบที่เลยเวลาแล้ว นับว่าสอนแล้วและได้รับเงินแล้วอัตโนมัติ','Sessions whose time has passed count as taught and paid automatically'],f_color_stu:['สีของน้องคนนี้','This student’s colour'],f_color_stu_h:['ใช้สีนี้กับทุกคาบของน้องคนนี้ตลอด','Used for every session of this student'],f_auto:['อัตโนมัติ','Auto'],f_repeat:['ทำซ้ำ','Repeat'],f_notes:['บันทึก','Notes'],
 f_status:['สถานะคาบ','Lesson status'],f_payment:['การชำระเงิน','Payment'],f_paid_amt:['ยอดที่ได้รับ','Amount received'],f_paid_date:['วันที่รับเงิน','Payment date'],f_paid_full:['รับครบ','Paid in full'],
 f_duration:['ระยะเวลา','Duration'],f_per:['ค่าสอนคาบนี้','This session'],f_quick:['นักเรียนล่าสุด','Recent students'],f_series:['คาบนี้เป็นส่วนหนึ่งของตารางประจำ','This session is part of a recurring schedule'],
 ph_student:['ค้นหา หรือพิมพ์ชื่อใหม่','Search or type a new name'],ph_class:['ค้นหา หรือพิมพ์ชื่อวิชา','Search or type a subject'],ph_loc:['เช่น ออนไลน์ / บ้านนักเรียน','e.g. Online / student’s home'],
@@ -152,7 +152,7 @@ const fmtK=v=>v>=1e6?fmtN(v/1e6,1)+'M':v>=1000?fmtN(v/1000,1)+'k':fmtN(v,1);
 const fmtDS=s=>fmtD(s,{day:'numeric',month:'short',year:'numeric'});
 
 /* ───────────── store & persistence ───────────── */
-const DEF={lang:'th',weekStart:1,dayStart:8,dayEnd:21,defaultDuration:60,defaultFee:500,defaultRate:400,defaultStart:'16:00',colorMode:'student',countNoShow:false,subjectColors:{},colorLabels:{}};
+const DEF={lang:'th',weekStart:1,dayStart:8,dayEnd:21,defaultDuration:60,defaultFee:500,defaultRate:400,defaultStart:'16:00',colorMode:'student',countNoShow:false,autoSettle:true,subjectColors:{},colorLabels:{}};
 const COLLS=['students','classes','sessions','series'];
 const ST={students:new Map(),classes:new Map(),sessions:new Map(),series:new Map(),settings:{...DEF}};
 /* Backend: Supabase (email sign-in + Postgres). One table `items` holds every record as JSON,
@@ -411,7 +411,22 @@ function authErr(e,code){
 }
 let resendT=null;
 function tickResend(){clearInterval(resendT);resendT=setInterval(()=>{const L2=UI.login,b=$('#lg-resend');if(!L2||L2.step!=='code'||!b){clearInterval(resendT);return}const left=Math.max(0,Math.ceil((L2.until-Date.now())/1000));b.disabled=!!left;b.textContent=left?t('lg_resend_in',left):t('lg_resend');if(!left)clearInterval(resendT)},1000)}
-function afterReady(){extendOpenSeries();unifyStuColors();scheduleRender()}
+function afterReady(){extendOpenSeries();unifyStuColors();autoSettle();scheduleRender()}
+/* Past sessions count by themselves: once a booked session's end time has passed it becomes "completed" and fully paid.
+   autoKey remembers the date+end that was handled, so a session the teacher sets back by hand is left as they set it,
+   while a session moved to a new time is handled again when that time passes. */
+const endedNow=(s,n)=>s.date<n.date||(s.date===n.date&&toMin(s.end)<=n.min);
+function autoSettle(){
+  if(ST.settings.autoSettle===false||TX)return false;
+  const n=nowBKK();let any=false;begin();
+  for(const s of ST.sessions.values()){
+    if(s.status!=='scheduled'||!s.date||!s.end)continue;
+    const key=s.date+' '+s.end;if(s.autoKey===key||!endedNow(s,n))continue;
+    const fee=+s.fee||0;
+    put('sessions',{...clone(s),status:'completed',paid:Math.max(+s.paid||0,fee),paidDate:s.paidDate||s.date,autoKey:key});any=true;
+  }
+  commit(null,{undo:false,silent:true});return any;
+}
 /* one colour per student: every session (and series template) of a student uses the student's colour */
 function syncStuColor(id,c){
   for(const v of ST.sessions.values())if(v.studentId===id&&(v.color!==c||v.colorSet))put('sessions',{...clone(v),color:c,colorSet:false});
@@ -455,14 +470,14 @@ function colorOf(s){
 }
 const allSessions=()=>[...ST.sessions.values()];
 function agg(list){
-  const td=today();let earned=0,collected=0,owed=0,future=0,mins=0,done=0,futN=0;
+  const td=today();let earned=0,collected=0,owed=0,future=0,mins=0,done=0,futN=0,booked=0,bookedN=0;
   for(const s of list){
     const fee=+s.fee||0,paid=+s.paid||0;
     collected+=paid;
     if(isEarned(s)){earned+=fee;owed+=Math.max(0,fee-paid);mins+=durMin(s);done++}
-    else if(s.status==='scheduled'&&s.date>=td){future+=fee;futN++}
+    else if(s.status==='scheduled'){booked+=fee;bookedN++;if(s.date>=td){future+=fee;futN++}}
   }
-  return{earned,collected,owed,future,mins,done,futN};
+  return{earned,collected,owed,future,mins,done,futN,bookedN,expected:earned+booked};
 }
 const inRange=(s,[a,b])=>s.date>=a&&s.date<=b;
 
@@ -625,7 +640,7 @@ function commit(msg,{undo=true,silent=false}={}){
   const tx=TX;TX=null;
   const can=undo&&tx&&tx.ch.size;
   if(can){UNDO.push(tx);if(UNDO.length>40)UNDO.shift()}
-  if(!silent)render();
+  if(!silent){autoSettle();render()}
   if(msg)toast(msg,'',can?()=>undoTx(tx):null);
 }
 function undoTx(tx){
@@ -634,7 +649,7 @@ function undoTx(tx){
   closePop();render();toast(t('undone'));
 }
 const undoLast=()=>{const tx=UNDO.at(-1);if(tx)undoTx(tx)};
-function setSetting(k,v){ST.settings={...ST.settings,[k]:v};persist('settings');render()}
+function setSetting(k,v){ST.settings={...ST.settings,[k]:v};persist('settings');if(k==='autoSettle'&&v)autoSettle();render()}
 
 /* ───────────── UI state & routing ───────────── */
 const VIEWS=['calendar','students','income','prefs'];
@@ -717,7 +732,7 @@ function calendarHTML(){
 <header class="cal-top">
  <div class="cal-nav"><button class="btn" data-act="today">${t('today')}</button><button class="btn ib" data-act="prev" aria-label="${t('prev')}">${ic('left')}</button><button class="btn ib" data-act="next" aria-label="${t('next')}">${ic('right')}</button></div>
  <h1 class="cal-title">${esc(title)}${sub?`<small>${esc(sub)}</small>`:''}</h1>
- <div class="kpis"><div class="kpi"><small>${t('inc_month')}</small><b class="num">${fmtB(ma.earned)}</b></div><div class="kpi"><small>${t('hrs_month')}</small><b class="num">${fmtH(ma.mins)}</b></div><div class="kpi"><small>${t('owed')}</small><b class="num">${fmtB(owe)}</b></div></div>
+ <div class="kpis"><div class="kpi"><small>${t('inc_month')}</small><b class="num">${fmtB(ma.earned)}</b></div><div class="kpi"><small>${t('hrs_month')}</small><b class="num">${fmtH(ma.mins)}</b></div><div class="kpi"><small>${t('k_expect')}</small><b class="num">${fmtB(ma.expected)}</b></div>${owe>0?`<div class="kpi"><small>${t('owed')}</small><b class="num">${fmtB(owe)}</b></div>`:''}</div>
  <div class="seg" role="group">${segs}</div>
  <button class="btn pri" data-act="new">${ic('plus')}<span>${t('new_session')}</span></button>
 </header>
@@ -906,7 +921,7 @@ function refreshPop(){
 <div class="seg" role="group" aria-label="${t('f_status')}">${stb}</div>
 <div class="pop-act">${isEarned(s)&&(ps==='unpaid'||ps==='partial')?`<button class="btn sm acc" data-act="ppaid">${ic('check',16)} ${t('p_mark_paid')}</button>`:''}<span class="sp"></span><button class="btn sm ghost ib" data-act="pdup" title="${t('dup')}" aria-label="${t('dup')}">${ic('copy',16)}</button><button class="btn sm ghost ib danger" data-act="pdel" title="${t('del')}" aria-label="${t('del')}">${ic('trash',16)}</button><button class="btn sm" data-act="pedit">${ic('edit',16)} ${t('edit')}</button></div>`;
 }
-function setStatus(id,st){const s=ST.sessions.get(id);if(!s||s.status===st)return;begin();put('sessions',{...clone(s),status:st});commit(t('status_set',t('st_'+st)))}
+function setStatus(id,st){const s=ST.sessions.get(id);if(!s||s.status===st)return;begin();put('sessions',{...clone(s),status:st,autoKey:s.date+' '+s.end});commit(t('status_set',t('st_'+st)))}
 function markPaid(id){const s=ST.sessions.get(id);if(!s)return;begin();put('sessions',{...clone(s),paid:+s.fee||0,paidDate:s.paidDate||today()});commit(t('paid_set'))}
 async function deleteSession(id){
   const s=ST.sessions.get(id);if(!s)return;
@@ -1054,6 +1069,7 @@ async function saveSession(){
     if(ch){begin();put('students',nx);if(nx.color!==x.color)syncStuColor(x.id,nx.color);commit(null,{undo:false,silent:true})}
     s.color=stu(s.studentId).color||s.color;s.colorSet=false}}
   if(+s.paid>0&&!s.paidDate)s.paidDate=today();
+  {const o=F.origId&&ST.sessions.get(F.origId);if(o&&o.status!==s.status)s.autoKey=s.date+' '+s.end}
   const rule=clone(F.rule),fl=F;
   if(fl.isNew){
     begin();
@@ -1252,6 +1268,16 @@ function txRows(r){
   rows.sort((x,y)=>{const a=val(x),b=val(y);return(typeof a==='number'?a-b:String(a).localeCompare(String(b),'th'))*dir});
   return rows;
 }
+/* expected income per month: 2 months back → 3 ahead */
+function monthsCard(all,td){
+  const m0=firstOfMonth(td),ms=[-2,-1,0,1,2,3].map(i=>addMonths(m0,i));
+  const rows=ms.map(m=>{const a=agg(all.filter(s=>inRange(s,[m,lastOfMonth(m)])));return{m,a}});
+  const mx=Math.max(1,...rows.map(r=>r.a.expected));
+  return`<section class="card" style="margin-bottom:14px"><div class="card-h"><h3>${t('m_head')}</h3><span class="hint">${t('m_sub')}</span></div>
+<div class="scroll"><table class="tbl mtbl"><thead><tr><th>${t('m_month')}</th><th class="r">${t('m_got')}</th><th class="r">${t('m_left')}</th><th class="r">${t('m_total')}</th><th class="mbar-h"></th></tr></thead><tbody>${rows.map(({m,a})=>{
+  const got=a.earned,cur=m===m0;
+  return`<tr class="${cur?'cur':''}"><td><b>${esc(fmtD(m,{month:'long',year:'numeric'}))}</b><small class="hint"> · ${t('n_sess',a.done+a.bookedN)}</small></td><td class="r num">${fmtB(a.earned)}${a.owed>0?`<small class="owe-t"> · ${t('m_owe')} ${fmtB(a.owed)}</small>`:''}</td><td class="r num">${fmtB(a.expected-a.earned)}</td><td class="r num"><b>${fmtB(a.expected)}</b></td><td class="mbar"><div><i class="k-col" style="width:${(got/mx*100).toFixed(1)}%"></i><i class="k-fut" style="width:${(Math.max(0,a.expected-got)/mx*100).toFixed(1)}%"></i></div></td></tr>`}).join('')}</tbody></table></div></section>`;
+}
 function incomeHTML(){
   const r=rangeOf(),td=today(),all=allSessions(),inR=all.filter(s=>inRange(s,r)),A=agg(inR);
   const tot=agg(all),mo=agg(all.filter(s=>inRange(s,[firstOfMonth(td),lastOfMonth(td)]))),wk0=weekStart(td),wk=agg(all.filter(s=>inRange(s,[wk0,addDays(wk0,6)])));
@@ -1268,6 +1294,7 @@ function incomeHTML(){
 <div class="stack-l"><span><i class="k-col"></i>${t('b_col')} ${fmtB(colPart)}</span><span><i class="k-owe"></i>${t('b_owe')} ${fmtB(A.owed)}</span></div></div>
 <div class="hero-r"><div class="brow4"><span>${t('b_earned')}</span><b class="num">${fmtB(A.earned)}</b></div><div class="brow4"><span><i style="background:var(--good)"></i>${t('b_col')}</span><b class="num">${fmtB(A.collected)}</b></div><div class="brow4"><span><i style="background:var(--warn)"></i>${t('b_owe')}</span><b class="num">${fmtB(A.owed)}</b></div><div class="brow4"><span><i style="border:1.5px dashed var(--acc)"></i>${t('b_fut')} · ${t('n_sess',A.futN)}</span><b class="num">${fmtB(A.future)}</b></div><p class="hint">${t('b_note')}</p></div></section>
 <div class="kgrid"><div class="kc"><small>${t('k_total')}</small><b class="num">${fmtB(tot.earned)}</b><div class="sub">${t('all_time')}</div></div><div class="kc"><small>${t('k_month')}</small><b class="num">${fmtB(mo.earned)}</b><div class="sub">${esc(fmtD(td,{month:'long'}))}</div></div><div class="kc"><small>${t('k_week')}</small><b class="num">${fmtB(wk.earned)}</b><div class="sub">${esc(fmtD(wk0,{day:'numeric',month:'short'}))} – ${esc(fmtD(addDays(wk0,6),{day:'numeric',month:'short'}))}</div></div><div class="kc"><small>${t('k_hours')}</small><b class="num">${fmtN(A.mins/60,1)} ${t('hrs')}</b><div class="sub">${t('in_range')}</div></div><div class="kc"><small>${t('k_done')}</small><b class="num">${A.done}</b><div class="sub">${t('in_range')}</div></div><div class="kc"><small>${t('k_owed')}</small><b class="num" style="color:${tot.owed?'var(--warn)':'inherit'}">${fmtB(tot.owed)}</b><div class="sub">${t('all_time')}</div></div></div>
+${monthsCard(all,td)}
 <section class="card" style="margin-bottom:14px"><div class="card-h"><h3>${t('ch_income')}</h3><div class="seg" role="group">${['day','week','month'].map(x=>`<button data-act="gran" data-v="${x}" aria-pressed="${g===x}">${t('g_'+x)}</button>`).join('')}</div></div><div class="fig"><svg id="ch-inc" role="img" aria-label="${t('ch_income')}"></svg></div><div class="flegend"><span><i style="background:var(--acc)"></i>${t('b_col')}</span><span><i style="background:var(--warn)"></i>${t('b_owe')}</span><span><i style="border:1.5px dashed var(--acc)"></i>${t('b_fut')}</span></div></section>
 <div class="two"><section class="card"><div class="card-h"><h3>${t('by_student')}</h3></div>${groups(s=>s.studentId?stuName(s.studentId):s.trial?t('trial'):(s.title||t('untitled')),s=>stu(s.studentId)?.color||'gray')}</section>
 <section class="card"><div class="card-h"><h3>${t('ch_hours')}</h3></div><div class="fig sm"><svg id="ch-hrs" role="img" aria-label="${t('ch_hours')}"></svg></div></section></div>
@@ -1335,7 +1362,7 @@ function settingsHTML(){
  <div class="seg" role="group">${['student','session'].map(x=>`<button data-act="cmode" data-v="${x}" aria-pressed="${S.colorMode===x}">${t('cm_'+x)}</button>`).join('')}</div>
  ${S.colorMode==='session'?`<span class="lbl">${t('set_labels')}</span><div class="lbl-grid">${COLORS.map(c=>`<label class="c-${c}"><i class="dot"></i><input class="inp" data-label="${c}" value="${esc(S.colorLabels?.[c]||'')}" placeholder="${t('c_'+c)}"></label>`).join('')}</div>`:''}
 ${false&&subjects.length?`<span class="lbl">${t('set_subj')}</span>${subjects.map(sb=>`<div class="field" style="width:100%"><span>${esc(sb)}</span>${swatches(subjColor(sb),'subjcolor').replace(/data-act="subjcolor"/g,`data-act="subjcolor" data-s="${esc(sb)}"`)}</div>`).join('')}`:''}</div></div>
-<div class="set-sec"><div><h3>${t('set_income')}</h3><p>${t('set_income_p')}</p></div><div class="ctl"><label class="switch"><input type="checkbox" data-set="countNoShow" ${S.countNoShow?'checked':''}>${t('set_noshow')}</label></div></div>
+<div class="set-sec"><div><h3>${t('set_income')}</h3><p>${t('set_income_p')}</p></div><div class="ctl"><label class="switch"><input type="checkbox" data-set="countNoShow" ${S.countNoShow?'checked':''}>${t('set_noshow')}</label><label class="switch"><input type="checkbox" data-set="autoSettle" ${S.autoSettle!==false?'checked':''}>${t('set_auto')}</label></div></div>
 ${P.mode==='cloud'&&P.user&&!P.user.is_anonymous&&P.user.email?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('acct_p')}</p></div><div class="ctl"><div class="inline">${ic('user',16)}<b>${esc(P.user.email||'')}</b></div><button class="btn" data-act="signout">${t('signout')}</button></div></div>`:''}
 ${P.mode==='cloud'&&P.user&&P.user.code?`<div class="set-sec"><div><h3>${t('cd_set')}</h3><p>${t('cd_set_p')}</p></div><div class="ctl"><div class="cd-box"><code class="cd-code">${UI.showCode?esc(P.code):'••••-••••-••••-'+esc(String(P.code).slice(-4))}</code><button class="btn sm" data-act="cd-show">${UI.showCode?t('cd_hide'):t('cd_showb')}</button><button class="btn sm" data-act="cd-copy2">${ic('copy',14)} ${t('cd_copy')}</button></div><p class="hint">${t('cd_set_hint')}</p><button class="btn" data-act="cd-forget">${t('cd_forget')}</button></div></div>`:''}
 ${P.mode==='cloud'&&P.user&&!P.user.code&&(P.user.is_anonymous||!P.user.email)?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('anon_p')}</p></div><div class="ctl"><div class="inline">${ic('user',16)}<b>${t('anon_t')}</b></div><p class="hint">${t('anon_warn')}</p></div></div>`:''}
@@ -1535,7 +1562,7 @@ function boot(){
   addEventListener('keydown',onKey);
   addEventListener('hashchange',()=>{if(/access_token|error_description/.test(location.hash))return;routeFromHash();UI.sq='';render();$('#main').scrollTop=0});
   let rw=innerWidth;addEventListener('resize',()=>{if((rw<600)!==(innerWidth<600)){UI.hh=innerWidth<600?48:52;rw=innerWidth;render()}});
-  setInterval(()=>{if(UI.view==='calendar'&&!DRAG&&!UI.drawer&&!UI.pop&&!MRES)render()},60000);
+  setInterval(()=>{const ch=!DRAG&&!MRES&&P.ready!==false&&autoSettle();if((UI.view==='calendar'||ch)&&!DRAG&&!UI.drawer&&!UI.pop&&!MRES)render()},60000);
   setInterval(()=>{if(P.user&&P.user.code&&P.ready&&document.visibilityState==='visible'&&!Q.pending.size&&!DRAG&&!UI.drawer&&Date.now()-P.lastFetch>55000)loadCloud(true)},60000);
   addEventListener('online',()=>{P.offline=false;if(P.user){if(!P.ready)loadCloud(true);scheduleFlush(0)}renderSync()});
   addEventListener('offline',()=>{if(P.user){P.offline=true;renderSync()}});
