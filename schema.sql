@@ -24,6 +24,9 @@ create policy "items_insert_own" on public.items for insert to authenticated wit
 create policy "items_update_own" on public.items for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy "items_delete_own" on public.items for delete to authenticated using (auth.uid() = user_id);
 
+-- สิทธิ์ให้เว็บอ่าน/เขียนตารางได้ (โปรเจกต์ Supabase ใหม่ไม่ได้ให้สิทธิ์นี้อัตโนมัติ)
+grant select, insert, update, delete on public.items to authenticated;
+
 -- ให้หลายเครื่องเห็นการเปลี่ยนแปลงทันที (realtime)
 do $$
 begin
