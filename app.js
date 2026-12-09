@@ -58,7 +58,7 @@ hrs:['ชม.','hrs'],min:['นาที','min'],more_n:['+{0} รายกา�
 st_scheduled:['นัดไว้','Scheduled'],st_completed:['สอนแล้ว','Completed'],st_cancelled:['ยกเลิก','Cancelled'],st_noshow:['นักเรียนขาด','No-show'],
 pay_paid:['ชำระแล้ว','Paid'],pay_unpaid:['ยังไม่ชำระ','Unpaid'],pay_partial:['ชำระบางส่วน','Partially paid'],pay_none:['ไม่มีค่าสอน','No fee'],
 f_new:['คาบสอนใหม่','New session'],f_edit:['แก้ไขคาบสอน','Edit session'],f_student:['นักเรียน','Student'],f_class:['คลาส / วิชา','Class / subject'],f_date:['วันที่','Date'],f_start:['เริ่ม','Start'],f_end:['สิ้นสุด','End'],
-f_fee:['ค่าสอน','Fee'],f_loc:['สถานที่สอน','Location'],f_color:['สีของคาบนี้','Session color'],f_auto:['อัตโนมัติ','Auto'],f_repeat:['ทำซ้ำ','Repeat'],f_notes:['บันทึก','Notes'],
+f_fee:['ค่าสอน','Fee'],f_loc:['สถานที่สอน','Location'],f_color:['สีของคาบนี้','Session color'],f_color_stu:['สีของน้องคนนี้','This student’s colour'],f_color_stu_h:['ใช้สีนี้กับทุกคาบของน้องคนนี้ตลอด','Used for every session of this student'],f_auto:['อัตโนมัติ','Auto'],f_repeat:['ทำซ้ำ','Repeat'],f_notes:['บันทึก','Notes'],
 f_status:['สถานะคาบ','Lesson status'],f_payment:['การชำระเงิน','Payment'],f_paid_amt:['ยอดที่ได้รับ','Amount received'],f_paid_date:['วันที่รับเงิน','Payment date'],f_paid_full:['รับครบ','Paid in full'],
 f_duration:['ระยะเวลา','Duration'],f_per:['ค่าสอนคาบนี้','This session'],f_quick:['นักเรียนล่าสุด','Recent students'],f_series:['คาบนี้เป็นส่วนหนึ่งของตารางประจำ','This session is part of a recurring schedule'],
 ph_student:['ค้นหา หรือพิมพ์ชื่อใหม่','Search or type a new name'],ph_class:['ค้นหา หรือพิมพ์ชื่อวิชา','Search or type a subject'],ph_loc:['เช่น ออนไลน์ / บ้านนักเรียน','e.g. Online / student’s home'],
@@ -411,7 +411,18 @@ function authErr(e,code){
 }
 let resendT=null;
 function tickResend(){clearInterval(resendT);resendT=setInterval(()=>{const L2=UI.login,b=$('#lg-resend');if(!L2||L2.step!=='code'||!b){clearInterval(resendT);return}const left=Math.max(0,Math.ceil((L2.until-Date.now())/1000));b.disabled=!!left;b.textContent=left?t('lg_resend_in',left):t('lg_resend');if(!left)clearInterval(resendT)},1000)}
-function afterReady(){extendOpenSeries();scheduleRender()}
+function afterReady(){extendOpenSeries();unifyStuColors();scheduleRender()}
+/* one colour per student: every session (and series template) of a student uses the student's colour */
+function syncStuColor(id,c){
+  for(const v of ST.sessions.values())if(v.studentId===id&&(v.color!==c||v.colorSet))put('sessions',{...clone(v),color:c,colorSet:false});
+  for(const x of ST.series.values())if(x.tpl&&x.tpl.studentId===id&&(x.tpl.color!==c||x.tpl.colorSet)){const y=clone(x);y.tpl.color=c;y.tpl.colorSet=false;put('series',y)}
+}
+function unifyStuColors(){
+  let any=false;begin();
+  for(const v of ST.sessions.values()){const x=v.studentId&&stu(v.studentId);if(x&&x.color&&(v.colorSet||v.color!==x.color)){put('sessions',{...clone(v),color:x.color,colorSet:false});any=true}}
+  for(const y of ST.series.values()){const x=y.tpl&&y.tpl.studentId&&stu(y.tpl.studentId);if(x&&x.color&&(y.tpl.colorSet||y.tpl.color!==x.color)){const z=clone(y);z.tpl.color=x.color;z.tpl.colorSet=false;put('series',z);any=true}}
+  commit(null,{undo:false,silent:true});return any;
+}
 
 
 /* ───────────── domain helpers ───────────── */
@@ -421,6 +432,9 @@ const titleOf=s=>stuName(s.studentId)||s.title||(s.trial?t('trial'):t('untitled'
 /* who a row is for, in lists/CSV: trial lessons have no student record, only an optional name */
 const whoOf=s=>s.studentId?stuName(s.studentId):s.trial?(s.title?`${s.title} (${t('trial')})`:t('trial')):(s.title||'—');
 const subjectOf=s=>cls(s.classId)?.subject||s.title||t('untitled');
+/* calendar blocks: whole hours as just the hour (16), others in full (16:30) */
+const tS=hm=>{const[h,m]=String(hm||'').split(':');return m==='00'?String(+h):`${+h}:${m}`};
+const tR=s=>`${tS(s.start)}–${tS(s.end)}`;
 const durMin=s=>Math.max(0,toMin(s.end)-toMin(s.start));
 /* Hourly rate: each session keeps rate (฿/hr) and fee = rate × hours (fee drives all income maths). */
 const feeFor=(rate,min)=>Math.round((+rate||0)*(+min||0)/60);
@@ -756,10 +770,10 @@ function evHTML(e,h0,hh){
   /* line 1: student (largest) · line 2: time · line 3: fee — short blocks merge lines */
   const name=who||title,fee=s.trial?`<span class="fe">${s.title&&ht>58?t('trial')+' · ':''}${t('free')}</span>`:+s.fee?`<span class="fe">${fmtB(s.fee)}</span>`:'',ow=owe?'<i class="owe"></i>':'';
   return`<div class="ev c-${c} st-${s.status}${s.trial?' trial':''}" data-id="${esc(s.id)}" style="${style}" role="button" tabindex="0" aria-label="${esc(label)}"><div class="rz t" data-edge="t"></div>${compact
-    ?`<div class="et"><span class="nm">${esc(name)}</span><span class="tm">${s.start}</span>${ow}</div>`
+    ?`<div class="et"><span class="nm">${esc(name)}</span><span class="tm">${tS(s.start)}</span>${ow}</div>`
     :ht>58
-      ?`<div class="nm">${esc(name)}</div><div class="et"><span class="tm">${s.start}–${s.end}</span>${rep}</div>${fee?`<div class="em">${fee}${ow}</div>`:ow}`
-      :`<div class="nm">${esc(name)}</div><div class="et"><span class="tm">${s.start}–${s.end}</span>${fee?' · '+fee:''}${ow}</div>`}<div class="rz b" data-edge="b"></div></div>`;
+      ?`<div class="nm">${esc(name)}</div><div class="et"><span class="tm">${tR(s)}</span>${rep}</div>${fee?`<div class="em">${fee}${ow}</div>`:ow}`
+      :`<div class="nm">${esc(name)}</div><div class="et"><span class="tm">${tR(s)}</span>${fee?' · '+fee:''}${ow}</div>`}<div class="rz b" data-edge="b"></div></div>`;
 }
 function monthHTML(days){
   const idx=byDate(),td=today(),mo=UI.cursor.slice(0,7);
@@ -767,7 +781,7 @@ function monthHTML(days){
   const lim=innerWidth<600?2:3;
   const cells=days.map(d=>{
     const l=idx.get(d)||[];
-    const evs=l.slice(0,lim).map(s=>`<div class="mev c-${colorOf(s)} st-${s.status}${s.trial?' trial':''}" data-id="${esc(s.id)}" role="button" tabindex="0"><b>${esc(stuName(s.studentId)||titleOf(s))}</b><span class="mt num">${s.start}</span></div>`).join('');
+    const evs=l.slice(0,lim).map(s=>`<div class="mev c-${colorOf(s)} st-${s.status}${s.trial?' trial':''}" data-id="${esc(s.id)}" role="button" tabindex="0"><b>${esc(stuName(s.studentId)||titleOf(s))}</b><span class="mt num">${tS(s.start)}</span></div>`).join('');
     const more=l.length>lim?`<button class="mmore" data-act="goday" data-date="${d}">${t('more_n',l.length-lim)}</button>`:'';
     return`<div class="mcell ${d.slice(0,7)!==mo?'out':''} ${d===td?'today':''}" data-date="${d}"><button class="mnum" data-act="goday" data-date="${d}">${D(d).getUTCDate()}</button>${evs}${more}</div>`;
   }).join('');
@@ -946,7 +960,7 @@ function renderSessionForm(){
   const s=F.s,ser=!F.isNew&&s.seriesId&&ST.series.get(s.seriesId);
   const st=stu(s.studentId),c=cls(s.classId);
   COMBO.student={items:()=>[...ST.students.values()].filter(x=>!x.archived||x.id===s.studentId).map(x=>({id:x.id,label:x.name,sub:x.grade||'',color:x.color})),
-    pick:id=>{s.studentId=id;s.classId='';s.title='';const sr=stuRate(id);if(sr>0){s.rate=sr;reFee(s)}renderSessionForm()},
+    pick:id=>{s.studentId=id;s.classId='';s.title='';s.colorSet=false;const sr=stuRate(id);if(sr>0){s.rate=sr;reFee(s)}renderSessionForm()},
     create:q=>{begin();const o={id:uid('u'),name:q,grade:'',school:'',parent:'',notes:'',color:nextColor(),archived:false,createdAt:Date.now()};put('students',o);commit(null,{undo:false,silent:true});s.studentId=o.id;renderSessionForm()},
     blur:v=>{if(!v){s.studentId='';s.title='';renderSessionForm();return}const cur=stu(s.studentId);if(cur&&cur.name===v)return;const hit=[...ST.students.values()].find(x=>norm(x.name)===norm(v));if(hit)COMBO.student.pick(hit.id);else{s.studentId='';s.title=v;renderSessionForm()}}};
   COMBO.class={items:()=>[...ST.classes.values()].filter(x=>(!x.archived||x.id===s.classId)&&(!s.studentId||!x.studentId||x.studentId===s.studentId)).map(x=>({id:x.id,label:x.name,sub:`${stuName(x.studentId)} · ${fmtB(clsRate(x))}${t('per_h')}`,color:x.color})),
@@ -971,7 +985,8 @@ function renderSessionForm(){
  <div class="sum" id="fsum"></div>
  <div class="${s.trial?'':'r2'}">${s.trial?'':`<div class="field"><label for="f-rate">${t('f_rate')}</label><div class="money"><input id="f-rate" class="inp num" type="number" min="0" step="50" inputmode="numeric" data-f="rate" value="${+s.rate||0}"></div><span class="hint">${s.studentId?t('f_rate_h'):t('f_rate_h0')}</span></div>`}
  <div class="field"><label for="f-loc">${t('f_loc')}</label><input id="f-loc" class="inp" list="locs" data-f="location" value="${esc(s.location)}" placeholder="${esc(t('ph_loc'))}"><datalist id="locs">${locs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div></div>
- <div class="field"><span class="lbl">${t('f_color')}</span>${swatches(s.colorSet?s.color:colorOf({...s,colorSet:false}),'fcolor',!s.colorSet)}</div>
+ ${s.trial?`<div class="field"><span class="lbl">${t('f_color')}</span>${swatches(s.colorSet?s.color:colorOf({...s,colorSet:false}),'fcolor',!s.colorSet)}</div>`
+  :`<div class="field"><span class="lbl">${t('f_color_stu')}</span>${swatches(s.colorSet?s.color:(st?.color||''),'fcolor')}<span class="hint">${t('f_color_stu_h')}</span></div>`}
  <div class="box" id="frep"></div>
  <div class="box"><div class="field"><span class="lbl">${t('f_status')}</span><div class="seg" role="group">${st5}</div></div>
   ${s.trial?'':`<div class="field"><span class="lbl">${t('f_payment')} ${ps!=='none'?`<span class="badge b-${ps}" id="fpay">${t('pay_'+ps)}</span>`:''}</span>
@@ -1035,7 +1050,9 @@ async function saveSession(){
   else if(!s.studentId&&(s.title||'').trim()){const nm=s.title.trim(),hit=[...ST.students.values()].find(x=>norm(x.name)===norm(nm));if(hit)s.studentId=hit.id;else{begin();const o={id:uid('u'),name:nm,grade:'',school:'',parent:'',notes:'',color:nextColor(),rate:+s.rate||0,archived:false,createdAt:Date.now()};put('students',o);commit(null,{undo:false,silent:true});s.studentId=o.id}s.title=''}
   if(!s.trial&&!s.studentId){F.err=t('err_who');$('#ferr').textContent=F.err;return}
   if(!s.colorSet)s.color=colorOf({...s,colorSet:false});
-  {const x=stu(s.studentId);if(x&&+s.rate>0&&+x.rate!==+s.rate){begin();put('students',{...clone(x),rate:+s.rate});commit(null,{undo:false,silent:true})}}
+  {const x=stu(s.studentId);if(x){const nx=clone(x);let ch=false;if(+s.rate>0&&+x.rate!==+s.rate){nx.rate=+s.rate;ch=true}if(s.colorSet&&s.color&&s.color!==x.color){nx.color=s.color;ch=true}
+    if(ch){begin();put('students',nx);if(nx.color!==x.color)syncStuColor(x.id,nx.color);commit(null,{undo:false,silent:true})}
+    s.color=stu(s.studentId).color||s.color;s.colorSet=false}}
   if(+s.paid>0&&!s.paidDate)s.paidDate=today();
   const rule=clone(F.rule),fl=F;
   if(fl.isNew){
@@ -1139,7 +1156,7 @@ function saveStudent(){
   const x=SF;$$('[data-s]').forEach(el=>{const k=el.dataset.s;x[k]=k==='rate'?(+el.value||0):el.value.trim()});
   if(!x.name){$('#serr').textContent=t('err_name');return}
   const isNew=!x.id;if(isNew){x.id=uid('u');x.createdAt=Date.now()}
-  begin();put('students',x);
+  begin();put('students',x);if(!isNew&&x.color)syncStuColor(x.id,x.color);
   if(isNew){closeDrawer();commit(t('saved'))}else{closeDrawer();commit(t('saved'));openStuDetail(x.id)}
 }
 function openStuDetail(id){UI.stuId=id;UI.stuMonth=firstOfMonth(today());openDrawer('stu-detail',true);renderStuDetail()}
