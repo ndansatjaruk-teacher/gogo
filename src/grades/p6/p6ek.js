@@ -245,11 +245,11 @@ Object.assign(AD1_GAMES, {
       onStep(st) { k5Mk(st); }, dots: () => [], doneMsg: () => `ถูกต้อง! พื้นที่รวม ${tot} ตร.ม.${lv === 2 ? ` × ${q} = ${fmt(tot * q)} บาท` : ''}` }; },
 
   /* 830 ล้อมรั้วหลายชั้น */
-  c6kRound: (_i, _b, _m, r) => { const lv = r.lv || 0, k = rnd(2, 4), q = pick([20, 25, 30, 40, 50]); let P0, LEN, g = 0, nm;
+  c6kRound: (_i, _b, _m, r) => { const lv = r.lv || 0, k = rnd(2, 4); let q = pick([20, 25, 30, 40, 50]), P0, LEN, g = 0, nm;
     if (lv === 1) { const L = rnd(8, 20), W = rnd(5, L - 2); g = rnd(1, 3); P0 = [[0, 0], [L, 0], [L, -W], [0, -W]]; LEN = [L, W, L, W]; nm = 'แปลงผักรูปสี่เหลี่ยมผืนผ้า'; }
     else if (lv === 2) { const n = rnd(5, 6), s0 = rnd(4, 9); P0 = k6kReg(n, 1, -90 - 180 / n); LEN = P0.map(() => s0); nm = `ลาน${K6K_NM[n]}ด้านเท่า`; }
     else { const n = 5; P0 = k6kConvex(n); const sc = 12 / Math.max(...P0.map((p, i) => Math.hypot(p[0] - k6kP(P0, i + 1)[0], p[1] - k6kP(P0, i + 1)[1]))); LEN = P0.map((p, i) => Math.max(3, Math.round(Math.hypot(p[0] - k6kP(P0, i + 1)[0], p[1] - k6kP(P0, i + 1)[1]) * sc))); nm = 'สวนรูปห้าเหลี่ยม'; }
-    const P = k6tFit(P0, 110, 112, 200, 150), G = k6kG(P), per = LEN.reduce((x, y) => x + y, 0), FEN = (per - g) * k;
+    const P = k6tFit(P0, 110, 112, 200, 150), G = k6kG(P), per = LEN.reduce((x, y) => x + y, 0), FEN = (per - g) * k; if (per * k * q > 9000) q = pick([5, 10, 20].filter(x => per * k * x <= 9000)) || 5;
     const S = lv === 0 ? [k6tOI(per, [per - LEN[0], per + LEN[0], per + 5]), k6tOI(per * k, [per + k, per * (k + 1), per * k + LEN[0]])] : lv === 1 ? [k6tOI(per, [LEN[0] + LEN[1], LEN[0] * LEN[1], per + 2]), k6tOI(FEN, [per * k, (per + g) * k, per * k - g])] : [k6tOI(per * k, [per + k, LEN.length * k, per * k + LEN[0]]), k6tOI(per * k * q, [per * q, per * k + q, per * k * q + q])];
     return { ready: false, init(st) { st.k = 0; st.t = ''; },
       ask: st => st.done ? `ใช้รั้ว ${fmt(FEN)} ม.${lv === 2 ? ` ค่ารั้ว ${fmt(per * k * q)} บาท` : ''}` : !st.ready ? `ล้อมรั้ว${nm} ${k} ชั้น${g ? ` เว้นประตูกว้าง ${g} ม.` : ''} — แตะ “ล้อมเพิ่ม 1 ชั้น” ให้ครบ แล้วแตะ “เสร็จ”` : lv === 0 ? (st.step === 0 ? 'รั้ว 1 ชั้นยาวกี่เมตร' : `ล้อม ${k} ชั้น ใช้รั้วกี่เมตร`) : lv === 1 ? (st.step === 0 ? 'แปลงผักยาวรอบรูปกี่เมตร' : `ล้อม ${k} ชั้น เว้นประตู ${g} ม. ทุกชั้น ใช้รั้วกี่เมตร`) : (st.step === 0 ? `ล้อม ${k} ชั้น ใช้รั้วกี่เมตร` : `รั้วเมตรละ ${q} บาท ต้องจ่ายกี่บาท`),

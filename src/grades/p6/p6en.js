@@ -163,7 +163,7 @@ Object.assign(AD1_GAMES, {
       steps: S, onStep(st) { k5Mk(st); }, dots: () => [], doneMsg: () => lv === 1 ? `ถูกต้อง! ${L} × ${W} × ${hw} = ${fmt(wv)} ลบ.ซม. = ${k5eT(wv / 1000)} ลิตร` : lv === 2 ? `ถูกต้อง! ${fmt(cap)} ÷ ${gl} = ${cap / gl} แก้ว` : `ถูกต้อง! ${L} × ${W} × ${H} = ${fmt(cap)} ลบ.ซม. = ${k5eT(cap / 1000)} ลิตร` }; },
 
   /* 867 วางลูกบาศก์ทีละชั้น */
-  c6nLayer: (_i, _b, _m, r) => { const lv = r.lv || 0, L = rnd(3, 5), W = rnd(2, 4), H = rnd(2, 4), base = L * W, V = base * H, q = pick([50, 100, 150]), u = lv === 1 ? 'ม.' : 'ซม.';
+  c6nLayer: (_i, _b, _m, r) => { const lv = r.lv || 0, L = rnd(3, 5), W = rnd(2, 4), H = rnd(2, 4), base = L * W, V = base * H, q = pick([50, 100, 150].filter(x => V * x <= 9000)) || 50, u = lv === 1 ? 'ม.' : 'ซม.';
     const S = lv === 0 ? [k6tOI(base, [L + W, 2 * (L + W), base + L]), k6tOI(V, [base + H, V + base, L * W + W * H + L * H])] : lv === 1 ? [k6tOI(V, [base + H, V + base, V - base]), k6tOI(V * q, [V + q, (V + 1) * q, V * q - q])] : [k6tOI(base, [L + W, base + W, 2 * (L + W)]), k6tOI(H, [H + 1, H - 1 || H + 2, V - base])];
     const o = k5vFit(L, W, 5, { x: 46, y: 84, w: 330, h: 216, max: 34 });
     return { ready: false, init(st) { st.k = 0; st.t = ''; },
