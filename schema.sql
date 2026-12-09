@@ -34,3 +34,33 @@ begin
     alter publication supabase_realtime add table public.items;
   end if;
 end $$;
+
+-- ─────────────────────────────────────────────────────────────
+-- โหมด "รหัสส่วนตัว" (ไม่ต้องล็อกอินอีเมล) · ตาราง tc_items
+-- เว็บส่งค่า hash ของรหัสส่วนตัวมาใน header x-tc-ws
+-- กฎด้านล่างให้เห็นและแก้ได้เฉพาะแถวที่ ws ตรงกับ header นั้น
+-- ─────────────────────────────────────────────────────────────
+create table if not exists public.tc_items (
+  ws         text        not null check (length(ws) = 64),
+  coll       text        not null check (coll in ('students','classes','sessions','series','settings')),
+  id         text        not null,
+  data       jsonb       not null,
+  updated_at timestamptz not null default now(),
+  primary key (ws, coll, id)
+);
+
+create or replace function public.tc_ws() returns text
+language sql stable
+as $$
+  select coalesce(nullif(current_setting('request.headers', true), '')::json ->> 'x-tc-ws', '')
+$$;
+
+alter table public.tc_items enable row level security;
+
+drop policy if exists "tc_items_by_code" on public.tc_items;
+create policy "tc_items_by_code" on public.tc_items for all to anon, authenticated
+  using (length(public.tc_ws()) = 64 and ws = public.tc_ws())
+  with check (length(public.tc_ws()) = 64 and ws = public.tc_ws());
+
+grant select, insert, update, delete on public.tc_items to anon, authenticated;
+grant execute on function public.tc_ws() to anon, authenticated;

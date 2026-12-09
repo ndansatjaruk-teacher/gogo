@@ -113,6 +113,17 @@ lg_sent:['ส่งอีเมลไปที่','We sent an email to'],lg_sen
 lg_code:['รหัสจากอีเมล','Code from the email'],lg_verify:['เข้าสู่ระบบ','Sign in'],lg_resend:['ส่งอีกครั้ง','Send again'],lg_resend_in:['ส่งอีกครั้งได้ใน {0} วินาที','Send again in {0}s'],lg_change:['เปลี่ยนอีเมล','Use another email'],
 lg_bad_email:['รูปแบบอีเมลไม่ถูกต้อง','That email doesn’t look right'],lg_bad_code:['รหัสไม่ถูกต้องหรือหมดอายุ','That code is wrong or has expired'],lg_rate:['ส่งบ่อยเกินไป รอสักครู่แล้วลองใหม่','Too many attempts — wait a moment and try again'],lg_net:['เชื่อมต่ออินเทอร์เน็ตไม่ได้','No internet connection'],lg_fail:['เข้าสู่ระบบไม่สำเร็จ','Sign-in failed'],
 lg_p1:['ข้อมูลซิงก์ทุกเครื่อง ทั้งคอมและมือถือ','Synced across your computer and phone'],lg_p2:['ข้อมูลเป็นของคุณคนเดียว คนอื่นมองไม่เห็น','Private — only you can see your data'],lg_p3:['เน็ตหลุดก็ใช้ต่อได้ แล้วบันทึกให้ทีหลัง','Keeps working offline and saves later'],
+cd_title:['เริ่มใช้งาน','Get started'],cd_lead:['ไม่ต้องใช้อีเมล ระบบจะใช้ “รหัสส่วนตัว” เป็นกุญแจข้อมูลของคุณ กรอกครั้งเดียวต่อเครื่อง แล้วเครื่องจะจำไว้','No email needed. A private code is the key to your data — enter it once per device and it’s remembered.'],
+cd_first:['ใช้ครั้งแรก','First time here'],cd_first_p:['สร้างรหัสส่วนตัวใหม่','Create a new private code'],cd_have:['มีรหัสอยู่แล้ว','I already have a code'],cd_have_p:['เปิดจากเครื่องอื่น เช่น มือถือ','Opening on another device, like your phone'],
+cd_new_lead:['นี่คือรหัสส่วนตัวของคุณ ใช้เปิดข้อมูลชุดเดียวกันจากเครื่องอื่น','This is your private code. Use it to open the same data on other devices.'],
+cd_new_hint:['จดหรือแคปหน้าจอเก็บไว้ ถ้าลืมรหัสจะเปิดข้อมูลไม่ได้ และอย่าแชร์ให้คนอื่น เพราะใครมีรหัสจะเห็นข้อมูลทั้งหมด','Write it down or screenshot it. Without it your data can’t be opened. Don’t share it: anyone with the code sees everything.'],
+cd_saved:['ฉันจดรหัสเก็บไว้แล้ว','I’ve saved this code'],cd_start:['เริ่มใช้งาน','Start'],cd_back:['ย้อนกลับ','Back'],cd_copy:['คัดลอก','Copy'],
+cd_join_lead:['กรอกรหัสส่วนตัวที่ได้จากเครื่องแรก (ตัวพิมพ์เล็กหรือใหญ่ก็ได้ ไม่ต้องใส่ขีด)','Enter the private code from your first device (case and dashes don’t matter).'],
+cd_label:['รหัสส่วนตัว','Private code'],cd_enter:['เปิดข้อมูล','Open my data'],cd_bad:['รหัสต้องมี 16 ตัวอักษร เช่น ABCD-EFGH-JKLM-NPQR','The code has 16 characters, like ABCD-EFGH-JKLM-NPQR'],
+cd_set:['รหัสส่วนตัว','Private code'],cd_set_p:['ใช้รหัสนี้เปิดข้อมูลชุดเดียวกันจากเครื่องอื่น ใครมีรหัสจะเห็นข้อมูล อย่าแชร์','Use this code to open the same data on another device. Anyone with it sees your data — keep it private.'],
+cd_set_hint:['บนมือถือ: เปิดเว็บ → “มีรหัสอยู่แล้ว” → กรอกรหัสนี้','On your phone: open the site → “I already have a code” → enter this code'],cd_showb:['แสดงรหัส','Show'],cd_hide:['ซ่อน','Hide'],
+cd_forget:['ใช้รหัสอื่น / ออกจากเครื่องนี้','Use another code / sign out here'],
+cd_empty_t:['รหัสนี้ยังไม่มีข้อมูล','No data under this code yet'],cd_empty_b:['ถ้าตั้งใจเปิดข้อมูลจากเครื่องแรก ให้ตรวจว่าพิมพ์รหัสถูก','If you meant to open your data from another device, check the code'],cd_reenter:['กรอกรหัสใหม่','Re-enter code'],
 c_blue:['ฟ้า','Blue'],c_purple:['ม่วง','Purple'],c_green:['เขียว','Green'],c_yellow:['เหลือง','Yellow'],c_orange:['ส้ม','Orange'],c_pink:['ชมพู','Pink'],c_red:['แดง','Red'],c_gray:['เทา','Gray'],
 };
 const lang=()=>ST.settings.lang==='en'?'en':'th';
@@ -163,15 +174,16 @@ function applyPending(){
 let flushT=null,flushing=false,backoff=0;
 function scheduleFlush(ms=350){clearTimeout(flushT);flushT=setTimeout(flush,ms)}
 const netErr=e=>!navigator.onLine||/fetch|network|load failed|timeout/i.test(String(e&&(e.message||e)));
+const TBL=()=>P.user&&P.user.code?'tc_items':'items',KEYC=()=>P.user&&P.user.code?'ws':'user_id';
 async function flush(){
   if(flushing||!P.user||!SB||!Q.pending.size)return;
   flushing=true;renderSync();
   const uid=P.user.id,batch=[...Q.pending.entries()].slice(0,300),sets=[],dels={};
   for(const[k,j]of batch){const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);
-    if(j.op==='set')sets.push({user_id:uid,coll:c,id,data:j.data,updated_at:new Date().toISOString()});else(dels[c]=dels[c]||[]).push(id)}
+    if(j.op==='set')sets.push({[KEYC()]:uid,coll:c,id,data:j.data,updated_at:new Date().toISOString()});else(dels[c]=dels[c]||[]).push(id)}
   try{
-    if(sets.length){const r=await SB.from('items').upsert(sets,{onConflict:'user_id,coll,id'});if(r.error)throw r.error}
-    for(const c in dels)for(let i=0;i<dels[c].length;i+=100){const r=await SB.from('items').delete().eq('user_id',uid).eq('coll',c).in('id',dels[c].slice(i,i+100));if(r.error)throw r.error}
+    if(sets.length){const r=await SB.from(TBL()).upsert(sets,{onConflict:KEYC()+',coll,id'});if(r.error)throw r.error}
+    for(const c in dels)for(let i=0;i<dels[c].length;i+=100){const r=await SB.from(TBL()).delete().eq(KEYC(),uid).eq('coll',c).in('id',dels[c].slice(i,i+100));if(r.error)throw r.error}
     for(const[k,j]of batch)if(Q.pending.get(k)===j)Q.pending.delete(k);
     savePending();P.err=false;P.offline=false;backoff=0;flushing=false;renderSync();
     if(Q.pending.size)scheduleFlush(30);
@@ -183,7 +195,7 @@ async function flush(){
 }
 async function fetchAll(uid){
   const rows=[];
-  for(let from=0;;from+=1000){const r=await SB.from('items').select('coll,id,data').eq('user_id',uid).order('id').range(from,from+999);if(r.error)throw r.error;rows.push(...(r.data||[]));if(!r.data||r.data.length<1000)break}
+  for(let from=0;;from+=1000){const r=await SB.from(TBL()).select('coll,id,data').eq(KEYC(),uid).order('id').range(from,from+999);if(r.error)throw r.error;rows.push(...(r.data||[]));if(!r.data||r.data.length<1000)break}
   const o={settings:{}};COLLS.forEach(c=>o[c]=[]);
   for(const r of rows){if(r.coll==='settings')o.settings=r.data||{};else if(o[r.coll])o[r.coll].push({...r.data,id:r.id})}
   return o;
@@ -214,7 +226,7 @@ async function loadCloud(silent){
   }
 }
 function subscribe(uid){
-  if(P.chan||!SB.channel)return;
+  if(P.chan||!SB.channel||(P.user&&P.user.code))return;
   try{
     P.chan=SB.channel('items-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'items',filter:'user_id=eq.'+uid},p=>{
       const del=p.eventType==='DELETE',r=del?p.old:p.new;
@@ -243,7 +255,7 @@ async function signOut(){
    'anonymous' (default) — no login screen; Supabase creates a private anonymous account for this browser.
    'email'               — email sign-in screen (magic link / code).
    If anonymous sign-ins are switched off in Supabase, the app falls back to this-browser storage. */
-const LOGIN_MODE=CFG.loginMode==='email'?'email':'anonymous';
+const LOGIN_MODE=CFG.loginMode==='email'?'email':CFG.loginMode==='anonymous'?'anonymous':'code';
 let anonBusy=false;
 async function startAnon(){
   if(anonBusy||P.user)return;anonBusy=true;
@@ -255,9 +267,80 @@ async function startAnon(){
   P.mode='local';P.auth='none';P.ready=true;P.anonOff=true;P.anonMsg=String(e&&(e.message||e)||'');
   loadInto(lsGet());render();extendOpenSeries();
 }
+/* Private-code mode (config.js → loginMode: 'code', the default):
+   no email, no Supabase account. A random private code (shown once, kept on each device) is hashed with SHA-256;
+   the hash goes in the x-tc-ws header and a row-level-security policy on public.tc_items only returns rows
+   whose ws column equals that header. Whoever has the code sees the data, so the code is the key. */
+const CODEK='tutorcal.code',CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fmtCode=c=>normCode(c).replace(/(.{4})(?=.)/g,'$1-');
+function newCode(){const a=new Uint8Array(16);(window.crypto||window.msCrypto).getRandomValues(a);let s='';for(let i=0;i<16;i++)s+=CODE_ABC[a[i]&31];return fmtCode(s)}
+function sha256(ascii){
+  const rr=(v,a)=>(v>>>a)|(v<<(32-a)),mx=Math.pow(2,32),K=[],Hi=[],comp={};let pc=0;
+  for(let c=2;pc<64;c++){if(!comp[c]){for(let i=0;i<313;i+=c)comp[i]=c;Hi[pc]=(Math.pow(c,.5)*mx)|0;K[pc++]=(Math.pow(c,1/3)*mx)|0}}
+  const bits=ascii.length*8,W=[];let hash=Hi.slice(0,8),out='';
+  ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';
+  for(let i=0;i<ascii.length;i++)W[i>>2]|=ascii.charCodeAt(i)<<((3-i)%4)*8;
+  W[W.length]=(bits/mx)|0;W[W.length]=bits;
+  for(let j=0;j<W.length;){const w=W.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+    for(let i=0;i<64;i++){const w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+      const t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+K[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      const t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}
+    for(let i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}
+  for(let i=0;i<8;i++)for(let j=3;j+1;j--){const b=(hash[i]>>(j*8))&255;out+=(b<16?'0':'')+b.toString(16)}
+  return out;
+}
+const codeHash=c=>sha256('tutorcal:v1:'+normCode(c));
+function useCode(code,joined){
+  const nc=normCode(code),ws=codeHash(nc);
+  try{SB=window.supabase.createClient(String(CFG.supabaseUrl).trim(),String(CFG.supabaseAnonKey).trim(),{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'tutorcal-code-client'},global:{headers:{'x-tc-ws':ws}}})}catch(e){return}
+  lsWrite(CODEK,fmtCode(nc));P.code=fmtCode(nc);P.user={id:ws,code:true};P.auth='in';P.joined=!!joined;P.errShown=false;UI.login=null;
+  routeFromHash();loadCloud();
+}
+async function forgetCode(){
+  if(Q.pending.size&&!await askConfirm(t('so_t'),t('so_pending',Q.pending.size),t('cd_forget'),true))return;
+  const id=P.user&&P.user.id;
+  if(id){lsWrite(CACHE+id,null);lsWrite(PENDK+id,null)}
+  lsWrite(CODEK,null);P.code='';P.joined=false;
+  signedOut();
+}
+function loginArtHTML(){return`<aside class="lg-art" aria-hidden="true"><div class="lg-week">${['จ','อ','พ','พฤ','ศ'].map((d,i)=>`<div class="lg-day"><span>${lang()==='en'?['Mon','Tue','Wed','Thu','Fri'][i]:d}</span>${i===0?'<i class="c-blue" style="top:52%;height:18%"><b>17:00</b>Math</i>':''}${i===1||i===3?'<i class="c-purple" style="top:62%;height:24%"><b>18:00</b>Physics</i>':''}${i===2?'<i class="c-orange" style="top:70%;height:18%"><b>19:00</b>IGCSE</i>':''}${i===4?'<i class="c-pink" style="top:45%;height:13%"><b>16:30</b>English</i>':''}</div>`).join('')}</div>
+<ul class="lg-points"><li>${ic('check',16)}${t('lg_p1')}</li><li>${ic('check',16)}${t('lg_p2')}</li><li>${ic('check',16)}${t('lg_p3')}</li></ul></aside>`}
+function codeHTML(){
+  const L2=UI.login||{step:'start'};UI.login=L2;
+  let body;
+  if(L2.step==='new'){
+    body=`<p class="lg-lead">${t('cd_new_lead')}</p>
+<div class="cd-box"><code class="cd-code" id="cd-code">${esc(L2.code)}</code><button class="btn" data-act="cd-copy">${ic('copy',16)} ${t('cd_copy')}</button></div>
+<p class="hint">${t('cd_new_hint')}</p>
+<label class="switch"><input type="checkbox" id="cd-ok" ${L2.ok?'checked':''}>${t('cd_saved')}</label>
+<button class="btn pri lg-btn" data-act="cd-start" ${L2.ok?'':'disabled'}>${t('cd_start')}</button>
+<button class="btn ghost sm" data-act="cd-back">${t('cd_back')}</button>`;
+  }else if(L2.step==='join'){
+    body=`<p class="lg-lead">${t('cd_join_lead')}</p>
+<form id="jform" class="lg-form" novalidate><div class="field"><label for="cd-in">${t('cd_label')}</label><input id="cd-in" class="inp num lg-code" style="letter-spacing:.12em;font-size:20px" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" value="${esc(L2.val||'')}" required></div>
+<button class="btn pri lg-btn" type="submit">${t('cd_enter')}</button></form>
+<button class="btn ghost sm" data-act="cd-back">${t('cd_back')}</button>`;
+  }else{
+    body=`<p class="lg-lead">${t('cd_lead')}</p>
+<div class="cd-choices"><button class="cd-choice" data-act="cd-new"><b>${t('cd_first')}</b><span>${t('cd_first_p')}</span></button>
+<button class="cd-choice" data-act="cd-join"><b>${t('cd_have')}</b><span>${t('cd_have_p')}</span></button></div>`;
+  }
+  return`<div class="login"><section class="lg-card"><div class="brand lg-brand"><span class="logo">${ic('cal',20)}</span><div><b>Tutor Calendar</b><small>${t('tagline')}</small></div></div>
+<h1>${t('cd_title')}</h1>${body}<p class="err" role="alert">${esc(L2.err||'')}</p>
+<div class="lg-lang"><button class="btn ghost sm" data-act="lang" data-v="${lang()==='th'?'en':'th'}">${lang()==='th'?'English':'ภาษาไทย'}</button></div></section>
+${loginArtHTML()}</div>`;
+}
+function joinCode(){
+  const L2=UI.login,v=($('#cd-in')?.value||'').trim();L2.val=v;
+  if(normCode(v).length!==16){L2.err=t('cd_bad');render();setTimeout(()=>$('#cd-in')?.focus(),30);return}
+  useCode(v,true);
+}
 function initAuth(){
   if(!SB){P.stash=null;loadInto(lsGet());render();extendOpenSeries();return}
   P.stash=lsGet();
+  if(LOGIN_MODE==='code'){const c=lsRead(CODEK);if(c&&normCode(c).length===16)useCode(c,false);else{P.auth='out';render()}return}
   SB.auth.onAuthStateChange((ev,session)=>{
     const u=session&&session.user||null;
     setTimeout(()=>{
@@ -286,8 +369,7 @@ function loginHTML(){
   return`<div class="login"><section class="lg-card"><div class="brand lg-brand"><span class="logo">${ic('cal',20)}</span><div><b>Tutor Calendar</b><small>${t('tagline')}</small></div></div>
 <h1>${t('lg_title')}</h1>${form}<p class="err" role="alert">${esc(L2.err||'')}</p>
 <div class="lg-lang"><button class="btn ghost sm" data-act="lang" data-v="${lang()==='th'?'en':'th'}">${lang()==='th'?'English':'ภาษาไทย'}</button></div></section>
-<aside class="lg-art" aria-hidden="true"><div class="lg-week">${['จ','อ','พ','พฤ','ศ'].map((d,i)=>`<div class="lg-day"><span>${lang()==='en'?['Mon','Tue','Wed','Thu','Fri'][i]:d}</span>${i===0?'<i class="c-blue" style="top:52%;height:18%"><b>17:00</b>Math</i>':''}${i===1||i===3?'<i class="c-purple" style="top:62%;height:24%"><b>18:00</b>Physics</i>':''}${i===2?'<i class="c-orange" style="top:70%;height:18%"><b>19:00</b>IGCSE</i>':''}${i===4?'<i class="c-pink" style="top:45%;height:13%"><b>16:30</b>English</i>':''}</div>`).join('')}</div>
-<ul class="lg-points"><li>${ic('check',16)}${t('lg_p1')}</li><li>${ic('check',16)}${t('lg_p2')}</li><li>${ic('check',16)}${t('lg_p3')}</li></ul></aside></div>`;
+${loginArtHTML()}</div>`;
 }
 async function sendLink(){
   const L2=UI.login,el=$('#lg-email'),email=(el?el.value:L2.email).trim().toLowerCase();
@@ -538,7 +620,7 @@ function render(){
   const m=$('#main');
   const gate=P.auth==='out'||P.auth==='checking';
   document.body.classList.toggle('auth',gate);
-  if(gate){m.classList.remove('cal-mode');m.innerHTML=P.auth==='out'?loginHTML():`<div class="loading"><div><div class="spin"></div>${t('loading')}</div></div>`;return}
+  if(gate){m.classList.remove('cal-mode');m.innerHTML=P.auth==='out'?(LOGIN_MODE==='code'?codeHTML():loginHTML()):`<div class="loading"><div><div class="spin"></div>${t('loading')}</div></div>`;return}
   m.classList.toggle('cal-mode',UI.view==='calendar');
   const loading=P.mode==='cloud'&&!P.ready;
   let h='';
@@ -572,7 +654,7 @@ function renderSync(){
   else if(P.err){cls='err';txt=t('sync_err')}
   else if(!P.ready){cls='busy';txt=P.slow?t('sync_slow'):t('sync_conn')}
   else if(Q.pending.size||flushing){cls='busy';txt=t('sync_saving')}
-  else{cls='ok';txt=P.user&&P.user.is_anonymous?t('sync_anon'):t('sync_db')}
+  else{cls='ok';txt=P.user&&(P.user.is_anonymous||P.user.code)?t('sync_anon'):t('sync_db')}
   el.className='sync '+cls;el.innerHTML=`<i></i><span>${esc(txt)}</span>`;
 }
 
@@ -594,7 +676,8 @@ function calendarHTML(){
   const segs=['day','week','month'].map(x=>`<button data-act="calview" data-v="${x}" aria-pressed="${v===x}">${t(x)}</button>`).join('');
   let banner='';
   const stash=P.stash&&Array.isArray(P.stash.sessions)?P.stash.sessions.length:0;
-  if(P.mode==='cloud'&&P.ready&&!ST.sessions.size&&stash&&!UI.migDismissed)banner=`<div class="banner"><p><b>${esc(t('mig_t',stash))}</b></p><button class="btn sm pri" data-act="migrate">${t('mig_b')}</button><button class="btn sm ghost" data-act="migdismiss">${t('dismiss')}</button></div>`;
+  if(P.joined&&P.ready&&!ST.sessions.size&&!ST.students.size)banner=`<div class="banner"><p><b>${t('cd_empty_t')}</b> · ${t('cd_empty_b')}</p><button class="btn sm" data-act="cd-emptyswitch">${t('cd_reenter')}</button></div>`;
+  else if(P.mode==='cloud'&&P.ready&&!ST.sessions.size&&stash&&!UI.migDismissed)banner=`<div class="banner"><p><b>${esc(t('mig_t',stash))}</b></p><button class="btn sm pri" data-act="migrate">${t('mig_b')}</button><button class="btn sm ghost" data-act="migdismiss">${t('dismiss')}</button></div>`;
   else if(!ST.sessions.size&&(P.mode==='local'||P.ready))banner=`<div class="banner"><p><b>${t('empty_t')}</b> · ${t('empty_b')}</p><button class="btn sm" data-act="sample">${t('load_sample')}</button></div>`;
   return`<div class="cal">
 <header class="cal-top">
@@ -1206,7 +1289,8 @@ function settingsHTML(){
  ${S.colorMode==='subject'&&subjects.length?`<span class="lbl">${t('set_subj')}</span>${subjects.map(sb=>`<div class="field" style="width:100%"><span>${esc(sb)}</span>${swatches(subjColor(sb),'subjcolor').replace(/data-act="subjcolor"/g,`data-act="subjcolor" data-s="${esc(sb)}"`)}</div>`).join('')}`:''}</div></div>
 <div class="set-sec"><div><h3>${t('set_income')}</h3><p>${t('set_income_p')}</p></div><div class="ctl"><label class="switch"><input type="checkbox" data-set="countNoShow" ${S.countNoShow?'checked':''}>${t('set_noshow')}</label></div></div>
 ${P.mode==='cloud'&&P.user&&!P.user.is_anonymous&&P.user.email?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('acct_p')}</p></div><div class="ctl"><div class="inline">${ic('user',16)}<b>${esc(P.user.email||'')}</b></div><button class="btn" data-act="signout">${t('signout')}</button></div></div>`:''}
-${P.mode==='cloud'&&P.user&&(P.user.is_anonymous||!P.user.email)?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('anon_p')}</p></div><div class="ctl"><div class="inline">${ic('user',16)}<b>${t('anon_t')}</b></div><p class="hint">${t('anon_warn')}</p></div></div>`:''}
+${P.mode==='cloud'&&P.user&&P.user.code?`<div class="set-sec"><div><h3>${t('cd_set')}</h3><p>${t('cd_set_p')}</p></div><div class="ctl"><div class="cd-box"><code class="cd-code">${UI.showCode?esc(P.code):'••••-••••-••••-'+esc(String(P.code).slice(-4))}</code><button class="btn sm" data-act="cd-show">${UI.showCode?t('cd_hide'):t('cd_showb')}</button><button class="btn sm" data-act="cd-copy2">${ic('copy',14)} ${t('cd_copy')}</button></div><p class="hint">${t('cd_set_hint')}</p><button class="btn" data-act="cd-forget">${t('cd_forget')}</button></div></div>`:''}
+${P.mode==='cloud'&&P.user&&!P.user.code&&(P.user.is_anonymous||!P.user.email)?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('anon_p')}</p></div><div class="ctl"><div class="inline">${ic('user',16)}<b>${t('anon_t')}</b></div><p class="hint">${t('anon_warn')}</p></div></div>`:''}
 ${P.anonOff?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('anonoff_p')}</p></div><div class="ctl"><p class="hint">${t('anonoff_how')}</p>${P.anonMsg?`<p class="hint">${esc(P.anonMsg)}</p>`:''}</div></div>`:''}
 ${P.mode==='local'&&!P.anonOff?`<div class="set-sec"><div><h3>${t('demo_t')}</h3><p>${t('demo_p')}</p></div><div class="ctl"><p class="hint">${t('demo_how')}</p></div></div>`:''}
 <div class="set-sec"><div><h3>${t('set_data')}</h3><p id="sync-p">${esc(P.mode==='cloud'?t('sync_db'):t('sync_local'))}</p></div><div class="ctl">
@@ -1278,7 +1362,16 @@ async function onClick(e){
     case'lg-resend':UI.login.step='email';sendLink();break;
     case'lg-back':UI.login={step:'email',email:UI.login.email};render();setTimeout(()=>$('#lg-email')?.focus(),30);break;
     case'signout':signOut();break;
-    case'retry':if(P.user)loadCloud();else startAnon();break;
+    case'cd-new':UI.login={step:'new',code:newCode(),ok:false};render();break;
+    case'cd-join':UI.login={step:'join'};render();setTimeout(()=>$('#cd-in')?.focus(),30);break;
+    case'cd-back':UI.login={step:'start'};render();break;
+    case'cd-copy':copyText(UI.login.code);break;
+    case'cd-copy2':copyText(P.code);break;
+    case'cd-show':UI.showCode=!UI.showCode;render();break;
+    case'cd-start':if(UI.login&&UI.login.ok)useCode(UI.login.code,false);break;
+    case'cd-forget':forgetCode();break;
+    case'cd-emptyswitch':forgetCode().then(()=>{UI.login={step:'join'};render()});break;
+    case'retry':if(P.user)loadCloud();else if(LOGIN_MODE==='anonymous')startAnon();break;
     case'migrate':{const o=P.stash||{};begin();COLLS.forEach(c=>(o[c]||[]).forEach(x=>x&&x.id&&put(c,x)));commit(t('imported'));lsSet(null);P.stash=null;break}
     case'migdismiss':UI.migDismissed=true;render();break;
     case'pclose':closePop();break;
@@ -1339,6 +1432,7 @@ function onInput(e){
     clearTimeout(onInput.tm);onInput.tm=setTimeout(()=>{const pos=el.selectionStart;render();const n=$(`[data-q="${q}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch{}}},180);
     return;
   }
+  if(el.id==='cd-ok'&&UI.login){UI.login.ok=el.checked;const b=$('[data-act="cd-start"]');if(b)b.disabled=!el.checked;return}
   const s=el.dataset.set;
   if(s&&e.type==='change'){
     let v=el.type==='checkbox'?el.checked:el.value;
@@ -1384,7 +1478,7 @@ function boot(){
   const root=document.body;
   root.addEventListener('click',onClick);
   root.addEventListener('input',onInput);root.addEventListener('change',onInput);
-  root.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='lform')sendLink();else if(e.target.id==='cform')verifyCode();else if(e.target.id==='sform')saveSession();else if(e.target.id==='stuform')saveStudent();else if(e.target.id==='clsform')saveClass()});
+  root.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='jform')joinCode();else if(e.target.id==='lform')sendLink();else if(e.target.id==='cform')verifyCode();else if(e.target.id==='sform')saveSession();else if(e.target.id==='stuform')saveStudent();else if(e.target.id==='clsform')saveClass()});
   root.addEventListener('focusin',onFocusIn);root.addEventListener('focusout',onFocusOut);
   $('#main').addEventListener('pointerdown',onPointerDown);
   document.addEventListener('pointerdown',e=>{if(UI.pop&&!e.target.closest('#pop,.ev,.mev,#modal'))closePop()},true);
@@ -1395,6 +1489,7 @@ function boot(){
   addEventListener('hashchange',()=>{if(/access_token|error_description/.test(location.hash))return;routeFromHash();UI.sq='';render();$('#main').scrollTop=0});
   let rw=innerWidth;addEventListener('resize',()=>{if((rw<600)!==(innerWidth<600)){UI.hh=innerWidth<600?48:52;rw=innerWidth;render()}});
   setInterval(()=>{if(UI.view==='calendar'&&!DRAG&&!UI.drawer&&!UI.pop&&!MRES)render()},60000);
+  setInterval(()=>{if(P.user&&P.user.code&&P.ready&&document.visibilityState==='visible'&&!Q.pending.size&&!DRAG&&!UI.drawer&&Date.now()-P.lastFetch>55000)loadCloud(true)},60000);
   addEventListener('online',()=>{P.offline=false;if(P.user){if(!P.ready)loadCloud(true);scheduleFlush(0)}renderSync()});
   addEventListener('offline',()=>{if(P.user){P.offline=true;renderSync()}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&P.user&&P.ready&&Date.now()-P.lastFetch>60000)loadCloud(true)});

@@ -5,5 +5,5 @@
 window.TUTOR_CONFIG = {
   supabaseUrl: 'https://qbuazhslhcywuzwpnyic.supabase.co',      // เช่น 'https://abcdefghijkl.supabase.co'
   supabaseAnonKey: 'sb_publishable_HIq0mvXJXg2YWE2DawMkdQ_7V4zCJFT',  // เช่น 'eyJhbGciOi...'
-  loginMode: 'anonymous'  // 'anonymous' = เข้าใช้ได้เลยไม่ต้องล็อกอิน · 'email' = ต้องล็อกอินด้วยอีเมล
+  loginMode: 'code'  // 'code' = ใช้รหัสส่วนตัว ไม่ต้องใช้อีเมล · 'anonymous' = ผูกกับเบราว์เซอร์ · 'email' = ล็อกอินด้วยอีเมล
 };
