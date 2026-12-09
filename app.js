@@ -14,7 +14,20 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const norm=s=>String(s||'').toLowerCase().trim();
 const pad=n=>String(n).padStart(2,'0');
 const TZ='Asia/Bangkok', HORIZON=182;
-const COLORS=['blue','purple','green','yellow','orange','pink','red','gray'];
+/* 24 dark colours: solid calendar blocks with white text. Old keys (blue, red, …) are part of the set. */
+const PALETTE=[['wine','#8E1F4F'],['pink','#C2185B'],['coral','#C4553F'],['red','#C62828'],['tomato','#DD4B1A'],['orange','#D45F00'],['amber','#B86E00'],['yellow','#A67C00'],['olive','#7D8A12'],['lime','#5E8C1F'],['green','#2E7D32'],['forest','#1B5E3B'],['teal','#00796B'],['cyan','#00838F'],['sky','#1976D2'],['blue','#2F55D4'],['navy','#283593'],['indigo','#4C3FB5'],['purple','#6A3FB5'],['grape','#8E24AA'],['plum','#7B2D6B'],['brown','#6D4C41'],['slate','#455A64'],['gray','#5F5F66']];
+const COLORS=PALETTE.map(p=>p[0]);
+const CALIAS={};
+const ckey=c=>CALIAS[c]||c;
+const STUDENT_ORDER=['blue','red','green','purple','orange','teal','pink','navy','amber','grape','lime','tomato','sky','wine','olive','indigo','coral','forest','cyan','plum','yellow','brown','slate','gray'];
+(function(){
+  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const dark=h=>'#'+rgb(h).map(v=>Math.round(v*.72).toString(16).padStart(2,'0')).join('');
+  const rule=(k,h)=>`.c-${k}{--ebg:${h};--ebd:${dark(h)};--eink:#ffffff;--ehex:${h}}`;
+  let css=PALETTE.map(([k,h])=>rule(k,h)).join('');
+  for(const a in CALIAS)css+=rule(a,PALETTE.find(p=>p[0]===CALIAS[a])[1]);
+  const st=document.createElement('style');st.id='palette';st.textContent=css;document.head.appendChild(st);
+})();
 const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
 const iso=dt=>dt.toISOString().slice(0,10);
 const addDays=(s,n)=>iso(new Date(D(s).getTime()+n*864e5));
@@ -125,7 +138,7 @@ cd_set_hint:['บนมือถือ: เปิดเว็บ → “มี�
 cd_forget:['ใช้รหัสอื่น / ออกจากเครื่องนี้','Use another code / sign out here'],
 cd_empty_t:['รหัสนี้ยังไม่มีข้อมูล','No data under this code yet'],cd_empty_b:['ถ้าตั้งใจเปิดข้อมูลจากเครื่องแรก ให้ตรวจว่าพิมพ์รหัสถูก','If you meant to open your data from another device, check the code'],cd_reenter:['กรอกรหัสใหม่','Re-enter code'],
 f_rate:['ค่าสอนต่อชั่วโมง','Hourly rate'],f_rate_h:['จำไว้ใช้กับคาบอื่นของนักเรียนคนนี้','Remembered for this student’s other sessions'],f_rate_h0:['เลือกนักเรียนแล้วจะใช้ค่าสอนที่เคยตั้งไว้ให้เอง','Pick a student to use their saved rate'],f_calc:['คิดจาก','Calculated'],per_h:['/ชม.','/hr'],th_rate:['ค่าสอน/ชม.','Rate/hr'],set_defrate:['ค่าสอนต่อชั่วโมง (บาท)','Hourly rate (THB)'],
-c_blue:['ฟ้า','Blue'],c_purple:['ม่วง','Purple'],c_green:['เขียว','Green'],c_yellow:['เหลือง','Yellow'],c_orange:['ส้ม','Orange'],c_pink:['ชมพู','Pink'],c_red:['แดง','Red'],c_gray:['เทา','Gray'],
+c_wine:['ไวน์','Wine'],c_pink:['ชมพูเข้ม','Rose'],c_coral:['ส้มอิฐ','Coral'],c_red:['แดง','Red'],c_tomato:['แดงส้ม','Tomato'],c_orange:['ส้ม','Orange'],c_amber:['ส้มทอง','Amber'],c_yellow:['เหลืองทอง','Gold'],c_olive:['มะกอก','Olive'],c_lime:['เขียวตอง','Leaf'],c_green:['เขียว','Green'],c_forest:['เขียวเข้ม','Forest'],c_teal:['เขียวหัวเป็ด','Teal'],c_cyan:['ฟ้าอมเขียว','Cyan'],c_sky:['ฟ้า','Sky'],c_blue:['น้ำเงิน','Blue'],c_navy:['กรมท่า','Navy'],c_indigo:['คราม','Indigo'],c_purple:['ม่วง','Purple'],c_grape:['ม่วงองุ่น','Grape'],c_plum:['ม่วงพลัม','Plum'],c_brown:['น้ำตาล','Brown'],c_slate:['เทาฟ้า','Slate'],c_gray:['เทา','Gray'],
 };
 const lang=()=>ST.settings.lang==='en'?'en':'th';
 const t=(k,...a)=>{const v=L[k];let s=v?(lang()==='en'?v[1]:v[0]):k;a.forEach((x,i)=>{s=s.split('{'+i+'}').join(x)});return s};
@@ -417,12 +430,12 @@ const payState=s=>{const f=+s.fee||0,p=+s.paid||0;if(f<=0)return'none';return p<
 const isEarned=s=>s.status==='completed'||(s.status==='noshow'&&!!ST.settings.countNoShow);
 const payShown=s=>s.status!=='cancelled'&&payState(s)!=='none'&&(isEarned(s)||+s.paid>0);
 const hashStr=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
-const subjColor=sb=>ST.settings.subjectColors?.[sb]||COLORS[hashStr(sb)%7];
+const subjColor=sb=>ST.settings.subjectColors?.[sb]||COLORS[hashStr(sb)%COLORS.length];
 function colorOf(s){
   if(s.colorSet&&s.color)return s.color;
   const m=ST.settings.colorMode;
   if(m!=='session')return stu(s.studentId)?.color||s.color||'gray';
-  return s.color||'blue';
+  return ckey(s.color||'blue');
 }
 const allSessions=()=>[...ST.sessions.values()];
 function agg(list){
@@ -922,7 +935,7 @@ function recentStudents(){
   return[...ST.students.values()].filter(x=>!x.archived).sort((a,b)=>(last.get(b.id)||0)-(last.get(a.id)||0)).slice(0,6);
 }
 function swatches(cur,act,auto){
-  return`<div class="sw-row">${auto!==undefined?`<button type="button" class="swb auto" data-act="${act}" data-c="auto" aria-pressed="${auto}">${t('f_auto')}</button>`:''}${COLORS.map(c=>`<button type="button" class="swb c-${c}" data-act="${act}" data-c="${c}" aria-pressed="${auto!==true&&cur===c}" title="${t('c_'+c)}" aria-label="${t('c_'+c)}">${auto!==true&&cur===c?ic('check',14):''}</button>`).join('')}</div>`;
+  return`<div class="sw-row">${auto!==undefined?`<button type="button" class="swb auto" data-act="${act}" data-c="auto" aria-pressed="${auto}">${t('f_auto')}</button>`:''}${COLORS.map(c=>`<button type="button" class="swb c-${c}" data-act="${act}" data-c="${c}" aria-pressed="${auto!==true&&ckey(cur)===c}" title="${t('c_'+c)}" aria-label="${t('c_'+c)}">${auto!==true&&ckey(cur)===c?ic('check',14):''}</button>`).join('')}</div>`;
 }
 function comboHTML(name,label,color,ph){return`<div class="combo" data-combo="${name}">${color?`<span class="dot c-${color}"></span>`:''}<input class="inp" autocomplete="off" role="combobox" aria-expanded="false" data-combo-input="${name}" value="${esc(label)}" placeholder="${esc(ph)}"><div class="combo-list" role="listbox" hidden></div></div>`}
 function renderSessionForm(){
@@ -1046,7 +1059,7 @@ async function saveSession(){
   const sc=await askScope('edit',!ruleCh);if(!sc)return;
   closeDrawer();applyEdit(orig,{...s},ruleCh?rule:null,sc,t('saved'));
 }
-const nextColor=()=>{const used=[...ST.students.values()].map(x=>x.color);return COLORS.slice(0,7).find(c=>!used.includes(c))||COLORS[ST.students.size%7]};
+const nextColor=()=>{const used=new Set([...ST.students.values()].map(x=>ckey(x.color)));return STUDENT_ORDER.find(c=>!used.has(c))||STUDENT_ORDER[ST.students.size%STUDENT_ORDER.length]};
 
 /* combobox behaviour */
 function comboOpen(name,q){
