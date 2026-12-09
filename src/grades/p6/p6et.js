@@ -302,7 +302,7 @@ Object.assign(AD1_GAMES, {
           if (lv === 1) s += k6tTk(A, B, ty === 'scal' ? 0 : S.filter(v => v === S[k]).length > 1 ? 1 : 0, '#E5487A');
           s += k6tSL(P, k, shown[k] || w || st.ready ? `${k6tN(S[k])} ม.` : '', { G, c: shown[k] ? '#245A9C' : '#1E9C70', th: 1 }); if (!st.ready) s += k6tHit('s' + k, A, B); });
         s += `<circle cx="${k6tF(P[0][0])}" cy="${k6tF(P[0][1])}" r="7" fill="#E5487A"/>` + k6tTx(P[0][0] + 22, P[0][1] + 4, 'เริ่ม', { s: 12, c: '#E5487A', th: 1, a: 'start' });
-        const Y = P[st.pos]; s += k6Yeti(k6tF(Y[0]), k6tF(Y[1] - 26), .55, '#FFFFFF', J && st.w.length ? ' class="k5-in"' : ' class="p1-bob"');
+        const Y = P[st.pos]; s += k6Yeti(k6tF(Y[0]), k6tF(Y[1] - 26), .55, '#FFFFFF', (J && st.w.length ? ' class="k5-in"' : ' class="p1-bob"') + ' pointer-events="none"');
         s += k6Panel(['เดินแล้ว', `${st.w.length} จาก 3 ด้าน`, st.ready ? 'ครบรอบแล้ว!' : '', st.ready && (st.step > 0 || st.done) ? `รวม ${k6tN(tot)} ม.` : ''], { c: ['', '', '#1E9C70', '#1E9C70'], gap: 36 });
         return s; },
       tap(id, st) { if (st.ready) return; const k = +id.slice(1); if (st.w.includes(k)) return; const e = [k, (k + 1) % 3]; st.t = k;
@@ -315,7 +315,7 @@ Object.assign(AD1_GAMES, {
   c6tRect: (_i, _b, _m, r) => { const lv = r.lv || 0, u = 28; let b = rnd(4, 10), h = rnd(3, 7); if ((b * h) % 2 && lv < 2) b = b === 10 ? 9 : b + 1; if ((b * h) % 2 && lv < 2) h = h === 7 ? 6 : h + 1;
     const p = lv === 0 ? pick([0, b]) : rnd(1, b - 1), s0 = Math.floor((12 - b) / 2), X = i => 44 + (s0 + i) * u, Y = j => 272 - j * u, cm = lv === 2 ? 2 : 1;
     const need = [[0, h], [b, h]].filter(([i]) => i !== p), cand = [[0, h - 1], [b, h - 1], [-1, h], [b + 1, h], [p, h + 1], [b, h + 1], [0, h + 1]].filter(([i, j]) => j >= 0 && j <= 7 && s0 + i >= 0 && s0 + i <= 12 && !(i === p && j === h));
-    const DOT = shuffle([...need, ...shuffle(cand).slice(0, 4)]), RA = b * h * cm * cm, TA = RA / 2;
+    const DOT = shuffle([...need, ...shuffle(cand.filter((c, i, A) => A.findIndex(d => d[0] === c[0] && d[1] === c[1]) === i)).slice(0, 4)]), RA = b * h * cm * cm, TA = RA / 2;
     const S = [k6tOI(RA, [b + h, 2 * (b + h) * cm, RA / 2, b * h * cm]), k6tOI(TA, [RA, TA + h * cm, b * h * cm * 2])];
     return { ready: false, init(st) { st.on = []; st.t = -1; },
       ask: st => st.done ? `พื้นที่รูปสามเหลี่ยม = ½ × ${b * cm} × ${h * cm} = ${TA} ตร.ซม.` : !st.ready ? `สร้างสี่เหลี่ยมผืนผ้าครอบรูปสามเหลี่ยม — แตะจุดมุมที่ยังขาด ${need.length} จุด` : st.step === 0 ? 'สี่เหลี่ยมผืนผ้ามีพื้นที่กี่ตารางเซนติเมตร' : 'รูปสามเหลี่ยมมีพื้นที่กี่ตารางเซนติเมตร',

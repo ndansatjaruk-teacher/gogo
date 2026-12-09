@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""ตรวจเกมภาพในแบบฝึกหัดเสริม ป.6 ทุกด่าน (701–876) แบบสุ่มเล่นจำนวนมาก — v433
+  python3 tests/extras_audit_p6.py [--n 12] [--only c6t]
+  ทุกชนิดเกม × 3 ระดับ × n ครั้ง (วาดลง SVG ขนาดจริง 600 × 340):
+    · จุดกลางของเป้าแตะ (ชิ้นแรกของ data-t นั้น) ต้องแตะโดนเป้าเดียวกัน — ไม่ถูกป้าย/รูปอื่นบัง
+    · ข้อความทุกบรรทัดอยู่ในกรอบภาพ · ไม่มี NaN / undefined / Infinity ในภาพ คำถาม ตัวช่วย ตัวเลือก
+    · แตะเป้าที่ไม่ใช่คีย์ทุกเป้า (ทีละเป้า บนสถานะใหม่) ไม่ error · คีย์พาไปจนพร้อมตอบ · ตัวเลือกมีคำตอบและไม่ซ้ำ
+    · ตอบครบทุกขั้นแล้ววาด/ข้อความจบได้
+"""
+import argparse, json, pathlib, sys
+from playwright.sync_api import sync_playwright
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+ap = argparse.ArgumentParser(); ap.add_argument('--n', type=int, default=12); ap.add_argument('--only', default=''); a = ap.parse_args()
+JS = r"""([N, ONLY]) => { const out = [], kinds = new Set();
+  LESSONS.filter(L => L.id >= 701 && L.id <= 899 && L.extra).forEach(L => L.extra()[0].__ad.forEach(r => kinds.add(r.kind)));
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 600 340'); svg.setAttribute('width', '600'); svg.setAttribute('height', '340');
+  svg.style.cssText = 'position:fixed;left:0;top:0;z-index:999999;background:#fff'; document.body.append(svg); const R = svg.getBoundingClientRect(); const css = document.createElement('style'); css.textContent = '*{animation:none!important;transition:none!important}'; document.head.append(css);
+  const BAD = /NaN|undefined|Infinity|\[object/;
+  const mk = (k, lv, t) => { const g = AD1_GAMES[k](t, 0, undefined, { kind: k, a: t, b: 0, lv }), st = { step: 0, ready: g.ready, done: false, help: false, wrong: 0, pc: 0 }; g.init && g.init(st); return [g, st]; };
+  const clone = st => JSON.parse(JSON.stringify(st));
+  const check = (k, lv, g, st, tag) => { const s = g.draw(st); if (BAD.test(s)) out.push(`${k}${lv} ${tag}: NaN/undefined in picture`); svg.innerHTML = s; const msg = [];
+    [...svg.querySelectorAll('text')].forEach(t => { if (!t.textContent.trim()) return; const b = t.getBoundingClientRect(); if (b.width && (b.left < R.left - 3 || b.right > R.right + 3 || b.top < R.top - 3 || b.bottom > R.bottom + 3)) msg.push(`text out of frame "${t.textContent.slice(0, 20)}"`); });
+    const TB = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim() && getComputedStyle(t).opacity !== '0' && !t.closest('[opacity="0"]')).map(t => [t, t.getBoundingClientRect()]);
+    for (let i = 0; i < TB.length; i++) for (let j = i + 1; j < TB.length; j++) { const [ta, a] = TB[i], [tb, b] = TB[j], w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (w > 4 && h > 4 && w * h > .35 * Math.min(a.width * a.height, b.width * b.height)) msg.push(`text overlaps "${ta.textContent.slice(0, 14)}" / "${tb.textContent.slice(0, 14)}"`); }
+    const seen = new Set(); [...svg.querySelectorAll('[data-t]')].forEach(el => { const id = el.dataset.t; if (seen.has(id)) return; seen.add(id); const b = el.getBoundingClientRect(); if (!b.width && !b.height) return;
+      const x = b.left + b.width / 2, y = b.top + b.height / 2, hit = document.elementFromPoint(x, y), h = hit && hit.closest && hit.closest('[data-t]'); if (!h || h.dataset.t !== id) msg.push(`tap centre of ${id} hits ${h ? h.dataset.t : (hit ? hit.tagName : 'nothing')}`); });
+    msg.forEach(m => out.push(`${k}${lv} ${tag}: ${m}`)); return [...seen]; };
+  [...kinds].filter(k => !ONLY || k.startsWith(ONLY)).forEach(k => { for (let lv = 0; lv < 3; lv++) for (let t = 0; t < N; t++) { try {
+    let [g, st] = mk(k, lv, t); const txt = () => [g.ask(st), typeof g.hint === 'function' ? g.hint(st) : g.hint].join(' '); if (BAD.test(txt())) out.push(`${k}${lv}: NaN/undefined in ask/hint "${txt().slice(0, 60)}"`);
+    g.steps.forEach((sp, i) => { const o = (sp.opts || ad1Opts(sp.ans)).map(String); if (!o.includes(String(sp.ans))) out.push(`${k}${lv} step${i}: answer ${sp.ans} not in ${o}`); if (new Set(o).size !== o.length) out.push(`${k}${lv} step${i}: duplicate choices ${o}`); if (o.length < 2) out.push(`${k}${lv} step${i}: only ${o.length} choice`); if (o.some(x => BAD.test(x))) out.push(`${k}${lv} step${i}: bad choice ${o}`); });
+    let guard = 0;
+    while (!st.ready && g.key && guard++ < 80) { const ids = check(k, lv, g, st, `tap${guard}`), key = g.key(st);
+      if (key == null || !ids.includes(key)) { out.push(`${k}${lv}: key ${key} is not a tap target (${ids.slice(0, 6)})`); break; }
+      if (guard < 4) ids.filter(id => id !== key).forEach(id => { const s2 = clone(st); try { g.tap(id, s2); g.draw(s2); txt(); } catch (e) { out.push(`${k}${lv}: wrong tap ${id} throws ${e.message}`); } });
+      const before = JSON.stringify(st), w = g.tap(key, st); if (w && typeof w === 'object' && w.bad) { out.push(`${k}${lv}: key tap ${key} says wrong: ${w.bad}`); break; } if (JSON.stringify(st) === before && !st.ready) { out.push(`${k}${lv}: key tap ${key} changes nothing`); break; } }
+    if (!st.ready && g.key) out.push(`${k}${lv}: never ready`);
+    st.ready = true; check(k, lv, g, st, 'ready'); g.steps.forEach((_, i) => { st.step = i; g.onStep && g.onStep(st); check(k, lv, g, st, `step${i}`); if (BAD.test(txt())) out.push(`${k}${lv} step${i}: NaN/undefined in ask/hint`); });
+    st.done = true; st.step = g.steps.length; check(k, lv, g, st, 'done'); const dm = (g.doneMsg ? g.doneMsg(st) : '') + g.ask(st); if (BAD.test(dm)) out.push(`${k}${lv}: NaN/undefined in done text`);
+  } catch (e) { out.push(`${k}${lv}: throws ${e.message}`); } } });
+  svg.remove(); const cnt = {}; out.forEach(m => { const key = m.replace(/\d+(\.\d+)?/g, '#').replace(/"[^"]*"/g, '""'); cnt[key] = (cnt[key] || 0) + 1; });
+  return { kinds: kinds.size, problems: Object.entries(cnt).sort((x, y) => y[1] - x[1]).map(([m, c]) => `×${c} ${out.find(o => o.replace(/\d+(\.\d+)?/g, '#').replace(/"[^"]*"/g, '""') === m)}`) }; }"""
+with sync_playwright() as p:
+    br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1180, 'height': 820})
+    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto((ROOT / 'dist' / 'index.html').as_uri()); pg.wait_for_timeout(1200)
+    r = pg.evaluate(JS, [a.n, a.only])
+    print(f"{r['kinds']} kinds × 3 levels × {a.n}")
+    for m in r['problems'][:80]: print('  ✗', m)
+    if errs: print('  ✗ page error:', errs[0])
+    br.close()
+print('\n' + ('all good ✓' if not r['problems'] and not errs else f"{len(r['problems'])} problem kind(s)")); sys.exit(1 if r['problems'] or errs else 0)

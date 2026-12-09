@@ -135,7 +135,7 @@ Object.assign(AD1_GAMES, {
       ask: st => st.done ? `พื้นที่ = ½ × (${a} + ${b}) × ${h} = ${A} ตร.ซม.` : !st.ready ? 'แตะด้านคู่ขนานทั้งสอง และแตะความสูงของรูปสี่เหลี่ยมคางหมู' : st.step === 0 ? 'ด้านคู่ขนานยาวรวมกันกี่เซนติเมตร' : lv < 2 ? 'รูปสี่เหลี่ยมคางหมูมีพื้นที่กี่ตารางเซนติเมตร' : `คางหมูมีพื้นที่ ${A} ตร.ซม. สูงกี่เซนติเมตร`,
       hint: st => !st.ready ? 'ด้านคู่ขนาน = ด้านบนกับด้านล่าง · ความสูง = ระยะตั้งฉากระหว่างด้านคู่ขนาน (เส้นประ)' : st.step === 0 ? `${a} + ${b}` : lv < 2 ? `½ × ${a + b} × ${h}` : `½ × ${a + b} × สูง = ${A} → สูง = ${A} × 2 ÷ ${a + b}`,
       draw(st) { let s = k6Bg(false) + k6Left(); const J = k5J(st), has = id => st.on.includes(id) || st.ready;
-        if (st.ready) s += `<g class="${J && st.step === 0 && !st.done ? 'k5-in' : ''}">${k6tPoly(Q2, '#FFF1DC', '#F08A24', 2, ' stroke-dasharray="6 4"')}</g>` + (st.step > 0 || st.done ? k6tTx((Q[3][0] + Q2[2][0]) / 2, Q[3][1] - 8, `${a} + ${b} = ${a + b}`, { s: 13, c: '#C2410C' }) : '');
+        if (st.ready) s += `<g class="${J && st.step === 0 && !st.done ? 'k5-in' : ''}">${k6tPoly(Q2, '#FFF1DC', '#F08A24', 2, ' stroke-dasharray="6 4"')}</g>`;
         s += k6tPoly(Q, '#E3F0FB', '#245A9C', 2.6);
         [0, 1, 2, 3].forEach(k => { if (has('s' + k) && (k === 0 || k === 2)) s += k6tSeg(Q[k], Q[(k + 1) % 4], '#3D7CC9', 6, J && st.on.slice(-1)[0] === 's' + k ? ' class="k5-in"' : ''); else if (st.t === 's' + k) s += k6tSeg(Q[k], Q[(k + 1) % 4], '#E5487A', 5); s += k6kSL(Q, k, `${LEN[k]} ซม.`, { G, th: 1, s: 13 }); });
         s += k6tSeg(Q[3], F, has('h') ? '#1E9C70' : st.t === 'h' ? '#E5487A' : '#7B61C9', has('h') ? 4 : 2.6, ' stroke-dasharray="7 5"') + k6kSq(F, Q[3], Q[1]) + k6tTx(F[0] + 8, (Q[3][1] + F[1]) / 2 + 5, lv === 2 && !st.done ? 'สูง ?' : `สูง ${h}`, { s: 13, c: has('h') ? '#1E9C70' : '#7B61C9', th: 1, a: 'start' });
@@ -197,7 +197,7 @@ Object.assign(AD1_GAMES, {
       steps: [k6tOI(A, [tg.d1 * tg.d2, tg.d1 + tg.d2, A + tg.d1])], dots: () => [], doneMsg: () => `ถูกต้อง! ½ × ${tg.d1} × ${tg.d2} = ${A} ตร.ซม.` }; },
 
   /* 828 สี่เหลี่ยม = สามเหลี่ยม 2 รูปบนเส้นทแยงมุม */
-  c6kSplit: (_i, _b, _m, r) => { const lv = r.lv || 0, d = pick([8, 10, 12, 14, 16, 18, 20]), h1 = rnd(3, 9), h2 = rnd(3, 9), x1 = rnd(2, d - 3), x2 = rnd(2, d - 3), T1 = d * h1 / 2, T2 = d * h2 / 2, A = T1 + T2;
+  c6kSplit: (_i, _b, _m, r) => { const lv = r.lv || 0, d = pick([8, 10, 12, 14, 16, 18, 20]), h1 = rnd(3, 9), h2 = rnd(3, 9), x1 = rnd(2, Math.floor(d / 2) - 1), x2 = rnd(Math.ceil(d / 2) + 2, d - 2), T1 = d * h1 / 2, T2 = d * h2 / 2, A = T1 + T2;
     const all = k6tFit([[0, 0], [x1, -h1], [d, 0], [x2, h2], [x1, 0], [x2, 0]], 54, 88, 320, 206), Q = all.slice(0, 4), F1 = all[4], F2 = all[5], G = k6kG(Q);
     const S = lv === 0 ? [k6tOI(T1, [d * h1, T2, T1 + h1]), k6tOI(A, [d * (h1 + h2), T1, A + d])] : lv === 1 ? [k6tOI(h1 + h2, [h1 * h2, d + h1, h1 + h2 + 2]), k6tOI(A, [d * (h1 + h2), A + d, (d + h1 + h2) * 2])] : [k6tOI(T2, [A - h1, T1, A + T1]), k6tOI(h2, [T2 / d === Math.round(T2 / d) ? T2 / d : h2 + 2, h1, h2 + 1])];
     return { ready: false, init(st) { st.on = []; st.t = ''; },
@@ -210,7 +210,7 @@ Object.assign(AD1_GAMES, {
         [['h1', Q[1], F1, h1], ['h2', Q[3], F2, lv === 2 && !st.done ? '?' : h2]].forEach(([id, V, F, v]) => { s += k6tSeg(V, F, has(id) ? '#1E9C70' : st.t === id ? '#E5487A' : '#7B61C9', has(id) ? 4 : 2.4, ' stroke-dasharray="6 4"') + k6kSq(F, V, Q[2]) + k6tTx(F[0] + 6, (V[1] + F[1]) / 2 + 5, v, { s: 13, c: has(id) ? '#1E9C70' : '#7B61C9', a: 'start' }); });
         ['A', 'B', 'C', 'D'].forEach((t, i) => { const u = k6tU(G, Q[i]); s += k6tTx(Q[i][0] + u[0] * 16, Q[i][1] + u[1] * 16 + 5, t, { s: 14, c: '#5B3FB8' }); });
         s += k6tTx((Q[0][0] + Q[2][0]) / 2 - 30, Q[0][1] + 18, `AC = ${d} ซม.`, { s: 12, c: '#3D7CC9', th: 1 });
-        if (!st.ready) { [0, 1, 2, 3].forEach(k => { s += k6tHit('s' + k, Q[k], Q[(k + 1) % 4], 22, 16); }); s += k6tHit('bd', Q[1], Q[3], 34, 12) + k6tHit('ac', Q[0], Q[2], 24, 14) + k6tHit('h1', Q[1], F1, 10, 14) + k6tHit('h2', Q[3], F2, 10, 14); }
+        if (!st.ready) { [0, 1, 2, 3].forEach(k => { s += k6tHit('s' + k, Q[k], Q[(k + 1) % 4], 22, 16); }); { const t0 = h1 / (h1 + h2), tb = t0 < .5 ? (t0 + 1) / 2 : t0 / 2; s += k6tDot('bd', [Q[1][0] + (Q[3][0] - Q[1][0]) * tb, Q[1][1] + (Q[3][1] - Q[1][1]) * tb], 10); } s += k6tHit('bd', Q[1], Q[3], 34, 12) + k6tHit('ac', Q[0], Q[2], 24, 14) + k6tHit('h1', Q[1], F1, 10, 14) + k6tHit('h2', Q[3], F2, 10, 14); }
         s += k6Panel(['△ABC + △ACD', 'ฐานร่วม AC', has('ac') ? `AC = ${d} ซม.` : '', st.done || (lv === 0 && st.step > 0) ? `△ABC = ${T1}` : '', st.done ? `รวม ${A} ตร.ซม.` : lv === 2 ? `รวม ${A} ตร.ซม.` : ''], { c: ['', '#5B3FB8', '#3D7CC9', '#245A9C', '#1E9C70'], gap: 34 });
         return s; },
       tap(id, st) { if (st.ready || st.on.includes(id)) return; st.t = id; if (id === 'bd') return { bad: 'BD เป็นเส้นทแยงมุมอีกเส้น ไม่ได้ตั้งฉากกับ AC — ส่วนสูงต้องตั้งฉากกับฐาน AC' }; if (id[0] === 's') return { bad: 'ด้านของรูปไม่ใช่ฐานร่วมและไม่ใช่ส่วนสูง — ฐานร่วมคือเส้นทแยงมุม AC' };
@@ -224,7 +224,7 @@ Object.assign(AD1_GAMES, {
       CUT = [{ a: [0, -H], b: [W, -H], ok: [W * R / 2, W * H], why: '' }, { a: [0, 0], b: [W, -H], why: 'แบ่งแล้วได้รูปที่หาพื้นที่ยาก — แบ่งให้ได้สี่เหลี่ยมผืนผ้ากับสามเหลี่ยม' }, { a: [W / 2, -H - R], b: [0, 0], why: 'เส้นนี้ตัดผ่านผนังเฉียง ๆ ได้รูปที่หาพื้นที่ยาก' }];
       LBL = [[0, `${W}`], [1, `${H}`], [4, `${H}`]]; PART = ['หลังคา (สามเหลี่ยม)', 'ผนัง (สี่เหลี่ยมผืนผ้า)']; P.R = R; P.H = H; P.W = W; }
     else { const W = rnd(9, 16), H = rnd(7, 12), w = rnd(3, W - 4), h = rnd(2, H - 3); nm = 'ลาน'; P = [[0, 0], [W, 0], [W, -(H - h)], [W - w, -(H - h)], [W - w, -H], [0, -H]]; tot = W * H - w * h;
-      CUT = [{ a: [W - w, -(H - h)], b: [W - w, 0], ok: [(W - w) * H, w * (H - h)] }, { a: [0, -(H - h)], b: [W - w, -(H - h)], ok: [(W - w) * h, W * (H - h)] }, { a: [0, -H], b: [W, 0], why: 'แบ่งแนวเฉียงได้รูปที่หาพื้นที่ยาก — แบ่งให้ได้สี่เหลี่ยมผืนผ้า 2 รูป' }];
+      CUT = [{ a: [W - w, -(H - h)], b: [W - w, 0], ok: [(W - w) * H, w * (H - h)] }, { a: [0, -(H - h)], b: [W - w, -(H - h)], ok: [(W - w) * h, W * (H - h)] }, { a: [W - w, 0], b: [W, -(H - h)], why: 'แบ่งแนวเฉียงได้รูปที่หาพื้นที่ยาก — แบ่งให้ได้สี่เหลี่ยมผืนผ้า 2 รูป' }];
       LBL = [[0, `${W}`], [1, `${H - h}`], [2, `${w}`], [3, `${h}`], [4, `${W - w}`], [5, `${H}`]]; PART = ['ส่วนสีฟ้า', 'ส่วนสีส้ม']; }
     const STP = [k6kCs(CUT.find(ct => ct.ok)), k6tOI(tot, [tot + 10, tot + 4, house ? P.W * (P.H + P.R) : tot + 6])]; if (lv === 2) STP.push(k6tOI(tot * q, [tot + q, tot * q + q, (tot + 1) * q * 2]));
     const all = k6tFit([...P, ...CUT.flatMap(c => [c.a, c.b]), ...(house ? [[P.W / 2, -P.H]] : [])], 70, 92, 280, 200), Q = all.slice(0, P.length), CC = CUT.map((c, i) => [all[P.length + 2 * i], all[P.length + 2 * i + 1]]), G = k6kG(Q), RF = house ? all[all.length - 1] : null;
@@ -305,7 +305,7 @@ Object.assign(AD1_GAMES, {
       ask: st => st.done ? `ปูหญ้า ${GR} ตร.ม.` : !st.ready ? `${gnm} — แตะทุกส่วนที่ไม่ต้องปูหญ้า` : lv < 2 ? (st.step === 0 ? 'สวนทั้งหมดมีพื้นที่กี่ตารางเมตร' : 'ปูหญ้าได้กี่ตารางเมตร (ไม่ปูส่วนที่แตะ)') : (st.step === 0 ? 'ปูหญ้าได้กี่ตารางเมตร' : `ค่าหญ้า ตร.ม. ละ ${q} บาท ต้องจ่ายกี่บาท`),
       hint: st => !st.ready ? 'บ่อน้ำและทางเดินไม่ต้องปูหญ้า' : lv < 2 ? (st.step === 0 ? `${OUT.L} × ${OUT.W}` : `${BIG} − ${holes.map(hh => hh.A).join(' − ')}`) : (st.step === 0 ? `${BIG} − ${HA}` : `${GR} × ${q}`),
       draw(st) { let s = k6Bg(false) + k6Left(); const J = k5J(st);
-        s += k6kRegion('g', Q, st.t === 'g' ? '#FDEFF3' : '#BDEBC9', st.t === 'g' ? '#E5487A' : '#2E8B57');
+        s += k6tDot('g', [Q[0][0] + (Q[1][0] - Q[0][0]) * .22, Q[0][1] - 18], 10) + k6kRegion('g', Q, st.t === 'g' ? '#FDEFF3' : '#BDEBC9', st.t === 'g' ? '#E5487A' : '#2E8B57');
         holes.forEach(hh => { const on = st.on.includes(hh.id); s += `<g class="${on && J && st.on.slice(-1)[0] === hh.id ? 'k5-pop' : ''}">${k6kRegion(hh.id, hh.Q, on ? '#fff' : hh.nm === 'บ่อน้ำ' ? '#9CD3F5' : '#E8D3B0', on ? '#E5487A' : '#7890AC', on ? ' stroke-dasharray="6 4"' : '')}</g>`; if (hh.nm === 'บ่อน้ำ') s += k6tSeg(hh.Q[0], hh.Q[2], '#3D7CC9', 1.5, ' stroke-dasharray="4 3" pointer-events="none"') + k6tSeg(hh.Q[1], hh.Q[3], '#3D7CC9', 1.5, ' stroke-dasharray="4 3" pointer-events="none"'); });
         if (lv < 2) s += k6kSL(Q, 0, `${OUT.L} ม.`, { th: 1, s: 13 }) + k6kSL(Q, 3, `${OUT.W} ม.`, { th: 1, s: 13 });
         s += k5Card(404, 62, 186, 252, '#C9B4F2', '#FBF8FF') + k5Line(497, 90, 'ส่วนที่ไม่ปูหญ้า', 14, '#5B3FB8');

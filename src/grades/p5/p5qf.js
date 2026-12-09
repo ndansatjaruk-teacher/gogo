@@ -598,9 +598,9 @@ function k5fShow(S) { const n = S.cards.length, pos = shuffle(range(0, n - 1)), 
   return { ready: false, init(st) { st.k = 0; },
     ask: st => !st.ready ? `เรียงการ์ดแสดงวิธีทำ — แตะการ์ดตามลำดับ (${st.k}/${n})` : st.done ? `ตอบ ${S.ans}` : 'การ์ด “ตอบ” ต้องเติมคำตอบเท่าใด',
     hint: st => !st.ready ? `เริ่มจากประโยคสัญลักษณ์ คิดทีละขั้น จบด้วย “ตอบ” — ขั้นต่อไปคือ “${S.cards[st.k]}”` : S.why,
-    draw(st) { let s = k5Bg() + k5Card(20, 28, 560, 80, '#B59CF5') + k5Line(300, 60, S.L[0], 17) + k5Line(300, 94, S.L[1], 17);
+    draw(st) { const fz = (t, z, w) => Math.min(z, z * w / Math.max(1, k5LW(t, z))); let s = k5Bg() + k5Card(20, 28, 560, 80, '#B59CF5') + k5Line(300, 60, S.L[0], fz(S.L[0], 17, 540)) + k5Line(300, 94, S.L[1], fz(S.L[1], 17, 540));
       S.cards.forEach((t, i) => { const p = pos.indexOf(i), x = 22 + (p % 2) * 282, y = 118 + Math.floor(p / 2) * (ch + gap), on = i < st.k, txt = st.done ? t.replace('?', S.ans) : t;
-        s += `<g${on || st.ready ? '' : ` data-t="s${i}" class="ad1-tap"`}><g class="${k5J(st) && on && i === st.k - 1 ? 'k5-pop' : ''}">${k5Card(x, y, 274, ch, on ? '#1E9C70' : '#7B5CD6', on ? '#E3F6EE' : '#fff')}${k5Line(x + 146, y + ch / 2 + 7, txt, 16, on ? '#1E6B50' : '#2B2550')}${on ? qzBadge(x + 17, y + 17, i + 1, '#1E9C70') : ''}</g></g>`; });
+        s += `<g${on || st.ready ? '' : ` data-t="s${i}" class="ad1-tap"`}><g class="${k5J(st) && on && i === st.k - 1 ? 'k5-pop' : ''}">${k5Card(x, y, 274, ch, on ? '#1E9C70' : '#7B5CD6', on ? '#E3F6EE' : '#fff')}${k5Line(x + 146, y + ch / 2 + 7, txt, fz(txt, 16, 236), on ? '#1E6B50' : '#2B2550')}${on ? qzBadge(x + 17, y + 17, i + 1, '#1E9C70') : ''}</g></g>`; });
       return s; },
     tap(id, st) { if (st.ready) return; const i = +id.slice(1); if (i < st.k) return; if (i !== st.k) return { bad: st.k === 0 ? 'เริ่มจากประโยคสัญลักษณ์ของโจทย์ก่อน' : 'ยังไม่ใช่ขั้นนี้ — คิดว่าต้องทำอะไรต่อจากการ์ดที่แล้ว' }; st.k++; k5Mk(st); sfx.pop && sfx.pop(st.k + 2); if (st.k === n) st.ready = true; },
     key: st => 's' + st.k, solve(st) { st.k = n; st.ready = true; },
