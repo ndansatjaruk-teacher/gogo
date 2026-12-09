@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""ป.6 เกมภาพใหม่ในแบบฝึกหัดเสริม (v424–v425): ห.ร.ม. ค.ร.น. c6x* (p6eb.js) · เศษส่วน c6y* (p6ey.js) · ทศนิยม c6z* (p6ez.js) · ร้อยละ c6w* (p6ew.js)
+"""ป.6 เกมภาพใหม่ในแบบฝึกหัดเสริม (v424–v425): ห.ร.ม. ค.ร.น. c6x* (p6eb.js) · เศษส่วน c6y* (p6ey.js) · ทศนิยม c6z* (p6ez.js) · ร้อยละ c6w* (p6ew.js) · แบบรูป c6v* (p6ev.js)
   python3 tests/newx_p6.py
-  ตรวจ: แบบฝึกหัดเสริมของด่าน 701–714 731–742 751–760 771–785 = ชุดเดียว 4 รอบ สลับ เกมเชาวน์เดิม / เกมใหม่ (แบบ ป.1)
+  ตรวจ: แบบฝึกหัดเสริมของด่าน 701–714 731–742 751–760 771–785 791–795 = ชุดเดียว 4 รอบ สลับ เกมเชาวน์เดิม / เกมใหม่ (แบบ ป.1)
         ไม่มีด่านพิเศษ 72xx 73xx เหลืออยู่ · เกมใหม่ทุกชนิดทุกระดับ × 40 ครั้ง: ตัวเลขไม่เกิน 10,000 ไม่ติดลบ
         คำตอบอยู่ในตัวเลือก (≥ 3 ตัวเลือกไม่ซ้ำ) · แตะตามคีย์จนจบ · วาดได้ทุกสถานะ
-  การเล่นจริง (แตะผิด ตอบผิด พอดีจอ) อยู่ใน tests/hcf_p6x.py fraction_p6x.py decimal_p6x.py percent_p6x.py
+  การเล่นจริง (แตะผิด ตอบผิด พอดีจอ) อยู่ใน tests/hcf_p6x.py fraction_p6x.py decimal_p6x.py percent_p6x.py pattern_p6x.py
 """
 import pathlib, sys
 from playwright.sync_api import sync_playwright
@@ -16,7 +16,8 @@ def need(ok, msg):
 NEW = {**{700 + i: k for i, k in enumerate(['c6xRain', 'c6xPop', 'c6xLock', 'c6xLadder', 'c6xVennB', 'c6xFix', 'c6xGear', 'c6xTower', 'c6xSnowL', 'c6xArea', 'c6xTile', 'c6xCal', 'c6xGate', 'c6xClimb'], 1)},
        **{730 + i: k for i, k in enumerate(['c6yMul', 'c6yTank', 'c6yBreak', 'c6yStone', 'c6yRaft', 'c6yCake', 'c6yBrk', 'c6yDetect', 'c6yRace', 'c6yBag', 'c6yPizza', 'c6yFill'], 1)},
        **{750 + i: k for i, k in enumerate(['c6zGrid', 'c6zFrac', 'c6zSame', 'c6zCheck', 'c6zPoint', 'c6zBottle', 'c6zPrice', 'c6zBag', 'c6zTrip', 'c6zFill'], 1)},
-       **{770 + i: k for i, k in enumerate(['c6wBatt', 'c6wSeed', 'c6wSort', 'c6wFill', 'c6wShop', 'c6wForm', 'c6wFill2', 'c6wBar', 'c6wFill3', 'c6wBead', 'c6wTable', 'c6wRecipe', 'c6wZoo', 'c6wShrink', 'c6wRoute'], 1)}}
+       **{770 + i: k for i, k in enumerate(['c6wBatt', 'c6wSeed', 'c6wSort', 'c6wFill', 'c6wShop', 'c6wForm', 'c6wFill2', 'c6wBar', 'c6wFill3', 'c6wBead', 'c6wTable', 'c6wRecipe', 'c6wZoo', 'c6wShrink', 'c6wRoute'], 1)},
+       **{790 + i: k for i, k in enumerate(['c6vOdd', 'c6vJump', 'c6vTree', 'c6vDots', 'c6vFence'], 1)}}
 with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1180, 'height': 820})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
