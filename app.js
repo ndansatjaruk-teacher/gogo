@@ -111,7 +111,7 @@ sample_loaded:['โหลดข้อมูลตัวอย่างแล้�
 mig_t:['พบข้อมูลที่เคยบันทึกในเบราว์เซอร์นี้ ({0} คาบ)','Found data saved earlier in this browser ({0} sessions)'],mig_b:['ย้ายเข้าบัญชี','Move to my account'],dismiss:['ไม่ใช่ตอนนี้','Not now'],
 err_quota:['พื้นที่เก็บข้อมูลเต็ม ลองลบคาบเก่าที่ไม่ใช้','Storage is full — delete some old sessions'],err_save:['บันทึกไม่สำเร็จ ลองอีกครั้ง','Couldn’t save — please try again'],err_ro:['หน้านี้ดูได้อย่างเดียว การแก้ไขจะไม่ถูกบันทึก','This view is read-only; changes won’t be saved'],
 keys:['คีย์ลัด: N สร้างคาบ · T วันนี้ · ← → เลื่อน · D W M มุมมอง · Ctrl+Z เลิกทำ','Keys: N new · T today · ← → move · D W M view · Ctrl+Z undo'],
-untitled:['คาบสอน','Session'],online:['ออนไลน์','Online'],loading:['กำลังโหลดข้อมูล…','Loading your data…'],
+untitled:['คาบสอน','Session'],trial:['ทดลองเรียน','Trial lesson'],f_kind:['ประเภทคาบ','Session type'],k_regular:['นักเรียนประจำ','Regular student'],k_trial:['ทดลองเรียน (ฟรี)','Trial (free)'],f_trial_name:['ชื่อเด็ก (ไม่ใส่ก็ได้)','Name (optional)'],ph_trial:['เช่น น้องมิว','e.g. Mew'],trial_h:['ไม่คิดค่าเรียน และไม่เพิ่มชื่อลงรายชื่อนักเรียน ถ้าเด็กสมัครเรียนต่อ เปิดคาบนี้แล้วเปลี่ยนเป็น “นักเรียนประจำ”','No charge, and the name isn’t added to your students. If they sign up, open this session and switch to “Regular student”.'],free:['ฟรี','Free'],online:['ออนไลน์','Online'],loading:['กำลังโหลดข้อมูล…','Loading your data…'],
 sync_off:['ออฟไลน์ · จะบันทึกขึ้นระบบเมื่อกลับมาออนไลน์','Offline · will save when you’re back online'],sync_off_n:['ออฟไลน์ · รอบันทึก {0} รายการ','Offline · {0} changes waiting'],
 load_err:['โหลดข้อมูลไม่สำเร็จ','Couldn’t load your data'],retry:['ลองอีกครั้ง','Try again'],
 acct:['บัญชี','Account'],acct_p:['ข้อมูลทั้งหมดผูกกับอีเมลนี้ เข้าสู่ระบบด้วยอีเมลเดียวกันจากเครื่องไหนก็เห็นข้อมูลชุดเดียวกัน','All data belongs to this email. Sign in with it on any device to see the same data.'],
@@ -417,7 +417,9 @@ function afterReady(){extendOpenSeries();scheduleRender()}
 /* ───────────── domain helpers ───────────── */
 const stu=id=>ST.students.get(id), cls=id=>ST.classes.get(id);
 const stuName=id=>id?(stu(id)?.name??t('deleted_name')):'';
-const titleOf=s=>stuName(s.studentId)||s.title||t('untitled');
+const titleOf=s=>stuName(s.studentId)||s.title||(s.trial?t('trial'):t('untitled'));
+/* who a row is for, in lists/CSV: trial lessons have no student record, only an optional name */
+const whoOf=s=>s.studentId?stuName(s.studentId):s.trial?(s.title?`${s.title} (${t('trial')})`:t('trial')):(s.title||'—');
 const subjectOf=s=>cls(s.classId)?.subject||s.title||t('untitled');
 const durMin=s=>Math.max(0,toMin(s.end)-toMin(s.start));
 /* Hourly rate: each session keeps rate (฿/hr) and fee = rate × hours (fee drives all income maths). */
@@ -434,7 +436,7 @@ const subjColor=sb=>ST.settings.subjectColors?.[sb]||COLORS[hashStr(sb)%COLORS.l
 function colorOf(s){
   if(s.colorSet&&s.color)return s.color;
   const m=ST.settings.colorMode;
-  if(m!=='session')return stu(s.studentId)?.color||s.color||'gray';
+  if(m!=='session')return stu(s.studentId)?.color||(s.trial?'amber':s.color||'gray');
   return ckey(s.color||'blue');
 }
 const allSessions=()=>[...ST.sessions.values()];
@@ -453,7 +455,7 @@ const inRange=(s,[a,b])=>s.date>=a&&s.date<=b;
 /* ───────────── recurrence engine ─────────────
    A series stores the rule + template; every occurrence is a real session document
    (own status, notes, payment). Editing a series never touches completed history.   */
-const TPL=['studentId','classId','title','start','end','fee','rate','location','color','colorSet'];
+const TPL=['studentId','classId','title','trial','start','end','fee','rate','location','color','colorSet'];
 function normRule(r){
   if(!r)return null;
   const days=Array.isArray(r.days)&&r.days.length?[...new Set(r.days.map(Number))].sort():(r.start?[dow(r.start)]:[]);
@@ -714,7 +716,7 @@ function legendHTML(days){
   for(const s of list){
     let k,label,c;
     if(s.colorSet&&m!=='session')continue;
-    if(m!=='session'){k=s.studentId||'-';label=stuName(s.studentId)||titleOf(s);c=colorOf(s)}
+    if(m!=='session'){k=s.studentId||(s.trial?'~trial':'-');label=s.studentId?stuName(s.studentId):s.trial?t('trial'):titleOf(s);c=colorOf(s)}
     else{c=colorOf(s);k=c;label=ST.settings.colorLabels?.[c]||t('c_'+c)}
     if(!seen.has(k))seen.set(k,{label,c});
   }
@@ -752,8 +754,8 @@ function evHTML(e,h0,hh){
   const style=`top:${top}px;height:${ht}px;left:calc(${e.col/e.n*100}% + 2px);width:calc(${100/e.n}% - 4px)`;
   const label=`${title} · ${s.start}–${s.end} · ${t('st_'+s.status)}`;
   /* line 1: student (largest) · line 2: time · line 3: fee — short blocks merge lines */
-  const name=who||title,fee=+s.fee?`<span class="fe">${fmtB(s.fee)}</span>`:'',ow=owe?'<i class="owe"></i>':'';
-  return`<div class="ev c-${c} st-${s.status}" data-id="${esc(s.id)}" style="${style}" role="button" tabindex="0" aria-label="${esc(label)}"><div class="rz t" data-edge="t"></div>${compact
+  const name=who||title,fee=s.trial?`<span class="fe">${s.title&&ht>58?t('trial')+' · ':''}${t('free')}</span>`:+s.fee?`<span class="fe">${fmtB(s.fee)}</span>`:'',ow=owe?'<i class="owe"></i>':'';
+  return`<div class="ev c-${c} st-${s.status}${s.trial?' trial':''}" data-id="${esc(s.id)}" style="${style}" role="button" tabindex="0" aria-label="${esc(label)}"><div class="rz t" data-edge="t"></div>${compact
     ?`<div class="et"><span class="nm">${esc(name)}</span><span class="tm">${s.start}</span>${ow}</div>`
     :ht>58
       ?`<div class="nm">${esc(name)}</div><div class="et"><span class="tm">${s.start}–${s.end}</span>${rep}</div>${fee?`<div class="em">${fee}${ow}</div>`:ow}`
@@ -765,7 +767,7 @@ function monthHTML(days){
   const lim=innerWidth<600?2:3;
   const cells=days.map(d=>{
     const l=idx.get(d)||[];
-    const evs=l.slice(0,lim).map(s=>`<div class="mev c-${colorOf(s)} st-${s.status}" data-id="${esc(s.id)}" role="button" tabindex="0"><b>${esc(stuName(s.studentId)||titleOf(s))}</b><span class="mt num">${s.start}</span></div>`).join('');
+    const evs=l.slice(0,lim).map(s=>`<div class="mev c-${colorOf(s)} st-${s.status}${s.trial?' trial':''}" data-id="${esc(s.id)}" role="button" tabindex="0"><b>${esc(stuName(s.studentId)||titleOf(s))}</b><span class="mt num">${s.start}</span></div>`).join('');
     const more=l.length>lim?`<button class="mmore" data-act="goday" data-date="${d}">${t('more_n',l.length-lim)}</button>`:'';
     return`<div class="mcell ${d.slice(0,7)!==mo?'out':''} ${d===td?'today':''}" data-date="${d}"><button class="mnum" data-act="goday" data-date="${d}">${D(d).getUTCDate()}</button>${evs}${more}</div>`;
   }).join('');
@@ -886,7 +888,7 @@ function refreshPop(){
   const ser=s.seriesId&&ST.series.get(s.seriesId),ps=payState(s),c=colorOf(s),loc2=s.location||cls(s.classId)?.location||'';
   const stb=['scheduled','completed','cancelled','noshow'].map(x=>`<button data-act="pstatus" data-v="${x}" aria-pressed="${s.status===x}">${t('st_'+x)}</button>`).join('');
   pop.innerHTML=`<div class="pop-h c-${c}"><span class="sw"></span><div><div class="pop-t">${esc(titleOf(s))}</div><div class="pop-s">${esc(fmtD(s.date,{weekday:'long',day:'numeric',month:'long'}))} · <span class="num">${s.start}–${s.end}</span> (${fmtH(durMin(s))})</div></div><button class="btn ghost ib sm" data-act="pclose" aria-label="${t('close')}">${ic('x')}</button></div>
-<div class="pop-dl">${loc2?`<div>${ic('pin',16)}<span>${esc(loc2)}</span></div>`:''}<div>${ic('coin',16)}<span class="num">${fmtB(s.fee)} <small class="hint">(${fmtB(rateOf(s))}${t('per_h')})</small>${+s.paid&&ps==='partial'?` · ${t('collected')} ${fmtB(s.paid)}`:''}</span>${payShown(s)?`<span class="badge b-${ps}">${t('pay_'+ps)}</span>`:''}</div>${ser?`<div>${ic('repeat',16)}<span>${esc(ruleLabel(ser.rule))}</span></div>`:''}${s.notes?`<div class="note">${ic('note',16)}<span>${esc(s.notes)}</span></div>`:''}</div>
+<div class="pop-dl">${loc2?`<div>${ic('pin',16)}<span>${esc(loc2)}</span></div>`:''}<div>${ic('coin',16)}<span class="num">${s.trial?`${t('trial')} · ${t('free')}`:`${fmtB(s.fee)} <small class="hint">(${fmtB(rateOf(s))}${t('per_h')})</small>`}${+s.paid&&ps==='partial'?` · ${t('collected')} ${fmtB(s.paid)}`:''}</span>${payShown(s)?`<span class="badge b-${ps}">${t('pay_'+ps)}</span>`:''}</div>${ser?`<div>${ic('repeat',16)}<span>${esc(ruleLabel(ser.rule))}</span></div>`:''}${s.notes?`<div class="note">${ic('note',16)}<span>${esc(s.notes)}</span></div>`:''}</div>
 <div class="seg" role="group" aria-label="${t('f_status')}">${stb}</div>
 <div class="pop-act">${isEarned(s)&&(ps==='unpaid'||ps==='partial')?`<button class="btn sm acc" data-act="ppaid">${ic('check',16)} ${t('p_mark_paid')}</button>`:''}<span class="sp"></span><button class="btn sm ghost ib" data-act="pdup" title="${t('dup')}" aria-label="${t('dup')}">${ic('copy',16)}</button><button class="btn sm ghost ib danger" data-act="pdel" title="${t('del')}" aria-label="${t('del')}">${ic('trash',16)}</button><button class="btn sm" data-act="pedit">${ic('edit',16)} ${t('edit')}</button></div>`;
 }
@@ -915,7 +917,7 @@ function openSession(o){
     if(dup){s.id=null;s.seriesId=null;s.status='scheduled';s.paid=0;s.paidDate=''}else origId=src.id;
   }else{
     const d=o.date||UI.cursor,st=o.start||ST.settings.defaultStart||'16:00';
-    s={id:null,seriesId:null,date:d,start:st,end:o.end||fromMin(toMin(st)+(+ST.settings.defaultDuration||60)),studentId:o.studentId||'',classId:'',title:'',rate:stuRate(o.studentId)||+ST.settings.defaultRate||0,fee:0,location:'',color:'blue',colorSet:false,notes:'',status:'scheduled',paid:0,paidDate:''};
+    s={id:null,seriesId:null,date:d,start:st,end:o.end||fromMin(toMin(st)+(+ST.settings.defaultDuration||60)),studentId:o.studentId||'',classId:'',title:'',trial:false,rate:stuRate(o.studentId)||+ST.settings.defaultRate||0,fee:0,location:'',color:'blue',colorSet:false,notes:'',status:'scheduled',paid:0,paidDate:''};
     rule=defRule(d);reFee(s);
     if(o.classId)applyClass(s,cls(o.classId),true);
   }
@@ -944,35 +946,37 @@ function renderSessionForm(){
   const s=F.s,ser=!F.isNew&&s.seriesId&&ST.series.get(s.seriesId);
   const st=stu(s.studentId),c=cls(s.classId);
   COMBO.student={items:()=>[...ST.students.values()].filter(x=>!x.archived||x.id===s.studentId).map(x=>({id:x.id,label:x.name,sub:x.grade||'',color:x.color})),
-    pick:id=>{s.studentId=id;s.classId='';const sr=stuRate(id);if(sr>0){s.rate=sr;reFee(s)}renderSessionForm()},
+    pick:id=>{s.studentId=id;s.classId='';s.title='';const sr=stuRate(id);if(sr>0){s.rate=sr;reFee(s)}renderSessionForm()},
     create:q=>{begin();const o={id:uid('u'),name:q,grade:'',school:'',parent:'',notes:'',color:nextColor(),archived:false,createdAt:Date.now()};put('students',o);commit(null,{undo:false,silent:true});s.studentId=o.id;renderSessionForm()},
-    blur:v=>{if(!v){s.studentId='';renderSessionForm();return}const cur=stu(s.studentId);if(cur&&cur.name===v)return;const hit=[...ST.students.values()].find(x=>norm(x.name)===norm(v));if(hit)COMBO.student.pick(hit.id);else renderSessionForm()}};
+    blur:v=>{if(!v){s.studentId='';s.title='';renderSessionForm();return}const cur=stu(s.studentId);if(cur&&cur.name===v)return;const hit=[...ST.students.values()].find(x=>norm(x.name)===norm(v));if(hit)COMBO.student.pick(hit.id);else{s.studentId='';s.title=v;renderSessionForm()}}};
   COMBO.class={items:()=>[...ST.classes.values()].filter(x=>(!x.archived||x.id===s.classId)&&(!s.studentId||!x.studentId||x.studentId===s.studentId)).map(x=>({id:x.id,label:x.name,sub:`${stuName(x.studentId)} · ${fmtB(clsRate(x))}${t('per_h')}`,color:x.color})),
     pick:id=>{applyClass(s,cls(id));renderSessionForm()},
     create:q=>{begin();const o={id:uid('c'),name:q,subject:q,studentId:s.studentId||'',grade:stu(s.studentId)?.grade||'',rate:+s.rate||0,fee:+s.fee||0,duration:durMin(s)||60,location:s.location||'',color:stu(s.studentId)?.color||nextColor(),notes:'',archived:false,createdAt:Date.now()};put('classes',o);commit(null,{undo:false,silent:true});s.classId=o.id;s.title=q;renderSessionForm()},
     blur:v=>{const cur=cls(s.classId);if(cur&&cur.name===v)return;s.classId='';s.title=v;updSum()}};
   const label=c?c.name:(s.title||'');
-  const quick=F.isNew&&!s.studentId?recentStudents():[];
+  const quick=F.isNew&&!s.studentId&&!s.trial?recentStudents():[];
   const st5=['scheduled','completed','cancelled','noshow'].map(x=>`<button type="button" data-act="fstatus" data-v="${x}" aria-pressed="${s.status===x}">${t('st_'+x)}</button>`).join('');
   const ps=payState(s);
   const locs=[...new Set([t('online'),...[...ST.classes.values()].map(x=>x.location),...allSessions().slice(-200).map(x=>x.location)].filter(Boolean))].slice(0,20);
   $('#drawer').innerHTML=`<div class="dr-h"><h2>${F.isNew?t('f_new'):t('f_edit')}</h2><button class="btn ghost ib" data-act="dclose" aria-label="${t('close')}">${ic('x')}</button></div>
 <form class="dr-b" id="sform" novalidate>
  ${ser?`<p class="hint">${ic('repeat',14)} ${t('f_series')} · ${esc(ruleLabel(ser.rule))}</p>`:''}
+ <div class="field"><span class="lbl">${t('f_kind')}</span><div class="seg" role="group" aria-label="${t('f_kind')}"><button type="button" data-act="fkind" data-v="0" aria-pressed="${!s.trial}">${t('k_regular')}</button><button type="button" data-act="fkind" data-v="1" aria-pressed="${!!s.trial}">${t('k_trial')}</button></div></div>
  ${quick.length?`<div class="field"><span class="lbl">${t('f_quick')}</span><div class="chips">${quick.map(q=>`<button type="button" class="qc c-${q.color||'gray'}" data-act="fquick" data-id="${esc(q.id)}"><i class="dot"></i>${esc(q.name)}${stuRate(q.id)?` · ${fmtB(stuRate(q.id))}${t('per_h')}`:''}</button>`).join('')}</div></div>`:''}
- <div class="field"><label>${t('f_student')}</label>${comboHTML('student',st?st.name:'',st?.color,t('ph_student'))}</div>
+ ${s.trial?`<div class="field"><label for="f-tn">${t('f_trial_name')}</label><input id="f-tn" class="inp" data-f="title" autocomplete="off" value="${esc(s.title||'')}" placeholder="${esc(t('ph_trial'))}"><span class="hint">${t('trial_h')}</span></div>`
+  :`<div class="field"><label>${t('f_student')}</label>${comboHTML('student',st?st.name:(s.title||''),st?.color,t('ph_student'))}</div>`}
  <div class="r3"><div class="field"><label for="f-date">${t('f_date')}</label><input id="f-date" class="inp" type="date" data-f="date" value="${s.date}" required></div>
  <div class="field"><label for="f-start">${t('f_start')}</label><input id="f-start" class="inp" type="time" step="300" data-f="start" value="${s.start}" required></div>
  <div class="field"><label for="f-end">${t('f_end')}</label><input id="f-end" class="inp" type="time" step="300" data-f="end" value="${s.end}" required></div></div>
  <div class="sum" id="fsum"></div>
- <div class="r2"><div class="field"><label for="f-rate">${t('f_rate')}</label><div class="money"><input id="f-rate" class="inp num" type="number" min="0" step="50" inputmode="numeric" data-f="rate" value="${+s.rate||0}"></div><span class="hint">${s.studentId?t('f_rate_h'):t('f_rate_h0')}</span></div>
+ <div class="${s.trial?'':'r2'}">${s.trial?'':`<div class="field"><label for="f-rate">${t('f_rate')}</label><div class="money"><input id="f-rate" class="inp num" type="number" min="0" step="50" inputmode="numeric" data-f="rate" value="${+s.rate||0}"></div><span class="hint">${s.studentId?t('f_rate_h'):t('f_rate_h0')}</span></div>`}
  <div class="field"><label for="f-loc">${t('f_loc')}</label><input id="f-loc" class="inp" list="locs" data-f="location" value="${esc(s.location)}" placeholder="${esc(t('ph_loc'))}"><datalist id="locs">${locs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div></div>
  <div class="field"><span class="lbl">${t('f_color')}</span>${swatches(s.colorSet?s.color:colorOf({...s,colorSet:false}),'fcolor',!s.colorSet)}</div>
  <div class="box" id="frep"></div>
  <div class="box"><div class="field"><span class="lbl">${t('f_status')}</span><div class="seg" role="group">${st5}</div></div>
-  <div class="field"><span class="lbl">${t('f_payment')} ${ps!=='none'?`<span class="badge b-${ps}" id="fpay">${t('pay_'+ps)}</span>`:''}</span>
+  ${s.trial?'':`<div class="field"><span class="lbl">${t('f_payment')} ${ps!=='none'?`<span class="badge b-${ps}" id="fpay">${t('pay_'+ps)}</span>`:''}</span>
   <div class="r2"><div class="money"><input class="inp num" type="number" min="0" step="50" inputmode="numeric" data-f="paid" value="${+s.paid||0}" aria-label="${t('f_paid_amt')}"></div><input class="inp" type="date" data-f="paidDate" value="${s.paidDate||''}" aria-label="${t('f_paid_date')}"></div>
-  <div class="inline"><button type="button" class="btn sm" data-act="fpaidfull">${ic('check',16)} ${t('f_paid_full')}</button><span class="hint">${t('f_paid_amt')} · ${t('f_paid_date')}</span></div></div></div>
+  <div class="inline"><button type="button" class="btn sm" data-act="fpaidfull">${ic('check',16)} ${t('f_paid_full')}</button><span class="hint">${t('f_paid_amt')} · ${t('f_paid_date')}</span></div></div>`}</div>
  <div class="field"><label for="f-notes">${t('f_notes')}</label><textarea id="f-notes" class="inp" data-f="notes" rows="3">${esc(s.notes)}</textarea></div>
  <p class="err" id="ferr" role="alert">${esc(F.err)}</p>
 </form>
@@ -1002,6 +1006,7 @@ function updSum(){
   if(!F)return;
   const s=F.s,el=$('#fsum');if(!el)return;
   const d=toMin(s.end)-toMin(s.start);
+  if(s.trial){el.innerHTML=`<div>${t('f_duration')}<b class="num">${d>0?fmtH(d):'–'}</b></div><div>${t('f_per')}<b>${t('free')}</b></div>`;return}
   el.innerHTML=`<div>${t('f_duration')}<b class="num">${d>0?fmtH(d):'–'}</b></div><div>${t('f_per')}<b class="num">${fmtB(s.fee)}</b></div><div>${t('f_calc')}<b class="num">${fmtB(s.rate)} × ${d>0?fmtN(d/60,2):0} ${t('hrs')}</b></div>`;
   const p=$('#fpay');if(p){const ps=payState(s);p.className='badge b-'+ps;p.textContent=t('pay_'+ps)}
 }
@@ -1026,7 +1031,9 @@ function onFormInput(e){
 async function saveSession(){
   const s=F.s;reFee(s);
   if(!s.date||!s.start||!s.end||toMin(s.end)<=toMin(s.start)){F.err=t('err_time');$('#ferr').textContent=F.err;return}
-  if(!s.studentId){F.err=t('err_who');$('#ferr').textContent=F.err;return}
+  if(s.trial){s.studentId='';s.classId='';s.rate=0;s.fee=0;s.paid=0;s.paidDate='';s.title=(s.title||'').trim()}
+  else if(!s.studentId&&(s.title||'').trim()){const nm=s.title.trim(),hit=[...ST.students.values()].find(x=>norm(x.name)===norm(nm));if(hit)s.studentId=hit.id;else{begin();const o={id:uid('u'),name:nm,grade:'',school:'',parent:'',notes:'',color:nextColor(),rate:+s.rate||0,archived:false,createdAt:Date.now()};put('students',o);commit(null,{undo:false,silent:true});s.studentId=o.id}s.title=''}
+  if(!s.trial&&!s.studentId){F.err=t('err_who');$('#ferr').textContent=F.err;return}
   if(!s.colorSet)s.color=colorOf({...s,colorSet:false});
   {const x=stu(s.studentId);if(x&&+s.rate>0&&+x.rate!==+s.rate){begin();put('students',{...clone(x),rate:+s.rate});commit(null,{undo:false,silent:true})}}
   if(+s.paid>0&&!s.paidDate)s.paidDate=today();
@@ -1222,9 +1229,9 @@ function buckets([a,b]){
 }
 function txRows(r){
   const q=norm(UI.tq);
-  let rows=allSessions().filter(s=>inRange(s,r)&&(!UI.tst||s.status===UI.tst)&&(!UI.tpay||(payShown(s)&&payState(s)===UI.tpay))&&(!q||norm(stuName(s.studentId)+' '+(s.location||'')).includes(q)));
+  let rows=allSessions().filter(s=>inRange(s,r)&&(!UI.tst||s.status===UI.tst)&&(!UI.tpay||(payShown(s)&&payState(s)===UI.tpay))&&(!q||norm(whoOf(s)+' '+(s.location||'')).includes(q)));
   const k=UI.sort.k,dir=UI.sort.dir;
-  const val=s=>k==='date'?s.date+s.start:k==='student'?stuName(s.studentId):k==='dur'?durMin(s):k==='fee'?+s.fee||0:k==='status'?s.status:payState(s);
+  const val=s=>k==='date'?s.date+s.start:k==='student'?whoOf(s):k==='dur'?durMin(s):k==='fee'?+s.fee||0:k==='status'?s.status:payState(s);
   rows.sort((x,y)=>{const a=val(x),b=val(y);return(typeof a==='number'?a-b:String(a).localeCompare(String(b),'th'))*dir});
   return rows;
 }
@@ -1245,10 +1252,10 @@ function incomeHTML(){
 <div class="hero-r"><div class="brow4"><span>${t('b_earned')}</span><b class="num">${fmtB(A.earned)}</b></div><div class="brow4"><span><i style="background:var(--good)"></i>${t('b_col')}</span><b class="num">${fmtB(A.collected)}</b></div><div class="brow4"><span><i style="background:var(--warn)"></i>${t('b_owe')}</span><b class="num">${fmtB(A.owed)}</b></div><div class="brow4"><span><i style="border:1.5px dashed var(--acc)"></i>${t('b_fut')} · ${t('n_sess',A.futN)}</span><b class="num">${fmtB(A.future)}</b></div><p class="hint">${t('b_note')}</p></div></section>
 <div class="kgrid"><div class="kc"><small>${t('k_total')}</small><b class="num">${fmtB(tot.earned)}</b><div class="sub">${t('all_time')}</div></div><div class="kc"><small>${t('k_month')}</small><b class="num">${fmtB(mo.earned)}</b><div class="sub">${esc(fmtD(td,{month:'long'}))}</div></div><div class="kc"><small>${t('k_week')}</small><b class="num">${fmtB(wk.earned)}</b><div class="sub">${esc(fmtD(wk0,{day:'numeric',month:'short'}))} – ${esc(fmtD(addDays(wk0,6),{day:'numeric',month:'short'}))}</div></div><div class="kc"><small>${t('k_hours')}</small><b class="num">${fmtN(A.mins/60,1)} ${t('hrs')}</b><div class="sub">${t('in_range')}</div></div><div class="kc"><small>${t('k_done')}</small><b class="num">${A.done}</b><div class="sub">${t('in_range')}</div></div><div class="kc"><small>${t('k_owed')}</small><b class="num" style="color:${tot.owed?'var(--warn)':'inherit'}">${fmtB(tot.owed)}</b><div class="sub">${t('all_time')}</div></div></div>
 <section class="card" style="margin-bottom:14px"><div class="card-h"><h3>${t('ch_income')}</h3><div class="seg" role="group">${['day','week','month'].map(x=>`<button data-act="gran" data-v="${x}" aria-pressed="${g===x}">${t('g_'+x)}</button>`).join('')}</div></div><div class="fig"><svg id="ch-inc" role="img" aria-label="${t('ch_income')}"></svg></div><div class="flegend"><span><i style="background:var(--acc)"></i>${t('b_col')}</span><span><i style="background:var(--warn)"></i>${t('b_owe')}</span><span><i style="border:1.5px dashed var(--acc)"></i>${t('b_fut')}</span></div></section>
-<div class="two"><section class="card"><div class="card-h"><h3>${t('by_student')}</h3></div>${groups(s=>stuName(s.studentId)||t('untitled'),s=>stu(s.studentId)?.color||'gray')}</section>
+<div class="two"><section class="card"><div class="card-h"><h3>${t('by_student')}</h3></div>${groups(s=>s.studentId?stuName(s.studentId):s.trial?t('trial'):(s.title||t('untitled')),s=>stu(s.studentId)?.color||'gray')}</section>
 <section class="card"><div class="card-h"><h3>${t('ch_hours')}</h3></div><div class="fig sm"><svg id="ch-hrs" role="img" aria-label="${t('ch_hours')}"></svg></div></section></div>
 <section class="card"><div class="card-h"><h3>${t('tx')} <span class="hint">· ${rows.length}</span></h3><div class="tx-tools"><input class="inp" type="search" data-q="tq" value="${esc(UI.tq)}" placeholder="${t('search')}" aria-label="${t('search')}"><select class="inp" data-q="tst"><option value="">${t('all_status')}</option>${['scheduled','completed','cancelled','noshow'].map(x=>`<option value="${x}" ${UI.tst===x?'selected':''}>${t('st_'+x)}</option>`).join('')}</select><select class="inp" data-q="tpay"><option value="">${t('all_pay')}</option>${['paid','partial','unpaid'].map(x=>`<option value="${x}" ${UI.tpay===x?'selected':''}>${t('pay_'+x)}</option>`).join('')}</select><button class="btn sm" data-act="csv">${ic('download',16)} ${t('export_csv')}</button><button class="btn sm ghost" data-act="csvcopy">${ic('copy',16)} ${t('copy_csv')}</button></div></div>
-${rows.length?`<div class="scroll"><table class="tbl stack-t"><thead><tr>${th('date',t('th_date'))}${th('student',t('th_student'))}${th('dur',t('th_dur'),'r')}${th('fee',t('th_fee'),'r')}${th('status',t('th_status'))}${th('pay',t('th_pay'))}</tr></thead><tbody>${shown.map(s=>{const ps=payState(s);return`<tr data-act="sess-edit" data-id="${esc(s.id)}" class="${s.status==='cancelled'?'cx':''}"><td class="num" data-l="${t('th_date')}">${esc(fmtD(s.date,{day:'numeric',month:'short',year:'2-digit'}))} · ${s.start}</td><td data-l="${t('th_student')}"><span class="who c-${stu(s.studentId)?.color||'gray'}"><i class="dot"></i>${esc(stuName(s.studentId)||'—')}</span></td><td class="r num" data-l="${t('th_dur')}">${fmtN(durMin(s)/60,2)} ${t('hrs')}</td><td class="r num" data-l="${t('th_fee')}">${fmtB(s.fee)}</td><td data-l="${t('th_status')}"><span class="badge b-${s.status}">${t('st_'+s.status)}</span></td><td data-l="${t('th_pay')}">${payShown(s)?`<span class="badge b-${ps}">${t('pay_'+ps)}${ps==='partial'?' '+fmtB(s.paid):''}</span>`:''}</td></tr>`}).join('')}</tbody></table></div>${rows.length>UI.tlim?`<div style="text-align:center;margin-top:12px"><button class="btn" data-act="more">${t('show_more',rows.length-UI.tlim)}</button></div>`:''}`:`<p class="hint">${t('no_rows')}</p>`}</section></div>`;
+${rows.length?`<div class="scroll"><table class="tbl stack-t"><thead><tr>${th('date',t('th_date'))}${th('student',t('th_student'))}${th('dur',t('th_dur'),'r')}${th('fee',t('th_fee'),'r')}${th('status',t('th_status'))}${th('pay',t('th_pay'))}</tr></thead><tbody>${shown.map(s=>{const ps=payState(s);return`<tr data-act="sess-edit" data-id="${esc(s.id)}" class="${s.status==='cancelled'?'cx':''}"><td class="num" data-l="${t('th_date')}">${esc(fmtD(s.date,{day:'numeric',month:'short',year:'2-digit'}))} · ${s.start}</td><td data-l="${t('th_student')}"><span class="who c-${colorOf(s)}"><i class="dot"></i>${esc(whoOf(s))}</span></td><td class="r num" data-l="${t('th_dur')}">${fmtN(durMin(s)/60,2)} ${t('hrs')}</td><td class="r num" data-l="${t('th_fee')}">${s.trial?t('free'):fmtB(s.fee)}</td><td data-l="${t('th_status')}"><span class="badge b-${s.status}">${t('st_'+s.status)}</span></td><td data-l="${t('th_pay')}">${payShown(s)?`<span class="badge b-${ps}">${t('pay_'+ps)}${ps==='partial'?' '+fmtB(s.paid):''}</span>`:''}</td></tr>`}).join('')}</tbody></table></div>${rows.length>UI.tlim?`<div style="text-align:center;margin-top:12px"><button class="btn" data-act="more">${t('show_more',rows.length-UI.tlim)}</button></div>`:''}`:`<p class="hint">${t('no_rows')}</p>`}</section></div>`;
 }
 const niceMax=v=>{if(v<=0)return 1;const p=10**Math.floor(Math.log10(v)),n=v/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p};
 function barChart(svg,rows,keys,fmtV,fmtAx){
@@ -1283,7 +1290,7 @@ function csvText(){
   const rows=txRows(rangeOf()).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
   const q=v=>{v=String(v??'');return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const h=[t('th_date'),t('f_start'),t('f_end'),t('th_student'),t('th_dur')+' ('+t('hrs')+')',t('th_rate'),t('th_fee'),t('th_status'),t('th_pay'),t('th_paid'),t('th_paydate'),t('th_loc'),t('f_notes')];
-  const body=rows.map(s=>[s.date,s.start,s.end,stuName(s.studentId),(durMin(s)/60).toFixed(2),rateOf(s),+s.fee||0,t('st_'+s.status),payShown(s)?t('pay_'+payState(s)):'',+s.paid||0,s.paidDate||'',s.location||'',s.notes||'']);
+  const body=rows.map(s=>[s.date,s.start,s.end,whoOf(s),(durMin(s)/60).toFixed(2),rateOf(s),+s.fee||0,t('st_'+s.status),payShown(s)?t('pay_'+payState(s)):'',+s.paid||0,s.paidDate||'',s.location||'',s.notes||'']);
   return'﻿'+[h,...body].map(r=>r.map(q).join(',')).join('\r\n');
 }
 async function copyText(txt){try{await navigator.clipboard.writeText(txt);toast(t('copied'));return true}catch{return false}}
@@ -1406,6 +1413,7 @@ async function onClick(e){
     case'fsave':saveSession();break;
     case'fdel':deleteSession(F.origId);break;
     case'fdup':{const oid=F.origId;closeDrawer();setTimeout(()=>openSession({id:oid,dup:true}),280);break}
+    case'fkind':{const s=F.s,on=v==='1';if(!!s.trial===on)break;if(on){if(s.studentId&&!s.title)s.title=stuName(s.studentId);s.studentId='';s.trial=true;s.rate=0;s.paid=0;s.paidDate=''}else{s.trial=false;const nm=(s.title||'').trim(),hit=nm&&[...ST.students.values()].find(x=>norm(x.name)===norm(nm));if(hit){s.studentId=hit.id;s.title=''}s.rate=stuRate(s.studentId)||+ST.settings.defaultRate||0}reFee(s);renderSessionForm();break}
     case'fstatus':F.s.status=v;$$('[data-act="fstatus"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));break;
     case'fpaidfull':F.s.paid=+F.s.fee||0;if(!F.s.paidDate)F.s.paidDate=today();$('[data-f="paid"]').value=F.s.paid;$('[data-f="paidDate"]').value=F.s.paidDate;updSum();break;
     case'fcolor':if(a.dataset.c==='auto'){F.s.colorSet=false}else{F.s.colorSet=true;F.s.color=a.dataset.c}renderSessionForm();break;
