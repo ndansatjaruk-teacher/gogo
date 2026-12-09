@@ -63650,22 +63650,23 @@ function k5fMix(kind, r) { const lv = r.lv || 0, op = kind === 'mm' ? (lv === 2 
   P = P || { kA: 2, nA: 1, dA: 2, kB: 1, nB: 1, dB: 4, L: 4, a: 2, b: 1 };
   const { kA, nA, dA, kB, nB, dB, L, a, b } = P, sA = k5M(kA, nA, dA), sB = k5M(kB, nB, dB), e = `${sA} ${op} ${sB}`, V = op === '+' ? kA * L + a + kB * L + b : kA * L + a - kB * L - b, ans = k5S(V, L);
   const cutS = dA < dB ? 'A' : 'B', PH = ['cut', ...(op === '+' ? ['pour', ...(a + b >= L ? ['carry'] : []), ...(kB ? ['gem'] : [])] : [...(a < b ? ['borrow'] : []), 'take', ...(kB ? ['gem'] : [])])];
+  const GM = Math.max(kB, op === '+' ? kA + kB + (a + b >= L ? 1 : 0) : kA), GS = Math.min(44, 222 / Math.max(GM, 3));
   const KEY = { cut: 'c' + cutS, pour: 'pB', carry: 'pF', gem: 'gB', borrow: 'gA', take: 'pB' };
   const TXT = { cut: `ตัวส่วนไม่เท่ากัน: แตะพายที่ต้องตัดเพิ่มให้เป็นชิ้นละ 1/${L}`, pour: 'แตะพายแถวล่าง เทชิ้นไปรวมกับแถวบน', carry: `ชิ้นรวมกันได้ครบ ${L} ชิ้น (= 1) แล้ว แตะพายที่เต็ม แลกเป็นคริสตัล 1 ก้อน`, gem: op === '+' ? 'แตะคริสตัลแถวล่าง ย้ายไปรวมกับแถวบน' : 'แตะคริสตัลแถวล่าง เพื่อหยิบคริสตัลแถวบนออกเท่ากัน',
     borrow: `ชิ้นแถวบนมี ${a} ชิ้น หยิบ ${b} ชิ้นไม่พอ — แตะคริสตัลแถวบน ทุบ 1 ก้อนเป็น ${L} ชิ้น`, take: `แตะพายแถวล่าง เพื่อหยิบชิ้นแถวบนออก ${b} ชิ้น` };
   return { ready: false, init(st) { st.ph = 0; },
     ask: st => !st.ready ? `${e} — ${TXT[PH[st.ph]]}` : st.done ? `${e} = ${ans}` : `${e} = ?`,
     hint: st => !st.ready ? TXT[PH[st.ph]] : op === '+' ? `จำนวนเต็มรวมกัน ชิ้นรวมกัน (ทดเมื่อชิ้นครบ ${L}) → ${ans}` : `นับคริสตัลที่เหลือ และชิ้นที่ไม่ถูกหยิบออก → ${ans}`,
-    draw(st) { let s = k5Bg(); const dn = p => PH.indexOf(p) > -1 && PH.indexOf(p) < st.ph, cut = dn('cut'), yA = 98, yB = 222, gx = i => 128 + i * 44, J = k5J(st), last = PH[st.ph - 1];
+    draw(st) { let s = k5Bg(); const dn = p => PH.indexOf(p) > -1 && PH.indexOf(p) < st.ph, cut = dn('cut'), yA = 98, yB = 222, gx = i => 128 + i * GS + GS / 2 - 22, J = k5J(st), last = PH[st.ph - 1];
       let gA = kA, gB = kB, xA = [], xG = []; let pA = cut ? a : nA, pdA = cut ? L : dA, pB = cut ? b : nB, pdB = cut ? L : dB, showB = true;
       if (op === '+') { if (dn('pour')) { pA = a + b; showB = false; } if (dn('carry')) { pA -= L; gA += 1; } if (dn('gem')) { gA += kB; gB = 0; } }
       else { if (dn('borrow')) { gA -= 1; pA = a + L; } if (dn('take')) { showB = false; xA = range(pA - b, pA - 1); } if (dn('gem')) { xG = range(gA - kB, gA - 1); gB = 0; } }
-      const x0 = 128 + Math.max(kA + 1, kB + 1, 3) * 44 + 34;
+      const x0 = Math.min(384, 128 + Math.max(GM, 3) * GS + 34); /* v434: คริสตัลหลายก้อน (ทดแล้ว) ย่อระยะ ไม่ทับพาย */
       s += k5Card(24, yA - 52, 552, 104, '#C9B4F2', '#FBF8FF') + k5Card(24, yB - 52, 552, 104, '#C9B4F2', '#FBF8FF') + k5Fr(66, yA, sA, 20, '#5B3FB8') + k5Fr(66, yB, sB, 20, '#1F7C94') + ad1T(66, 168, op, { s: 34, c: '#C2185B' });
-      const gems = (n, y, side, X) => { let g = ''; for (let i = 0; i < n; i++) { const crossed = side === 'A' && X.includes(i); g += `<g class="${J && ((last === 'carry' || last === 'gem') && side === 'A' && i >= n - (last === 'gem' ? kB : 1) && op === '+') ? 'k5-in' : ''}"${crossed ? ' opacity=".3"' : ''}>${k5Gem(gx(i), y + 22, 44, side === 'A' ? K5C[0] : K5C[1])}</g>` + (crossed ? ad1T(gx(i), y + 8, '×', { s: 26, c: '#E04D5E' }) : ''); } return g; };
+      const gems = (n, y, side, X) => { let g = ''; for (let i = 0; i < n; i++) { const crossed = side === 'A' && X.includes(i); g += `<g class="${J && ((last === 'carry' || last === 'gem') && side === 'A' && i >= n - (last === 'gem' ? kB : 1) && op === '+') ? 'k5-in' : ''}"${crossed ? ' opacity=".3"' : ''}>${k5Gem(gx(i), y + 22, GS, side === 'A' ? K5C[0] : K5C[1])}</g>` + (crossed ? ad1T(gx(i), y + 8, '×', { s: 26, c: '#E04D5E' }) : ''); } return g; };
       const tapG = side => (st.ready ? '' : ` data-t="g${side}" class="ad1-tap"`);
-      s += `<g${tapG('A')}><rect x="104" y="${yA - 42}" width="${Math.max(gA, 1) * 44 + 4}" height="84" fill="transparent"/>${gems(gA, yA, 'A', xG)}</g>`;
-      if (gB) s += `<g${tapG('B')}><rect x="104" y="${yB - 42}" width="${gB * 44 + 4}" height="84" fill="transparent"/>${gems(gB, yB, 'B', [])}</g>`;
+      s += `<g${tapG('A')}><rect x="104" y="${yA - 42}" width="${Math.max(gA, 1) * GS + 4}" height="84" fill="transparent"/>${gems(gA, yA, 'A', xG)}</g>`;
+      if (gB) s += `<g${tapG('B')}><rect x="104" y="${yB - 42}" width="${gB * GS + 4}" height="84" fill="transparent"/>${gems(gB, yB, 'B', [])}</g>`;
       const nP = Math.max(1, Math.ceil(pA / pdA)); let pies = '';
       for (let p = 0; p < nP; p++) { const n = Math.max(0, Math.min(pdA, pA - p * pdA)), xs = xA.filter(i => i >= p * pdA && i < (p + 1) * pdA).map(i => i - p * pdA), cols = range(0, n - 1).map(i => (op === '+' && dn('pour') && !dn('carry') && p * pdA + i >= a) || (op === '+' && dn('carry') && false) ? K5C[1] : K5C[0]);
         const full = op === '+' && dn('pour') && !dn('carry') && p === 0 && pA >= L, id = full && !st.ready ? ' data-t="pF" class="ad1-tap"' : p === 0 && !cut && !st.ready ? ' data-t="cA" class="ad1-tap"' : '';
@@ -63977,11 +63978,12 @@ Object.assign(AD1_GAMES, {
         s += `<g${st.ready ? '' : ' data-t="z" class="ad1-tap"'}><rect x="${X0}" y="${Y0}" width="${W}" height="${(H - h).toFixed(1)}" fill="transparent"/></g>`;
         s += `<g${st.a || st.ready ? '' : ' data-t="A" class="ad1-tap"'}><rect class="${J && st.a && st.last === 'A' ? 'k5-pop' : ''}" x="${X0}" y="${yB.toFixed(1)}" width="${k * U}" height="${h.toFixed(1)}" fill="${st.a ? K5C[0] : '#E6DDF8'}" stroke="#6A55D6" stroke-width="3"/></g>`;
         s += `<g${st.b || st.ready ? '' : ' data-t="B" class="ad1-tap"'}><rect class="${J && st.b && st.last === 'B' ? 'k5-pop' : ''}" x="${X0 + k * U}" y="${yB.toFixed(1)}" width="${(W - k * U).toFixed(1)}" height="${h.toFixed(1)}" fill="${st.b ? K5C[1] : '#DDF2F6'}" stroke="#1F7C94" stroke-width="3"/></g>`;
+        s += '<g pointer-events="none">'; /* v434: เส้นแบ่ง/ป้าย ก ข ไม่บังการแตะส่วน */
         for (let i = 1; i <= k; i++) s += `<path d="M${X0 + i * U} ${Y0} v${H}" stroke="#6A55D6" stroke-width="2.5"/>`;
         for (let j = 1; j < rr; j++) s += `<path d="M${(X0 + k * U + j * U / d).toFixed(1)} ${Y0} v${H}" stroke="#B59CF5" stroke-width="1.5"/>`;
         for (let j = 1; j < e; j++) s += `<path d="M${X0} ${(Y0 + H - j * H / e).toFixed(1)} h${W.toFixed(1)}" stroke="#B59CF5" stroke-width="1.5" stroke-dasharray="4 4"/>`;
         for (let i = 0; i < k; i++) s += ad1T(X0 + i * U + U / 2, Y0 + H + 24, '1', { s: 18, c: '#6A55D6' });
-        s += k5Fr(X0 + k * U + (W - k * U) / 2, Y0 + H + 22, `${rr}/${d}`, 12, '#1F7C94') + k5Fr(X0 - 24, yB + h / 2, `${c}/${e}`, 13, '#C2185B') + qzBadge(X0 + k * U / 2, yB + h / 2, 'ก', '#7B5CD6') + qzBadge(X0 + k * U + (W - k * U) / 2, yB + h / 2, 'ข', '#1F7C94');
+        s += k5Fr(X0 + k * U + (W - k * U) / 2, Y0 + H + 22, `${rr}/${d}`, 12, '#1F7C94') + k5Fr(X0 - 24, yB + h / 2, `${c}/${e}`, 13, '#C2185B') + qzBadge(X0 + k * U / 2, yB + h / 2, 'ก', '#7B5CD6') + qzBadge(X0 + k * U + (W - k * U) / 2, yB + h / 2, 'ข', '#1F7C94') + '</g>';
         s += k5Card(410, 62, 172, 228) + qzBadge(428, 104, 'ก', '#7B5CD6') + k5Expr(510, 104, [String(k), '×', `${c}/${e}`], 15) + ad1T(510, 146, '= ', { s: 16, c: '#C2185B', a: 'end' }) + k5Fr(536, 140, st.a ? pA : '?', 15, '#5B3FB8');
         s += qzBadge(428, 186, 'ข', '#1F7C94') + k5Expr(510, 186, [`${rr}/${d}`, '×', `${c}/${e}`], 15) + ad1T(510, 228, '= ', { s: 16, c: '#C2185B', a: 'end' }) + k5Fr(536, 222, st.b ? pB : '?', 15, '#1F7C94');
         s += ad1T(452, 274, 'รวม =', { s: 16, c: '#1E9C70', th: 1 }) + k5Fr(530, 268, st.done ? ans : '?', 15, '#1E9C70');
@@ -63991,9 +63993,8 @@ Object.assign(AD1_GAMES, {
       steps: [k5O(ans, [pA, k5M(k, rr * c, d * e), k5S(Tn + 1, Td), k5S(k * c + rr * c, d * e), k5M(k * c, rr * c, d * e)])], dots: () => [], doneMsg: () => `ถูกต้อง! ${m} × ${c}/${e} = ${pA} + ${pB} = ${ans}` }; },
 
   /* 517 จับคู่ส่วนกลับ */
-  c5fRecip: (_i, _b, _m, r) => { let a = 3, b = 5; for (let t = 0; t < 99; t++) { const bb = rnd(3, 9), aa = rnd(2, 9); if (aa !== bb && k5G(aa, bb) === 1) { a = aa; b = bb; break; } }
-    const n = rnd(2, 9), mk = () => { for (let t = 0; t < 99; t++) { const dd = rnd(2, 6), r2 = rnd(1, dd - 1), kk = rnd(1, 3); if (k5G(r2, dd) === 1) return [kk, r2, dd]; } return [1, 1, 2]; };
-    const [k, rr, d] = mk(), mx = k5M(k, rr, d), I = k * d + rr; let X2 = mk(); for (let t = 0; t < 20 && k5M(...X2) === mx; t++) X2 = mk(); const x2 = k5M(...X2), I2 = X2[0] * X2[2] + X2[1], R2 = `${X2[2]}/${I2}`;
+  c5fRecip: (_i, _b, _m, r) => { const n = rnd(2, 9), mk = () => { for (let t = 0; t < 99; t++) { const dd = rnd(2, 6), r2 = rnd(1, dd - 1), kk = rnd(1, 3); if (k5G(r2, dd) === 1) return [kk, r2, dd]; } return [1, 1, 2]; };
+    const [k, rr, d] = mk(), mx = k5M(k, rr, d), I = k * d + rr; let a = 3, b = 5; for (let t = 0; t < 99; t++) { const bb = rnd(3, 9), aa = rnd(2, 9); if (aa !== bb && k5G(aa, bb) === 1 && !(aa === d && bb === I) && !(aa === I && bb === d)) { a = aa; b = bb; break; } } /* v434: คู่ a/b ห้ามซ้ำค่ากับคู่จำนวนคละ (การ์ดซ้ำ → คีย์หาไม่เจอ) */ let X2 = mk(); for (let t = 0; t < 20 && k5M(...X2) === mx; t++) X2 = mk(); const x2 = k5M(...X2), I2 = X2[0] * X2[2] + X2[1], R2 = `${X2[2]}/${I2}`;
     const PAIRS = [[`${a}/${b}`, `${b}/${a}`], [`${n}`, `1/${n}`], [mx, `${d}/${I}`]], DEC = [`${I}/${d}`, `${d}/${rr}`, `${n}/${n + 1}`].filter((x, i, z) => !PAIRS.flat().some(p => Math.abs(k5V(p) - k5V(x)) < 1e-9) && z.indexOf(x) === i).slice(0, 2);
     const C = shuffle([...PAIRS.flat(), ...DEC]), inP = x => PAIRS.findIndex(p => p.includes(x)), mate = i => { const p = PAIRS[inP(C[i])]; return p ? C.indexOf(p[0] === C[i] ? p[1] : p[0]) : -1; };
     return { ready: false, init(st) { st.sel = -1; st.m = []; },
@@ -64540,7 +64541,7 @@ function k5eMeasure(kind, r) { const lv = r.lv || 0;
         st.w.forEach((id, i) => { const v = W.find(x => x[0] === id)[1], sz = v >= 1000 ? 26 : v >= 500 ? 22 : v >= 100 ? 18 : v >= 50 ? 14 : 11, x = rx - 52 + (i % 6) * 21, y = ry + 52 - Math.floor(i / 6) * 26; s += `<g class="${J && i === st.w.length - 1 ? 'k5-in' : ''}"><path d="M${(x - sz / 2).toFixed(1)} ${y.toFixed(1)} L${(x - sz / 3).toFixed(1)} ${(y - sz).toFixed(1)} H${(x + sz / 3).toFixed(1)} L${(x + sz / 2).toFixed(1)} ${y.toFixed(1)}Z" fill="#8E86B5" stroke="#4A3F7A" stroke-width="1.6"/></g>`; }); }
       else { const H = 200, top = 50, max = Math.ceil((T + 1) / 1000) * 1000, lvl = c / max * H, tg = T / max * H; s += `<rect x="70" y="${top}" width="150" height="${H}" rx="12" fill="#FBFDFF" stroke="#2F7BC0" stroke-width="3"/>` + (lvl > 4 ? `<rect class="${J ? 'k5-pop' : ''}" x="73" y="${(top + H - lvl).toFixed(1)}" width="144" height="${(lvl - 3).toFixed(1)}" rx="9" fill="#F6C85F" opacity=".85"/>` : '');
         for (let l = 1000; l <= max; l += 1000) s += `<path d="M70 ${top + H - l / max * H} h150" stroke="#2F7BC0" stroke-width="2" stroke-dasharray="6 4"/>` + ad1T(228, top + H - l / max * H + 5, `${l / 1000} ลิตร`, { s: 13, c: '#2F7BC0', th: 1, a: 'start' });
-        s += `<path d="M60 ${(top + H - tg).toFixed(1)} h170" stroke="#E5487A" stroke-width="3"/>` + ad1T(228, top + H - tg - 8, 'ขีดแดง', { s: 13, c: '#E5487A', th: 1, a: 'start' }); }
+        s += `<path d="M60 ${(top + H - tg).toFixed(1)} h170" stroke="#E5487A" stroke-width="3"/>` + ad1T(56, top + H - tg + 5, 'ขีดแดง', { s: 13, c: '#E5487A', th: 1, a: 'end' }); } /* v434: ป้ายขีดแดงอยู่ซ้ายถ้วย ไม่ทับป้ายลิตร */
       s += mass ? k5Card(214, 28, 172, 56, '#6A55D6') + ad1T(300, 50, 'ตุ้มรวม', { s: 13, c: '#6A55D6', th: 1 }) + ad1T(300, 76, `${fmt(c)} กรัม`, { s: 19, c: '#5B3FB8', th: 1 }) : k5Card(388, 34, 196, 74, '#6A55D6') + ad1T(486, 58, 'เทแล้ว', { s: 14, c: '#6A55D6', th: 1 }) + ad1T(486, 92, `${fmt(c)} มล.`, { s: 22, c: '#5B3FB8', th: 1 });
       if (!st.ready) W.forEach(([id, , t], q) => { s += `<g data-t="${id}" class="ad1-tap">${k5Card(24 + q * 112, 262, 104, 58, '#7B5CD6', '#F4EEFF')}${ad1T(76 + q * 112, 298, t, { s: 17, c: '#5B3FB8', th: 1 })}</g>`; });
       else s += k5Card(40, 258, 520, 62, '#1E9C70', '#E3F6EE') + ad1T(300, 297, `${big} ${U1} ${sm} ${U2}`, { s: 21, c: '#1E6B50', th: 1 });
@@ -65304,11 +65305,12 @@ function k5qBuild(c) { const NM = c.names || ['A', 'B', 'C', 'D'];
     ask: st => !st.ready ? `${c.ask} — แตะจุด ${c.need[st.k].nm}` : st.done ? c.doneAsk : c.qs[st.step],
     hint: st => !st.ready ? c.need[st.k].why : c.hs[st.step],
     draw(st) { let s = k5Bg({ gem: false }) + `<rect x="30" y="62" width="364" height="252" rx="14" fill="#fff" stroke="#DCD2EE" stroke-width="2"/>` + k5qGrid(!st.ready); const J = k5J(st), pts = c.given.map(g => g.p).concat(st.got);
+      const FL = st.ready && c.full ? c.order || ['A', 'B', 'C', 'D'] : []; s += '<g pointer-events="none">'; /* v434: เส้น/จุด/ป้ายไม่บังจุดบนกระดาน; ป้ายจุดยอดของรูปเต็มมาจาก k5qDraw ชุดเดียว (เดิมใช้ names → undefined, ป้ายซ้อน) */
       (c.lines || []).forEach(([a, b, col, dsh]) => { const A = k5qP(a), B = k5qP(b); s += k5kSeg(A, B, col || '#E5487A', 3, dsh ? ' stroke-dasharray="6 4"' : ''); });
-      if (st.ready && c.full) s += `<g class="${J ? 'k5-pop' : ''}">${k5qDraw(c.full(st), { marks: true, lab: c.order || NM })}</g>`;
+      if (st.ready && c.full) s += `<g class="${J ? 'k5-pop' : ''}">${k5qDraw(c.full(st), { marks: true, lab: FL })}</g>`;
       else { const G = c.given.map(g => g.p).concat(st.got); for (let i = 1; i < G.length && c.chain !== false; i++) s += k5kSeg(k5qP(G[i - 1]), k5qP(G[i]), '#6A55D6', 3); }
-      c.given.forEach(g => { const q = k5qP(g.p); s += `<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#6A55D6"/>` + ad1T(q[0] + (g.dx || -12), q[1] + (g.dy || -10), g.nm, { s: 16, c: '#4A3F7A' }); });
-      st.got.forEach((p, i) => { const q = k5qP(p); s += `<g class="${J && i === st.got.length - 1 ? 'k5-pop' : ''}"><circle cx="${q[0]}" cy="${q[1]}" r="7" fill="#E5487A"/>${ad1T(q[0] + 12, q[1] - 10, c.need[i].nm, { s: 16, c: '#C2185B' })}</g>`; });
+      c.given.forEach(g => { const q = k5qP(g.p); s += `<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#6A55D6"/>` + (FL.includes(g.nm) ? '' : ad1T(q[0] + (g.dx || -12), q[1] + (g.dy || -10), g.nm, { s: 16, c: '#4A3F7A' })); });
+      st.got.forEach((p, i) => { const q = k5qP(p); s += `<g class="${J && i === st.got.length - 1 ? 'k5-pop' : ''}"><circle cx="${q[0]}" cy="${q[1]}" r="7" fill="#E5487A"/>${FL.includes(c.need[i].nm) ? '' : ad1T(q[0] + 12, q[1] - 10, c.need[i].nm, { s: 16, c: '#C2185B' })}</g>`; }); s += '</g>';
       s += k5Card(404, 62, 186, 252, '#C9B4F2', '#FBF8FF'); (c.panel || []).forEach((t, i) => { s += k5Line(497, 94 + i * 30, t, 14.5, i === 0 ? '#5B3FB8' : '#2B2550'); });
       return s; },
     tap(id, st) { if (st.ready) return; const p = id.slice(1).split('_').map(Number), nd = c.need[st.k], ok = nd.ok ? nd.ok(p, st) : p[0] === nd.p[0] && p[1] === nd.p[1]; if (!ok) return { bad: nd.why }; st.got.push(p); st.k++; k5Mk(st); sfx.pop && sfx.pop(st.k + 4); if (st.k === c.need.length) st.ready = true; },
@@ -65321,7 +65323,7 @@ function k5qHeights(P, base) { const A = P[base], B = P[(base + 1) % 4], d = k5q
 
 Object.assign(AD1_GAMES, {
   /* 631 ชนิดของรูปสี่เหลี่ยม */
-  c5qKind: (_i, _b, _m, r) => { const lv = r.lv || 0, T = shuffle(lv === 0 ? ['sq', 're', 'pa', 'tr'] : lv === 1 ? ['rh', 'ki', 'pa', 're'] : shuffle(K5Q_T).slice(0, 4)), S = T.map(t => k5qMake(t, { W: 11 })), q2 = pick(['tr', 'ki', 'rh']);
+  c5qKind: (_i, _b, _m, r) => { const lv = r.lv || 0, T = shuffle(lv === 0 ? ['sq', 're', 'pa', 'tr'] : lv === 1 ? ['rh', 'ki', 'pa', 're'] : shuffle(K5Q_T).slice(0, 4)), S = T.map(t => k5qMake(t, { W: 11, H: 7 }).map(([x, y]) => [x, y + 1])) /* v434: เว้นแถวล่างสุดไว้ ป้ายจุดยอดไม่ทับป้ายคำตอบ */, q2 = pick(['tr', 'ki', 'rh']);
     const why = (t, j) => ({ sq: 'ด้านยาวเท่ากันทุกด้าน และมุมทุกมุมเป็นมุมฉาก', re: 'มุมทุกมุมเป็นมุมฉาก แต่ด้านยาวไม่เท่ากันทุกด้าน', rh: 'ด้านยาวเท่ากันทุกด้าน แต่มุมไม่ใช่มุมฉาก', pa: 'ด้านตรงข้ามขนานกัน 2 คู่ แต่ไม่มีมุมฉาก และด้านไม่เท่ากันทุกด้าน', tr: 'มีด้านขนานกันเพียง 1 คู่', ki: 'ด้านประชิดยาวเท่ากัน 2 คู่ ไม่มีด้านขนาน' })[t];
     return { ready: false, init(st) { st.k = 0; },
       ask: st => !st.ready ? `รูปที่ ${st.k + 1}/4 เป็นรูปสี่เหลี่ยมชนิดใด — แตะชื่อที่เจาะจงที่สุด` : st.done ? 'ถูกต้อง' : { tr: 'รูปสี่เหลี่ยมที่มีด้านขนานกันเพียง 1 คู่ เรียกว่าอะไร', ki: 'รูปสี่เหลี่ยมที่มีด้านประชิดยาวเท่ากัน 2 คู่ เรียกว่าอะไร', rh: 'รูปสี่เหลี่ยมที่ด้านยาวเท่ากันทุกด้านแต่ไม่มีมุมฉาก เรียกว่าอะไร' }[q2],
@@ -65445,7 +65447,7 @@ Object.assign(AD1_GAMES, {
    649 c5qPA    เชือกล้อมรูป: แบ่งเชือกตามลำดับ (จัตุรัส 4 ส่วน / ผืนผ้า ตัดด้านกว้างก่อน) → ด้าน → พื้นที่
    650 c5qComp  รูปตัว L: แตะด้านที่ยังไม่รู้ความยาว (หาจากด้านตรงข้าม) → ความยาวรอบรูป → พื้นที่
    ========================================================= */
-const k5qLab = (P, i, t, o = {}) => { const Q = P.map(k5qP), a = Q[i], b = Q[(i + 1) % P.length], cx = Q.reduce((s, q) => s + q[0], 0) / Q.length, cy = Q.reduce((s, q) => s + q[1], 0) / Q.length, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(m[0] - cx, m[1] - cy) || 1; return qzTag(m[0] + (m[0] - cx) / d * (o.off || 18), m[1] + (m[1] - cy) / d * (o.off || 18), t, { s: 13, f: '#fff', st: o.c || '#C9B4F2', c: o.c || '#4A3F7A', w: o.w || Math.max(40, String(t).length * 8 + 16), th: 1 }); };
+const k5qLab = (P, i, t, o = {}) => { const Q = P.map(k5qP), a = Q[i], b = Q[(i + 1) % P.length], cx = Q.reduce((s, q) => s + q[0], 0) / Q.length, cy = Q.reduce((s, q) => s + q[1], 0) / Q.length, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(m[0] - cx, m[1] - cy) || 1; return '<g pointer-events="none">' + qzTag(m[0] + (m[0] - cx) / d * (o.off || 18), m[1] + (m[1] - cy) / d * (o.off || 18), t, { s: 13, f: '#fff', st: o.c || '#C9B4F2', c: o.c || '#4A3F7A', w: o.w || Math.max(40, String(t).length * 8 + 16), th: 1 }) + '</g>'; }; /* v434: ป้ายความยาวไม่บังการแตะด้าน */
 function k5qHPick(c) { /* แตะความสูงที่ถูก: c = { P, fig (svg ต่อท้าย), cand: [{ a, b, ok, why, lab }], ask, panel(st), qs, hs, doneAsk, steps, msg } */
   const C = shuffle(c.cand.map((x, i) => ({ ...x, i }))), okI = C.findIndex(x => x.ok), NM = ['ก', 'ข', 'ค'];
   return { ready: false, init(st) { st.p = -1; },
@@ -65558,7 +65560,7 @@ Object.assign(AD1_GAMES, {
       hint: st => !st.f ? 'ส่วนเส้นประที่มุม' : st.step === 0 ? `${Wk} × ${Hk}` : `${big} − ส่วนที่เติม ${CW} × ${CH} = ${sm}`,
       draw(st) { let s = k5Bg({ gem: false }) + `<rect x="30" y="62" width="364" height="252" rx="14" fill="#fff" stroke="#DCD2EE" stroke-width="2"/>` + k5qGrid(false); const J = k5J(st);
         s += `<path d="${poly(P)}" fill="#EDE6FB" stroke="#6A55D6" stroke-width="3"/>` + `<g${st.f ? '' : ' data-t="m" class="ad1-tap"'}><path class="${st.f && J ? 'k5-pop' : ''}" d="${poly(M)}" fill="${st.f ? '#F7A8C8' : 'rgba(255,241,201,.7)'}" stroke="#E5487A" stroke-width="2.5" stroke-dasharray="6 4"/></g>` + `<g data-t="b" class="ad1-tap"><rect x="${k5qX(x0 + .3)}" y="${k5qY(y0 + .8)}" width="${K5Q_G * 1.2}" height="${K5Q_G * .5}" fill="transparent"/></g>`;
-        s += ad1T(k5qX(x0 + W / 2), k5qY(y0) + 20, `${Wk} ม.`, { s: 13, c: '#A87A0C', th: 1 }) + ad1T(k5qX(x0) - 6, k5qY(y0 + H / 2), `${Hk} ม.`, { s: 13, c: '#A87A0C', th: 1, a: 'end' }) + ad1T(k5qX(M[0][0] + cw / 2), k5qY(M[0][1] + ch / 2) + 5, `${CW} × ${CH}`, { s: 12, c: '#C2185B' });
+        s += '<g pointer-events="none">' + ad1T(k5qX(x0 + W / 2), k5qY(y0) + 20, `${Wk} ม.`, { s: 13, c: '#A87A0C', th: 1 }) + ad1T(k5qX(x0) - 6, k5qY(y0 + H / 2), `${Hk} ม.`, { s: 13, c: '#A87A0C', th: 1, a: 'end' }) + ad1T(k5qX(M[0][0] + cw / 2), k5qY(M[0][1] + ch / 2) + 5, `${CW} × ${CH}`, { s: 12, c: '#C2185B' }) + '</g>';
         s += k5Card(404, 62, 186, 252, '#C9B4F2', '#FBF8FF') + k5Line(497, 92, 'เติมแล้วลบ', 15, '#5B3FB8') + (st.f ? k5Line(497, 136, `เต็มรูป ${Wk} × ${Hk} = ${st.step > 0 || st.done ? big : '?'}`, 14) + k5Line(497, 168, `ส่วนที่เติม ${CW} × ${CH} = ${sm}`, 14, '#C2185B') + k5Line(497, 220, `รูปเดิม = ${st.done ? big - sm : '?'}`, 15, '#1E9C70') : '');
         return s; },
       tap(id, st) { if (st.f) return; if (id !== 'm') return { bad: 'แตะส่วนเส้นประที่มุมที่หายไป' }; st.f = true; st.ready = true; k5Mk(st); sfx.pop && sfx.pop(6); },
@@ -65630,7 +65632,7 @@ const k5vCube = (o, i, j, k, c = '#8EC5FA', cls = '', st = '') => `<g${cls ? ` c
 const k5vCubes = (o, A) => A.slice().sort((a, b) => (a.i + a.j + a.k) - (b.i + b.j + b.k) || a.k - b.k).map(c => k5vCube(o, c.i, c.j, c.k, c.c, c.cls, c.st)).join('');
 /* กล่อง L × W × H: x = { fill, st, op, hid (เส้นประ), tap (คำนำหน้า data-t ของหน้า t/r/l), fc (สีแต่ละหน้า), sw, cls } */
 function k5vBox(o, L, W, H, x = {}) { const P = (i, j, k) => k5vP(o, i, j, k), f = x.fill || '#DDEBFA', stc = x.st || '#3E6FB0', op = x.op == null ? 1 : x.op, k0 = x.k0 || 0;
-  const hid = () => [[[0, 0, k0], [L, 0, k0]], [[0, 0, k0], [0, W, k0]], [[0, 0, k0], [0, 0, H]]].map(([a, b]) => `<path d="M${k5vPt([P(...a), P(...b)])}" stroke="${stc}" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>`).join('');
+  const hid = () => '<g pointer-events="none">' + [[[0, 0, k0], [L, 0, k0]], [[0, 0, k0], [0, W, k0]], [[0, 0, k0], [0, 0, H]]].map(([a, b]) => `<path d="M${k5vPt([P(...a), P(...b)])}" stroke="${stc}" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>`).join('') + '</g>'; /* v434: เส้นประด้านหลังไม่บังการแตะหน้า */
   const F = { t: [[0, 0, H], [L, 0, H], [L, W, H], [0, W, H]], r: [[L, 0, H], [L, W, H], [L, W, k0], [L, 0, k0]], l: [[0, W, H], [L, W, H], [L, W, k0], [0, W, k0]] };
   let s = x.hid && op < 1 ? hid() : '';
   ['t', 'r', 'l'].forEach(k => { if (x.skip && x.skip.includes(k)) return; s += `<path${x.tap ? ` data-t="${x.tap}${k}" class="ad1-tap"` : ''} d="M${k5vPt(F[k].map(p => P(...p)))}Z" fill="${(x.fc && x.fc[k]) || k5vSh(f, k === 't' ? .3 : k === 'r' ? 0 : -.12)}" fill-opacity="${op}" stroke="${stc}" stroke-width="${x.sw || 2.2}" stroke-linejoin="round"/>`; });
@@ -65705,7 +65707,7 @@ Object.assign(AD1_GAMES, {
       steps: [k5vO(nm, Object.values(K5V_PN)), k5vO(Q[1], Q[2])], dots: () => [], doneMsg: () => `ถูกต้อง! ${nm} มีหน้า ${n + 2} สัน ${3 * n} จุดยอด ${2 * n}` }; },
 
   /* 663 ทรงสี่เหลี่ยมมุมฉาก: นับจุดยอด / สัน / หน้า */
-  c5vBox: (_i, _b, _m, r) => { const lv = r.lv || 0, L = rnd(3, 5), W = rnd(2, 3), H = rnd(2, 3), o = k5vFit(L, W, H, { x: 60, y: 82, w: 300, h: 210 }), X = [0, L], Y = [0, W], Z = [0, H];
+  c5vBox: (_i, _b, _m, r) => { const lv = r.lv || 0; let L, W, H, o; for (let t = 0; t < 60; t++) { L = rnd(3, 5); W = rnd(2, 3); H = rnd(2, 3); o = k5vFit(L, W, H, { x: 60, y: 82, w: 300, h: 210 }); const p0 = k5vP(o, 0, 0, 0), p7 = k5vP(o, L, W, H); if (Math.hypot(p0[0] - p7[0], p0[1] - p7[1]) > 34) break; } /* v434: จุดยอดด้านหลังไม่ทับจุดยอดหน้า */ const X = [0, L], Y = [0, W], Z = [0, H];
     const VT = []; X.forEach(i => Y.forEach(j => Z.forEach(k => VT.push([i, j, k])))); const ED = []; VT.forEach((a, p) => VT.forEach((b, q) => { if (q > p && [0, 1, 2].filter(d => a[d] !== b[d]).length === 1) ED.push([a, b]); }));
     const hidV = p => p[0] === 0 && p[1] === 0 && p[2] === 0, hidE = e => hidV(e[0]) || hidV(e[1]), dir = e => [0, 1, 2].find(d => e[0][d] !== e[1][d]), DC = ['#E5A92E', '#2F7BD0', '#1E9C70'], FC = { t: '#FFD27A', r: '#8EC5FA', l: '#7EDDB8' };
     const N = [8, 12, 3][lv], what = ['จุดยอด', 'สัน', 'หน้าที่มองเห็น'][lv], unit = ['จุด', 'เส้น', 'หน้า'][lv];
@@ -65720,7 +65722,7 @@ Object.assign(AD1_GAMES, {
         if (lv === 1) ED.forEach((e, q) => { const a = P(e[0]), b = P(e[1]), on = st.on.includes(q); s += `<g${on || st.ready ? '' : ` data-t="e${q}" class="ad1-tap"`}><path d="M${k5vPt([a, b])}" stroke="transparent" stroke-width="18"/><path class="${on && q === last && J ? 'k5-pop' : ''}" d="M${k5vPt([a, b])}" stroke="${on ? DC[dir(e)] : '#3E5F8A'}" stroke-width="${on ? 5 : 2.4}" stroke-dasharray="${hidE(e) ? '6 4' : ''}"/></g>`; });
         if (lv === 0) { s += [[0, 0, 0]].map(h0 => [[L, 0, 0], [0, W, 0], [0, 0, H]].map(b => `<path d="M${k5vPt([P(h0), P(b)])}" stroke="#3E5F8A" stroke-width="1.8" stroke-dasharray="5 4"/>`).join('')).join('');
           VT.forEach((v, q) => { const p = P(v), on = st.on.includes(q), nth = st.on.indexOf(q) + 1; s += `<g${on || st.ready ? '' : ` data-t="v${q}" class="ad1-tap"`}><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="16" fill="transparent"/><circle class="${on && q === last && J ? 'k5-pop' : ''}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${on ? 11 : 7}" fill="${on ? '#1E9C70' : hidV(v) ? '#fff' : '#E5487A'}" stroke="${on ? '#fff' : '#E5487A'}" stroke-width="2.4" stroke-dasharray="${hidV(v) && !on ? '3 2' : ''}"/>${on ? ad1T(p[0], p[1] + 4.5, nth, { s: 12, c: '#fff', th: 1 }) : ''}</g>`; }); }
-        if (lv === 2) st.on.forEach(f => { const c = { t: [L / 2, W / 2, H], r: [L, W / 2, H / 2], l: [L / 2, W, H / 2] }[f], p = P(c); s += `<g class="${f === last && J ? 'k5-pop' : ''}">${qzTag(p[0], p[1], '+ ตรงข้าม', { s: 11, f: '#fff', st: '#5B3FB8', c: '#5B3FB8', w: 74, th: 1 })}</g>`; });
+        if (lv === 2) st.on.forEach(f => { const c = { t: [L / 2, W / 2, H], r: [L, W / 2, H / 2], l: [L / 2, W, H / 2] }[f], p = P(c); s += `<g pointer-events="none" class="${f === last && J ? 'k5-pop' : ''}">${qzTag(p[0], p[1], '+ ตรงข้าม', { s: 11, f: '#fff', st: '#5B3FB8', c: '#5B3FB8', w: 74, th: 1 })}</g>`; });
         const cnt = lv === 2 ? st.on.length * 2 : st.on.length;
         s += k5vPanel([['นับจุดยอด', 'นับสัน', 'นับหน้า'][lv], lv === 2 ? `มองเห็น ${st.on.length} หน้า` : `นับได้ ${cnt} ${unit}`, lv === 2 ? `รวมตรงข้าม = ${cnt}` : '', ...(lv === 1 ? ['สีเหลือง: ยาว', 'สีฟ้า: กว้าง', 'สีเขียว: สูง'] : lv === 2 ? ['', 'หน้าที่อยู่ตรงข้าม', 'เท่ากันทุกประการ'] : ['', 'จุดขาวเส้นประ', 'คือจุดด้านหลัง'])], { c: [0, '#1E9C70', '#1E9C70', lv === 1 ? DC[0] : '#8E86B5', lv === 1 ? DC[1] : '#8E86B5', lv === 1 ? DC[2] : '#8E86B5'] });
         return s; },
@@ -65808,7 +65810,7 @@ Object.assign(AD1_GAMES, {
 
   /* 668 ความจุภายใน (หักความหนา) */
   c5vInner: (_i, _b, _m, r) => { const lv = r.lv || 0, t = lv === 0 ? 1 : pick([1, 2]), lid = lv === 2, iL = pick([20, 25, 30, 40]), iW = pick([10, 15, 20]), iH = pick([10, 15, 20]), oL = iL + 2 * t, oW = iW + 2 * t, oH = iH + (lid ? 2 : 1) * t, V = iL * iW * iH;
-    const ROW = [['ยาว', oL, 2], ['กว้าง', oW, 2], ['สูง', oH, lid ? 2 : 1]], o = k5vFit(oL / 10, oW / 10, oH / 10, { x: 44, y: 100, w: 220, h: 186, max: 44 }), l = oL / 10, w = oW / 10, h = oH / 10, tt = t / 10;
+    const ROW = [['ยาว', oL, 2], ['กว้าง', oW, 2], ['สูง', oH, lid ? 2 : 1]], o = k5vFit(oL / 10, oW / 10, oH / 10, { x: 44, y: 96, w: 190, h: 170, max: 44 }) /* v434: เว้นที่ให้ป้ายความยาวไม่ทับคำบรรยาย/ไม่ล้นกรอบ */, l = oL / 10, w = oW / 10, h = oH / 10, tt = t / 10;
     return { ready: false, init(st) { st.k = 0; },
       ask: st => !st.ready ? `กล่อง${lid ? 'มีฝาปิด' : 'ไม่มีฝา'} หนา ${t} ซม. — ด้าน${ROW[st.k][0]}ภายในต้องลบความหนาออกเท่าไร` : st.done ? `ความจุ ${fmt(V)} ลบ.ซม.` : 'ความจุภายในกี่ลูกบาศก์เซนติเมตร',
       hint: st => !st.ready ? (st.k < 2 ? `ผนังมีทั้งสองข้าง (${t} + ${t})` : lid ? 'มีทั้งก้นกล่องและฝา' : 'ไม่มีฝา มีแค่ก้นกล่องด้านล่าง') : `${iW} × ${iL} × ${iH}`,
@@ -65816,7 +65818,7 @@ Object.assign(AD1_GAMES, {
         s += k5vBox(o, l, w, h, { fill: '#E7C9A0', st: '#8A5A1E' });
         const inner = [[tt, tt, h], [l - tt, tt, h], [l - tt, w - tt, h], [tt, w - tt, h]].map(p => P(...p)); s += `<path d="M${k5vPt(inner)}Z" fill="${lid ? '#E7C9A0' : '#6B4A24'}" stroke="#8A5A1E" stroke-width="1.6"/>`;
         if (lid) { const o2 = { ...o, y: o.y - 26 }; s += k5vBox(o2, l, w, h + tt * 0, { fill: '#F0D9B5', st: '#8A5A1E', k0: h - tt * 1.4, sw: 1.8 }); s += ad1T(...k5vP(o2, l / 2, 0, h + .3), 'ฝาปิด', { s: 12, c: '#8A5A1E', th: 1 }); }
-        s += k5vLab(o, [0, w, 0], [l, w, 0], `${oL}`, -20, 16, '#8A5A1E') + k5vLab(o, [l, 0, 0], [l, w, 0], `${oW}`, 22, 16, '#8A5A1E') + k5vLab(o, [l, 0, 0], [l, 0, h], `${oH}`, 26, 0, '#8A5A1E') + ad1T(155, 300, `วัดภายนอก (ซม.) · หนา ${t} ซม.`, { s: 12, c: '#8A5A1E', th: 1 });
+        s += k5vLab(o, [0, w, 0], [l, w, 0], `${oL}`, -20, 16, '#8A5A1E') + k5vLab(o, [l, 0, 0], [l, w, 0], `${oW}`, 22, 16, '#8A5A1E') + k5vLab(o, [l, 0, 0], [l, 0, h], `${oH}`, 26, 0, '#8A5A1E') + ad1T(155, 306, `วัดภายนอก (ซม.) · หนา ${t} ซม.`, { s: 12, c: '#8A5A1E', th: 1 });
         s += k5Card(290, 62, 300, 252, '#C9B4F2', '#FBF8FF') + k5Line(440, 88, 'ขนาดภายใน (ซม.)', 15, '#5B3FB8');
         ROW.forEach(([nm, ov, m], q) => { const y = 106 + q * 66, dn = q < st.k; s += k5Line(368, y + 26, `${nm} ${ov}`, 15, '#2B2550');
           if (dn) s += `<g class="${J && q === st.k - 1 ? 'k5-pop' : ''}">${k5Line(505, y + 26, `${ov} − ${m * t} = ${ov - m * t}`, 15, '#1E9C70')}</g>`;
