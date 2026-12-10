@@ -1448,11 +1448,14 @@ function startBoss(li, opt = {}) {
    โหมดนี้ไม่บันทึกความคืบหน้า (SAVE ไม่ถูกเขียนลงเครื่อง) */
 let DEMO = false;
 function demoRoute() {
-  const m = location.hash.match(/^#demo-(?:(game|boss)-)?(\d+)(?:-(\d+))?$/); if (!m) return false;
+  const m = location.hash.match(/^#demo-(?:(game|boss)-)?(\d+)(?:\+(\d+))?(?:-(\d+))?$/); if (!m) return false;
   const k = LESSONS.findIndex(L => L.id === +m[2]); if (k < 0) return false;
+  if (m[3]) { const A = LESSONS[k], B = LESSONS.find(L => L.id === +m[3]); /* #demo-game-<a>+<b> = เกมรวมสองด่าน (เช่น นับ 1–5 กับ 6–10) */
+    if (B && B.game) { A.__demoG = A.__demoG || A.game; A.__demoT = A.__demoT || A.title; const g0 = A.__demoG; A.game = () => { const x = g0(), y = B.game(), out = []; for (let j = 0; j < Math.max(x.length, y.length); j++) { if (j < x.length) out.push(x[j]); if (j < y.length) out.push(y[j]); } return out; };
+      A.title = A.__demoT.replace(/หนึ่งถึงห้า และศูนย์$/, 'ศูนย์ถึงสิบ'); } }
   DEMO = true; window.__demo = true; document.documentElement.classList.add('demo');
-  if (m[1] === 'boss' && +m[3] > 0) { const L = LESSONS[k]; L.__demoEx = L.__demoEx || L.exam; L.exam = L.__demoEx.slice(0, +m[3]); try { Object.defineProperty(L, 'pass', { value: Math.max(1, L.exam.length - 1), configurable: true, writable: true }); } catch (e) { } } /* บางบอสมี pass เป็น getter */ /* #demo-boss-<id>-<n> = บอสสั้น n ข้อ */
-  if (m[1]) startGame(k); else startTeach(k, Math.min(+m[3] || 0, LESSONS[k].teach.length - 1));
+  if (m[1] === 'boss' && +m[4] > 0) { const L = LESSONS[k]; L.__demoEx = L.__demoEx || L.exam; L.exam = L.__demoEx.slice(0, +m[4]); try { Object.defineProperty(L, 'pass', { value: Math.max(1, L.exam.length - 1), configurable: true, writable: true }); } catch (e) { } } /* บางบอสมี pass เป็น getter */ /* #demo-boss-<id>-<n> = บอสสั้น n ข้อ */
+  if (m[1]) startGame(k); else startTeach(k, Math.min(+m[4] || 0, LESSONS[k].teach.length - 1));
   return true; }
 ensureArtDefs();
 HFX.ensure(); /* v412 (ผู้ใช้เจอ: เกมเสริมบางเกมภาพว่าง บน iPad/Safari) — เงา filter:url(#hfx-sh) ของ .ad1-tap/.ad1-new ต้องมีตั้งแต่เปิดเกม: Safari ไม่วาดของที่อ้าง filter ที่ยังไม่มี (เดิมสร้างเมื่อมีเกมเรียก sk1* ครั้งแรกเท่านั้น) */
