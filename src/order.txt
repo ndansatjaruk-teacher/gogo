@@ -270,6 +270,7 @@ grades/p1/p1od.js
 grades/p1/p1yd.js
 grades/p1/p1jd.js
 grades/p1/p1qd.js
+grades/p1/p1zd.js
 grades/m2/m2pd.js
 grades/m2/m2rd.js
 grades/m2/m2cd.js
