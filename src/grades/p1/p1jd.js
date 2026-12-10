@@ -89,7 +89,7 @@ const J1D_TEACH = {
       { ink: j1dB(52, 20, 20, 1.3) + h6dT(330, 54, '52', H6C.ink, 'r4d-big') + j1dB(57, 20, 104, 1.3) + h6dT(330, 138, '57', H6C.ink, 'r4d-big') + h6dT(250, 96, 'หลักสิบเท่ากัน → ดูหน่วย: 52 < 57', H6C.g, 'r4d-sm'), t: 'หลักสิบเท่ากัน ให้ดู<b>หลักหน่วย</b>: 52 < 57', clear: 1 }
     ], 'สิบก่อน → เท่ากันค่อยดูหน่วย', { W: 400, H: 180 }),
     ...s9dKeep(L, [0, 1]),
-    r4dShow('ใส่ > < หรือ =', { W: 360, H: 120, fig: h6dT(100, 70, '72', H6C.ink, 'r4d-big') + h6dT(180, 70, '□', H6C.o, 'r4d-big') + h6dT(260, 70, '69', H6C.ink, 'r4d-big'), q: '72 □ 69', steps: [{ ink: `<circle cx="91" cy="58" r="20" fill="none" stroke="${H6C.b}" stroke-width="2.6"/><circle cx="251" cy="58" r="20" fill="none" stroke="${H6C.b}" stroke-width="2.6"/>`, w: 'หลักสิบ: 7 กับ 6', n: '' }, { ink: '', w: '7 สิบ มากกว่า 6 สิบ', n: '' }, { ink: h6dT(180, 108, '>', H6C.p, 'r4d-big'), w: '72 > 69', n: '', ans: 1 }], fin: 'ปากเปิดหาจำนวนที่มากกว่า' }),
+    r4dShow('ใส่ > < หรือ =', { W: 360, H: 120, fig: h6dT(100, 70, '72', H6C.ink, 'r4d-big') + h6dT(180, 70, '□', H6C.o, 'r4d-big') + h6dT(260, 70, '69', H6C.ink, 'r4d-big'), q: '72 □ 69', steps: [{ ink: `<path d="M78 82 h20 M238 82 h20" stroke="${H6C.b}" stroke-width="4" stroke-linecap="round"/>`, w: 'หลักสิบ: 7 กับ 6', n: '' }, { ink: '', w: '7 สิบ มากกว่า 6 สิบ', n: '' }, { ink: '<rect x="160" y="36" width="40" height="46" fill="#fff"/>' + h6dT(180, 70, '>', H6C.p, 'r4d-big'), w: '72 > 69', n: '', ans: 1 }], fin: 'ปากเปิดหาจำนวนที่มากกว่า' }),
     w3dTry(L, 'เปรียบเทียบจำนวน')],
   278: L => [
     h6dB('เรียงลำดับจำนวน', [
