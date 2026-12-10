@@ -1301,7 +1301,7 @@ button.solidbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #E7E0D1}
 .hb-fig svg{height:100%;width:auto;display:block;overflow:visible}
 .hb-fig.bottle{width:calc(var(--u) * 1.15)}
 .hb-fig.bottle svg{width:100%}
-.hb-name{position:absolute;top:100%;margin-top:6px;white-space:nowrap;font-size:14px;font-weight:700;color:var(--ink-2)}
+.hb-name{position:absolute;top:100%;margin-top:6px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--ink-2)}
 .hb-col.on .hb-fig{filter:drop-shadow(0 0 0 2px #fff) drop-shadow(0 0 6px rgba(76,155,240,.8))}
 .hb-col.top .hb-name{color:var(--mint-2)}
 .hb-col.low .hb-name{color:var(--coral-2)}
@@ -3042,7 +3042,7 @@ svg .g5d-s{font:600 12.5px var(--font);fill:#4A4270}
 .g4tw td.bad{animation:shake .35s;background:#FFE1E4!important}
 .ia .g4tw td[data-k]{cursor:pointer}
 .g4tw td.g4-b{padding:3px!important}
-.g4chip{font-size:15px;white-space:nowrap}
+.g4chip{font-size:12.5px;white-space:nowrap}
 .g4-sfig{display:flex;justify-content:center;margin-top:6px}
 .g4-sfig .g4tw{font-size:14px}
 .exam-card .xchart .gch{width:min(520px,100%)}
@@ -5606,18 +5606,14 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .r4d-svg .j1d-n{font:800 10px var(--font-num)}
 
 /* v445 ตรวจ ป.2: ขนาดตัวอักษร/ปุ่มแตะ/สีหัวกล่อง */
-.ixs-v .p2track .p2t-n{font-size:15px}.ixs-v .p2track .p2t-name{font-size:19px}.ixs-v .p2track .p2t-v{font-size:16px}
 .ixbin[class*="ixb"] > b{background:color-mix(in srgb,var(--bc) 62%,#000)}.ixbin.ixb4 > b{background:color-mix(in srgb,var(--bc) 52%,#000)}
-.tkcal{max-width:520px}.tkc-g i{font-size:14px;padding:4px 0}.tkc-g span{min-height:36px;font-size:17px}.tkc-g span small{font-size:10.5px}
-.tkc-h{font-size:18px;color:#231C45}.tkc-g i{color:#231C45}
-.tk-24 .tkh{padding:10px 0;font-size:17px;min-height:40px}
+.tkc-h{color:#231C45}.tkc-g i{color:#231C45}
+.tk-24 .tkh{min-height:40px}
 .czbar .cz-b{width:42px;height:42px}
 .pp-slot{width:40px;height:40px}
-.btn.sm.p2flip{min-height:50px;padding:0 18px;font-size:17px}.s2slot.o{min-width:48px}.tkcal.ia .tkc-g i{padding:8px 0}
+.btn.sm.p2flip{min-height:44px}.s2slot.o{min-width:48px}
 .cvn-card{min-height:46px}
 .pchart .pc.t .pn{color:#1C6C9A}.pchart .pc.u .pn{color:#B23A4A}.pchart .pc.h .pn{color:#7A5600}
-.word.fnote{line-height:1.5} /* v445: สระบน-ล่างภาษาไทยไม่ชนกันเมื่อขึ้นบรรทัดใหม่ */
-.teach-card .tkcal.ia{zoom:1.22}
 
 /* v446 ม.1 ฐาน/เลขชี้กำลัง แฟลชการ์ด */
 .e3-fcs{gap:clamp(12px,2cqw,22px);justify-content:center;flex-wrap:wrap}
@@ -5631,14 +5627,9 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .e3-fcx{font:800 clamp(20px,2.4cqw,26px) var(--font-num);color:#6E6290}.e3-fcb{gap:6px}
 
 /* v446 ตรวจ ป.3 */
-.teach-card .w3tools,.teach-card .w3items{zoom:1.25}.teach-card .v3tl .v3mini{width:66px}.teach-card .v3tl .v3mini svg.v3jug{height:100px!important}.w3tl small{font-size:13px}.w3tools{gap:12px}
 .pc3-chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .pc3-tab tr.pc3-r > td{height:44px;padding-top:0;padding-bottom:0}
-.t6-q.mnq .mnled td{font-size:14px;padding:3px 6px}.t6-q.mnq .mnled .hd td{font-size:13px}.t6-q.mnq .mnled-t{font-size:15px}
 /* v447 ตรวจ ป.4 */
-.sidel .k3-fig .p4col.e4col,.k3-fig .p4col.e4col{font-size:clamp(40px,5cqw,56px)}
-.p4col.e4col .pn{font-size:12px}.p4col .pn{font-size:11px}
 /* v448 ตรวจ ป.5: พื้นที่แตะของจุดลาก/ปุ่มเล็ก */
 .fhalf-b{min-height:42px}
-.rl-mid{font-size:13px}
-.q5pb svg{width:min(540px,48cqw);height:auto}
+/* v449 (ผู้ใช้ขอ): คืนขนาดตัวอักษร/การขยายที่ปรับใน v444–v448 กลับเป็นขนาดเดิมทั้งหมด — คงไว้เฉพาะพื้นที่แตะ (min-height) และสี */
