@@ -5604,3 +5604,17 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 
 /* v444 ป.1 บทที่ 10 ตารางร้อยบนกระดาน */
 .r4d-svg .j1d-n{font:800 10px var(--font-num)}
+
+/* v445 ตรวจ ป.2: ขนาดตัวอักษร/ปุ่มแตะ/สีหัวกล่อง */
+.ixs-v .p2track .p2t-n{font-size:15px}.ixs-v .p2track .p2t-name{font-size:19px}.ixs-v .p2track .p2t-v{font-size:16px}
+.ixbin[class*="ixb"] > b{background:color-mix(in srgb,var(--bc) 62%,#000)}.ixbin.ixb4 > b{background:color-mix(in srgb,var(--bc) 52%,#000)}
+.tkcal{max-width:520px}.tkc-g i{font-size:14px;padding:4px 0}.tkc-g span{min-height:36px;font-size:17px}.tkc-g span small{font-size:10.5px}
+.tkc-h{font-size:18px;color:#231C45}.tkc-g i{color:#231C45}
+.tk-24 .tkh{padding:10px 0;font-size:17px;min-height:40px}
+.czbar .cz-b{width:42px;height:42px}
+.pp-slot{width:40px;height:40px}
+.btn.sm.p2flip{min-height:50px;padding:0 18px;font-size:17px}.s2slot.o{min-width:48px}.tkcal.ia .tkc-g i{padding:8px 0}
+.cvn-card{min-height:46px}
+.pchart .pc.t .pn{color:#1C6C9A}.pchart .pc.u .pn{color:#B23A4A}.pchart .pc.h .pn{color:#7A5600}
+.word.fnote{line-height:1.5} /* v445: สระบน-ล่างภาษาไทยไม่ชนกันเมื่อขึ้นบรรทัดใหม่ */
+.teach-card .tkcal.ia{zoom:1.22}

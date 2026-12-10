@@ -185,7 +185,7 @@ function simCmpUnits(pairs, words = ['ยาวกว่า', 'สั้นก�
 
 /* ---------- distance track (long jump / javelin) ---------- */
 function p2trackSVG(items, o = {}) {
-  const lo = o.lo, hi = o.hi, st = o.st, W = 560, x0 = 120, X = v => x0 + (v - lo) / (hi - lo) * (W - x0 - 20), rh = 34, H = items.length * rh + 46;
+  const lo = o.lo, hi = o.hi, st = o.st, W = 560, x0 = 120, X = v => x0 + (v - lo) / (hi - lo) * (W - x0 - 20), rh = o.rh || 34, H = items.length * rh + 46;
   let s = `<rect x="${x0}" y="4" width="${W - x0 - 20}" height="${items.length * rh + 4}" rx="6" fill="${o.sand ? '#FBE7B5' : '#DDF2C8'}"/>`;
   for (let v = lo; v <= hi; v += st) s += `<line x1="${X(v)}" x2="${X(v)}" y1="4" y2="${items.length * rh + 12}" stroke="#fff" stroke-width="1.6"/><text x="${X(v)}" y="${items.length * rh + 30}" text-anchor="middle" class="p2t-n">${o.lab ? o.lab(v) : v}</text>`;
   items.forEach((it, i) => { const yy = 8 + i * rh + rh / 2; s += `<text x="${x0 - 10}" y="${yy + 5}" text-anchor="end" class="p2t-name">${it.name}</text><line x1="${x0}" x2="${X(it.cm)}" y1="${yy}" y2="${yy}" stroke="#8C84A8" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${X(it.cm)}" cy="${yy}" r="7" fill="${PAL.coral[1]}" stroke="#fff" stroke-width="2"/><text x="${X(it.cm) + (X(it.cm) > W - 120 ? -12 : 12)}" y="${yy + 5}" text-anchor="${X(it.cm) > W - 120 ? 'end' : 'start'}" class="p2t-v">${mcTxt(it.cm, 1)}</text>`; });
@@ -434,7 +434,7 @@ const LESSONS_P2C3 = [
       ...pkF(P2W_EST, 2).map(([e, name, more]) => Q.meterJudge({ e, name, more }))]; }),
   L2L(3, 'หาดพุ่งแหลน', 'การเปรียบเทียบความยาว (1)', 'เปรียบเทียบความยาว (1)', 'เปรียบเทียบความยาวและความสูงที่เป็นเมตรและเซนติเมตร เรียงลำดับ และหาผลต่าง',
     [T('แตะ <b>2 ตัว</b> เพื่อเปรียบเทียบความสูง — ต่างกันกี่เซนติเมตร', 'แตะสองตัว เพื่อเปรียบเทียบความสูง ต่างกันกี่เซนติเมตร', el => el.append(simWall(P2L_T_WALL2, { max: 180, mc: true, mode: 'cmp' }))),
-     T('ผลกระโดดไกล — <b>แตะเรียงอันดับ</b> 1 2 3', 'ผลกระโดดไกล แตะเรียงอันดับ หนึ่ง สอง สาม', qPlay(Q.ixSort({ side: 'v', q: 'ใครได้อันดับ 1 2 3', items: P2L_T_JUMP.map(x => ({ label: x.name, v: x.cm })), dir: 'desc', k: 3, slotLabels: ['อันดับ 1', 'อันดับ 2', 'อันดับ 3'], fig: p2trackSVG(P2L_T_JUMP, { lo: 280, hi: 380, st: 20, sand: true, lab: v => mcTxt(v, 1) }) }), 'ไกลที่สุดได้อันดับ 1')),
+     T('ผลกระโดดไกล — <b>แตะเรียงอันดับ</b> 1 2 3', 'ผลกระโดดไกล แตะเรียงอันดับ หนึ่ง สอง สาม', qPlay(Q.ixSort({ side: 'v', q: 'ใครได้อันดับ 1 2 3', items: P2L_T_JUMP.map(x => ({ label: x.name, v: x.cm })), dir: 'desc', k: 3, slotLabels: ['อันดับ 1', 'อันดับ 2', 'อันดับ 3'], fig: p2trackSVG(P2L_T_JUMP, { lo: 280, hi: 380, st: 20, sand: true, rh: 54, lab: v => v % 100 ? '' : mcTxt(v, 1) }) }), 'ไกลที่สุดได้อันดับ 1')),
      T('ตัวอย่างทีละขั้น: 3 ม. 45 ซม. กับ 3 ม. 8 ซม.', 'ตัวอย่างทีละขั้น', p4ex([['① เทียบเมตร', '3 เมตร = 3 เมตร (เท่ากัน)'], ['② เทียบเซนติเมตร', '45 > 8'], ['สรุป', '3 ม. 45 ซม. ยาวกว่า 3 ม. 8 ซม. อยู่ 45 − 8 = 37 ซม.']], 'ต้นกล้ากระโดด<b>ไกลกว่า</b>ปุยฝ้าย <b>37 เซนติเมตร</b>'))],
     () => { const W = P2W_WALL10, I = W.items; return [p2wq(W, { i: 0 }), p2wq(W, { i: 1, j: 2, ask: 'word' }), Q.p2wallTap({ ...W, ask: pick(['tall', 'short']) }), p2wq(W, { i: 2, j: 3, ask: 'diff' }), p2wallSort(W, 'asc'),
       Q.ixSort({ q: 'ผลการแข่งขันพุ่งแหลน: ใครได้<span class="hl">เหรียญทอง เงิน ทองแดง</span>', items: P2W_JAV.map(x => ({ label: x.name, v: x.cm })), dir: 'desc', k: 3, slotLabels: ['เหรียญทอง', 'เหรียญเงิน', 'เหรียญทองแดง'], fig: p2trackSVG(P2W_JAV, { lo: 5100, hi: 5300, st: 50, lab: v => mcTxt(v, 1) }) }),

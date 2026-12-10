@@ -31,7 +31,7 @@ function s2builder(nums, res, o = {}) {
     if (!br) row.append(L, numSlot(0), opSlot(0), numSlot(1), R, opSlot(1), numSlot(2)); else row.append(numSlot(0), opSlot(0), L, numSlot(1), opSlot(1), numSlot(2), R);
     row.append(h('b', { class: 's2eq' }, '='), h('span', { class: 's2res' }, fmt(res))); };
   const expr = () => N.every(Boolean) && P.every(Boolean) ? (br ? `${N[0].v} ${P[0]} (${N[1].v} ${P[1]} ${N[2].v})` : `(${N[0].v} ${P[0]} ${N[1].v}) ${P[1]} ${N[2].v}`) : null;
-  const flip = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); if (row.dataset.done) return; br = 1 - br; sfx.tap(); draw(); } }, 'ย้ายวงเล็บ');
+  const flip = h('button', { class: 'btn sm ia p2flip', onclick: e => { e.stopPropagation(); if (row.dataset.done) return; br = 1 - br; sfx.tap(); draw(); } }, 'ย้ายวงเล็บ');
   draw(); const el = h('div', { class: 'colstack s2b' }, row, h('div', { class: 'cap ixcap' }, 'แตะตัวเลขและเครื่องหมายลงช่อง · แตะช่องเพื่อเอาออก'), pool, ops, flip, out);
   el.check = () => { const e = expr(); if (!e) return { ok: false, why: 'ใส่ตัวเลขและเครื่องหมายให้ครบทุกช่องก่อน' };
     let v; try { v = s2v(e); } catch (_) { v = NaN; } const ok = v === res;

@@ -527,7 +527,7 @@ function practicePad(guide, opts = {}) {
     if (!pad.strokes.length) { msg.textContent = 'ลองเขียนก่อนนะ'; return; }
     const free = r >= rounds - 1;
     const ok = free ? freeWriteCheck(pad.strokes, target, kindFree).ok : scoreTrace(pad, guide).pass;
-    if (ok) { fails = 0; sfx.ok(); r++; say(r >= rounds ? 'ฝึกครบแล้ว เก่งมาก' : 'เยี่ยม ครั้งต่อไป', true); setTimeout(render, 450); msg.textContent = 'สวยมาก!'; if (r >= rounds) confetti(14); }
+    if (ok) { fails = 0; sfx.ok(); r++; say(r >= rounds ? 'ฝึกครบแล้ว เก่งมาก' : 'เยี่ยม ครั้งต่อไป', true); setTimeout(render, 450); msg.textContent = 'สวยมาก!'; if (r >= rounds) { confetti(14); wrap.classList.add('done'); teachDone(wrap); } } /* v445 (ผู้ใช้ขอ: ต้องเขียนถูกครบ 4 ครั้งก่อนจึงไปต่อได้) */
     else { fails++; sfx.no(); msg.textContent = free ? 'ยังไม่ค่อยเหมือน ลองเขียนใหม่นะ' : 'เขียนให้ทับเส้นประให้ครบนะ'; if (free && fails >= 2) { ref.textContent = target; ref.style.display = ''; } }
   }
   const tools = h('div', { class: 'pad-tools' },

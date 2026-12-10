@@ -608,7 +608,7 @@ function teachGate(vis, onDone) {
   const check = () => { if (done) return; vis.querySelectorAll('button').forEach(b => { if (SEQ_BTN(b) && !seq.has(b) && b.offsetParent !== null) seq.add(b); });
     if (seq.size) { if ([...seq].every(fin) && expOK()) finish(); }
     else if ((exp().length && exp().length <= 16) || (cnt().length && cnt().length <= 16)) { if (expOK()) finish(); }
-    else if (taps >= 2) finish(); };
+    else if (taps >= 2 && !vis.querySelector('.trace.practice:not(.done)')) finish(); }; /* v445: หน้าฝึกเขียน 4 ครั้ง (practicePad) ไปต่อได้เมื่อเขียนถูกครบทุกครั้งเท่านั้น — practicePad ส่ง teachdone เอง */
   const mo = new MutationObserver(() => requestAnimationFrame(check)); mo.observe(vis, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style', 'disabled'] });
   vis.addEventListener('click', e => { if (e.target.closest('.restart')) return; const xe = e.target.closest(EXP_SEL); if (xe) { const k = exp().indexOf(xe); if (k >= 0) hit.add(hk(xe, k)); xe.dataset.tapped = 1; } /* v211: จำตำแหน่งด้วย — บางภาพวาดใหม่ทั้งตารางหลังแตะ */ const sb = e.target.closest('button'); if (sb && seq.has(sb)) sb.dataset.clicked = 1; if (e.target.closest('.ia, button, canvas, .tappable, .sc-it, .hc, .rp, .lu-kid, .sh-cell')) { taps++; requestAnimationFrame(check); } }, true);
   vis.addEventListener('pointerdown', e => { if (e.target.closest('canvas, .piece, .drag, .lb-knob')) { taps++; requestAnimationFrame(check); } }, true);
