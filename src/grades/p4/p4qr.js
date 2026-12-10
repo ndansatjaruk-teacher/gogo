@@ -97,7 +97,7 @@ Object.assign(AD1_GAMES, {
         if (st.ready) s += q4rPoly([A, ...S].map(([cc, rr]) => [X(cc), Y(rr)]), '#FFE3A8', '#1E9C70', 4);
         else if (pts.length > 1) s += `<path d="M${pts.map(([cc, rr]) => `${X(cc)} ${Y(rr)}`).join(' L')}" fill="none" stroke="#1E9C70" stroke-width="4"/>`;
         for (let cc = 0; cc < NC; cc++) for (let rr = 0; rr < NR; rr++) s += `<g${st.ready ? '' : ` data-t="g${cc}_${rr}" class="ad1-tap"`}><circle cx="${X(cc)}" cy="${Y(rr)}" r="15" fill="#FFFFFF01"/><circle cx="${X(cc)}" cy="${Y(rr)}" r="4" fill="#C9B07A"/></g>`;
-        pts.forEach(([cc, rr], i) => { s += `<circle cx="${X(cc)}" cy="${Y(rr)}" r="8" fill="#C2185B"/>` + ad1T(X(cc) - 14, Y(rr) + (rr === NR - 1 ? 26 : -12), ['A', ...NM][i], { s: 18, c: '#C2185B' }); });
+        pts.forEach(([cc, rr], i) => { s += `<circle pointer-events="none" cx="${X(cc)}" cy="${Y(rr)}" r="8" fill="#C2185B"/>` + ad1T(X(cc) - 14, Y(rr) + (rr === NR - 1 ? 26 : -12), ['A', ...NM][i], { s: 18, c: '#C2185B' }); });
         return s; },
       tap(id, st) { if (st.ready) return; const [cc, rr] = id.slice(1).split('_').map(Number), [tc, tr] = S[st.k], prev = st.k ? S[st.k - 1] : A; if (cc !== tc || rr !== tr) { const dx = Math.abs(cc - prev[0]), dy = Math.abs(rr - prev[1]); return { bad: dx && dy ? 'ด้านของรูปสี่เหลี่ยมมุมฉากต้องเป็นแนวตรง (ตั้งฉาก)' : `จุดนี้ห่าง ${dx || dy} ซม. — ต้องการ ${st.k === 1 ? a : b} ซม.` }; } st.k++; sfx.pop && sfx.pop(st.k + 3); if (st.k === 3) st.ready = true; },
       key: st => `g${S[st.k][0]}_${S[st.k][1]}`, solve(st) { st.k = 3; st.ready = true; },
@@ -118,7 +118,7 @@ Object.assign(AD1_GAMES, {
       steps: [q4rNO(2 * (a + b), [a * b, a + b, 2 * (a + b) + a])], dots: () => [], doneMsg: () => `ถูกต้อง! ${b} + ${a} + ${b} + ${a} = ${2 * (a + b)} ${u}` }; },
 
   /* 1485 รอบรูปหลายเหลี่ยม (ตัว L) */
-  c4rPolyP(_i, _b, _m, r) { const lv = r.lv || 0, G = q4rL(), { W, H, w, h } = G, k = Math.min(250 / H, 420 / W, 34), x0 = 300 - W * k / 2, y0 = 40;
+  c4rPolyP(_i, _b, _m, r) { const lv = r.lv || 0, G = q4rL(), { W, H, w, h } = G, k = Math.min(226 / H, 420 / W, 34), x0 = 300 - W * k / 2, y0 = 40; /* v436: เว้นที่ให้ป้ายด้านล่างไม่ทับแถบวิธีคิด */
     const V = [[0, 0], [W - w, 0], [W - w, h], [W, h], [W, H], [0, H]].map(([x, y]) => [x0 + x * k, y0 + y * k]), LEN = [W - w, h, w, H - h, W, H], miss = lv === 2 ? [1, 2] : [0, 3];
     return { ready: false, init(st) { st.f = []; },
       ask: st => !st.ready ? `รูปตัว L ยังไม่รู้ความยาว 2 ด้าน (?) — แตะด้านนั้นเพื่อคิดจากด้านตรงข้าม (${st.f.length}/2)` : st.done ? `รอบรูป = ${G.P} ซม.` : 'ความยาวรอบรูปเท่าใด',

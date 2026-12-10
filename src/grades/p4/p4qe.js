@@ -137,7 +137,8 @@ Object.assign(AD1_GAMES, {
       hint: st => !st.ready ? `เลขโดด ${F.join(', ')} หลังจุดอยู่หลักส่วนสิบ ส่วนร้อย ส่วนพัน ตามลำดับ` : `ตำแหน่งที่ ${pick1 + 1} หลังจุด = ส่วน${['สิบ', 'ร้อย', 'พัน'][pick1]}`,
       draw(st) { let s = q4Bg({ cactus: false }) + qzTag(300, 36, q4eS(V, dp), { s: 28, ...QZ_BLU, w: 180 });
         s += qzTag(300, 104, `${q4eS(V, dp)} = ${terms.map((t, i) => i < st.k ? t : '□').join(' + ')}`, { s: 22, ...QZ_GRN, w: 540, th: 1 });
-        cards.forEach((t, j) => { const used = terms.indexOf(t) >= 0 && terms.indexOf(t) < st.k, x = 300 - (cards.length - 1) * 54 + j * 108; s += j3Card(st.ready || used ? '' : 'c' + j, x - 48, 170, 96, 70, used, ad1T(x, 216, t, { s: 22 })); });
+        const step = Math.min(108, 580 / cards.length), cw = step - 10; /* v436: บัตร 6–7 ใบเคยล้นกรอบ (แตะใบริมไม่ได้) → ย่อระยะให้พอดี 600 */
+        cards.forEach((t, j) => { const used = terms.indexOf(t) >= 0 && terms.indexOf(t) < st.k, x = 300 - (cards.length - 1) * step / 2 + j * step; s += j3Card(st.ready || used ? '' : 'c' + j, x - cw / 2, 170, cw, 70, used, ad1T(x, 216, t, { s: cw < 90 ? 19 : 22 })); });
         return s; },
       tap(id, st) { if (st.ready) return; const t = cards[+id.slice(1)]; if (t !== terms[st.k]) return { bad: terms.includes(t) ? 'ยังไม่ใช่หลักนี้ เรียงจากหลักซ้าย' : `${t} ไม่ใช่ค่าของเลขโดดใน ${q4eS(V, dp)}` }; st.k++; sfx.pop && sfx.pop(st.k + 2); if (st.k === terms.length) st.ready = true; },
       key: st => 'c' + cards.indexOf(terms[st.k]), solve(st) { st.k = terms.length; st.ready = true; },

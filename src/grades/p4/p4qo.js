@@ -146,7 +146,7 @@ Object.assign(AD1_GAMES, {
 
   /* 483 เกลี่ยกองทรายให้เท่ากัน */
   c4oLevel(_i, _b, _m, r) { const lv = r.lv || 0, n = lv === 0 ? 3 : lv === 1 ? 4 : 5, avg = rnd(4, 8); let H; do { H = range(1, n).map(() => rnd(Math.max(1, avg - 4), avg + 4)); const d = n * avg - H.reduce((a, b) => a + b, 0); H[0] += d; } while (H.some(h => h < 1 || h > 12) || H.every(h => h === avg));
-    const tot = n * avg, NM = ['กอง ก', 'กอง ข', 'กอง ค', 'กอง ง', 'กอง จ'].slice(0, n), u = 22;
+    const tot = n * avg, NM = ['กอง ก', 'กอง ข', 'กอง ค', 'กอง ง', 'กอง จ'].slice(0, n), u = Math.min(22, 236 / Math.max(...H)); /* v436: กองสูง 12 ก้อนเคยล้นขอบบน */
     return { ready: false, init(st) { st.h = H.slice(); st.src = null; },
       ask: st => !st.ready ? `กองทราย ${n} กองสูงไม่เท่ากัน — แตะกองที่สูงกว่าแล้วแตะกองที่ต่ำกว่า เพื่อย้ายทีละก้อนจนทุกกองเท่ากัน` : st.done ? `ค่าเฉลี่ย = ${tot} ÷ ${n} = ${avg}` : st.step === 0 ? 'เมื่อเท่ากันแล้ว แต่ละกองสูงกี่ก้อน (ค่าเฉลี่ย)' : 'หาค่าเฉลี่ยด้วยประโยคใด',
       hint: st => !st.ready ? 'ย้ายจากกองที่สูงที่สุดไปกองที่ต่ำที่สุด' : st.step === 0 ? 'นับก้อนในกองหนึ่ง' : 'ค่าเฉลี่ย = ผลรวม ÷ จำนวนข้อมูล',

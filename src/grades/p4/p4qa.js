@@ -30,7 +30,7 @@ Object.assign(AD1_GEN, Object.fromEntries(['c4aGrid', 'c4aLine', 'c4aPart', 'c4a
 Object.assign(AD1_GAMES, {
   /* 1461 จุดบนตาราง */
   c4aGrid(_i, _b, _m, r) { const lv = r.lv || 0, C = ['A', 'B', 'C', 'D', 'E', 'F', 'G'], NC = 7, NR = 5, T = []; while (T.length < (lv === 2 ? 3 : 2)) { const p = [rnd(0, NC - 1), rnd(0, NR - 1)]; if (!T.some(q => q[0] === p[0] && q[1] === p[1])) T.push(p); }
-    const tag = ([c, rr]) => `(${C[c]}, ${rr + 1})`, PN = ['บ่อน้ำ', 'ต้นอินทผลัม', 'กระโจม'], Q = [rnd(0, NC - 1), rnd(0, NR - 1)], X = c => 90 + c * 70, Y = rr => 270 - rr * 52;
+    const tag = ([c, rr]) => `(${C[c]}, ${rr + 1})`, PN = ['บ่อน้ำ', 'ต้นอินทผลัม', 'กระโจม']; let Q; do { Q = [rnd(0, NC - 1), rnd(0, NR - 1)]; } while (T.some(([c, rr]) => rr === Q[1] && Math.abs(c - Q[0]) <= 1)); /* v436: P ไม่ทับหมุดและป้ายชื่อหมุด */ const X = c => 90 + c * 70, Y = rr => 270 - rr * 52;
     return { ready: false, init(st) { st.k = 0; },
       ask: st => !st.ready ? `ปักหมุด${PN[st.k]}ที่ตำแหน่ง ${tag(T[st.k])} — แตะจุดบนตาราง (คอลัมน์ ก่อน แล้วแถว)` : st.done ? `จุด P อยู่ที่ ${tag(Q)}` : 'จุด P (สีม่วง) อยู่ที่ตำแหน่งใด',
       hint: st => !st.ready ? `ไล่ไปทางขวาถึงคอลัมน์ ${C[T[st.k][0]]} แล้วขึ้นไปถึงแถว ${T[st.k][1] + 1}` : 'บอกตัวอักษรของคอลัมน์ก่อน แล้วบอกเลขแถว',
@@ -38,7 +38,7 @@ Object.assign(AD1_GAMES, {
         for (let c = 0; c < NC; c++) s += `<path d="M${X(c)} ${Y(0)} V${Y(NR - 1)}" stroke="#E0C690" stroke-width="2"/>` + ad1T(X(c), 304, C[c], { s: 17, c: '#6B3E12' });
         for (let rr = 0; rr < NR; rr++) s += `<path d="M${X(0)} ${Y(rr)} H${X(NC - 1)}" stroke="#E0C690" stroke-width="2"/>` + ad1T(56, Y(rr) + 6, rr + 1, { s: 17, c: '#6B3E12' });
         for (let c = 0; c < NC; c++) for (let rr = 0; rr < NR; rr++) s += `<g${st.ready ? '' : ` data-t="g${c}_${rr}" class="ad1-tap"`}><circle cx="${X(c)}" cy="${Y(rr)}" r="16" fill="#FFFFFF00"/><circle cx="${X(c)}" cy="${Y(rr)}" r="5" fill="#C9B07A"/></g>`;
-        T.slice(0, st.k).forEach(([c, rr], i) => { s += `<circle cx="${X(c)}" cy="${Y(rr)}" r="13" fill="${Q4_COL[i]}" stroke="#2B2550" stroke-width="2"/>` + ad1T(X(c), Y(rr) - 20, PN[i], { s: 12, c: '#2B2550', th: 1 }); });
+        T.slice(0, st.k).forEach(([c, rr], i) => { s += `<circle pointer-events="none" cx=""${X(c)}" cy="${Y(rr)}" r="13" fill="${Q4_COL[i]}" stroke="#2B2550" stroke-width="2"/>` + ad1T(X(c), Y(rr) - 20, PN[i], { s: 12, c: '#2B2550', th: 1 }); });
         if (st.ready) s += `<circle cx="${X(Q[0])}" cy="${Y(Q[1])}" r="12" fill="#7C5CE0" stroke="#fff" stroke-width="2"/>` + ad1T(X(Q[0]) + 18, Y(Q[1]) - 12, 'P', { s: 18, c: '#7C5CE0' });
         return s; },
       tap(id, st) { if (st.ready) return; const [c, rr] = id.slice(1).split('_').map(Number), [tc, tr] = T[st.k]; if (c !== tc || rr !== tr) return { bad: `จุดที่แตะอยู่ที่ (${C[c]}, ${rr + 1}) — ต้องการ ${tag(T[st.k])}` }; st.k++; sfx.pop && sfx.pop(st.k + 3); if (st.k === T.length) st.ready = true; },
@@ -107,13 +107,13 @@ Object.assign(AD1_GAMES, {
       steps: [q4aO('มากกว่า 180° แต่น้อยกว่า 360°', ['มากกว่า 90° แต่น้อยกว่า 180°', 'มากกว่า 0° แต่น้อยกว่า 90°'])], dots: () => [], doneMsg: () => `ถูกต้อง! ${A.map(q4aKind).join(' · ')}` }; },
 
   /* 1466 วัดขนาดมุม */
-  c4aMeasure(_i, _b, _m, r) { const lv = r.lv || 0, a = lv === 0 ? rnd(3, 8) * 10 : lv === 1 ? rnd(19, 34) * 5 : rnd(4, 16) * 10, left = lv === 2, V = [300, 260], R = 200, base = left ? 180 : 0, arm = left ? 180 - a : a, inner = left, ch = shuffle([a, 180 - a]), L3 = shuffle(Q4A_L.slice()).slice(0, 3);
+  c4aMeasure(_i, _b, _m, r) { const lv = r.lv || 0, a = lv === 0 ? rnd(3, 8) * 10 : lv === 1 ? rnd(19, 34) * 5 : rnd(4, 16) * 10, left = lv === 2, V = [300, 282], R = 180, base = left ? 180 : 0, arm = left ? 180 - a : a, inner = left, ch = shuffle([a, 180 - a]), L3 = shuffle(Q4A_L.slice()).slice(0, 3);
     return { ready: false, init(st) { st.p = null; },
       ask: st => !st.ready ? `วัด ∠${L3.join('')} — แขน ${L3[1]}${L3[0]} ทับเลข 0 ของวง${inner ? 'ใน (สีส้ม)' : 'นอก (สีน้ำเงิน)'} แตะตัวเลขที่แขนอีกข้างชี้` : st.done ? `∠${L3.join('')} = ${a}°` : `∠${L3.join('')} มีขนาดกี่องศา`,
       hint: st => !st.ready ? `เริ่มนับจาก 0 ของวงเดียวกับแขนฐาน (วง${inner ? 'ใน' : 'นอก'})` : `มุม${a < 90 ? 'แหลม เล็กกว่า 90°' : a > 90 ? 'ป้าน ใหญ่กว่า 90°' : 'ฉาก'}`,
       draw(st) { let s = `<rect width="600" height="340" fill="#FFF8EA"/>` + q4aProt(V, R, 0) + q4aRay(V, base, R + 40, '#2B2550', 4) + q4aRay(V, arm, R + 40, '#C2185B', 4);
-        const E0 = q4aP(V, R + 22, base), E1 = q4aP(V, R + 30, arm); s += ad1T(E0[0], E0[1] - 8, L3[0], { s: 20 }) + ad1T(E1[0] + 12, E1[1], L3[2], { s: 20, c: '#C2185B' }) + ad1T(V[0], V[1] + 30, L3[1], { s: 20 });
-        const P = q4aP(V, R + 4, arm); ch.forEach((v, j) => { const x = P[0] + (j ? 54 : -54), y = Math.max(40, P[1] - 30); s += `<g${st.ready ? '' : ` data-t="n${v}" class="ad1-tap"`}><rect x="${x - 30}" y="${y - 20}" width="60" height="36" rx="10" fill="${v === a ? (st.ready ? '#D9F2E7' : '#FFFDF6') : '#FFFDF6'}" stroke="${(v === a) === !inner ? '#1E5FA8' : '#C2410C'}" stroke-width="2.5"/>${ad1T(x, y + 6, v, { s: 18, c: (v === a) === !inner ? '#1E5FA8' : '#C2410C' })}</g>`; });
+        const E0 = q4aP(V, R + 22, base), E1 = q4aP(V, R + 62, arm); s += ad1T(E0[0], E0[1] - 8, L3[0], { s: 20 }) + ad1T(E1[0], E1[1] + 7, L3[2], { s: 20, c: '#C2185B' }) + ad1T(V[0], V[1] + 30, L3[1], { s: 20 });
+        const P = q4aP(V, R + 30, arm), ta = arm * Math.PI / 180; ch.forEach((v, j) => { const sg = j ? 1 : -1, x = P[0] + sg * 40 * Math.sin(ta), y = Math.max(30, P[1] + sg * 40 * Math.cos(ta)); /* v436: ป้ายตัวเลขอยู่นอกวง ไม่ทับสเกล 60/140 */ s += `<g${st.ready ? '' : ` data-t="n${v}" class="ad1-tap"`}><rect x="${x - 30}" y="${y - 20}" width="60" height="36" rx="10" fill="${v === a ? (st.ready ? '#D9F2E7' : '#FFFDF6') : '#FFFDF6'}" stroke="${(v === a) === !inner ? '#1E5FA8' : '#C2410C'}" stroke-width="2.5"/>${ad1T(x, y + 6, v, { s: 18, c: (v === a) === !inner ? '#1E5FA8' : '#C2410C' })}</g>`; });
         return s; },
       tap(id, st) { if (st.ready) return; const v = +id.slice(1); if (v !== a) return { bad: `${v} อ่านจากวง${inner ? 'นอก' : 'ใน'} แต่แขนฐานอยู่ที่ 0 ของวง${inner ? 'ใน' : 'นอก'}` }; st.ready = true; sfx.pop && sfx.pop(5); },
       key: () => 'n' + a, solve(st) { st.ready = true; },
@@ -125,7 +125,7 @@ Object.assign(AD1_GAMES, {
       ask: st => !st.ready ? 'วัดมุมเล็ก (สีชมพู) ก่อน — แตะตัวเลขที่อ่านจากวงที่แขนฐานอยู่ที่ 0' : st.done ? `มุมกลับ = 360° − ${a}° = ${360 - a}°` : 'มุมกลับ (สีม่วง) มีขนาดกี่องศา',
       hint: st => !st.ready ? 'แขนฐานทับ 0 ของวงนอก (สีน้ำเงิน)' : `มุมรอบจุด = 360° → 360 − ${a}`,
       draw(st) { let s = `<rect width="600" height="340" fill="#FFF8EA"/>` + (st.ready ? q4aArc(V, a, 360, 46, '#7C5CE0', '#C9B4F2') : '') + q4aProt(V, R, 0) + q4aRay(V, 0, R + 30) + q4aRay(V, a, R + 30, '#C2185B') + q4aArc(V, 0, a, 30, '#E5487A', '#F49AC1');
-        const P = q4aP(V, R + 4, a); ch.forEach((v, j) => { const x = P[0] + (j ? 54 : -54), y = Math.max(34, P[1] - 30); s += `<g${st.ready ? '' : ` data-t="n${v}" class="ad1-tap"`}><rect x="${x - 30}" y="${y - 20}" width="60" height="36" rx="10" fill="#FFFDF6" stroke="${v === a ? '#1E5FA8' : '#C2410C'}" stroke-width="2.5"/>${ad1T(x, y + 6, v, { s: 18, c: v === a ? '#1E5FA8' : '#C2410C' })}</g>`; });
+        const P = q4aP(V, R + 34, a), ta = a * Math.PI / 180; ch.forEach((v, j) => { const sg = j ? 1 : -1, x = P[0] + sg * 34 * Math.sin(ta), y = Math.max(30, P[1] + sg * 34 * Math.cos(ta)); /* v436: ป้ายตัวเลขอยู่นอกวงโพรแทรกเตอร์ ไม่ทับสเกล */ s += `<g${st.ready ? '' : ` data-t="n${v}" class="ad1-tap"`}><rect x="${x - 30}" y="${y - 20}" width="60" height="36" rx="10" fill="#FFFDF6" stroke="${v === a ? '#1E5FA8' : '#C2410C'}" stroke-width="2.5"/>${ad1T(x, y + 6, v, { s: 18, c: v === a ? '#1E5FA8' : '#C2410C' })}</g>`; });
         if (st.ready) s += qzTag(470, 300, `มุมเล็ก ${a}°`, { s: 16, ...QZ_RED, w: 130 }); return s; },
       tap(id, st) { if (st.ready) return; const v = +id.slice(1); if (v !== a) return { bad: `${v} อ่านจากวงใน แต่แขนฐานอยู่ที่ 0 ของวงนอก` }; st.ready = true; sfx.pop && sfx.pop(5); },
       key: () => 'n' + a, solve(st) { st.ready = true; },
