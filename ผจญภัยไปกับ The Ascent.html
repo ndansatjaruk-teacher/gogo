@@ -5645,6 +5645,10 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 /* v447 ตรวจ ป.4 */
 .sidel .k3-fig .p4col.e4col,.k3-fig .p4col.e4col{font-size:clamp(40px,5cqw,56px)}
 .p4col.e4col .pn{font-size:12px}.p4col .pn{font-size:11px}
+/* v448 ตรวจ ป.5: พื้นที่แตะของจุดลาก/ปุ่มเล็ก */
+.fhalf-b{min-height:42px}
+.rl-mid{font-size:13px}
+.q5pb svg{width:min(540px,48cqw);height:auto}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -12235,7 +12239,7 @@ function chartSVG(spec, st = {}) {
   spec.cats.forEach((c, ci) => { const cx = x0(ci) + band / 2, lines = String(c).split('\n'), hl = st.hlc && st.hlc.includes(ci);
     lines.forEach((ln, k) => s += `<text x="${cx}" y="${base + 22 + k * 15}" text-anchor="middle" class="gc${hl ? ' on' : ''}">${ln}</text>`); });
   // legend
-  if (ns > 1) { let lx = W - MR - spec.series.reduce((a, se) => a + 34 + se.name.length * 10.5, 0); spec.series.forEach((se, si) => { const off = st.off && st.off.includes(si); s += `<g class="glg${off ? ' off' : ''}" data-s="${si}"><rect x="${lx}" y="10" width="16" height="16" rx="4" fill="${col(si)}"/><text x="${lx + 22}" y="23" class="gl">${se.name}</text></g>`; lx += 34 + se.name.length * 10.5; }); }
+  if (ns > 1) { let lx = W - MR - spec.series.reduce((a, se) => a + 34 + se.name.length * 10.5, 0); spec.series.forEach((se, si) => { const off = st.off && st.off.includes(si); s += `<g class="glg${off ? ' off' : ''}" data-s="${si}"><rect x="${lx - 6}" y="0" width="${34 + se.name.length * 10.5}" height="36" rx="8" fill="transparent"/><rect x="${lx}" y="10" width="16" height="16" rx="4" fill="${col(si)}"/><text x="${lx + 22}" y="23" class="gl">${se.name}</text></g>`; lx += 34 + se.name.length * 10.5; }); }
   const lab = (x, yy, v, rot, si) => spec.nolab && !(st.show && st.show.includes(si)) ? '' : rot ? `<text transform="translate(${x + 4} ${yy - 6}) rotate(-90)" class="gv">${gNum(v)}</text>` : `<text x="${x}" y="${yy - 7}" text-anchor="middle" class="gv">${gNum(v)}</text>`;
   if (!line) {
     const gw = band * (ns > 1 ? .78 : .5), bw = gw / ns, rot = ns > 1 || vals.some(v => v.some(x => gNum(x).length > 5));
@@ -17200,7 +17204,7 @@ function simQuadType(kind, mode = 'kind') {
     const dsegs = on.dlen && d ? [{ a: g.p[0], b: d.O, col: '#7E6ED6', w: 0.01, label: `AC = ${q5cm(dl[0])}`, off: 14 }, { a: d.O, b: g.p[3], col: '#3D8BD9', w: 0.01, label: `BD = ${q5cm(dl[1])}`, off: 14 }] : [];
     const handles = Object.keys(G.drag).map(i => `<circle class="t6-h drag q5t-h" data-i="${i}" cx="${g.p[i][0]}" cy="${g.p[i][1]}" r="12" fill="#7E6ED6" fill-opacity=".85" stroke="#fff" stroke-width="2.6"/>`).join('');
     fig.innerHTML = polySVG(g.p, { W: 440, H: 300, names: Q5NM, fill: '#FFD27A', ticks: on.ticks ? I.ticks : null, par: on.par ? I.par : null, rightMarks: !!on.right, angles: on.angles ? [true, true, true, true] : null, sides: on.lens ? g.L.map(l => `${q5cm(l)} ซม.`) : null,
-      diags: on.diags ? [[0, 2], [1, 3]] : [], segs: [...segs, ...dsegs], extra: extra + handles });
+      diags: on.diags ? [[0, 2], [1, 3]] : [], segs: [...segs, ...dsegs], extra: extra + handles }).replace('viewBox="0 0 440 300"', 'viewBox="-10 -24 460 350"'); /* v448: ชื่อจุดบนสุด/ล่างสุด (เช่นรูปว่าว) ไม่หลุดขอบ */
     // v128 (ผู้ใช้ขอ): จองที่ไว้ครบทุกขั้นตั้งแต่แรก (แถวที่ยังไม่ถึงมองไม่เห็น) — ปุ่ม “ขั้นต่อไป” อยู่กับที่ด้านล่างเสมอ
     list.innerHTML = steps.map((st, i) => `<div class="fst-row${i === k - 1 ? ' cur' : ''}${i >= k ? ' q5t-ghost' : ''}"><b>${st[0]}</b><span>${st[1](g)}</span></div>`).join('');
     out.innerHTML = mode === 'diag' ? `<b>${N}</b>: เส้นทแยงมุม${Q5D[kind]}` : `ครบทุกข้อ → เป็น<b>${N}</b>`; out.classList.toggle('q5t-ghost', k < steps.length); };
@@ -17274,10 +17278,10 @@ const q5cons = k => c8col(simLayers(...Q5C[k]));
 
 /* ---------- L10–L12: parallelogram base & height, area ---------- */
 function simParaBase() {
-  let base = 0; const P = [[0, 0], [6, 0], [9, 4], [3, 4]], out = fNote(), fig = h('div', { class: 't6-board' }), H = [4, 4.8];
+  let base = 0; const P = [[0, 0], [6, 0], [9, 4], [3, 4]], out = fNote(), fig = h('div', { class: 't6-board q5pb' }), H = [4, 4.8];
   const draw = () => { const k = base === 0 ? 0 : 1, A = P[k], B = P[k + 1], v = (k + 2) % 4, d = q5v(A, B), L = q5len(d), u = d.map(x => x / L), w = q5v(A, P[v]), t = w[0] * u[0] + w[1] * u[1], F = [A[0] + u[0] * t, A[1] + u[1] * t];
     const ext = t > L ? [{ a: B, b: F, col: '#9790B0', w: 1.6 }] : t < 0 ? [{ a: A, b: F, col: '#9790B0', w: 1.6 }] : [];
-    fig.innerHTML = polySVG(P, { fit: true, W: 440, H: 270, pad: 52, fitPts: [F], names: ['A', 'B', 'C', 'D'], fill: '#C4B5FD', par: { 0: 1, 1: 1, 2: 1, 3: 1 }, sides: base === 0 ? ['ฐาน 6 ซม.', '5 ซม.', null, null] : ['6 ซม.', 'ฐาน 5 ซม.', null, null],
+    fig.innerHTML = polySVG(P, { fit: true, W: 440, H: 270, pad: 52, fitPts: [F], names: ['A', 'B', 'C', 'D'], fill: '#C4B5FD', par: { 0: 1, 1: 1, 2: 1, 3: 1 }, sides: base === 0 ? ['ฐาน 6 ซม.', null, null, null] : ['6 ซม.', 'ฐาน 5 ซม.', null, null],
       segs: [...ext, { a: P[v], b: F, label: `สูง ${H[base]}`, off: 20, col: '#E5487A' }], rms: [[P[v], F, t > L ? A : B]], rightMarks: false });
     out.innerHTML = `ฐาน ${base === 0 ? 'AB = 6' : 'BC = 5'} ซม. · ความสูง = ระยะห่างระหว่าง<b>ฐานกับด้านที่ขนานกับฐาน</b> = ${H[base]} ซม.${base === 1 ? ' (ต่อฐานออกไป)' : ''} → ${base === 0 ? 6 : 5} × ${H[base]} = <b>24 ตร.ซม.</b> เท่ากันทั้งสองแบบ`; };
   const btn = [0, 1].map(b => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); base = b; sfx.pop(b + 1); draw(); } }, b ? 'ใช้ BC เป็นฐาน' : 'ใช้ AB เป็นฐาน'));
@@ -58294,6 +58298,8 @@ LESSONS_P5C6.forEach(L => { const f = L5D_TEACH[L.id]; if (f) { L.__old = L.teac
    + แตะชิปแทน simQuadBuild simParaArea simTrap ปุ่ม + −) → ② ทำให้ดู (ดินสอ) → ③ ลองทำ · ตัด dcWalk dcStory q5ex · วางต่อจาก p5gd.js
    ไม่แก้ p5q.js (ด่านสร้างรูปและเกมเดิมคงไว้)
    ========================================================= */
+/* v448: หน้าเดิมที่สอนเป็นขั้นตอน (q5cons) = ทำให้ดู · หน้าสร้างจริง (cnsFree) = ลองทำ — ลำดับ ดูภาพ → ลงมือเอง → ทำให้ดู → ลองทำ */
+const q5dAs = (L, i, kind) => { const o = (L.__old || [])[i]; return o ? { ...o, t: `<b>${kind}</b> — ${String(o.t).replace(/<\/?b>/g, '').replace(/^ลองสร้างจริง:\s*/, 'สร้างจริง: ')}`, s: `${kind} ${r4dTxt(o.t)}` } : null; };
 const R5C = { sq: '#8EC5FA', rect: '#7EDDB8', rhom: '#F9A8D4', para: '#9BE3E0', trap: '#FFD27A', kite: '#FFB38A' };
 /* small quad from Q5_PRE (400×260 frame) at (x, y) scaled k */
 const r5dQ = (kind, x, y, k = .4, lab = true) => `<g transform="translate(${a4n(x)} ${a4n(y)}) scale(${k})">${k7dPath(Q5_PRE[kind], R5C[kind])}</g>` + (lab ? h6dT(x + 200 * k, y + 262 * k + 18, Q5N[kind].replace('รูปสี่เหลี่ยม', '').replace('รูป', ''), H6C.ink, 'r4d-sm') : '');
@@ -58335,11 +58341,11 @@ const R5D_TEACH = {
 
   /* 4 สร้างด้านขนาน */
   634: L => [
-    h6dB('กำหนดด้าน 2 ด้านและมุม', [[r5dCm([[0, 0], [5, 0], [5 + 3 * Math.cos(r5dDeg(60)), 3 * Math.sin(r5dDeg(60))], [3 * Math.cos(r5dDeg(60)), 3 * Math.sin(r5dDeg(60))]], 200, 110, 34, R5C.para), 'AB = 5 ซม. มุม A = 60° AD = 3 ซม. → สี่เหลี่ยมด้านขนาน'],
-      [h6dT(200, 226, 'มุม A = 90° → ผืนผ้า · AB = AD → ขนมเปียกปูน'.replace(' · ', ', '), H6C.p, 'r4d-sm'), 'เปลี่ยนมุมเป็น 90° ได้ผืนผ้า เปลี่ยนด้านให้เท่ากันได้ขนมเปียกปูน']], 'ด้านขนานสร้างได้จาก 2 ด้านกับมุมระหว่างด้าน', { H: 226 }),
+    h6dB('กำหนดด้าน 2 ด้านและมุม', [[r5dCm([[0, 0], [5, 0], [5 + 3 * Math.cos(r5dDeg(60)), 3 * Math.sin(r5dDeg(60))], [3 * Math.cos(r5dDeg(60)), 3 * Math.sin(r5dDeg(60))]], 200, 92, 34, R5C.para), 'AB = 5 ซม. มุม A = 60° AD = 3 ซม. → สี่เหลี่ยมด้านขนาน'],
+      [h6dT(200, 184, 'มุม A = 90° → ผืนผ้า', H6C.p, 'r4d-sm') + h6dT(200, 212, 'AB = AD → ขนมเปียกปูน', H6C.p, 'r4d-sm'), 'เปลี่ยนมุมเป็น 90° ได้ผืนผ้า เปลี่ยนด้านให้เท่ากันได้ขนมเปียกปูน']], 'ด้านขนานสร้างได้จาก 2 ด้านกับมุมระหว่างด้าน', { H: 226 }),
     r5dChip('แตะเลือกมุม A และ AD', 'AB = 5 ซม. แตะเลือก<b>มุม A และ AD</b>', [[60, 3], [90, 3], [90, 5], [60, 5]], ([a, d]) => `${a}°, ${d} ซม.`, v => { if (v == null) return { s: h6dT(200, 100, 'มุม A = ? AD = ?', '#8E86B0', 'r4d-tx'), H: 200, note: 'แตะตัวเลือกด้านล่าง' };
       const [a, d] = v, P = [[0, 0], [5, 0], [5 + d * Math.cos(r5dDeg(a)), d * Math.sin(r5dDeg(a))], [d * Math.cos(r5dDeg(a)), d * Math.sin(r5dDeg(a))]]; return { s: r5dCm(P, 200, 100, 28, R5C.para) + h6dT(200, 190, r5dKind(P), H6C.g, 'r4d-tx'), H: 204, note: `มุม A ${a}° AD ${d} ซม. ได้<b>${r5dKind(P)}</b>` }; }),
-    ...s9dKeep(L, [1, 2]),
+    q5dAs(L, 1, 'ทำให้ดู'), q5dAs(L, 2, 'ลองทำ'),
     f6dTry(634, () => Q.dPick({ q: 'สร้างรูปสี่เหลี่ยมด้านขนานที่ AB = AD = 4 ซม. และมุม A = 90° จะได้รูปใด', opts: ['รูปสี่เหลี่ยมจัตุรัส', 'รูปสี่เหลี่ยมผืนผ้า', 'รูปสี่เหลี่ยมขนมเปียกปูน'], right: 'รูปสี่เหลี่ยมจัตุรัส' }), 'รูปที่สร้างได้')],
 
   /* 5 สร้างรูปว่าว */
@@ -58347,7 +58353,7 @@ const R5D_TEACH = {
     return [
       h6dB('สร้างรูปว่าว', [[r5dCm(kite(4.5), 200, 110, 30, R5C.kite), 'AB = AD = 3 ซม. มุม A = 100° CB = CD = 4.5 ซม.'], [h6dT(200, 226, 'ด้านประชิดเท่ากัน 2 คู่', H6C.p, 'r4d-tx'), 'ว่าว: AB = AD และ CB = CD']], 'รูปว่าวสร้างจากด้านประชิดที่เท่ากัน 2 คู่', { H: 242 }),
       r5dChip('แตะเลือกความยาว CB = CD', 'AB = AD = 3 ซม. มุม A 100° แตะเลือก<b>CB = CD</b>', [3, 4, 5], c => `${c} ซม.`, c => c == null ? { s: h6dT(200, 100, 'CB = CD = ?', '#8E86B0', 'r4d-tx'), H: 200, note: 'แตะความยาวด้านล่าง' } : { s: r5dCm(kite(c), 200, 96, 24, R5C.kite) + h6dT(200, 190, c === 3 ? 'ด้านเท่ากันทุกด้าน → ขนมเปียกปูน' : 'รูปว่าว', H6C.g, 'r4d-tx'), H: 204, note: c === 3 ? 'ทุกด้านยาว 3 ซม. ได้<b>รูปสี่เหลี่ยมขนมเปียกปูน</b>' : `CB = CD = ${c} ซม. ได้<b>รูปว่าว</b>` }),
-      ...s9dKeep(L, [1, 2]),
+      q5dAs(L, 1, 'ทำให้ดู'), q5dAs(L, 2, 'ลองทำ'),
       f6dTry(635, () => Q.dPick({ q: 'รูปว่าว ABCD มี AB = AD = 5 ซม. ถ้าให้ CB = CD = 5 ซม. ด้วย จะได้รูปใด', opts: ['รูปสี่เหลี่ยมขนมเปียกปูน', 'รูปสี่เหลี่ยมคางหมู', 'รูปสี่เหลี่ยมผืนผ้า'], right: 'รูปสี่เหลี่ยมขนมเปียกปูน' }), 'รูปที่สร้างได้')]; },
 
   /* 6 สร้างคางหมู */
@@ -58355,7 +58361,7 @@ const R5D_TEACH = {
     return [
       h6dB('สร้างคางหมู', [[r5dCm(trap(3), 200, 110, 32, R5C.trap), 'AB = 6 ซม. มุม A = 60° AD = 3 ซม. DC = 3 ซม. (DC // AB)'], [h6dT(200, 226, 'DC ขนานกับ AB แต่สั้นกว่า', H6C.p, 'r4d-tx'), 'ลาก DC ขนานกับ AB จึงได้ด้านขนาน 1 คู่']], 'คางหมู: ลากด้านบนขนานกับฐาน', { H: 242 }),
       r5dChip('แตะเลือกความยาว DC', 'AB = 6 ซม. มุม A 60° AD = 3 ซม. แตะเลือก<b>DC</b>', [2, 4, 6], c => `${c} ซม.`, c => c == null ? { s: h6dT(200, 100, 'DC = ?', '#8E86B0', 'r4d-tx'), H: 200, note: 'แตะความยาวด้านล่าง' } : { s: r5dCm(trap(c), 200, 96, 26, R5C.trap) + h6dT(200, 190, c === 6 ? 'DC = AB → ด้านขนาน' : 'คางหมู', H6C.g, 'r4d-tx'), H: 204, note: c === 6 ? 'DC ยาวเท่า AB ได้<b>สี่เหลี่ยมด้านขนาน</b>' : `DC = ${c} ซม. ได้<b>รูปสี่เหลี่ยมคางหมู</b>` }),
-      ...s9dKeep(L, [1, 2]),
+      q5dAs(L, 1, 'ทำให้ดู'), q5dAs(L, 2, 'ลองทำ'),
       f6dTry(636, () => Q.dPick({ q: 'สร้างรูปสี่เหลี่ยมที่มี AB // DC โดย AB = 8 ซม. DC = 5 ซม. จะได้รูปใด', opts: ['รูปสี่เหลี่ยมคางหมู', 'รูปสี่เหลี่ยมด้านขนาน', 'รูปว่าว'], right: 'รูปสี่เหลี่ยมคางหมู' }), 'รูปที่สร้างได้')]; },
 
   /* 7–9 สร้างจากเส้นทแยงมุม */
@@ -58363,19 +58369,19 @@ const R5D_TEACH = {
     return [
       h6dB('เส้นทแยงมุมยาวเท่ากัน แบ่งครึ่งกัน', [[r5dCm(q(6, 6, 60), 200, 110, 28, R5C.rect) + `<path d="M${200 - 84} 110 H${200 + 84}" stroke="${H6C.p}" stroke-width="2" stroke-dasharray="5 4"/>`, 'AC = BD = 6 ซม. ตัดกันที่จุดกึ่งกลาง ทำมุม 60° → ผืนผ้า'], [h6dT(200, 226, 'ถ้าทำมุม 90° → จัตุรัส', H6C.p, 'r4d-tx'), 'เส้นทแยงมุมยาวเท่ากันและตั้งฉาก ได้จัตุรัส']], 'ยาวเท่ากัน + แบ่งครึ่งกัน → ผืนผ้า (ตั้งฉากด้วย → จัตุรัส)', { H: 242 }),
       r5dChip('แตะเลือกมุมที่จุดตัด', 'AC = BD = 6 ซม. แบ่งครึ่งกัน แตะเลือก<b>มุม</b>', [50, 90, 130], a => `${a}°`, a => a == null ? { s: h6dT(200, 100, 'มุม = ?', '#8E86B0', 'r4d-tx'), H: 200, note: 'แตะมุมด้านล่าง' } : { s: r5dCm(q(6, 6, a), 200, 96, 24, R5C.rect) + h6dT(200, 190, r5dKind(q(6, 6, a)), H6C.g, 'r4d-tx'), H: 204, note: `มุม ${a}° ได้<b>${r5dKind(q(6, 6, a))}</b>` }),
-      ...s9dKeep(L, [1, 2]),
+      q5dAs(L, 1, 'ทำให้ดู'), q5dAs(L, 2, 'ลองทำ'),
       f6dTry(637, () => Q.dPick({ q: 'เส้นทแยงมุมยาวเท่ากัน แบ่งครึ่งซึ่งกันและกัน และตั้งฉากกัน จะได้รูปใด', opts: ['รูปสี่เหลี่ยมจัตุรัส', 'รูปสี่เหลี่ยมผืนผ้า', 'รูปว่าว'], right: 'รูปสี่เหลี่ยมจัตุรัส' }), 'รูปที่สร้างได้')]; },
   638: L => { const q = (p, r, th) => { const t = r5dDeg(th); return [[-p / 2, 0], [-r / 2 * Math.cos(t), -r / 2 * Math.sin(t)], [p / 2, 0], [r / 2 * Math.cos(t), r / 2 * Math.sin(t)]]; };
     return [
       h6dB('เส้นทแยงมุมยาวไม่เท่ากัน แบ่งครึ่งกัน', [[r5dCm(q(7, 4, 50), 200, 110, 28, R5C.para), 'AC = 7 ซม. BD = 4 ซม. แบ่งครึ่งกัน ทำมุม 50° → สี่เหลี่ยมด้านขนาน'], [h6dT(200, 226, 'ถ้าทำมุม 90° → ขนมเปียกปูน', H6C.p, 'r4d-tx'), 'แบ่งครึ่งกันและตั้งฉาก ได้ขนมเปียกปูน']], 'แบ่งครึ่งกัน → ด้านขนาน (ตั้งฉากด้วย → ขนมเปียกปูน)', { H: 242 }),
       r5dChip('แตะเลือกมุมที่จุดตัด', 'AC = 7 ซม. BD = 4 ซม. แบ่งครึ่งกัน แตะเลือก<b>มุม</b>', [50, 90, 130], a => `${a}°`, a => a == null ? { s: h6dT(200, 100, 'มุม = ?', '#8E86B0', 'r4d-tx'), H: 200, note: 'แตะมุมด้านล่าง' } : { s: r5dCm(q(7, 4, a), 200, 96, 24, R5C.para) + h6dT(200, 190, r5dKind(q(7, 4, a)), H6C.g, 'r4d-tx'), H: 204, note: `มุม ${a}° ได้<b>${r5dKind(q(7, 4, a))}</b>` }),
-      ...s9dKeep(L, [1, 2]),
+      q5dAs(L, 1, 'ทำให้ดู'), q5dAs(L, 2, 'ลองทำ'),
       f6dTry(638, () => Q.dPick({ q: 'เส้นทแยงมุมยาว 8 ซม. และ 5 ซม. แบ่งครึ่งซึ่งกันและกัน แต่ไม่ตั้งฉากกัน จะได้รูปใด', opts: ['รูปสี่เหลี่ยมด้านขนาน', 'รูปสี่เหลี่ยมขนมเปียกปูน', 'รูปสี่เหลี่ยมผืนผ้า'], right: 'รูปสี่เหลี่ยมด้านขนาน' }), 'รูปที่สร้างได้')]; },
   639: L => { const q = o => [[0, 0], [o, -2], [6, 0], [o, 2]];
     return [
       h6dB('เส้นทแยงมุมตั้งฉาก', [[r5dCm(q(2), 200, 110, 30, R5C.kite), 'AC = 6 ซม. BD = 4 ซม. ตั้งฉากกันที่ O ห่าง A 2 ซม. (AC แบ่งครึ่ง BD) → รูปว่าว'], [h6dT(200, 226, 'O อยู่กึ่งกลาง AC → ขนมเปียกปูน', H6C.p, 'r4d-tx'), 'ถ้า O อยู่กึ่งกลางของ AC ด้วย ได้ขนมเปียกปูน']], 'ตั้งฉาก + แบ่งครึ่งเส้นเดียว → ว่าว · แบ่งครึ่งทั้งคู่ → ขนมเปียกปูน'.replace(' · ', ', '), { H: 242 }),
       r5dChip('แตะเลือกตำแหน่งจุดตัด O', 'AC = 6 ซม. BD = 4 ซม. ตั้งฉาก แตะเลือก<b>AO</b>', [1.5, 2, 3], o => `AO = ${o}`, o => o == null ? { s: h6dT(200, 100, 'AO = ?', '#8E86B0', 'r4d-tx'), H: 200, note: 'แตะตำแหน่งด้านล่าง' } : { s: r5dCm(q(o), 200, 96, 26, R5C.kite) + h6dT(200, 190, r5dKind(q(o)), H6C.g, 'r4d-tx'), H: 204, note: `AO = ${fmtDec(String(o))} ซม. ได้<b>${r5dKind(q(o))}</b>` }),
-      ...s9dKeep(L, [1, 2]),
+      q5dAs(L, 1, 'ทำให้ดู'), q5dAs(L, 2, 'ลองทำ'),
       f6dTry(639, () => Q.dPick({ q: 'เส้นทแยงมุมตั้งฉากกัน BD ถูกแบ่งครึ่ง แต่ AC ไม่ถูกแบ่งครึ่ง จะได้รูปใด', opts: ['รูปว่าว', 'รูปสี่เหลี่ยมขนมเปียกปูน', 'รูปสี่เหลี่ยมจัตุรัส'], right: 'รูปว่าว' }), 'รูปที่สร้างได้')]; },
 
   /* 10 ฐานและความสูง */
