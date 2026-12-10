@@ -100,7 +100,7 @@ def run():
       tapAt(w[1], w[0]); d.querySelector('.k1chk').click(); tapAt(w[0], w[1]); d.querySelector('.k1chk').click(); d.remove(); return got; })()""")
     res['plot'] = 'ok' if r == [False, True] else f'ERR {r}'
     ex = pg.evaluate("(() => { const B = LESSONS.find(L => L.id === 2819); return { n: B.exam.length, pass: B.pass, rightOk: B.exam.every(q => q.a >= 0 && q.a < q.opts.length), uniq: B.exam.every(q => new Set(q.opts.map(o => typeof o === 'string' ? o : o.html)).size === q.opts.length) }; })()")
-    res['boss'] = 'ok' if ex['n'] == 20 and ex['pass'] == 16 and ex['rightOk'] and ex['uniq'] else 'ERR ' + str(ex)
+    res['boss'] = 'ok' if ex['n'] == 30 and ex['pass'] == 24 and ex['rightOk'] and ex['uniq'] else 'ERR ' + str(ex)
     for k, v in res.items(): print(f'{k:9s} {v}')
     bad = [k for k, v in res.items() if not v.startswith('ok')]
     print(f'{len(res) - len(bad)} / {len(res)} pages work as intended' + (' ✓' if not bad else f' ✗ {bad}')); sys.exit(1 if bad else 0)
