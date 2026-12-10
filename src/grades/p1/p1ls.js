@@ -27,11 +27,11 @@ function lsChart(st, a, R, S, M, N, wrap) { const C = 28, X0 = 16, Y0 = 24, cx =
   const trail = [a, ...range(1, st.step >= 1 ? R : 0).map(k => a - k * 10), ...range(1, st.step >= 2 ? S : 0).map(k => M - k)];
   for (let n = 1; n <= 100; n++) { const x = X0 + ((n - 1) % 10) * C, y = Y0 + Math.floor((n - 1) / 10) * C, on = trail.includes(n), end = st.done && n === N;
     s += `<g data-t="n${n}" class="ad1-tap"><rect x="${x + 1}" y="${y + 1}" width="${C - 2}" height="${C - 2}" rx="4" fill="${end ? '#FFE08A' : on ? '#E4F0FF' : '#fff'}" stroke="${on ? '#2F7BD0' : '#EFE6CF'}" stroke-width="${on ? 1.8 : 1}"/>${ad1T(x + C / 2, y + C / 2 + 5, n, { s: 12, c: on ? '#1F5F94' : '#6B6390' })}</g>`; }
-  if (st.step >= 1) s += `<path d="M${cx(a) + 9} ${cy(a)} V${cy(M)}" stroke="#2F7BD0" stroke-width="3" stroke-dasharray="5 4"/><path d="M${cx(a) + 3} ${cy(M) + 7} l6 -7 l6 7" fill="none" stroke="#2F7BD0" stroke-width="3"/>`;
-  if (st.step >= 2) { if (wrap) { const L0 = M - (M - 1) % 10; s += `<path d="M${cx(M)} ${cy(M) + 9} H${cx(L0) - 10}" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/><path d="M${cx(L0) - 10} ${cy(L0) + 9} C${X0 - 14} ${cy(L0) + 9}, ${X0 - 14} ${cy(L0 - 1) + 9}, ${X0} ${cy(L0 - 1) + 9} M${X0 + 10 * C} ${cy(L0 - 1) + 9} H${cx(N)}" fill="none" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/>`; }
-    else s += `<path d="M${cx(M)} ${cy(M) + 9} H${cx(N)}" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/>`; }
+  if (st.step >= 1) s += `<path pointer-events="none" d="M${cx(a) + 9} ${cy(a)} V${cy(M)}" stroke="#2F7BD0" stroke-width="3" stroke-dasharray="5 4"/><path pointer-events="none" d="M${cx(a) + 3} ${cy(M) + 7} l6 -7 l6 7" fill="none" stroke="#2F7BD0" stroke-width="3"/>`;
+  if (st.step >= 2) { if (wrap) { const L0 = M - (M - 1) % 10; s += `<path pointer-events="none" d="M${cx(M)} ${cy(M) + 9} H${cx(L0) - 10}" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/><path pointer-events="none" d="M${cx(L0) - 10} ${cy(L0) + 9} C${X0 - 14} ${cy(L0) + 9}, ${X0 - 14} ${cy(L0 - 1) + 9}, ${X0} ${cy(L0 - 1) + 9} M${X0 + 10 * C} ${cy(L0 - 1) + 9} H${cx(N)}" fill="none" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/>`; }
+    else s += `<path pointer-events="none" d="M${cx(M)} ${cy(M) + 9} H${cx(N)}" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/>`; }
   s += `<circle cx="${cx(a)}" cy="${cy(a)}" r="12" fill="none" stroke="#E5505E" stroke-width="3"/>`;
-  if (st.done) s += `<g class="tx-pop">${p1Art('star', cx(N), cy(N) + 12, 30)}</g>`;
+  if (st.done) s += `<g class="tx-pop" pointer-events="none">${p1Art('star', cx(N), cy(N) + 12, 30)}</g>`;
   return s; }
 /* ตั้งหลัก 3 แบบ (ตั้งลบ) */
 function lsLay(cx, kind, B, s1) { const C = [cx - 44, cx, cx + 44], put = (n, row, shift) => { const d = String(n).split(''), y0 = 120 + row * 44; return d.map((c, i) => ad1T(C[3 - d.length + i - shift], y0, c, { s: 30 })).join(''); };

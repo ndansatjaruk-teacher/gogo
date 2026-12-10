@@ -13,7 +13,7 @@ const txF = k => `fill="url(#g-${k})" stroke="${PAL[k][3]}" stroke-width="1.6"`;
 const txL = k => `fill="url(#l-${k})" stroke="${PAL[k][3]}" stroke-width="1.6"`;
 const txOpts = (ans, lo = 11, hi = 20) => { const o = new Set([ans]); [ans - 1, ans + 1, ans - 2, ans + 2, ans + 3, ans - 3].forEach(v => { if (o.size < 4 && v >= lo && v <= hi) o.add(v); }); return [...o].sort((x, y) => x - y); };
 const txTag = (x, y, v, c = '#8E7CF0') => `<g class="ad1-tag"><circle cx="${x}" cy="${y}" r="12" fill="${c}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="font-family:var(--font-num)">${v}</text></g>`;
-const txBadge = (x, y, txt, c = '#F2AE2E') => `<g class="ad1-tag"><rect x="${x - 34}" y="${y - 17}" width="68" height="34" rx="17" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${txt}</text></g>`;
+const txBadge = (x, y, txt, c = '#F2AE2E', w = Math.max(68, String(txt).replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length * 11 + 26)) => `<g class="ad1-tag"><rect x="${x - w / 2}" y="${y - 17}" width="${w}" height="34" rx="17" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${txt}</text></g>`;
 const txBtn = (x, y, w, txt, t, on) => `<g data-t="${t}" class="ad1-tap${on ? ' sx-pulse' : ''}"><rect x="${x - w / 2}" y="${y - 22}" width="${w}" height="44" rx="14" fill="${on ? '#2FBF8C' : '#FFFDF8'}" stroke="${on ? '#1E9C70' : '#DCD6EA'}" stroke-width="2"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="19" font-weight="800" fill="${on ? '#fff' : '#9C97B6'}">${txt}</text></g>`;
 const txFmt = (v, f) => f === 'digit' ? String(v) : f === 'thai' ? thai(v) : WORD[v];
 /* ดินสอแนวตั้ง (ปลายแหลมลง) ลายเส้นแบบ ART */
@@ -62,14 +62,13 @@ Object.assign(AD1_GAMES, {
     return { ready: false, init(st) { st.ord = []; },
       ask: st => st.ready ? 'มีไข่ทั้งหมดกี่ฟอง' : 'แผงมีไข่ 10 ฟอง แม่ไก่ออกไข่เพิ่ม แตะไข่นอกแผงทีละฟอง นับต่อจาก 10',
       hint: st => st.wrong >= 2 ? `วิธีคิดทีละขั้น: แผงมี 10 ฟอง → นับไข่นอกแผงต่อ สิบเอ็ด สิบสอง … ไปจนครบ` : 'แผงมีไข่ 10 ฟอง นับต่อจาก 10 ชี้ไข่นอกแผงทีละฟอง',
-      draw(st) { let s = p1Sky({ ground: 236 }) + `<rect x="34" y="128" width="252" height="112" rx="18" ${txL('tan')}/>` + ad1T(160, 116, 'แผงละ 10 ฟอง', { s: 17, c: '#A87140', th: 1 });
+      draw(st) { let s = p1Sky({ ground: 236 }) + `<rect x="34" y="128" width="252" height="112" rx="18" ${txL('tan')}/>` + (st.help || st.done ? txBadge(160, 112, 'แผงละ 10 ฟอง') : ad1T(160, 116, 'แผงละ 10 ฟอง', { s: 17, c: '#A87140', th: 1 })); /* v439: ป้ายเน้นแทนที่ข้อความเดิม ไม่ทับกัน */
         for (let i = 0; i < 10; i++) { const [x, y] = cup(i); s += `<ellipse cx="${x}" cy="${y + 4}" rx="17" ry="8" fill="${PAL.tan[2]}" opacity=".55"/>` + p1Art('egg', x, y + 10, 44); }
         s += `<ellipse cx="520" cy="262" rx="74" ry="17" ${txF('cookie')}/>` + `<path d="M452 258 q20 -10 40 0 q20 -10 40 0 q20 -10 40 0" stroke="${PAL.cookie[3]}" stroke-width="1.6" fill="none"/>` + `<g class="tx-hen">${p1Move('p1-bob', p1Art('hen', 522, 262, 124))}</g>`;
         for (let i = 0; i < L; i++) { const [x, y] = out(i), j = st.ord.indexOf(i);
           const egg = p1Art('egg', x, y, 46), anim = st.pc === 0 ? `<g class="tx-lay" style="--fx:${510 - x}px;--fy:${200 - y}px;--d:${(i * .3).toFixed(2)}s">${egg}</g>` : egg;
           s += `<g data-t="e${i}" class="ad1-tap"><rect x="${x - 19}" y="${y - 40}" width="38" height="42" fill="transparent"/>${anim}</g>`;
           if (j >= 0) s += txTag(x, y - 46, 11 + j, '#F2AE2E'); else if (st.help) s += txTag(x, y - 46, '?', '#B6B0CC'); }
-        if (st.help || st.done) s += txBadge(160, 128, '10 ฟอง');
         if (st.done) s += ad1Bubble(300, 40, 230, `10 กับ ${L} เป็น ${n}`);
         return s; },
       tap(t, st) { const i = +t.slice(1); if (st.ready) return; if (st.ord.includes(i)) return 'ไข่ฟองนี้นับแล้ว'; st.ord.push(i); sfx.pop && sfx.pop(Math.min(st.ord.length, 9)); if (st.ord.length === L) st.ready = true; },
