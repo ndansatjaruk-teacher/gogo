@@ -1173,7 +1173,7 @@ button.solidbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #E7E0D1}
 .sidecount b{display:inline-block;min-width:1.4em;text-align:center;color:var(--coral-2)}
 .sidecount span:last-child b{color:var(--sky-2)}
 /* robot */
-.robotw{width:clamp(150px,20cqw,210px)}
+.robotw{width:clamp(200px,27cqw,290px)} /* v444: ชิ้นส่วนใหญ่ขึ้น แตะง่าย */
 .robotw svg{width:100%;display:block}
 .robotw.ia .rp{cursor:pointer}
 .robotw .rp{transition:fill var(--t2) var(--ease)}
@@ -1303,12 +1303,12 @@ button.solidbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #E7E0D1}
 .hgtb.u-cm .hb-u::before{content:'';position:absolute;right:0;top:0;width:14px;border-top:2px solid #2B2550}
 .hgtb.u-cm .hb-u b{position:absolute;left:0;top:-8px;font:800 11px var(--font-num)}
 .hb-0{position:absolute;left:0;bottom:-6px;font:800 11px var(--font-num)}
-.hb-col{position:relative;display:flex;flex-direction:column;align-items:center;transition:transform var(--t1)}
+.hb-col{position:relative;min-width:44px;display:flex;flex-direction:column;align-items:center;transition:transform var(--t1)}
 .hb-fig{display:block}
 .hb-fig svg{height:100%;width:auto;display:block;overflow:visible}
 .hb-fig.bottle{width:calc(var(--u) * 1.15)}
 .hb-fig.bottle svg{width:100%}
-.hb-name{position:absolute;top:100%;margin-top:6px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--ink-2)}
+.hb-name{position:absolute;top:100%;margin-top:6px;white-space:nowrap;font-size:14px;font-weight:700;color:var(--ink-2)}
 .hb-col.on .hb-fig{filter:drop-shadow(0 0 0 2px #fff) drop-shadow(0 0 6px rgba(76,155,240,.8))}
 .hb-col.top .hb-name{color:var(--mint-2)}
 .hb-col.low .hb-name{color:var(--coral-2)}
@@ -5609,6 +5609,8 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 /* v440 หน้าทดลองเล่น (#demo-…) สำหรับฝังใน landing page: เหลือเฉพาะหน้าที่เลือก */
 html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.demo .skipgame, html.demo .tap-hint, html.demo #stage.lesson ~ .bottombar > * { visibility: hidden !important; pointer-events: none !important; }
 
+/* v444 ป.1 บทที่ 10 ตารางร้อยบนกระดาน */
+.r4d-svg .j1d-n{font:800 10px var(--font-num)}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -73384,6 +73386,586 @@ const O1D_TEACH = {
       w3dTry(L, 'จัดอันดับจากคะแนนรวม')]; }
 };
 w3dSet(LESSONS_CH8, O1D_TEACH);
+
+/* =========================================================
+   ป.1 บทที่ 9 รูปเรขาคณิต (ด่าน 261–268) — หน้าสอนและเกมเรียงใหม่ (v444 · ผู้ใช้ขอ: ให้เหมือนบทอื่น) · prefix y1d
+   ประเด็นละหน้า: ① ดูภาพ (กระดานครู) → ลงมือเอง (คงหน้าทดลองเดิม: ทางลาด แตะรูปทรง ปั๊มหน้าเรียบ นับด้าน–มุม วาดตามแบบ สร้างภาพ หาชุดที่ซ้ำ)
+   → ② ทำให้ดู (ดินสอเขียนทีละขั้น) → ③ ลองทำ · วางต่อจาก p1od.js
+   ========================================================= */
+const y1dS = (v, x, y, s = 60, p) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 64 64">${solidSVG(v, p)}</svg>`;
+const y1dF = (v, x, y, s = 56, p, rot = 0, o = {}) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 64 64">${shapeSVG(v, p, { rot, ...o })}</svg>`;
+const y1dO = (k, x, y, s = 58) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 64 64">${ART[k] || ''}</svg>`;
+const y1dL = (x, y, t, col = H6C.ink, cls = 'r4d-sm') => h6dT(x, y, t, col, cls);
+const y1dArrow = (x1, y, x2, col = H6C.fade) => `<path d="M${x1} ${y} H${x2 - 8}" stroke="${col}" stroke-width="2.4"/><path d="M${x2} ${y} l-9 -5 v10 z" fill="${col}"/>`;
+/* pattern tokens 'tri.sky' / 'ci.pink.s' (shape.colour[.small]) or a picture key */
+const Y1D_SH = { tri: 'tri', sq: 'square', ci: 'circle', el: 'ellipse', re: 'rect' };
+const y1dTok = (t, x, y, s = 40) => { const [k, c, sz] = t.split('.'); if (!Y1D_SH[k]) return y1dO(k, x, y, s); const q = sz === 's' ? s * .62 : s, d = (s - q) / 2; return y1dF(Y1D_SH[k], x + d, y + d + (sz === 's' ? d * .6 : 0), q, c); };
+const y1dRow = (seq, x = 10, y = 20, gap = 44, s = 40) => seq.map((t, i) => t === '?' ? `<rect x="${x + i * gap + 2}" y="${y + 2}" width="${s - 4}" height="${s - 4}" rx="8" fill="#FFF4D6" stroke="${H6C.o}" stroke-width="2" stroke-dasharray="5 4"/>` + h6dT(x + i * gap + s / 2, y + s * .7, '?', H6C.o, 'r4d-tx') : y1dTok(t, x + i * gap, y, s)).join('');
+const y1dUnit = (a, b, x = 10, y = 20, gap = 44, s = 40, col = H6C.p) => `<rect x="${x + a * gap - 4}" y="${y - 6}" width="${(b - a) * gap + s - gap + 8 + (gap - s)}" height="${s + 12}" rx="10" fill="none" stroke="${col}" stroke-width="2.6"/>`;
+/* sides / corners of a shape drawn at (x, y) size s (64-unit outline) */
+const Y1D_PTS = { tri: [[32, 8], [58, 54], [6, 54]], square: [[10, 10], [54, 10], [54, 54], [10, 54]] };
+const y1dSides = (k, x, y, s, col = H6C.b) => { const P = Y1D_PTS[k].map(([a, b]) => [x + a * s / 64, y + b * s / 64]); return P.map((p, i) => { const q = P[(i + 1) % P.length]; return `<path d="M${a4n(p[0])} ${a4n(p[1])} L${a4n(q[0])} ${a4n(q[1])}" stroke="${col}" stroke-width="4.5" stroke-linecap="round"/>`; }).join(''); };
+const y1dCorners = (k, x, y, s, col = H6C.p) => Y1D_PTS[k].map(([a, b]) => `<circle cx="${a4n(x + a * s / 64)}" cy="${a4n(y + b * s / 64)}" r="6" fill="${col}" stroke="#fff" stroke-width="1.6"/>`).join('');
+const y1dTriPath = (x, y, s) => { const P = Y1D_PTS.tri.map(([a, b]) => [x + a * s / 64, y + b * s / 64]); return `M${P.map(p => p.map(a4n).join(' ')).join(' L')} Z`; };
+
+const Y1D_TEACH = {
+  261: L => [
+    h6dB('รูปเรขาคณิตสามมิติ 4 ชนิด', [
+      [y1dS('box', 22, 26, 70, 'coral') + y1dL(57, 116, 'ทรงสี่เหลี่ยมมุมฉาก') + y1dS('sphere', 118, 26, 70, 'pink') + y1dL(153, 116, 'ทรงกลม') + y1dS('cyl', 214, 26, 70, 'sky') + y1dL(249, 116, 'ทรงกระบอก') + y1dS('cone', 310, 26, 70, 'mint') + y1dL(345, 116, 'กรวย'), 'รูปเรขาคณิตสามมิติที่เราจะเรียน มี <b>4 ชนิด</b>'],
+      [o1dRing(112, 18, 82, 108, H6C.p) + y1dL(153, 150, 'ผิวโค้งทั้งหมด กลิ้งได้ทุกทาง', H6C.p), '<b>ทรงกลม</b> ผิวโค้งทั้งลูก ไม่มีหน้าเรียบ กลิ้งได้ทุกทิศ'],
+      [o1dRing(208, 18, 82, 108, H6C.b) + o1dRing(304, 18, 82, 108, H6C.b) + y1dL(297, 150, 'มีหน้าเรียบเป็นวงกลม', H6C.b), '<b>ทรงกระบอก</b>กับ<b>กรวย</b> มีหน้าเรียบเป็นวงกลม วางนอนแล้วกลิ้งได้'],
+      [o1dRing(16, 18, 82, 108, H6C.g) + y1dL(57, 150, 'หน้าเรียบทุกหน้า', H6C.g), '<b>ทรงสี่เหลี่ยมมุมฉาก</b> มีหน้าเรียบทุกหน้า วางแล้วกลิ้งไม่ได้'],
+      { ink: y1dS('box', 22, 40, 50, 'yellow') + y1dS('tower', 70, 26, 64, 'lilac') + y1dS('sphere', 150, 50, 40, 'orange') + y1dS('sphere', 196, 30, 70, 'green') + y1dS('cylLie', 280, 40, 56, 'pink') + y1dS('coneDown', 336, 34, 56, 'sky') + y1dL(200, 140, 'ใหญ่ เล็ก สูง เตี้ย หรือวางกลับด้าน ก็ยังชื่อเดิม'), t: 'ขนาด สี หรือการวาง<b>ไม่ทำให้ชื่อเปลี่ยน</b>', clear: 1 }
+    ], 'ดูรูปร่าง: ผิวโค้งหรือหน้าเรียบ', { W: 400, H: 170 }),
+    ...s9dKeep(L, [1, 2]),
+    r4dShow('รูปนี้คือรูปเรขาคณิตใด', { W: 360, H: 150, fig: y1dS('cylLie', 120, 20, 110, 'lilac'), q: 'รูปนี้คือรูปเรขาคณิตใด', steps: [{ ink: `<ellipse cx="141" cy="74" rx="12" ry="26" fill="none" stroke="${H6C.p}" stroke-width="3"/>`, w: 'ปลายสองข้างเป็นวงกลม', n: '' }, { ink: `<path d="M150 48 H222 M150 100 H222" stroke="${H6C.b}" stroke-width="3"/>`, w: 'ลำตัวตรง ยาวเท่ากันตลอด', n: '' }, { ink: '', w: 'ทรงกระบอก (วางนอน)', n: '', ans: 1 }], fin: 'วางนอนก็ยังเป็นทรงกระบอก' }),
+    w3dTry(L, 'บอกชื่อรูปทรง')],
+  262: L => [
+    h6dB('ของรอบตัวคล้ายรูปทรงอะไร', [
+      [y1dO('ball', 20, 16, 64) + y1dArrow(92, 48, 132) + y1dS('sphere', 138, 16, 64, 'pink') + h6dT(214, 54, 'ลูกบอล → ทรงกลม', H6C.ink, 'r4d-tx', 'start'), '<b>ลูกบอล</b> กลมทั้งลูก คล้าย<b>ทรงกลม</b>'],
+      [y1dO('drum', 20, 92, 64) + y1dArrow(92, 124, 132) + y1dS('cyl', 138, 92, 64, 'sky') + h6dT(214, 130, 'กลอง → ทรงกระบอก', H6C.ink, 'r4d-tx', 'start'), '<b>กลอง</b> มีหน้ากลมสองข้าง คล้าย<b>ทรงกระบอก</b>'],
+      [y1dO('icecream', 20, 168, 64) + y1dArrow(92, 200, 132) + y1dS('coneDown', 138, 168, 64, 'mint') + h6dT(214, 206, 'โคนไอศกรีม → กรวย', H6C.ink, 'r4d-tx', 'start'), '<b>โคนไอศกรีม</b> ปลายแหลม คล้าย<b>กรวย</b>'],
+      [y1dO('giftbox', 20, 244, 64) + y1dArrow(92, 276, 132) + y1dS('tower', 138, 244, 64, 'coral') + h6dT(214, 282, 'กล่อง → ทรงสี่เหลี่ยมมุมฉาก', H6C.ink, 'r4d-tx', 'start'), '<b>กล่องของขวัญ</b> มีหน้าเรียบทุกหน้า คล้าย<b>ทรงสี่เหลี่ยมมุมฉาก</b>']
+    ], 'ดูรูปร่าง ไม่ต้องดูสีหรือลาย', { W: 440, H: 320 }),
+    ...s9dKeep(L, [0, 1]),
+    r4dShow('ของชิ้นนี้คล้ายรูปทรงใด', { W: 360, H: 150, fig: y1dO('can', 60, 20, 110), q: 'กระป๋องน้ำอัดลมคล้ายรูปเรขาคณิตใด', steps: [{ ink: `<ellipse cx="115" cy="37" rx="30" ry="9" fill="none" stroke="${H6C.p}" stroke-width="3"/>`, w: 'ฝาบนและก้นเป็นวงกลม', n: '' }, { ink: `<path d="M85 40 V114 M145 40 V114" stroke="${H6C.b}" stroke-width="3"/>`, w: 'ลำตัวตรงขึ้นลง', n: '' }, { ink: y1dS('cyl', 250, 30, 80, 'sky'), w: 'คล้ายทรงกระบอก', n: '', ans: 1 }], fin: 'หน้ากลมสองข้าง + ลำตัวตรง = ทรงกระบอก' }),
+    w3dTry(L, 'ของรอบตัวกับรูปทรง')],
+  263: L => [
+    h6dB('รูปเรขาคณิตสองมิติ', [
+      [y1dS('cyl', 20, 20, 70, 'sky') + y1dArrow(98, 56, 140) + y1dF('circle', 150, 26, 60, 'sky') + y1dL(180, 104, 'วงกลม'), 'กดหน้าเรียบของ<b>ทรงกระบอก</b>ลงบนกระดาษ ได้<b>วงกลม</b>'],
+      [y1dS('box', 210, 20, 70, 'coral') + y1dArrow(288, 56, 320) + y1dF('square', 326, 26, 60, 'coral') + y1dL(356, 104, 'รูปสี่เหลี่ยม'), 'หน้าเรียบของ<b>ทรงสี่เหลี่ยมมุมฉาก</b> ได้<b>รูปสี่เหลี่ยม</b>'],
+      { ink: y1dF('tri', 20, 30, 70, 'mint') + y1dL(55, 124, 'รูปสามเหลี่ยม') + y1dF('rect', 115, 30, 70, 'coral') + y1dL(150, 124, 'รูปสี่เหลี่ยม') + y1dF('circle', 210, 30, 70, 'sky') + y1dL(245, 124, 'วงกลม') + y1dF('ellipse', 305, 30, 70, 'pink') + y1dL(340, 124, 'วงรี'), t: 'รูปแบน ๆ มี 4 ชนิด: <b>รูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม วงรี</b>', clear: 1 },
+      { ink: y1dF('tri', 20, 30, 70, 'mint', 25) + y1dF('tri', 110, 40, 50, 'mint', 180) + y1dF('rtri', 180, 30, 70, 'mint') + y1dF('stri', 270, 30, 70, 'mint', -20) + y1dL(200, 124, 'หมุนหรือขนาดต่างกัน ก็ยังเป็นรูปสามเหลี่ยม', H6C.p), t: 'หมุน ใหญ่ เล็ก ก็<b>ยังชื่อเดิม</b>', clear: 1 }
+    ], 'แบน = สองมิติ · มีความหนา = สามมิติ', { W: 400, H: 140 }),
+    ...s9dKeep(L, [0, 1]),
+    r4dShow('รูปนี้คือรูปอะไร', { W: 360, H: 150, fig: y1dF('square', 40, 20, 110, 'lilac', 45), q: 'รูปนี้คือรูปอะไร', steps: [{ ink: y1dCorners('square', 40, 20, 110).replace(/cx="([\d.]+)" cy="([\d.]+)"/g, (m, a, b) => { const cx = 95, cy = 75, dx = +a - cx, dy = +b - cy, c = Math.SQRT1_2; return `cx="${a4n(cx + dx * c - dy * c)}" cy="${a4n(cy + dx * c + dy * c)}"`; }), w: 'นับมุมได้ 4 มุม', n: '' }, { ink: '', w: 'มี 4 ด้าน 4 มุม', n: '' }, { ink: '', w: 'รูปสี่เหลี่ยม (วางเอียง)', n: '', ans: 1 }], fin: 'วางเอียงก็ยังเป็นรูปสี่เหลี่ยม' }),
+    w3dTry(L, 'บอกชื่อรูป')],
+  264: L => [
+    h6dB('ด้านและมุม', [
+      [y1dF('tri', 40, 20, 110, 'mint', 0, { outline: 1 }) + y1dF('square', 220, 20, 110, 'coral', 0, { outline: 1 }), 'รูปสามเหลี่ยมกับรูปสี่เหลี่ยม มี<b>ด้าน</b>และ<b>มุม</b>'],
+      [y1dSides('tri', 40, 20, 110) + y1dL(95, 150, '3 ด้าน', H6C.b, 'r4d-tx'), '<b>ด้าน</b> คือเส้นตรงรอบรูป — รูปสามเหลี่ยมมี <b>3 ด้าน</b>'],
+      [y1dCorners('tri', 40, 20, 110) + y1dL(95, 176, '3 มุม', H6C.p, 'r4d-tx'), '<b>มุม</b> คือจุดที่ด้านสองด้านมาชนกัน — มี <b>3 มุม</b>'],
+      [y1dSides('square', 220, 20, 110) + y1dCorners('square', 220, 20, 110) + y1dL(275, 150, '4 ด้าน', H6C.b, 'r4d-tx') + y1dL(275, 176, '4 มุม', H6C.p, 'r4d-tx'), 'รูปสี่เหลี่ยมมี <b>4 ด้าน 4 มุม</b>'],
+      { ink: y1dF('circle', 50, 20, 100, 'sky') + y1dF('ellipse', 220, 20, 110, 'pink') + y1dL(200, 150, 'ขอบโค้ง ไม่มีด้าน ไม่มีมุม', H6C.g, 'r4d-tx'), t: '<b>วงกลม</b>กับ<b>วงรี</b> ขอบโค้ง <b>ไม่มีด้าน ไม่มีมุม</b>', clear: 1 }
+    ], 'นับด้านด้วยนิ้ว นับมุมตรงที่ด้านชนกัน', { W: 380, H: 190 }),
+    ...s9dKeep(L, [0, 1, 3]),
+    r4dShow('รูปนี้มีกี่ด้าน กี่มุม', { W: 360, H: 160, fig: y1dF('tri', 120, 20, 120, 'yellow', 0, { outline: 1 }), q: 'รูปสามเหลี่ยมนี้มีกี่ด้าน กี่มุม', steps: [{ ink: y1dSides('tri', 120, 20, 120), w: 'นับด้าน: 1, 2, 3 → 3 ด้าน', n: '' }, { ink: y1dCorners('tri', 120, 20, 120), w: 'นับมุม: 1, 2, 3 → 3 มุม', n: '' }, { ink: '', w: '3 ด้าน 3 มุม', n: '', ans: 1 }], fin: 'รูปสามเหลี่ยม: 3 ด้าน 3 มุม' }),
+    w3dTry(L, 'ด้านและมุม')],
+  265: L => [
+    h6dB('เขียนรูปโดยใช้แบบของรูป', [
+      [`<rect x="20" y="20" width="160" height="120" rx="10" fill="#FFFDF8" stroke="#E8E1D3" stroke-width="2"/>` + y1dF('tri', 60, 30, 90, 'yellow'), 'วาง<b>แบบรูปสามเหลี่ยม</b>บนกระดาษ จับให้นิ่ง'],
+      [`<path d="${y1dTriPath(60, 30, 90)}" fill="none" stroke="${H6C.p}" stroke-width="3" stroke-dasharray="0" transform="translate(0 0)"/>`, 'ลากดินสอ<b>ไปตามขอบ</b>ให้รอบรูป ไม่ยกดินสอ'],
+      [`<rect x="220" y="20" width="160" height="120" rx="10" fill="#FFFDF8" stroke="#E8E1D3" stroke-width="2"/><path d="${y1dTriPath(255, 30, 90)}" fill="none" stroke="${H6C.p}" stroke-width="3"/>` + y1dArrow(184, 80, 216) + y1dL(300, 158, 'ยกแบบออก ได้รูปสามเหลี่ยม', H6C.p), 'ยกแบบออก จะได้<b>รูปสามเหลี่ยม</b>'],
+      { ink: `<rect x="20" y="20" width="160" height="120" rx="10" fill="#FFFDF8" stroke="#E8E1D3" stroke-width="2"/>` + y1dF('circle', 65, 35, 80, 'sky') + `<rect x="220" y="20" width="160" height="120" rx="10" fill="#FFFDF8" stroke="#E8E1D3" stroke-width="2"/><circle cx="300" cy="75" r="33" fill="none" stroke="${H6C.p}" stroke-width="3"/>` + y1dArrow(184, 80, 216) + y1dL(200, 158, 'วงกลม: ค่อย ๆ ลากเส้นโค้งจนบรรจบจุดเริ่ม', H6C.b), t: 'วงกลมก็ทำแบบเดียวกัน', clear: 1 }
+    ], 'วาง ลาก ยกออก', { W: 400, H: 170 }),
+    ...s9dKeep(L, [0, 1]),
+    r4dShow('วาดรูปสี่เหลี่ยมจากแบบ', { W: 360, H: 160, fig: `<rect x="30" y="20" width="300" height="120" rx="10" fill="#FFFDF8" stroke="#E8E1D3" stroke-width="2"/>`, q: 'ใช้แบบรูปสี่เหลี่ยมวาดรูป', steps: [{ ink: y1dF('square', 70, 30, 100, 'coral'), w: 'วางแบบให้นิ่ง', n: '' }, { ink: `<rect x="78" y="38" width="84" height="84" fill="none" stroke="${H6C.p}" stroke-width="3"/>`, w: 'ลากตามขอบให้รอบ', n: '' }, { ink: `<rect x="218" y="38" width="84" height="84" fill="none" stroke="${H6C.p}" stroke-width="3"/>`, w: 'ยกแบบออก ได้รูปสี่เหลี่ยม', n: '', ans: 1 }], fin: 'ลากรอบแบบ ได้รูปเดียวกับแบบ' }),
+    w3dTry(L, 'วาดรูปจากแบบ')],
+  266: L => [
+    h6dB('ใช้สิ่งของเป็นแบบ', [
+      [y1dO('coin', 20, 20, 64) + y1dArrow(92, 52, 130) + `<circle cx="168" cy="52" r="28" fill="none" stroke="${H6C.p}" stroke-width="3"/>` + h6dT(214, 58, 'เหรียญ → วงกลม', H6C.ink, 'r4d-tx', 'start'), 'ลากเส้นรอบ<b>เหรียญ</b> ได้<b>วงกลม</b>'],
+      [y1dO('cardbook', 20, 96, 64) + y1dArrow(92, 128, 130) + `<rect x="140" y="102" width="56" height="52" fill="none" stroke="${H6C.p}" stroke-width="3"/>` + h6dT(214, 134, 'สมุด → รูปสี่เหลี่ยม', H6C.ink, 'r4d-tx', 'start'), 'ลากเส้นรอบ<b>สมุด</b> ได้<b>รูปสี่เหลี่ยม</b>'],
+      [y1dO('setsquare', 20, 172, 64) + y1dArrow(92, 204, 130) + `<path d="M142 232 L142 178 L196 232 Z" fill="none" stroke="${H6C.p}" stroke-width="3"/>` + h6dT(214, 210, 'ไม้ฉาก → รูปสามเหลี่ยม', H6C.ink, 'r4d-tx', 'start'), 'ลากเส้นรอบ<b>ไม้ฉาก</b> ได้<b>รูปสามเหลี่ยม</b>'],
+      [y1dO('plate', 20, 248, 64) + y1dArrow(92, 280, 130) + `<ellipse cx="168" cy="280" rx="32" ry="20" fill="none" stroke="${H6C.p}" stroke-width="3"/>` + h6dT(214, 286, 'จานรูปไข่ → วงรี', H6C.ink, 'r4d-tx', 'start'), 'ลากเส้นรอบ<b>จานรูปไข่</b> ได้<b>วงรี</b>']
+    ], 'รูปที่ได้ = รูปของด้านที่วางลงบนกระดาษ', { W: 400, H: 320 }),
+    ...s9dKeep(L, [2]),
+    r4dShow('ลากรอบสิ่งของได้รูปอะไร', { W: 360, H: 150, fig: y1dO('clock', 40, 20, 100), q: 'ลากเส้นรอบนาฬิกาแขวนนี้ จะได้รูปอะไร', steps: [{ ink: `<circle cx="90" cy="70" r="46" fill="none" stroke="${H6C.p}" stroke-width="3" stroke-dasharray="6 5"/>`, w: 'ขอบนาฬิกาโค้งรอบตัว', n: '' }, { ink: `<circle cx="260" cy="70" r="46" fill="none" stroke="${H6C.p}" stroke-width="3"/>`, w: 'ไม่มีด้าน ไม่มีมุม กลมเท่ากันทุกทาง', n: '' }, { ink: '', w: 'วงกลม', n: '', ans: 1 }], fin: 'ขอบกลม → วงกลม' }),
+    w3dTry(L, 'สิ่งของเป็นแบบ')],
+  267: L => { const A = rep(['tri.sky', 'ci.pink'], 4), B = rep(['sq.mint', 'sq.yellow', 'sq.coral'], 3), C = rep(['ci.lilac', 'ci.lilac', 'ci.lilac.s'], 3);
+    return [
+      h6dB('แบบรูปซ้ำ', [
+        [y1dRow(A, 12, 20), 'รูปเรียงกัน: สามเหลี่ยม วงกลม สามเหลี่ยม วงกลม …'],
+        [y1dUnit(0, 2, 12, 20) + y1dL(56, 82, 'ชุดที่ซ้ำ', H6C.p), 'ชุด <b>สามเหลี่ยม–วงกลม</b> ซ้ำไปเรื่อย ๆ เรียกว่า<b>แบบรูปซ้ำ</b>'],
+        [y1dUnit(2, 4, 12, 20, 44, 40, H6C.b) + y1dUnit(4, 6, 12, 20, 44, 40, H6C.b) + y1dUnit(6, 8, 12, 20, 44, 40, H6C.b), 'ชุดเดิมมาอีก ทีละ 2 รูป'],
+        { ink: y1dRow(B.slice(0, 8), 12, 20) + y1dUnit(0, 3, 12, 20) + y1dL(190, 82, 'ซ้ำเรื่องสี (ชุดละ 3 รูป)', H6C.p), t: 'ชุดที่ซ้ำอาจมี 3 รูป ซ้ำเรื่อง<b>สี</b>', clear: 1 },
+        { ink: y1dRow(C.slice(0, 8), 12, 20) + y1dUnit(0, 3, 12, 20) + y1dL(190, 82, 'ซ้ำเรื่องขนาด: ใหญ่ ใหญ่ เล็ก', H6C.p), t: 'หรือซ้ำเรื่อง<b>ขนาด</b>: ใหญ่ ใหญ่ เล็ก', clear: 1 }
+      ], 'หาชุดเล็กที่สุดที่ซ้ำไปเรื่อย ๆ', { W: 380, H: 100 }),
+      ...s9dKeep(L, [0, 2]),
+      r4dShow('หาชุดที่ซ้ำ', { W: 380, H: 110, fig: y1dRow(rep(['orange', 'apple', 'apple'], 3).slice(0, 8), 12, 20), q: 'แบบรูปนี้ ชุดที่ซ้ำคือชุดใด', steps: [{ ink: y1dUnit(0, 3, 12, 20), w: 'ลองจับ 3 รูปแรก: ส้ม แอปเปิล แอปเปิล', n: '' }, { ink: y1dUnit(3, 6, 12, 20, 44, 40, H6C.b), w: 'ถัดไปก็ ส้ม แอปเปิล แอปเปิล อีก', n: '' }, { ink: '', w: 'ชุดที่ซ้ำ: ส้ม แอปเปิล แอปเปิล', n: '', ans: 1 }], fin: 'ชุดเดิมมาซ้ำ = ชุดที่ซ้ำ' }),
+      w3dTry(L, 'แบบรูปซ้ำ')]; },
+  268: L => { const A = ['sq.pink', 'ci.lilac', 'sq.pink', 'ci.lilac', 'sq.pink', '?', 'sq.pink', 'ci.lilac'], B = ['tri.sky', 'tri.sky.s', 'tri.sky', '?', 'tri.sky', 'tri.sky.s'];
+    return [
+      h6dB('หารูปที่หายไป', [
+        [y1dRow(A, 12, 20), 'แบบรูปซ้ำนี้มี<b>ช่องว่าง</b> 1 ช่อง'],
+        [y1dUnit(0, 2, 12, 20) + y1dL(56, 82, 'ชุดที่ซ้ำ', H6C.p), 'หา<b>ชุดที่ซ้ำ</b>ก่อน: สี่เหลี่ยม–วงกลม'],
+        [y1dUnit(4, 6, 12, 20, 44, 40, H6C.b), 'ช่องว่างอยู่ตำแหน่ง<b>ที่สอง</b>ของชุด'],
+        [y1dTok('ci.lilac', 12 + 5 * 44, 20) + y1dL(12 + 5 * 44 + 20, 82, 'วงกลม', H6C.g), 'ตำแหน่งที่สองของชุดคือ<b>วงกลม</b>'],
+        { ink: y1dRow(B, 12, 20) + y1dUnit(0, 2, 12, 20) + y1dTok('tri.sky.s', 12 + 3 * 44, 20) + y1dL(200, 82, 'ใหญ่ เล็ก ใหญ่ เล็ก → เล็ก', H6C.g), t: 'ซ้ำเรื่องขนาดก็ทำแบบเดียวกัน', clear: 1 }
+      ], 'หาชุดที่ซ้ำ → ดูตำแหน่งในชุด', { W: 380, H: 100 }),
+      ...s9dKeep(L, [0, 1]),
+      r4dShow('รูปใดหายไป', { W: 380, H: 110, fig: y1dRow(['mangoG', 'plum', 'chompoo', 'mangoG', '?', 'chompoo', 'mangoG', 'plum'], 12, 20), q: 'ผลไม้ในช่องว่างคืออะไร', steps: [{ ink: y1dUnit(0, 3, 12, 20), w: 'ชุดที่ซ้ำ: มะม่วง พลัม ชมพู่', n: '' }, { ink: y1dUnit(3, 6, 12, 20, 44, 40, H6C.b), w: 'ช่องว่างอยู่ตำแหน่งที่สองของชุด', n: '' }, { ink: y1dTok('plum', 12 + 4 * 44, 20), w: 'พลัม', n: '', ans: 1 }], fin: 'ตำแหน่งเดียวกันในชุด = รูปเดียวกัน' }),
+      w3dTry(L, 'รูปที่หายไป')]; }
+};
+w3dSet(LESSONS_CH9, Y1D_TEACH);
+
+/* =========================================================
+   ป.1 บทที่ 10 จำนวนนับ 21 ถึง 100 (ด่าน 271–280) — หน้าสอนและเกมเรียงใหม่ (v444 · ผู้ใช้ขอ: ให้เหมือนบทอื่น) · prefix j1d
+   ประเด็นละหน้า: ① ดูภาพ (กระดานครู: แท่งสิบ ก้อนหน่วย · ตารางหลัก · รูปกระจาย · เทียบหลักสิบก่อน · เส้นจำนวน · ตารางร้อย)
+   → ลงมือเอง (คงเครื่องรวมสิบ ตะกร้า ตารางร้อย เทียบบล็อก) → ② ทำให้ดู → ③ ลองทำ · วางต่อจาก p1yd.js
+   ========================================================= */
+const j1dB = (n, x, y, k = 1.5) => n2dB(n, x, y, k).s;
+/* labels over the tens rods / ones cubes of j1dB(n, x, y, k) */
+const j1dTL = (n, x, y, k, t, col = H6C.b) => h6dT(n2dB(n, x, y, k).c[1], y - 10, t, col, 'r4d-tx');
+const j1dUL = (n, x, y, k, t, col = H6C.p) => h6dT(Math.max(n2dB(n, x, y, k).c[2] + 10, n2dB(n, x, y, k).c[1] + 64), y - 10, t, col, 'r4d-tx');
+/* place-value chart: tens | ones with digits */
+const j1dPV = (t, u, x = 230, y = 20, col = H6C.ink) => `<rect x="${x}" y="${y}" width="140" height="84" rx="10" fill="#fff" stroke="${H6C.fade}" stroke-width="2"/><path d="M${x + 70} ${y} V${y + 84} M${x} ${y + 30} H${x + 140}" stroke="${H6C.fade}" stroke-width="2"/>` + h6dT(x + 35, y + 21, 'หลักสิบ', H6C.b, 'r4d-sm') + h6dT(x + 105, y + 21, 'หลักหน่วย', H6C.p, 'r4d-sm') + (t !== '' ? h6dT(x + 35, y + 72, String(t), col, 'r4d-big') : '') + (u !== '' ? h6dT(x + 105, y + 72, String(u), col, 'r4d-big') : '');
+/* hundred chart: hl = { n: colour } */
+const j1dHC = (hl = {}, x = 10, y = 6, c = 26, o = {}) => { let s = ''; for (let n = 1; n <= 100; n++) { const i = n - 1, cx = x + (i % 10) * c, cy = y + Math.floor(i / 10) * c, col = hl[n];
+    s += `<rect x="${cx}" y="${cy}" width="${c - 2}" height="${c - 2}" rx="4" fill="${col ? col : '#FFFDF8'}" fill-opacity="${col ? .28 : 1}" stroke="${col || '#E3DCCB'}" stroke-width="${col ? 2 : 1}"/>` + (o.nums === false && !col ? '' : h6dT(cx + c / 2 - 1, cy + c * .66, String(n), H6C.ink, 'j1d-n')); } return s; };
+/* number strip: values (null = ?) */
+const j1dStrip = (vals, x = 20, y = 30, w = 62, hl = -1) => vals.map((v, i) => `<rect x="${x + i * w}" y="${y}" width="${w - 8}" height="48" rx="10" fill="${i === hl ? '#FFF4D6' : '#fff'}" stroke="${i === hl ? H6C.o : H6C.fade}" stroke-width="2"${v == null ? ' stroke-dasharray="5 4"' : ''}/>` + (v == null ? '' : h6dT(x + i * w + (w - 8) / 2, y + 34, String(v), H6C.ink, 'r4d-tx'))).join('');
+/* answer written into the ? box of j1dStrip */
+const j1dAns = (i, v, x = 20, y = 30, w = 62) => `<rect x="${x + i * w + 4}" y="${y + 4}" width="${w - 16}" height="40" rx="8" fill="#FFF4D6"/>` + h6dT(x + i * w + (w - 8) / 2, y + 34, String(v), H6C.g, 'r4d-tx');
+const j1dHop = (i, lab, x = 20, y = 30, w = 62, col = H6C.p) => `<path d="M${x + i * w + 22} ${y - 4} q${w / 2} -26 ${w} 0" fill="none" stroke="${col}" stroke-width="2.4"/><path d="M${x + (i + 1) * w + 22} ${y - 4} l-8 -4 l1 8 z" fill="${col}"/>` + h6dT(x + i * w + 22 + w / 2, y - 22, lab, col, 'r4d-sm');
+/* number line 0–100 */
+const j1dNL = (x = 20, y = 70, w = 340) => { let s = `<path d="M${x} ${y} H${x + w}" stroke="${H6C.ink}" stroke-width="2.4"/>`; for (let v = 0; v <= 100; v += 10) s += `<path d="M${a4n(x + v / 100 * w)} ${y - 7} V${y + 7}" stroke="${H6C.ink}" stroke-width="2"/>` + h6dT(x + v / 100 * w, y + 26, String(v), H6C.fade, 'r4d-sm'); return s; };
+const j1dNP = (v, lab, col = H6C.p, x = 20, y = 70, w = 340, up = 1) => `<circle cx="${a4n(x + v / 100 * w)}" cy="${y}" r="6.5" fill="${col}" stroke="#fff" stroke-width="1.6"/>` + h6dT(x + v / 100 * w, y - (up ? 16 : -46), lab ?? String(v), col, 'r4d-tx');
+const J1D_TEACH = {
+  271: L => [
+    h6dB('นับทีละสิบ', [
+      [j1dB(10, 20, 40), '1 แท่ง มี 10 ก้อน = <b>1 สิบ</b>'],
+      [j1dB(30, 20, 40) + j1dTL(30, 20, 40, 1.5, '10 20 30', H6C.p), 'นับทีละสิบ: <b>สิบ ยี่สิบ สามสิบ</b>'],
+      [j1dB(70, 20, 40) + h6dT(200, 70, '40 50 60 70', H6C.p, 'r4d-tx', 'start'), 'นับต่อ: สี่สิบ ห้าสิบ หกสิบ <b>เจ็ดสิบ</b>'],
+      { ink: j1dB(100, 20, 40) + h6dT(200, 140, '10 สิบ = 100 อ่านว่า หนึ่งร้อย', H6C.g, 'r4d-tx'), t: 'ครบ <b>10 สิบ</b> เป็น <b>100</b> หนึ่งร้อย', clear: 1 }
+    ], 'แท่งละ 10 นับเพิ่มทีละ 10', { W: 400, H: 160 }),
+    ...s9dKeep(L, [1, 2]),
+    r4dShow('มีกี่ก้อน', { W: 360, H: 140, fig: j1dB(60, 30, 40), q: 'บล็อกนี้มีกี่ก้อน', steps: [{ ink: h6dT(180, 24, 'สิบ ยี่สิบ สามสิบ สี่สิบ ห้าสิบ หกสิบ', H6C.p, 'r4d-sm'), w: 'นับแท่งทีละสิบ 6 แท่ง', n: '' }, { ink: '', w: '6 สิบ = 60', n: '' }, { ink: '', w: '60 ก้อน (หกสิบ)', n: '', ans: 1 }], fin: 'นับแท่งละ 10' }),
+    w3dTry(L, 'นับทีละ 10')],
+  272: L => [
+    h6dB('จำนวน 21 ถึง 30', [
+      [j1dB(21, 20, 30) + j1dPV(2, 1), '<b>2 สิบ</b> กับ <b>1 หน่วย</b>'],
+      [h6dT(300, 140, '21 ยี่สิบเอ็ด', H6C.p, 'r4d-big'), 'เขียน <b>21</b> อ่านว่า <b>ยี่สิบเอ็ด</b> (1 ท้ายสุด อ่าน "เอ็ด")'],
+      { ink: j1dB(25, 20, 30) + j1dPV(2, 5) + h6dT(300, 140, '25 ยี่สิบห้า', H6C.p, 'r4d-big'), t: '2 สิบ กับ 5 หน่วย = <b>25 ยี่สิบห้า</b>', clear: 1 },
+      { ink: j1dB(30, 20, 30) + j1dPV(3, 0) + h6dT(300, 140, '30 สามสิบ', H6C.g, 'r4d-big'), t: 'ครบ 10 หน่วยรวมเป็น 1 สิบ: <b>3 สิบ = 30</b>', clear: 1 }
+    ], 'จำนวนสองหลัก = กี่สิบ กับกี่หน่วย', { W: 400, H: 160 }),
+    ...s9dKeep(L, [0, 1]),
+    r4dShow('จำนวนนี้คืออะไร', { W: 360, H: 140, fig: j1dB(27, 30, 40), q: 'บล็อกนี้แทนจำนวนใด อ่านว่าอะไร', steps: [{ ink: j1dTL(27, 30, 40, 1.5, '2 สิบ'), w: 'แท่งสิบ 2 แท่ง = 20', n: '' }, { ink: j1dUL(27, 30, 40, 1.5, '7 หน่วย'), w: 'ก้อนหน่วย 7 ก้อน', n: '' }, { ink: '', w: '27 ยี่สิบเจ็ด', n: '', ans: 1 }], fin: 'สิบก่อน แล้วหน่วย' }),
+    w3dTry(L, 'จำนวน 21–30')],
+  273: L => [
+    h6dB('จำนวน 31 ถึง 50', [
+      [j1dB(36, 20, 30) + j1dPV(3, 6), '<b>3 สิบ</b> กับ <b>6 หน่วย</b>'],
+      [h6dT(300, 140, '36 สามสิบหก', H6C.p, 'r4d-big'), 'เขียน <b>36</b> อ่านว่า <b>สามสิบหก</b>'],
+      { ink: j1dB(41, 20, 30) + j1dPV(4, 1) + h6dT(300, 140, '41 สี่สิบเอ็ด', H6C.p, 'r4d-big'), t: '4 สิบ กับ 1 หน่วย = <b>41 สี่สิบเอ็ด</b>', clear: 1 },
+      { ink: j1dB(50, 20, 30) + j1dPV(5, 0) + h6dT(300, 140, '50 ห้าสิบ', H6C.g, 'r4d-big'), t: '<b>5 สิบ = 50</b> ห้าสิบ', clear: 1 }
+    ], 'หลักสิบบอกว่ามีกี่สิบ', { W: 400, H: 160 }),
+    ...s9dKeep(L, [0, 1]),
+    r4dShow('จำนวนนี้คืออะไร', { W: 360, H: 140, fig: j1dB(48, 30, 40), q: 'บล็อกนี้แทนจำนวนใด อ่านว่าอะไร', steps: [{ ink: j1dTL(48, 30, 40, 1.5, '4 สิบ'), w: 'แท่งสิบ 4 แท่ง = 40', n: '' }, { ink: j1dUL(48, 30, 40, 1.5, '8 หน่วย'), w: 'ก้อนหน่วย 8 ก้อน', n: '' }, { ink: '', w: '48 สี่สิบแปด', n: '', ans: 1 }], fin: 'สิบก่อน แล้วหน่วย' }),
+    w3dTry(L, 'จำนวน 31–50')],
+  274: L => [
+    h6dB('จำนวน 51 ถึง 100', [
+      [j1dB(68, 20, 30) + j1dPV(6, 8, 250), '<b>6 สิบ</b> กับ <b>8 หน่วย</b> = <b>68</b> หกสิบแปด'],
+      { ink: j1dB(99, 20, 30) + j1dPV(9, 9, 250) + h6dT(320, 140, '99 เก้าสิบเก้า', H6C.p, 'r4d-tx'), t: '9 สิบ กับ 9 หน่วย = <b>99</b>', clear: 1 },
+      [h6dT(320, 166, 'เพิ่มอีก 1 → 100 หนึ่งร้อย', H6C.g, 'r4d-tx'), 'เพิ่มอีก 1 ครบ 10 สิบ = <b>100</b>'],
+      { ink: j1dHC({ 51: H6C.b, 68: H6C.p, 100: H6C.g }, 70, 6, 26), t: '<b>ตารางร้อย</b>: แถวละ 10 จำนวน เริ่ม 1 จบ 100', clear: 1 }
+    ], 'ร้อย = 10 สิบ', { W: 400, H: 270 }),
+    ...s9dKeep(L, [0, 1]),
+    r4dShow('จำนวนนี้คืออะไร', { W: 360, H: 140, fig: j1dB(83, 20, 40, 1.4), q: 'บล็อกนี้แทนจำนวนใด', steps: [{ ink: j1dTL(83, 20, 40, 1.4, '8 สิบ = 80'), w: 'แท่งสิบ 8 แท่ง', n: '' }, { ink: j1dUL(83, 20, 40, 1.4, '3 หน่วย'), w: 'ก้อนหน่วย 3 ก้อน', n: '' }, { ink: '', w: '83 แปดสิบสาม', n: '', ans: 1 }], fin: 'กี่สิบ กับกี่หน่วย' }),
+    w3dTry(L, 'จำนวน 51–100')],
+  275: L => [
+    h6dB('หลักและค่าของเลขโดด', [
+      [j1dB(47, 20, 30) + j1dPV(4, 7), '47 มีเลขโดด 2 ตัว อยู่<b>หลักสิบ</b>กับ<b>หลักหน่วย</b>'],
+      [`<rect x="232" y="54" width="66" height="48" rx="8" fill="none" stroke="${H6C.b}" stroke-width="3"/>` + h6dT(265, 136, '4 มีค่า 40', H6C.b, 'r4d-tx'), '4 อยู่หลักสิบ <b>มีค่า 40</b>'],
+      [`<rect x="302" y="54" width="66" height="48" rx="8" fill="none" stroke="${H6C.p}" stroke-width="3"/>` + h6dT(335, 162, '7 มีค่า 7', H6C.p, 'r4d-tx'), '7 อยู่หลักหน่วย <b>มีค่า 7</b>'],
+      { ink: j1dB(33, 20, 30) + j1dPV(3, 3) + h6dT(265, 136, '3 → 30', H6C.b, 'r4d-tx') + h6dT(335, 136, '3 → 3', H6C.p, 'r4d-tx'), t: 'เลข 3 เหมือนกัน แต่<b>อยู่คนละหลัก ค่าไม่เท่ากัน</b>', clear: 1 }
+    ], 'ค่าของเลขโดดขึ้นกับหลักที่อยู่', { W: 400, H: 175 }),
+    ...s9dKeep(L, [2]),
+    r4dShow('เลขโดดมีค่าเท่าไร', { W: 360, H: 130, fig: j1dPV('', '', 110, 20), q: 'ใน 58 เลข 5 มีค่าเท่าใด', steps: [{ ink: h6dT(145, 92, '5', H6C.b, 'r4d-big') + h6dT(215, 92, '8', H6C.p, 'r4d-big'), w: 'ใส่ 58 ลงตารางหลัก', n: '' }, { ink: `<rect x="112" y="52" width="66" height="48" rx="8" fill="none" stroke="${H6C.b}" stroke-width="3"/>`, w: '5 อยู่หลักสิบ = 5 สิบ', n: '' }, { ink: '', w: 'มีค่า 50', n: '', ans: 1 }], fin: 'หลักสิบ: ค่า = เลข × 10' }),
+    w3dTry(L, 'หลักและค่า')],
+  276: L => [
+    h6dB('รูปกระจาย', [
+      [j1dB(63, 20, 30) + h6dT(300, 70, '63', H6C.ink, 'r4d-big'), 'จำนวน <b>63</b>'],
+      [j1dTL(63, 20, 30, 1.5, '60') + j1dUL(63, 20, 30, 1.5, '3'), 'แท่งสิบรวมเป็น <b>60</b> ก้อนหน่วยเป็น <b>3</b>'],
+      [h6dT(300, 130, '63 = 60 + 3', H6C.g, 'r4d-big'), 'เขียน<b>รูปกระจาย</b>: ค่าหลักสิบ + ค่าหลักหน่วย'],
+      { ink: j1dB(90, 20, 30) + h6dT(300, 70, '90', H6C.ink, 'r4d-big') + h6dT(300, 130, '90 = 90 + 0', H6C.g, 'r4d-tx'), t: 'ไม่มีหน่วย: <b>90 = 90 + 0</b>', clear: 1 }
+    ], 'กระจาย = แยกตามค่าของแต่ละหลัก', { W: 400, H: 160 }),
+    ...s9dKeep(L, [0, 1]),
+    r4dShow('เขียนรูปกระจาย', { W: 360, H: 130, fig: j1dB(84, 20, 40, 1.4), q: 'เขียน 84 ในรูปกระจาย', steps: [{ ink: j1dTL(84, 20, 40, 1.4, '80'), w: '8 อยู่หลักสิบ มีค่า 80', n: '' }, { ink: j1dUL(84, 20, 40, 1.4, '4'), w: '4 อยู่หลักหน่วย มีค่า 4', n: '' }, { ink: '', w: '84 = 80 + 4', n: '', ans: 1 }], fin: 'ค่าหลักสิบ + ค่าหลักหน่วย' }),
+    w3dTry(L, 'รูปกระจาย')],
+  277: L => [
+    h6dB('เปรียบเทียบจำนวน', [
+      [j1dB(46, 20, 20, 1.3) + h6dT(330, 54, '46', H6C.ink, 'r4d-big') + j1dB(38, 20, 104, 1.3) + h6dT(330, 138, '38', H6C.ink, 'r4d-big'), 'เทียบ <b>46</b> กับ <b>38</b>'],
+      [h6dT(250, 54, '4 สิบ', H6C.b, 'r4d-tx') + h6dT(250, 138, '3 สิบ', H6C.b, 'r4d-tx'), 'ดู<b>หลักสิบก่อน</b>: 4 สิบ มากกว่า 3 สิบ'],
+      [h6dT(330, 96, '46 > 38', H6C.p, 'r4d-big'), 'ได้ <b>46 > 38</b> (ไม่ต้องดูหลักหน่วย)'],
+      { ink: j1dB(52, 20, 20, 1.3) + h6dT(330, 54, '52', H6C.ink, 'r4d-big') + j1dB(57, 20, 104, 1.3) + h6dT(330, 138, '57', H6C.ink, 'r4d-big') + h6dT(250, 96, 'หลักสิบเท่ากัน → ดูหน่วย: 52 < 57', H6C.g, 'r4d-sm'), t: 'หลักสิบเท่ากัน ให้ดู<b>หลักหน่วย</b>: 52 < 57', clear: 1 }
+    ], 'สิบก่อน → เท่ากันค่อยดูหน่วย', { W: 400, H: 180 }),
+    ...s9dKeep(L, [0, 1]),
+    r4dShow('ใส่ > < หรือ =', { W: 360, H: 120, fig: h6dT(100, 70, '72', H6C.ink, 'r4d-big') + h6dT(180, 70, '□', H6C.o, 'r4d-big') + h6dT(260, 70, '69', H6C.ink, 'r4d-big'), q: '72 □ 69', steps: [{ ink: `<circle cx="91" cy="58" r="20" fill="none" stroke="${H6C.b}" stroke-width="2.6"/><circle cx="251" cy="58" r="20" fill="none" stroke="${H6C.b}" stroke-width="2.6"/>`, w: 'หลักสิบ: 7 กับ 6', n: '' }, { ink: '', w: '7 สิบ มากกว่า 6 สิบ', n: '' }, { ink: h6dT(180, 108, '>', H6C.p, 'r4d-big'), w: '72 > 69', n: '', ans: 1 }], fin: 'ปากเปิดหาจำนวนที่มากกว่า' }),
+    w3dTry(L, 'เปรียบเทียบจำนวน')],
+  278: L => [
+    h6dB('เรียงลำดับจำนวน', [
+      [j1dNL(), 'เส้นจำนวน 0 ถึง 100: <b>ยิ่งไปทางขวา ยิ่งมาก</b>'],
+      [j1dNP(53, '53', H6C.b) + j1dNP(12, '12', H6C.b) + j1dNP(89, '89', H6C.b) + j1dNP(67, '67', H6C.b), 'วาง 53, 12, 89, 67 บนเส้นจำนวน'],
+      [h6dT(190, 140, 'น้อยไปมาก: 12, 53, 67, 89', H6C.p, 'r4d-tx'), 'อ่านจากซ้ายไปขวา = <b>เรียงจากน้อยไปมาก</b>'],
+      [h6dT(190, 166, 'มากไปน้อย: 89, 67, 53, 12', H6C.g, 'r4d-tx'), 'อ่านจากขวาไปซ้าย = <b>เรียงจากมากไปน้อย</b>']
+    ], 'ซ้ายน้อย ขวามาก', { W: 380, H: 180 }),
+    ...s9dKeep(L, [0, 1]),
+    r4dShow('เรียงจากน้อยไปมาก', { W: 380, H: 130, fig: j1dNL(20, 64), q: 'เรียง 45, 28, 61, 39 จากน้อยไปมาก', steps: [{ ink: j1dNP(45, '45', H6C.b, 20, 64) + j1dNP(28, '28', H6C.b, 20, 64) + j1dNP(61, '61', H6C.b, 20, 64) + j1dNP(39, '39', H6C.b, 20, 64, 340, 0), w: 'วางทุกจำนวนบนเส้นจำนวน', n: '' }, { ink: '', w: 'อ่านจากซ้ายไปขวา', n: '' }, { ink: '', w: '28, 39, 45, 61', n: '', ans: 1 }], fin: 'ซ้ายสุด = น้อยที่สุด' }),
+    w3dTry(L, 'เรียงลำดับจำนวน')],
+  279: L => [
+    h6dB('เพิ่มขึ้นและลดลงทีละ 1', [
+      [j1dStrip([56, 57, 58, 59, null], 20, 40, 66, 4), 'จำนวนเรียงกัน 56, 57, 58, 59, ?'],
+      [j1dHop(0, '+1', 20, 40, 66) + j1dHop(1, '+1', 20, 40, 66) + j1dHop(2, '+1', 20, 40, 66), 'ตัวถัดไป<b>มากกว่าเดิม 1</b> = เพิ่มขึ้นทีละ 1'],
+      [j1dAns(4, 60, 20, 40, 66), '59 + 1 = <b>60</b>'],
+      { ink: j1dStrip([83, 82, 81, 80, null], 20, 40, 66, 4) + j1dHop(0, '−1', 20, 40, 66, H6C.b) + j1dHop(1, '−1', 20, 40, 66, H6C.b) + j1dHop(2, '−1', 20, 40, 66, H6C.b) + j1dAns(4, 79, 20, 40, 66), t: 'ลดลงทีละ 1: 83, 82, 81, 80, <b>79</b>', clear: 1 }
+    ], 'ดูว่าแต่ละตัวต่างกันเท่าไร', { W: 360, H: 110 }),
+    r4dShow('จำนวนถัดไปคืออะไร', { W: 360, H: 110, fig: j1dStrip([95, 96, 97, 98, null], 20, 40, 66, 4), q: '95, 96, 97, 98, □', steps: [{ ink: j1dHop(0, '+1', 20, 40, 66), w: 'เพิ่มขึ้นทีละ 1', n: '' }, { ink: '', w: '98 + 1', n: '' }, { ink: j1dAns(4, 99, 20, 40, 66), w: '99', n: '', ans: 1 }], fin: 'หาว่าเพิ่มหรือลดทีละเท่าไร' }),
+    w3dTry(L, 'แบบรูปทีละ 1')],
+  280: L => [
+    h6dB('เพิ่มขึ้นและลดลงทีละ 10', [
+      [j1dStrip([34, 44, 54, 64, null], 20, 40, 66, 4), 'จำนวนเรียงกัน 34, 44, 54, 64, ?'],
+      [j1dHop(0, '+10', 20, 40, 66) + j1dHop(1, '+10', 20, 40, 66) + j1dHop(2, '+10', 20, 40, 66), 'หลักสิบเพิ่มทีละ 1 <b>หลักหน่วยเท่าเดิม</b> = เพิ่มทีละ 10'],
+      [j1dAns(4, 74, 20, 40, 66), '64 + 10 = <b>74</b>'],
+      { ink: j1dHC({ 34: H6C.p, 44: H6C.p, 54: H6C.p, 64: H6C.p, 74: H6C.g }, 50, 6, 26), t: 'บนตารางร้อย: <b>ลงหนึ่งแถว = เพิ่ม 10</b>', clear: 1 }
+    ], 'ทีละ 10: หลักสิบเปลี่ยน หลักหน่วยเท่าเดิม', { W: 360, H: 270 }),
+    ...s9dKeep(L, [2]),
+    r4dShow('จำนวนถัดไปคืออะไร', { W: 360, H: 110, fig: j1dStrip([92, 82, 72, 62, null], 20, 40, 66, 4), q: '92, 82, 72, 62, □', steps: [{ ink: j1dHop(0, '−10', 20, 40, 66, H6C.b), w: 'หลักสิบลดทีละ 1 → ลดทีละ 10', n: '' }, { ink: '', w: '62 − 10', n: '' }, { ink: j1dAns(4, 52, 20, 40, 66), w: '52', n: '', ans: 1 }], fin: 'ดูหลักสิบกับหลักหน่วย' }),
+    w3dTry(L, 'แบบรูปทีละ 10')]
+};
+w3dSet(LESSONS_CH10, J1D_TEACH);
+
+/* =========================================================
+   ป.1 บทที่ 11 การวัดความยาว (ด่าน 291–298) — หน้าสอนและเกมเรียงใหม่ (v444 · ผู้ใช้ขอ: ให้เหมือนบทอื่น) · prefix q1d
+   ประเด็นละหน้า: ① ดูภาพ (กระดานครู: วางปลายให้ตรงกัน · วัดด้วยคลิป ชิดกันไม่ซ้อน · นับหน่วยเทียบ · ไม้บรรทัดเริ่มที่ 0 · เมตร = 100 ซม. · เทียบความยาวหน่วยเดียวกัน · บวก/ลบความยาว)
+   → ลงมือเอง (คงหน้าเรียงปลาย แตะสูง วางคลิป ลากไม้บรรทัด วัดกำแพง ไม้เมตร โจทย์ภาพ) → ② ทำให้ดู → ③ ลองทำ · วางต่อจาก p1jd.js
+   ========================================================= */
+const Q1D_COL = ['#E5505E', '#4A90E2', '#2FAF7C', '#F08A24', '#7C5CE0'];
+/* a crayon-like bar from x0 (cm) to x1 (cm) on a ruler at (rx, y) with u px per cm */
+const q1dBar = (x0, x1, y, col, rx = 30, u = 30, hh = 18) => `<rect x="${a4n(rx + x0 * u)}" y="${y}" width="${a4n((x1 - x0) * u - 10)}" height="${hh}" rx="4" fill="${col}"/><path d="M${a4n(rx + x1 * u - 10)} ${y} l10 ${hh / 2} l-10 ${hh / 2} z" fill="${col}" opacity=".75"/>`;
+const q1dRuler = (n, y, rx = 30, u = 30) => { let s = `<rect x="${rx - 10}" y="${y}" width="${n * u + 20}" height="34" rx="5" fill="#FFE6A3" stroke="#C99A2E" stroke-width="1.6"/>`;
+  for (let i = 0; i <= n * 2; i++) { const x = rx + i * u / 2, big = i % 2 === 0; s += `<path d="M${a4n(x)} ${y} V${y + (big ? 13 : 8)}" stroke="#5B4520" stroke-width="${big ? 1.8 : 1.1}"/>` + (big ? h6dT(x, y + 28, String(i / 2), '#5B4520', 'r4d-sm') : ''); }
+  return s + h6dT(rx + n * u + 14, y + 28, 'ซม.', '#5B4520', 'r4d-sm', 'start'); };
+const q1dMark = (cm, y, col = H6C.p, rx = 30, u = 30) => `<path d="M${a4n(rx + cm * u)} ${y - 22} V${y + 2}" stroke="${col}" stroke-width="2.4" stroke-dasharray="4 3"/>`;
+/* clips laid along a bar: n clips from x, each w wide; gap / overlap shows a wrong lay */
+const q1dClips = (n, x, y, w = 30, o = {}) => Array.from({ length: n }, (_, i) => { const cx = x + i * (w + (o.gap || 0) - (o.lap || 0)); return `<rect x="${a4n(cx + 1)}" y="${y}" width="${w - 2}" height="12" rx="5" fill="none" stroke="${o.col || '#6C7A93'}" stroke-width="2.4"/><rect x="${a4n(cx + 6)}" y="${y + 3}" width="${w - 12}" height="6" rx="3" fill="none" stroke="${o.col || '#6C7A93'}" stroke-width="1.6"/>`; }).join('');
+const q1dPen = (x, y, len, col) => `<rect x="${x}" y="${y}" width="${len - 14}" height="14" rx="3" fill="${col}"/><path d="M${x + len - 14} ${y} l14 7 l-14 7 z" fill="#F2D2A9"/><path d="M${x + len - 4} ${y + 5} l4 2 l-4 2 z" fill="#3B3355"/>`;
+const Q1D_TEACH = {
+  291: L => [
+    h6dB('เปรียบเทียบความยาว', [
+      [q1dPen(40, 30, 180, Q1D_COL[0]) + q1dPen(110, 70, 150, Q1D_COL[1]), 'ดินสอสองแท่ง วาง<b>ปลายไม่ตรงกัน</b> บอกยากว่าแท่งไหนยาวกว่า'],
+      { ink: `<path d="M40 18 V100" stroke="${H6C.g}" stroke-width="2.4" stroke-dasharray="5 4"/>` + q1dPen(40, 30, 180, Q1D_COL[0]) + q1dPen(40, 70, 150, Q1D_COL[1]) + h6dT(40, 116, 'ปลายตรงกัน', H6C.g, 'r4d-sm'), t: 'วาง<b>ปลายข้างหนึ่งให้ตรงกัน</b>ก่อน', clear: 1 },
+      [`<path d="M190 66 H222" stroke="${H6C.p}" stroke-width="3"/>` + h6dT(300, 46, 'สีแดงยาวกว่า', H6C.p, 'r4d-tx'), 'แล้วดูอีกปลาย: <b>สีแดงยาวกว่า</b> สีฟ้าสั้นกว่า'],
+      { ink: `<path d="M20 140 H360" stroke="${H6C.ink}" stroke-width="3"/>` + mtIco('kid2', 80, 30, 110) + mtIco('kid5', 200, 56, 84) + h6dT(135, 160, 'สูงกว่า', H6C.p, 'r4d-sm') + h6dT(242, 160, 'เตี้ยกว่า', H6C.b, 'r4d-sm'), t: 'เทียบความสูง: <b>ยืนบนพื้นเดียวกัน</b> แล้วดูส่วนบน', clear: 1 }
+    ], 'ปลายหนึ่งตรงกัน แล้วดูอีกปลาย', { W: 380, H: 170 }),
+    ...s9dKeep(L, [0, 1]),
+    r4dShow('ริบบิ้นเส้นไหนยาวที่สุด', { W: 360, H: 140, fig: `<path d="M30 14 V128" stroke="${H6C.fade}" stroke-width="2" stroke-dasharray="5 4"/><rect x="30" y="24" width="220" height="16" rx="6" fill="${Q1D_COL[3]}"/><rect x="30" y="62" width="290" height="16" rx="6" fill="${Q1D_COL[2]}"/><rect x="30" y="100" width="160" height="16" rx="6" fill="${Q1D_COL[4]}"/>`, q: 'ริบบิ้นสีใดยาวที่สุด สีใดสั้นที่สุด', steps: [{ ink: h6dT(30, 10, 'ปลายซ้ายตรงกัน', H6C.g, 'r4d-sm', 'start'), w: 'ปลายซ้ายตรงกันแล้ว', n: '' }, { ink: `<path d="M320 54 V86" stroke="${H6C.p}" stroke-width="3"/>`, w: 'ดูปลายขวา สีเขียวไปไกลที่สุด', n: '' }, { ink: '', w: 'เขียวยาวที่สุด ม่วงสั้นที่สุด', n: '', ans: 1 }], fin: 'ปลายไปไกลกว่า = ยาวกว่า' }),
+    w3dTry(L, 'เปรียบเทียบความยาว')],
+  292: L => [
+    h6dB('วัดด้วยคลิปหนีบกระดาษ', [
+      [q1dPen(30, 40, 180, Q1D_COL[1]), 'จะวัดดินสอแท่งนี้ด้วย<b>คลิปหนีบกระดาษ</b>'],
+      [q1dClips(6, 30, 64) + h6dT(120, 100, 'ยาว 6 คลิป', H6C.g, 'r4d-tx'), 'วางคลิป<b>ต่อกันชิด ๆ</b> ตั้งแต่ปลายถึงปลาย: ยาว <b>6 คลิป</b>'],
+      { ink: q1dPen(30, 40, 180, Q1D_COL[1]) + q1dClips(5, 30, 64, 30, { gap: 8 }) + h6dT(300, 76, '✗ เว้นช่อง', H6C.bad, 'r4d-tx') + q1dPen(30, 110, 180, Q1D_COL[1]) + q1dClips(7, 30, 134, 30, { lap: 6, col: '#A95' }) + h6dT(300, 146, '✗ ซ้อนกัน', H6C.bad, 'r4d-tx'), t: 'ถ้า<b>เว้นช่อง</b>หรือ<b>ซ้อนกัน</b> จะได้ค่าผิด', clear: 1 }
+    ], 'ชิดกัน ไม่เว้น ไม่ซ้อน', { W: 380, H: 170 }),
+    ...s9dKeep(L, [0, 2]),
+    r4dShow('ยาวกี่หน่วย', { W: 360, H: 120, fig: `<rect x="30" y="24" width="240" height="40" rx="6" fill="#8FC1E9" stroke="#3E6E96" stroke-width="2"/>` + h6dT(150, 50, 'สมุด', '#fff', 'r4d-tx'), q: 'ใช้ยางลบวัดสมุด ได้ยาวกี่ยางลบ', steps: [{ ink: Array.from({ length: 8 }, (_, i) => `<rect x="${30 + i * 30}" y="72" width="28" height="16" rx="3" fill="#F6B2C3" stroke="#C9577D" stroke-width="1.4"/>`).join(''), w: 'วางยางลบต่อกันจากปลายถึงปลาย', n: '' }, { ink: Array.from({ length: 8 }, (_, i) => h6dT(44 + i * 30, 108, String(i + 1), H6C.p, 'r4d-sm')).join(''), w: 'นับ 1 ถึง 8', n: '' }, { ink: '', w: 'ยาว 8 ยางลบ', n: '', ans: 1 }], fin: 'นับหน่วยที่วางต่อกัน' }),
+    w3dTry(L, 'วัดด้วยหน่วยไม่มาตรฐาน')],
+  293: L => [
+    h6dB('เปรียบเทียบด้วยการนับหน่วย', [
+      [`<rect x="30" y="28" width="210" height="12" rx="5" fill="${Q1D_COL[0]}"/>` + q1dClips(7, 30, 46) + `<rect x="30" y="96" width="150" height="12" rx="5" fill="${Q1D_COL[1]}"/>` + q1dClips(5, 30, 114), 'เชือกแดง <b>7 คลิป</b> เชือกฟ้า <b>5 คลิป</b>'],
+      [h6dT(300, 52, '7', H6C.p, 'r4d-big') + h6dT(300, 120, '5', H6C.b, 'r4d-big'), 'จำนวนหน่วย<b>มากกว่า</b> = ยาวกว่า'],
+      [h6dT(190, 160, 'แดงยาวกว่าฟ้า 7 − 5 = 2 คลิป', H6C.g, 'r4d-tx'), 'ยาวกว่ากัน <b>7 − 5 = 2 คลิป</b>']
+    ], 'ใช้หน่วยเดียวกัน แล้วเทียบจำนวนหน่วย', { W: 380, H: 180 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('ยาวกว่ากี่หน่วย', [{ e: '9 − 6 = □' }, { e: '9 − 6', w: 'หน่วยเดียวกัน ลบกันได้เลย', n: '' }, { e: '9 − 6 = *3', w: 'โต๊ะยาวกว่า 3 ฝ่ามือ', n: '', ans: 1 }], { q: 'โต๊ะยาว 9 ฝ่ามือ ม้านั่งยาว 6 ฝ่ามือ โต๊ะยาวกว่ากี่ฝ่ามือ', fin: 'มากกว่ากี่ ใช้การลบ', say: 'มากกว่ากี่ ใช้การลบ' }),
+    w3dTry(L, 'เปรียบเทียบด้วยหน่วย')],
+  294: L => [
+    h6dB('วัดเป็นเซนติเมตร', [
+      [q1dRuler(10, 70), '<b>ไม้บรรทัด</b> มีตัวเลขบอก<b>เซนติเมตร (ซม.)</b> เริ่มที่ 0'],
+      [q1dBar(0, 7, 42, Q1D_COL[0]) + q1dMark(0, 70) + q1dMark(7, 70), 'วางปลายดินสอสีที่ <b>0</b> ปลายอีกข้างตรง <b>7</b>'],
+      [h6dT(190, 130, 'ยาว 7 เซนติเมตร', H6C.p, 'r4d-tx'), 'ดินสอสียาว <b>7 เซนติเมตร</b>'],
+      { ink: q1dRuler(10, 70) + q1dBar(2, 8, 42, Q1D_COL[1]) + q1dMark(2, 70, H6C.b) + q1dMark(8, 70, H6C.b) + h6dT(190, 130, 'เริ่มที่ 2 ถึง 8 → 8 − 2 = 6 ซม. (ไม่ใช่ 8)', H6C.b, 'r4d-sm'), t: 'ถ้า<b>ไม่ได้เริ่มที่ 0</b> ให้นับช่องจากต้นถึงปลาย', clear: 1 }
+    ], 'เริ่มที่ 0 อ่านตัวเลขที่ปลาย', { W: 380, H: 150 }),
+    ...s9dKeep(L, [0, 2]),
+    r4dShow('ยาวกี่เซนติเมตร', { W: 380, H: 130, fig: q1dRuler(10, 70) + q1dBar(0, 5, 42, Q1D_COL[2]), q: 'ยางลบนี้ยาวกี่เซนติเมตร', steps: [{ ink: q1dMark(0, 70), w: 'ปลายซ้ายอยู่ที่ 0', n: '' }, { ink: q1dMark(5, 70), w: 'ปลายขวาตรงกับ 5', n: '' }, { ink: '', w: 'ยาว 5 เซนติเมตร', n: '', ans: 1 }], fin: 'เริ่ม 0 → อ่านเลขที่ปลาย' }),
+    w3dTry(L, 'วัดเป็นเซนติเมตร')],
+  295: L => [
+    h6dB('เมตร', [
+      [`<rect x="20" y="40" width="340" height="30" rx="6" fill="#FFE6A3" stroke="#C99A2E" stroke-width="2"/>` + Array.from({ length: 11 }, (_, i) => `<path d="M${20 + i * 34} 40 V54" stroke="#5B4520" stroke-width="1.6"/>` + h6dT(20 + i * 34, 90, String(i * 10), '#5B4520', 'r4d-sm')).join(''), '<b>ไม้เมตร</b> ยาว 100 เซนติเมตร'],
+      [h6dT(190, 124, '1 เมตร = 100 เซนติเมตร', H6C.p, 'r4d-big'), '<b>1 เมตร = 100 เซนติเมตร</b> (ม. = เมตร)'],
+      { ink: mtIco('door', 30, 20, 100) + h6dT(80, 140, 'ประตู สูง 2 ม.', H6C.g, 'r4d-sm') + mtIco('pencil', 220, 50, 60) + h6dT(250, 140, 'ดินสอ ยาว 15 ซม.', H6C.b, 'r4d-sm'), t: 'ของยาวมาก ๆ วัดเป็น<b>เมตร</b> ของสั้นวัดเป็น<b>เซนติเมตร</b>', clear: 1 }
+    ], 'ยาวมาก → เมตร · สั้น → เซนติเมตร', { W: 380, H: 160 }),
+    ...s9dKeep(L, [0]),
+    r4dShow('ใช้หน่วยอะไรดี', { W: 360, H: 120, fig: mtIco('school', 40, 10, 100), q: 'ความยาวของสนามโรงเรียน ควรวัดเป็นหน่วยใด', steps: [{ ink: h6dT(240, 40, 'สนามยาวมาก', H6C.b, 'r4d-tx'), w: 'สนามยาวมาก', n: '' }, { ink: h6dT(240, 80, 'ไม้บรรทัดสั้นไป', H6C.p, 'r4d-tx'), w: 'ใช้เซนติเมตรต้องนับเยอะมาก', n: '' }, { ink: '', w: 'วัดเป็นเมตร', n: '', ans: 1 }], fin: 'ยาวมาก → เมตร' }),
+    w3dTry(L, 'วัดเป็นเมตร')],
+  296: L => [
+    h6dB('เปรียบเทียบความยาวหน่วยเดียวกัน', [
+      [`<rect x="30" y="30" width="270" height="16" rx="6" fill="${Q1D_COL[3]}"/>` + h6dT(320, 44, '18 ซม.', H6C.ink, 'r4d-tx', 'start') + `<rect x="30" y="80" width="105" height="16" rx="6" fill="${Q1D_COL[4]}"/>` + h6dT(150, 94, '7 ซม.', H6C.ink, 'r4d-tx', 'start'), 'เชือกยาว <b>18 ซม.</b> ธงยาว <b>7 ซม.</b>'],
+      [h6dT(190, 136, '18 > 7 เชือกยาวกว่า', H6C.p, 'r4d-tx'), 'หน่วยเดียวกัน เทียบตัวเลขได้เลย: <b>18 > 7</b>'],
+      [h6dT(190, 166, 'ยาวกว่า 18 − 7 = 11 ซม.', H6C.g, 'r4d-tx'), 'ยาวกว่ากันเท่าไร ใช้การลบ: <b>11 ซม.</b>']
+    ], 'หน่วยเดียวกัน → เทียบตัวเลข', { W: 380, H: 180 }),
+    f6dEq('สูงกว่ากันกี่เมตร', [{ e: '25 − 19 = □' }, { e: '25 − 19', w: 'หน่วยเดียวกัน ลบกันได้เลย', n: '' }, { e: '25 − 19 = *6', w: 'ตึกใหม่สูงกว่า 6 เมตร', n: '', ans: 1 }], { q: 'ตึกใหม่สูง 25 เมตร ตึกเก่าสูง 19 เมตร ตึกใหม่สูงกว่ากี่เมตร', fin: 'สูงกว่ากี่ ใช้การลบ', say: 'สูงกว่ากี่ ใช้การลบ' }),
+    w3dTry(L, 'เปรียบเทียบความยาว')],
+  297: L => [
+    h6dB('บวกและลบความยาว', [
+      [`<rect x="30" y="34" width="180" height="14" rx="6" fill="${Q1D_COL[0]}"/>` + h6dT(120, 26, '12 ซม.', H6C.ink, 'r4d-sm') + `<rect x="212" y="34" width="75" height="14" rx="6" fill="${Q1D_COL[1]}"/>` + h6dT(250, 26, '5 ซม.', H6C.ink, 'r4d-sm'), 'นำเชือก 12 ซม. มา<b>ต่อกับ</b>เชือก 5 ซม.'],
+      [h6dT(190, 84, 'ต่อกัน → บวก: 12 + 5 = 17 ซม.', H6C.p, 'r4d-tx'), '<b>ต่อกัน / รวมกัน</b> ใช้การบวก'],
+      { ink: `<rect x="30" y="34" width="300" height="14" rx="6" fill="${Q1D_COL[2]}"/>` + h6dT(180, 26, '20 ม.', H6C.ink, 'r4d-sm') + `<path d="M210 28 V56" stroke="${H6C.bad}" stroke-width="2.6" stroke-dasharray="4 3"/>` + h6dT(270, 72, 'ตัดไป 8 ม.', H6C.bad, 'r4d-sm') + h6dT(190, 110, 'ตัดไป → ลบ: 20 − 8 = 12 ม.', H6C.b, 'r4d-tx'), t: '<b>ตัดไป / เหลือ</b> ใช้การลบ', clear: 1 }
+    ], 'ต่อกัน → บวก · ตัดไป → ลบ', { W: 380, H: 130 }),
+    ...s9dKeep(L, [0]),
+    f6dEq('ผ้าเหลือกี่เมตร', [{ e: '16 − 9 = □' }, { e: '16 − 9', w: 'ตัดไป → ใช้การลบ', n: '' }, { e: '16 − 9 = *7', w: 'เหลือ 7 เมตร', n: '', ans: 1 }], { q: 'มีผ้ายาว 16 เมตร ตัดไปใช้ 9 เมตร เหลือผ้ากี่เมตร', fin: 'เหลือ → ลบ', say: 'เหลือ ใช้การลบ' }),
+    w3dTry(L, 'โจทย์ความยาว')],
+  298: L => [
+    h6dB('โจทย์ความยาวแบบอื่น', [
+      [h6dT(190, 34, 'ต้องการ 30 ซม. มีแล้ว 18 ซม.', H6C.ink, 'r4d-tx'), '<b>ต้องการ … มีแล้ว …</b> ต้องหาเพิ่มอีกเท่าไร'],
+      [h6dT(190, 70, 'หาเพิ่ม: 30 − 18 = 12 ซม.', H6C.p, 'r4d-tx'), 'หาส่วนที่ขาด ใช้<b>การลบ</b>'],
+      [h6dT(190, 110, 'ใช้ไป 7 ม. เหลือ 9 ม. เดิม = 7 + 9 = 16 ม.', H6C.b, 'r4d-sm'), '<b>เดิมมีเท่าไร</b> = ใช้ไป + เหลือ (ใช้การบวก)'],
+      [h6dT(190, 146, 'สูงกว่ากันกี่เมตร: สูงมาก − สูงน้อย', H6C.g, 'r4d-sm'), '<b>สูงกว่ากันกี่</b> ใช้การลบ']
+    ], 'อ่านคำสำคัญก่อนเลือกบวกหรือลบ', { W: 380, H: 160 }),
+    ...s9dKeep(L, [0]),
+    f6dEq('ต้องหาเพิ่มอีกกี่เซนติเมตร', [{ e: '50 − 35 = □' }, { e: '50 − 35', w: 'หาส่วนที่ขาด ใช้การลบ', n: '' }, { e: '50 − 35 = *15', w: 'ต้องหาเพิ่มอีก 15 ซม.', n: '', ans: 1 }], { q: 'ต้องการริบบิ้น 50 เซนติเมตร มีแล้ว 35 เซนติเมตร ต้องหาเพิ่มอีกกี่เซนติเมตร', fin: 'ต้องการ − มีแล้ว = ต้องหาเพิ่ม', say: 'ต้องการ ลบ มีแล้ว' }),
+    w3dTry(L, 'โจทย์ความยาว')]
+};
+w3dSet(LESSONS_CH11, Q1D_TEACH);
+
+/* =========================================================
+   ป.1 บทที่ 12 การบวกจำนวนสองจำนวนที่ผลบวกไม่เกิน 100 (ด่าน 301–305) และบทที่ 13 การลบ (ด่าน 311–319)
+   — หน้าสอนและเกมเรียงใหม่ (v444 · ผู้ใช้ขอ: ให้เหมือนบทอื่น) · prefix z1d
+   ประเด็นละหน้า: ① ดูภาพ (กระดานครู: แท่งสิบ ก้อนหน่วย รวม/เอาออกทีละหลัก · ทด 10 หน่วย = 1 สิบ · กระจาย 1 สิบ = 10 หน่วย · ตั้งบวก/ลบ b3dCol 2 หลัก · ส่วนย่อย–ส่วนรวม)
+   → ลงมือเอง (คงหน้ารวม/เอาออกบล็อก ความสัมพันธ์บวกลบ หาตัวไม่ทราบค่า · ชิปหลัก b3dColChip แทน colWalk) → ② ทำให้ดู (สมการทีละบรรทัด · ดินสอตั้งบวก/ลบ b4dCol) → ③ ลองทำ · วางต่อจาก p1qd.js
+   ========================================================= */
+const Z1D_PL = { pl: 2 };
+const z1dCol = (a, b, op, k, o = {}) => b3dCol(a, b, op, k, { ...Z1D_PL, ...o }).s;
+const z1dB = (n, x, y, k = 1.3) => n2dB(n, x, y, k).s;
+/* two numbers as blocks with + between, and the total below */
+const z1dAdd = (a, b, k = 1.3) => z1dB(a, 20, 24, k) + h6dT(20 + n2dB(a, 0, 0, k).w + 22, 60, '+', H6C.ink, 'r4d-big') + z1dB(b, 50 + n2dB(a, 0, 0, k).w, 24, k);
+/* tens rods + loose ones (ones may be 10 or more after regrouping) */
+const z1dTU = (t, u, x = 20, y = 24, k = 1.3) => { const w = n2dB(t * 10, 0, 0, k).w; let s = z1dB(t * 10, x, y, k); for (let j = 0; j < u; j++) { const ux = x + w + 6 * k + Math.floor(j / 5) * 11 * k, uy = y + (37 - (j % 5) * 10) * k; s += `<rect x="${a4n(ux)}" y="${a4n(uy)}" width="${a4n(8 * k)}" height="${a4n(8 * k)}" rx="2" fill="#F48FB1" stroke="#2B2550" stroke-width="1"/>`; } return s; };
+const Z1D_TEACH = {
+  301: L => [
+    h6dB('บวกหน่วยกับหน่วย', [
+      [z1dAdd(65, 2) + h6dT(330, 60, '65 + 2', H6C.ink, 'r4d-tx'), '<b>65 + 2</b>: 65 มี 6 สิบ 5 หน่วย เพิ่มอีก 2 หน่วย'],
+      [h6dT(200, 128, 'หน่วย: 5 + 2 = 7', H6C.p, 'r4d-tx'), '<b>บวกหน่วยกับหน่วย</b>: 5 + 2 = 7'],
+      [h6dT(200, 156, 'สิบเท่าเดิม 6 สิบ = 60', H6C.b, 'r4d-tx'), 'แท่งสิบ<b>ไม่ได้เพิ่ม</b> ยังเป็น 6 สิบ'],
+      [h6dT(200, 188, '60 + 7 = 67', H6C.g, 'r4d-big'), 'รวมกัน: <b>65 + 2 = 67</b>']
+    ], 'หนึ่งหลัก บวกเข้าที่หลักหน่วย', { W: 400, H: 200 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('บวกทีละหลัก', [{ e: '43 + 5 = □' }, { e: '3 + 5 = 8', w: 'หน่วยบวกหน่วย', n: '' }, { e: '40 + 8 = *48', w: 'สิบเท่าเดิม รวมได้ 48', n: '', ans: 1 }], { q: '43 + 5 เท่ากับเท่าใด', fin: 'บวกหน่วยก่อน สิบเท่าเดิม', say: 'บวกหน่วยก่อน สิบเท่าเดิม' }),
+    w3dTry(L, 'สองหลักบวกหนึ่งหลัก')],
+  302: L => [
+    h6dB('สิบรวมสิบ หน่วยรวมหน่วย', [
+      [z1dAdd(48, 31, 1.2) + h6dT(330, 60, '48 + 31', H6C.ink, 'r4d-tx'), '<b>48 + 31</b>'],
+      [h6dT(200, 128, 'สิบ: 4 สิบ + 3 สิบ = 7 สิบ', H6C.b, 'r4d-tx'), '<b>สิบรวมกับสิบ</b>: 40 + 30 = 70'],
+      [h6dT(200, 156, 'หน่วย: 8 + 1 = 9', H6C.p, 'r4d-tx'), '<b>หน่วยรวมกับหน่วย</b>: 8 + 1 = 9'],
+      [h6dT(200, 188, '70 + 9 = 79', H6C.g, 'r4d-big'), 'รวมกัน: <b>48 + 31 = 79</b>']
+    ], 'สิบกับสิบ หน่วยกับหน่วย', { W: 400, H: 200 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('บวกทีละหลัก', [{ e: '52 + 36 = □' }, { e: '50 + 30 = 80', w: 'สิบรวมสิบ', n: '' }, { e: '2 + 6 = 8', w: 'หน่วยรวมหน่วย', n: '' }, { e: '80 + 8 = *88', w: 'รวมกัน 88', n: '', ans: 1 }], { q: '52 + 36 เท่ากับเท่าใด', fin: 'สิบกับสิบ หน่วยกับหน่วย', say: 'สิบกับสิบ หน่วยกับหน่วย' }),
+    w3dTry(L, 'สองหลักบวกสองหลัก')],
+  303: L => [
+    h6dB('หน่วยครบ 10 รวมเป็น 1 สิบ', [
+      [z1dAdd(87, 5) + h6dT(330, 60, '87 + 5', H6C.ink, 'r4d-tx'), '<b>87 + 5</b>'],
+      [h6dT(200, 128, 'หน่วย: 7 + 5 = 12', H6C.p, 'r4d-tx'), 'หน่วย 7 + 5 = <b>12</b> เกิน 10'],
+      [h6dT(200, 156, '12 = 1 สิบ กับ 2 หน่วย', H6C.o, 'r4d-tx'), 'ครบ 10 หน่วย <b>รวมเป็น 1 สิบ</b> เหลือ 2 หน่วย'],
+      { ink: z1dB(92, 20, 24) + h6dT(330, 60, '92', H6C.g, 'r4d-big') + h6dT(200, 128, '8 สิบ + 1 สิบ = 9 สิบ', H6C.b, 'r4d-tx') + h6dT(200, 160, '87 + 5 = 92', H6C.g, 'r4d-big'), t: 'สิบเพิ่มเป็น 9 สิบ ได้ <b>87 + 5 = 92</b>', clear: 1 }
+    ], 'ครบ 10 หน่วย = 1 สิบ', { W: 400, H: 200 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('บวกแบบมีทด', [{ e: '77 + 6 = □' }, { e: '7 + 6 = 13', w: 'หน่วยรวมได้ 13 (1 สิบ 3 หน่วย)', n: '' }, { e: '70 + 13 = *83', w: 'สิบเพิ่ม 1 เป็น 8 สิบ', n: '', ans: 1 }], { q: '77 + 6 เท่ากับเท่าใด', fin: 'หน่วยเกิน 10 → ไปเพิ่มที่สิบ', say: 'หน่วยเกินสิบ ไปเพิ่มที่สิบ' }),
+    w3dTry(L, 'บวกแบบมีทด')],
+  304: L => [
+    h6dB('ตั้งบวก: หลักตรงกัน', [[z1dCol(54, 23, '+', 0, { hi: false }), 'ตั้งให้<b>หลักตรงกัน</b>: หน่วยตรงหน่วย สิบตรงสิบ'], [z1dCol(54, 23, '+', 1), '<b>บวกหลักหน่วยก่อน</b>: 4 + 3 = 7'], [z1dCol(54, 23, '+', 2), 'บวกหลักสิบ: 5 + 2 = 7'],
+      { ink: z1dCol(6, 32, '+', 2, { hi: false }) + h6dT(320, 120, '6 อยู่หลักหน่วย', H6C.p, 'r4d-sm'), t: 'จำนวนหนึ่งหลักต้องอยู่ใน<b>หลักหน่วย</b>เสมอ', clear: 1 }], 'หน่วยก่อน แล้วสิบ', { W: 360, H: 210 }),
+    b3dColChip(62, 35, '+', Z1D_PL),
+    b4dCol(41, 37, '+', { fin: 'ไม่มีทด: บวกทีละหลักจาก<b>หลักหน่วย</b>', say: 'บวกทีละหลักจากหลักหน่วย' }),
+    w3dTry(L, 'ตั้งบวก (ไม่มีทด)')],
+  305: L => [
+    h6dB('ตั้งบวกมีการทด', [[z1dCol(47, 38, '+', 0, { hi: false }), 'ตั้งบวก 47 + 38'], [z1dCol(47, 38, '+', 1), 'หลักหน่วย 7 + 8 = 15 เขียน <b>5</b> ทด <b>1</b> ไปหลักสิบ'], [z1dCol(47, 38, '+', 2), 'หลักสิบ 4 + 3 + <b>1 (ตัวทด)</b> = 8 ได้ <b>85</b>']], 'อย่าลืมบวกตัวทด', { W: 360, H: 210 }),
+    b3dColChip(56, 27, '+', Z1D_PL),
+    b4dCol(68, 25, '+', { fin: 'ครบ 10 <b>ทด 1</b> ไปหลักสิบ แล้วบวกตัวทดด้วย', say: 'ครบสิบทดหนึ่งไปหลักสิบ แล้วบวกตัวทดด้วย' }),
+    w3dTry(L, 'ตั้งบวก (มีทด)')],
+  311: L => [
+    h6dB('ลบหน่วยก่อน', [
+      [z1dB(86, 20, 24) + h6dT(320, 60, '86 − 4', H6C.ink, 'r4d-tx'), '<b>86 − 4</b>: มี 8 สิบ 6 หน่วย เอาออก 4 หน่วย'],
+      [b2dCross(86, 4, 20, 24, 1.3), 'ขีดฆ่า<b>ก้อนหน่วย 4 ก้อน</b>'],
+      [h6dT(200, 128, 'หน่วย: 6 − 4 = 2 · สิบเท่าเดิม', H6C.p, 'r4d-tx'), 'หน่วย 6 − 4 = 2 แท่งสิบเท่าเดิม'],
+      [h6dT(200, 164, '80 + 2 = 82', H6C.g, 'r4d-big'), 'ได้ <b>86 − 4 = 82</b>']
+    ], 'หนึ่งหลัก ลบที่หลักหน่วย', { W: 400, H: 180 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('ลบทีละหลัก', [{ e: '59 − 7 = □' }, { e: '9 − 7 = 2', w: 'ลบหน่วย', n: '' }, { e: '50 + 2 = *52', w: 'สิบเท่าเดิม ได้ 52', n: '', ans: 1 }], { q: '59 − 7 เท่ากับเท่าใด', fin: 'ลบหน่วยก่อน สิบเท่าเดิม', say: 'ลบหน่วยก่อน สิบเท่าเดิม' }),
+    w3dTry(L, 'สองหลักลบหนึ่งหลัก')],
+  312: L => [
+    h6dB('สิบลบสิบ หน่วยลบหน่วย', [
+      [z1dB(79, 20, 24) + h6dT(320, 60, '79 − 52', H6C.ink, 'r4d-tx'), '<b>79 − 52</b>: เอาออก 5 สิบ กับ 2 หน่วย'],
+      [b2dCross(79, 52, 20, 24, 1.3), 'ขีดฆ่าแท่งสิบ 5 แท่ง ก้อนหน่วย 2 ก้อน'],
+      [h6dT(200, 128, 'สิบ: 7 − 5 = 2 · หน่วย: 9 − 2 = 7', H6C.p, 'r4d-tx'), 'สิบเหลือ 2 สิบ หน่วยเหลือ 7'],
+      [h6dT(200, 164, '79 − 52 = 27', H6C.g, 'r4d-big'), 'ได้ <b>27</b>']
+    ], 'สิบกับสิบ หน่วยกับหน่วย', { W: 400, H: 180 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('ลบทีละหลัก', [{ e: '68 − 25 = □' }, { e: '60 − 20 = 40', w: 'สิบลบสิบ', n: '' }, { e: '8 − 5 = 3', w: 'หน่วยลบหน่วย', n: '' }, { e: '40 + 3 = *43', w: 'รวมได้ 43', n: '', ans: 1 }], { q: '68 − 25 เท่ากับเท่าใด', fin: 'สิบกับสิบ หน่วยกับหน่วย', say: 'สิบกับสิบ หน่วยกับหน่วย' }),
+    w3dTry(L, 'สองหลักลบสองหลัก')],
+  313: L => [
+    h6dB('หน่วยไม่พอ กระจาย 1 สิบ', [
+      [z1dB(63, 20, 24) + h6dT(320, 60, '63 − 5', H6C.ink, 'r4d-tx'), '<b>63 − 5</b>: มีหน่วยแค่ 3 ลบ 5 ไม่ได้'],
+      { ink: z1dTU(5, 13) + h6dT(330, 60, '50 + 13', H6C.o, 'r4d-tx') + h6dT(200, 128, 'กระจาย 1 สิบ = 10 หน่วย: 3 + 10 = 13', H6C.o, 'r4d-sm'), t: '<b>กระจาย 1 สิบ</b> เป็น 10 หน่วย: 63 = 50 + 13', clear: 1 },
+      [h6dT(200, 152, 'หน่วย: 13 − 5 = 8', H6C.p, 'r4d-tx'), 'ลบหน่วย 13 − 5 = 8'],
+      [h6dT(200, 182, '50 + 8 = 58', H6C.g, 'r4d-big'), 'ได้ <b>63 − 5 = 58</b>']
+    ], 'หน่วยไม่พอ ยืมจากสิบ 1 สิบ', { W: 400, H: 196 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('ลบแบบกระจาย', [{ e: '52 − 7 = □' }, { e: '52 = 40 + 12', w: 'กระจาย 1 สิบ', n: '' }, { e: '12 − 7 = 5', w: 'ลบหน่วย', n: '' }, { e: '40 + 5 = *45', w: 'ได้ 45', n: '', ans: 1 }], { q: '52 − 7 เท่ากับเท่าใด', fin: 'หน่วยไม่พอ → กระจาย 1 สิบ', say: 'หน่วยไม่พอ กระจายหนึ่งสิบ' }),
+    w3dTry(L, 'ลบแบบกระจาย')],
+  314: L => [
+    h6dB('กระจายแล้วลบทีละหลัก', [
+      [z1dB(71, 20, 24) + h6dT(320, 60, '71 − 36', H6C.ink, 'r4d-tx'), '<b>71 − 36</b>: หน่วย 1 ลบ 6 ไม่ได้'],
+      { ink: z1dTU(6, 11) + h6dT(330, 60, '60 + 11', H6C.o, 'r4d-tx') + h6dT(200, 128, 'กระจาย: 71 = 60 + 11', H6C.o, 'r4d-tx'), t: '<b>กระจาย 1 สิบ</b>: 71 = 60 + 11', clear: 1 },
+      [h6dT(200, 156, 'หน่วย 11 − 6 = 5 · สิบ 6 − 3 = 3', H6C.p, 'r4d-tx'), 'ลบหน่วย 11 − 6 = 5 ลบสิบ 6 − 3 = 3'],
+      [h6dT(200, 188, '71 − 36 = 35', H6C.g, 'r4d-big'), 'ได้ <b>35</b>']
+    ], 'กระจาย → ลบหน่วย → ลบสิบ', { W: 400, H: 200 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('ลบแบบกระจาย', [{ e: '62 − 27 = □' }, { e: '62 = 50 + 12', w: 'กระจาย 1 สิบ', n: '' }, { e: '12 − 7 = 5', w: 'ลบหน่วย', n: '' }, { e: '50 − 20 = 30', w: 'ลบสิบ', n: '' }, { e: '30 + 5 = *35', w: 'ได้ 35', n: '', ans: 1 }], { q: '62 − 27 เท่ากับเท่าใด', fin: 'กระจาย ลบหน่วย ลบสิบ', say: 'กระจาย ลบหน่วย ลบสิบ' }),
+    w3dTry(L, 'สองหลักลบมีกระจาย')],
+  315: L => [
+    h6dB('ตั้งลบ: หลักตรงกัน', [[z1dCol(87, 45, '−', 0, { hi: false }), 'ตั้งลบให้<b>หลักตรงกัน</b>: ตัวตั้งอยู่บน ตัวลบอยู่ล่าง'], [z1dCol(87, 45, '−', 1), '<b>ลบหลักหน่วยก่อน</b>: 7 − 5 = 2'], [z1dCol(87, 45, '−', 2), 'ลบหลักสิบ: 8 − 4 = 4 ได้ <b>42</b>'],
+      { ink: z1dCol(68, 3, '−', 2, { hi: false }) + h6dT(320, 120, '3 อยู่หลักหน่วย', H6C.p, 'r4d-sm'), t: 'ตัวลบหนึ่งหลักต้องอยู่<b>หลักหน่วย</b>', clear: 1 }], 'หน่วยก่อน แล้วสิบ', { W: 360, H: 210 }),
+    b3dColChip(96, 54, '−', Z1D_PL),
+    b4dCol(78, 36, '−', { fin: 'ไม่มีกระจาย: ลบทีละหลักจาก<b>หลักหน่วย</b>', say: 'ลบทีละหลักจากหลักหน่วย' }),
+    w3dTry(L, 'ตั้งลบ (ไม่มีกระจาย)')],
+  316: L => [
+    h6dB('ตั้งลบมีการกระจาย', [[z1dCol(53, 28, '−', 0, { hi: false }), 'ตั้งลบ 53 − 28: หน่วย 3 ลบ 8 ไม่ได้'], [z1dCol(53, 28, '−', 1), '<b>กระจาย 1 สิบ</b>: ขีดฆ่า 5 เขียน 4 หน่วยเป็น 13 → 13 − 8 = 5'], [z1dCol(53, 28, '−', 2), 'หลักสิบ 4 − 2 = 2 ได้ <b>25</b>'],
+      { ink: z1dCol(80, 34, '−', 2, { hi: false }), t: 'ตัวตั้งลงท้ายด้วย 0 ก็กระจายได้: 80 − 34 = <b>46</b>', clear: 1 }], 'ขีดฆ่าหลักสิบ ลดลง 1 หน่วยเพิ่ม 10', { W: 360, H: 210 }),
+    b3dColChip(72, 45, '−', Z1D_PL),
+    b4dCol(61, 29, '−', { fin: 'หน่วยไม่พอ <b>กระจาย 1 สิบ</b> แล้วลบ', say: 'หน่วยไม่พอ กระจายหนึ่งสิบแล้วลบ' }),
+    w3dTry(L, 'ตั้งลบ (มีกระจาย)')],
+  317: L => [
+    h6dB('บวกกับลบเกี่ยวข้องกัน', [
+      [a1dPW(38, 25, 13, 150, 10), 'ส่วนย่อย <b>25</b> กับ <b>13</b> รวมกันเป็นส่วนรวม <b>38</b>'],
+      [h6dT(200, 170, '25 + 13 = 38', H6C.p, 'r4d-tx'), 'การบวก: ส่วนย่อย + ส่วนย่อย = ส่วนรวม'],
+      [h6dT(200, 198, '38 − 13 = 25', H6C.b, 'r4d-tx'), 'เอาส่วนย่อย 13 ออก เหลืออีกส่วน 25'],
+      [h6dT(200, 226, '38 − 25 = 13', H6C.g, 'r4d-tx'), 'เอา 25 ออก เหลือ 13 — <b>บวก 1 ประโยค เขียนลบได้ 2 ประโยค</b>']
+    ], 'ส่วนรวม − ส่วนย่อย = อีกส่วนย่อย', { W: 400, H: 240 }),
+    ...s9dKeep(L, [0, 1]),
+    f6dEq('เขียนประโยคการลบ', [{ e: '45 + 28 = 73' }, { e: '73 − 28 = *45', w: 'เอา 28 ออกจากส่วนรวม', n: '' }, { e: '73 − 45 = *28', w: 'เอา 45 ออกจากส่วนรวม', n: '', ans: 1 }], { q: 'จาก 45 + 28 = 73 เขียนประโยคการลบได้อย่างไร', fin: 'ตัวตั้งของการลบ = ส่วนรวม', say: 'ตัวตั้งของการลบคือส่วนรวม' }),
+    w3dTry(L, 'บวกลบสัมพันธ์กัน')],
+  318: L => [
+    h6dB('หาตัวไม่ทราบค่า', [
+      [h6dT(200, 36, '25 + □ = 60', H6C.ink, 'r4d-big'), '<b>□</b> คือจำนวนที่ยังไม่รู้'],
+      [a1dPW(60, 25, '□', 150, 60), 'ส่วนรวมคือ <b>60</b> ส่วนย่อยที่รู้คือ <b>25</b>'],
+      [h6dT(200, 222, '□ = 60 − 25 = 35', H6C.g, 'r4d-big'), 'หาส่วนย่อย: <b>ส่วนรวม − ส่วนย่อยที่รู้</b> = 35'],
+      { ink: h6dT(200, 36, '□ − 12 = 30', H6C.ink, 'r4d-big') + a1dPW('□', 12, 30, 150, 60) + h6dT(200, 222, '□ = 12 + 30 = 42', H6C.g, 'r4d-big'), t: 'ในการลบ <b>ตัวตั้งคือส่วนรวม</b>: □ = 12 + 30', clear: 1 }
+    ], 'หาส่วนรวม → บวก · หาส่วนย่อย → ลบ', { W: 400, H: 240 }),
+    ...s9dKeep(L, [0]),
+    f6dEq('หาค่า □', [{ e: '50 − □ = 33' }, { e: '□ = 50 − 33', w: '□ เป็นส่วนย่อย ส่วนรวมคือ 50', n: '' }, { e: '□ = *17', w: 'ได้ 17', n: '', ans: 1 }], { q: 'หาค่า □ จาก 50 − □ = 33', fin: 'ตรวจ: 50 − 17 = 33 ✓', say: 'ตรวจคำตอบโดยแทนค่ากลับ' }),
+    w3dTry(L, 'ตัวไม่ทราบค่า')],
+  319: L => [
+    h6dB('หาตัวไม่ทราบค่า (มีทด หรือกระจาย)', [
+      [h6dT(200, 36, '□ + 18 = 53', H6C.ink, 'r4d-big'), '□ + 18 = 53'],
+      [a1dPW(53, '□', 18, 150, 60), 'ส่วนรวม 53 ส่วนย่อยที่รู้ 18'],
+      [h6dT(200, 222, '□ = 53 − 18 = 35', H6C.g, 'r4d-big'), '□ = 53 − 18 ต้อง<b>กระจาย</b>: 13 − 8 = 5, 4 − 1 = 3 ได้ <b>35</b>']
+    ], 'ทำเหมือนเดิม แต่ระวังทดและกระจาย', { W: 400, H: 240 }),
+    ...s9dKeep(L, [0, 1]),
+    b4dCol(70, 26, '−', { fin: '70 − □ = 26 → □ = 70 − 26 = <b>44</b>', say: 'เจ็ดสิบลบยี่สิบหก ได้สี่สิบสี่' }),
+    w3dTry(L, 'ตัวไม่ทราบค่า (มีทด/กระจาย)')]
+};
+w3dSet(LESSONS_CH12, Z1D_TEACH);
+w3dSet(LESSONS_CH13, Z1D_TEACH);
+
+/* =========================================================
+   ป.1 บทที่ 14 โจทย์ปัญหาการบวกและการลบ (ด่าน 331–339) และด่าน 219 (บทที่ 5) — หน้าสอนและเกมเรียงใหม่ (v444 · ผู้ใช้ขอ: ให้เหมือนบทอื่น) · prefix x1d
+   ประเด็นละหน้า: ① ดูภาพ (กระดานครู: แผนภาพแถบ ส่วนรวม–ส่วนย่อย · แถบเปรียบเทียบ มากกว่า/น้อยกว่า · คำสำคัญ → บวกหรือลบ)
+   → ลงมือเอง (คงหน้าเขียนประโยคสัญลักษณ์จากเรื่อง storySim) → ② ทำให้ดู (สมการทีละบรรทัด) → ③ ลองทำ · วางต่อจาก p1zd.js
+   ========================================================= */
+/* part–whole bar: whole on top (brace), two parts below; '?' marks the unknown */
+const x1dPW = (w, a, b, la, lb, x = 30, y = 30, W = 320) => { const N = v => typeof v === 'number', fa = N(a) && N(w) ? a / w : N(a) && N(b) ? a / (a + b) : N(b) && N(w) ? 1 - b / w : .55, wa = Math.round(W * Math.min(.8, Math.max(.2, fa))), q = v => v === '?' ? '?' : String(v), col = v => v === '?' ? H6C.o : H6C.ink;
+  return `<path d="M${x} ${y + 8} V${y} H${x + W} V${y + 8}" fill="none" stroke="${H6C.p}" stroke-width="2.4"/>` + h6dT(x + W / 2, y - 8, `รวม ${q(w)}`, w === '?' ? H6C.o : H6C.p, 'r4d-tx') +
+    `<rect x="${x}" y="${y + 16}" width="${wa}" height="36" rx="6" fill="#9FD0F0" stroke="${H6C.ink}" stroke-width="1.6"/><rect x="${x + wa}" y="${y + 16}" width="${W - wa}" height="36" rx="6" fill="#FFD27A" stroke="${H6C.ink}" stroke-width="1.6"/>` +
+    h6dT(x + wa / 2, y + 41, q(a), col(a), 'r4d-tx') + h6dT(x + wa + (W - wa) / 2, y + 41, q(b), col(b), 'r4d-tx') + h6dT(x + wa / 2, y + 74, la, H6C.b, 'r4d-sm') + h6dT(x + wa + (W - wa) / 2, y + 74, lb, H6C.o, 'r4d-sm'); };
+/* comparison bars: big on top, small below, the difference dashed */
+const x1dCmp = (big, small, lbig, lsmall, dif = '?', x = 90, y = 20, W = 250) => { const ws = Math.round(W * (typeof small === 'number' && typeof big === 'number' ? small / big : .6)), q = v => String(v);
+  return h6dT(x - 8, y + 24, lbig, H6C.ink, 'r4d-sm', 'end') + `<rect x="${x}" y="${y}" width="${W}" height="34" rx="6" fill="#9FD0F0" stroke="${H6C.ink}" stroke-width="1.6"/>` + h6dT(x + W / 2, y + 23, q(big), big === '?' ? H6C.o : H6C.ink, 'r4d-tx') +
+    h6dT(x - 8, y + 72, lsmall, H6C.ink, 'r4d-sm', 'end') + `<rect x="${x}" y="${y + 48}" width="${ws}" height="34" rx="6" fill="#FFD27A" stroke="${H6C.ink}" stroke-width="1.6"/>` + h6dT(x + ws / 2, y + 71, q(small), small === '?' ? H6C.o : H6C.ink, 'r4d-tx') +
+    `<rect x="${x + ws}" y="${y + 48}" width="${W - ws}" height="34" rx="6" fill="none" stroke="${H6C.p}" stroke-width="2" stroke-dasharray="5 4"/>` + h6dT(x + ws + (W - ws) / 2, y + 71, q(dif), dif === '?' ? H6C.o : H6C.p, 'r4d-tx'); };
+const x1dKey = (t, y, col = H6C.g) => h6dT(200, y, t, col, 'r4d-tx');
+const X1D_TEACH = {
+  219: L => [
+    h6dB('เพิ่ม และ มากกว่า → บวก', [
+      [x1dPW('?', 12, 8, 'มีอยู่ 12 บาท', 'ได้เพิ่ม 8 บาท'), 'จ๋ามีเงิน 12 บาท แม่ให้<b>เพิ่ม</b> 8 บาท มีเงินกี่บาท'],
+      [x1dKey('เพิ่ม → บวก: 12 + 8 = 20 บาท', 136), '<b>เพิ่ม</b> ใช้การบวก: 12 + 8 = <b>20</b>'],
+      { ink: x1dCmp('?', 9, 'มะพร้าว', 'มะขาม', 5) + x1dKey('มากกว่า → บวก: 9 + 5 = 14 ต้น', 136), t: 'มะพร้าว<b>มากกว่า</b>มะขาม 5 ต้น มะขามมี 9 ต้น → 9 + 5 = <b>14</b>', clear: 1 }
+    ], 'อ่านเรื่อง → หาคำสำคัญ → เขียนประโยคสัญลักษณ์', { W: 400, H: 150 }),
+    f6dEq('หาคำตอบ', [{ e: '17 − 9 = □' }, { e: '17 − 9', w: 'แตกไป → ใช้การลบ', n: '' }, { e: '17 − 9 = *8', w: 'เหลือ 8 ลูก', n: '', ans: 1 }], { q: 'มีลูกโป่ง 17 ลูก แตกไป 9 ลูก เหลือลูกโป่งกี่ลูก', fin: 'แตกไป / เหลือ → ลบ', say: 'แตกไป เหลือ ใช้การลบ' }),
+    w3dTry(L, 'โจทย์ปัญหาบวกลบ')],
+  331: L => [
+    h6dB('รวมกัน → บวก', [
+      [x1dPW('?', 24, 31, 'สีแดง 24', 'สีฟ้า 31'), 'ดินสอสีแดง 24 แท่ง สีฟ้า 31 แท่ง <b>รวมกัน</b>กี่แท่ง'],
+      [x1dKey('รวมกัน → บวก: 24 + 31 = 55 แท่ง', 136), 'หา<b>ส่วนรวม</b> ใช้การบวก: <b>55</b> แท่ง'],
+      { ink: x1dCmp('?', 15, 'พี่', 'น้อง', 20) + x1dKey('มากกว่า → บวก: 15 + 20 = 35 ดวง', 136), t: 'พี่มี<b>มากกว่า</b>น้อง 20 ดวง น้องมี 15 ดวง → 15 + 20 = <b>35</b>', clear: 1 }
+    ], 'รวมกัน · มากกว่า → บวก', { W: 400, H: 150 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('รวมกันกี่ผล', [{ e: '32 + 45 = □' }, { e: '32 + 45', w: 'รวมกัน → ใช้การบวก', n: '' }, { e: '32 + 45 = *77', w: 'รวม 77 ผล', n: '', ans: 1 }], { q: 'มีมะม่วง 32 ผล มังคุด 45 ผล มีผลไม้รวมกันกี่ผล', fin: 'รวมกัน → บวก', say: 'รวมกัน ใช้การบวก' }),
+    w3dTry(L, 'สถานการณ์การบวก')],
+  332: L => [
+    h6dB('หาคำสำคัญของการบวก', [
+      [x1dPW('?', 46, 28, 'มีอยู่ 46', 'ซื้อเพิ่ม 28'), 'มีส้ม 46 ผล <b>ซื้อมาเพิ่ม</b> 28 ผล มีส้ม<b>ทั้งหมด</b>กี่ผล'],
+      [x1dKey('เพิ่ม · ทั้งหมด → บวก: 46 + 28 = 74', 136), '46 + 28 = <b>74</b> (ทด 1 ไปหลักสิบ)'],
+      { ink: x1dCmp('?', 59, 'กางเกง', 'เสื้อ', 25) + x1dKey('แพงกว่า → บวก: 59 + 25 = 84 บาท', 136), t: 'กางเกง<b>แพงกว่า</b>เสื้อ 25 บาท เสื้อ 59 บาท → <b>84</b> บาท', clear: 1 }
+    ], 'เพิ่ม · ทั้งหมด · แพงกว่า → บวก', { W: 400, H: 150 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('ราคาเท่าไร', [{ e: '48 + 35 = □' }, { e: '8 + 5 = 13', w: 'แพงกว่า → บวก · หน่วย 13 ทด 1', n: '' }, { e: '48 + 35 = *83', w: 'หมวกราคา 83 บาท', n: '', ans: 1 }], { q: 'ถุงเท้าราคา 48 บาท หมวกแพงกว่าถุงเท้า 35 บาท หมวกราคากี่บาท', fin: 'แพงกว่า → บวก', say: 'แพงกว่า ใช้การบวก' }),
+    w3dTry(L, 'สถานการณ์การบวก')],
+  333: L => [
+    h6dB('เอาออก เหลือ → ลบ', [
+      [x1dPW(58, 25, '?', 'แจกไป 25', 'เหลือ ?'), 'มีขนม 58 ชิ้น <b>แจกไป</b> 25 ชิ้น <b>เหลือ</b>กี่ชิ้น'],
+      [x1dKey('เหลือ → ลบ: 58 − 25 = 33 ชิ้น', 136), 'รู้ส่วนรวม หาส่วนที่เหลือ: 58 − 25 = <b>33</b>'],
+      { ink: x1dCmp(36, 14, 'แมว', 'สุนัข') + x1dKey('มากกว่ากี่ → ลบ: 36 − 14 = 22 ตัว', 136), t: 'แมว<b>มากกว่า</b>สุนัข<b>กี่</b>ตัว → 36 − 14 = <b>22</b>', clear: 1 }
+    ], 'เหลือ · มากกว่ากี่ → ลบ', { W: 400, H: 150 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('เหลือกี่ใบ', [{ e: '69 − 34 = □' }, { e: '69 − 34', w: 'เหลือ → ใช้การลบ', n: '' }, { e: '69 − 34 = *35', w: 'เหลือ 35 ใบ', n: '', ans: 1 }], { q: 'มีการ์ด 69 ใบ ให้เพื่อนไป 34 ใบ เหลือการ์ดกี่ใบ', fin: 'เหลือ → ลบ', say: 'เหลือ ใช้การลบ' }),
+    w3dTry(L, 'สถานการณ์การลบ')],
+  334: L => [
+    h6dB('ลบแบบมีการกระจาย', [
+      [x1dPW(73, 38, '?', 'ตัดไป 38', 'เหลือ ?'), 'เชือก 73 เมตร <b>ตัดไป</b> 38 เมตร เหลือกี่เมตร'],
+      [x1dKey('73 − 38: หน่วย 3 ลบ 8 ไม่ได้ → กระจาย', 136, H6C.o), 'หน่วยไม่พอ <b>กระจาย 1 สิบ</b>: 13 − 8 = 5, 6 − 3 = 3'],
+      [x1dKey('เหลือ 35 เมตร', 162), 'ได้ <b>35</b> เมตร'],
+      { ink: x1dCmp(61, 27, 'ตึก', 'ต้นไม้') + x1dKey('สูงกว่ากี่ → ลบ: 61 − 27 = 34 ม.', 136), t: 'ตึก<b>สูงกว่า</b>ต้นไม้กี่เมตร → 61 − 27 = <b>34</b>', clear: 1 }
+    ], 'ตัดไป · เหลือ · สูงกว่ากี่ → ลบ', { W: 400, H: 170 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('ยาวกว่ากี่เซนติเมตร', [{ e: '82 − 47 = □' }, { e: '12 − 7 = 5', w: 'ยาวกว่ากี่ → ลบ · กระจาย 1 สิบ', n: '' }, { e: '82 − 47 = *35', w: 'สีแดงยาวกว่า 35 ซม.', n: '', ans: 1 }], { q: 'ริบบิ้นสีแดงยาว 82 ซม. สีเขียวยาว 47 ซม. สีแดงยาวกว่ากี่เซนติเมตร', fin: 'ยาวกว่ากี่ → ลบ', say: 'ยาวกว่ากี่ ใช้การลบ' }),
+    w3dTry(L, 'สถานการณ์การลบ')],
+  335: L => [
+    h6dB('เดิมมีเท่าไร', [
+      [x1dPW('?', 26, 47, 'ใช้ไป 26', 'เหลือ 47'), 'ใช้กระดาษไป 26 แผ่น เหลือ 47 แผ่น <b>เดิม</b>มีกี่แผ่น'],
+      [x1dKey('เดิม = ใช้ไป + เหลือ: 26 + 47 = 73', 136), '<b>เดิมคือส่วนรวม</b> → บวก: <b>73</b> แผ่น'],
+      { ink: x1dPW(73, 26, '?', 'ใช้ไป 26', 'เหลือ ?') + x1dKey('รู้ของเดิม หาที่เหลือ → ลบ: 73 − 26 = 47', 136), t: 'ถ้ารู้ของเดิมแล้วถามที่เหลือ → ลบ', clear: 1 }
+    ], 'หาส่วนรวม → บวก · หาส่วนย่อย → ลบ', { W: 400, H: 150 }),
+    ...s9dKeep(L, [0]),
+    f6dEq('เดิมมีกี่บาท', [{ e: '35 + 28 = □' }, { e: '35 + 28', w: 'เดิม = ใช้ไป + เหลือ → บวก', n: '' }, { e: '35 + 28 = *63', w: 'เดิมมี 63 บาท', n: '', ans: 1 }], { q: 'นิดใช้เงินไป 35 บาท เหลือ 28 บาท เดิมนิดมีเงินกี่บาท', fin: 'เดิม = ใช้ไป + เหลือ', say: 'เดิม เท่ากับ ใช้ไป บวก เหลือ' }),
+    w3dTry(L, 'โจทย์ปัญหาบวกลบ')],
+  336: L => [
+    h6dB('น้อยกว่า / แพงกว่ากี่', [
+      [x1dCmp(65, 38, 'ชมพู', 'ฟ้า'), 'ริบบิ้นชมพู 65 ซม. สีฟ้า 38 ซม. สีฟ้า<b>สั้นกว่า</b>กี่ซม.'],
+      [x1dKey('สั้นกว่ากี่ → ลบ: 65 − 38 = 27 ซม.', 136), 'ส่วนที่ต่างกัน = ยาว − สั้น = <b>27</b>'],
+      { ink: x1dCmp(85, 27, 'กระเป๋า', 'ปากกา') + x1dKey('แพงกว่ากี่ → ลบ: 85 − 27 = 58 บาท', 136), t: 'กระเป๋า<b>แพงกว่า</b>ปากกา<b>กี่</b>บาท → 85 − 27 = <b>58</b>', clear: 1 }
+    ], 'ถาม "กว่ากี่" → หาผลต่าง ใช้การลบ', { W: 400, H: 150 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('ถูกกว่ากี่บาท', [{ e: '74 − 46 = □' }, { e: '14 − 6 = 8', w: 'ถูกกว่ากี่ → ลบ · กระจาย 1 สิบ', n: '' }, { e: '74 − 46 = *28', w: 'ถูกกว่า 28 บาท', n: '', ans: 1 }], { q: 'ตุ๊กตาราคา 74 บาท ลูกบอลราคา 46 บาท ลูกบอลถูกกว่าตุ๊กตากี่บาท', fin: 'ถูกกว่ากี่ → ลบ', say: 'ถูกกว่ากี่ ใช้การลบ' }),
+    w3dTry(L, 'โจทย์ปัญหาบวกลบ')],
+  337: L => [
+    h6dB('ต้องการ มีแล้ว ต้องเพิ่มอีก', [
+      [x1dPW(40, 28, '?', 'มีแล้ว 28', 'ต้องซื้อเพิ่ม ?'), 'ครูต้องการลูกบอล 40 ลูก <b>มีแล้ว</b> 28 ลูก ต้องซื้อ<b>เพิ่มอีก</b>กี่ลูก'],
+      [x1dKey('ส่วนที่ขาด → ลบ: 40 − 28 = 12 ลูก', 136), 'คำว่า "เพิ่ม" แต่หา<b>ส่วนที่ขาด</b> → ใช้การ<b>ลบ</b>'],
+      { ink: x1dPW(60, '?', 45, 'แตกไป ?', 'เหลือ 45') + x1dKey('หาส่วนที่หายไป → ลบ: 60 − 45 = 15 ฟอง', 136), t: 'ไข่ 60 ฟอง แตกไปบางฟอง เหลือ 45 → แตกไป 60 − 45 = <b>15</b>', clear: 1 }
+    ], 'ดูว่าหาส่วนรวมหรือส่วนย่อย ไม่ใช่ดูแค่คำ', { W: 400, H: 150 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('ต้องเก็บเพิ่มอีกกี่ดวง', [{ e: '50 − 36 = □' }, { e: '10 − 6 = 4', w: 'หาส่วนที่ขาด → ลบ · กระจาย', n: '' }, { e: '50 − 36 = *14', w: 'ต้องเก็บเพิ่มอีก 14 ดวง', n: '', ans: 1 }], { q: 'ต้องการสติกเกอร์ 50 ดวง เก็บได้แล้ว 36 ดวง ต้องเก็บเพิ่มอีกกี่ดวง', fin: 'ต้องการ − มีแล้ว = ต้องเพิ่ม', say: 'ต้องการ ลบ มีแล้ว' }),
+    w3dTry(L, 'โจทย์ปัญหาบวกลบ')],
+  338: L => [
+    h6dB('รู้ส่วนรวม หาอีกส่วน', [
+      [x1dPW(64, 29, '?', 'มะม่วง 29', 'ส้ม ?'), 'ผลไม้ 64 ผล เป็นมะม่วง 29 ผล <b>ที่เหลือ</b>เป็นส้ม มีส้มกี่ผล'],
+      [x1dKey('ส่วนรวม − ส่วนย่อย: 64 − 29 = 35 ผล', 136), 'รู้ส่วนรวมกับส่วนหนึ่ง → ลบ: <b>35</b>'],
+      { ink: x1dPW(42, 19, '?', 'ชาย 19', 'หญิง ?') + x1dKey('42 − 19 = 23 คน', 136), t: 'นักเรียน 42 คน ชาย 19 คน หญิงมี 42 − 19 = <b>23</b> คน', clear: 1 }
+    ], 'ส่วนรวม − ส่วนย่อยที่รู้ = อีกส่วน', { W: 400, H: 150 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('มีปลาสีแดงกี่ตัว', [{ e: '53 − 27 = □' }, { e: '13 − 7 = 6', w: 'ส่วนรวม − ส่วนย่อย · กระจาย', n: '' }, { e: '53 − 27 = *26', w: 'ปลาสีแดง 26 ตัว', n: '', ans: 1 }], { q: 'ในบ่อมีปลา 53 ตัว เป็นปลาสีทอง 27 ตัว ที่เหลือเป็นปลาสีแดง มีปลาสีแดงกี่ตัว', fin: 'ส่วนรวม − ส่วนย่อย', say: 'ส่วนรวม ลบ ส่วนย่อย' }),
+    w3dTry(L, 'โจทย์ปัญหาบวกลบ')],
+  339: L => [
+    h6dB('สร้างโจทย์จากประโยคสัญลักษณ์', [
+      [h6dT(200, 40, '85 + 13 = □', H6C.ink, 'r4d-big'), 'จาก <b>85 + 13</b> สร้างเป็นเรื่องได้'],
+      [x1dPW('?', 85, 13, 'มีปลา 85 ตัว', 'ซื้อมาเพิ่ม 13 ตัว', 30, 70), 'เลือก<b>เรื่อง</b> (ปลา) <b>จำนวน</b> (85, 13) และ<b>คำที่บอกการบวก</b> (เพิ่ม)'],
+      [h6dT(200, 186, '"มีปลา 85 ตัว ซื้อมาเพิ่ม 13 ตัว มีปลาทั้งหมดกี่ตัว" → 98', H6C.g, 'r4d-sm'), 'ได้โจทย์ แล้วหาคำตอบ <b>98</b> ตัว']
+    ], 'เรื่อง + จำนวน + คำสำคัญ = โจทย์', { W: 400, H: 200 }),
+    ...s9dKeep(L, [1]),
+    f6dEq('แก้โจทย์', [{ e: '57 − 29 = □' }, { e: '17 − 9 = 8', w: 'กินไป → ลบ · กระจาย 1 สิบ', n: '' }, { e: '57 − 29 = *28', w: 'เหลือ 28 เม็ด', n: '', ans: 1 }], { q: 'มีลูกอม 57 เม็ด กินไป 29 เม็ด เหลือลูกอมกี่เม็ด', fin: 'กินไป / เหลือ → ลบ', say: 'กินไป เหลือ ใช้การลบ' }),
+    w3dTry(L, 'สร้างและแก้โจทย์')]
+};
+w3dSet(LESSONS_CH5, { 219: X1D_TEACH[219] });
+w3dSet(LESSONS_CH14, X1D_TEACH);
 
 /* =========================================================
    ม.2 บทที่ 1 ทฤษฎีบทพีทาโกรัส — หน้าสอน (v332 · ผู้ใช้ขอ) · prefix pgd · วางท้าย order.txt (ใช้ h6dB r4dShow q5dChip g5dTry จาก ป.4–ป.6 และ tgScene จาก m3t.js)
