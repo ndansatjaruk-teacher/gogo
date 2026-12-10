@@ -26,7 +26,7 @@ def main():
         pg.goto(HTML.as_uri()); pg.wait_for_timeout(600)
         data = pg.evaluate("""(() => { const T = o => typeof o === 'string' ? o : (o.v || o.say || '') + (o.html ? ' #' + o.html.length + ':' + o.html.slice(-60) : o.v || o.say ? '' : JSON.stringify(o)); const strip = s => String(s).replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();
           return LESSONS.filter(L => L.boss).map(L => { const ex = L.examGen ? [...(L.examAll || L.exam), ...L.examGen()] : (L.examAll || L.exam);
-            return { id: L.id, items: ex.map(q => ({ q: strip(q.q), opts: q.opts.map(T), a: q.a })) }; }); })()""")
+            return { id: L.id, items: ex.filter(q => q.num == null).map(q => ({ q: strip(q.q), opts: q.opts.map(T), a: q.a })) /* v443: ข้อเติมคำตอบ (num) ไม่มีตัวเลือก */ }; }); })()""")
         b.close()
     errs, warns, n = [], [], 0
     for L in data:

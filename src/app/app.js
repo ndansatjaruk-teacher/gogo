@@ -1383,12 +1383,16 @@ function startBoss(li, opt = {}) {
       q.vsub ? h('div', { class: 'xchart' }, vertSubLayout(q.vsub[0], q.vsub[1], {})) : null,
       opts);
     if (q.opts.length >= 3 && q.opts.every(o => (typeof o === 'string' ? o : o.html ? (o.html.includes('<svg') ? '' : o.html) : '').replace(/<[^>]+>/g, '').length <= 16)) opts.classList.add('two');
-    q.opts.forEach((o, k) => {
+    if (q.num != null) { /* v443 (ผู้ใช้ขอ): ข้อเติมคำตอบในบอส — { q, num, unit } ใช้แป้นตัวเลข ม.ต้น (miAns) ตอบได้ครั้งเดียว ผิดแล้วเฉลยทันที */
+      opts.classList.add('xnum'); let wrap = null;
+      wrap = miAns({ check: ok => { if (opts.dataset.done) return; opts.dataset.done = 1; if (!ok) wrap.reveal(); answer(ok ? q.a : -1, null, null); } }, q.num, { unit: q.unit });
+      opts.append(wrap); }
+    else q.opts.forEach((o, k) => {
       const b = h('button', { class: 'xopt' }, h('span', { class: 'xl' }, LETTERS[k]), h('span', { class: 'xc' }, examOpt(o)));
       b.onclick = e => { e.stopPropagation(); if (opts.dataset.done) return; opts.dataset.done = 1; answer(k, b, opts); };
       opts.append(b);
     });
-    if (q.fig && (q.side || /class="pp [hv]|class="tkcal/.test(q.fig))) card.classList.add('xside'); /* v442: q.side = ภาพซ้าย ตัวเลือกขวา */ /* v181 (ผู้ใช้ขอ): แผนภูมิรูปภาพ → ภาพซ้าย ตัวเลือกขวา */
+    if (q.fig && (q.side || q.num != null || /class="pp [hv]|class="tkcal/.test(q.fig))) card.classList.add('xside'); /* v442: q.side = ภาพซ้าย ตัวเลือกขวา */ /* v181 (ผู้ใช้ขอ): แผนภูมิรูปภาพ → ภาพซ้าย ตัวเลือกขวา */
     stage.append(h('div', { class: 'screen arena' }, bossCard, card)); fitBody(card, { noJump: true });
     const readQ = force => say(`ข้อ ${i + 1} ${speakText(q.q)} ` + q.opts.map((o, k) => `${LETTERS[k]} ${optSpeech(o)}`).join(' '), force);
     readQ();
@@ -1396,16 +1400,17 @@ function startBoss(li, opt = {}) {
   function answer(k, b, opts) {
     const q = ex[i], ok = k === q.a; answers[i] = k;
     busy = Date.now() + 1500; fig.classList.remove(...MOVES.map(x => x.cls)); bubble.classList.remove('on');
-    opts.children[q.a].classList.add('right'); if (!ok) b.classList.add('wrong');
+    if (opts) { opts.children[q.a].classList.add('right'); if (!ok) b.classList.add('wrong'); }
+    const numTxt = q.num != null ? `${typeof q.num === 'number' ? q.num.toLocaleString('en-US') : q.num}${q.unit ? ' ' + q.unit : ''}` : '';
     if (ok) {
       score++; sfx.ok(); setBoss('hit'); quip(Math.random() < .6 ? CH.hit() : pick(LINES.hit)); fig.classList.remove('shake'); void fig.offsetWidth; fig.classList.add('shake');
       const left = N - score; hp.firstChild.style.width = left / N * 100 + '%'; bossCard.querySelector('.hpl .num').textContent = `${left}/${N}`;
       const dmg = h('span', { class: 'dmg num' }, '−1'); bossCard.append(dmg); setTimeout(() => dmg.remove(), 900);
       setTimeout(() => setBoss('idle'), 700);
     } else { sfx.no(); setBoss('laugh'); quip(Math.random() < .6 ? CH.miss() : pick(LINES.miss)); if (octo) fx('ink'); if (snake) { fig.classList.remove('mv-hiss'); void fig.offsetWidth; fig.classList.add('mv-hiss'); setTimeout(() => fig.classList.remove('mv-hiss'), 1200); } setTimeout(() => setBoss('idle'), 1200); }
-    say(ok ? 'ถูกต้อง โจมตีบอสได้' : `คำตอบที่ถูกคือ ข้อ ${LETTERS[q.a]}`);
+    say(ok ? 'ถูกต้อง โจมตีบอสได้' : q.num != null ? `คำตอบที่ถูกคือ ${numTxt}` : `คำตอบที่ถูกคือ ข้อ ${LETTERS[q.a]}`);
     awaiting = true; cnt.textContent = `ข้อ ${i + 1} จาก ${N} · ถูก ${score} ข้อ`;
-    document.body.append(h('div', { class: 'sheet' + (ok ? '' : ' miss') }, h('span', { class: 'ok' }, icon(ok ? 'check' : 'close')), h('span', { class: 't' }, ok ? 'ถูกต้อง! โจมตีบอส' : `เฉลย: ข้อ ${LETTERS[q.a]}`),
+    document.body.append(h('div', { class: 'sheet' + (ok ? '' : ' miss') }, h('span', { class: 'ok' }, icon(ok ? 'check' : 'close')), h('span', { class: 't' }, ok ? 'ถูกต้อง! โจมตีบอส' : q.num != null ? `เฉลย: ${numTxt}` : `เฉลย: ข้อ ${LETTERS[q.a]}`),
       h('button', { class: 'btn primary', onclick: e => { e.stopPropagation(); advance(); } }, h('span', null, i + 1 < N ? 'ข้อต่อไป' : 'ดูผลสอบ'), icon(i + 1 < N ? 'right' : 'trophy'))));
   }
   function advance() { if (!awaiting) return; sfx.page(); i++; if (i < N) show(); else finish(); }
@@ -1421,7 +1426,7 @@ function startBoss(li, opt = {}) {
     if (pass) { sfx.win(); confetti(70); } else sfx.no();
     say(`${msg} ได้ ${score} จาก ${N} ข้อ` + (pass && nextCity ? ` เปิด${nextCity.name}แล้ว` : pass ? '' : ` ต้องได้อย่างน้อย ${L.pass} ข้อ`));
     const review = h('div', { class: 'review' }, ex.map((q, k) => h('div', { class: 'rv' + (answers[k] === q.a ? ' ok' : ' no') }, h('span', { class: 'rn num' }, k + 1), h('span', { class: 'rq', html: q.q }),
-      h('span', { class: 'ra' }, answers[k] === q.a ? h('span', null, icon('check'), ` ${LETTERS[q.a]}`) : h('span', null, `ตอบ ${LETTERS[answers[k]] ?? '-'} · เฉลย ${LETTERS[q.a]}`)))));
+      h('span', { class: 'ra' }, q.num != null ? (answers[k] === q.a ? h('span', null, icon('check'), ` ${q.num}`) : h('span', null, `เฉลย ${q.num}${q.unit ? ' ' + q.unit : ''}`)) : answers[k] === q.a ? h('span', null, icon('check'), ` ${LETTERS[q.a]}`) : h('span', null, `ตอบ ${LETTERS[answers[k]] ?? '-'} · เฉลย ${LETTERS[q.a]}`)))));
     stage.append(h('div', { class: 'screen result boss-result' },
       h('div', { class: 'boss-end ' + (pass ? 'win' : 'lose') + (octo ? ' octo' : snake ? ' snake' : bear ? ' bear' : yeti ? ' yeti' : scorp ? ' scorp' : ''), html: bossSVG(pass ? 'down' : 'laugh', L.bossPal, L.emblem, L.bossKind) }),
       pass ? h('div', { class: 'bigstars' }, [0, 1, 2].map(k => { const s = starArt(k < stars); s.style.animationDelay = 300 + k * 220 + 'ms'; return s; })) : null,

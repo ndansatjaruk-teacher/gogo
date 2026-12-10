@@ -134,8 +134,8 @@ def run():
     check('pie', 2909, 'วงกลม', pie)
     def axis(): tap('.s5chip', 1); tap('.s5chip', 0)
     check('axis', 2911, 'แกนตั้ง', axis)
-    ex = pg.evaluate("(() => { const B = LESSONS.find(L => L.id === 2919); return { n: B.exam.length, pass: B.pass, rightOk: B.exam.every(q => q.a >= 0 && q.a < q.opts.length), uniq: B.exam.every(q => new Set(q.opts.map(o => typeof o === 'string' ? o : o.html)).size === q.opts.length) }; })()")
-    res['boss'] = 'ok' if ex['n'] == 20 and ex['pass'] == 16 and ex['rightOk'] and ex['uniq'] else 'ERR ' + str(ex)
+    ex = pg.evaluate("(() => { const B = LESSONS.find(L => L.id === 2919); return { n: B.exam.length, pass: B.pass, rightOk: B.exam.every(q => q.num != null ? !q.opts.length : q.a >= 0 && q.a < q.opts.length), nnum: B.exam.filter(q => q.num != null).length, uniq: B.exam.every(q => new Set(q.opts.map(o => typeof o === 'string' ? o : o.html)).size === q.opts.length) }; })()")
+    res['boss'] = 'ok' if ex['n'] == 30 and ex['pass'] == 24 and ex['nnum'] == 5 and ex['rightOk'] and ex['uniq'] else 'ERR ' + str(ex)
     res['jserr'] = 'ok' if not errs else 'ERR ' + errs[0][:100]
     for k, v in res.items(): print(f'{k:9s} {v}')
     bad = [k for k, v in res.items() if not v.startswith('ok')]
