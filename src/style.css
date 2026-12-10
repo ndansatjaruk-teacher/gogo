@@ -5599,3 +5599,6 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .k5-fade{animation:k5fade .7s ease-out both}
 @keyframes k5fade{from{opacity:1}to{opacity:.18}}
 @media (prefers-reduced-motion: reduce){.k5-in,.k5-grow,.k5-growx,.k5-climb,.k5-fly,.k5-flip,.k5-pop,.k5-glow{animation:none}.k5-fade{animation:none;opacity:.18}}
+/* v440 หน้าทดลองเล่น (#demo-…) สำหรับฝังใน landing page: เหลือเฉพาะหน้าที่เลือก */
+html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.demo .skipgame, html.demo .tap-hint, html.demo #stage.lesson ~ .bottombar > * { visibility: hidden !important; pointer-events: none !important; }
+

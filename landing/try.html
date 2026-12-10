@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ลองเล่นจริง — ผจญภัยไปกับ The Ascent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2D5C9B; --blue-d: #1E3F6E; --sky: #EAF4FF; --yellow: #F3CD5A; --ink: #2B2550; --mute: #5E5883;
+    --card: #FFFDF8; --line: #E6E0F2; --green: #2FAF7C; --pink: #E5487A; --purple: #7C5CE0; --orange: #F08A24;
+    --r: 22px; --sh: 0 10px 30px rgba(43, 37, 80, .10), 0 2px 6px rgba(43, 37, 80, .06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'IBM Plex Sans Thai Looped', system-ui, sans-serif; color: var(--ink); background: linear-gradient(180deg, #DDEEFF 0%, #F4F9FF 46%, #FFF9EC 100%); min-height: 100vh; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 44px 28px 56px; }
+
+  /* ---------- หัวเรื่อง ---------- */
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: #fff; box-shadow: var(--sh); font-weight: 600; color: var(--blue); font-size: 15px; }
+  .eyebrow b { background: var(--yellow); color: var(--blue-d); padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+  h1 { font-size: clamp(30px, 4.2vw, 52px); line-height: 1.25; margin: 16px 0 10px; color: var(--blue-d); letter-spacing: -.3px; }
+  h1 em { font-style: normal; color: var(--blue); background: linear-gradient(transparent 62%, rgba(243, 205, 90, .75) 62%); padding: 0 4px; }
+  .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--mute); max-width: 760px; margin: 0; line-height: 1.7; }
+
+  .verbs { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 30px; }
+  .verb { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 14px; background: #fff; border: 2px solid var(--line); font-weight: 700; font-size: 17px; box-shadow: 0 3px 0 var(--line); }
+  .verb i { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-size: 17px; color: #fff; }
+
+  /* ---------- พื้นที่ทดลองเล่น ---------- */
+  .play { display: grid; grid-template-columns: 340px 1fr; gap: 26px; align-items: start; }
+  .list { display: flex; flex-direction: column; gap: 10px; max-height: 760px; overflow: auto; padding: 4px 6px 4px 2px; scrollbar-width: thin; }
+  .demo { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: center; padding: 11px 14px 11px 11px; border-radius: 18px; background: var(--card); border: 2px solid transparent; box-shadow: 0 2px 0 var(--line), 0 4px 14px rgba(43, 37, 80, .05); transition: transform .15s, border-color .15s, box-shadow .15s; }
+  .demo:hover { transform: translateY(-2px); }
+  .demo:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .demo[aria-selected="true"] { border-color: var(--blue); box-shadow: 0 4px 0 var(--blue), 0 8px 22px rgba(45, 92, 155, .18); }
+  .demo .badge { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; line-height: 1.15; text-align: center; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .14); }
+  .demo .t { font-weight: 700; font-size: 16.5px; line-height: 1.35; }
+  .demo .g { display: inline-block; font-family: Nunito, sans-serif; font-weight: 900; font-size: 12px; color: var(--blue); background: var(--sky); border-radius: 8px; padding: 1px 8px; margin-right: 6px; vertical-align: 1px; }
+  .demo .d { font-size: 14px; color: var(--mute); line-height: 1.45; margin-top: 2px; }
+
+  .stagecol { min-width: 0; }
+  .mission { display: flex; gap: 14px; align-items: center; background: #fff; border-radius: 18px; padding: 12px 16px; box-shadow: var(--sh); margin-bottom: 14px; }
+  .mission .mv { flex: none; font-weight: 700; color: #fff; background: var(--blue); border-radius: 12px; padding: 6px 12px; font-size: 16px; }
+  .mission .mt { font-size: 17px; line-height: 1.5; }
+  .mission .mt b { color: var(--blue-d); }
+
+  .ipad { position: relative; background: #1F2233; border-radius: 34px; padding: 16px; box-shadow: 0 24px 50px rgba(31, 34, 51, .28), inset 0 0 0 2px #3A3E55; }
+  .ipad::before { content: ''; position: absolute; top: 50%; left: 6px; width: 5px; height: 5px; border-radius: 50%; background: #474C66; transform: translateY(-50%); }
+  .screen { position: relative; width: 100%; aspect-ratio: 1180 / 820; border-radius: 18px; overflow: hidden; overflow: clip; background: #DCEBFA; }
+  .screen iframe { position: absolute; left: 0; top: 0; width: 1180px; height: 820px; border: 0; transform-origin: 0 0; background: #DCEBFA; }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(180deg, #DCEBFA, #F4F9FF); transition: opacity .35s; z-index: 2; }
+  .loading.gone { opacity: 0; pointer-events: none; }
+  .loading .box { text-align: center; color: var(--blue-d); font-weight: 600; font-size: 18px; }
+  .spin { width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%; border: 6px solid #fff; border-top-color: var(--yellow); border-right-color: var(--blue); animation: sp 1s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .under { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; color: var(--mute); font-size: 14.5px; }
+  .under button { all: unset; cursor: pointer; font-weight: 700; color: var(--blue); padding: 6px 12px; border-radius: 10px; background: #fff; box-shadow: 0 2px 0 var(--line); }
+  .under button:focus-visible { outline: 3px solid var(--blue); }
+
+  /* ---------- 3 ขั้นการเรียน ---------- */
+  .loop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 46px; }
+  .step { background: #fff; border-radius: var(--r); padding: 22px 22px 20px; box-shadow: var(--sh); position: relative; }
+  .step .n { font-family: Nunito, sans-serif; font-weight: 900; font-size: 15px; color: #fff; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 10px; }
+  .step h3 { margin: 0 0 6px; font-size: 21px; color: var(--blue-d); }
+  .step p { margin: 0; color: var(--mute); line-height: 1.65; font-size: 15.5px; }
+
+  .cta { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; background: var(--blue); color: #fff; border-radius: 26px; padding: 26px 30px; box-shadow: 0 16px 40px rgba(45, 92, 155, .3); }
+  .cta h2 { margin: 0 0 4px; font-size: clamp(22px, 2.4vw, 30px); }
+  .cta p { margin: 0; opacity: .9; font-size: 16.5px; }
+  .cta a { text-decoration: none; background: var(--yellow); color: var(--blue-d); font-weight: 700; font-size: 19px; padding: 14px 26px; border-radius: 16px; box-shadow: 0 5px 0 #C9A43C; white-space: nowrap; }
+  .cta a:active { transform: translateY(3px); box-shadow: 0 2px 0 #C9A43C; }
+
+  @media (max-width: 980px) {
+    .play { grid-template-columns: 1fr; }
+    .list { flex-direction: row; overflow-x: auto; max-height: none; padding-bottom: 8px; }
+    .demo { flex: 0 0 250px; }
+    .loop { grid-template-columns: 1fr; }
+    .ipad { padding: 10px; border-radius: 24px; }
+    .cta a { white-space: normal; text-align: center; }
+    .phone-note { display: block !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } .demo { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow"><b>ลองเล่นได้เลย</b> หน้าจริงจากในเกม ไม่ใช่วิดีโอ</span>
+  <h1>เรียนคณิตด้วย<em>มือ</em> ไม่ใช่แค่อ่าน</h1>
+  <p class="lead">ภาพในบทเรียนทุกภาพแตะ ลาก หมุน พับได้จริง น้อง ๆ ลองเองแล้วเห็นผลทันที จากนั้นค่อยไปสู้บอสท้ายบทเพื่อเช็กว่าเข้าใจจริง เลือกหน้าที่อยากลองได้เลย</p>
+
+  <div class="verbs" aria-label="สิ่งที่ทำได้ในเกม">
+    <span class="verb"><i style="background:#3D8FD6">✋</i>ลาก</span>
+    <span class="verb"><i style="background:#7C5CE0">⟳</i>หมุน</span>
+    <span class="verb"><i style="background:#2FAF7C">◧</i>พับ · คลี่</span>
+    <span class="verb"><i style="background:#F08A24">⚖</i>ชั่ง</span>
+    <span class="verb"><i style="background:#E5487A">▦</i>ระบาย</span>
+    <span class="verb"><i style="background:#F3A93A">👁</i>เห็นภาพ</span>
+    <span class="verb"><i style="background:#5B6CC9">✎</i>เขียนทด</span>
+    <span class="verb"><i style="background:#C2412D">⚔</i>สู้บอส</span>
+  </div>
+
+  <div class="play">
+    <div class="list" role="tablist" aria-label="เลือกหน้าที่อยากลอง" id="list"></div>
+    <div class="stagecol">
+      <div class="mission" aria-live="polite"><span class="mv" id="mv">พับ · คลี่</span><span class="mt" id="mt"></span></div>
+      <div class="ipad">
+        <div class="screen" id="screen">
+          <iframe id="game" title="ทดลองเล่นเกม ผจญภัยไปกับ The Ascent" allow="autoplay"></iframe>
+          <div class="loading" id="loading"><div class="box"><div class="spin"></div>กำลังเปิดเกม…</div></div>
+        </div>
+      </div>
+      <div class="under"><span>ทุกหน้ามีปุ่ม <b>?</b> ช่วยอธิบาย · <b>เริ่มใหม่</b> · และ <b>ทด</b> เขียนบนจอได้</span><button id="reset" type="button">↺ เริ่มหน้านี้ใหม่</button></div>
+      <p class="phone-note" style="display:none;margin:10px 0 0;color:var(--mute);font-size:14px">เกมออกแบบมาสำหรับไอแพด เปิดบนไอแพดหรือคอมพิวเตอร์จะเห็นชัดและเล่นง่ายที่สุด</p>
+    </div>
+  </div>
+
+  <div class="loop">
+    <div class="step"><div class="n" style="background:#3D8FD6">1</div><h3>เห็นภาพ</h3><p>ลูกเจี๊ยบพาดูทีละขั้นบนภาพเคลื่อนไหว เช่น ทรงกระบอกคลี่ออกเป็นสี่เหลี่ยมกับวงกลม เข้าใจที่มาก่อนจำสูตร</p></div>
+    <div class="step"><div class="n" style="background:#2FAF7C">2</div><h3>ลงมือทดลอง</h3><p>ลาก หมุน พับ ชั่ง ด้วยตัวเอง ลองผิดลองถูกได้ ระบบบอกทันทีว่าตรงไหนถูก และช่วยใบ้เมื่อติด</p></div>
+    <div class="step"><div class="n" style="background:#C2412D">3</div><h3>สู้บอส</h3><p>ท้ายทุกบทมีบอสประจำเมือง ตอบคำถามให้ถูกเพื่อลดพลังบอส ข้อหลอกเป็นจุดที่เด็กพลาดบ่อยจริง</p></div>
+  </div>
+
+  <div class="cta">
+    <div><h2>ทดลองเรียนฟรี ขอแค่พกไอแพดมา</h2><p>ป.1 – ม.3 เล่นได้ทั้งในห้องเรียนและที่บ้าน</p></div>
+    <a href="https://lin.ee/wd4OeHI" target="_blank" rel="noopener">สอบถามรายละเอียดทาง LINE</a>
+  </div>
+</div>
+
+<script>
+/* หน้าทดลองเล่นแต่ละหน้า = หน้าจริงของเกม เปิดด้วย game.html#demo-<ด่าน>-<หน้า> (ไม่บันทึกความคืบหน้า ไม่ออกไปหน้าอื่น) */
+const GAME = 'game.html';
+const DEMOS = [
+  { r: '864-1', v: 'พับ · คลี่', c: '#2FAF7C', g: 'ป.6', t: 'รูปคลี่ของลูกบาศก์', d: 'ลองพับแบบต่าง ๆ ดูเองว่าแบบไหนพับเป็นลูกบาศก์ได้', m: 'เลือก<b>แบบ</b>ที่คิดว่าพับได้ แล้วกด <b>พับ</b> — ลากที่รูปเพื่อหมุนดูรอบทิศ' },
+  { r: '863-5', v: 'คลี่', c: '#3BB39A', g: 'ป.6', t: 'รูปคลี่ของกรวย', d: 'ผิวข้างของกรวยคลี่ออกเป็นรูปพัด เห็นทีละขั้น', m: 'กด <b>คลี่ออก</b> ดูกรวยแผ่ออกเป็นรูปคลี่ แล้วกด <b>พับ</b> กลับ' },
+  { r: '2503-2', v: 'หมุน', c: '#7C5CE0', g: 'ม.1', t: 'รูปเรขาคณิตสามมิติ', d: 'หมุนลูกบาศก์ กรวย พีระมิด ดูด้านที่ถูกบัง', m: 'เลือก<b>รูปทรง</b> แล้วลากบนรูปเพื่อหมุนให้ครบทุกด้าน' },
+  { r: '1221-1', v: 'พับ', c: '#2FAF7C', g: 'ป.3', t: 'แกนสมมาตร', d: 'พับรูปตามเส้นประ ดูว่าสองข้างทับกันสนิทไหม', m: 'กด <b>พับ / คลี่</b> แล้วดูว่ารูปไหนมีแกนสมมาตร' },
+  { r: '1201-1', v: 'หมุนเข็ม', c: '#3D8FD6', g: 'ป.3', t: 'อ่านเวลาบนนาฬิกา', d: 'ลากเข็มยาว เข็มสั้นเดินตามเหมือนนาฬิกาจริง', m: 'ลาก<b>ปลายเข็มยาว</b>ให้ได้เวลาตามปุ่มด้านบน' },
+  { r: '1466-3', v: 'วัด', c: '#F08A24', g: 'ป.4', t: 'วัดมุมด้วยโพรแทรกเตอร์', d: 'ลากไม้โพรแทรกเตอร์ไปวาง หมุนแล้วอ่านค่ามุม', m: 'ลาก<b>ไม้โพรแทรกเตอร์</b>ให้จุดศูนย์กลางทับจุดยอดมุม แล้วหมุนอ่านค่า' },
+  { r: '1421-3', v: 'ระบาย', c: '#E5487A', g: 'ป.4', t: 'เศษส่วน', d: 'ลากนิ้วระบายแถบ เห็นเศษส่วนเปลี่ยนตามทันที', m: 'ลากนิ้วบน<b>แถบ</b>ระบายให้ได้เศษส่วนตามปุ่มด้านบน' },
+  { r: '625-1', v: 'ลาก', c: '#3D8FD6', g: 'ป.5', t: 'เส้นขนานกับมุม', d: 'ลากจนเส้นขนานกัน แล้วสังเกตผลบวกของมุม', m: 'ลาก<b>จุดสีฟ้า</b>จนเส้นขนานกัน ดูว่ามุมสองมุมรวมกันได้เท่าไร' },
+  { r: '2704-1', v: 'ผสม', c: '#E5487A', g: 'ม.1', t: 'อัตราส่วนที่เท่ากัน', d: 'ผสมน้ำหวานให้สีเท่าสูตร เข้าใจอัตราส่วนจากของจริง', m: 'ลาก<b>แก้วน้ำหวาน</b>กับ<b>แก้วน้ำ</b>ขึ้น–ลง ให้สีเท่ากับสูตร' },
+  { r: '2708-1', v: 'ชั่ง', c: '#F08A24', g: 'ม.1', t: 'ตาชั่งสัดส่วน', d: 'ลากหาตัวเลขจนตาชั่งสมดุล เห็นการคูณไขว้', m: 'ลาก<b>จุดบนเส้นจำนวน</b>จนตาชั่งสมดุล' },
+  { r: '2712-1', v: 'ลากกราฟ', c: '#7C5CE0', g: 'ม.1', t: 'สัดส่วนผกผัน', d: 'คนมากขึ้น งานเสร็จเร็วขึ้น ดูกราฟเปลี่ยนตาม', m: 'ลาก<b>มุมสี่เหลี่ยม</b>บนกราฟ ดูว่าคนเพิ่มแล้ววันลดอย่างไร' },
+  { r: 'boss-869-5', v: 'สู้บอส', c: '#C2412D', g: 'ป.6', t: 'บอสเยติสามมิติ', d: 'บอสท้ายบท ตอบถูกเพื่อลดพลังบอส', m: 'ตอบให้ถูกเพื่อลดพลัง<b>เยติ</b> — ถูก 4 ใน 5 ข้อก็ชนะ' }
+];
+const list = document.getElementById('list'), frame = document.getElementById('game'), screen = document.getElementById('screen'), loading = document.getElementById('loading');
+let cur = 0, booted = false;
+DEMOS.forEach((x, i) => {
+  const b = document.createElement('button'); b.className = 'demo'; b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+  b.innerHTML = `<span class="badge" style="background:${x.c}">${x.v.replace(' · ', '<br>')}</span><span><span class="t"><span class="g">${x.g}</span>${x.t}</span><span class="d" style="display:block">${x.d}</span></span>`;
+  b.onclick = () => open(i); list.append(b); });
+function fit() { const s = screen.clientWidth / 1180; frame.style.transform = `scale(${s})`; }
+new ResizeObserver(fit).observe(screen); fit();
+function open(i, force) {
+  cur = i; const x = DEMOS[i];
+  [...list.children].forEach((b, k) => b.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  const sel = list.children[i]; if (list.scrollWidth > list.clientWidth + 4) list.scrollTo({ left: sel.offsetLeft - 8, behavior: 'smooth' });
+  document.getElementById('mv').textContent = x.v; document.getElementById('mt').innerHTML = x.m;
+  const hash = '#demo-' + x.r;
+  let same = false; try { same = booted && frame.contentWindow.location.pathname.endsWith(GAME); } catch (e) { }
+  if (same && !force) { frame.contentWindow.location.hash = hash; return; }
+  loading.classList.remove('gone'); booted = false; frame.src = GAME + hash; }
+frame.addEventListener('load', () => { booted = true; setTimeout(() => loading.classList.add('gone'), 600); });
+document.getElementById('reset').onclick = () => { const x = DEMOS[cur]; try { frame.contentWindow.location.hash = ''; frame.contentWindow.location.hash = '#demo-' + x.r; } catch (e) { open(cur, true); } };
+open(0);
+</script>
+</body>

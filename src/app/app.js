@@ -182,6 +182,7 @@ function defaultCity() {
   const k = LESSONS.findIndex((L, i) => unlocked(i) && !SAVE.stars[L.id]); return k >= 0 ? LESSONS[k].city : CITIES[CITIES.length - 1].id;
 }
 function showMap(cityId) {
+  if (window.__demo && demoRoute()) return; /* v440 หน้าทดลองเล่น: ปุ่มกลับแผนที่ = เริ่มหน้าเดิมใหม่ */
   const stage = shell({});
   app.querySelector('.topbar').style.display = 'none'; app.querySelector('.bottombar').style.display = 'none'; app.style.gridTemplateRows = '1fr';
   let city = CITIES.find(c => c.id === (cityId || defaultCity())) || CITIES[0];
@@ -733,7 +734,7 @@ function startTeach(li, at = 0, seen = false) {
     next.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 280 });
     return true; };
   let goT = 0; /* v274 (UX ม.1): แตะ “ถัดไป” สองครั้งติดกันเร็ว ๆ ต้องไปแค่หน้าเดียว (เคยข้ามไปสองหน้า) */
-  const go = d => { const j = i + d; if (j < 0) return; if (d > 0 && blocked()) return; const now = Date.now(); if (now - goT < 350) return; goT = now; if (j >= total) return startGame(li); dir = d; i = j; sfx.page(); render(); };
+  const go = d => { if (window.__demo) return; /* v440 หน้าทดลองเล่น (#demo-…): อยู่หน้าเดียว ไม่ไปหน้าอื่น */ const j = i + d; if (j < 0) return; if (d > 0 && blocked()) return; const now = Date.now(); if (now - goT < 350) return; goT = now; if (j >= total) return startGame(li); dir = d; i = j; sfx.page(); render(); };
   next.onclick = () => go(1); back.onclick = () => go(-1);
   backHandler = () => { if (i > 0) go(-1); else { sfx.page(); showMap(L.city); } };
   stage.addEventListener('click', e => {
@@ -1437,12 +1438,23 @@ function startBoss(li, opt = {}) {
 }
 
 /* ---------------- boot ---------------- */
+/* v440 (ผู้ใช้ขอ: หน้าทดลองเล่นสำหรับ landing page) — เปิดหน้าเดียวของเกมจริงตรงๆ ใช้ใน iframe:
+   #demo-<lessonId>-<page> = หน้าสอนหน้านั้น (ไม่มีปุ่มไปหน้าอื่น/แผนที่) · #demo-game-<lessonId> = เกมของด่าน · #demo-boss-<lessonId>[-n] = ด่านบอส (n ข้อแรก ผ่านเมื่อผิดได้ 1 ข้อ)
+   โหมดนี้ไม่บันทึกความคืบหน้า (SAVE ไม่ถูกเขียนลงเครื่อง) */
+let DEMO = false;
+function demoRoute() {
+  const m = location.hash.match(/^#demo-(?:(game|boss)-)?(\d+)(?:-(\d+))?$/); if (!m) return false;
+  const k = LESSONS.findIndex(L => L.id === +m[2]); if (k < 0) return false;
+  DEMO = true; window.__demo = true; document.documentElement.classList.add('demo');
+  if (m[1] === 'boss' && +m[3] > 0) { const L = LESSONS[k]; L.__demoEx = L.__demoEx || L.exam; L.exam = L.__demoEx.slice(0, +m[3]); try { Object.defineProperty(L, 'pass', { value: Math.max(1, L.exam.length - 1), configurable: true, writable: true }); } catch (e) { } } /* บางบอสมี pass เป็น getter */ /* #demo-boss-<id>-<n> = บอสสั้น n ข้อ */
+  if (m[1]) startGame(k); else startTeach(k, Math.min(+m[3] || 0, LESSONS[k].teach.length - 1));
+  return true; }
 ensureArtDefs();
 HFX.ensure(); /* v412 (ผู้ใช้เจอ: เกมเสริมบางเกมภาพว่าง บน iPad/Safari) — เงา filter:url(#hfx-sh) ของ .ad1-tap/.ad1-new ต้องมีตั้งแต่เปิดเกม: Safari ไม่วาดของที่อ้าง filter ที่ยังไม่มี (เดิมสร้างเมื่อมีเกมเรียก sk1* ครั้งแรกเท่านั้น) */
 Scratch.init();
 if (!SAVE.seen) { SAVE.seen = LESSONS.filter((L, i) => unlocked(i)).map(L => L.id); persist(); }
 (document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load("500 40px 'IBM Plex Sans Thai Looped'"), document.fonts.load("700 40px 'IBM Plex Sans Thai Looped'"), document.fonts.load('900 40px Nunito')]), sleep(2500)]).catch(() => { }) : Promise.resolve())
-  .then(() => { const hsh = location.hash.match(/^#lesson-(\d+)(-game)?$/); if (hsh) { const k = LESSONS.findIndex(L => L.id === +hsh[1]); if (k >= 0) return hsh[2] || LESSONS[k].boss ? startGame(k) : startTeach(k); } showMap(); });
+  .then(() => { if (demoRoute()) { addEventListener('hashchange', demoRoute); return; } const hsh = location.hash.match(/^#lesson-(\d+)(-game)?$/); if (hsh) { const k = LESSONS.findIndex(L => L.id === +hsh[1]); if (k >= 0) return hsh[2] || LESSONS[k].boss ? startGame(k) : startTeach(k); } showMap(); });
 
 /* ---------- explanations appear one line at a time (ผู้ใช้ขอ: ไม่ให้ข้อความยาวต่อกัน) ----------
    any .fnote whose text has several statements (separated by <br> or “ · ”) is split into lines that pop in one after another */
