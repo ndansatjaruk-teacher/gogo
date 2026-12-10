@@ -6,14 +6,16 @@
 const j1dB = (n, x, y, k = 1.5) => n2dB(n, x, y, k).s;
 /* labels over the tens rods / ones cubes of j1dB(n, x, y, k) */
 const j1dTL = (n, x, y, k, t, col = H6C.b) => h6dT(n2dB(n, x, y, k).c[1], y - 10, t, col, 'r4d-tx');
-const j1dUL = (n, x, y, k, t, col = H6C.p) => h6dT(Math.max(n2dB(n, x, y, k).c[2], n2dB(n, x, y, k).c[1] + 40), y - 10, t, col, 'r4d-tx');
+const j1dUL = (n, x, y, k, t, col = H6C.p) => h6dT(Math.max(n2dB(n, x, y, k).c[2] + 10, n2dB(n, x, y, k).c[1] + 64), y - 10, t, col, 'r4d-tx');
 /* place-value chart: tens | ones with digits */
 const j1dPV = (t, u, x = 230, y = 20, col = H6C.ink) => `<rect x="${x}" y="${y}" width="140" height="84" rx="10" fill="#fff" stroke="${H6C.fade}" stroke-width="2"/><path d="M${x + 70} ${y} V${y + 84} M${x} ${y + 30} H${x + 140}" stroke="${H6C.fade}" stroke-width="2"/>` + h6dT(x + 35, y + 21, 'หลักสิบ', H6C.b, 'r4d-sm') + h6dT(x + 105, y + 21, 'หลักหน่วย', H6C.p, 'r4d-sm') + (t !== '' ? h6dT(x + 35, y + 72, String(t), col, 'r4d-big') : '') + (u !== '' ? h6dT(x + 105, y + 72, String(u), col, 'r4d-big') : '');
 /* hundred chart: hl = { n: colour } */
 const j1dHC = (hl = {}, x = 10, y = 6, c = 26, o = {}) => { let s = ''; for (let n = 1; n <= 100; n++) { const i = n - 1, cx = x + (i % 10) * c, cy = y + Math.floor(i / 10) * c, col = hl[n];
     s += `<rect x="${cx}" y="${cy}" width="${c - 2}" height="${c - 2}" rx="4" fill="${col ? col : '#FFFDF8'}" fill-opacity="${col ? .28 : 1}" stroke="${col || '#E3DCCB'}" stroke-width="${col ? 2 : 1}"/>` + (o.nums === false && !col ? '' : h6dT(cx + c / 2 - 1, cy + c * .66, String(n), H6C.ink, 'j1d-n')); } return s; };
 /* number strip: values (null = ?) */
-const j1dStrip = (vals, x = 20, y = 30, w = 62, hl = -1) => vals.map((v, i) => `<rect x="${x + i * w}" y="${y}" width="${w - 8}" height="48" rx="10" fill="${i === hl ? '#FFF4D6' : '#fff'}" stroke="${i === hl ? H6C.o : H6C.fade}" stroke-width="2"${v == null ? ' stroke-dasharray="5 4"' : ''}/>` + h6dT(x + i * w + (w - 8) / 2, y + 34, v == null ? '?' : String(v), v == null ? H6C.o : H6C.ink, 'r4d-tx')).join('');
+const j1dStrip = (vals, x = 20, y = 30, w = 62, hl = -1) => vals.map((v, i) => `<rect x="${x + i * w}" y="${y}" width="${w - 8}" height="48" rx="10" fill="${i === hl ? '#FFF4D6' : '#fff'}" stroke="${i === hl ? H6C.o : H6C.fade}" stroke-width="2"${v == null ? ' stroke-dasharray="5 4"' : ''}/>` + (v == null ? '' : h6dT(x + i * w + (w - 8) / 2, y + 34, String(v), H6C.ink, 'r4d-tx'))).join('');
+/* answer written into the ? box of j1dStrip */
+const j1dAns = (i, v, x = 20, y = 30, w = 62) => `<rect x="${x + i * w + 4}" y="${y + 4}" width="${w - 16}" height="40" rx="8" fill="#FFF4D6"/>` + h6dT(x + i * w + (w - 8) / 2, y + 34, String(v), H6C.g, 'r4d-tx');
 const j1dHop = (i, lab, x = 20, y = 30, w = 62, col = H6C.p) => `<path d="M${x + i * w + 22} ${y - 4} q${w / 2} -26 ${w} 0" fill="none" stroke="${col}" stroke-width="2.4"/><path d="M${x + (i + 1) * w + 22} ${y - 4} l-8 -4 l1 8 z" fill="${col}"/>` + h6dT(x + i * w + 22 + w / 2, y - 22, lab, col, 'r4d-sm');
 /* number line 0–100 */
 const j1dNL = (x = 20, y = 70, w = 340) => { let s = `<path d="M${x} ${y} H${x + w}" stroke="${H6C.ink}" stroke-width="2.4"/>`; for (let v = 0; v <= 100; v += 10) s += `<path d="M${a4n(x + v / 100 * w)} ${y - 7} V${y + 7}" stroke="${H6C.ink}" stroke-width="2"/>` + h6dT(x + v / 100 * w, y + 26, String(v), H6C.fade, 'r4d-sm'); return s; };
@@ -103,20 +105,20 @@ const J1D_TEACH = {
     h6dB('เพิ่มขึ้นและลดลงทีละ 1', [
       [j1dStrip([56, 57, 58, 59, null], 20, 40, 66, 4), 'จำนวนเรียงกัน 56, 57, 58, 59, ?'],
       [j1dHop(0, '+1', 20, 40, 66) + j1dHop(1, '+1', 20, 40, 66) + j1dHop(2, '+1', 20, 40, 66), 'ตัวถัดไป<b>มากกว่าเดิม 1</b> = เพิ่มขึ้นทีละ 1'],
-      [h6dT(20 + 4 * 66 + 29, 74, '60', H6C.g, 'r4d-tx'), '59 + 1 = <b>60</b>'],
-      { ink: j1dStrip([83, 82, 81, 80, null], 20, 40, 66, 4) + j1dHop(0, '−1', 20, 40, 66, H6C.b) + j1dHop(1, '−1', 20, 40, 66, H6C.b) + j1dHop(2, '−1', 20, 40, 66, H6C.b) + h6dT(20 + 4 * 66 + 29, 74, '79', H6C.g, 'r4d-tx'), t: 'ลดลงทีละ 1: 83, 82, 81, 80, <b>79</b>', clear: 1 }
+      [j1dAns(4, 60, 20, 40, 66), '59 + 1 = <b>60</b>'],
+      { ink: j1dStrip([83, 82, 81, 80, null], 20, 40, 66, 4) + j1dHop(0, '−1', 20, 40, 66, H6C.b) + j1dHop(1, '−1', 20, 40, 66, H6C.b) + j1dHop(2, '−1', 20, 40, 66, H6C.b) + j1dAns(4, 79, 20, 40, 66), t: 'ลดลงทีละ 1: 83, 82, 81, 80, <b>79</b>', clear: 1 }
     ], 'ดูว่าแต่ละตัวต่างกันเท่าไร', { W: 360, H: 110 }),
-    r4dShow('จำนวนถัดไปคืออะไร', { W: 360, H: 110, fig: j1dStrip([95, 96, 97, 98, null], 20, 40, 66, 4), q: '95, 96, 97, 98, □', steps: [{ ink: j1dHop(0, '+1', 20, 40, 66), w: 'เพิ่มขึ้นทีละ 1', n: '' }, { ink: '', w: '98 + 1', n: '' }, { ink: h6dT(20 + 4 * 66 + 29, 74, '99', H6C.g, 'r4d-tx'), w: '99', n: '', ans: 1 }], fin: 'หาว่าเพิ่มหรือลดทีละเท่าไร' }),
+    r4dShow('จำนวนถัดไปคืออะไร', { W: 360, H: 110, fig: j1dStrip([95, 96, 97, 98, null], 20, 40, 66, 4), q: '95, 96, 97, 98, □', steps: [{ ink: j1dHop(0, '+1', 20, 40, 66), w: 'เพิ่มขึ้นทีละ 1', n: '' }, { ink: '', w: '98 + 1', n: '' }, { ink: j1dAns(4, 99, 20, 40, 66), w: '99', n: '', ans: 1 }], fin: 'หาว่าเพิ่มหรือลดทีละเท่าไร' }),
     w3dTry(L, 'แบบรูปทีละ 1')],
   280: L => [
     h6dB('เพิ่มขึ้นและลดลงทีละ 10', [
       [j1dStrip([34, 44, 54, 64, null], 20, 40, 66, 4), 'จำนวนเรียงกัน 34, 44, 54, 64, ?'],
       [j1dHop(0, '+10', 20, 40, 66) + j1dHop(1, '+10', 20, 40, 66) + j1dHop(2, '+10', 20, 40, 66), 'หลักสิบเพิ่มทีละ 1 <b>หลักหน่วยเท่าเดิม</b> = เพิ่มทีละ 10'],
-      [h6dT(20 + 4 * 66 + 29, 74, '74', H6C.g, 'r4d-tx'), '64 + 10 = <b>74</b>'],
+      [j1dAns(4, 74, 20, 40, 66), '64 + 10 = <b>74</b>'],
       { ink: j1dHC({ 34: H6C.p, 44: H6C.p, 54: H6C.p, 64: H6C.p, 74: H6C.g }, 50, 6, 26), t: 'บนตารางร้อย: <b>ลงหนึ่งแถว = เพิ่ม 10</b>', clear: 1 }
     ], 'ทีละ 10: หลักสิบเปลี่ยน หลักหน่วยเท่าเดิม', { W: 360, H: 270 }),
     ...s9dKeep(L, [2]),
-    r4dShow('จำนวนถัดไปคืออะไร', { W: 360, H: 110, fig: j1dStrip([92, 82, 72, 62, null], 20, 40, 66, 4), q: '92, 82, 72, 62, □', steps: [{ ink: j1dHop(0, '−10', 20, 40, 66, H6C.b), w: 'หลักสิบลดทีละ 1 → ลดทีละ 10', n: '' }, { ink: '', w: '62 − 10', n: '' }, { ink: h6dT(20 + 4 * 66 + 29, 74, '52', H6C.g, 'r4d-tx'), w: '52', n: '', ans: 1 }], fin: 'ดูหลักสิบกับหลักหน่วย' }),
+    r4dShow('จำนวนถัดไปคืออะไร', { W: 360, H: 110, fig: j1dStrip([92, 82, 72, 62, null], 20, 40, 66, 4), q: '92, 82, 72, 62, □', steps: [{ ink: j1dHop(0, '−10', 20, 40, 66, H6C.b), w: 'หลักสิบลดทีละ 1 → ลดทีละ 10', n: '' }, { ink: '', w: '62 − 10', n: '' }, { ink: j1dAns(4, 52, 20, 40, 66), w: '52', n: '', ans: 1 }], fin: 'ดูหลักสิบกับหลักหน่วย' }),
     w3dTry(L, 'แบบรูปทีละ 10')]
 };
 w3dSet(LESSONS_CH10, J1D_TEACH);

@@ -1166,7 +1166,7 @@ button.solidbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #E7E0D1}
 .sidecount b{display:inline-block;min-width:1.4em;text-align:center;color:var(--coral-2)}
 .sidecount span:last-child b{color:var(--sky-2)}
 /* robot */
-.robotw{width:clamp(150px,20cqw,210px)}
+.robotw{width:clamp(200px,27cqw,290px)} /* v444: ชิ้นส่วนใหญ่ขึ้น แตะง่าย */
 .robotw svg{width:100%;display:block}
 .robotw.ia .rp{cursor:pointer}
 .robotw .rp{transition:fill var(--t2) var(--ease)}
@@ -1296,12 +1296,12 @@ button.solidbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #E7E0D1}
 .hgtb.u-cm .hb-u::before{content:'';position:absolute;right:0;top:0;width:14px;border-top:2px solid #2B2550}
 .hgtb.u-cm .hb-u b{position:absolute;left:0;top:-8px;font:800 11px var(--font-num)}
 .hb-0{position:absolute;left:0;bottom:-6px;font:800 11px var(--font-num)}
-.hb-col{position:relative;display:flex;flex-direction:column;align-items:center;transition:transform var(--t1)}
+.hb-col{position:relative;min-width:44px;display:flex;flex-direction:column;align-items:center;transition:transform var(--t1)}
 .hb-fig{display:block}
 .hb-fig svg{height:100%;width:auto;display:block;overflow:visible}
 .hb-fig.bottle{width:calc(var(--u) * 1.15)}
 .hb-fig.bottle svg{width:100%}
-.hb-name{position:absolute;top:100%;margin-top:6px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--ink-2)}
+.hb-name{position:absolute;top:100%;margin-top:6px;white-space:nowrap;font-size:14px;font-weight:700;color:var(--ink-2)}
 .hb-col.on .hb-fig{filter:drop-shadow(0 0 0 2px #fff) drop-shadow(0 0 6px rgba(76,155,240,.8))}
 .hb-col.top .hb-name{color:var(--mint-2)}
 .hb-col.low .hb-name{color:var(--coral-2)}
