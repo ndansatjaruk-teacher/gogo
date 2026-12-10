@@ -5602,3 +5602,5 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 /* v440 หน้าทดลองเล่น (#demo-…) สำหรับฝังใน landing page: เหลือเฉพาะหน้าที่เลือก */
 html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.demo .skipgame, html.demo .tap-hint, html.demo #stage.lesson ~ .bottombar > * { visibility: hidden !important; pointer-events: none !important; }
 
+/* v444 ป.1 บทที่ 10 ตารางร้อยบนกระดาน */
+.r4d-svg .j1d-n{font:800 10px var(--font-num)}
