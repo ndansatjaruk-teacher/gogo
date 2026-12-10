@@ -49,7 +49,7 @@ Object.assign(AD1_GAMES, {
         s += ad1T(300, 326, 'เซนติเมตร (ไม้บรรทัดหัก เลข 0 หายไป)', { s: 13, c: '#9C6B3E', th: 1 });
         S.forEach(([a, b], j) => { const y = Y(j), on = (st.done || st.step > 0) && lv && j === big;
           s += `<g data-t="i${j}" class="ad1-tap"><rect x="${X(a) - 6}" y="${y - 22}" width="${X(b) - X(a) + 12}" height="44" rx="10" fill="${on ? '#D9F2E7' : '#fff'}" opacity="${on ? .9 : .01}"/>${blStick(K[j], X(a), X(b), y, C[j])}</g>` + ad1T(X(a) - 8, y + 6, nm(j), { s: 15, c: C[j], th: 1, a: 'end' });
-          if (st.help || st.done || st.wrong) s += `<path d="M${X(a)} ${y + 10} V248 M${X(b)} ${y + 10} V248" stroke="${C[j]}" stroke-width="2" stroke-dasharray="4 4"/>`;
+          if (st.help || st.done || st.wrong) s += `<path pointer-events="none" d="M${X(a)} ${y + 10} V248 M${X(b)} ${y + 10} V248" stroke="${C[j]}" stroke-width="2" stroke-dasharray="4 4"/>`;
           if (st.done) s += bhTag(X(b) + 22, y, L[j], C[j], 15); });
         s += p1Move('p1-sway', p1Art('crab', 548, 80, 60), -.6); return s; },
       tap(t, st) { if (!lv || st.step !== 0) return; return { pick: nm(+t.slice(1)) }; }, key: () => 'i' + big,

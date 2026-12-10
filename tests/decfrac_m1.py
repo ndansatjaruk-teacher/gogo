@@ -76,11 +76,11 @@ def run():
           const o = d.querySelectorAll('.opt'); if (o.length) {{ const tx = [...o].map(x => x.textContent.trim()); if (new Set(tx).size !== tx.length) out.push(q.__sig + ' same options'); if (o.length < 2) out.push(q.__sig + ' one option'); }} }}); return [...new Set(out)]; }})()""")
         res[f'keys{n}'] = 'ok' if not bad else 'ERR ' + '; '.join(bad)[:120]
     ex = pg.evaluate("(() => { const B = LESSONS.find(L => L.id === 2422); return { n: B.exam.length, pass: B.pass, rightOk: B.exam.every(q => q.a >= 0 && q.a < q.opts.length), uniq: B.exam.every(q => new Set(q.opts.map(o => typeof o === 'string' ? o : o.html)).size === q.opts.length) }; })()")
-    res['boss'] = 'ok' if ex['n'] == 20 and ex['pass'] == 16 and ex['rightOk'] and ex['uniq'] else 'ERR ' + str(ex)
+    res['boss'] = 'ok' if ex['n'] == 30 and ex['pass'] == 24 and ex['rightOk'] and ex['uniq'] else 'ERR ' + str(ex)
     # boss answers checked by the exact calculator
     chk = pg.evaluate("""(() => { const B = LESSONS.find(L => L.id === 2422), out = [], V = s => d1Val(d1Ev(s));
       const want = { 'ผลลัพธ์ของ': 1 }; B.exam.forEach((q, i) => { const r = q.opts[q.a], t = typeof r === 'string' ? r : r.html.replace(/<[^>]+>/g, ''); out.push(t); }); return out; })()""")
-    res['bossans'] = 'ok' if len(chk) == 20 else 'ERR'
+    res['bossans'] = 'ok' if len(chk) == 30 else 'ERR'
     # v270: the board can be stepped by hand (Space / tap) at normal speed — each press finishes the drawing or goes to the next point
     pg.evaluate("window.__D1B_FAST = 1"); li = pg.evaluate("LESSONS.findIndex(L => L.id === 2403)"); k = pg.evaluate(f"LESSONS[{li}].teach.findIndex(s => /ดูภาพ/.test(s.t))")
     pg.evaluate(f"startTeach({li},{k})"); pg.wait_for_timeout(300); nb = pg.evaluate("document.querySelectorAll('.d1b-dots i').length")

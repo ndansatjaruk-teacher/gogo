@@ -343,8 +343,8 @@ const s9walkPyr = n => { const T3 = S9_TH[n], F = m => s9shadeFig('pyr', n, m);
     ['⑥ นับจุดยอด', `มุมของฐาน ${n} + ยอดแหลม 1 = <b>${n + 1} จุดยอด</b>`, F('verts')]]; };
 
 /* v110 (ผู้ใช้ขอ): หน้า · สัน · จุดยอด ทีละส่วน — ชี้ตัวอย่าง 1 อันให้ชัดก่อน แล้วจึงแสดงทั้งหมดและนับ (ลากหมุนได้ตลอด) */
-function simHFV(kind, n) {
-  const S0 = S9_SOL[kind](n), wait = h6wait(), notes = s9Notes('กด “ต่อไป” ดูทีละส่วน'); let st = -1;
+function simHFV(kind, n, part) { /* v438 (ผู้ใช้ขอ): part = 'f' | 'e' | 'v' → หน้าละส่วน (หน้า / สัน / จุดยอด) คำอธิบายไม่ยาวเกิน */
+  const S0 = S9_SOL[kind](n), wait = h6wait(), notes = s9Notes('กด “ต่อไป” ดูทีละขั้น'), SEQ = part ? { f: [0, 1], e: [2, 3], v: [4, 5] }[part] : [0, 1, 2, 3, 4, 5]; let st = -1, k = -1;
   const m0 = () => S9_SOL[kind](n).m[0], yaw0 = .62, pitch0 = kind === 'pyr' ? .52 : .42;
   /* the example face / edge / vertex nearest the viewer at the start (so the pointer is on something the child can see) */
   const M = m0(), cen = s9mean(M.V), R = p => s9rot(s9sub(p, cen), yaw0, pitch0), Ek = {};
@@ -367,8 +367,8 @@ function simHFV(kind, n) {
     ['v1', `<b>จุดยอด</b> คือ <b>จุดที่สันมาพบกัน</b> — จุดสีม่วงคือ <b>1 จุดยอด</b> (สัน ${nE} เส้นมาพบกันที่นี่)`],
     ['v2', `จุดยอดทั้งหมด (จุดกลวง = ด้านหลัง) · ${S0.name}มี <b>${S0.verts} จุดยอด</b>`]];
   const LAB = ['① หน้า: ชี้ 1 หน้า', '① หน้า: ดูทุกหน้า', '② สัน: ชี้ 1 สัน', '② สัน: ดูทุกสัน', '③ จุดยอด: ชี้ 1 จุด', '③ จุดยอด: ดูทุกจุด'];
-  const btn = h('button', { class: 'btn info ia s9-next', onclick: e => { e.stopPropagation(); if (st >= 5) return; st++; sfx.pop(st); notes.add(TXT[st][0], TXT[st][1]); view.redraw();
-    if (st >= 5) { btn.remove(); sfx.ok(); teachDone(wait); } else btn.lastChild.textContent = LAB[st + 1]; } }, icon('right'), h('span', null, LAB[0]));
+  const btn = h('button', { class: 'btn info ia s9-next', onclick: e => { e.stopPropagation(); if (k >= SEQ.length - 1) return; st = SEQ[++k]; sfx.pop(st); notes.add(TXT[st][0], TXT[st][1]); view.redraw();
+    if (k >= SEQ.length - 1) { btn.remove(); sfx.ok(); teachDone(wait); } else btn.lastChild.textContent = LAB[SEQ[k + 1]]; } }, icon('right'), h('span', null, LAB[SEQ[0]]));
   return s9Side(h('div', { class: 'colstack s9-lc' }, h('div', { class: 't6-tags' }, h('span', { class: 't6-tag a' }, S0.name)), view), h('div', { class: 'colstack s9-r' }, wait, btn, notes));
 }
 
