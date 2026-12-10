@@ -66,7 +66,7 @@ def run():
             if not locked(): break
             tap('.e3-nb', i); pg.wait_for_timeout(150)
     check('fold', 2301, 'พับกระดาษ', taps('.btn.primary.ia', 6))
-    check('part', 2302, 'ฐาน และ', tapall('.e3-pb'))
+    check('part', 2302, 'ฐาน และ', tapall('.e3-fc'))  # v446: แฟลชการ์ดพลิก
     check('tree', 2303, 'แยกตัวประกอบ 72', tree)
     check('step', 2304, 'หาค่า 3', taps('.btn.primary.ia', 5))
     check('pair', 2305, 'จับคู่ตัวลบ', tapall('.e3-nb'))

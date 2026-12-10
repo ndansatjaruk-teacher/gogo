@@ -110,7 +110,8 @@ function qsFigure(body) {
   return b;
 }
 function qsArrange(box, bub, body) {
-  if (body.querySelector('.g4sd, .r4-bq, .r4-cutq')) { box.classList.add('qs-stack', 'qs-g4'); return; } // own layouts (answer area appears later) // ป.4 บท 10: question on top, then table LEFT · answer RIGHT
+  if (body.querySelector('.g4sd, .r4-bq, .r4-cutq')) { box.classList.add('qs-stack', 'qs-g4'); return; }
+  if (body.querySelector('.pc3-fillq')) { box.classList.add('qs-stack'); return; } /* v446: เขียนตาราง ป.3 มีผังของตัวเอง (ข้อมูล+ตาราง | แป้น) — ไม่แยกรูปไปซ้าย */ // own layouts (answer area appears later) // ป.4 บท 10: question on top, then table LEFT · answer RIGHT
   const f = qsFigure(body);
   if (!f) { box.classList.add('qs-stack'); return; }
   /* v107: a picture that IS the answer (tap / drag / build on it) stays under the question like in the game (ผู้ใช้ขอ: ลองทำเองให้เหมือนเกม) */

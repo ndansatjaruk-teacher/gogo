@@ -17,6 +17,7 @@ def run():
     with sync_playwright() as p:
         br = p.chromium.launch()
         ctx = br.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True)
+        ctx.add_init_script('window.NBK_TAB = true')  # v446: แท็บเตรียมสอบ ม.1 ซ่อนอยู่ — เปิดเฉพาะตอนทดสอบ
         pg = ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto((ROOT / 'dist' / 'index.html').as_uri()); pg.wait_for_timeout(1000)

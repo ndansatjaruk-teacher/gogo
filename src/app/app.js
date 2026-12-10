@@ -194,7 +194,8 @@ function showMap(cityId) {
   const starCount = h('b', { class: 'num' }, total, h('small', null, ' / ' + max));
   const gradeTabs = h('div', { class: 'gradebar' }, GRADES.map(g => h('button', { class: 'gtab' + (g.id === city.grade ? ' on' : '') + (g.cls ? ' ' + g.cls : ''), onclick: () => { if (g.id === city.grade) return; sfx.page(); const c0 = CITIES.filter(c => c.grade === g.id); const target = c0.find(c => c.id === SAVE['lastCity' + g.id]) || c0[0]; goCity(target.id); } }, h('b', null, g.name))),
     /* v345 (ผู้ใช้ขอ): สมุดโจทย์เตรียมสอบเข้า ม.1 — เปิดเต็มจอทับเกม ปุ่ม “กลับเกม” พากลับมาหน้านี้ */
-    h('button', { class: 'gtab nbk-tab', onclick: e => { e.stopPropagation(); nbkOpen(); } }, h('b', null, 'เตรียมสอบ ม.1')));
+    /* v446 (ผู้ใช้ขอ: เอาเตรียมสอบ ม.1 ออกไปก่อน) ซ่อนแท็บไว้ — โค้ดสมุดยังอยู่ เปิดคืนได้โดยตั้ง window.NBK_TAB = true (tests/notebook.py ตั้งไว้) */
+    window.NBK_TAB ? h('button', { class: 'gtab nbk-tab', onclick: e => { e.stopPropagation(); nbkOpen(); } }, h('b', null, 'เตรียมสอบ ม.1')) : null);
   const tabs = h('div', { class: 'citybar' }, CITIES.filter(c => c.grade === city.grade && cityShown(c)).flatMap((c, ci, arr) => { const open = cityOpen(c);
     const sep = (c.term || 1) !== ((arr[ci - 1] && arr[ci - 1].term) || 1) ? [h('span', { class: 'termsep' }, `ภาคเรียนที่ ${c.term}`)] : [];
     return [...sep, h('button', { class: 'ctab' + (c.id === city.id ? ' on' : '') + (open ? '' : ' locked'), onclick: () => { if (!open) { sfx.no(); say('ชนะด่านบอสของเมืองก่อนหน้าก่อนนะ', true); return; } if (c.id !== city.id) { sfx.page(); goCity(c.id); } } },
@@ -1497,13 +1498,15 @@ if (!SAVE.seen) { SAVE.seen = LESSONS.filter((L, i) => unlocked(i)).map(L => L.i
 
 /* ---------- “·” between joined items → a short line floating in the middle (ผู้ใช้ขอ: เห็นชัดกว่าจุด) ---------- */
 (function sepDots() {
+  /* v446 (ผู้ใช้: ขีดยาวสับสนกับเครื่องหมายลบ) ตัวคั่น “ — ” ก็เปลี่ยนเป็นจุดกลม .dsep เหมือน “·” · ในรูป SVG เป็น “•” (เดิม “–”) */
+  const SEP_EM = { test: v => /—(\s|$)/.test(v) && v.trim() !== '—' };
   const SKIP = 'script,style,textarea,input,.dsep';
   const fix = root => { if (!root || root.nodeType !== 1 && root.nodeType !== 3) return; const base = root.nodeType === 3 ? root.parentNode : root; if (!base || !base.isConnected) return; const tw = document.createTreeWalker(base, NodeFilter.SHOW_TEXT); const todo = [];
-    for (let n = tw.nextNode(); n; n = tw.nextNode()) if (n.nodeValue.includes('·') && !(n.parentElement && n.parentElement.closest(SKIP))) todo.push(n);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) if ((n.nodeValue.includes('·') || SEP_EM.test(n.nodeValue)) && !(n.parentElement && n.parentElement.closest(SKIP))) todo.push(n);
     todo.forEach(n => { const P = n.parentElement; if (!P) return;
-      if (P.closest('svg')) { n.nodeValue = n.nodeValue.replace(/\s*·\s*/g, ' – '); return; }
-      const parts = n.nodeValue.split(/\s*·\s*/), frag = document.createDocumentFragment();
-      parts.forEach((t, k) => { if (k) frag.append(h('i', { class: 'dsep', 'aria-hidden': 'true' })); if (t) frag.append(document.createTextNode(t)); }); n.replaceWith(frag); }); };
+      if (P.closest('svg')) { n.nodeValue = n.nodeValue.replace(/\s*·\s*|\s*—(\s+|$)/g, ' • '); return; }
+      const parts = n.nodeValue.split(/(\s*·\s*|\s*—(?:\s+|$))/), frag = document.createDocumentFragment(); /* odd items = the separator itself */
+      parts.forEach((t, k) => { if (k % 2) frag.append(h('i', { class: t.includes('—') ? 'dsep em' : 'dsep', 'aria-hidden': 'true' })); else if (t) frag.append(document.createTextNode(t)); }); n.replaceWith(frag); }); }; /* v446: 'dsep em' (มาจาก —) ไม่แยกบรรทัดใน staggerNotes */
   new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(fix); if (m.type === 'characterData') fix(m.target); })).observe(document.body, { childList: true, subtree: true, characterData: true });
   fix(document.body); window.sepFix = fix;   /* v345: สมุดเตรียมสอบ (shadow DOM) ใช้ตัวเดียวกัน */
 })();

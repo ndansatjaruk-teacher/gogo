@@ -19,8 +19,9 @@ function t3LineSVG(a, b, o = {}) { if (b < a) b += 1440; const d = b - a, hrs = 
     if (segs.length <= 9 || i === 0 || i === segs.length - 1) s += `<text x="${mx}" y="${lab.includes('ชั่วโมง') ? 22 : 34}" text-anchor="middle" class="t3-jl" fill="${col}">${o.hideLab ? '?' : lab}</text>`; });
   const pts = [a, ...segs.map(x => x[1])]; pts.forEach((t, i) => { const first = i === 0, last = i === pts.length - 1, hide = (first && (shown === 'end' || shown === 'none')) || (last && (shown === 'start' || shown === 'none'));
     if (!first && !last && pts.length > 8 && i % 2) return;
-    s += `<circle cx="${X(t)}" cy="70" r="${first || last ? 6 : 4}" fill="${first ? '#2FA36B' : last ? '#E5505E' : '#4A4560'}"/><text x="${X(t)}" y="96" text-anchor="middle" class="t3-jt${first || last ? ' b' : ''}">${hide ? '?' : t3dotM(t).replace(' น.', '')}</text>`; });
-  return `<svg viewBox="0 0 ${W} 108" class="t3line" aria-hidden="true">${s}</svg>`; }
+    const near = last && pts.length > 1 && X(t) - X(pts[i - 1]) < 64; /* v446: เวลาสิ้นสุดใกล้จุดก่อนหน้า (เช่น 18.00 กับ 18.15) → ป้ายลงบรรทัดล่าง ไม่ทับกัน */
+    s += `<circle cx="${X(t)}" cy="70" r="${first || last ? 6 : 4}" fill="${first ? '#2FA36B' : last ? '#E5505E' : '#4A4560'}"/>${near ? `<line x1="${X(t)}" x2="${X(t)}" y1="76" y2="104" stroke="#E5505E" stroke-width="1.4" stroke-dasharray="3 3"/>` : ''}<text x="${X(t)}" y="${near ? 120 : 96}" text-anchor="middle" class="t3-jt${first || last ? ' b' : ''}">${hide ? '?' : t3dotM(t).replace(' น.', '')}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${/y="120"/.test(s) ? 128 : 108}" class="t3line" aria-hidden="true">${s}</svg>`; }
 /* v246: หน้าสอนเดิม (simT3Clock / simT3Jump ปุ่ม +1 ชั่วโมง) ถูกแทนด้วยหน้าลาก/ภารกิจแบบ ม.ต้น ใน p3tm.js */
 /* ---------- question types ---------- */
 const t3RecHTML = (title, rows, hl) => `<div class="mnled t3rec"><div class="mnled-t">${title}</div><table><tr class="hd"><td>เวลา</td><td>กิจกรรม</td></tr>${rows.map(([m, a], i) => `<tr${hl === i ? ' class="hl"' : ''}><td class="n">${t3dotM(m)}</td><td class="it">${a}</td></tr>`).join('')}</table></div>`;

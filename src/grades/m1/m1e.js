@@ -37,17 +37,19 @@ function e3FoldSim(max = 5) {
     if (n === max) { btn.remove(); out.innerHTML += `<br>${e3P(2, 5)} ไม่ใช่ 2 × 5 = 10 แต่เป็น 2 คูณกัน 5 ตัว = <b>32</b>`; sfx.ok(); teachDone(wrap); } } }, 'พับครึ่ง ✂');
   draw(); wrap.append(h('div', { class: 'cap' }, `แตะ "พับครึ่ง" ${max} ครั้ง แล้วดูจำนวนชั้นของกระดาษ`), paper, big, btn, out); return wrap;
 }
-/* ส่วนประกอบ: แตะฐานและเลขชี้กำลังของเลขยกกำลังแต่ละตัว */
+/* ส่วนประกอบ: แฟลชการ์ด — หน้าการ์ดเป็นเลขยกกำลัง แตะพลิกดู ฐาน และ เลขชี้กำลัง (v446 ผู้ใช้ขอ: ให้เหมือน flashcard) */
 function e3PartSim(list) {
-  const wrap = e3Wrap(), row = h('div', { class: 'rowstack e3-parts' }), out = fNote(); let done = 0;
-  list.forEach(([html, base, exp, note]) => { const card = h('div', { class: 'e3-pcard', html: `<div class="e3-big">${html}</div>` }), seen = new Set();
-    const bb = h('button', { class: 'btn ia e3-pb b' }, 'ฐาน'), eb = h('button', { class: 'btn ia e3-pb e' }, 'เลขชี้กำลัง');
-    const hit = (k, b) => { if (seen.has(k)) return; seen.add(k); b.classList.add('on'); b.innerHTML = k === 'b' ? `ฐาน = <b>${base}</b>` : `เลขชี้กำลัง = <b>${exp}</b>`; sfx.pop(seen.size + 1);
-      out.innerHTML = k === 'b' ? `ฐาน <b>${base}</b> = จำนวนที่นำมาคูณซ้ำ${note ? ' — ' + note : ''}` : `เลขชี้กำลัง <b>${exp}</b> = จำนวนตัวที่นำฐานมาคูณกัน`;
-      if (seen.size === 2 && ++done === list.length) { sfx.ok(); teachDone(wrap); } };
-    bb.onclick = e => { e.stopPropagation(); hit('b', bb); }; eb.onclick = e => { e.stopPropagation(); hit('e', eb); };
-    card.append(h('div', { class: 'rowstack' }, bb, eb)); row.append(card); });
-  wrap.append(h('div', { class: 'cap' }, 'แตะปุ่ม ฐาน และ เลขชี้กำลัง ของทุกการ์ด'), row, out); return wrap;
+  const wrap = e3Wrap(), row = h('div', { class: 'rowstack e3-fcs' }), out = fNote(); let done = 0;
+  list.forEach(([html, base, exp, note]) => { let seen = false;
+    const card = h('button', { class: 'e3-fc ia', type: 'button' },
+      h('span', { class: 'e3-fcf' }, h('span', { class: 'e3-big', html }), h('small', null, 'แตะเพื่อพลิก')),
+      h('span', { class: 'e3-fcb' }, h('span', { class: 'e3-fcx', html }), h('span', { class: 'e3-fcrow b', html: `ฐาน = <b>${base}</b>` }), h('span', { class: 'e3-fcrow e', html: `เลขชี้กำลัง = <b>${exp}</b>` }), note ? h('small', null, note) : null));
+    card.onclick = e => { e.stopPropagation(); card.classList.toggle('flip'); sfx.page();
+      if (card.classList.contains('flip')) { out.innerHTML = `${html} : นำฐาน <b>${base}</b> มาคูณกัน <b>${exp}</b> ตัว`; say(`ฐาน ${base.replace('−', 'ลบ ')} เลขชี้กำลัง ${exp}`, true);
+        if (!seen) { seen = true; if (++done === list.length) { sfx.ok(); teachDone(wrap); } } } };
+    row.append(card); });
+  out.textContent = 'แตะการ์ดทีละใบ พลิกดูฐานและเลขชี้กำลัง';
+  wrap.append(h('div', { class: 'cap' }, 'แตะการ์ดทุกใบเพื่อพลิก'), row, out); return wrap;
 }
 /* แยกตัวประกอบ: แตะจำนวนที่ยังแยกได้ จนเหลือแต่จำนวนเฉพาะ แล้วรวมเป็นเลขยกกำลัง */
 function e3TreeSim(N) {
@@ -313,7 +315,7 @@ const LESSONS_M1C3 = [
     Q.e3N({ q: 'นำ 4 มาคูณกัน 3 ตัว ได้ค่าเท่าใด', a: 64, hint: '4 × 4 × 4', sig: 'four3', diff: 14 }),
     e3TF(`${e3P(3, 2)} = 3 × 2 = 6`, false, `${e3P(3, 2)} = 3 × 3 = 9`), e3TF(`${e3Rep(7, 5)} = ${e3P(7, 5)}`, true, '')]),
   LM3E(2, 'ป้ายฐานกับเลขชี้กำลัง', 'ส่วนประกอบของเลขยกกำลัง: ฐานและเลขชี้กำลัง', 'ฐาน·เลขชี้กำลัง', 'ระบุฐานและเลขชี้กำลังของเลขยกกำลังได้ถูกต้อง รวมถึงฐานที่เป็นจำนวนลบ เศษส่วน และกรณีที่ไม่มีวงเล็บ', [
-    T('<b>ฐาน และ เลขชี้กำลัง</b> — แตะทุกการ์ด', 'ฐาน และ เลขชี้กำลัง แตะทุกการ์ด', el => el.append(e3PartSim([[e3P(3, 4), '3', '4'], [e3P(-2, 5), '−2', '5', 'มีวงเล็บ เครื่องหมายลบจึงอยู่ในฐาน'], [e3PF(2, 3, 3), '2/3', '3', 'เศษส่วนในวงเล็บทั้งหมดเป็นฐาน'], [`−${e3P(2, 4)}`, '2', '4', 'ไม่มีวงเล็บ ลบไม่ได้อยู่ในฐาน']]))),
+    T('<b>ฐาน และ เลขชี้กำลัง</b> — พลิกการ์ดทุกใบ', 'ฐาน และ เลขชี้กำลัง พลิกการ์ดทุกใบ', el => el.append(e3PartSim([[e3P(3, 4), '3', '4'], [e3P(-2, 5), '−2', '5', 'มีวงเล็บ เครื่องหมายลบจึงอยู่ในฐาน'], [e3PF(2, 3, 3), '2/3', '3', 'เศษส่วนในวงเล็บทั้งหมดเป็นฐาน'], [`−${e3P(2, 4)}`, '2', '4', 'ไม่มีวงเล็บ ลบไม่ได้อยู่ในฐาน']]))),
     T('<b>สรุป</b> — แตะการ์ดดูทีละใบ', 'สรุป แตะการ์ดดูทีละใบ', el => el.append(miCards([['ฐาน', '<b>จำนวนที่นำมาคูณซ้ำ</b>'], ['เลขชี้กำลัง', '<b>จำนวนตัวที่นำฐานมาคูณ</b><small>เขียนตัวเล็กมุมขวาบน</small>'], ['aⁿ', '<b>a เป็นฐาน n เป็นเลขชี้กำลัง</b>'], ['(−3)⁴ กับ −3⁴', '<b>ฐานคือ −3 กับ 3</b><small>วงเล็บบอกขอบเขตของฐาน</small>']])))
   ], () => [E3H.baseHard(), E3H.sumBE(), E3H.whichVal(), E3H.whichVal(), E3H.baseHard(), E3H.sumBE(), E3H.whichVal(), E3Q.base(), E3Q.exp(), E3Q.count(), E3Q.read(), E3Q.rep2pow(),
     Q.e3O({ q: 'เลขยกกำลังใดมี<b>ฐานเป็น −5</b>', opts: [e3P(-5, 3), `−${e3P(5, 3)}`, e3P(3, '−5'), e3P(5, 3)], right: e3P(-5, 3), hint: 'ฐานติดลบต้องอยู่ในวงเล็บ', sig: 'bm5', diff: 18 }),

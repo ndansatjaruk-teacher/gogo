@@ -81,7 +81,7 @@ function l3PlaceSVG(it, off, o = {}) { const max = o.max || 12, S = max * 10 + 6
   s += `<line x1="${X(P)}" x2="${X(P)}" y1="50" y2="${ry}" class="p2r-g a"/><line x1="${X(P + L)}" x2="${X(P + L)}" y1="50" y2="${ry}" class="p2r-g b"/>`;
   s += `<g class="l3-rul${off === P ? ' ok' : ''}"><rect x="${X(off) - 16}" y="${ry}" width="${max * 10 * u + 32}" height="66" rx="6" fill="#FFF3B0" stroke="#E3A21C" stroke-width="2"/>`;
   for (let v = 0; v <= max * 10; v++) { const Lt = v % 10 ? v % 5 ? 10 : 16 : 24; s += `<line x1="${X(off + v)}" x2="${X(off + v)}" y1="${ry}" y2="${ry + Lt}" stroke="#4A4560" stroke-width="${v % 10 ? 1.1 : 2}"/>`; if (!(v % 10)) s += `<text x="${X(off + v)}" y="${ry + 46}" text-anchor="middle" class="l3-n">${v / 10}</text>`; }
-  s += `<text x="${X(off + max * 10) + 12}" y="${ry + 60}" text-anchor="end" class="l3-u">ซม.</text><rect x="${X(off) - 16}" y="${ry}" width="${max * 10 * u + 32}" height="66" fill="transparent" class="l3-grab"/></g>`;
+  s += `<text x="${X(off) + 22}" y="${ry + 60}" text-anchor="start" class="l3-u">ซม.</text><rect x="${X(off) - 16}" y="${ry}" width="${max * 10 * u + 32}" height="66" fill="transparent" class="l3-grab"/></g>`;
   return `<svg viewBox="0 0 ${W} 136" class="p2ruler l3ruler l3place" aria-hidden="true">${s}</svg>`; }
 Object.assign(Q, {
   l3Place({ it }) { const L = it.b - it.a, q = `วัด${it.name}: เลื่อนไม้บรรทัดให้ <b>0</b> ตรงปลาย${it.name} แล้วอ่านความยาว`;

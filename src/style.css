@@ -3067,7 +3067,7 @@ svg .g5d-s{font:600 12.5px var(--font);fill:#4A4270}
 .exam-card .xchart .xp4tw td,.exam-card .xchart .xp4tw th{padding:3px 8px;font-size:clamp(12px,1.5cqw,15px)}
 .evalbox{color:var(--ink)}
 /* ---- v82: joined-item separator · result card · feedback colours · guided practice ---- */
-.dsep{display:inline-block;width:.9em;height:2px;border-radius:2px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 .45em;font-style:normal}
+.dsep{display:inline-block;width:.34em;height:.34em;border-radius:50%;background:currentColor;opacity:.5;vertical-align:middle;margin:0 .5em;font-style:normal} /* v446: จุดกลม ไม่ใช่ขีด (ขีดสับสนกับเครื่องหมายลบ) */
 .fnote.fres{background:linear-gradient(135deg,#FFF6D6,#FFE9A8);box-shadow:inset 0 0 0 2.5px #F2B629,0 6px 16px -8px rgba(200,140,0,.55);color:#5A3A00;border-radius:16px;padding:12px 18px 12px 46px;font-size:1.12em;font-weight:600;position:relative}
 .fnote.fres:before{content:"★";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1.25em;color:#E39A00}
 .fnote.fres b{color:#B54708}
@@ -5618,3 +5618,20 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .pchart .pc.t .pn{color:#1C6C9A}.pchart .pc.u .pn{color:#B23A4A}.pchart .pc.h .pn{color:#7A5600}
 .word.fnote{line-height:1.5} /* v445: สระบน-ล่างภาษาไทยไม่ชนกันเมื่อขึ้นบรรทัดใหม่ */
 .teach-card .tkcal.ia{zoom:1.22}
+
+/* v446 ม.1 ฐาน/เลขชี้กำลัง แฟลชการ์ด */
+.e3-fcs{gap:clamp(12px,2cqw,22px);justify-content:center;flex-wrap:wrap}
+.e3-fc{position:relative;width:clamp(170px,20cqw,220px);height:clamp(170px,22cqw,210px);border:0;padding:0;background:transparent;perspective:800px;cursor:pointer;font:inherit}
+.e3-fc > span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:20px;backface-visibility:hidden;transition:transform .5s var(--ease);padding:10px}
+.e3-fcf{background:#fff;box-shadow:var(--e2),inset 0 0 0 3px #D9CCF5}.e3-fcf small{font-size:14px;color:#6E6290;font-weight:700}
+.e3-fcb{background:#FFF6D8;box-shadow:var(--e2),inset 0 0 0 3px #F2B92E;transform:rotateY(180deg)}
+.e3-fc.flip .e3-fcf{transform:rotateY(180deg)}.e3-fc.flip .e3-fcb{transform:rotateY(360deg)}
+.e3-fcrow{font:700 clamp(17px,2cqw,21px) var(--font);color:var(--ink)}.e3-fcrow b{font:800 1.25em var(--font-num)}.e3-fcrow.b b{color:#1F6FB8}.e3-fcrow.e b{color:#C2385F}
+.e3-fcb small{font-size:13px;line-height:1.35;color:#5B4E80;text-align:center}
+.e3-fcx{font:800 clamp(20px,2.4cqw,26px) var(--font-num);color:#6E6290}.e3-fcb{gap:6px}
+
+/* v446 ตรวจ ป.3 */
+.teach-card .w3tools,.teach-card .w3items{zoom:1.25}.teach-card .v3tl .v3mini{width:66px}.teach-card .v3tl .v3mini svg.v3jug{height:100px!important}.w3tl small{font-size:13px}.w3tools{gap:12px}
+.pc3-chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.pc3-tab tr.pc3-r > td{height:44px;padding-top:0;padding-bottom:0}
+.t6-q.mnq .mnled td{font-size:14px;padding:3px 6px}.t6-q.mnq .mnled .hd td{font-size:13px}.t6-q.mnq .mnled-t{font-size:15px}

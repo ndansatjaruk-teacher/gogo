@@ -48,7 +48,7 @@ Object.assign(Q, {
   x3Cmp({ L, R }) { const vL = x3v(L), vR = x3v(R), right = vL > vR ? '>' : vL < vR ? '<' : '=', q = 'เติมเครื่องหมาย &gt; &lt; หรือ = <small>(ลองเทียบโดยไม่ต้องคำนวณทั้งหมด)</small>';
     return { prompt: q, say: 'เติมเครื่องหมาย มากกว่า น้อยกว่า หรือ เท่ากับ', mount(bd, ctx) { bd.append(h('div', { class: 'colstack x3cmp' }, h('div', { class: 'x3cmpL', html: `<span>${exprHTML(L)}</span><b class="blank">?</b><span>${exprHTML(R)}</span>` }),
       choices(ctx, ['>', '<', '='].map(v => ({ value: v, label: v })), right, { hint: 'ดูว่าส่วนที่เหมือนกันคืออะไร แล้วเทียบเฉพาะส่วนที่ต่างกัน' }))); } }; },
-  x3Make({ s, parts, ask }) { const q = `แต่งโจทย์ปัญหาจากประโยคสัญลักษณ์ ${x3e(s)} = □`;
+  x3Make({ s, parts, ask }) { const q = `แต่งโจทย์ปัญหาจากประโยคสัญลักษณ์ ${`${x3e(s)} = □`.replace(/ (?![^<]*>)/g, '\u00a0')}`; /* v446: ไม่ให้เครื่องหมายลบตกบรรทัด */
     return { prompt: q, say: 'แต่งโจทย์ปัญหาจากประโยคสัญลักษณ์ เลือกคำให้ครบทุกช่อง', mount(bd, ctx) { const B = x3makeBoard(parts);
       bd.append(h('div', { class: 'colstack' }, h('div', { html: p4big(`<b class="num">${x3e(s)} = □</b>`) }), B, checkButton('ตรวจคำตอบ', () => { const r = B.check(); if (r.inc) return x3inc(B, ctx, r.why); if (r.ok) B.done(); ctx.check(r.ok, r.why); }))); } }; }
 });
