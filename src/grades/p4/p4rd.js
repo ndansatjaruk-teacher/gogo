@@ -84,7 +84,7 @@ const r4dSee = (id, idx, title, cap) => sbMark(title, cap, () => { const all = R
 /* ② watch it done */
 const r4dShow = (title, o) => T(`<b>ทำให้ดู</b> — ${title}`, `ทำให้ดู ${r4dTxt(title)}`, el => el.append(r4dDo(o)));
 /* hands-on scene page (scenes from p4rm.js) */
-const r4dPlay = (title, say, mk) => T(`<b>ลองปรับเอง</b> — ${title}`, say, el => el.append(mk()));
+const r4dPlay = (title, say, mk) => T(`<b>ลงมือเอง</b> — ${title}`, say, el => el.append(mk()));
 /* ③ try one: an item of this lesson's own game (same kind of question as in the game), kept out of the game afterwards */
 const r4dTry = (id, kinds, title) => ({ t: `<b>ลองทำ</b> — ${title}`, s: `ลองทำ ${r4dTxt(title)}`, prac: 1, r4try: kinds,
   v(el) { const L = LESSONS.find(x => x.id === id); L.__prac = L.__prac || new Set(); let q = null;
@@ -355,7 +355,7 @@ const R4D_TEACH = {
       r4dSee(1491, [2], 'ใหญ่ลบเล็ก', '<b>แตะรูป</b> — เติมให้เต็มเป็นสี่เหลี่ยมใหญ่'),
       r4dShow('ใหญ่ลบเล็ก', { fig: base, top, q: 'ห้องรูปตัว L เดิม — หาพื้นที่อีกวิธีหนึ่ง',
         steps: [{ ink: `<path d="M${F.mp([5, 0]).map(a4n).join(' ')} L${F.mp([8, 0]).map(a4n).join(' ')} L${F.mp([8, 2]).map(a4n).join(' ')}" fill="none" stroke="${R4VC.p}" stroke-width="3" stroke-dasharray="7 6"/>`, w: '8 × 6 = 48', n: 'เติมเป็นสี่เหลี่ยมใหญ่' },
-          { ink: ru(5, 0, 8, 2, '#F9D3E0') + at(6.5, 1, '3 × 2', R4VC.p), w: '3 × 2 = 6', n: 'ส่วนที่เติมเกินมา' }, { w: '48 − 6 = 42 ตร.ม.', n: 'ได้เท่ากับวิธีตัด ✓', ans: 1 }],
+          { ink: ru(5, 0, 8, 2, '#F9D3E0') + at(6.5, -0.7, '3 × 2', R4VC.p), w: '3 × 2 = 6', n: 'ส่วนที่เติมเกินมา' }, { w: '48 − 6 = 42 ตร.ม.', n: 'ได้เท่ากับวิธีตัด ✓', ans: 1 }],
         fin: 'สี่เหลี่ยมใหญ่ <b>ลบ</b> ส่วนที่ขาดไป', say: 'พื้นที่สี่เหลี่ยมใหญ่ ลบส่วนที่ขาดไป' }),
       r4dTry(1491, ['11b', '11g'], 'หาพื้นที่รูปหลายเหลี่ยม')]; })(),
 

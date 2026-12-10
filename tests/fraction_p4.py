@@ -96,7 +96,7 @@ def run():
     PLAYS = {1421: [lambda: paint(6, 1, [1, 4, 5]), lambda: groups([1, 3, 2])], 1422: [lambda: paint(8, 1, [5, 8])], 1423: [lambda: paint(4, 3, [8, 12, 4])], 1424: [lambda: paint(5, 2, [4, 7, 5])],
              1426: [lambda: paint(4, 3, [9, 11, 6])], 1427: [lambda: cut([2, 4, 5])], 1428: [lambda: cut([1, 3])]}
     for lid, fns in PLAYS.items():
-        ks = [k for k in pages(lid, 'ลองปรับเอง') if pg.evaluate(f"(() => {{ startTeach(LESSONS.findIndex(L=>L.id==={lid}), {k}); return !!document.querySelector('#stage .tg-board'); }})()")]
+        ks = [k for k in pages(lid, 'ลงมือเอง') if pg.evaluate(f"(() => {{ startTeach(LESSONS.findIndex(L=>L.id==={lid}), {k}); return !!document.querySelector('#stage .tg-board'); }})()")]
         for k, fn in zip(ks, fns): check(f'play{lid - 1420}.{k}', lid, k, fn)
     for lid in range(1421, 1439):
         for k in pages(lid, 'ดูภาพ'): check(f'see{lid - 1420}.{k}', lid, k, see)

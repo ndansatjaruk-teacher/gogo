@@ -3042,7 +3042,7 @@ svg .g5d-s{font:600 12.5px var(--font);fill:#4A4270}
 .g4tw td.bad{animation:shake .35s;background:#FFE1E4!important}
 .ia .g4tw td[data-k]{cursor:pointer}
 .g4tw td.g4-b{padding:3px!important}
-.g4chip{font-size:12.5px;white-space:nowrap}
+.g4chip{font-size:15px;white-space:nowrap}
 .g4-sfig{display:flex;justify-content:center;margin-top:6px}
 .g4-sfig .g4tw{font-size:14px}
 .exam-card .xchart .gch{width:min(520px,100%)}
@@ -5635,3 +5635,6 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .pc3-chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .pc3-tab tr.pc3-r > td{height:44px;padding-top:0;padding-bottom:0}
 .t6-q.mnq .mnled td{font-size:14px;padding:3px 6px}.t6-q.mnq .mnled .hd td{font-size:13px}.t6-q.mnq .mnled-t{font-size:15px}
+/* v447 ตรวจ ป.4 */
+.sidel .k3-fig .p4col.e4col,.k3-fig .p4col.e4col{font-size:clamp(40px,5cqw,56px)}
+.p4col.e4col .pn{font-size:12px}.p4col .pn{font-size:11px}

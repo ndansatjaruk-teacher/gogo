@@ -92,7 +92,7 @@ def run():
         for v in ls: tapP(522, 204 - v * 25)
     PLAYS = {482: [lambda: shop([(0, 3), (1, 2), (0, 4), (1, 4), (0, 6)])], 483: [lambda: level([6, 2, 4])]}
     for lid, fns in PLAYS.items():
-        ks = [k for k in pages(lid, 'ลองปรับเอง') if pg.evaluate(f"(() => {{ startTeach(LESSONS.findIndex(L=>L.id==={lid}), {k}); return !!document.querySelector('#stage .tg-board'); }})()")]
+        ks = [k for k in pages(lid, 'ลงมือเอง') if pg.evaluate(f"(() => {{ startTeach(LESSONS.findIndex(L=>L.id==={lid}), {k}); return !!document.querySelector('#stage .tg-board'); }})()")]
         for k, fn in zip(ks, fns): check(f'play{lid - 470}.{k}', lid, k, fn)
     for lid in range(471, 485):
         for k in pages(lid, 'ดูภาพ'): check(f'see{lid - 470}.{k}', lid, k, see)

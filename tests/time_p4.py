@@ -94,7 +94,7 @@ def run():
         for b in bs: tapP(60 + b * 470 / 300, 162)
     PLAYS = {492: [lambda: ladder([2, 3, 4])], 493: [lambda: months([18, 29, 36])], 494: [lambda: cmpb([250, 205, 150])]}
     for lid, fns in PLAYS.items():
-        ks = [k for k in pages(lid, 'ลองปรับเอง') if pg.evaluate(f"(() => {{ startTeach(LESSONS.findIndex(L=>L.id==={lid}), {k}); return !!document.querySelector('#stage .tg-board'); }})()")]
+        ks = [k for k in pages(lid, 'ลงมือเอง') if pg.evaluate(f"(() => {{ startTeach(LESSONS.findIndex(L=>L.id==={lid}), {k}); return !!document.querySelector('#stage .tg-board'); }})()")]
         for k, fn in zip(ks, fns): check(f'play{lid - 490}.{k}', lid, k, fn)
     for lid in range(491, 499):
         for k in pages(lid, 'ดูภาพ'): check(f'see{lid - 490}.{k}', lid, k, see)

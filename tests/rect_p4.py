@@ -1,4 +1,4 @@
-"""ป.4 บทที่ 9 รูปสี่เหลี่ยมมุมฉาก (ด่าน 1481–1494) หน้าสอน v251 (src/grades/p4/p4rd.js): ทุกหน้า "ดูภาพ" (แตะรูปครบ) · ทุกหน้า "ลองปรับเอง" (ลาก/แตะจนครบภารกิจ)
+"""ป.4 บทที่ 9 รูปสี่เหลี่ยมมุมฉาก (ด่าน 1481–1494) หน้าสอน v251 (src/grades/p4/p4rd.js): ทุกหน้า "ดูภาพ" (แตะรูปครบ) · ทุกหน้า "ลงมือเอง" (ลาก/แตะจนครบภารกิจ)
 · ทุกหน้า "ทำให้ดู" (กดขั้นต่อไปจนจบ ดินสอวาด/เขียนครบ) · ทุกหน้า "ลองทำ" มีข้อจากเกมของด่าน แล้วตรวจว่าปุ่ม "ถัดไป" ปลดล็อก
     python3 tests/rect_p4.py            เมาส์
     python3 tests/rect_p4.py --touch    นิ้ว (CDP touch events)
@@ -61,8 +61,8 @@ def run():
     def box(cells, x0=50, y0=34, g=34, start=(3, 2)):
         c = start
         for w, h in cells: drag(x0 + c[0] * g, y0 + c[1] * g, x0 + w * g, y0 + h * g); c = (w, h)
-    check('kind', 1481, 'ลองปรับเอง', lambda: box([(6, 2), (4, 4), (3, 5)]))
-    check('diag', 1482, 'ลองปรับเอง', lambda: box([(4, 4), (8, 2), (3, 5)], start=(6, 3)))
+    check('kind', 1481, 'ลงมือเอง', lambda: box([(6, 2), (4, 4), (3, 5)]))
+    check('diag', 1482, 'ลงมือเอง', lambda: box([(4, 4), (8, 2), (3, 5)], start=(6, 3)))
     def build():
         sel = '#stage .r4-build svg'
         for x, y in [(1, 1), (6, 1), (6, 4), (1, 4), (1, 1)]: tap(22 + x * 34, 22 + y * 34, sel)
@@ -70,34 +70,34 @@ def run():
     def walk():  # A(129.5,64) B(430.5,64) C(430.5,236) D(129.5,236), 1 m = 43
         pts = [(129.5 + 43 * i, 64) for i in range(8)] + [(430.5, 64 + 43 * i) for i in range(1, 5)] + [(430.5 - 43 * i, 236) for i in range(1, 8)] + [(129.5, 236 - 43 * i) for i in range(1, 5)]
         path(pts)
-    check('walk', 1484, 'ลองปรับเอง', walk)
-    check('stair', 1485, 'ลองปรับเอง', lambda: (drag(341.2, 98.8, 425, 57), drag(422.8, 58, 338, 100)))
-    check('tiles', 1486, 'ลองปรับเอง', lambda: box([(3, 2), (4, 3), (6, 2)], start=(2, 2)))
-    check('land', 1487, 'ลองปรับเอง', lambda: box([(3, 2), (5, 2), (3, 3)], start=(2, 2)))
+    check('walk', 1484, 'ลงมือเอง', walk)
+    check('stair', 1485, 'ลงมือเอง', lambda: (drag(341.2, 98.8, 425, 57), drag(422.8, 58, 338, 100)))
+    check('tiles', 1486, 'ลงมือเอง', lambda: box([(3, 2), (4, 3), (6, 2)], start=(2, 2)))
+    check('land', 1487, 'ลงมือเอง', lambda: box([(3, 2), (5, 2), (3, 3)], start=(2, 2)))
     def pond():
         for y in range(5): path([(24 + 5, 20 + y * 50 + 25), (24 + 5 * 50 - 5, 20 + y * 50 + 25)])
-    check('pond', 1488, 'ลองปรับเอง', pond)
-    check('rows', 1489, 'ลองปรับเอง', lambda: box([(7, 3), (5, 4), (6, 3)], x0=62, start=(4, 2)))
+    check('pond', 1488, 'ลงมือเอง', pond)
+    check('rows', 1489, 'ลงมือเอง', lambda: box([(7, 3), (5, 4), (6, 3)], x0=62, start=(4, 2)))
     def sq():
         c = 2
         for s in [5, 3, 6]: drag(120 + c * 40, 34 + c * 40, 120 + s * 40, 34 + s * 40); c = s
-    check('square', 1490, 'ลองปรับเอง', sq)
+    check('square', 1490, 'ลงมือเอง', sq)
     def cut():
         X = lambda x: 142.7 + x * 34.3; Y = 62 + 6 * 34.3 + 24
         drag(X(2), Y, X(5), Y); drag(X(5), Y, X(8), Y)
-    check('cut', 1491, 'ลองปรับเอง', cut)
+    check('cut', 1491, 'ลงมือเอง', cut)
     def fence():
         P = lambda w: (46 + (10 - w) * 26, 34 + w * 26); c = 2
         for w in [1, 4, 5]: drag(*P(c), *P(w)); c = w
-    check('fence', 1492, 'ลองปรับเอง', fence)
+    check('fence', 1492, 'ลงมือเอง', fence)
     def garden():
         c = 1
         for w in [5, 10, 3]: drag(165, 36 + c * 23, 165, 36 + w * 23); c = w
-    check('garden', 1493, 'ลองปรับเอง', garden)
+    check('garden', 1493, 'ลงมือเอง', garden)
     def carpet():
         c = 0
         for r in [1, 3, 5]: drag(232, 40 + c * 44, 232, 40 + r * 44); c = r
-    check('carpet', 1494, 'ลองปรับเอง', carpet)
+    check('carpet', 1494, 'ลงมือเอง', carpet)
     def see():
         # v271: "ดูภาพ" is a board now — step it by hand (Space / tap) until every step is shown and Next opens
         if not pg.evaluate("!!document.querySelector('#stage .d1b')"): raise Exception('no board')
