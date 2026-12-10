@@ -32,7 +32,7 @@ Object.assign(AD1_GAMES, {
       ask: st => !st.ready ? `แตะ${mnName(ask[st.k])} (${st.k + 1} / 3)` : st.done ? `มีธนบัตร ${notes} ใบ` : 'ในถาดมีธนบัตรกี่ใบ',
       hint: st => !st.ready ? `ดูตัวเลขบนเงิน — ${ask[st.k] < 1 ? 'เหรียญสตางค์สีทองแดง มีคำว่า สต.' : MN_NOTE[ask[st.k]] ? 'ธนบัตรเป็นกระดาษสี่เหลี่ยม' : 'เหรียญบาทเป็นโลหะกลม'}` : 'ธนบัตร = เงินกระดาษ',
       draw(st) { let s = j3Bg({ trees: false }) + `<rect x="24" y="44" width="552" height="236" rx="22" fill="#C98A4B" stroke="#6B3E12" stroke-width="3"/><rect x="34" y="54" width="532" height="216" rx="16" fill="#F6E7C8"/>`;
-        P.forEach((p, j) => { const got = st.got.includes(j); s += `<g${st.ready ? '' : ` data-t="m${j}" class="ad1-tap"`}${got ? ' opacity=".35"' : ''}>${j3mM(p.v, p.x, p.y, p.w)}</g>` + (got ? `<path d="M${p.x + p.w / 2 - 10} ${p.y + 20} l8 8 l14 -16" fill="none" stroke="#1E9C70" stroke-width="5" stroke-linecap="round"/>` : ''); });
+        P.forEach((p, j) => { const got = st.got.includes(j); s += `<g${st.ready ? '' : ` data-t="m${j}" class="ad1-tap"`}${got ? ' opacity=".35"' : ''}>${j3mM(p.v, p.x, p.y, p.w)}</g>` + (got ? `<path pointer-events="none" d="M${p.x + p.w / 2 - 10} ${p.y + 20} l8 8 l14 -16" fill="none" stroke="#1E9C70" stroke-width="5" stroke-linecap="round"/>` : ''); });
         return s; },
       tap(id, st) { if (st.ready) return; const j = +id.slice(1), v = P[j].v; if (v !== ask[st.k]) return { bad: `นี่คือ${mnName(v)} — ยังไม่ใช่${mnName(ask[st.k])}` }; st.got.push(j); st.k++; sfx.pop && sfx.pop(st.k + 3); if (st.k === 3) st.ready = true; },
       key: st => 'm' + P.findIndex(p => p.v === ask[st.k]), solve(st) { st.k = 3; st.got = ask.map(v => P.findIndex(p => p.v === v)); st.ready = true; },

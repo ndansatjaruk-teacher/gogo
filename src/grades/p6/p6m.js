@@ -183,13 +183,14 @@ function s9fold(net, t) {
   const T = i => { if (memo[i]) return memo[i]; const f = net[i]; if (f.parent == null) return memo[i] = p => p;
     const a = W3(f.hinge[0]), b = W3(f.hinge[1]), u0 = s9sub(b, a), ul = Math.hypot(...u0), u = u0.map(v => v / ul), c = W3(f.p.reduce((s, q) => [s[0] + q[0] / f.p.length, s[1] + q[1] / f.p.length], [0, 0]));
     const sg = s9rodr(c, a, u, .1)[1] > 0 ? 1 : -1, th = sg * (1 - t) * f.ang, Tp = T(f.parent); return memo[i] = p => Tp(s9rodr(p, a, u, th)); };
-  return net.map((f, i) => ({ P: f.p.map(q => T(i)(W3(q))), col: f.col, lab: f.lab }));
+  return net.map((f, i) => ({ P: f.p.map(q => T(i)(W3(q))), col: f.col, lab: f.lab, soft: f.soft, edges: f.edges }));
 }
 function s9faces(F, o = {}) { // two-sided polygons, painter
   const W = o.W || 400, H = o.H || 280, yaw = o.yaw ?? .5, pitch = o.pitch ?? .9; const all = F.flatMap(f => f.P), cen = o.center || s9mean(all);
   let R0 = .01; all.forEach(p => R0 = Math.max(R0, Math.hypot(...s9sub(p, cen)))); const k = o.k || Math.min(W, H) / 2.3 / R0, L = [-.3, .8, .5];
   const items = F.map(f => { const Q = f.P.map(p => s9rot(s9sub(p, cen), yaw, pitch)), n = s9newell(Q), nl = Math.hypot(...n) || 1, lum = .7 + .3 * Math.abs(s9dot(n, L) / nl / Math.hypot(...L)), z = s9mean(Q)[2];
-    const S = Q.map(q => [W / 2 + q[0] * k, H / 2 - q[1] * k]), c = s9mean(Q); return { z, s: `<path d="M${S.map(p => p.join(' ')).join(' L')} Z" fill="${s9shade(f.col, lum)}" stroke="#2B2550" stroke-width="1.8" stroke-linejoin="round"/>` + (f.lab && n[2] / nl > .25 ? `<text x="${W / 2 + c[0] * k}" y="${H / 2 - c[1] * k + 6}" text-anchor="middle" class="t6-n">${f.lab}</text>` : '') }; });
+    const S = Q.map(q => [W / 2 + q[0] * k, H / 2 - q[1] * k]), c = s9mean(Q); const fc = s9shade(f.col, lum); return { z, s: (f.soft ? `<path d="M${S.map(p => p.join(' ')).join(' L')} Z" fill="${fc}" stroke="${fc}" stroke-width="1.4" stroke-linejoin="round"/>` + (f.edges || []).map(e => `<path d="M${S[e].join(' ')} L${S[(e + 1) % S.length].join(' ')}" stroke="#2B2550" stroke-width="1.8" stroke-linecap="round"/>`).join('') /* v437: ผิวโค้ง (ทรงกระบอก กรวย) = แผ่นเล็กหลายแผ่น ไม่ขีดรอยต่อ ขีดเฉพาะขอบนอก */
+      : `<path d="M${S.map(p => p.join(' ')).join(' L')} Z" fill="${fc}" stroke="#2B2550" stroke-width="1.8" stroke-linejoin="round"/>`) + (f.lab && n[2] / nl > .25 ? `<text x="${W / 2 + c[0] * k}" y="${H / 2 - c[1] * k + 6}" text-anchor="middle" class="t6-n">${f.lab}</text>` : '') }; });
   items.sort((a, b) => a.z - b.z); return `<svg viewBox="0 0 ${W} ${H}" class="t6-svg s9-svg" aria-hidden="true">${items.map(i => i.s).join('')}</svg>`;
 }
 const s9poly2 = (n, s) => { const r = s / (2 * Math.sin(Math.PI / n)), a0 = -Math.PI / 2 - Math.PI / n; return Array.from({ length: n }, (_, i) => [r * Math.cos(a0 + i * 2 * Math.PI / n), r * Math.sin(a0 + i * 2 * Math.PI / n)]); };
@@ -207,6 +208,24 @@ function s9netPyr(n, s = 1.4, Hh = 1.6) {
   for (let i = 0; i < n; i++) { const A = B[i], C = B[(i + 1) % n], m = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2], ml = Math.hypot(...m), u = [m[0] / ml, m[1] / ml]; net.push({ p: [A, C, [m[0] + u[0] * sl, m[1] + u[1] * sl]], parent: 0, hinge: [A, C], ang, col: S9C.c }); }
   return net;
 }
+/* v437 (ผู้ใช้ขอ): ทรงกระบอก/กรวยที่พับและคลี่ได้จริงแบบเดียวกับปริซึม พีระมิด — ผิวโค้งแบ่งเป็นแผ่นเล็ก n แผ่น (ปริซึม/พีระมิด n เหลี่ยม) วาดไม่มีรอยต่อ */
+const s9cap = (A, B, n, away) => { const s = Math.hypot(B[0] - A[0], B[1] - A[1]), ap = s / (2 * Math.tan(Math.PI / n)), r = s / (2 * Math.sin(Math.PI / n)), C = [(A[0] + B[0]) / 2 + away[0] * ap, (A[1] + B[1]) / 2 + away[1] * ap], a0 = Math.atan2(A[1] - C[1], A[0] - C[0]), b0 = Math.atan2(B[1] - C[1], B[0] - C[0]), dir = Math.sin(b0 - a0) > 0 ? 1 : -1;
+  return Array.from({ length: n }, (_, i) => [C[0] + r * Math.cos(a0 + dir * i * 2 * Math.PI / n), C[1] + r * Math.sin(a0 + dir * i * 2 * Math.PI / n)]); };
+function s9netCylF(n = 36, r = 1, Hh = 1.9) {
+  const sd = 2 * r * Math.sin(Math.PI / n), m = Math.floor(n / 2), X = i => (i - m) * sd, net = [];
+  for (let i = 0; i < n; i++) { const x0 = X(i), x1 = X(i + 1), f = { p: [[x0, 0], [x1, 0], [x1, Hh], [x0, Hh]], parent: null, col: S9C.e, soft: 1, edges: [0, 2, ...(i === 0 ? [3] : []), ...(i === n - 1 ? [1] : [])] };
+    if (i > m) { f.parent = i - 1; f.hinge = [[x0, 0], [x0, Hh]]; f.ang = 2 * Math.PI / n; } else if (i < m) { f.parent = i + 1; f.hinge = [[x1, 0], [x1, Hh]]; f.ang = 2 * Math.PI / n; } net.push(f); }
+  const A = [X(m), 0], B = [X(m + 1), 0], A2 = [X(m), Hh], B2 = [X(m + 1), Hh];
+  net.push({ p: s9cap(A, B, n, [0, -1]), parent: m, hinge: [A, B], ang: Math.PI / 2, col: S9C.b }, { p: s9cap(A2, B2, n, [0, 1]), parent: m, hinge: [A2, B2], ang: Math.PI / 2, col: S9C.b });
+  return net; }
+function s9netConeF(n = 36, Rb = 1, Hh = 1.9) {
+  const L = Math.hypot(Rb, Hh), c = 2 * Rb * Math.sin(Math.PI / n), d = 2 * Math.asin(c / (2 * L)), m = Math.floor(n / 2), ph0 = Math.PI / 2 - m * d - d / 2, P = k => [L * Math.cos(ph0 + k * d), L * Math.sin(ph0 + k * d)], O = [0, 0];
+  const V = k => [Rb * Math.cos(2 * Math.PI * k / n), Rb * Math.sin(2 * Math.PI * k / n), 0], T = [0, 0, Hh], nrm = (a, b, cc) => { const u = s9sub(b, a), v = s9sub(cc, a), x = s9cross(u, v), l = Math.hypot(...x); return x.map(q => q / l); };
+  const n1 = nrm(T, V(0), V(1)), n2 = nrm(T, V(1), V(2)), al = Math.acos(Math.max(-1, Math.min(1, s9dot(n1, n2)))), be = Math.PI - Math.atan2(Hh, Rb * Math.cos(Math.PI / n)), net = [];
+  for (let k = 0; k < n; k++) { const f = { p: [O, P(k), P(k + 1)], parent: null, col: S9C.f, soft: 1, edges: [1, ...(k === 0 ? [0] : []), ...(k === n - 1 ? [2] : [])] };
+    if (k > m) { f.parent = k - 1; f.hinge = [O, P(k)]; f.ang = al; } else if (k < m) { f.parent = k + 1; f.hinge = [O, P(k + 1)]; f.ang = al; } net.push(f); }
+  const A = P(m), B = P(m + 1), mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], ml = Math.hypot(...mid);
+  net.push({ p: s9cap(A, B, n, [mid[0] / ml, mid[1] / ml]), parent: m, hinge: [A, B], ang: be, col: S9C.b }); return net; }
 /* cube net from grid cells [[col,row],...] (+ optional labels) */
 function s9netCube(cells, labs) {
   const key = c => c.join(','), idx = {}; cells.forEach((c, i) => idx[key(c)] = i); const par = { 0: null }, order = [0], hinge = {};
@@ -392,17 +411,21 @@ function simNetOne(kind, n) { // prism | pyr
     h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.tap(); anim(0, () => { folded = 1; sfx.ok(); notes.add('f', `พับแล้วได้ <b>${kind === 'prism' ? 'ปริซึม' + T3 : 'พีระมิดฐาน' + T3}</b>`); fin(); }); } }, 'พับ'));
   draw(); return s9Side(h('div', { class: 'colstack' }, fig, h('div', { class: 'cap' }, 'ลากบนรูปเพื่อหมุนได้')), h('div', { class: 'colstack s9-r' }, wait, h('div', { class: 't6-tags', html: `<span class="t6-tag a">${kind === 'prism' ? 'ปริซึม' + T3 : 'พีระมิดฐาน' + T3}</span>` }), ctl, notes));
 }
-function simNetRound(kind) { // cyl | cone: the solid ↔ its net
-  let open = false, did = new Set(); const wait = h6wait(), pane = h('div', { class: 't6-board s9-view s9-swap' }), notes = s9Notes('กด “คลี่ออก” แล้วดูว่ามีรูปอะไรบ้าง');
-  const solid = s9solFig(kind, 0, { W: 400, H: 260 }), net = kind === 'cyl' ? S9_CYLNET : S9_CONENET;
-  const show = () => { pane.innerHTML = open ? net : solid; pane.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' }); };
-  const go = o => { open = o; did.add(o ? 'o' : 'c'); sfx.tap(); show();
-    if (o) { if (kind === 'cyl') { notes.add('b', '<b style="color:#C46A2A">วงกลม 2 รูป</b> — ฐาน'); notes.add('s', '<b style="color:#B98A12">รูปสี่เหลี่ยมมุมฉาก 1 รูป</b> — ผิวโค้งที่คลี่ออก ด้านยาวยาวเท่ากับความยาวรอบวงกลม'); }
-      else { notes.add('b', '<b style="color:#C46A2A">วงกลม 1 รูป</b> — ฐาน'); notes.add('s', '<b style="color:#C2408A">รูปเสี้ยววงกลม 1 รูป</b> — ผิวโค้งที่คลี่ออก'); } }
-    else notes.add('f', `พับแล้วได้ <b>${S9_OBJN[kind]}</b>`);
-    if (did.size === 2) { sfx.ok(); teachDone(wait); } };
-  show(); return s9Side(pane, h('div', { class: 'colstack s9-r' }, wait, h('div', { class: 't6-tags', html: `<span class="t6-tag a">${S9_OBJN[kind]}</span>` }),
-    h('div', { class: 'rowstack s9-btns' }, h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); go(true); } }, 'คลี่ออก'), h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); go(false); } }, 'พับ')), notes));
+function simNetRound(kind) { // cyl | cone — v437 (ผู้ใช้ขอ): คลี่/พับต่อเนื่องเหมือนปริซึม พีระมิด (เดิมสลับรูปเฉย ๆ)
+  let t = 0, raf = 0, yaw = kind === 'cone' ? 1.6 : .5, pitch = .95, drag = null, opened = 0, folded = 0; const wait = h6wait(), fig = h('div', { class: 't6-board ia drag s9-view' }), notes = s9Notes('กด “คลี่ออก” แล้วดูว่ามีรูปอะไรบ้าง');
+  const N = kind === 'cyl' ? s9netCylF() : s9netConeF();
+  const draw = () => { fig.innerHTML = s9faces(s9fold(N, t), { yaw, pitch, W: 420, H: 300 }); };
+  let pend = null;
+  const anim = (to, then) => { cancelAnimationFrame(raf); if (pend) { const p0 = pend; pend = null; p0(); } pend = then || null; const t0 = performance.now(), from = t; const f = x => { const q = Math.min(1, (x - t0) / 1600); t = from + (to - from) * (q < .5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2); draw(); if (q < 1) raf = requestAnimationFrame(f); else { const p0 = pend; pend = null; p0 && p0(); } }; raf = requestAnimationFrame(f); };
+  fig.addEventListener('pointerdown', e => { e.preventDefault(); drag = [e.clientX, e.clientY, yaw, pitch]; try { fig.setPointerCapture(e.pointerId); } catch (_) { } });
+  fig.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * .012; pitch = Math.max(-.2, Math.min(1.5, drag[3] + (e.clientY - drag[1]) * .01)); draw(); });
+  fig.addEventListener('pointerup', () => { drag = null; });
+  const fin = () => { if (opened && folded) { sfx.ok(); teachDone(wait); } };
+  const ctl = h('div', { class: 'rowstack s9-btns' }, h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.tap(); anim(1, () => { opened = 1;
+      if (kind === 'cyl') { notes.add('b', '<b style="color:#C46A2A">วงกลม 2 รูป</b> — ฐาน'); notes.add('s', '<b style="color:#B98A12">รูปสี่เหลี่ยมมุมฉาก 1 รูป</b> — ผิวโค้งที่คลี่ออก ด้านยาวยาวเท่ากับความยาวรอบวงกลม'); }
+      else { notes.add('b', '<b style="color:#C46A2A">วงกลม 1 รูป</b> — ฐาน'); notes.add('s', '<b style="color:#C2408A">รูปเสี้ยววงกลม 1 รูป</b> — ผิวโค้งที่คลี่ออก'); } fin(); }); } }, 'คลี่ออก'),
+    h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.tap(); anim(0, () => { folded = 1; notes.add('f', `พับแล้วได้ <b>${S9_OBJN[kind]}</b>`); fin(); }); } }, 'พับ'));
+  draw(); return s9Side(h('div', { class: 'colstack' }, fig, h('div', { class: 'cap' }, 'ลากบนรูปเพื่อหมุนได้')), h('div', { class: 'colstack s9-r' }, wait, h('div', { class: 't6-tags', html: `<span class="t6-tag a">${S9_OBJN[kind]}</span>` }), ctl, notes));
 }
 /* cube nets: picture left · the rest right · a net that is not a cube shakes and opens again — it cannot be folded (ผู้ใช้ขอ) */
 function simCubeNet() {

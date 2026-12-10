@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""ตรวจเกมภาพในแบบฝึกหัดเสริม ป.6 ทุกด่าน (701–876) แบบสุ่มเล่นจำนวนมาก — v433 (ป.5 ด่าน 501–672: --grade 5, v434 · ป.4 ด่าน 401–498 และ 1421–1505: --grade 4, v436)
-  python3 tests/extras_audit_p6.py [--n 12] [--only c6t] [--grade 4|5]
-  ป.4/ป.5: ระดับ = รอบที่ 0/1/2 ของ AD1_GEN (เกม ป.5 ไม่มีชนิด <kind>0/1/2); เป้าผ่านถ้าจุดกลางของกลุ่ม หรือจุดกลางของชิ้นลูกชิ้นใดชิ้นหนึ่ง แตะโดนเป้านั้น (เส้น: จุด 25/50/75% ตามความยาว)
+"""ตรวจเกมภาพในแบบฝึกหัดเสริม ป.6 ทุกด่าน (701–876) แบบสุ่มเล่นจำนวนมาก — v433 (ป.5 ด่าน 501–672: --grade 5, v434 · ป.4 ด่าน 401–498 และ 1421–1505: --grade 4, v436 · ป.3 ด่าน 101–118 และ 1201–1406: --grade 3, v437)
+  python3 tests/extras_audit_p6.py [--n 12] [--only c6t] [--grade 3|4|5]
+  ป.3/ป.4/ป.5: ระดับ = รอบที่ 0/1/2 ของ AD1_GEN (เกม ป.5 ไม่มีชนิด <kind>0/1/2); เป้าผ่านถ้าจุดกลางของกลุ่ม หรือจุดกลางของชิ้นลูกชิ้นใดชิ้นหนึ่ง แตะโดนเป้านั้น (เส้น: จุด 25/50/75% ตามความยาว)
   ทุกชนิดเกม × 3 ระดับ × n ครั้ง (วาดลง SVG ขนาดจริง 600 × 340):
     · จุดกลางของเป้าแตะ (ชิ้นแรกของ data-t นั้น) ต้องแตะโดนเป้าเดียวกัน — ไม่ถูกป้าย/รูปอื่นบัง
     · ข้อความทุกบรรทัดอยู่ในกรอบภาพ · ไม่มี NaN / undefined / Infinity ในภาพ คำถาม ตัวช่วย ตัวเลือก
@@ -12,7 +12,7 @@ import argparse, json, pathlib, sys
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ap = argparse.ArgumentParser(); ap.add_argument('--n', type=int, default=12); ap.add_argument('--only', default=''); ap.add_argument('--grade', type=int, default=6); a = ap.parse_args()
-JS = r"""([N, ONLY, GR]) => { const IN = GR === 4 ? (id => (id >= 401 && id <= 499) || (id >= 1421 && id <= 1509)) : GR === 5 ? (id => id >= 501 && id <= 699) : (id => id >= 701 && id <= 899); const out = [], kinds = new Set();
+JS = r"""([N, ONLY, GR]) => { const IN = GR === 3 ? (id => (id >= 101 && id <= 118) || (id >= 1201 && id <= 1410)) : GR === 4 ? (id => (id >= 401 && id <= 499) || (id >= 1421 && id <= 1509)) : GR === 5 ? (id => id >= 501 && id <= 699) : (id => id >= 701 && id <= 899); const out = [], kinds = new Set();
   LESSONS.filter(L => IN(L.id) && L.extra).forEach(L => L.extra()[0].__ad.forEach(r => kinds.add(r.kind)));
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 600 340'); svg.setAttribute('width', '600'); svg.setAttribute('height', '340');
   svg.style.cssText = 'position:fixed;left:0;top:0;z-index:999999;background:#fff'; document.body.append(svg); const R = svg.getBoundingClientRect(); const css = document.createElement('style'); css.textContent = '*{animation:none!important;transition:none!important}'; document.head.append(css);
@@ -33,11 +33,11 @@ JS = r"""([N, ONLY, GR]) => { const IN = GR === 4 ? (id => (id >= 401 && id <= 4
     let [g, st] = mk(k, lv, t); const txt = () => [g.ask(st), typeof g.hint === 'function' ? g.hint(st) : g.hint].join(' '); if (BAD.test(txt())) out.push(`${k}${lv}: NaN/undefined in ask/hint "${txt().slice(0, 60)}"`);
     g.steps.forEach((sp, i) => { const o = (sp.opts || ad1Opts(sp.ans)).map(String); if (!o.includes(String(sp.ans))) out.push(`${k}${lv} step${i}: answer ${sp.ans} not in ${o}`); if (new Set(o).size !== o.length) out.push(`${k}${lv} step${i}: duplicate choices ${o}`); if (o.length < 2) out.push(`${k}${lv} step${i}: only ${o.length} choice`); if (o.some(x => BAD.test(x))) out.push(`${k}${lv} step${i}: bad choice ${o}`); });
     let guard = 0;
-    while (!st.ready && g.key && guard++ < 80) { const ids = check(k, lv, g, st, `tap${guard}`), key = g.key(st);
+    while (!st.ready && !st.win && g.key && guard++ < 80) { const ids = check(k, lv, g, st, `tap${guard}`), key = g.key(st);
       if (key == null || !ids.includes(key)) { out.push(`${k}${lv}: key ${key} is not a tap target (${ids.slice(0, 6)})`); break; }
       if (guard < 4) ids.filter(id => id !== key).forEach(id => { const s2 = clone(st); try { g.tap(id, s2); g.draw(s2); txt(); } catch (e) { out.push(`${k}${lv}: wrong tap ${id} throws ${e.message}`); } });
       const before = JSON.stringify(st), w = g.tap(key, st); if (w && typeof w === 'object' && w.bad) { out.push(`${k}${lv}: key tap ${key} says wrong: ${w.bad}`); break; } if (JSON.stringify(st) === before && !st.ready) { out.push(`${k}${lv}: key tap ${key} changes nothing`); break; } }
-    if (!st.ready && g.key) out.push(`${k}${lv}: never ready`);
+    if (!st.ready && !st.win && g.key) out.push(`${k}${lv}: never ready`); if (st.win) { check(k, lv, g, st, 'win'); continue; } /* เกมแบบชนะในภาพ (st.win) ไม่มีขั้นตอบ */
     st.ready = true; check(k, lv, g, st, 'ready'); g.steps.forEach((_, i) => { st.step = i; g.onStep && g.onStep(st); check(k, lv, g, st, `step${i}`); if (BAD.test(txt())) out.push(`${k}${lv} step${i}: NaN/undefined in ask/hint`); });
     st.done = true; st.step = g.steps.length; check(k, lv, g, st, 'done'); const dm = (g.doneMsg ? g.doneMsg(st) : '') + g.ask(st); if (BAD.test(dm)) out.push(`${k}${lv}: NaN/undefined in done text`);
   } catch (e) { out.push(`${k}${lv}: throws ${e.message}`); } } });
