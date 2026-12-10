@@ -61,6 +61,10 @@ def run():
             if not pg.evaluate("!!document.querySelector('#stage .r4d-nx')"): break
             tapq('.r4d-nx'); pg.wait_for_timeout(600)
         if pg.evaluate("!!document.querySelector('#stage .r4d-nx')"): raise Exception('steps not finished')
+        for _ in range(30):  # v448: ทำให้ดูที่เป็นขั้นตอนการสร้าง (simLayers) มีปุ่ม “ขั้นต่อไป” ของตัวเอง
+            b = pg.evaluate("(() => { const b = [...document.querySelectorAll('#stage button')].find(b => /ขั้นต่อไป|ขั้นที่/.test(b.textContent) && b.offsetParent && !b.disabled); if (b) { b.click(); return 1; } return 0; })()")
+            if not b: break
+            pg.wait_for_timeout(700)
     lo, hi = RANGE[CH]
     for lid in range(lo, hi + 1):
         n = lid - lo + 1
@@ -70,7 +74,7 @@ def run():
         for k in pages(lid, 'ดูภาพ'): check(f'see{n}.{k}', lid, k, see)
         for k in pages(lid, 'ทำให้ดู'): check(f'show{n}.{k}', lid, k, show)
         for k in pages(lid, 'ลองทำ'):
-            open_(lid, k); res[f'try{n}.{k}'] = 'ok' if pg.evaluate("!!document.querySelector('#stage .prac .qsim')") else 'ERR no practice question'
+            open_(lid, k); res[f'try{n}.{k}'] = 'ok' if pg.evaluate("!!document.querySelector('#stage .prac .qsim, #stage .cnsf')") else 'ERR no practice question'
         g = pg.evaluate(f"(() => {{ const L = LESSONS.find(L => L.id === {lid}); return [0, 1, 2, 3].map(() => {{ const s = gameSet(L); return [s.length, s.every((q, i) => !i || qDiff(s[i - 1]) <= qDiff(q))]; }}); }})()")
         m = min(x[0] for x in g)
         res[f'game{n}'] = ('ok ' if m >= 8 and all(x[1] for x in g) else 'ERR ') + str(m)

@@ -81,7 +81,7 @@ with sync_playwright() as p:
     rep('9 three different wrong shapes → try / hint / reveal', 'ยังไม่ถูก' in msgs[0] and '💡' in msgs[1] and 'เฉลย' in msgs[2])
     pg.wait_for_timeout(500); pg.screenshot(path=f'/tmp/cns/n_reveal_{VP[0]}.png')
     # 10 teach page reveal button
-    li=J("LESSONS.findIndex(l=>l.id==634)"); J(f"startTeach({li},2)"); pg.wait_for_timeout(400)
+    li=J("LESSONS.findIndex(l=>l.id==634)"); ti=J(f"LESSONS[{li}].teach.findIndex(s => /สร้างจริง/.test(s.t))"); J(f"startTeach({li},{ti})"); pg.wait_for_timeout(600)  # v448: หน้าสร้างจริงเป็นหน้าลองทำ (ไม่ได้อยู่ที่ 2 เสมอ)
     has=J("!!document.querySelector('.cnsf-r')"); J("document.querySelector('.cnsf-r')?.click()"); pg.wait_for_timeout(300)
     nxt=J("[...document.querySelectorAll('button')].filter(b=>/ถัดไป/.test(b.innerText)).map(b=>b.classList.contains('waiting')).join()")
     rep('10 teach page has ดูเฉลย and it unlocks ถัดไป', has and 'true' not in nxt, nxt); pg.screenshot(path=f'/tmp/cns/n_teach_{VP[0]}.png')

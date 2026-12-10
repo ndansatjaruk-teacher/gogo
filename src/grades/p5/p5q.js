@@ -92,7 +92,7 @@ function simQuadType(kind, mode = 'kind') {
     const dsegs = on.dlen && d ? [{ a: g.p[0], b: d.O, col: '#7E6ED6', w: 0.01, label: `AC = ${q5cm(dl[0])}`, off: 14 }, { a: d.O, b: g.p[3], col: '#3D8BD9', w: 0.01, label: `BD = ${q5cm(dl[1])}`, off: 14 }] : [];
     const handles = Object.keys(G.drag).map(i => `<circle class="t6-h drag q5t-h" data-i="${i}" cx="${g.p[i][0]}" cy="${g.p[i][1]}" r="12" fill="#7E6ED6" fill-opacity=".85" stroke="#fff" stroke-width="2.6"/>`).join('');
     fig.innerHTML = polySVG(g.p, { W: 440, H: 300, names: Q5NM, fill: '#FFD27A', ticks: on.ticks ? I.ticks : null, par: on.par ? I.par : null, rightMarks: !!on.right, angles: on.angles ? [true, true, true, true] : null, sides: on.lens ? g.L.map(l => `${q5cm(l)} ซม.`) : null,
-      diags: on.diags ? [[0, 2], [1, 3]] : [], segs: [...segs, ...dsegs], extra: extra + handles });
+      diags: on.diags ? [[0, 2], [1, 3]] : [], segs: [...segs, ...dsegs], extra: extra + handles }).replace('viewBox="0 0 440 300"', 'viewBox="-10 -24 460 350"'); /* v448: ชื่อจุดบนสุด/ล่างสุด (เช่นรูปว่าว) ไม่หลุดขอบ */
     // v128 (ผู้ใช้ขอ): จองที่ไว้ครบทุกขั้นตั้งแต่แรก (แถวที่ยังไม่ถึงมองไม่เห็น) — ปุ่ม “ขั้นต่อไป” อยู่กับที่ด้านล่างเสมอ
     list.innerHTML = steps.map((st, i) => `<div class="fst-row${i === k - 1 ? ' cur' : ''}${i >= k ? ' q5t-ghost' : ''}"><b>${st[0]}</b><span>${st[1](g)}</span></div>`).join('');
     out.innerHTML = mode === 'diag' ? `<b>${N}</b>: เส้นทแยงมุม${Q5D[kind]}` : `ครบทุกข้อ → เป็น<b>${N}</b>`; out.classList.toggle('q5t-ghost', k < steps.length); };
@@ -166,10 +166,10 @@ const q5cons = k => c8col(simLayers(...Q5C[k]));
 
 /* ---------- L10–L12: parallelogram base & height, area ---------- */
 function simParaBase() {
-  let base = 0; const P = [[0, 0], [6, 0], [9, 4], [3, 4]], out = fNote(), fig = h('div', { class: 't6-board' }), H = [4, 4.8];
+  let base = 0; const P = [[0, 0], [6, 0], [9, 4], [3, 4]], out = fNote(), fig = h('div', { class: 't6-board q5pb' }), H = [4, 4.8];
   const draw = () => { const k = base === 0 ? 0 : 1, A = P[k], B = P[k + 1], v = (k + 2) % 4, d = q5v(A, B), L = q5len(d), u = d.map(x => x / L), w = q5v(A, P[v]), t = w[0] * u[0] + w[1] * u[1], F = [A[0] + u[0] * t, A[1] + u[1] * t];
     const ext = t > L ? [{ a: B, b: F, col: '#9790B0', w: 1.6 }] : t < 0 ? [{ a: A, b: F, col: '#9790B0', w: 1.6 }] : [];
-    fig.innerHTML = polySVG(P, { fit: true, W: 440, H: 270, pad: 52, fitPts: [F], names: ['A', 'B', 'C', 'D'], fill: '#C4B5FD', par: { 0: 1, 1: 1, 2: 1, 3: 1 }, sides: base === 0 ? ['ฐาน 6 ซม.', '5 ซม.', null, null] : ['6 ซม.', 'ฐาน 5 ซม.', null, null],
+    fig.innerHTML = polySVG(P, { fit: true, W: 440, H: 270, pad: 52, fitPts: [F], names: ['A', 'B', 'C', 'D'], fill: '#C4B5FD', par: { 0: 1, 1: 1, 2: 1, 3: 1 }, sides: base === 0 ? ['ฐาน 6 ซม.', null, null, null] : ['6 ซม.', 'ฐาน 5 ซม.', null, null],
       segs: [...ext, { a: P[v], b: F, label: `สูง ${H[base]}`, off: 20, col: '#E5487A' }], rms: [[P[v], F, t > L ? A : B]], rightMarks: false });
     out.innerHTML = `ฐาน ${base === 0 ? 'AB = 6' : 'BC = 5'} ซม. · ความสูง = ระยะห่างระหว่าง<b>ฐานกับด้านที่ขนานกับฐาน</b> = ${H[base]} ซม.${base === 1 ? ' (ต่อฐานออกไป)' : ''} → ${base === 0 ? 6 : 5} × ${H[base]} = <b>24 ตร.ซม.</b> เท่ากันทั้งสองแบบ`; };
   const btn = [0, 1].map(b => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); base = b; sfx.pop(b + 1); draw(); } }, b ? 'ใช้ BC เป็นฐาน' : 'ใช้ AB เป็นฐาน'));

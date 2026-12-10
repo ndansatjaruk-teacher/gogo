@@ -5638,3 +5638,7 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 /* v447 ตรวจ ป.4 */
 .sidel .k3-fig .p4col.e4col,.k3-fig .p4col.e4col{font-size:clamp(40px,5cqw,56px)}
 .p4col.e4col .pn{font-size:12px}.p4col .pn{font-size:11px}
+/* v448 ตรวจ ป.5: พื้นที่แตะของจุดลาก/ปุ่มเล็ก */
+.fhalf-b{min-height:42px}
+.rl-mid{font-size:13px}
+.q5pb svg{width:min(540px,48cqw);height:auto}
