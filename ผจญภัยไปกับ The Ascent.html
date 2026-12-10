@@ -41565,33 +41565,45 @@ const LESSONS_M1C5 = [
       s5Opt('ข้อใดอธิบายเหตุผลการออกแบบ "ลูกบอลเป็นทรงกลม" ได้ดีที่สุด', ['กลิ้งได้ทุกทิศทางเท่ากัน', 'วางซ้อนกันได้มั่นคง', 'มีหน้าราบให้วางตั้ง', 'มีสันให้จับ'], 'ball', 7, 'ทรงกลมมีผิวโค้งเท่ากันทุกทิศ')]; })
 ];
 
-/* ---------- บอส: 20 ข้อ (แนวเดียวกับใบงาน/แบบทดสอบที่ผู้ใช้แนบ — เขียนใหม่ทั้งหมด ข้อมูลสมมติ) ---------- */
-const S5_BOSS_NET = [[0, 1], [1, 1], [2, 1], [3, 1], [1, 0], [2, 2]], S5_BOSS_OPP = s5Opp(S5_BOSS_NET);
+/* ---------- บอส ---------- */
+/* v439 (ผู้ใช้ขอ): บอส 30 ข้อ เรียงจากปานกลาง → ยาก แนวแบบทดสอบ 3 ชุดที่ผู้ใช้แนบ (เลือกตอบเท่านั้น) — เขียนใหม่ เปลี่ยนตัวเลข/รูปทุกข้อ · ตัวเลือกผิด = ข้อผิดพลาดที่เด็กทำบ่อย */
+const s5XP = (svg, say) => ({ html: svg, say });
+const S5_BV = { f: [[1, 3, 2], [2, 2, 0], [1, 1, 1]], t: [[2, 0, 1], [3, 1, 1], [1, 2, 0]], s: [[1, 2, 3], [0, 1, 2], [1, 1, 1]] };
 const EXAM_M1C5 = xrot([
-  { q: 'รูปเรขาคณิตสามมิติต่างจากรูปเรขาคณิตสองมิติในเรื่องใด', opts: ['มีความหนา (ความสูง)', 'มีความกว้าง', 'มีความยาว', 'มีมุม'], a: 0, lv: 2503 },
-  { q: 'ข้อใด<b>ไม่ใช่</b>รูปเรขาคณิตสามมิติ', opts: ['รูปสี่เหลี่ยมคางหมู', 'ปริซึมห้าเหลี่ยม', 'ทรงกลม', 'กรวย'], a: 0, lv: 2503 },
-  { q: 'รูปหกเหลี่ยมมีเส้นทแยงมุมทั้งหมดกี่เส้น', opts: ['9', '6', '3', '12'], a: 0, lv: 2502 },
-  { q: 'รูปทรงนี้ประกอบด้วยรูปสองมิติใดบ้าง', fig: s5Pic('pyr4', { W: 220, H: 180, sc: 42, cls: 's5fig' }), opts: ['สามเหลี่ยม 4 รูป และสี่เหลี่ยม 1 รูป', 'สามเหลี่ยม 3 รูป และสี่เหลี่ยม 1 รูป', 'สามเหลี่ยม 4 รูป และสี่เหลี่ยม 2 รูป', 'สามเหลี่ยม 2 รูป และสี่เหลี่ยม 3 รูป'], a: 0, lv: 2505 },
-  { q: 'ทรงกระบอกมีหน้าราบและผิวโค้งอย่างละกี่หน้า', opts: ['หน้าราบ 2 ผิวโค้ง 1', 'หน้าราบ 1 ผิวโค้ง 2', 'หน้าราบ 3 ผิวโค้ง 0', 'หน้าราบ 0 ผิวโค้ง 1'], a: 0, lv: 2504 },
-  { q: 'ปริซึมห้าเหลี่ยมมีสันกี่เส้น', fig: s5Pic('prism5', { W: 220, H: 180, sc: 42, cls: 's5fig' }), opts: ['15', '10', '7', '12'], a: 0, lv: 2510 },
-  { q: 'พีระมิดฐานแปดเหลี่ยมมีจุดยอดกี่จุด', opts: ['9', '8', '16', '10'], a: 0, lv: 2510 },
-  { q: 'ภาพคลี่นี้พับแล้วได้รูปทรงใด', fig: s5NetFlat(s5NetPrism(3), { W: 240, H: 180, cls: 's5fig' }), opts: ['ปริซึมสามเหลี่ยม', 'พีระมิดฐานสามเหลี่ยม', 'ทรงสี่เหลี่ยมมุมฉาก', 'พีระมิดฐานสี่เหลี่ยม'], a: 0, lv: 2507 },
-  { q: 'ภาพคลี่ของทรงกระบอกประกอบด้วยรูปใด', opts: ['วงกลม 2 รูป และสี่เหลี่ยมผืนผ้า 1 รูป', 'วงกลม 1 รูป และรูปพัด 1 รูป', 'วงกลม 2 รูป และสามเหลี่ยม 1 รูป', 'สี่เหลี่ยมผืนผ้า 3 รูป'], a: 0, lv: 2507 },
-  { q: 'ระนาบตัดกรวยในแนวเฉียงตามภาพ (ไม่ผ่านฐาน) หน้าตัดเป็นรูปใด', fig: s5CutFig('cone', [.42, 1, 0], -.25), opts: ['รูปวงรี', 'รูปวงกลม', 'รูปสามเหลี่ยม', 'รูปสี่เหลี่ยมมุมฉาก'], a: 0, lv: 2509 },
-  { q: 'ข้อใดได้หน้าตัด<b>ไม่ใช่</b>รูปวงกลม', opts: ['ตัดทรงกระบอกในแนวตั้งฉากกับฐาน', 'ตัดทรงกลมในแนวใดก็ได้', 'ตัดกรวยในแนวขนานกับฐาน', 'ตัดทรงกระบอกในแนวขนานกับฐาน'], a: 0, lv: 2509 },
-  { q: 'มองกรวยที่ตั้งอยู่จากด้านบน จะเห็นเป็นรูปใด', opts: ['วงกลมที่มีจุดตรงกลาง', 'สามเหลี่ยม', 'สี่เหลี่ยมจัตุรัส', 'วงรี'], a: 0, lv: 2506 },
-  { q: 'ภาพนี้มีลูกบาศก์กี่ก้อน (ทุกก้อนวางบนพื้นหรือบนก้อนอื่น)', fig: s5StackPic([[3, 2, 1], [2, 1, 0]]), opts: ['9', '8', '6', '10'], a: 0, lv: 2508 },
-  { q: 'ภาพด้านบนของลูกบาศก์ชุดนี้มีรูปสี่เหลี่ยมจัตุรัสกี่รูป', fig: s5StackPic([[3, 2, 0], [2, 1, 1]]), opts: ['5', '9', '6', '4'], a: 0, lv: 2506 },
-  { q: 'ตารางเป็นภาพด้านบน ตัวเลขคือจำนวนลูกบาศก์ที่ซ้อนในช่องนั้น ภาพด้านหน้าสูงกี่ชั้นในแต่ละคอลัมน์ (ซ้าย → ขวา)', fig: s5Svg([[1, 3, 2], [2, 1, 1]].map((r, i) => r.map((v, j) => `<rect x="${75 + j * 50}" y="${10 + i * 50}" width="50" height="50" fill="#FFF6D9" stroke="${S5C.ink}" stroke-width="2"/>` + s5T(100 + j * 50, 44 + i * 50, v, S5C.ink, 's5big')).join('')).join('') + s5T(150, 132, '▲ ด้านหน้า', S5C.p, 's5l'), 300, 140, 's5fig'), opts: ['2 ชั้น 3 ชั้น 2 ชั้น', '1 ชั้น 3 ชั้น 2 ชั้น', '3 ชั้น 4 ชั้น 3 ชั้น', '2 ชั้น 1 ชั้น 1 ชั้น'], a: 0, lv: 2512 },
-  { q: 'พับภาพคลี่เป็นลูกบาศก์ หน้าใดอยู่ตรงข้ามกับหน้า A', fig: s5NetFlat(s5NetGrid(S5_BOSS_NET).map(f => ({ ...f, lab: 'ABCDEF'[f.cell], c: '#FFF6D9' })), { W: 240, H: 170, cls: 's5fig' }), opts: ['ABCDEF'[S5_BOSS_OPP[0]], ...'ABCDEF'.split('').filter((_, j) => j && j !== S5_BOSS_OPP[0]).slice(0, 3)], a: 0, lv: 2513 },
-  { q: 'รูปทรงหนึ่งมีหน้า 8 หน้า และจุดยอด 12 จุด มีสันกี่เส้น', opts: ['18', '20', '16', '22'], a: 0, lv: 2514 },
-  { q: 'ปริซึมรูปหนึ่งมีสัน 21 เส้น ฐานเป็นรูปกี่เหลี่ยม', opts: ['7', '9', '6', '8'], a: 0, lv: 2514 },
-  { q: 'ทาสีลูกบาศก์ใหญ่ที่ต่อจากลูกบาศก์เล็ก 3 × 3 × 3 ก้อน แล้วแยกออก ก้อนเล็กที่ถูกทาสี 2 หน้ามีกี่ก้อน', opts: ['12', '8', '6', '24'], a: 0, lv: 2515 },
-  { q: 'ออกแบบกล่องใส่ของทรงสี่เหลี่ยมมุมฉากไม่มีฝา ต้องตัดกระดาษรูปสี่เหลี่ยมมุมฉากกี่ชิ้น', opts: ['5', '6', '4', '8'], a: 0, lv: 2516 }
+  { q: 'เหรียญ 10 บาท 1 เหรียญ มีลักษณะคล้ายรูปเรขาคณิตใดมากที่สุด', opts: ['ทรงกระบอก', 'รูปวงกลม', 'ทรงกลม', 'กรวย'], a: 0, lv: 2503 },
+  { q: 'พีระมิดฐานห้าเหลี่ยมประกอบด้วยรูปเรขาคณิตสองมิติใดบ้าง', opts: ['ห้าเหลี่ยม 1 รูป และสามเหลี่ยม 5 รูป', 'ห้าเหลี่ยม 2 รูป และสามเหลี่ยม 5 รูป', 'ห้าเหลี่ยม 1 รูป และสามเหลี่ยม 4 รูป', 'ห้าเหลี่ยม 2 รูป และสี่เหลี่ยม 5 รูป'], a: 0, lv: 2510 },
+  { q: 'รูปเรขาคณิตสามมิติใดประกอบด้วยรูปสามเหลี่ยม 2 รูป และรูปสี่เหลี่ยม 3 รูป', opts: ['ปริซึมสามเหลี่ยม', 'พีระมิดฐานสามเหลี่ยม', 'พีระมิดฐานสี่เหลี่ยม', 'ปริซึมสี่เหลี่ยม'], a: 0, lv: 2510 },
+  { q: 'รูปเรขาคณิตสามมิติในข้อใด<b>ไม่มี</b>รูปสี่เหลี่ยมเป็นส่วนประกอบ', opts: ['พีระมิดฐานสามเหลี่ยม', 'ปริซึมสามเหลี่ยม', 'พีระมิดฐานสี่เหลี่ยม', 'ทรงสี่เหลี่ยมมุมฉาก'], a: 0, lv: 2510 },
+  { q: 'หมุนรูปสี่เหลี่ยมผืนผ้ารอบด้านหนึ่งของมันเป็นแกนครบ 1 รอบ จะได้รูปเรขาคณิตสามมิติใด', opts: ['ทรงกระบอก', 'กรวย', 'ทรงกลม', 'ปริซึมสี่เหลี่ยม'], a: 0, lv: 2504 },
+  { q: 'ภาพคลี่นี้พับแล้วได้รูปเรขาคณิตสามมิติใด', fig: s5NetFlat(s5NetPyr(3), { W: 240, H: 190, cls: 's5fig' }), opts: ['พีระมิดฐานสามเหลี่ยม', 'ปริซึมสามเหลี่ยม', 'พีระมิดฐานสี่เหลี่ยม', 'กรวย'], a: 0, lv: 2507 },
+  { q: 'ภาพคลี่นี้พับแล้วได้รูปเรขาคณิตสามมิติใด', fig: s5NetCone({ W: 220, H: 190, cls: 's5fig' }), opts: ['กรวย', 'ทรงกระบอก', 'ทรงกลม', 'พีระมิดฐานสามเหลี่ยม'], a: 0, lv: 2507 },
+  { q: 'ภาพคลี่ประกอบด้วยรูปสี่เหลี่ยมผืนผ้า 6 รูป และรูปหกเหลี่ยม 2 รูป พับแล้วได้รูปใด', opts: ['ปริซึมหกเหลี่ยม', 'พีระมิดฐานหกเหลี่ยม', 'ปริซึมแปดเหลี่ยม', 'ทรงกระบอก'], a: 0, lv: 2507 },
+  { q: 'วางทรงกระบอกนอนตะแคงบนโต๊ะ แล้วมองจากด้านหน้า (เห็นด้านยาว) จะเห็นเป็นรูปใด', opts: ['รูปสี่เหลี่ยมผืนผ้า', 'รูปวงกลม', 'รูปวงรี', 'รูปสามเหลี่ยม'], a: 0, lv: 2506 },
+  { q: 'กล่องทรงสี่เหลี่ยมมุมฉากยาว 18 ซม. กว้าง 4 ซม. สูง 4 ซม. วางด้านยาวขนานกับขอบโต๊ะ มองจาก<b>ด้านข้าง</b>จะเห็นรูปใด', opts: ['สี่เหลี่ยมจัตุรัสยาวด้านละ 4 ซม.', 'สี่เหลี่ยมผืนผ้ายาว 18 ซม. กว้าง 4 ซม.', 'สี่เหลี่ยมคางหมู', 'สี่เหลี่ยมผืนผ้ายาว 18 ซม. กว้าง 8 ซม.'], a: 0, lv: 2506 },
+  { q: 'ภาพด้านหน้าและด้านข้างเป็นรูปสี่เหลี่ยมผืนผ้า ภาพด้านบนเป็นรูปวงกลม คือรูปเรขาคณิตสามมิติใด', opts: ['ทรงกระบอก', 'กรวย', 'ทรงกลม', 'ปริซึมสี่เหลี่ยม'], a: 0, lv: 2512 },
+  { q: 'ภาพด้านหน้าและด้านข้างเป็นรูปสามเหลี่ยม ภาพด้านบนเป็นรูปสี่เหลี่ยมจัตุรัสที่มีเส้นทแยงมุมไขว้กัน คือรูปใด', opts: ['พีระมิดฐานสี่เหลี่ยมจัตุรัส', 'กรวย', 'ปริซึมสามเหลี่ยม', 'พีระมิดฐานสามเหลี่ยม'], a: 0, lv: 2512 },
+  { q: 'ใช้ระนาบตัดทรงกระบอกในแนวเฉียง (ไม่ขนานและไม่ตั้งฉากกับฐาน และไม่ผ่านฐาน) หน้าตัดเป็นรูปใด', opts: ['รูปวงรี', 'รูปวงกลม', 'รูปสี่เหลี่ยมผืนผ้า', 'รูปสามเหลี่ยม'], a: 0, lv: 2509 },
+  { q: 'รูปทรงคู่ใดที่ตัดด้วยระนาบแล้ว<b>ได้หน้าตัดเป็นรูปวงกลมได้ทั้งคู่</b>', opts: ['ทรงกลม กับ กรวย', 'ปริซึม กับ ทรงกระบอก', 'พีระมิด กับ กรวย', 'ลูกบาศก์ กับ ทรงกลม'], a: 0, lv: 2509 },
+  { q: 'พิจารณา (1) ตัดทรงกลมด้วยระนาบแนวใดก็ได้ หน้าตัดเป็นรูปวงกลม (2) ตัดกรวยด้วยระนาบที่ตั้งฉากกับฐานและผ่านจุดยอด หน้าตัดเป็นรูปวงรี ข้อใดถูกต้อง', opts: ['(1) ถูก และ (2) ผิด', '(1) ถูก และ (2) ถูก', '(1) ผิด และ (2) ถูก', '(1) ผิด และ (2) ผิด'], a: 0, lv: 2509 },
+  { q: 'ระนาบตัดลูกบาศก์ในแนวเฉียง ผ่านสันบนด้านหนึ่งและสันล่างด้านตรงข้ามตามภาพ หน้าตัดเป็นรูปใด', fig: s5CutFig('cube', [0, 1, 1], 0), opts: ['สี่เหลี่ยมผืนผ้า', 'สี่เหลี่ยมจัตุรัส', 'สามเหลี่ยม', 'สี่เหลี่ยมคางหมู'], a: 0, lv: 2509 },
+  { q: 'ข้อใด<b>ไม่ใช่</b>ภาพคลี่ของลูกบาศก์', opts: [S5_NOT_NETS[2], S5_CUBE_NETS[0], S5_CUBE_NETS[6], S5_CUBE_NETS[10]].map((c, i) => s5XP(s5NetFlat(s5NetGrid(c)), `ภาพคลี่แบบที่ ${'ABCD'[i]}`)), a: 0, lv: 2513 },
+  { q: '<b>ภาพด้านหน้า</b>ของรูปนี้คือข้อใด (มองตรงจากด้านหน้า)', fig: s5StackPic(S5_BV.f), opts: s5ViewOpts(S5_BV.f, 'front').map((v, i) => s5XP(v, `ภาพที่ ${i + 1}`)), a: 0, lv: 2512 },
+  { q: '<b>ภาพด้านบน</b>ของรูปนี้คือข้อใด', fig: s5StackPic(S5_BV.t), opts: s5ViewOpts(S5_BV.t, 'top').map((v, i) => s5XP(v, `ภาพที่ ${i + 1}`)), a: 0, lv: 2512 },
+  { q: '<b>ภาพด้านข้าง (ขวา)</b>ของรูปนี้คือข้อใด', fig: s5StackPic(S5_BV.s), opts: s5ViewOpts(S5_BV.s, 'side').map((v, i) => s5XP(v, `ภาพที่ ${i + 1}`)), a: 0, lv: 2512 },
+  { q: 'รูปนี้ใช้ลูกบาศก์ทั้งหมดกี่ลูก (ลูกบาศก์ทุกลูกวางบนพื้นหรือบนลูกอื่น)', fig: s5StackPic([[3, 1, 1], [2, 2, 0], [1, 1, 1]]), opts: ['12', '10', '11', '9'], a: 0, lv: 2508 },
+  { q: 'ตารางเป็นภาพด้านบน ตัวเลขในช่องคือจำนวนลูกบาศก์ที่ซ้อนกันในช่องนั้น รูปนี้มีลูกบาศก์ทั้งหมดกี่ลูก', fig: s5Svg([[3, 2], [4, 4], [1, 2]].map((r, i) => r.map((v, j) => `<rect x="${140 + j * 50}" y="${10 + i * 50}" width="50" height="50" fill="#FFF6D9" stroke="${S5C.ink}" stroke-width="2"/>` + s5T(165 + j * 50, 44 + i * 50, v, S5C.ink, 's5l')).join('')).join(''), 400, 170, 's5fig'), opts: ['16', '6', '12', '18'], a: 0, lv: 2508 },
+  { q: 'บันไดจำลอง 4 ขั้นตามภาพ แต่ละขั้นกว้าง 3 ลูกบาศก์ ใช้ลูกบาศก์ทั้งหมดกี่ลูก', fig: s5StackPic([[4, 4, 4], [3, 3, 3], [2, 2, 2], [1, 1, 1]]), opts: ['30', '12', '40', '24'], a: 0, lv: 2508 },
+  { q: 'ลูกบาศก์เล็กแต่ละลูกมีปริมาตร 8 ลูกบาศก์เซนติเมตร รูปนี้มีปริมาตรเท่าใด', fig: s5StackPic([[2, 1, 1], [3, 2, 0], [1, 1, 0]]), opts: ['88 ลบ.ซม.', '72 ลบ.ซม.', '96 ลบ.ซม.', '11 ลบ.ซม.'], a: 0, lv: 2515 },
+  { q: 'ต้องการต่อลูกบาศก์ใหญ่ขนาด 3 × 3 × 3 จากลูกบาศก์เล็ก ตอนนี้ต่อไว้แล้วตามภาพ ต้องเพิ่มลูกบาศก์เล็กอีกกี่ลูก', fig: s5StackPic([[3, 3, 2], [2, 2, 1], [2, 1, 1]]), opts: ['10', '9', '11', '27'], a: 0, lv: 2515 },
+  { q: 'กล่องทรงสี่เหลี่ยมมุมฉาก 1 กล่อง ถ้านับมุมของทุกหน้า จะมีมุมฉากทั้งหมดกี่มุม', opts: ['24', '8', '12', '6'], a: 0, lv: 2514 },
+  { q: 'พีระมิดรูปหนึ่งมีสัน 18 เส้น มีจุดยอดกี่จุด', opts: ['10', '9', '18', '12'], a: 0, lv: 2514 },
+  { q: 'ปริซึมรูปหนึ่งมีจุดยอด 16 จุด มีสันกี่เส้น', opts: ['24', '16', '18', '32'], a: 0, lv: 2514 },
+  { q: 'ภาพคลี่ของปริซึมที่มีหน้าทั้งหมด 9 หน้า ประกอบด้วยรูปใดบ้าง', opts: ['เจ็ดเหลี่ยม 2 รูป และสี่เหลี่ยม 7 รูป', 'เก้าเหลี่ยม 2 รูป และสี่เหลี่ยม 9 รูป', 'แปดเหลี่ยม 1 รูป และสามเหลี่ยม 8 รูป', 'เจ็ดเหลี่ยม 1 รูป และสี่เหลี่ยม 7 รูป'], a: 0, lv: 2507 },
+  { q: 'นำลูกบาศก์เล็ก 4 × 4 × 4 ลูกมาต่อเป็นลูกบาศก์ใหญ่ ทาสีทุกด้านแล้วแยกออก ลูกบาศก์เล็กที่<b>ไม่ถูกทาสีเลย</b>มีกี่ลูก', opts: ['8', '16', '24', '0'], a: 0, lv: 2515 }
 ], 4);
 LESSONS_M1C5.push({ id: 2519, boss: true, place: 'วังจระเข้ทรงเรขา', title: 'ด่านบอส: ม.1 บทที่ 5 รูปเรขาคณิตสองมิติและสามมิติ', short: 'ด่านบอส · ข้อสอบ', tone: 'sky',
-  goal: 'ตอบคำถามเรื่องรูปเรขาคณิตสองมิติและสามมิติ 20 ข้อ ตอบถูก 16 ข้อขึ้นไปเพื่อชนะจระเข้ทรงเรขา',
-  exam: EXAM_M1C5, pass: 16, bossName: 'จระเข้ทรงเรขา', bossPal: 'sky', emblem: '⬡', bossKind: 'croc',
+  goal: 'ตอบคำถามเรื่องรูปเรขาคณิตสองมิติและสามมิติ 30 ข้อ (ปานกลาง → ยาก) ตอบถูก 24 ข้อขึ้นไปเพื่อชนะจระเข้ทรงเรขา',
+  exam: EXAM_M1C5, examKeep: true, pass: 24, bossName: 'จระเข้ทรงเรขา', bossPal: 'sky', emblem: '⬡', bossKind: 'croc',
   winLine: 'ชนะจระเข้ทรงเรขาแล้ว! มองรูปทรงได้ทุกมุม ทั้งภาพคลี่ ภาพฉาย และหน้าตัด', loseLine: 'จระเข้ทรงเรขายังเฝ้าวังอยู่ ลองทวนหน้า สัน จุดยอด ภาพคลี่ และภาพสามทิศอีกนิดแล้วมาสู้ใหม่นะ!' });
 
 /* =========================================================
@@ -48944,7 +48956,7 @@ const txF = k => `fill="url(#g-${k})" stroke="${PAL[k][3]}" stroke-width="1.6"`;
 const txL = k => `fill="url(#l-${k})" stroke="${PAL[k][3]}" stroke-width="1.6"`;
 const txOpts = (ans, lo = 11, hi = 20) => { const o = new Set([ans]); [ans - 1, ans + 1, ans - 2, ans + 2, ans + 3, ans - 3].forEach(v => { if (o.size < 4 && v >= lo && v <= hi) o.add(v); }); return [...o].sort((x, y) => x - y); };
 const txTag = (x, y, v, c = '#8E7CF0') => `<g class="ad1-tag"><circle cx="${x}" cy="${y}" r="12" fill="${c}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="font-family:var(--font-num)">${v}</text></g>`;
-const txBadge = (x, y, txt, c = '#F2AE2E') => `<g class="ad1-tag"><rect x="${x - 34}" y="${y - 17}" width="68" height="34" rx="17" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${txt}</text></g>`;
+const txBadge = (x, y, txt, c = '#F2AE2E', w = Math.max(68, String(txt).replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length * 11 + 26)) => `<g class="ad1-tag"><rect x="${x - w / 2}" y="${y - 17}" width="${w}" height="34" rx="17" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${txt}</text></g>`;
 const txBtn = (x, y, w, txt, t, on) => `<g data-t="${t}" class="ad1-tap${on ? ' sx-pulse' : ''}"><rect x="${x - w / 2}" y="${y - 22}" width="${w}" height="44" rx="14" fill="${on ? '#2FBF8C' : '#FFFDF8'}" stroke="${on ? '#1E9C70' : '#DCD6EA'}" stroke-width="2"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="19" font-weight="800" fill="${on ? '#fff' : '#9C97B6'}">${txt}</text></g>`;
 const txFmt = (v, f) => f === 'digit' ? String(v) : f === 'thai' ? thai(v) : WORD[v];
 /* ดินสอแนวตั้ง (ปลายแหลมลง) ลายเส้นแบบ ART */
@@ -48993,14 +49005,13 @@ Object.assign(AD1_GAMES, {
     return { ready: false, init(st) { st.ord = []; },
       ask: st => st.ready ? 'มีไข่ทั้งหมดกี่ฟอง' : 'แผงมีไข่ 10 ฟอง แม่ไก่ออกไข่เพิ่ม แตะไข่นอกแผงทีละฟอง นับต่อจาก 10',
       hint: st => st.wrong >= 2 ? `วิธีคิดทีละขั้น: แผงมี 10 ฟอง → นับไข่นอกแผงต่อ สิบเอ็ด สิบสอง … ไปจนครบ` : 'แผงมีไข่ 10 ฟอง นับต่อจาก 10 ชี้ไข่นอกแผงทีละฟอง',
-      draw(st) { let s = p1Sky({ ground: 236 }) + `<rect x="34" y="128" width="252" height="112" rx="18" ${txL('tan')}/>` + ad1T(160, 116, 'แผงละ 10 ฟอง', { s: 17, c: '#A87140', th: 1 });
+      draw(st) { let s = p1Sky({ ground: 236 }) + `<rect x="34" y="128" width="252" height="112" rx="18" ${txL('tan')}/>` + (st.help || st.done ? txBadge(160, 112, 'แผงละ 10 ฟอง') : ad1T(160, 116, 'แผงละ 10 ฟอง', { s: 17, c: '#A87140', th: 1 })); /* v439: ป้ายเน้นแทนที่ข้อความเดิม ไม่ทับกัน */
         for (let i = 0; i < 10; i++) { const [x, y] = cup(i); s += `<ellipse cx="${x}" cy="${y + 4}" rx="17" ry="8" fill="${PAL.tan[2]}" opacity=".55"/>` + p1Art('egg', x, y + 10, 44); }
         s += `<ellipse cx="520" cy="262" rx="74" ry="17" ${txF('cookie')}/>` + `<path d="M452 258 q20 -10 40 0 q20 -10 40 0 q20 -10 40 0" stroke="${PAL.cookie[3]}" stroke-width="1.6" fill="none"/>` + `<g class="tx-hen">${p1Move('p1-bob', p1Art('hen', 522, 262, 124))}</g>`;
         for (let i = 0; i < L; i++) { const [x, y] = out(i), j = st.ord.indexOf(i);
           const egg = p1Art('egg', x, y, 46), anim = st.pc === 0 ? `<g class="tx-lay" style="--fx:${510 - x}px;--fy:${200 - y}px;--d:${(i * .3).toFixed(2)}s">${egg}</g>` : egg;
           s += `<g data-t="e${i}" class="ad1-tap"><rect x="${x - 19}" y="${y - 40}" width="38" height="42" fill="transparent"/>${anim}</g>`;
           if (j >= 0) s += txTag(x, y - 46, 11 + j, '#F2AE2E'); else if (st.help) s += txTag(x, y - 46, '?', '#B6B0CC'); }
-        if (st.help || st.done) s += txBadge(160, 128, '10 ฟอง');
         if (st.done) s += ad1Bubble(300, 40, 230, `10 กับ ${L} เป็น ${n}`);
         return s; },
       tap(t, st) { const i = +t.slice(1); if (st.ready) return; if (st.ord.includes(i)) return 'ไข่ฟองนี้นับแล้ว'; st.ord.push(i); sfx.pop && sfx.pop(Math.min(st.ord.length, 9)); if (st.ord.length === L) st.ready = true; },
@@ -49731,7 +49742,7 @@ Object.assign(AD1_GAMES, {
         G.forEach((row, i) => { s += ad1T(GX - 14, GY + i * CH + 32, `ชั้นที่ ${R - i}`, { s: 11, c: st.help && st.ready && st.step === 0 && i === tr ? '#E04D5E' : '#A87140', a: 'end', th: 1 });
           row.forEach((k, j) => { const x = GX + j * CW, y = GY + i * CH; s += `<g data-t="g${i}_${j}" class="ad1-tap"><rect x="${x + 2}" y="${y + 2}" width="${CW - 4}" height="${CH - 4}" rx="8" fill="#FFFDF8"/>${p1Art(set[k][0], x + CW / 2, y + CH - 6, Math.min(40, CW - 6))}</g>`; }); }); /* v398 (ผู้ใช้ขอ — ให้เสถียร): ของในชั้นวางนิ่ง ไม่ขยับ แตะง่าย */
         st.bad.forEach(([i, j]) => { const x = GX + j * CW, y = GY + i * CH; s += `<g class="ad1-tag"><rect x="${x + 2}" y="${y + 2}" width="${CW - 4}" height="${CH - 4}" rx="8" fill="none" stroke="#E04D5E" stroke-width="3"/><path d="M${x + 10} ${y + 12} l${CW - 20} 26 M${x + CW - 10} ${y + 12} l-${CW - 20} 26" stroke="#E04D5E" stroke-width="3" stroke-linecap="round"/></g>`; });
-        if (st.found || st.ready) { nb(tr, tc).forEach(([i, j]) => { s += `<rect x="${GX + j * CW}" y="${GY + i * CH}" width="${CW}" height="${CH}" rx="8" fill="#7E6ED6" opacity=".16" stroke="#7E6ED6" stroke-width="2.4" class="tx-pop"/>`; }); const fx = GX + tc * CW, fy = GY + tr * CH; s += `<rect x="${fx - 2}" y="${fy - 2}" width="${CW + 4}" height="${CH + 4}" rx="9" fill="#2FBF8C" fill-opacity=".38" stroke="#1E9C70" stroke-width="4.5"/>` + p1Art(set[G[tr][tc]][0], fx + CW / 2, fy + CH - 6, Math.min(40, CW - 6)) + `<g class="tx-pop"><circle cx="${fx + CW - 4}" cy="${fy + 4}" r="11" fill="#1E9C70" stroke="#fff" stroke-width="2.4"/><path d="M${fx + CW - 9} ${fy + 4} l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`; } /* v398: ช่องที่ถูกเป็นสีเขียวชัด + เครื่องหมายถูก */
+        if (st.found || st.ready) { nb(tr, tc).forEach(([i, j]) => { s += `<rect pointer-events="none" x="${GX + j * CW}" y="${GY + i * CH}" width="${CW}" height="${CH}" rx="8" fill="#7E6ED6" opacity=".16" stroke="#7E6ED6" stroke-width="2.4" class="tx-pop"/>`; }); const fx = GX + tc * CW, fy = GY + tr * CH; s += `<g pointer-events="none"><rect x="${fx - 2}" y="${fy - 2}" width="${CW + 4}" height="${CH + 4}" rx="9" fill="#2FBF8C" fill-opacity=".38" stroke="#1E9C70" stroke-width="4.5"/>` + p1Art(set[G[tr][tc]][0], fx + CW / 2, fy + CH - 6, Math.min(40, CW - 6)) + `<g class="tx-pop"><circle cx="${fx + CW - 4}" cy="${fy + 4}" r="11" fill="#1E9C70" stroke="#fff" stroke-width="2.4"/><path d="M${fx + CW - 9} ${fy + 4} l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>`; } /* v398: ช่องที่ถูกเป็นสีเขียวชัด + เครื่องหมายถูก */
         if (st.help && st.ready && st.step === 1) for (let j = 0; j <= tc; j++) s += txTag(GX + j * CW + CW / 2, GY + tr * CH + 8, j + 1);
         const S = 54, x0 = GX + C * CW + 40, y0 = 70, win = st.ready || st.found; s += `<rect x="${x0 - 10}" y="${y0 - 34}" width="${3 * S + 20}" height="${3 * S + 44}" rx="16" fill="#FFFDF8" stroke="#DCD6EA" stroke-width="2"/>` + ad1T(x0 + 1.5 * S, y0 - 12, win ? 'เจอแล้ว!' : 'ใครถูกล้อมอยู่ตรงกลาง?', { s: 14, c: '#7E6ED6', th: 1 });
         for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) { const cx = x0 + b * S, cy = y0 + a * S, corner = a !== 1 && b !== 1, mid = a === 1 && b === 1;
@@ -49956,9 +49967,9 @@ Object.assign(AD1_GAMES, {
       hint: st => !st.ready ? (st.wrong >= 2 ? `วิธีคิดทีละขั้น: ดูทีละสิ่งจากซ้ายไปขวา บ้าน ต้นไม้ ป้าย ของบนฟ้า — ${GX_FH[T]} (รูปที่ยังไม่เจอมีเส้นประกะพริบ)` : GX_FH[T]) : (st.wrong >= 2 ? `วิธีคิดทีละขั้น: ${GX_FH[O]} ตัวเลขบนภาพช่วยนับให้แล้ว` : `${GX_FH[O]} นับจากซ้ายไปขวา`),
       draw(st) { let s = `<rect width="600" height="340" fill="#EAF5FF"/><path d="M0 ${g - 6} Q300 ${g - 28} 600 ${g - 6} V340 H0 Z" fill="#DDF2DC"/><path d="M0 ${g + 26} Q300 ${g + 14} 600 ${g + 28} V340 H0 Z" fill="#CDEBC6"/>` + deco;
         P.forEach((p, i) => { const sh = `<path d="${p.d}" ${txF(p.f)} stroke-linejoin="round"/>`; s += `<g data-t="p${i}" class="ad1-tap">${p.cls ? p1Move(p.cls, sh, -i * .3) : sh}</g>`; });
-        const showT = !st.ready && st.help && st.wrong >= 2; P.forEach((p, i) => { if (p.k === T && !st.f.includes(i) && showT) s += gxGlow(p.d); if (p.k === T && st.f.includes(i) && !st.ready) s += `<path d="${p.d}" fill="none" stroke="#F2AE2E" stroke-width="4" stroke-linejoin="round"/>`; });
+        const showT = !st.ready && st.help && st.wrong >= 2; P.forEach((p, i) => { if (p.k === T && !st.f.includes(i) && showT) s += gxGlow(p.d); if (p.k === T && st.f.includes(i) && !st.ready) s += `<path pointer-events="none" d="${p.d}" fill="none" stroke="#F2AE2E" stroke-width="4" stroke-linejoin="round"/>`; });
         if (!st.ready) st.f.forEach((i, n) => { const [x, y] = P[i].c; s += i === st.last ? `<g class="tx-pop">${txTag(x, y, n + 1, '#F2AE2E')}</g>` : txTag(x, y, n + 1, '#F2AE2E'); });
-        if (st.ready && (st.help || st.done)) P.filter(p => p.k === O).forEach((p, n) => { s += `<path d="${p.d}" fill="none" stroke="#8E7CF0" stroke-width="4" stroke-linejoin="round"/>` + txTag(p.c[0], p.c[1], n + 1); });
+        if (st.ready && (st.help || st.done)) P.filter(p => p.k === O).forEach((p, n) => { s += `<path pointer-events="none" d="${p.d}" fill="none" stroke="#8E7CF0" stroke-width="4" stroke-linejoin="round"/>` + txTag(p.c[0], p.c[1], n + 1); });
         s += `<g transform="translate(14 12)"><circle cx="15" cy="15" r="12" fill="#fff" stroke="#7E6ED6" stroke-width="4"/><path d="M24 24 l11 11" stroke="#7E6ED6" stroke-width="6" stroke-linecap="round"/></g>` + ad1T(58, 36, 'นักสืบรูปทรง', { s: 15, c: '#7E6ED6', a: 'start', th: 1 });
         st.last = -1; return s; },
       tap(t, st) { if (st.ready) return; const i = +t.slice(1), p = P[i]; if (st.f.includes(i)) return 'ชิ้นนี้นับแล้วนะ';
@@ -50721,10 +50732,10 @@ Object.assign(AD1_GAMES, {
         const trail = [a, ...range(1, st.step >= 1 ? R : 0).map(k => a + k * 10), ...range(1, st.step >= 2 ? S : 0).map(k => M + k)];
         for (let n = 1; n <= 100; n++) { const x = X0 + ((n - 1) % 10) * C, y = Y0 + Math.floor((n - 1) / 10) * C, on = trail.includes(n), end = st.done && n === N;
           s += `<g data-t="n${n}" class="ad1-tap"><rect x="${x + 1}" y="${y + 1}" width="${C - 2}" height="${C - 2}" rx="4" fill="${end ? '#FFE08A' : on ? '#DDF5EA' : '#fff'}" stroke="${on ? '#2FBF8C' : '#EFE6CF'}" stroke-width="${on ? 1.8 : 1}"/>${ad1T(x + C / 2, y + C / 2 + 5, n, { s: 11, c: on ? '#1E9C70' : '#6B6390' })}</g>`; }
-        if (st.step >= 1) s += `<path d="M${cx(a) + 9} ${cy(a)} V${cy(M)}" stroke="#2FBF8C" stroke-width="3" stroke-dasharray="5 4"/><path d="M${cx(a) + 3} ${cy(M) - 7} l6 7 l6 -7" fill="none" stroke="#2FBF8C" stroke-width="3"/>`;
-        if (st.step >= 2) s += `<path d="M${cx(M)} ${cy(M) + 9} H${cx(N)}" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/>`;
+        if (st.step >= 1) s += `<path pointer-events="none" d="M${cx(a) + 9} ${cy(a)} V${cy(M)}" stroke="#2FBF8C" stroke-width="3" stroke-dasharray="5 4"/><path pointer-events="none" d="M${cx(a) + 3} ${cy(M) - 7} l6 7 l6 -7" fill="none" stroke="#2FBF8C" stroke-width="3"/>`;
+        if (st.step >= 2) s += `<path pointer-events="none" d="M${cx(M)} ${cy(M) + 9} H${cx(N)}" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/>`;
         s += `<circle cx="${cx(a)}" cy="${cy(a)}" r="12" fill="none" stroke="#E5505E" stroke-width="3"/>`;
-        if (st.done) s += `<g class="tx-pop">${p1Art('star', cx(N), cy(N) + 12, 30)}</g>`;
+        if (st.done) s += `<g class="tx-pop" pointer-events="none">${p1Art('star', cx(N), cy(N) + 12, 30)}</g>`;
         s += bqCard(318, 16, 270, 190) + ad1T(453, 44, 'แผนที่ขุมทรัพย์', { s: 17, c: '#7E6ED6', th: 1 }) + ad1T(453, 76, `${a} + ${b}`, { s: 26 }) + ad1T(453, 104, `${b} = ${R * 10} + ${S}`, { s: 16, c: '#5E5883' });
         const row = (y, t2, on, cur) => `<rect x="332" y="${y - 20}" width="242" height="32" rx="10" fill="${on ? '#DDF5EA' : cur ? '#FFF1C9' : '#F5F2FB'}"/>` + ad1T(453, y + 2, t2, { s: 15, c: on ? '#1E9C70' : '#2B2550', th: 1 });
         s += row(140, `① +${R * 10}: ลง ${R} แถว${st.step >= 1 ? ` → ${M}` : ''}`, st.step >= 1, st.step === 0) + row(180, `② +${S}: ไปขวา ${S} ช่อง${st.done ? ` → ${N}` : ''}`, st.done, st.step === 1);
@@ -50874,11 +50885,11 @@ function lsChart(st, a, R, S, M, N, wrap) { const C = 28, X0 = 16, Y0 = 24, cx =
   const trail = [a, ...range(1, st.step >= 1 ? R : 0).map(k => a - k * 10), ...range(1, st.step >= 2 ? S : 0).map(k => M - k)];
   for (let n = 1; n <= 100; n++) { const x = X0 + ((n - 1) % 10) * C, y = Y0 + Math.floor((n - 1) / 10) * C, on = trail.includes(n), end = st.done && n === N;
     s += `<g data-t="n${n}" class="ad1-tap"><rect x="${x + 1}" y="${y + 1}" width="${C - 2}" height="${C - 2}" rx="4" fill="${end ? '#FFE08A' : on ? '#E4F0FF' : '#fff'}" stroke="${on ? '#2F7BD0' : '#EFE6CF'}" stroke-width="${on ? 1.8 : 1}"/>${ad1T(x + C / 2, y + C / 2 + 5, n, { s: 12, c: on ? '#1F5F94' : '#6B6390' })}</g>`; }
-  if (st.step >= 1) s += `<path d="M${cx(a) + 9} ${cy(a)} V${cy(M)}" stroke="#2F7BD0" stroke-width="3" stroke-dasharray="5 4"/><path d="M${cx(a) + 3} ${cy(M) + 7} l6 -7 l6 7" fill="none" stroke="#2F7BD0" stroke-width="3"/>`;
-  if (st.step >= 2) { if (wrap) { const L0 = M - (M - 1) % 10; s += `<path d="M${cx(M)} ${cy(M) + 9} H${cx(L0) - 10}" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/><path d="M${cx(L0) - 10} ${cy(L0) + 9} C${X0 - 14} ${cy(L0) + 9}, ${X0 - 14} ${cy(L0 - 1) + 9}, ${X0} ${cy(L0 - 1) + 9} M${X0 + 10 * C} ${cy(L0 - 1) + 9} H${cx(N)}" fill="none" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/>`; }
-    else s += `<path d="M${cx(M)} ${cy(M) + 9} H${cx(N)}" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/>`; }
+  if (st.step >= 1) s += `<path pointer-events="none" d="M${cx(a) + 9} ${cy(a)} V${cy(M)}" stroke="#2F7BD0" stroke-width="3" stroke-dasharray="5 4"/><path pointer-events="none" d="M${cx(a) + 3} ${cy(M) + 7} l6 -7 l6 7" fill="none" stroke="#2F7BD0" stroke-width="3"/>`;
+  if (st.step >= 2) { if (wrap) { const L0 = M - (M - 1) % 10; s += `<path pointer-events="none" d="M${cx(M)} ${cy(M) + 9} H${cx(L0) - 10}" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/><path pointer-events="none" d="M${cx(L0) - 10} ${cy(L0) + 9} C${X0 - 14} ${cy(L0) + 9}, ${X0 - 14} ${cy(L0 - 1) + 9}, ${X0} ${cy(L0 - 1) + 9} M${X0 + 10 * C} ${cy(L0 - 1) + 9} H${cx(N)}" fill="none" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/>`; }
+    else s += `<path pointer-events="none" d="M${cx(M)} ${cy(M) + 9} H${cx(N)}" stroke="#F08A24" stroke-width="3" stroke-dasharray="5 4"/>`; }
   s += `<circle cx="${cx(a)}" cy="${cy(a)}" r="12" fill="none" stroke="#E5505E" stroke-width="3"/>`;
-  if (st.done) s += `<g class="tx-pop">${p1Art('star', cx(N), cy(N) + 12, 30)}</g>`;
+  if (st.done) s += `<g class="tx-pop" pointer-events="none">${p1Art('star', cx(N), cy(N) + 12, 30)}</g>`;
   return s; }
 /* ตั้งหลัก 3 แบบ (ตั้งลบ) */
 function lsLay(cx, kind, B, s1) { const C = [cx - 44, cx, cx + 44], put = (n, row, shift) => { const d = String(n).split(''), y0 = 120 + row * 44; return d.map((c, i) => ad1T(C[3 - d.length + i - shift], y0, c, { s: 30 })).join(''); };
