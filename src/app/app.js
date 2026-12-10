@@ -888,14 +888,14 @@ function fitFigs(body) {
     const W = body.clientWidth, H = body.clientHeight; if (!W || !H || (Math.abs(W - lastW) < 2 && Math.abs(H - lastH) < Math.max(2, lastH * .18))) return; lastW = W; lastH = H; // small height changes (feedback line) must not re-zoom the question — that looked like shaking
     body.querySelectorAll('.t6-q.p4-q:not(.p2q):not(.ql-grid) > .p4-fig').forEach(f => {
       f.style.zoom = ''; const r = f.getBoundingClientRect(), z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zoom')) || 1;
-      const w = r.width / z, ht = r.height / z; if (!w || !ht) return;
-      const s = Math.min(1.6, W * .82 / w, H * .5 / ht); if (s > 1.08) f.style.zoom = s.toFixed(2); });
+      const w = r.width / z, ht = r.height / z; if (!w || !ht) return; if (!f.querySelector('svg, img, canvas')) return; /* v450: กรอบที่มีแต่ตัวหนังสือ ไม่ต้องขยาย (ประโยคไทยเคยโตถึง ~100px) */
+      const s = Math.min(1.3, W * .82 / w, H * .5 / ht); if (s > 1.08) f.style.zoom = s.toFixed(2); }); /* v450 (ผู้ใช้: บางหน้าตัวอักษรใหญ่ไป): รูปขยายได้ไม่เกิน 1.3 เท่า (เดิม 1.6) */
     /* then grow the whole question block when it uses only a small part of the play area */
     const one = body.children.length === 1, tg = [...body.children].filter(c => c.offsetParent !== null);
     if (tg.length && !body.querySelector('.tracebox, canvas.demo, .ql-grid, .qs-fig, .qs-stack, .qs-game')) { tg.forEach(c => c.style.zoom = ''); body.classList.remove('grown');
       const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zoom')) || 1, kids = (one ? [...tg[0].children] : tg).filter(c => c.offsetParent !== null);
       if (kids.length) { const rs = kids.map(c => c.getBoundingClientRect()), cw = (Math.max(...rs.map(r => r.right)) - Math.min(...rs.map(r => r.left))) / z, ch = (Math.max(...rs.map(r => r.bottom)) - Math.min(...rs.map(r => r.top))) / z;
-        const s = Math.min(1.45, W * .92 / cw, H * .88 / ch); if (s > 1.1) { tg.forEach(c => c.style.zoom = s.toFixed(2)); body.classList.add('grown'); } } }
+        const s = Math.min(1.2, W * .92 / cw, H * .88 / ch); if (s > 1.06) { tg.forEach(c => c.style.zoom = s.toFixed(2)); body.classList.add('grown'); } } } /* v450: ขยายทั้งข้อได้ไม่เกิน 1.2 เท่า (เดิม 1.45) — ข้อที่มีของน้อยไม่ให้ตัวอักษรโตเกิน */
     padsResize(body); dispatchEvent(new Event('layoutzoom'));
     requestAnimationFrame(() => body.dispatchEvent(new Event('scroll'))); };
   const ro = new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(fit); }); ro.observe(body);

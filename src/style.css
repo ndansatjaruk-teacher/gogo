@@ -3922,7 +3922,7 @@ svg.a4-ptov{pointer-events:none}svg.a4-ptov rect{fill:#000;fill-opacity:0}
 .f4wrows{gap:2px;align-items:center}
 .f4wrow{font-size:clamp(20px,2.6cqw,28px);opacity:.85}
 .f4wrow .f4ok{color:#1F9D6B;font-size:.8em}
-.f4wcur{font-size:clamp(28px,3.8cqw,42px)}
+.f4wcur{font-size:clamp(26px,3.2cqw,36px)} /* v450: เดิม 42px — บรรทัดขั้นที่มีตัวหนังสือไทยใหญ่เกิน */
 .f4wpic{gap:4px}
 .f4st.p4s2on>.storybox{font-size:17px;padding:6px 14px}
 .f4wcur .ans-slot{min-width:1.6em;height:1.15em;font-size:1em;padding:0 .12em;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
@@ -5633,3 +5633,25 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 /* v448 ตรวจ ป.5: พื้นที่แตะของจุดลาก/ปุ่มเล็ก */
 .fhalf-b{min-height:42px}
 /* v449 (ผู้ใช้ขอ): คืนขนาดตัวอักษร/การขยายที่ปรับใน v444–v448 กลับเป็นขนาดเดิมทั้งหมด — คงไว้เฉพาะพื้นที่แตะ (min-height) และสี */
+
+/* v450 (ผู้ใช้ขอ: ขนาดตัวอักษรบางหน้าใหญ่ไป บางหน้าเล็กไป ให้เหมาะสม) — ยกตัวที่เล็กกว่า ~13px บนจอขึ้น และลดประโยคที่ใหญ่เกิน
+   วัดจากขนาดที่แสดงจริงบนจอทุกหน้า ป.1–ป.6 (กระดานดูภาพถูกย่อ ~0.75 เท่า จึงตั้งค่าเผื่อไว้) */
+.d1b-tip{font-size:17px}
+.d1b-again{font-size:18px}
+.czbar .cz-l{font-size:15px}
+.p4col .pn.k,.p4col.e4col .pn.k,.e4w-fig .p4col.e4w .pn.k,.w2cw .e4w-fig .p4col.e4w .pn.k{font-size:15px}
+.p4col .pn{font-size:10px}
+.gch-svg .gt,.gch-svg .gyn,.gch-svg .gc,.gch-svg .gl{font-size:15px}.gch-svg .gv{font-size:14.5px}
+.w2-n{font-size:12px}.w2-n.sm{font-size:9px}.w2-u{font-size:10px}
+.blab-col small,.blab-tip{font-size:15px}
+.ms-lab{font-size:15px}
+.p2r-u{font-size:13px}.p2w-u{font-size:15px}
+.t3-jt{font-size:16px}.t3-jt.b{font-size:18px}
+.stf-q{font-size:clamp(20px,2.4vw,28px)}
+.t6-q > .p4-fig > .fbig.p4big{font-size:clamp(24px,3.2cqw,36px)}
+.t6-svg .t6-av{font-size:15.5px}
+.pz-v{font-size:18px}
+.g6v{font-size:15.5px}.g6n{font-size:13.5px}.g6n.on{font-size:15px}
+.cns-rt{font-size:11.5px}
+.gtbl.sm{font-size:15px}
+.w3toolopts .v3tl .v3mini{width:72px}.w3toolopts .v3mini .v3jug,.w3toolopts .v3tl .v3mini svg.v3jug{height:100px!important} /* v450: รูปเครื่องตวงในตัวเลือกเล็กมาก ขีดบอกปริมาตรอ่านไม่ออก */
