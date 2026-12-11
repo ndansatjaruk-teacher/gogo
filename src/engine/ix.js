@@ -19,12 +19,14 @@ Object.assign(Q, {
   ixSort({ q, say: sy, items, dir = 'asc', k, slotLabels, hint, fig, side }) { /* side (v181): ภาพซ้าย · ทางเดิน (แนวตั้ง) + การ์ดขวา — พอดีจอไม่ต้องเลื่อน */
     const n = k || items.length, sorted = [...items].sort((a, b) => dir === 'asc' ? a.v - b.v : b.v - a.v).slice(0, n);
     return { prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) { // v119: เส้นทางคาราวาน (cvnBoard)
-      const its = shuffle(items.slice()), board = cvnBoard({ cards: its.map(it => it.label), n, labels: slotLabels, ...(side && side !== 'h' ? { horiz: false } : {}), fits: (k, i) => its[k].v === sorted[i].v,
+      const its = shuffle(items.slice()); if (its.length > 1 && its.every((x, i) => i >= n || x.v === sorted[i].v)) its.push(its.shift()); /* v461: ไม่ให้สุ่มได้ลำดับที่ถูกอยู่แล้ว */ const board = cvnBoard({ cards: its.map(it => it.label), n, labels: slotLabels, ...(side && side !== 'h' ? { horiz: false } : {}), fits: (k, i) => its[k].v === sorted[i].v,
         onDone: ok => ok ? ctx.check(true) : ctx.check(false, hint || (dir === 'asc' ? 'หาสิ่งที่น้อยที่สุดที่ยังเหลือ วางก่อน' : 'หาสิ่งที่มากที่สุดที่ยังเหลือ วางก่อน')) });
       ctx.onRight = () => board.reveal();
       if (side && fig) { bd.append(h('div', { class: 'g4sd p2sd pp-sd' + (side === 'h' ? ' ixs-h' : side === 'v' ? ' ixs-v' : '') }, h('div', { class: 'p2sd-l', html: fig }), h('div', { class: 'g4sd-r colstack', style: { gap: '6px' } }, board, h('div', { class: 'cap ixcap' }, 'แตะการ์ดตามลำดับ — ' + cvnHint())))); return; }
       bd.append(h('div', { class: 'colstack' }, fig ? h('div', { class: 'p4-fig', html: fig }) : null, board, h('div', { class: 'cap ixcap' }, 'แตะการ์ดตามลำดับ — ' + cvnHint()))); } };
   },
+  /* v461 (ผู้ใช้ขอ): ข้อเรียงลำดับขั้นตอน ใช้แตะเรียงการ์ด ไม่ใช่เลือกตัวเลือก (1)(3)(2) — steps = ขั้นตอนตามลำดับที่ถูก */
+  ixSteps({ q, say: sy, steps, hint, fig }) { return Q.ixSort({ q: q + ' <small>(แตะการ์ดตามลำดับ)</small>', say: sy || speakText(q.replace(/<[^>]+>/g, '')), items: steps.map((t, i) => ({ label: t, v: i })), dir: 'asc', hint: hint || 'ขั้นไหนต้องทำก่อน จึงทำขั้นต่อไปได้', fig, side: 'v' }); },
   /* bins: ['คู่','คี่'] · items: [{ label, bin (index) }] — tap a card, then tap its bin (or tap the bin first) */
   /* true/false list: statements top-to-bottom, ✓ / ✗ buttons on the right of each row, then ตรวจ */
   ixTF({ q, say: sy, bins, items, hint }) {

@@ -5742,3 +5742,6 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .rt3-ask .btn{font:800 22px var(--font-num);min-width:84px;min-height:50px}
 /* v459 รูปจากคำถามย้ายลงพื้นที่คำตอบ */
 .qlift{display:flex;justify-content:center;align-items:center;gap:16px;width:100%}.qlift > *{margin:0}.qlift svg{width:min(380px,70cqw);height:auto;max-height:min(300px,40cqh)}.qlift .g6-inl .g6-svg{max-width:380px}
+/* v461 ตัวเลือกประโยคยาวในเกมเสริม: ตัดบรรทัดอยู่ในกรอบ ไม่ล้น */
+.pw1-o.ad1-sent{white-space:normal;overflow-wrap:anywhere}
+.pw1-o.ad1-sent.ad1-long{height:auto!important;min-height:64px;line-height:1.2!important;display:flex;align-items:center;justify-content:center;font-size:21px!important;padding:6px 12px!important;text-wrap:balance}
