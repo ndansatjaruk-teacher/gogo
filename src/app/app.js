@@ -826,7 +826,7 @@ function fitBody(body, opts = {}) {
   const ro = new ResizeObserver(req); ro.observe(body); [...body.children].forEach(c => ro.observe(c));
   const mo = new MutationObserver(muts => { muts.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && n.parentNode === body && ro.observe(n))); req(); });
   mo.observe(body, { childList: true, subtree: true });
-  req(); setTimeout(req, 500); setTimeout(() => { if (body.classList.contains('tall')) req(); }, 1300); /* v274: ยังล้นอยู่หลังจอจัดเสร็จ (เครื่องช้า) → จัดอีกรอบ */
+  req(); setTimeout(req, 500); [1300, 2600].forEach(t => setTimeout(() => { if (body.classList.contains('tall') || body.classList.contains('shrunk') || body.scrollHeight > body.clientHeight + 2 || body.scrollWidth > body.clientWidth + 2) req(); }, t)); /* v465: เนื้อหาโตทีหลัง (แป้นตัวเลขโผล่ช้า) → จัดอีกรอบ */ /* v274: ยังล้นอยู่หลังจอจัดเสร็จ (เครื่องช้า) → จัดอีกรอบ */
   fitFigs(body);
 }
 /* grow small question pictures to use the space on big screens — re-measured whenever the play area changes (zoom, rotate, resize) */
@@ -1091,7 +1091,12 @@ function tryStep(n, hint, root) {
   if (n === 1) return { html: 'ยังไม่ถูก ลองคิดอีกครั้งนะ', say: 'ยังไม่ถูก ลองคิดอีกครั้งนะ', hint: '' };
   const hn = !clean || hintLeaks(clean, root) ? 'อ่านโจทย์อีกครั้ง แล้วคิดทีละขั้นนะ' : clean;
   return { html: 'คำใบ้: ' + hn + ' <small>(ผิดอีกครั้งจะเฉลย)</small>', say: 'คำใบ้ ' + hn.replace(/<[^>]+>/g, ''), hint: hn }; }
-function revealAll(root, ctx, q) { root.querySelectorAll('.ans, .opts, .rvl').forEach(a => { try { a.reveal && a.reveal(); } catch (_) {} });
+/* v465 (UX ทั้งเกม): ป้ายบนรูปที่โผล่ตอนเฉลยทับกัน (เช่น (0, 1) กับ (1, 0) ใกล้จุดกำเนิด) → ขยับป้ายที่มาทีหลังขึ้นไปพ้นกัน */
+function svgUnclash(root) { root.querySelectorAll('svg').forEach(svg => { const T = [...svg.querySelectorAll('text')].filter(t => (t.textContent || '').trim().length && (t.textContent || '').length <= 14 && !t.closest('defs,marker') && !t.hasAttribute('transform') && t.hasAttribute('y') && getComputedStyle(t).visibility !== 'hidden');
+  for (let pass = 0; pass < 3; pass++) { let moved = 0; for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { let a, b; try { a = T[i].getBBox(); b = T[j].getBBox(); } catch (e) { continue; } if (!a.width || !b.width || T[i].textContent === T[j].textContent) continue;
+    const x = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x)), y = Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y)); if (x * y < .35 * Math.min(a.width * a.height, b.width * b.height)) continue;
+    const up = b.y <= a.y, dy = up ? -(b.y + b.height - a.y + 2) : (a.y + a.height - b.y + 2), y0 = +(T[j].getAttribute('y') || 0); T[j].setAttribute('y', (y0 + dy).toFixed(1)); moved = 1; } if (!moved) break; } }); }
+function revealAll(root, ctx, q) { setTimeout(() => { try { svgUnclash(root); } catch (e) {} }, 80); root.querySelectorAll('.ans, .opts, .rvl').forEach(a => { try { a.reveal && a.reveal(); } catch (_) {} });
   try { q && q.reveal && q.reveal(root); } catch (_) {} try { ctx && ctx.onRight && ctx.onRight(); } catch (_) {}
   root.querySelectorAll('.ans, .opts, .rvl').forEach(a => a.classList.add('ia-off')); }
 let GAME_LID = 0; // lesson id of the running game (0 = teaching / practice)

@@ -153,14 +153,14 @@ function tgSimPyth(t = [3, 4, 5]) {
 
 /* ---------- 4 สามเหลี่ยมคล้าย: ลากขยาย มุมเท่าเดิม อัตราส่วนเท่าเดิม ---------- */
 function tgSimScale() {
-  const U = 28, A = [30, 282], used = new Set(), ks = [1, 1.5, 2, 2.5, 3];
+  const U = 28, A = [30, 276], used = new Set(), ks = [1, 1.5, 2, 2.5, 3];
   const tb = k => `<table class="tg-tb"><tr><th></th><th>ด้าน</th><th>อัตราส่วน</th></tr><tr><td><span style="color:${TG_COL.opp}">ข้าม</span>/<span style="color:${TG_COL.hyp}">ฉาก</span></td><td>${tgN(3 * k)}/${tgN(5 * k)}</td><td><b>0.6</b></td></tr><tr><td><span style="color:${TG_COL.adj}">ชิด</span>/<span style="color:${TG_COL.hyp}">ฉาก</span></td><td>${tgN(4 * k)}/${tgN(5 * k)}</td><td><b>0.8</b></td></tr><tr><td><span style="color:${TG_COL.opp}">ข้าม</span>/<span style="color:${TG_COL.adj}">ชิด</span></td><td>${tgN(3 * k)}/${tgN(4 * k)}</td><td><b>0.75</b></td></tr></table>`;
   const side = h('div', { class: 'tg-side' });
   const W = tgScene({ W: 400, H: 300, st: 1, cap: 'ลากมุม <b>B</b> ขยายสามเหลี่ยม — มุม θ เท่าเดิมตลอด',
     missions: [['ขนาด 1 เท่า', k => k === 1], ['ขยาย 2 เท่า', k => k === 2], ['ขยาย 3 เท่า', k => k === 3]],
     svg: k => { const C = [A[0] + 4 * k * U, A[1]], B = [C[0], A[1] - 3 * k * U]; side.innerHTML = tb(k);
       return `<path d="M${A} L${B} L${C} Z" fill="#E8F4FD"/><path d="M${B} L${C}" stroke="${TG_COL.opp}" stroke-width="4.5"/><path d="M${A} L${C}" stroke="${TG_COL.adj}" stroke-width="4.5"/><path d="M${A} L${B}" stroke="${TG_COL.hyp}" stroke-width="4.5"/>${tgRA(C[0], C[1], -1, -1)}${tgArc(A, 0, Math.atan2(3, 4), 30, '#F08A24')}${tgTx(A[0] + 46, A[1] - 7, 'θ', 'tg-ang', '#F08A24')}`
-        + tgTx((A[0] + C[0]) / 2, A[1] + 24, tgN(4 * k), 'tg-sv', TG_COL.adj) + tgTx(C[0] + 8, (B[1] + C[1]) / 2 + 7, tgN(3 * k), 'tg-sv', TG_COL.opp, 'start') + tgTx((A[0] + B[0]) / 2 - 10, (A[1] + B[1]) / 2 - 8, tgN(5 * k), 'tg-sv', TG_COL.hyp, 'end') + tgHandle(B[0], B[1]); },
+        + tgTx((A[0] + C[0]) / 2, A[1] + 21, tgN(4 * k), 'tg-sv', TG_COL.adj) + tgTx(C[0] + 8, (B[1] + C[1]) / 2 + 7, tgN(3 * k), 'tg-sv', TG_COL.opp, 'start') + tgTx((A[0] + B[0]) / 2 - 10, (A[1] + B[1]) / 2 - 8, tgN(5 * k), 'tg-sv', TG_COL.hyp, 'end') + tgHandle(B[0], B[1]); },
     drag: p => { const t = ((p[0] - A[0]) * 4 + (A[1] - p[1]) * 3) / 5 / (5 * U), k = ks.reduce((b, x) => Math.abs(x - t) < Math.abs(b - t) ? x : b, 1); used.add(k); return k; },
     info: k => used.size >= 3 ? `ขยายแล้วด้านยาวขึ้น แต่<b>อัตราส่วนของด้านคู่เดิมเท่าเดิม</b> เพราะเป็นสามเหลี่ยมคล้ายที่มีมุม θ เท่ากัน → อัตราส่วนนี้จึงเป็น “ค่าประจำมุม θ” เรียกว่า <b>อัตราส่วนตรีโกณมิติ</b>` : `ขยาย ${tgN(k)} เท่า: ด้านยาวขึ้น ${tgN(k)} เท่า — ดูตารางอัตราส่วน`, side });
   return W;
@@ -214,7 +214,7 @@ function tgSimElev() {
   const ang = p => Math.round(Math.atan2(E[1] - p[1], p[0] - E[0]) / TG_RAD);
   return tgScene({ W: 480, H: 300, st: [360, 50], cap: 'เพนกวินยืนบนหอสังเกตการณ์ — ลากสิ่งของไปที่ต่าง ๆ ดูมุมที่สายตาทำกับแนวระดับ',
     missions: [['มุมเงย 30°', p => ang(p) === 30], ['มุมก้ม 40°', p => ang(p) === -40], ['มุมก้ม 20°', p => ang(p) === -20]],
-    svg: p => { const a = ang(p), up = a > 0, col = up ? '#2FB5A3' : '#E36A8C', r = Math.abs(a) * TG_RAD;
+    svg: p => { const a = ang(p), up = a > 0, col = up ? '#13836F' : '#C93A68', r = Math.abs(a) * TG_RAD;
       side.innerHTML = `<div class="tg-live"><div class="tg-big" style="color:${col}">${a === 0 ? 'อยู่ในแนวระดับ' : (up ? 'มุมเงย ' : 'มุมก้ม ') + Math.abs(a) + '°'}</div><div class="cap">${up ? 'มองขึ้นจากแนวระดับ' : a < 0 ? 'มองลงจากแนวระดับ' : ''}</div></div>`;
       return `<rect x="0" y="246" width="480" height="54" fill="#9CD3F2"/><path d="M0 246 H480" stroke="#6FB4E0" stroke-width="2"/><rect x="${E[0] - 34}" y="${E[1] + 18}" width="56" height="${246 - E[1] - 18}" fill="#EEF7FD" stroke="#9CCBEA" stroke-width="2"/>`
         + `<path d="M${E} H470" stroke="#5A6A8A" stroke-width="2" stroke-dasharray="6 6"/>${tgTx(462, E[1] - 8, 'แนวระดับ', 'tg-lb', '#5A6A8A', 'end')}<path d="M${E} L${p}" stroke="${col}" stroke-width="3"/>`
@@ -229,7 +229,7 @@ function tgSimElev() {
 function tgSimWalk() {
   const T = [420, 60], G = 256, U = 4.6, HT = (G - T[1]) / U, side = h('div', { class: 'tg-side' }); let seen = {};
   const xOf = a => T[0] - HT / Math.tan(a * TG_RAD) * U;
-  return tgScene({ W: 470, H: 290, st: 25, cap: `หอประภาคารสูง ${tgN(HT, 1)} เมตร (โดยประมาณ) — ลากเพนกวินเดินบนพื้น ดูมุมเงยถึงยอดหอ`,
+  return tgScene({ W: 470, H: 300, st: 25, cap: `หอประภาคารสูง ${tgN(HT, 1)} เมตร (โดยประมาณ) — ลากเพนกวินเดินบนพื้น ดูมุมเงยถึงยอดหอ`,
     missions: [['ยืนจุดที่มุมเงย 30°', a => a === 30], ['ยืนจุดที่มุมเงย 60°', a => a === 60]],
     svg: a => { const x = xOf(a), d = (T[0] - x) / U; seen[a] = d;
       side.innerHTML = `<div class="tg-live">${tgEq(`tan ${a}°`, 'สูง/ระยะ')}<div class="cap">ห่างจากหอ ${tgN(d, 1)} ม.</div></div>`;

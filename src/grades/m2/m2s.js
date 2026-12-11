@@ -34,7 +34,7 @@ function s2DotSVG(arr, o = {}) {
   let s = `<path d="M${pad - 16} ${yAx} H${W - pad + 16}" stroke="#2B2550" stroke-width="2.2"/>`;
   for (let i = 0, v = lo; v <= hi + 1e-9; i++, v = lo + i * step) { const lab = i % every === 0; s += `<path d="M${X(v)} ${yAx - (lab ? 6 : 4)} V${yAx + (lab ? 6 : 4)}" stroke="#2B2550" stroke-width="1.6"/>${lab ? `<text x="${X(v)}" y="${yAx + 23}" text-anchor="middle" class="m3-ax">${s2N(v)}</text>` : ''}`; }
   const k = {}; a.forEach(v => { k[v] = (k[v] || 0) + 1; const c = o.col ? o.col(v, k[v]) : '#7C5CE0'; s += `<circle cx="${X(v)}" cy="${yAx - 5 - r - (k[v] - 1) * (2 * r + 3)}" r="${r}" fill="${c}" stroke="#fff" stroke-width="1.6"/>`; });
-  (o.mark || []).forEach(([v, t, c], j) => { s += `<path d="M${X(v)} ${yAx + 30} l-8 12 h16 z" fill="${c}"/><text x="${X(v)}" y="${yAx + 56}" text-anchor="middle" class="m3-lb" style="fill:${c}">${t}</text>`; });
+  (o.mark || []).forEach(([v, t, c], j, A) => { const nb = A.find((m, k) => k !== j && Math.abs(X(m[0]) - X(v)) < 90), anc = !nb ? 'middle' : X(v) < X(nb[0]) || (X(v) === X(nb[0]) && j === 0) ? 'end' : 'start', lx = anc === 'middle' ? X(v) : (X(v) + X(nb[0])) / 2 + (anc === 'end' ? -5 : 5); /* v465: ป้ายสองอันใกล้กัน → แยกซ้าย/ขวา ไม่ทับ */ s += `<path d="M${X(v)} ${yAx + 30} l-8 12 h16 z" fill="${c}"/><text x="${lx}" y="${yAx + 56}" text-anchor="${anc}" class="m3-lb" style="fill:${c}">${t}</text>`; });
   if (o.unit) s += `<text x="${W - pad + 16}" y="${yAx + (o.mark ? 74 : 44)}" text-anchor="end" class="m3-ax" style="font-size:14px">${o.unit}</text>`;
   return `<svg class="s2-dot" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
 }

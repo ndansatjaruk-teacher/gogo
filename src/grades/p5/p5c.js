@@ -6,12 +6,12 @@ const GCOL = ['#FF7BA6', '#4FB3F0', '#FFB23E', '#3FC98F', '#9F8FF0'];
 const GSOLO = '#FF8FB1';
 /* spec: { kind:'bar'|'line', title, yName, xName, cats:[..], series:[{ name, v:[..], col }], min (axis start; >0 = broken), max, step, horiz, nolab } */
 function chartGeom(spec) {
-  const W = 640, H = 390, ns = spec.series.length, MT = ns > 1 ? 58 : 40, MB = 64, ML = 70, MR = 22, base = H - MB, br = (spec.min || 0) > 0, gap = br ? 26 : 0;
+  const W = 640, H = 390, ns = spec.series.length, MT = ns > 1 ? 74 : 40, NL = Math.max(1, ...spec.cats.map(c => String(c).split('\n').length)), MB = Math.max(64, 36 + NL * 17 + (spec.xName ? 22 : 0)) /* v465: ป้ายหลายบรรทัด + ชื่อแกน ไม่ทับกัน */, ML = 70, MR = 22, base = H - MB, br = (spec.min || 0) > 0, gap = br ? 26 : 0;
   const top = MT, span = base - gap - top, lo = spec.min || 0, hi = spec.max;
   const y = v => br ? (v <= lo ? base - gap * Math.max(0, v) / lo : base - gap - (v - lo) / (hi - lo) * span) : base - v / hi * (base - top);
   const yInv = py => br ? lo + (base - gap - py) / span * (hi - lo) : (base - py) / (base - top) * hi;
   const n = spec.cats.length, band = (W - ML - MR) / n, x0 = c => ML + band * c;
-  return { W, H, MT, MB, ML, MR, base, br, gap, top, lo, hi, y, yInv, n, band, x0, ns };
+  return { W, H, MT, MB, NL, ML, MR, base, br, gap, top, lo, hi, y, yInv, n, band, x0, ns };
 }
 const niceStep = r => { const p = 10 ** Math.floor(Math.log10(r / 6)); for (const m of [1, 2, 2.5, 5, 10]) if (r / (m * p) <= 7) return m * p; return 10 * p; };
 const gNum = v => fmtDec(decStr(DQ(String(v))));
@@ -27,10 +27,10 @@ function chartSVG(spec, st = {}) {
   s += br ? `<path d="M${ML} ${top - 14} V${base - gap} l9 4 l-18 7 l18 7 l-9 4 V${base}" fill="none" stroke="#2B2550" stroke-width="2.4" stroke-linejoin="round"/>` : `<path d="M${ML} ${top - 14} V${base}" stroke="#2B2550" stroke-width="2.4"/>`;
   s += `<path d="M${ML} ${base} H${W - MR + 6}" stroke="#2B2550" stroke-width="2.4"/><path d="M${ML - 6} ${top - 8} L${ML} ${top - 18} L${ML + 6} ${top - 8}" fill="none" stroke="#2B2550" stroke-width="2.4"/>`;
   if (spec.yName) s += `<text x="${ML - 4}" y="${top - 24}" class="gyn">${spec.yName}</text>`;
-  if (spec.xName) s += `<text x="${W - MR + 4}" y="${base + 52}" text-anchor="end" class="gyn">${spec.xName}</text>`;
+  if (spec.xName) s += `<text x="${W - MR + 4}" y="${base + Math.max(52, 24 + G.NL * 17 + 2)}" text-anchor="end" class="gyn">${spec.xName}</text>`;
   // category labels
   spec.cats.forEach((c, ci) => { const cx = x0(ci) + band / 2, lines = String(c).split('\n'), hl = st.hlc && st.hlc.includes(ci);
-    lines.forEach((ln, k) => s += `<text x="${cx}" y="${base + 22 + k * 15}" text-anchor="middle" class="gc${hl ? ' on' : ''}">${ln}</text>`); });
+    lines.forEach((ln, k) => s += `<text x="${cx}" y="${base + 22 + k * 17}" text-anchor="middle" class="gc${hl ? ' on' : ''}">${ln}</text>`); });
   // legend
   if (ns > 1) { let lx = W - MR - spec.series.reduce((a, se) => a + 34 + se.name.length * 10.5, 0); spec.series.forEach((se, si) => { const off = st.off && st.off.includes(si); s += `<g class="glg${off ? ' off' : ''}" data-s="${si}"><rect x="${lx - 6}" y="0" width="${34 + se.name.length * 10.5}" height="36" rx="8" fill="transparent"/><rect x="${lx}" y="10" width="16" height="16" rx="4" fill="${col(si)}"/><text x="${lx + 22}" y="23" class="gl">${se.name}</text></g>`; lx += 34 + se.name.length * 10.5; }); }
   const lab = (x, yy, v, rot, si) => spec.nolab && !(st.show && st.show.includes(si)) ? '' : rot ? `<text transform="translate(${x + 4} ${yy - 6}) rotate(-90)" class="gv">${gNum(v)}</text>` : `<text x="${x}" y="${yy - 7}" text-anchor="middle" class="gv">${gNum(v)}</text>`;

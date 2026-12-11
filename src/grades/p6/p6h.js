@@ -416,7 +416,7 @@ Object.assign(Q, {
   },
   hTF({ text, ok, why }) {
     return { mx: { k: 'tf', text, ok, why }, prompt: `ข้อความนี้<span class="hl">ถูกต้อง</span>หรือไม่`, say: `${speakText(text)} ถูกต้องหรือไม่`,
-      mount(bd, ctx) { bd.append(h('div', { class: 'colstack' }, h('div', { class: 'storybox h6-claim', html: text }), choices(ctx, [{ value: 'y', label: '✓ ถูกต้อง' }, { value: 'n', label: '✗ ไม่ถูกต้อง' }], ok ? 'y' : 'n', { hint: why })));
+      mount(bd, ctx) { bd.append(h('div', { class: 'colstack' }, h('div', { class: 'storybox h6-claim', html: String(text).replace(/ ([−+×÷=]) /g, '\u00A0$1\u00A0').replace(/\([^()<>]{1,18}\)/g, m => `<span style="white-space:nowrap">${m}</span>`) /* v465: (−1, 0) ไม่แยกบรรทัด */ }), choices(ctx, [{ value: 'y', label: '✓ ถูกต้อง' }, { value: 'n', label: '✗ ไม่ถูกต้อง' }], ok ? 'y' : 'n', { hint: why })));
         bd.querySelectorAll('.opt').forEach(o => o.classList.add('fopt', 'txt')); } };
   },
   hNum({ q, head, a, hint, say: sy }) {

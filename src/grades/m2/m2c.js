@@ -28,7 +28,7 @@ function cyPrism(base, L, o = {}) {
   const C = all.map(X).reduce((a, p) => [a[0] + p[0] / all.length, a[1] + p[1] / all.length], [0, 0]);
   const lab = (A, Bp, t, col = CYC.ink, side2) => { const a = X(A), b = X(Bp), M = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ex = b[0] - a[0], ey = b[1] - a[1], el = Math.hypot(ex, ey) || 1; let nx = -ey / el, ny = ex / el;
     if ((M[0] - C[0]) * nx + (M[1] - C[1]) * ny < 0) { nx = -nx; ny = -ny; } const SD = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[side2]; if (SD) { nx = SD[0]; ny = SD[1]; }
-    const tw = String(t).length * 12, off = 10 + Math.abs(nx) * tw / 2 + Math.abs(ny) * 12; return cyT(M[0] + nx * off, M[1] + ny * off + 8, t, col); };
+    const tw = String(t).length * 12, off = 10 + Math.abs(nx) * tw / 2 + Math.abs(ny) * 12, lx = Math.max(tw / 2 + 6, Math.min(W - tw / 2 - 6, M[0] + nx * off)) /* v465: ป้ายไม่ล้นขอบรูป */; return cyT(lx, M[1] + ny * off + 8, t, col); };
   (o.lab || []).forEach(L2 => { if (L2.e) s += lab(F[L2.e[0]], F[L2.e[1]], L2.t, L2.col, L2.side); else if (L2.r != null) s += lab(F[L2.r], B[L2.r], L2.t, L2.col, L2.side); else if (L2.b) s += lab(B[L2.b[0]], B[L2.b[1]], L2.t, L2.col, L2.side);
     else if (L2.in) { const c = F.map(X).reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]); s += cyT(c[0], c[1] + 7, L2.t, L2.col || CYC.ink); } });
   if (o.ra != null) { const i = o.ra, p = F[i], a = F[(i + 1) % n], b = F[(i - 1 + n) % n], u = q => { const d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d); return [d[0] / l, d[1] / l]; }, ua = u(a), ub = u(b), q = 14 / k;

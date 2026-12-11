@@ -138,12 +138,13 @@ const cbLimit = svg => { if (svg.querySelector('[data-cbkeep]')) return; /* ป�
   if ((F = cnt()).size > 3) T.forEach(t => { if (!t.__cbS && !t.__cbOp && /^\s*(บวก|ลบ|คูณ|หาร|เท่ากับ|ไม่เท่ากับ|มากกว่า|น้อยกว่า)\s*$/.test(t.textContent || '')) { t.__cbOp = 1; t.style.fill = D1C.ink; } });
   const ord = svg.__cbOrd || (svg.__cbOrd = []); T.forEach(t => { const f = fam(t); if (f && !ord.includes(f)) ord.push(f); });
   if ((F = cnt()).size > 3) { const keep = new Set(F.has('g') || ord.includes('g') ? ['g'] : []); for (const f of ord) { if (keep.size >= 3) break; keep.add(f); } F.forEach((n, f) => { if (!keep.has(f)) kill(f); }); } };
+const cbDk = c => { const v = cbRGB(c); if (!v) return c; const L = a => { const x = a.map(u => { u /= 255; return u <= .03928 ? u / 12.92 : ((u + .055) / 1.055) ** 2.4; }); return .2126 * x[0] + .7152 * x[1] + .0722 * x[2]; }; let w = v.slice(); for (let k = 0; k < 12 && 1.0 / (L(w) + .05) < 4.6; k++) w = w.map(u => Math.round(u * .88)); return `rgb(${w.join(',')})`; } /* v465: สีตัวหนาในคำบรรยายต้องอ่านชัด (ความต่างสี ≥ 4.5 บนพื้นอ่อน) */;
 const cbCap = (svg, cap) => { const M = cbMap(svg), ans = new Set(); svg.querySelectorAll('text').forEach(t => { const tx = t.textContent || ''; if (/=/.test(tx)) (tx.slice(tx.lastIndexOf('=') + 1).match(/\d[\d,.]*/g) || []).forEach(n => ans.add(n)); });
   let pk = 0; cap.querySelectorAll('b').forEach(b => { if (b.closest('.fq') || b.querySelector('.fq')) return; const tx = b.textContent.trim(); let c = null;
-    if (/=/.test(tx) && /\d/.test(tx) && !cbMulti(tx) && !cbExpr(tx.slice(tx.lastIndexOf('=') + 1))) { const i = tx.lastIndexOf('='), paint = x => cbEsc(x).replace(/\d[\d,.]*/g, m => M.has(m) ? `<span style="color:${M.get(m)}">${m}</span>` : m); b.innerHTML = paint(tx.slice(0, i + 1)) + `<span style="color:${D1C.g}">${cbEsc(tx.slice(i + 1))}</span>`; return; }
+    if (/=/.test(tx) && /\d/.test(tx) && !cbMulti(tx) && !cbExpr(tx.slice(tx.lastIndexOf('=') + 1))) { const i = tx.lastIndexOf('='), paint = x => cbEsc(x).replace(/\d[\d,.]*/g, m => M.has(m) ? `<span style="color:${cbDk(M.get(m))}">${m}</span>` : m); b.innerHTML = paint(tx.slice(0, i + 1)) + `<span style="color:${D1C.g}">${cbEsc(tx.slice(i + 1))}</span>`; return; }
     const ns = tx.match(/\d[\d,.]*/g) || []; if (!ns.length) { for (const [w, col] of M) if (!/^\d/.test(w) && w.length >= 2 && tx.includes(w)) { c = col; break; } }
     else { const m = ns.find(n => M.has(n)); if (m) c = M.get(m); else if (ns.every(n => ans.has(n))) c = D1C.g; }
-    if (c) b.style.color = c; else b.classList.add(pk++ ? 'cb-n' : 'cb-k'); }); };
+    if (c) b.style.color = cbDk(c); else b.classList.add(pk++ ? 'cb-n' : 'cb-k'); }); };
 const d1dBoard = (title, o) => T(`<b>ดูภาพ</b> — ${title}`, `ดูภาพ ${title}`, el => el.append(d1dBoardDo({ ...o, beats: o.beats.map(b => Array.isArray(b) ? { ink: b[0], t: b[1], off: b[2] } : b) })));
 /* board drawing helpers (board = 400 × 200) */
 const d1bT = (x, y, t, col = D1C.ink, cls = 'r4d-tx', anc = 'middle') => d1dT(x, y, t, col, cls, anc);

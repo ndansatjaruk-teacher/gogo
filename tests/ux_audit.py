@@ -78,7 +78,7 @@ AUDIT = r"""() => {
   }
   /* svg labels: tiny, cut, or on top of each other */
   for (const t of stage.querySelectorAll('svg text')) {
-    if (!t.textContent.trim() || !shown(t)) continue; const r = t.getBoundingClientRect(); if (r.width < 1) continue;
+    if (!t.textContent.trim() || !shown(t) || t.closest('.boss-fig, .boss-figw')) continue; /* decorative boss art (team minis) is not read */ const r = t.getBoundingClientRect(); if (r.width < 1) continue;
     const c = clipRect(t.closest('svg')); const svgR = t.ownerSVGElement && t.ownerSVGElement.getBoundingClientRect();
     if (r.height < 11) out.push({ k: 'small', w: 'svg text', d: `${r.height.toFixed(0)}px "${t.textContent.trim().slice(0, 16)}"` });
     const vw = Math.min(r.right, c.r, svgR ? svgR.right + 1 : W) - Math.max(r.left, c.l, svgR ? svgR.left - 1 : 0), vh = Math.min(r.bottom, c.b, svgR ? svgR.bottom + 1 : H) - Math.max(r.top, c.t, svgR ? svgR.top - 1 : 0);

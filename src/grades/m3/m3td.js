@@ -234,7 +234,7 @@ const T3D_TEACH = {
       t3dOld(O[0]),
       t3dTry(4116, ['e1', 'e2'], 'มุมเงย หรือ มุมก้ม'),
       t3dShow('หาความสูงของหอ', { W: 440, H: 282, fig: t3dScn('tower', { deg: 60, d: '30 ม.', hgt: '' }) + t3dTx(tw.T[0] + 22, (tw.T[1] + tw.F[1]) / 2, 'h', '#B5462F', 'tg-sv t3-q', 'start'), q: 'ยืนห่างหอ 30 เมตร มองเห็นยอดหอเป็นมุมเงย 60° หอสูงเท่าใด',
-        steps: [{ ink: t3dLine(tw.E, tw.F, TG_COL.adj) + t3dChipAt((tw.E[0] + tw.F[0]) / 2, tw.F[1] - 22, 'adj') + t3dLine(tw.F, tw.T, TG_COL.opp) + t3dChipAt(tw.T[0] - 44, (tw.T[1] + tw.F[1]) / 2, 'opp'), w: 'ระยะ 30 = ชิด   h = ข้าม', n: 'มุมเงยอยู่ที่ตาของเรา' },
+        steps: [{ ink: t3dLine(tw.E, tw.F, TG_COL.adj) + t3dChipAt((tw.E[0] + tw.F[0]) / 2 + 30, tw.F[1] - 22, 'adj') + t3dLine(tw.F, tw.T, TG_COL.opp) + t3dChipAt(tw.T[0] - 44, (tw.T[1] + tw.F[1]) / 2, 'opp'), w: 'ระยะ 30 = ชิด   h = ข้าม', n: 'มุมเงยอยู่ที่ตาของเรา' },
           { w: 'tan 60° = h/30', n: 'ข้ามกับชิด ใช้ tan' }, { ink: t3dTx(tw.T[0] + 22, (tw.T[1] + tw.F[1]) / 2 + 28, '= 30√3 ม.', G1C.g, 'tg-sv', 'start'), w: 'h = 30 × √3 = 30√3 ≈ 51.96 เมตร', n: 'tan 60° = √3', ans: 1 }],
         fin: `รู้ระยะบนพื้น หาความสูง → <b>tan</b>`, say: 'รู้ระยะบนพื้น หาความสูง ใช้แทนเจนต์' }),
       t3dTry(4116, ['e3', 'e4', 'e5', 'e6', 'e7'], 'มุมเงย มุมก้ม')]; },
