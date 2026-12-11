@@ -56,7 +56,7 @@ function polySVG(p0, o = {}) {
   for (let k = 0; k < n; k++) { const [a, b] = side(k), M = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nr = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L], u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
     const tk = o.ticks ? o.ticks[k] : 0; for (let j = 0; j < tk; j++) { const off = (j - (tk - 1) / 2) * 6, c = [M[0] + u[0] * off, M[1] + u[1] * off]; s += `<path d="M${c[0] - u[1] * 7} ${c[1] + u[0] * 7} L${c[0] + u[1] * 7} ${c[1] - u[0] * 7}" stroke="#2B2550" stroke-width="2"/>`; }
     if (o.par && o.par[k]) { const c = [M[0] + u[0] * 14, M[1] + u[1] * 14]; s += `<path d="M${c[0] - u[0] * 7 - u[1] * 5} ${c[1] - u[1] * 7 + u[0] * 5} L${c[0]} ${c[1]} L${c[0] - u[0] * 7 + u[1] * 5} ${c[1] - u[1] * 7 - u[0] * 5}" fill="none" stroke="#2B2550" stroke-width="2"/>`; }
-    if (o.sides && o.sides[k] != null) { const q = out(M, nr, 17); s += `<text x="${q[0]}" y="${q[1] + 5}" text-anchor="middle" class="t6-sv">${o.sides[k]}</text>`; } }
+    if (o.sides && o.sides[k] != null) { const side = Math.abs(nr[0]) > .55, q = out(M, nr, side ? 12 : 17); s += `<text x="${q[0]}" y="${q[1] + 5}" text-anchor="${side ? (q[0] > M[0] ? 'start' : 'end') : 'middle'}" class="t6-sv">${o.sides[k]}</text>`; } } /* v463: ด้านแนวตั้ง ป้ายอยู่ข้างนอกทั้งหมด ไม่ทับขีด */
   (o.texts || []).forEach(([P0, t, cls]) => { const P = f(P0); s += `<text x="${P[0]}" y="${P[1] + 5}" text-anchor="middle" class="${cls || 't6-sv'}">${t}</text>`; });
   (o.handles ? p : []).forEach((P, i) => { s += `<circle class="t6-h drag" data-i="${i}" cx="${P[0]}" cy="${P[1]}" r="11" fill="#7E6ED6" fill-opacity=".85" stroke="#fff" stroke-width="2.4"/>`; });
   return s + (o.extra || '') + '</svg>';

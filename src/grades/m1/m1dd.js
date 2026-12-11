@@ -117,14 +117,15 @@ const cbMap = svg => { const M = new Map(), bad = new Set(), put = (k, c) => { i
     tx.split(/\s+/).forEach(w => { if (/^\d[\d,.]*$/.test(w)) put(w, col); else if (/[฀-๿]{2,}/.test(w)) put(w.replace(/[():]/g, ''), col); }); });
   return M; };
 const cbMulti = s => /[:<>≠√✓✗]|,\s/.test(s) /* หลายประโยคในบรรทัดเดียว เช่น x = 5: 11 > 9 ✓ — ไม่แยกสีคำตอบ */;
+const cbExpr = r => /\d\s*[+\-−×÷]\s*\d/.test(r) /* ฝั่งขวายังมีเครื่องหมายคำนวณ */;
 const cbEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const cbInk = svg => { let M = null; svg.querySelectorAll('text').forEach(t => { if (t.__cbt == null) { if (t.children.length) { t.__cbt = ''; return; } t.__cbt = t.textContent || ''; t.__cbc = cbFill(t); }
-    const tx = t.__cbt, col = t.__cbc; if (!tx || !/=/.test(tx) || !/\d/.test(tx) || cbMulti(tx)) return; const k = cbKind(cbRGB(col)); if (k !== 'g' && k !== 'n') return;
+    const tx = t.__cbt, col = t.__cbc; if (!tx || !/=/.test(tx) || !/\d/.test(tx) || cbMulti(tx)) return; let k = cbKind(cbRGB(col)); if (k !== 'g' && k !== 'n') return; if (k === 'g' && cbExpr(tx.slice(tx.lastIndexOf('=') + 1))) { k = 'n'; t.style.fill = D1C.ink; } /* v463: ขวาของ = ยังเป็นนิพจน์ (906 = 900 + 6) ไม่ใช่คำตอบ → ไม่เขียว */
     M = M || cbMap(svg); const i = tx.lastIndexOf('='), paint = x => cbEsc(x).replace(/\d[\d,.]*/g, m => M.has(m) ? `<tspan style="fill:${M.get(m)}">${m}</tspan>` : m);
     const hh = k === 'g' ? paint(tx.slice(0, i + 1)) + `<tspan style="fill:${col}">${cbEsc(tx.slice(i + 1))}</tspan>` : paint(tx); if (k === 'g') t.style.fill = D1C.ink; if (t.__cbh !== hh && (k === 'g' || hh !== cbEsc(tx))) { t.innerHTML = hh; t.__cbh = hh; } }); };
 const cbCap = (svg, cap) => { const M = cbMap(svg), ans = new Set(); svg.querySelectorAll('text').forEach(t => { const tx = t.textContent || ''; if (/=/.test(tx)) (tx.slice(tx.lastIndexOf('=') + 1).match(/\d[\d,.]*/g) || []).forEach(n => ans.add(n)); });
   let pk = 0; cap.querySelectorAll('b').forEach(b => { if (b.closest('.fq') || b.querySelector('.fq')) return; const tx = b.textContent.trim(); let c = null;
-    if (/=/.test(tx) && /\d/.test(tx) && !cbMulti(tx)) { const i = tx.lastIndexOf('='), paint = x => cbEsc(x).replace(/\d[\d,.]*/g, m => M.has(m) ? `<span style="color:${M.get(m)}">${m}</span>` : m); b.innerHTML = paint(tx.slice(0, i + 1)) + `<span style="color:${D1C.g}">${cbEsc(tx.slice(i + 1))}</span>`; return; }
+    if (/=/.test(tx) && /\d/.test(tx) && !cbMulti(tx) && !cbExpr(tx.slice(tx.lastIndexOf('=') + 1))) { const i = tx.lastIndexOf('='), paint = x => cbEsc(x).replace(/\d[\d,.]*/g, m => M.has(m) ? `<span style="color:${M.get(m)}">${m}</span>` : m); b.innerHTML = paint(tx.slice(0, i + 1)) + `<span style="color:${D1C.g}">${cbEsc(tx.slice(i + 1))}</span>`; return; }
     const ns = tx.match(/\d[\d,.]*/g) || []; if (!ns.length) { for (const [w, col] of M) if (!/^\d/.test(w) && w.length >= 2 && tx.includes(w)) { c = col; break; } }
     else { const m = ns.find(n => M.has(n)); if (m) c = M.get(m); else if (ns.every(n => ans.has(n))) c = D1C.g; }
     if (c) b.style.color = c; else b.classList.add(pk++ ? 'cb-n' : 'cb-k'); }); };
