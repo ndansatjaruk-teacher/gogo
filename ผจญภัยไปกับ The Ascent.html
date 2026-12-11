@@ -81004,7 +81004,8 @@ if (!SAVE.seen) { SAVE.seen = LESSONS.filter((L, i) => unlocked(i)).map(L => L.i
     const kv = p => { const m = p.match(/^<b([^>]*)>([^<]{1,22})<\/b>\s*(?:[:：]\s*)?([\s\S]+)$/); return m && /^[^=+×÷−\d]/.test(m[3].replace(/<[^>]+>/g, '').trim()) ? `<b${m[1]} class="kvl">${m[2]}</b><span class="kvv">${m[3]}</span>` : null; };
     const rows = parts.map(kv), isKv = rows.filter(Boolean).length >= 2;
     /* v98: explanation steps on teaching pages open one at a time — the child taps “ขั้นต่อไป” (ผู้ใช้ขอ: ให้เด็กกดเอง ทีละอัน) */
-    const tap = parts.length >= 2 && el.closest('.visual') && !el.closest('.qsim, .prac, .speech, .bubble, .lrn-page');
+    const sp = document.querySelector('#stage .speech'), hands = !!sp && /^\s*(ลงมือเอง|ลองปรับเอง)/.test(sp.textContent); /* v451 (ผู้ใช้ไม่ชอบ): หน้า “ลงมือเอง” คำอธิบายที่ขึ้นตามที่เด็กแตะ แสดงครบทันที ไม่มีปุ่ม “ขั้นต่อไป” */
+    const tap = parts.length >= 2 && !hands && el.closest('.visual') && !el.closest('.qsim, .prac, .speech, .bubble, .lrn-page');
     const shown = tap ? Math.min(parts.length, live ? Math.max(1, +el.dataset.stgShow || 1) : 1) : parts.length; if (tap) el.dataset.stgShow = shown;
     el.dataset.stgBusy = 1; el.innerHTML = parts.map((p, i) => { const body = isKv && rows[i] ? rows[i] : p, cls = 'stg-line' + (isKv && rows[i] ? ' kv' : '') + (live ? ' now' : ''); return live ? `<span class="${cls}">${body}</span>` : `<span class="${cls}" style="animation-delay:${i * .6}s">${body}</span>`; }).join(''); el.classList.add('stg'); el.classList.toggle('stg-kv', isKv);
     if (tap) { [...el.querySelectorAll(':scope > .stg-line')].forEach((ln, k) => { ln.style.animationDelay = '0s'; if (k >= shown) ln.classList.add('stg-hid'); });
