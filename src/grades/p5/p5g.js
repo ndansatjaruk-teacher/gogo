@@ -30,8 +30,8 @@ function transFig(o = {}) {
   if (!o.noTrans) { const a = X[0].p, b = X[X.length - 1].p, tx = o.tExt || 75, top = [a[0] + u[0] * tx, a[1] + u[1] * tx], bot = [b[0] - u[0] * tx, b[1] - u[1] * tx];
     s += `<path d="M${top[0]} ${top[1]} L${bot[0]} ${bot[1]}" stroke="${o.tCol || '#7E6ED6'}" stroke-width="3" marker-start="url(#g6ar)" marker-end="url(#g6ar)"/>`;
     if (o.tn) s += `<text x="${top[0] + (o.hr ? 16 : 8)}" y="${top[1] + 4}" class="g6l">${o.tn[0]}</text><text x="${bot[0] + 8}" y="${bot[1] + 4}" class="g6l">${o.tn[1]}</text>`;
-    if (o.handle) s += (o.hr ? `<circle class="g6h g6hit" data-h="t" cx="${top[0]}" cy="${top[1]}" r="22" fill="transparent" stroke="none"/>` : '') + `<circle class="g6h" data-h="t" cx="${top[0]}" cy="${top[1]}" r="${o.hr || 13}"/>`; }
-  if (o.handle) X.forEach((x, i) => { if (i && o.handle === 'both') { const e = [x.c[0] + x.d[0] * (W / 2 - 50), x.c[1] + x.d[1] * (W / 2 - 50)]; s += `<circle class="g6h l" data-h="l${i}" cx="${e[0]}" cy="${e[1]}" r="13"/>`; } });
+    if (o.handle) s += `<circle class="g6h g6hit" data-h="t" cx="${top[0]}" cy="${top[1]}" r="22"/><circle class="g6h" data-h="t" cx="${top[0]}" cy="${top[1]}" r="${o.hr || 10}"/>`; } /* v455: จุดลากเล็กลงทุกหน้า + วงแตะโปร่ง */
+  if (o.handle) X.forEach((x, i) => { if (i && o.handle === 'both') { const e = [x.c[0] + x.d[0] * (W / 2 - 50), x.c[1] + x.d[1] * (W / 2 - 50)]; s += `<circle class="g6h l g6hit" data-h="l${i}" cx="${e[0]}" cy="${e[1]}" r="22"/><circle class="g6h l" data-h="l${i}" cx="${e[0]}" cy="${e[1]}" r="${o.hr || 10}"/>`; } });
   // distance markers (perpendicular to line 0)
   (o.dist || []).forEach(dx => { const x0 = X[0], x1 = X[1], px = W / 2 + dx, y0 = x0.c[1] - Math.tan(g6r(x0.t)) * dx, y1 = x1.c[1] - Math.tan(g6r(x1.t)) * dx;
     s += `<path d="M${px} ${y0} V${y1}" stroke="#E5487A" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M${px} ${y0 + 10} h10 v-10" fill="none" stroke="#E5487A" stroke-width="1.6"/><g transform="translate(${px + 6} ${(y0 + y1) / 2 - 12})"><rect width="58" height="24" rx="8" fill="#fff" stroke="#E5487A"/><text x="29" y="17" text-anchor="middle" class="g6d">${(Math.abs(y1 - y0) / 40).toFixed(1)} ซม.</text></g>`; });
@@ -71,7 +71,7 @@ function dragFig(state, render, o = {}) {
   box.addEventListener('pointerdown', e => { const hd = e.target.closest('.g6h'); if (!hd) return; e.preventDefault(); drag = hd.dataset.h; try { box.setPointerCapture(e.pointerId); } catch (_) {} sfx.tap(); });
   box.addEventListener('pointermove', e => { if (!drag) return; const [x, y] = pt(e), G = transGeom(state);
     if (drag === 't') { const c = G.X[0].p; let a = Math.atan2(c[1] - y, x - c[0]) * 180 / Math.PI; if (a < 0) a += 180; a = Math.round(a); if (o.snap90 && Math.abs(a - 90) <= 4) a = 90; /* v454: ดูดเข้า 90° */ state.phi = Math.max(o.minPhi || 25, Math.min(o.maxPhi || 155, a)); }
-    else { const i = +drag.slice(1), c = [((state.W || 600) / 2), state.lines[i].y]; let a = Math.atan2(c[1] - y, x - c[0]) * 180 / Math.PI; a = Math.max(-18, Math.min(18, Math.round(a))); if (Math.abs(a) <= 1) a = 0; state.lines[i].t = a; }
+    else { const i = +drag.slice(1), c = [((state.W || 600) / 2), state.lines[i].y]; let a = Math.atan2(c[1] - y, x - c[0]) * 180 / Math.PI; a = Math.max(-18, Math.min(18, Math.round(a))); if (Math.abs(a) <= 3) a = 0; /* v455: ดูดเข้าแนวขนานง่ายขึ้น (เดิม ±1°) */ state.lines[i].t = a; }
     draw(); o.onChange && o.onChange(state); });
   let moves = 0; const up = () => { if (drag) { sfx.pop(3); if (++moves >= 2 && typeof teachDone === 'function') teachDone(box); } drag = null; }; /* v414: เดิมตัวปรับ +/− ถูกถอดออก หน้าลากจุดเลยไม่มีอะไรปลดล็อก “ถัดไป” (ถ้ำเส้นขนาน ด่าน 621–628) — ลาก 2 ครั้งแล้วไปต่อได้ */ box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
   box.draw = draw; draw(); return box;

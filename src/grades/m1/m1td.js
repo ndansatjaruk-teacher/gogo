@@ -40,10 +40,11 @@ function t9dBars(cats, vals, step) {
 
 /* ④ pie: tap each part to see percent → how many out of the total */
 function t9dPie(items, total, unit) {
-  return T('<b>ลงมือเอง</b> — แตะแต่ละส่วนของวงกลม', 'ลงมือเอง แตะแต่ละส่วนของวงกลม', el => { const seen = new Set(), host = h('div', { class: 't9pie ia' }), out = h('div', { class: 's5vpic', html: `ทั้งวงกลม = <b>100%</b> = ${total} ${unit}<br>แตะแต่ละส่วน` });
+  return T('<b>ลงมือเอง</b> — แตะแต่ละส่วนของวงกลม', 'ลงมือเอง แตะแต่ละส่วนของวงกลม', el => { const seen = new Set(), host = h('div', { class: 't9pie ia' }), out = h('div', { class: 's5vpic t9pc', html: `<div class="t9pc-h">ทั้งวงกลม = <b>100%</b> = ${total} ${unit} = <b>360°</b></div><div class="t9pc-r">แตะแต่ละส่วน</div>` });
     const draw = () => { host.innerHTML = t9Svg(t9Pie(items.map((it, i) => ({ ...it, c: seen.has(i) ? T9C.s[i] : '#E6E0F3' })), 150, 120, 100), 300, 240, 't9svg'); host.querySelectorAll('path, circle').forEach((p, i) => { p.dataset.part = i; p.style.cursor = 'pointer'; }); };
     host.addEventListener('click', e => { e.stopPropagation(); const p = e.target.closest('[data-part]'); if (!p) return; const i = +p.dataset.part, it = items[i]; seen.add(i); sfx.tap(); draw();
-      out.innerHTML = `<b>${it.t}</b> ${it.v}%<br>= ${it.v} ÷ 100 × ${total} = <b>${t9N(it.v * total / 100)} ${unit}</b><br><small>มุม ${t9N(it.v * 36 / 10)}°</small>`; if (seen.size === items.length) { sfx.ok(); teachDone(el); } });
+      /* v455 (ผู้ใช้ขอ): เขียนเป็นเศษส่วน ชิดซ้ายทีละบรรทัด และสรุปมุมให้เห็นองศาชัด */
+      out.innerHTML = `<div class="t9pc-h"><b>${it.t}</b> = ${it.v}% ของทั้งหมด</div><div class="t9pc-r"><span>จำนวน</span>= ${fqHTML(it.v, 100)} × ${total} = <b>${t9N(it.v * total / 100)} ${unit}</b></div><div class="t9pc-r"><span>มุม</span>= ${fqHTML(it.v, 100)} × 360° = <b class="t9pc-a">${t9N(it.v * 36 / 10)}°</b></div>`; if (seen.size === items.length) { sfx.ok(); teachDone(el); } });
     el.append(h('div', { class: 'colstack s5pg' }, h('div', { class: 's5tip', html: 'แตะส่วนของวงกลมให้ครบทุกส่วน ดูว่าร้อยละแปลงเป็นจำนวนจริงได้อย่างไร' }), h('div', { class: 's5two' }, host, out), h6wait())); draw(); }); }
 
 /* ⑤ the same data, axis from 0 or from 90 */

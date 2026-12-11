@@ -120,7 +120,7 @@ function simA4Plane() { const box = h('div', { class: 'colstack' }, h6wait()), f
 /* line / ray / segment: drag A and B, switch kind, swap the name */
 function simA4Line() { const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'a4-board ia' }), out = fNote(), seg = h('div', { class: 'seg' }); const P = { A: [110, 140], B: [250, 90] }; let k = 'line', drag = null, seen = new Set(), rev = false;
   const draw = () => { const [p, q] = rev ? ['B', 'A'] : ['A', 'B'];
-    fig.innerHTML = a4SVG({ vb: [380, 230], pts: P, lines: [{ a: p, b: q, k, ext: 60 }], hl: k === 'ray' ? [p] : [] }).replace('</svg>', Object.entries(P).map(([n, v]) => `<circle class="a4-drag" data-n="${n}" cx="${v[0]}" cy="${v[1]}" r="16" fill="rgba(111,178,245,.18)" stroke="#6FB2F5" stroke-width="1.5"/>`).join('') + '</svg>');
+    fig.innerHTML = a4SVG({ vb: [380, 230], pts: P, lines: [{ a: p, b: q, k, ext: 60 }], hl: k === 'ray' ? [p] : [] }).replace('</svg>', Object.entries(P).map(([n, v]) => `<circle class="a4-drag" data-n="${n}" cx="${v[0]}" cy="${v[1]}" r="11" fill="rgba(111,178,245,.18)" stroke="#6FB2F5" stroke-width="1.5"/>`).join('') + '</svg>');
     const nm = p + q, len = a4n(Math.hypot(P.A[0] - P.B[0], P.A[1] - P.B[1]) / 40);
     out.innerHTML = `${A4K[k]} ${a4Sym(k, nm)} อ่านว่า ${A4K[k]} ${nm}<br>` + (k === 'line' ? 'ยาวออกไปไม่สิ้นสุดทั้งสองข้าง ไม่มีจุดปลาย · เส้นตรง AB กับ BA คือเส้นเดียวกัน' : k === 'ray' ? `มีจุดเริ่มต้นที่จุด ${p} (สีชมพู) ยาวไปทาง ${q} ไม่สิ้นสุด · ชื่อต้องขึ้นต้นด้วยจุดเริ่มต้น` : `มีจุดปลาย 2 จุด วัดความยาวได้ ≈ ${len} ซม. · AB กับ BA คือเส้นเดียวกัน`);
     seen.add(k); if (seen.size >= 3) teachDone(box); };
@@ -136,7 +136,7 @@ function simA4Angle(mode) { const box = h('div', { class: 'colstack' }, h6wait()
   const draw = () => { const P = { A: a4P(V, L, 0), B: V, C: a4P(V, L, a) };
     const cor = corner ? `<path d="M${V[0] + 54} ${V[1]} V${V[1] - 54} H${V[0]}" fill="rgba(255,194,76,.18)" stroke="#E6A21E" stroke-width="2" stroke-dasharray="6 4"/>` : '';
     const s = a4SVG({ vb: [360, 230], pts: P, lines: [{ a: 'B', b: 'A', k: 'ray' }, { a: 'B', b: 'C', k: 'ray' }], arcs: [{ v: 'B', a: 'A', b: 'C', reflex: a > 180, rm: mode !== 'cmp', lab: mode === 'deg' ? a + '°' : null }], under: cor, lab: { B: a > 180 ? a / 2 : a / 2 + 180 } });
-    const k = a4pt; const knob = a4P(V, L, a); fig.innerHTML = s.replace('</svg>', `<circle class="a4-drag" cx="${a4n(knob[0])}" cy="${a4n(knob[1])}" r="17" fill="rgba(229,72,122,.16)" stroke="#E5487A" stroke-width="1.6"/></svg>`);
+    const k = a4pt; const knob = a4P(V, L, a); fig.innerHTML = s.replace('</svg>', `<circle class="a4-drag" cx="${a4n(knob[0])}" cy="${a4n(knob[1])}" r="11" fill="rgba(229,72,122,.16)" stroke="#E5487A" stroke-width="1.6"/></svg>`);
     const kd = a4kind(a);
     if (mode === 'name') out.innerHTML = `มุม ${a4Ang('ABC')} หรือ มุม ${a4Ang('CBA')} · จุดยอดมุม = <b>จุด B</b> (อยู่ตรงกลางของชื่อ)<br>แขนของมุม = ${a4Sym('ray', 'BA')} และ ${a4Sym('ray', 'BC')}`;
     else if (mode === 'cmp') out.innerHTML = a === 90 ? 'แขนทับมุมกระดาษพอดี → <b>มุมฉาก</b>' : a === 180 ? 'แขนทั้งสองอยู่ในแนวเส้นตรงเดียวกัน → <b>มุมตรง</b>' : a < 90 ? 'แขน BC อยู่ภายในมุมกระดาษ → <b>เล็กกว่ามุมฉาก</b>' : 'แขน BC อยู่นอกมุมกระดาษ → <b>ใหญ่กว่ามุมฉาก</b>';
@@ -171,7 +171,7 @@ function simA4Measure() { const box = h('div', { class: 'colstack' }, h6wait()),
 function simA4Reflex() { const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'a4-board ia' }), out = fNote(); let a = 230, drag = false, moves = 0; const V = [185, 125];
   const draw = () => { const P = { A: a4P(V, 125, 0), B: V, C: a4P(V, 105, a) }, sm = 360 - a;
     fig.innerHTML = a4SVG({ vb: [370, 250], pts: P, lines: [{ a: 'B', b: 'A', k: 'ray', ext: 14 }, { a: 'B', b: 'C', k: 'ray', ext: 14 }], arcs: [{ v: 'B', a: 'A', b: 'C', reflex: true, r: 26, lab: a + '°', labR: 18 }, { v: 'B', a: 'A', b: 'C', r: 44, col: '#3C8DDB', fill: 'rgba(60,141,219,.10)', lab: sm + '°' }],
-      prot: { c: V, rot: 0, flip: true, R: 92, inner: false }, lab: { B: 90 + 0 } }).replace('</svg>', `<circle class="a4-drag" cx="${a4n(P.C[0])}" cy="${a4n(P.C[1])}" r="17" fill="rgba(229,72,122,.16)" stroke="#E5487A" stroke-width="1.6"/></svg>`);
+      prot: { c: V, rot: 0, flip: true, R: 92, inner: false }, lab: { B: 90 + 0 } }).replace('</svg>', `<circle class="a4-drag" cx="${a4n(P.C[0])}" cy="${a4n(P.C[1])}" r="11" fill="rgba(229,72,122,.16)" stroke="#E5487A" stroke-width="1.6"/></svg>`);
     out.innerHTML = `มุมกลับ ${a4Ang('ABC')} (สีชมพู) กับมุมสีฟ้ารวมกันได้ <b>1 รอบ = 360°</b><br>วัดมุมสีฟ้าได้ ${sm}° → มุมกลับ = 360° − ${sm}° = <b>${a}°</b>` + (a > 180 ? `<br><small>หรือ 180° + ${a - 180}° = ${a}°</small>` : ''); if (++moves > 4) teachDone(box); };
   a4Drag(fig, { down: p => { if (Math.hypot(p[0] - V[0], p[1] - V[1]) < 30) return false; drag = true; mv(p); }, move: p => mv(p), up: () => { drag = false; } });
   const mv = p => { if (!drag || Math.hypot(p[0] - V[0], p[1] - V[1]) < 24) return; let d = Math.round(a4dir(V, p)); d = Math.max(185, Math.min(355, d < 90 ? 355 : d)); if (d !== a) { a = d; draw(); } };

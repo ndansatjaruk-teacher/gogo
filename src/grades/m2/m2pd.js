@@ -11,7 +11,7 @@ const pgdWrap = () => h('div', { class: 'colstack no-side tg-pg' }, h6wait());
 const pgdC2 = n => { const r = pgRootV(n); return r != null ? pgN(r) : `√${pgN(n)} ≈ ${pgN(Math.round(Math.sqrt(n) * 100) / 100)}`; };
 /* which handle the finger took: the nearest one when a new drag starts (no move for 300 ms), then keep it */
 const pgdGrab = (st, p, hs) => { const now = performance.now(); if (st.h && now - (st.t || 0) < 300) return { h: st.h, t: now }; let best = null, bd = 1e9; Object.entries(hs).forEach(([k, q]) => { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < bd) { bd = d; best = k; } }); return { h: best, t: now }; };
-const pgdHandle = (x, y, c = H6C.o) => `<circle cx="${a4n(x)}" cy="${a4n(y)}" r="22" fill="${c}" fill-opacity=".16"/><circle cx="${a4n(x)}" cy="${a4n(y)}" r="11" fill="${c}" stroke="#fff" stroke-width="3"/>`;
+const pgdHandle = (x, y, c = H6C.o) => `<circle cx="${a4n(x)}" cy="${a4n(y)}" r="14" fill="${c}" fill-opacity=".16"/><circle cx="${a4n(x)}" cy="${a4n(y)}" r="8" fill="${c}" stroke="#fff" stroke-width="2.4"/>`; /* v455: จุดลากเล็กลง (ลากตรงไหนของรูปก็ได้อยู่แล้ว) */
 const pgdGridBg = (x0, y0, x1, y1, U) => { let s = ''; for (let x = x0; x <= x1 + .1; x += U) s += `<path d="M${a4n(x)} ${y0} V${y1}" stroke="#E3E8F2" stroke-width="1"/>`; for (let y = y0; y <= y1 + .1; y += U) s += `<path d="M${x0} ${a4n(y)} H${x1}" stroke="#E3E8F2" stroke-width="1"/>`; return s; };
 
 /* ---------- ลงมือเอง: แตะด้านตรงข้ามมุมฉาก หลายรูปต่อกัน ---------- */

@@ -106,7 +106,7 @@ function tgScene(o) {
   tgDrag(fig, p => { const n = o.drag(p, st); if (n != null) { st = n; draw(); mis.check(st); } });
   draw(); wrap.append(h('div', { class: 'cap', html: o.cap }), mis.el, h('div', { class: 'tg-row' }, fig, o.side ? o.side : ''), out); return wrap;
 }
-const tgHandle = (x, y, c = '#F08A24') => `<circle cx="${x}" cy="${y}" r="20" fill="${c}" fill-opacity=".18"/><circle class="tg-h" cx="${x}" cy="${y}" r="11" fill="${c}" stroke="#fff" stroke-width="3"/>`;
+const tgHandle = (x, y, c = '#F08A24') => `<circle cx="${x}" cy="${y}" r="14" fill="${c}" fill-opacity=".18"/><circle class="tg-h" cx="${x}" cy="${y}" r="8" fill="${c}" stroke="#fff" stroke-width="2.4"/>`; /* v455: จุดลากเล็กลง */
 const tgArc = (V, a1, a2, r, col) => { const p = a => [V[0] + r * Math.cos(a), V[1] - r * Math.sin(a)], s = p(a1), e = p(a2); return `<path d="M${V[0]} ${V[1]} L${s[0]} ${s[1]} A${r} ${r} 0 0 ${a2 > a1 ? 0 : 1} ${e[0]} ${e[1]} Z" fill="${col}" fill-opacity=".2" stroke="${col}" stroke-width="2.4"/>`; };
 const tgTx = (x, y, t, cls = 'tg-sv', col = '#2B2550', anc = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anc}" class="${cls}" style="fill:${col}">${t}</text>`;
 const tgRA = (x, y, dx, dy, q = 14) => `<path d="M${x + dx * q} ${y} v${dy * q} h${-dx * q}" fill="none" stroke="#2B2550" stroke-width="2"/>`;

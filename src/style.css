@@ -5667,3 +5667,12 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .g6-under:not(.on){visibility:hidden}
 .fnote.xpl.stg.stg-hands .stg-line::before{content:'';left:13px;top:calc(.5em + 7px);width:8px;height:8px;border-radius:50%;background:#E3A21C;box-shadow:0 0 0 2px #FFF3C4} /* v454 ไม่มีเลข */
 .g6-svg .g6h.g6hit{fill:transparent;stroke:none;filter:none} /* v454: พื้นที่แตะรอบจุดลากที่เล็กลง */
+.t6-board .t6-h.t6hit{fill:transparent!important;stroke:none!important;filter:none!important} /* v455 */
+/* v455 (ผู้ใช้เห็นชอบภาพตัวอย่าง): ตัวหนังสือในกระดานดูภาพเล็กลง ~15% · เส้นสันรูปสามมิติในการ์ดเล็กไม่บางเกิน */
+.d1b-svg .r4d-tx{font-size:14.5px}.d1b-svg .r4d-big{font-size:21px}.d1b-svg .r4d-sm{font-size:12px}
+.k7-mini path[stroke="#2B2550" i]:not([fill]){vector-effect:non-scaling-stroke;stroke-width:1.5px}
+.visual .pw-fig > .tkcal.ia,.visual .pw-fig > .tkcal{zoom:1.4} /* v455 (ผู้ใช้ขอ): ปฏิทินหน้าลงมือเองใหญ่ขึ้น */
+.s5vpic.t9pc{align-items:flex-start;text-align:left;gap:10px;font-weight:600;min-width:280px} /* v455 แผนภูมิวงกลม: ชิดซ้าย เศษส่วน */
+.t9pc .t9pc-h{font-size:1.05em}.t9pc .t9pc-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.t9pc .t9pc-r > span:first-child{min-width:3.2em;color:var(--ink-2)}
+.t9pc .t9pc-a{font-size:1.25em;color:#C2410C;background:#FFF1DC;padding:0 .3em;border-radius:8px}
+.t9pc .fq{font-size:1.3em}

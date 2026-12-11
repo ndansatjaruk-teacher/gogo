@@ -39,7 +39,7 @@ function lndTurn(kind, missions) { const [p, q] = LND_PR[kind], W = 420, H = 270
   const hp = th => { const u = lnD(th); return [C[0] + u[0] * 122, C[1] + u[1] * 122]; };
   return txdBig(tgScene({ W, H, st: { th: 60 }, cap: `ℓ // m — ลาก<b>จุดสีส้ม</b>หมุนเส้นตัด t ดูมุม ${p} กับมุม ${q} (${LN_T[kind]})`,
     svg: st => { const G = lnGeo({ th: st.th }); return lndIn(lnFig({ th: st.th, par: 1, lab: { [p]: `${Math.round(G.val(p))}°`, [q]: `${Math.round(G.val(q))}°` }, hi: [p, q] })) + pgdHandle(...hp(st.th)); },
-    drag: (pt, st) => { let th = Math.round(Math.atan2(-(pt[1] - C[1]), pt[0] - C[0]) / LN_RAD); if (th < 0) th += 180; th = Math.max(28, Math.min(152, th)); return { ...st, th }; },
+    drag: (pt, st) => { let th = Math.round(Math.atan2(-(pt[1] - C[1]), pt[0] - C[0]) / LN_RAD); if (th < 0) th += 180; if (Math.abs(th - 90) <= 4) th = 90; /* v455: ดูดเข้า 90° */ th = Math.max(28, Math.min(152, th)); return { ...st, th }; },
     info: st => { const G = lnGeo({ th: st.th }), a = Math.round(G.val(p)), b = Math.round(G.val(q)); return `มุม ${p} = ${a}°&emsp;มุม ${q} = ${b}°&emsp;${eq ? `<b>เท่ากัน</b>` : `${a}° + ${b}° = <b>180°</b>`} เสมอ เมื่อ ℓ // m`; }, missions })); }
 
 /* ---------- ③ เอียงเส้น m (บทกลับ) ---------- */
@@ -47,7 +47,7 @@ function lndBend(kind, cap) { const [p, q] = LND_PR[kind], W = 420, H = 270, th 
   const hp = t => [Q[0] + Math.cos(t * LN_RAD) * 150, Q[1] - Math.sin(t * LN_RAD) * 150];
   return txdBig(tgScene({ W, H, st: { tilt: 9, far: 0 }, cap: cap || `ลาก<b>จุดสีส้ม</b>เอียงเส้น m ดูมุม ${p} กับมุม ${q} (${LN_T[kind]}) แล้วหาตำแหน่งที่ m // ℓ`,
     svg: st => { const G = lnGeo({ th, tilt: st.tilt }); return lndIn(lnFig({ th, tilt: st.tilt, par: st.tilt ? 0 : 1, lab: { [p]: `${Math.round(G.val(p))}°`, [q]: `${Math.round(G.val(q))}°` }, hi: [p, q] })) + pgdHandle(...hp(st.tilt)); },
-    drag: (pt, st) => { const t = Math.max(-18, Math.min(18, Math.round(Math.atan2(-(pt[1] - Q[1]), pt[0] - Q[0]) / LN_RAD))); return { tilt: t, far: Math.max(st.far, Math.abs(t)) }; },
+    drag: (pt, st) => { let t = Math.max(-18, Math.min(18, Math.round(Math.atan2(-(pt[1] - Q[1]), pt[0] - Q[0]) / LN_RAD))); if (Math.abs(t) <= 2) t = 0; /* v455: ดูดเข้าแนวขนาน */ return { tilt: t, far: Math.max(st.far, Math.abs(t)) }; },
     info: st => { const G = lnGeo({ th, tilt: st.tilt }), a = Math.round(G.val(p)), b = Math.round(G.val(q)), ok = eq ? a === b : a + b === 180;
       return `มุม ${p} = ${a}°&emsp;มุม ${q} = ${b}°&emsp;${ok ? `<b style="color:#1B8862">${eq ? 'เท่ากัน' : 'รวมกัน 180°'} → ℓ // m ✓</b>` : `${eq ? 'ไม่เท่ากัน' : `รวมกัน ${a + b}°`} → ℓ กับ m ไม่ขนาน (ลากต่อไปจะตัดกัน)`}`; },
     missions: [[`ทำให้มุม ${p} กับมุม ${q} ${eq ? 'เท่ากัน' : 'รวมกันได้ 180°'}`, st => st.tilt === 0], ['เอียง m ออกไปอย่างน้อย 12° แล้วดูมุมทั้งสอง', st => st.far >= 12]] })); }

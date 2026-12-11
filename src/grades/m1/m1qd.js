@@ -26,7 +26,7 @@ function e1dLine(str, eqX, y, fs, col = E1C.ink, cx = null) { const T = e1dParse
 /* equation lines one under another, the "=" signs in one column · rows[0] is the problem (printed), every other row is written by the pencil */
 function e1dEq(rows, o = {}) {
   /* v328 (ผู้ใช้ขอ: ตัวหนังสือไม่เยื้อง) แถวที่มี "=" จัดเครื่องหมาย = ตรงกัน แล้ววางทั้งก้อนกึ่งกลาง · แถวที่ไม่มี "=" (โจทย์ รายการนับ) จัดกึ่งกลางก้อน ไม่ชิดคอลัมน์ = */
-  const fs0 = 24, meas = rows.filter(r => r.e).map(r => e1dSides(e1dParse(r.e), fs0)), mq = meas.filter(m => m.e >= 0), mL = Math.max(1, ...mq.map(m => m.L)), mR = Math.max(1, ...mq.map(m => m.R)), nW = Math.max(1, ...meas.filter(m => m.e < 0).map(m => m.R));
+  const fs0 = o.fs0 || (rows.some(r => /[ก-๛]/.test(String(r.e || '').replace(/^\*/, ''))) ? 19 : 24) /* v455 (ผู้ใช้: ตัวหนังสือซ้ายใหญ่เกิน) แถวที่เป็นคำไทยเล็กลง */, meas = rows.filter(r => r.e).map(r => e1dSides(e1dParse(r.e), fs0)), mq = meas.filter(m => m.e >= 0), mL = Math.max(1, ...mq.map(m => m.L)), mR = Math.max(1, ...mq.map(m => m.R)), nW = Math.max(1, ...meas.filter(m => m.e < 0).map(m => m.R));
   const eqX = o.eqX || Math.max(70, Math.min(290, 180 + (mL - mR) / 2)), sc = Math.min(1, (eqX - 20) / mL, (346 - eqX - 20) / mR, 326 / nW), fs = Math.max(15, Math.round(fs0 * sc * 10) / 10), cx = mq.length ? eqX + (mR - mL) / 2 * fs / fs0 : 180;
   let y = o.y0 || 44; const ys = rows.map((r, i) => { const fr = r.e && /\{/.test(r.e); if (i && !r.sk) y += (fr || /\{/.test(rows[i - 1].e || '') ? 1.95 : 1.62) * fs; return y; });
   const H = Math.max(240, y + 30 + (o.extraH || 0)), Ls = rows.map((r, i) => r.e ? e1dLine(r.e, eqX, ys[i], fs, E1C.ink, cx) : null);
