@@ -644,7 +644,7 @@ function teachPractice(L) {
     pool.sort((a, b) => qDiff(a) - qDiff(b)); return pool[0] || null; };
   /* ONE practice question before the game (ผู้ใช้ขอ: เหลือข้อเดียว; เดิม 2 ข้อ) */
   [1].forEach(n => L.teach.push({ t: `<b>ลองทำเอง 1 ข้อ</b> — อ่านโจทย์ แล้วตอบ`, s: `ลองทำเองหนึ่งข้อ อ่านโจทย์แล้วตอบ`, prac: n,
-    v(el) { const q = pickQ(); if (!q) { el.append(fNote('ทบทวนตัวอย่างอีกครั้ง แล้วไปเล่นเกมกันเลย')); return; } L.__prac.add(qSig(q)); if (q.__dup) L.__prac.add(q.__dup); qAtoms(q).forEach(a => L.__prac.add(a));
+    v(el) { const q = pickQ(); if (!q) { el.append(fNote('ทบทวนตัวอย่างอีกครั้ง แล้วไปเล่นเกมกันเลย')); return; } L.__prac.add(qSig(q)); if (q.__dup) L.__prac.add(q.__dup); qAtoms(q).forEach(a => L.__prac.add(a)); { const tx = `${q.prompt || ''} ${q.story || ''} ${q.__txt || ''}`; (L.__pracK = L.__pracK || []).push({ norm: TNORM(tx), nums: TNUMS(tx), ops: TOPS(tx) }); } /* v456 */
       promptOnce(q); this.t = q.prompt; this.s = q.say || q.prompt; // v109: the chick asks the question, like in the game
       const sim = qSim(q, 'เก่งมาก!', { bub: window.__teachBub }) /* v200: the last page says “ไปเล่นเกม” — say it once only */, tg = null /* ตัวช่วยคิด removed (ผู้ใช้ขอ) — thinkGuide kept for later */, pr = h('div', { class: 'colstack prac' }, tg, sim);
       /* picture LEFT · question top-right · thinking helper under it · answer bottom-right (qsArrange), fixed places so nothing moves after answering */
@@ -1016,6 +1016,8 @@ function qBalance(list, N, extra = []) { if (list.length <= N && !extra.length) 
 const TNORM = t => String(t || '').replace(/<[^>]+>/g, ' ').replace(/[\s.,?!:;()“”"'·…—–\-]/g, '').replace(/□/g, '?');
 const TNUMS = t => (String(t || '').replace(/<[^>]+>/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).map(x => x.replace(/,/g, ''));
 const TOPS = t => new Set((String(t || '').replace(/<[^>]+>/g, ' ').match(/[+−×÷]/g) || []));
+/* v456: ตัวเลขบนหน้าปัด ไม้บรรทัด แกน (เรียงเพิ่มทีละเท่ากัน 4 ตัวขึ้นไป) ไม่ใช่ตัวเลขของโจทย์ — ตัดออกก่อนเทียบข้อซ้ำ */
+const TNCLEAN = ns => { const v = ns.map(Number), drop = new Set(); for (let i = 0; i + 3 < v.length; i++) { const d = v[i + 1] - v[i]; if (!d) continue; let j = i + 1; while (j + 1 < v.length && v[j + 1] - v[j] === d) j++; if (j - i >= 3) { for (let k = i; k <= j; k++) drop.add(k); i = j; } } return ns.filter((_, i) => !drop.has(i)); };
 function teachKeys(L) {
   if (L.__tk) return L.__tk; const out = [], W = window, keep = { say: W.say, st: W.setTimeout, si: W.setInterval, raf: W.requestAnimationFrame }, fx = {};
   Object.keys(sfx).forEach(k => { if (typeof sfx[k] === 'function') { fx[k] = sfx[k]; sfx[k] = () => {}; } }); W.say = () => {}; W.setTimeout = () => 0; W.setInterval = () => 0; W.requestAnimationFrame = () => 0;
@@ -1025,10 +1027,14 @@ function teachKeys(L) {
   finally { Object.assign(W, { say: keep.say, setTimeout: keep.st, setInterval: keep.si, requestAnimationFrame: keep.raf }); Object.assign(sfx, fx); }
   return (L.__tk = out); }
 function teachDup(L, q) {
-  if (!L.teach || !L.teach.length || q.__tdup != null) return !!q.__tdup; const K = teachKeys(L); if (!K.length) return (q.__tdup = false);
+  if (!L.teach || !L.teach.length || q.__tdup != null) return !!q.__tdup; const K = teachKeys(L); if (!K.length && !(L.__pracK || []).length) return (q.__tdup = false);
   const core = `${q.prompt || ''} ${q.story || q.text || ''}`.replace(/π\s*[=≈]\s*(22\/7|3\.14)/g, 'π') /* ค่าคงที่ไม่ใช่ตัวเลขของโจทย์ */, cn = TNORM(core), nums = TNUMS(core).filter(x => x !== '0'), ops = TOPS(core);
+  /* v456 (ผู้ใช้ขอ: ข้อที่ลองทำ/ทำให้ดูไปแล้วไม่ควรอยู่ในเกม) — ตัวเลขของโจทย์ที่อยู่ในรูป/กล่อง (ไม่อยู่ในคำสั่ง) ก็นับ: เทียบ 2–4 ตัวแรกของข้อความทั้งข้อ */
+  if (q.__txt == null) { try { qSig(q); } catch (_) { } } const tx = String(q.__txt || '').replace(/π\s*[=≈]\s*(22\/7|3\.14)/g, 'π'), tn = TNCLEAN(TNUMS(tx)).filter(x => x !== '0').slice(0, 4), tops = TOPS(tx);
   const seq = (a, b) => { for (let i = 0; i + b.length <= a.length; i++) if (b.every((x, j) => a[i + j] === x)) return true; return false; };
-  const hit = K.some(k => (/\d/.test(cn) && cn.length >= 12 && k.norm.includes(cn)) || (nums.length >= 2 && seq(k.nums, nums) && (!ops.size || [...ops].every(o => k.ops.has(o))) && (ops.size || nums.length >= 3 || nums.some(x => +x >= 10))));
+  const KK = K.concat(L.__pracK || []), kn = k => k.cn || (k.cn = TNCLEAN(k.nums));
+  const hit = KK.some(k => (/\d/.test(cn) && cn.length >= 12 && k.norm.includes(cn)) || (nums.length >= 2 && seq(k.nums, nums) && (!ops.size || [...ops].every(o => k.ops.has(o))) && (ops.size || nums.length >= 3 || nums.some(x => +x >= 10)))
+    || (tn.length >= 2 && seq(kn(k), tn) && (!tops.size || [...tops].every(o => k.ops.has(o))) && (tn.length >= 3 || tn.some(x => +x >= 10))));
   return (q.__tdup = hit); }
 /* v349b: แบบฝึกหัดเสริมของด่าน (L.extra) ต่อท้ายเกมเสมอ ไม่ผ่านการคัดข้อ — ไม่ใช้ในบอส/ข้อสอบ */
 const gameFull = L => [...gameSet(L), ...(L.extra ? ixBundle(L.extra()) : [])];

@@ -42,7 +42,7 @@ const g5dGuide = (B, i, v, col = G5D_C.p) => r4dArr([B.X(i) - B.bw / 2 - 2, B.Y(
 /* practice page: a question of the same kind as the game */
 const g5dTry = (id, mk, title) => ({ t: `<b>ลองทำ</b> — ${title}`, s: `ลองทำ ${r4dTxt(title)}`, prac: 1,
   v(el) { const L = LESSONS.find(x => x.id === id); L.__prac = L.__prac || new Set(); let q = null; for (let t = 0; t < 8; t++) { let x = null; __EASY = true; try { x = mk(); } catch (_) { x = null; } finally { __EASY = false; } if (x && x.mount && !L.__prac.has(qSig(x))) { q = x; break; } }
-    if (!q) { el.append(fNote('ทบทวนตัวอย่างอีกครั้ง แล้วไปต่อกัน')); return; } L.__prac.add(qSig(q)); qAtoms(q).forEach(a => L.__prac.add(a)); promptOnce(q);
+    if (!q) { el.append(fNote('ทบทวนตัวอย่างอีกครั้ง แล้วไปต่อกัน')); return; } L.__prac.add(qSig(q)); qAtoms(q).forEach(a => L.__prac.add(a)); { const tx = `${q.prompt || ''} ${q.story || ''} ${q.__txt || ''}`; (L.__pracK = L.__pracK || []).push({ norm: TNORM(tx), nums: TNUMS(tx), ops: TOPS(tx) }); } /* v456: ข้อที่ลองทำแล้ว (ตัวเลขชุดเดียวกัน) ไม่อยู่ในเกม */ promptOnce(q);
     const sim = qSim(q, 'เก่งมาก! แบบเดียวกับในเกมเลย', { bub: window.__teachBub }), pr = h('div', { class: 'colstack prac prac-game' }, sim); pr.classList.toggle('qs-figp', !!sim.querySelector(':scope > .qs-r')); el.append(pr); } });
 const g5dSee = (title, cap, list) => sbMark(title, cap, () => list.map(p => ({ W: 360, H: 240, ...p })), T(`<b>ดูภาพ</b> — ${title}`, `ดูภาพ ${r4dTxt(title)}`, el => el.append(r4vSee(cap, list.map(p => ({ W: 360, H: 240, ...p })), list.map(p => p.s.replace(/<br>/g, r4vSep)).join(r4vSep)))));
 /* question makers used by both the practice pages and the games */
