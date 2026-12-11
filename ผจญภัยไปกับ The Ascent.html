@@ -5662,6 +5662,12 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .cns-rt{font-size:11.5px}
 .gtbl.sm{font-size:15px}
 .w3toolopts .v3tl .v3mini{width:72px}.w3toolopts .v3mini .v3jug,.w3toolopts .v3tl .v3mini svg.v3jug{height:100px!important} /* v450: รูปเครื่องตวงในตัวเลือกเล็กมาก ขีดบอกปริมาตรอ่านไม่ออก */
+/* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก — กล่องคำอธิบายสีแดงอ่อนเดียวกับตัวเลือกที่ผิด (.opt.wrong) ไม่มีโจทย์/คำชม */
+.speech.fix,.tutor.in-card .speech.fix{background:var(--coral-soft);box-shadow:inset 0 0 0 1.5px #F5C7CC;padding:6px 12px}
+.speech.fix .whyx,.fnote.fixb .whyx{margin:0;padding:0;background:none;box-shadow:none;font-size:1em}
+.speech.fix .whyx b,.fnote.fixb .whyx b{color:var(--coral-2)}
+.fnote.fixb{background:var(--coral-soft)!important;box-shadow:inset 0 0 0 1.5px #F5C7CC!important}
+.fnote.fixb .whyx-d{margin-top:6px}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -7716,7 +7722,7 @@ function bubbleRow(html, opts = {}) {
   const row = h('div', { class: 'tutor' }, mascot(opts.mood), b);
   row.set = (html2, kind, mood) => {
     row.__st = [html2, kind, mood]; /* v379 จำข้อความล่าสุด ไว้คืนหลังคำเตือนชั่วคราว */
-    txt.innerHTML = html2; b.classList.remove('bad', 'good'); void b.offsetWidth; if (kind) b.classList.add(kind); setMood(row, mood);
+    txt.innerHTML = html2; b.classList.remove('bad', 'good', 'fix'); void b.offsetWidth; if (kind) b.classList.add(kind); setMood(row, mood);
     if (kind === 'good') react(row, 'hop'); if (kind === 'bad') react(row, 'no');
   };
   return row;
@@ -10777,7 +10783,8 @@ function qSim(q, done, opt = {}) {
   promptOnce(q); const G = opt.bub, box = h('div', { class: 'colstack qsim' + (G ? ' qs-game' : '') }), pr = h('div', { class: 'qsim-p', html: q.prompt }), fb = h('div', { class: 'qsim-fb' }), bub = h('div', { class: 'word fnote qsim-b' }, pr, fb), body = h('div', { class: 'qsim-body' + (G ? ' qbody' : '') });
   const setFb = G ? (html, cls) => G.set(q.prompt + (html ? `<div class="bsub">${html}</div>` : '<div class="bsub ph">&nbsp;</div>'), cls === 'ok' ? 'good' : cls === 'bad' ? 'bad' : null, cls === 'ok' ? 'wow' : 'think')
     : (html, cls) => { fb.innerHTML = html || ''; fb.className = 'qsim-fb' + (cls ? ' ' + cls : ''); };
-  const ctx = { __n: 0, why: '', check(ok, hint) { if (box.dataset.done) return; if (ok) { box.dataset.done = 1; box.__qh && box.__qh.done(); sfx.ok(); markAns(body, true); setFb('✓ ถูกต้อง! ' + (done || '') + (ctx.__n && ctx.why ? `<div class="whyx"><b>ทำไมคำตอบก่อนหน้านี้ผิด</b> ${ctx.why}</div>` : ''), 'ok'); box.querySelectorAll('.ans').forEach(a => a.classList.add('done')); try { ctx.onRight && ctx.onRight(); } catch (e) { console.warn('onRight', e); } teachDone(box); say(fb.textContent, true); }
+  const ctx = { __n: 0, why: '', check(ok, hint) { if (box.dataset.done) return; if (ok) { box.dataset.done = 1; box.__qh && box.__qh.done(); sfx.ok(); markAns(body, true); if (ctx.__n && ctx.why) { const wx = `<div class="whyx"><b>ทำไมคำตอบก่อนหน้านี้ผิด</b> ${ctx.why}</div>`; if (G) G.set(wx, 'fix', 'wow'); else { pr.style.display = 'none'; fb.innerHTML = wx + (done ? `<div class="whyx-d">${done}</div>` : ''); fb.className = 'qsim-fb fix'; bub.classList.add('fixb'); } } /* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก → เหลือแค่คำอธิบาย พื้นสีแดงอ่อน */
+      else setFb('✓ ถูกต้อง! ' + (done || ''), 'ok'); box.querySelectorAll('.ans').forEach(a => a.classList.add('done')); try { ctx.onRight && ctx.onRight(); } catch (e) { console.warn('onRight', e); } teachDone(box); say(fb.textContent, true); }
       else { sfx.no(); markAns(body, false); { const pk = ctx.__pick; ctx.__pick = null; const hs = hint ? String(hint) : ''; if (hs || pk) ctx.why = (pk && pk.length < 60 ? `เลือก “${pk}” ซึ่งไม่ถูก` + (hs ? ' — ' : '') : '') + hs; } const r = tryStep(++ctx.__n, hint, body); if (r.reveal) { box.dataset.done = 1; box.__qh && box.__qh.done(); revealAll(body, ctx, q); teachDone(box); } setFb(r.html, 'bad'); } },
     say(t) { setFb(t, ''); } };
   if (G) { box.append(h6wait(), body); setFb(''); trackPick(body); q.mount(body, ctx); box.__qh = qHelp(body, q, () => !!box.dataset.done, { teach: 1 }); ixDropBlank(body); calcZoom(body); qLayout(body); requestAnimationFrame(() => fitBody(body)); return box; }
@@ -80629,7 +80636,8 @@ function startGame(li) {
           done = true; qh && qh.done(); markAns(body, true); if (!attempts) firstTry++; else missed.push(q.say || q.prompt);
           sfx.ok(); const praise = pick(['ถูกต้อง! เก่งมาก', 'เยี่ยมไปเลย!', 'สุดยอด!', 'ถูกต้องแล้ว เก่งจัง']);
           const why = attempts && lastWhy ? `<div class="whyx"><b>ทำไมคำตอบก่อนหน้านี้ผิด</b> ${lastWhy}</div>` : ''; // wrong first, right later → still explain the mistake (ผู้ใช้ขอ)
-          bub.set(q.prompt + `<div class="bsub">${attempts ? 'ถูกต้องแล้ว! แก้ได้เก่งมาก' : praise}${why}</div>`, 'good', 'wow'); say(attempts ? 'ถูกต้องแล้ว ' + String(lastWhy || '').replace(/<[^>]+>/g, '') : praise);
+          if (why) { bub.set(why, 'fix', 'wow'); say(String(lastWhy).replace(/<[^>]+>/g, '')); } /* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก → ไม่ต้องมีโจทย์และคำชม เหลือแค่คำอธิบาย บนพื้นสีแดงอ่อน */
+          else { bub.set(q.prompt + `<div class="bsub">${attempts ? 'ถูกต้องแล้ว! แก้ได้เก่งมาก' : praise}</div>`, 'good', 'wow'); say(attempts ? 'ถูกต้องแล้ว' : praise); }
           try { ctx.onRight && ctx.onRight(); } catch (e) { console.warn('onRight', e); } // a failing after-effect must never block “ข้อต่อไป”
           card.querySelectorAll('.ans').forEach(a => a.reveal && a.classList.add('done'));
           awaiting = true;
