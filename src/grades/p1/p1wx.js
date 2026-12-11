@@ -180,3 +180,60 @@ Object.assign(AD1_GAMES, {
       steps: [{ ans: right, opts: shuffle([right, wrongS, `${b} ${op} ${b} = ☐`].filter((x, i, A) => A.indexOf(x) === i)) }, { ans: `${ans} กิโลกรัม`, opts: shuffle([`${ans} กิโลกรัม`, `${ans} ขีด`, `${op === '+' ? Math.abs(a - b) : Math.min(20, a + b)} กิโลกรัม`]) }], dots: () => [], doneMs: 1900,
       doneMsg: () => `ถูกต้อง! ${a} ${op} ${b} = ${ans} ${Q.replace('กี่กิโลกรัม', '')} ${ans} กิโลกรัม` }; }
 });
+
+/* =========================================================
+   v457 (ผู้ใช้ขอ): ด่าน 240 ชนิดของเครื่องชั่ง — ทำไมต้องชั่ง · ทำไมมีหลายแบบ · แต่ละแบบใช้ทำอะไร (ภาษา ป.1)
+   c7Sc(kind, cx, by, k, o) วาดเครื่องชั่ง 4 แบบ (สีตรง ไม่ใช้ gradient จึงใช้ได้ทั้งกระดานครูและเกม):
+   'bal' สองแขน (o.l / o.r ของบนจาน, o.tilt) · 'dial' สปริงมีหน้าปัด (o.v กก. 0–8, o.item) · 'body' ชั่งน้ำหนักตัว (o.v, o.item = คนยืน) · 'digi' ดิจิทัล (o.v ตัวเลขบนจอ, o.item)
+   ========================================================= */
+const C7_SC = { bal: 'เครื่องชั่งสองแขน', dial: 'เครื่องชั่งสปริง', body: 'เครื่องชั่งน้ำหนักตัว', digi: 'เครื่องชั่งดิจิทัล' };
+const C7_SCUSE = { bal: 'บอกว่าอะไรหนักกว่า เบากว่า', dial: 'เข็มชี้ตัวเลข ชั่งผลไม้ ผัก', body: 'ยืนชั่งตัวเรา', digi: 'ตัวเลขขึ้นที่จอ ชั่งของเล็ก ๆ' };
+function c7Sc(kind, cx, by, k = 1, o = {}) {
+  const ink = '#2B2550', T = (x, y, t, s = 12, c = ink) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="800" fill="${c}" font-family="var(--font-num)">${t}</text>`;
+  const art = (e, x, y, sz) => e ? p1Art(e, x, y, sz) : ''; let s = '';
+  if (kind === 'bal') { const t = (o.tilt || 0) * Math.PI / 180, dx = 54 * Math.cos(t), dy = 54 * Math.sin(t), y0 = by - 92, L = [cx - dx, y0 - dy], R = [cx + dx, y0 + dy];
+    const pan = (p, e, n) => `<path d="M${p[0]} ${p[1]} L${p[0] - 22} ${p[1] + 34} M${p[0]} ${p[1]} L${p[0] + 22} ${p[1] + 34}" stroke="#9C8B6E" stroke-width="1.6"/><path d="M${p[0] - 28} ${p[1] + 34} q28 12 56 0 z" fill="#E9D9B4" stroke="#9C8B6E" stroke-width="1.8"/>` + (e ? Array.from({ length: n || 1 }, (_, i) => art(e, p[0] - (n > 1 ? 10 : 0) + i * 20, p[1] + 34, n > 1 ? 22 : 30)).join('') : '');
+    s = `<rect x="${cx - 40}" y="${by - 10}" width="80" height="10" rx="5" fill="#9C8B6E"/><path d="M${cx - 6} ${by - 10} L${cx - 4} ${y0} H${cx + 4} L${cx + 6} ${by - 10} Z" fill="#B8A88A"/><path d="M${L[0]} ${L[1]} L${R[0]} ${R[1]}" stroke="#6E5B3E" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${y0}" r="6" fill="#FFD45C" stroke="#6E5B3E" stroke-width="2"/>` + pan(L, o.l, o.ln) + pan(R, o.r, o.rn); }
+  else if (kind === 'dial') { const a = ((o.v || 0) % 8) / 8 * 2 * Math.PI, nx = cx + 20 * Math.sin(a), ny = by - 38 - 20 * Math.cos(a);
+    s = `<rect x="${cx - 36}" y="${by - 72}" width="72" height="72" rx="14" fill="#FF8A8A" stroke="#C24E4E" stroke-width="2"/><rect x="${cx - 6}" y="${by - 82}" width="12" height="12" fill="#C24E4E"/><path d="M${cx - 44} ${by - 84} h88 l-6 -6 h-76 z" fill="#E0E3EA" stroke="#8A8FA0" stroke-width="1.6"/>`
+      + `<circle cx="${cx}" cy="${by - 38}" r="27" fill="#fff" stroke="#C24E4E" stroke-width="2"/>` + Array.from({ length: 8 }, (_, i) => { const b = i / 8 * 2 * Math.PI; return `<path d="M${cx + 23 * Math.sin(b)} ${by - 38 - 23 * Math.cos(b)} L${cx + 27 * Math.sin(b)} ${by - 38 - 27 * Math.cos(b)}" stroke="${ink}" stroke-width="1.6"/>` + (i % 2 ? '' : T(cx + 16 * Math.sin(b), by - 34 - 16 * Math.cos(b), i, 8)); }).join('')
+      + `<path d="M${cx} ${by - 38} L${nx} ${ny}" stroke="#E5487A" stroke-width="2.6" stroke-linecap="round"/><circle cx="${cx}" cy="${by - 38}" r="3" fill="#E5487A"/>` + art(o.item, cx, by - 88, o.sz || 40); }
+  else if (kind === 'body') { s = (o.item ? art(o.item, cx, by - 14, o.sz || 92) : '') + `<rect x="${cx - 52}" y="${by - 18}" width="104" height="18" rx="9" fill="#7EC8E3" stroke="#3E8FB0" stroke-width="2"/><rect x="${cx - 16}" y="${by - 15}" width="32" height="12" rx="3" fill="#fff" stroke="#3E8FB0" stroke-width="1.4"/>` + (o.v != null ? T(cx, by - 5.5, o.v, 10) : ''); }
+  else if (kind === 'digi') { s = `<rect x="${cx - 48}" y="${by - 30}" width="96" height="30" rx="10" fill="#B9A6F5" stroke="#7E6ED6" stroke-width="2"/><rect x="${cx - 52}" y="${by - 38}" width="104" height="8" rx="4" fill="#E0E3EA" stroke="#8A8FA0" stroke-width="1.4"/><rect x="${cx - 24}" y="${by - 25}" width="48" height="18" rx="4" fill="#DFF7E6" stroke="#1B8862" stroke-width="1.4"/>`
+      + T(cx, by - 11.5, o.v != null ? o.v : '0', 12, '#1B8862') + art(o.item, cx, by - 38, o.sz || 36); }
+  return k === 1 ? s : `<g transform="translate(${cx} ${by}) scale(${k}) translate(${-cx} ${-by})">${s}</g>`;
+}
+/* ด่าน 240 ลงมือเอง: แตะของ → ของไปอยู่บนเครื่องชั่งที่เหมาะ (เข็ม/ตัวเลข/คาน แสดงผล) พร้อมเหตุผลสั้น ๆ — ครบ 4 อย่างจึงไปต่อ */
+const C7_LAB = [['girl', 'น้องฟ้า', 'body', 'น้องฟ้าตัวใหญ่ ต้องยืนบน<b>เครื่องชั่งน้ำหนักตัว</b>', 20], ['watermelon', 'แตงโม', 'dial', 'แม่ค้าชั่งแตงโมด้วย<b>เครื่องชั่งสปริง</b> เข็มชี้ 4', 4], ['egg', 'ไข่ไก่', 'digi', 'ไข่ไก่เบามาก ใช้<b>เครื่องชั่งดิจิทัล</b> ตัวเลขขึ้นที่จอ', 1], ['orange', 'ส้มกับแอปเปิล', 'bal', 'อยากรู้ว่าอะไรหนักกว่า ใช้<b>เครื่องชั่งสองแขน</b> ข้างที่ต่ำลงหนักกว่า', 0]];
+function c7Lab() {
+  const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 't6-board c7lab' }), out = fNote(), seen = new Set(); let cur = -1;
+  const draw = () => { const it = C7_LAB[cur] || [], on = k => it[2] === k; let s = `<svg viewBox="0 0 520 250" class="c7lab-svg" aria-hidden="true"><rect width="520" height="250" rx="16" fill="#FFFDF8"/><rect y="200" width="520" height="50" fill="#F3E6C8"/>`;
+    [['bal', 70], ['dial', 195], ['body', 330], ['digi', 455]].forEach(([k, x]) => { s += `<rect x="${x - 62}" y="18" width="124" height="214" rx="14" fill="${on(k) ? '#E8F8EF' : 'none'}" stroke="${on(k) ? '#1B8862' : 'none'}" stroke-width="2.4"/>`;
+      s += c7Sc(k, x, 200, 1, k === 'bal' ? (on(k) ? { l: 'orange', r: 'apple', tilt: -8 } : {}) : k === 'dial' ? (on(k) ? { v: 4, item: 'watermelon', sz: 46 } : { v: 0 }) : k === 'body' ? (on(k) ? { v: 20, item: 'girl' } : { v: 0 }) : (on(k) ? { v: 1, item: 'egg', sz: 26 } : { v: 0 }));
+      s += `<text x="${x}" y="226" text-anchor="middle" font-size="13" font-weight="800" fill="#2B2550">${C7_SC[k].replace('เครื่องชั่ง', '')}</text>`; });
+    fig.innerHTML = s + '</svg>'; };
+  const btns = C7_LAB.map((it, i) => h('button', { class: 'btn ia c7lab-b', onclick: e => { e.stopPropagation(); cur = i; seen.add(i); btns.forEach((b, j) => b.classList.toggle('on', j === i)); draw(); sfx.pop(i + 2);
+    out.innerHTML = it[3]; say(out.textContent, true); if (seen.size === C7_LAB.length) teachDone(box); } }, h('span', { html: `<svg viewBox="0 0 64 64" width="34" height="34">${ART[it[0]] || ''}</svg>` }), it[1]));
+  draw(); out.innerHTML = 'แตะของข้างล่าง ดูว่าใช้เครื่องชั่งแบบไหน'; box.append(fig, h('div', { class: 'rowstack c7lab-row' }, ...btns), out); return box;
+}
+
+/* ด่าน 240 แบบฝึกหัดเสริม: ร้านช่วยเลือกเครื่องชั่ง (lv 0 ของ → เครื่องชั่ง · lv 1 เครื่องชั่ง → ของ · lv 2 ทำไมต้องชั่ง) */
+const C7_PICK = [['girl', 'น้องฟ้า', 'body'], ['watermelon', 'แตงโม', 'dial'], ['durian', 'ทุเรียน', 'dial'], ['pumpkin', 'ฟักทอง', 'dial'], ['pineapple', 'สับปะรด', 'dial'], ['egg', 'ไข่ไก่ 1 ฟอง', 'digi'], ['cookie', 'คุกกี้ 1 ชิ้น', 'digi'], ['strawberry', 'สตรอว์เบอร์รี', 'digi']];
+const C7_WHY = [['แม่ซื้อส้ม 2 กิโลกรัม แม่ค้าชั่งส้มทำไม', 'ให้ได้ส้มพอดีกับที่ขอ'], ['คุณหมอชั่งน้ำหนักตัวเด็กทำไม', 'ดูว่าเด็กโตขึ้นไหม'], ['ทำขนม ต้องชั่งแป้งทำไม', 'ให้ใส่แป้งพอดี ขนมจะอร่อย']];
+Object.assign(AD1_GEN, { c7Pick: i => i === 3 ? [rnd(0, C7_WHY.length - 1), 0, 2] : [i === 1 ? rnd(0, 3) : rnd(0, C7_PICK.length - 1), 0, i === 1 ? 1 : 0] });
+Object.assign(AD1_GAMES, {
+  c7Pick(v, _b, _m, r) { const lv = r.lv || 0, KS = ['bal', 'dial', 'body', 'digi'];
+    if (lv === 2) { const [q, ans] = C7_WHY[v], wrong = ['ให้ของสีสวยขึ้น', 'ให้ของยาวขึ้น', 'ให้ของเย็นขึ้น'];
+      return { ready: true, ask: () => q, hint: () => 'เราชั่งเพื่อรู้ว่าของหนักเท่าไร', draw(st) { return `<rect width="600" height="340" fill="#FFF7EC"/><rect y="262" width="600" height="78" fill="#F3E6C8"/>` + (v === 1 ? c7Sc('body', 300, 262, 1.6, { v: st.done ? 20 : 0, item: 'girl' }) : c7Sc(v === 0 ? 'dial' : 'digi', 300, 262, 1.9, { v: st.done ? 2 : 0, item: v === 0 ? 'orange' : 'cupcake', sz: 40 })) + p1Move('p1-bob', p1Art('rabbit', 500, 262, 84), 0); },
+        steps: [{ ans, opts: [ans, ...shuffle(wrong).slice(0, 2)] }], dots: () => [], doneMsg: () => `ใช่แล้ว! ${ans}` }; }
+    if (lv === 1) { const k = KS[v], items = shuffle(C7_PICK.filter(p => p[2] === k)).slice(0, 1).concat(shuffle(C7_PICK.filter(p => p[2] !== k && !(k === 'bal'))).slice(0, 2)), ok = items[0][1];
+      return { ready: true, ask: () => k === 'bal' ? 'เครื่องชั่งสองแขนนี้ใช้ทำอะไร' : `ของใดควรชั่งด้วย${C7_SC[k]}`, hint: () => C7_SCUSE[k],
+        draw() { return `<rect width="600" height="340" fill="#F2F8FF"/><rect y="262" width="600" height="78" fill="#E3EDF8"/>` + c7Sc(k, 300, 262, 1.9, k === 'bal' ? { l: 'orange', r: 'apple', tilt: -8 } : { v: 0 }) + ad1T(300, 30, C7_SC[k], { s: 20, th: 1 }); },
+        steps: [k === 'bal' ? { ans: 'บอกว่าอะไรหนักกว่า', opts: ['บอกว่าอะไรหนักกว่า', 'บอกว่าอะไรยาวกว่า', 'บอกเวลา'] } : { ans: ok, opts: shuffle(items.map(p => p[1])) }], dots: () => [], doneMsg: () => `ถูกต้อง! ${C7_SC[k]} ${C7_SCUSE[k]}` }; }
+    const [e, n, k] = C7_PICK[v];
+    return { ready: true, ask: () => `ชั่ง${n} ใช้เครื่องชั่งแบบไหนดี`, hint: () => k === 'body' ? 'คนต้องยืนขึ้นไปได้' : k === 'digi' ? 'ของเล็กเบามาก ดูตัวเลขที่จอ' : 'ของใหญ่ที่ตลาด วางบนจานแล้วอ่านเข็ม',
+      draw(st) { let s = `<rect width="600" height="340" fill="#FFF7EC"/><rect y="262" width="600" height="78" fill="#F3E6C8"/>` + `<rect x="24" y="40" width="160" height="200" rx="18" fill="#FFFDF8" stroke="#DCD6EA" stroke-width="2"/>` + p1Art(e, 104, k === 'body' ? 220 : 190, k === 'body' ? 140 : 96) + ad1T(104, 262, n, { s: 15, th: 1 });
+        ['dial', 'body', 'digi'].forEach((q, i) => { const x = 270 + i * 120, on = st.done && q === k; s += c7Sc(q, x, 250, 1, on ? (q === 'body' ? { v: 20, item: e } : { v: q === 'dial' ? 4 : 1, item: e, sz: 34 }) : { v: 0 }) + ad1T(x, 282, C7_SC[q].replace('เครื่องชั่ง', ''), { s: 14, th: 1 }); });
+        return s; },
+      steps: [{ ans: C7_SC[k], opts: shuffle(['dial', 'body', 'digi'].map(q => C7_SC[q])) }], dots: () => [], doneMsg: () => `ถูกต้อง! ${n} ชั่งด้วย${C7_SC[k]}` }; }
+});

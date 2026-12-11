@@ -33,7 +33,8 @@ function simPieBuild() {
   const fig = h('div', { class: 't6-board ia s9-view' }), out = fNote(), W = 420, H = 300, C = [280, 172];
   const draw = () => { fig.innerHTML = pieSVG(D, { W, H, handles: true });
     const it = D.items, big = it.reduce((b, x, i) => x[1] > it[b][1] ? i : b, 0);
-    out.innerHTML = `${it.map(x => `${x[0]} <b>${x[1]}%</b>`).join(' + ')} = <b>100%</b> · วงกลมทั้งวงแทนข้อมูลทั้งหมด · ส่วนที่ใหญ่ที่สุด: ${it[big][0]}`; };
+    /* v457 (ผู้ใช้ขอ): เขียนเรียงแถวแบบตั้งบวก วง 100% ไว้ แล้วสรุปแยกบรรทัดด้านล่าง */
+    out.innerHTML = `<div class="sumx"><table class="sumx-t">${it.map((x, i) => `<tr><td class="op">${i ? '+' : ''}</td><td>${x[0]}</td><td class="v">${x[1]}%</td></tr>`).join('')}<tr class="tot"><td class="op"></td><td>รวม</td><td class="v"><b>100%</b></td></tr></table><div class="sumx-f">วงกลมทั้งวงแทนข้อมูลทั้งหมด</div><div class="sumx-s">ส่วนที่ใหญ่ที่สุด: ${it[big][0]} ${it[big][1]}%</div></div>`; };
   fig.addEventListener('pointerdown', e => { const hd = e.target.closest('.pz-h'); if (!hd) return; e.preventDefault(); drag = +hd.dataset.k; try { fig.setPointerCapture(e.pointerId); } catch (_) { } });
   fig.addEventListener('pointermove', e => { if (drag == null) return; const p = c8pt(e); let ang = Math.atan2(p[1] - C[1], p[0] - C[0]) * 180 / Math.PI + 90; if (ang < 0) ang += 360;
     const it = D.items, before = it.slice(0, drag).reduce((s, x) => s + x[1], 0), pair = it[drag][1] + it[drag + 1][1]; let v = Math.round(ang / 3.6) - before; v = Math.max(1, Math.min(pair - 1, v)); it[drag][1] = v; it[drag + 1][1] = pair - v; draw(); });

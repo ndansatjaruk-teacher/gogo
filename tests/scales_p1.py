@@ -12,7 +12,7 @@ fails = []
 def need(ok, msg):
     print(('  ✓ ' if ok else '  ✗ ') + msg)
     if not ok: fails.append(msg)
-KIND = {241: 'c7Marble c7Champ', 242: 'c7Order', 243: 'c7Truck', 244: 'c7Fish', 245: 'c7Even', 246: 'c7Load', 247: 'c7Mystery'}
+KIND = {240: 'c7Pick', 241: 'c7Marble c7Champ', 242: 'c7Order', 243: 'c7Truck', 244: 'c7Fish', 245: 'c7Even', 246: 'c7Load', 247: 'c7Mystery'}
 TAPWIN = set()
 with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_context(viewport={'width': 1180, 'height': 820}, has_touch=a.touch).new_page()

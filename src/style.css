@@ -5676,3 +5676,23 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .t9pc .t9pc-h{font-size:1.05em}.t9pc .t9pc-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.t9pc .t9pc-r > span:first-child{min-width:3.2em;color:var(--ink-2)}
 .t9pc .t9pc-a{font-size:1.25em;color:#C2410C;background:#FFF1DC;padding:0 .3em;border-radius:8px}
 .t9pc .fq{font-size:1.3em}
+/* v457 (ผู้ใช้ขอ): ไม่ใช้กรอบสีเหลือง ★ ตอนทำครบ — คำอธิบายเหมือนเดิม ไม่เปลี่ยนกรอบ */
+.fnote.fres{background:none!important;box-shadow:none!important;color:inherit!important;padding:0!important;font-size:inherit!important;font-weight:inherit!important;border-radius:0!important}
+.fnote.fres:before{content:none!important}
+.fnote.fres b{color:inherit}
+/* v457: รายการบวกเรียงแถว (ร้อยละ/จำนวนแต่ละส่วน → รวม) */
+.sumx{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left}
+.sumx-t{border-collapse:collapse;font-size:1.08em}
+.sumx-t td{padding:3px 6px}
+.sumx-t td.v{text-align:right;font-weight:800;font-family:var(--font-num);min-width:3.2em}
+.sumx-t td.op{color:var(--ink-2);font-weight:700;width:1em;text-align:center}
+.sumx-t tr.tot td{border-top:2.5px solid var(--ink);padding-top:8px}
+.sumx-t tr.tot td.v b{display:inline-flex;align-items:center;justify-content:center;min-width:2.9em;height:2.1em;border-radius:50%;box-shadow:inset 0 0 0 2.5px #E5487A;color:#C2185B;padding:0 .35em}
+.sumx-f{font-weight:700;font-size:1.02em}
+.sumx-s{color:var(--ink-2);font-size:.95em}
+/* v457 ด่าน 240 ชนิดของเครื่องชั่ง */
+.c7lab{width:min(620px,92cqw)}
+.c7lab-svg{width:100%;height:auto;display:block}
+.c7lab-row{gap:10px;flex-wrap:wrap;justify-content:center}
+.c7lab-b{display:inline-flex;align-items:center;gap:6px;font-size:17px}
+.c7lab-b.on{box-shadow:inset 0 0 0 2.5px #1B8862;background:#E8F8EF}

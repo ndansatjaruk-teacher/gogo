@@ -1052,7 +1052,7 @@ function gameSet0(L, N0) {
   const atomSeen = new Set(), atomHit = q => qAtoms(q).some(a => atomSeen.has(a) || (L.__prac && L.__prac.has(a))), regA = q => qAtoms(q).forEach(a => atomSeen.add(a)); // v130: ข้อย่อยถูก/ผิดไม่ซ้ำในเกม
   const dupSeen = new Set(), dupOf = q => (qSig(q), q.__dup || q.__sig), isDup = q => dupSeen.has(dupOf(q)) || !!(L.__prac && L.__prac.has(dupOf(q))) || atomHit(q) || teachDup(L, q);
   const add = q => { const k = qSig(q); if (isDup(q)) return false; dupSeen.add(dupOf(q)); regA(q); seen.add(k); out.push(q); const l = lk(q); look[l] = (look[l] || 0) + 1; if (q.__base) base[q.__base] = (base[q.__base] || 0) + 1; };
-  const take = q => { qKind0(q); if (out.length >= NC) return; if (bossLike(q, K)) { boss.push(q); return; } const k = qSig(q); if (isDup(q)) return; if (seen.has(k) || (L.__prac && L.__prac.has(k)) || (q.__base && (base[q.__base] || 0) >= (q.__baseCap || 2)) || look[lk(q)]) spare.push(q); else add(q); };
+  const tdSpare = []; const take = q => { qKind0(q); if (out.length >= NC) return; if (bossLike(q, K)) { boss.push(q); return; } const k = qSig(q); if (isDup(q)) { if (!dupSeen.has(dupOf(q)) && !(L.__prac && L.__prac.has(dupOf(q))) && !atomHit(q) && tdSpare.length < 6) tdSpare.push(q); return; } if (seen.has(k) || (L.__prac && L.__prac.has(k)) || (q.__base && (base[q.__base] || 0) >= (q.__baseCap || 2)) || look[lk(q)]) spare.push(q); else add(q); };
   first.forEach(take); if (L.bonus) return out.length ? out : ixBundle(L.game());
   for (let t = 0; t < 14 && out.length < NC; t++) { let more; __VARY = t >= 3; try { more = ixBundle(L.game()); } catch (_) { __VARY = false; break; } __VARY = false; more.forEach(take); }
   { const exD = new Set(), exA = new Set(), ex = out.length >= N ? spare.filter(q => { if (!q || (q.__baseHard && (base[q.__base] || 0) >= q.__baseCap) || seen.has(qSig(q)) || isDup(q) || exD.has(dupOf(q)) || qAtoms(q).some(a => exA.has(a)) || (L.__prac && L.__prac.has(qSig(q))) || (look[lk(q)] || 0) >= 2) return false; exD.add(dupOf(q)); qAtoms(q).forEach(a => exA.add(a)); return true; }) : [], B = qBalance(out, N, ex).slice();
@@ -1063,6 +1063,8 @@ function gameSet0(L, N0) {
   /* v96: a question already in this game or tried on the practice page is not asked again (ผู้ใช้เจอข้อซ้ำ) — only a very small pool (< 3) may repeat */
   for (let j = 0; j < spare.length && out.length < NF; j++) { const q = spare[j]; if (!q) continue; const k = qSig(q); if (seen.has(k) || (q.__baseHard && (base[q.__base] || 0) >= q.__baseCap) || (L.__prac && L.__prac.has(k))) continue; add(q); spare[j] = null; }
   for (let j = 0; j < spare.length && out.length < 3; j++) { const q = spare[j]; if (!q || isDup(q) || (q.__baseHard && (base[q.__base] || 0) >= q.__baseCap)) continue; out.push(q); dupSeen.add(dupOf(q)); regA(q); seen.add(qSig(q)); spare[j] = null; } // v110: never the same question twice, even in a tiny pool
+  /* v457: ข้อที่ตัวเลขซ้ำกับลองทำ/ทำให้ดู ใช้เฉพาะเมื่อเกมสั้นกว่าขั้นต่ำจริง ๆ (ด่านที่มีโจทย์ตายตัวไม่กี่ข้อ) */
+  for (const q of tdSpare) { if (out.length >= NF) break; if (dupSeen.has(dupOf(q))) continue; out.push(q); dupSeen.add(dupOf(q)); regA(q); }
   // boss-like questions are never used, even when the lesson runs short (ผู้ใช้ย้ำ)
   const srt = out.map((q, i) => ({ q, i, d: qDiff(q) })).sort((a, b) => a.d - b.d || a.i - b.i).map(o => o.q); // easy → hard
   if (srt.some(q => q.__tier != null)) return srt; // the lesson set its own order (ขั้นช่วยคิด → บล็อก → ตอบเลย)
