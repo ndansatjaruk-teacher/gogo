@@ -4807,7 +4807,7 @@ svg .d1nl{font:700 15px var(--font-num);fill:#2B2550}
 .d1b-row{display:flex;align-items:center;gap:12px;width:min(1000px,100%)}
 .d1b-say{flex:1;min-height:2.7em;display:flex;align-items:center;justify-content:center;text-align:center;font:700 clamp(17px,2.3vw,25px)/1.35 var(--font);color:var(--ink);background:#FFF8E1;border-radius:16px;padding:.3em 1em;box-shadow:inset 0 0 0 2px #FFE3A3;opacity:0}
 .d1b-say.on{opacity:1}
-.d1b-say b{color:#E5487A}
+.d1b-say b{color:var(--ink)}.d1b-say b.cb-k{color:#E5487A} /* v459: ชมพูเฉพาะคำสำคัญคำแรก ที่เหลือ cbCap ให้สีตามป้าย */
 .d1b-say.fin{background:#E9F8F0;box-shadow:inset 0 0 0 2px #9FDCBF}
 .d1b-bar{flex-direction:column}
 .d1b-bar{display:flex;align-items:center;gap:14px}
@@ -5697,7 +5697,8 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .c7lab-b{display:inline-flex;align-items:center;gap:6px;font-size:17px}
 .c7lab-b.on{box-shadow:inset 0 0 0 2.5px #1B8862;background:#E8F8EF}
 /* v458 คำอธิบายจัดวางเฉพาะเรื่อง (nxRows / nxEq / nxVs) */
-.nx{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;font-size:1.18em;line-height:1.35} /* v458: ใกล้กรอบเดิม (1.12em) */
+.nx{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;font-size:21px;line-height:1.35} /* v459: เท่ากันทุกหน้า (fnote ปกติ 22px) */
+.sidelay .nx{font-size:18px} /* sidelay ขยาย zoom 1.2 ทั้งก้อน */
 .nx-h{font-weight:800;color:var(--ink-2);font-size:.92em}
 .nx-t{border-collapse:collapse}
 .nx-t td{padding:3px 6px;vertical-align:middle}
@@ -5722,3 +5723,20 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .fnote.stg.stg-hands .stg-line + .stg-line{margin-top:6px}
 .fnote.stg.stg-hands .stg-line:last-child:not(:first-child){font-weight:700}
 .nx-clk{display:flex;align-items:flex-start;gap:6px;font-family:var(--font-num)}.nx-clk span{display:flex;flex-direction:column;align-items:center}.nx-clk b{font-size:1.9em;line-height:1.1}.nx-clk b.c{font-size:1.9em;line-height:1.1}.nx-clk i{font-style:normal;font-size:.8em;color:var(--ink-2);font-weight:700}
+/* v459 ถ้ำไตรยางศ์ แบบ A: ตารางเทียบ 2 แถว + ลูกศร × n */
+.rt3-wrap{gap:14px;align-items:center}
+.rt3-t{display:grid;grid-template-columns:96px auto 40px auto 96px;align-items:center;justify-items:center;row-gap:6px;column-gap:10px;font-family:var(--font-num);font-size:30px;font-weight:800;color:var(--ink)}
+.rt3-c.h{font-family:inherit;font-size:19px;font-weight:700;color:var(--ink-2)}
+.rt3-c.a{color:#2E7FD0}.rt3-c.ar0{color:var(--ink-2);font-weight:700}
+.rt3-c.q{color:#8E86B0}.rt3-c.g{color:#1B8862}
+.rt3-c.pop{animation:rt3pop .45s ease}
+@keyframes rt3pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.rt3-ar{border:0;border-radius:12px;background:#FCE1EB;color:#C2185B;font:800 20px var(--font-num);padding:8px 12px;white-space:nowrap}
+.rt3-ar.l{cursor:pointer;min-width:74px;min-height:46px}
+.rt3-ar.r{opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s}.rt3-ar.r.on{opacity:1;transform:none}
+.rt3-tip{font-size:19px;color:var(--ink-2);text-align:center}.rt3-tip.bad{color:#D23F4E;font-weight:700}
+.rt3-ask{display:flex;flex-direction:column;align-items:center;gap:8px}.rt3-ask:empty{display:none}
+.rt3-q{font-size:20px;font-weight:700}
+.rt3-sum{display:none;background:#FFF6D9;box-shadow:inset 0 0 0 2px #F3D27A;border-radius:14px;padding:12px 20px;font-size:21px;font-weight:700}
+.rt3-sum.on{display:block}.rt3-sum b{color:#1B8862;font-family:var(--font-num)}
+.rt3-ask .btn{font:800 22px var(--font-num);min-width:84px;min-height:50px}

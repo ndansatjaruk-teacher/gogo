@@ -58,7 +58,7 @@ function d1dBoardDo(o) {
   /* v322 (ผู้ใช้ขอ): รูปใหม่ทั้งรูป (clear) ไม่วาดใหม่หมด — ชิ้นที่เหมือนเดิมทุกอย่างอยู่กับที่ ขึ้นเฉพาะชิ้นที่เพิ่ม/เปลี่ยน ชิ้นที่ไม่มีแล้วค่อย ๆ หายไป */
   const LEAF = 'path, line, polyline, polygon, rect, circle, ellipse, text, svg', leaf = g => { const big = [...g.querySelectorAll('.s9-svg')].filter(x => x.querySelectorAll('path, line, rect, circle, text').length > 24); return [...g.querySelectorAll(LEAF), ...big].filter(e => e.parentNode.closest('svg') === svg && !e.closest('.d1b-live') && !big.some(x => x !== e && x.contains(e))); } /* v413: .d1b-live = ภาพที่เคลื่อนไหวเอง (ล้อกลิ้ง) ไม่ต้องให้ดินสอวาด */ /* v397 (ผู้ใช้ขอ — ดินสอบั๊ก): รูปที่ซ้อนเป็น <svg> (ไอคอน) และรูปละเอียดมาก (หน้าปัดเครื่องชั่ง > 24 ชิ้น) ขึ้นทั้งชิ้นทีเดียว ดินสอไม่ไล่ทีละขีด */, aSig = p => p.tagName + '[' + [...p.attributes].filter(a => a.name !== 'style').map(a => a.name + '=' + a.value).join(',') + ']';
   const sig = (e, root) => { let k = '', p = e.parentNode; while (p && p !== root && p.attributes) { k = aSig(p) + '>' + k; p = p.parentNode; } const c = e.cloneNode(true); c.removeAttribute('style'); return k + c.outerHTML; };
-  const ink = (s, old) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'd1b-ink'); g.innerHTML = s; if (typeof sbKeys === 'function') sbKeys(g).forEach(([e, key]) => { e.__k = key; }); lay.append(g);
+  const ink = (s, old) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'd1b-ink'); g.innerHTML = s; lay.append(g); cbInk(svg); /* v459 ระบบสี: ทาสีสมการใหม่ทั้งกระดานทุกขั้น (ป้ายที่เพิ่งขึ้นมีผลกับสมการก่อนหน้า) */ if (typeof sbKeys === 'function') sbKeys(g).forEach(([e, key]) => { e.__k = key; }); lay.append(g);
     const all = leaf(g); all.forEach(e => { e.__sig = sig(e, g); });
     let els = all; if (old) { const pool = new Map(); old.forEach(e => { if (!pool.has(e.__sig)) pool.set(e.__sig, []); pool.get(e.__sig).push(e); });
       els = all.filter(e => { const L = pool.get(e.__sig); if (!L || !L.length) return true; const o0 = L.pop(); o0.getAnimations && o0.getAnimations().forEach(a => a.cancel()); o0.style.visibility = 'hidden'; o0.__hid = 1; return false; });
@@ -73,7 +73,7 @@ function d1dBoardDo(o) {
       const d = Math.max(40, Math.min(160, 1600 / els.length)), op = +(e.getAttribute('opacity') || 1); A(e, [{ opacity: 0 }, { opacity: op }], { duration: Math.max(180, d * 1.6), delay: t }); if (bb) kf.push({ ...pct([bb.x + bb.width / 2, bb.y + bb.height / 2]), t: t + d / 2 }); t += d; });
     if (kf.length > 1) { const last = kf[kf.length - 1]; pF = [parseFloat(last.left) / 100 * W, parseFloat(last.top) / 100 * H]; pen.classList.add('on'); A(pen, kf.map(f => ({ left: f.left, top: f.top, offset: Math.min(1, f.t / (t || 1)) })), { duration: t, easing: 'linear' }); }
     return t + 150; };
-  const speak = t => { const tx = r4dTxt(t); cap.innerHTML = `<span>${t}</span>`; cap.classList.add('on'); A(cap, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: Math.min(1500, 300 + 24 * tx.length), easing: 'linear' }); say(t, true); /* v279: ส่ง HTML ให้ speakText อ่านเศษส่วน (.fq) และ &lt; ได้ถูก */ return Math.max(2400, 700 + 88 * tx.length); };
+  const speak = t => { const tx = r4dTxt(t); cap.innerHTML = `<span>${t}</span>`; cbCap(svg, cap); cap.classList.add('on'); A(cap, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: Math.min(1500, 300 + 24 * tx.length), easing: 'linear' }); say(t, true); /* v279: ส่ง HTML ให้ speakText อ่านเศษส่วน (.fq) และ &lt; ได้ถูก */ return Math.max(2400, 700 + 88 * tx.length); };
   const step = () => { tm = null; if (!root.isConnected) return; if (k >= S.length) { end(); return; } const b = S[k]; dots.children[k].className = 'on'; k++; phase = 'ink'; cur = b; tip.classList.remove('wait');
     if (b.hide && b.hide.length) { const c = {}; b.hide.forEach(x => { c[x] = (c[x] || 0) + 1; }); lay.querySelectorAll('*').forEach(e => { if (e.__k && c[e.__k] > 0) { c[e.__k]--; e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 }); } }); } /* v272: ส่วนที่รูปถัดไปไม่มีแล้ว ค่อย ๆ หายไป (รูปเดิมอยู่ต่อ ไม่วาดใหม่) */
     if (b.off) b.off.forEach(sel => svg.querySelectorAll(sel).forEach(e => A(e, [{ opacity: 1 }, { opacity: .12 }], { duration: 300 })));
@@ -82,7 +82,7 @@ function d1dBoardDo(o) {
     tm = setTimeout(() => { if (!root.isConnected) return; pen.classList.remove('on'); phase = 'talk'; tip.classList.add('wait'); }, d1 * F()); }; /* v272 (ผู้ใช้ขอ): ไม่ไปขั้นถัดไปเอง — รอแตะ / Space / ถัดไป */
   const again = h('button', { class: 'btn sm ia d1b-again', style: { display: 'none' }, onclick: e => { e.stopPropagation(); clearTimeout(tm); svg.querySelectorAll('*').forEach(x => x.getAnimations && x.getAnimations().forEach(a => a.cancel())); lay.innerHTML = ''; k = 0; pF = [W * .92, H * .9];
     [...dots.children].forEach(i => { i.className = ''; }); cap.innerHTML = ''; cap.classList.remove('on', 'fin'); again.style.display = 'none'; root.classList.add('ia'); phase = 'wait'; sfx.tap(); tm = setTimeout(step, 400 * F()); } }, icon('replay'), h('span', null, 'ดูอีกครั้ง'));
-  const end = () => { phase = 'end'; tip.classList.remove('wait'); root.classList.remove('ia'); tip.textContent = 'ครบแล้ว — แตะหรือกด Space ไปหน้าถัดไป'; pen.classList.remove('on'); if (o.fin) { cap.innerHTML = `<span>★ ${o.fin}</span>`; cap.classList.add('fin'); A(cap, [{ transform: 'scale(.96)' }, { transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 420 }); } again.style.display = ''; sfx.ok(); teachDone(root); };
+  const end = () => { phase = 'end'; tip.classList.remove('wait'); root.classList.remove('ia'); tip.textContent = 'ครบแล้ว — แตะหรือกด Space ไปหน้าถัดไป'; pen.classList.remove('on'); if (o.fin) { cap.innerHTML = `<span>★ ${o.fin}</span>`; cbCap(svg, cap); cap.classList.add('fin'); A(cap, [{ transform: 'scale(.96)' }, { transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 420 }); } again.style.display = ''; sfx.ok(); teachDone(root); };
   const go = () => { if (started) return; if (!root.isConnected) { setTimeout(go, 150); return; } started = true; tm = setTimeout(step, 700 * F()); }; setTimeout(go, 30);
   /* v270 (ผู้ใช้ขอ): กดเองทีละขั้นได้ — แตะหน้าจอ / Space / → / Enter: กำลังเขียนอยู่ → เขียนเสร็จทันทีและขึ้นคำอธิบาย · ขึ้นคำอธิบายแล้ว → ไปขั้นถัดไปเลย (ไม่ต้องรอ) */
   const tip = h('span', { class: 'd1b-tip' }, 'แตะหน้าจอ หรือกด Space ไปขั้นต่อไป');
@@ -98,6 +98,29 @@ function d1dBoardDo(o) {
   addEventListener('click', onTap, true); addEventListener('keydown', onKey, true);
   root.append(bd, h('div', { class: 'd1b-row' }, cap, h('div', { class: 'd1b-bar' }, dots, again)), tip); return root;
 }
+/* v459 (ผู้ใช้เลือก): ระบบสีกระดานอธิบาย “สีเดียวกัน = สิ่งเดียวกัน ทั้งหน้า”
+   cbMap: ป้ายสั้นบนรูปที่มีสี (ฟ้า ส้ม ชมพู ม่วง…) → คำ/ตัวเลขในป้ายนั้นใช้สีนั้น (ตัวเลขที่ชนกัน 2 สี ไม่ใช้)
+   cbEq: สมการที่เคยเป็นเขียวทั้งแถว → ฝั่งซ้ายสีเข้ม (ตัวเลขที่ตรงป้ายใช้สีป้าย) ฝั่งขวาของ = ตัวสุดท้ายเป็นเขียว (คำตอบ) · สมการสีเข้ม: ทาสีเฉพาะตัวเลขที่ตรงป้าย
+   cbCap: คำตัวหนาในคำบรรยาย/กล่องสรุป → สีของป้ายที่ตรงกัน · ตัวเลขคำตอบ = เขียว · ที่เหลือ: คำแรกชมพู (คำสำคัญ 1 คำ) คำอื่นสีเข้ม */
+const cbRGB = s => { const m = String(s || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (m) return [+m[1], +m[2], +m[3]]; const x = String(s || '').match(/^#([0-9a-f]{6})$/i); return x ? [0, 2, 4].map(i => parseInt(x[1].slice(i, i + 2), 16)) : null; };
+const cbKind = c => { if (!c) return ''; const [r, g, b] = c.map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; if (d < .15 || (l < .3 && d < .3)) return 'n'; if (l > .8) return 'pale'; let hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hh = (hh * 60 + 360) % 360; return hh >= 120 && hh < 180 ? 'g' : 'c'; };
+const cbFill = t => getComputedStyle(t).fill;
+const cbMap = svg => { const M = new Map(), bad = new Set(), put = (k, c) => { if (!k || bad.has(k)) return; if (M.has(k) && M.get(k) !== c) { M.delete(k); bad.add(k); return; } M.set(k, c); };
+  svg.querySelectorAll('text').forEach(t => { if (t.children.length || t.__hid || t.style.visibility === 'hidden') return; const tx = (t.textContent || '').trim(); if (!tx || tx.length > 16 || /[=+×÷−<>]/.test(tx)) return; const col = t.__cbc || cbFill(t), kk = cbKind(cbRGB(col)); if (kk !== 'c' && kk !== 'g') return;
+    tx.split(/\s+/).forEach(w => { if (/^\d[\d,.]*$/.test(w)) put(w, col); else if (/[฀-๿]{2,}/.test(w)) put(w.replace(/[():]/g, ''), col); }); });
+  return M; };
+const cbMulti = s => /[:<>≠√✓✗]|,\s/.test(s) /* หลายประโยคในบรรทัดเดียว เช่น x = 5: 11 > 9 ✓ — ไม่แยกสีคำตอบ */;
+const cbEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const cbInk = svg => { let M = null; svg.querySelectorAll('text').forEach(t => { if (t.__cbt == null) { if (t.children.length) { t.__cbt = ''; return; } t.__cbt = t.textContent || ''; t.__cbc = cbFill(t); }
+    const tx = t.__cbt, col = t.__cbc; if (!tx || !/=/.test(tx) || !/\d/.test(tx) || cbMulti(tx)) return; const k = cbKind(cbRGB(col)); if (k !== 'g' && k !== 'n') return;
+    M = M || cbMap(svg); const i = tx.lastIndexOf('='), paint = x => cbEsc(x).replace(/\d[\d,.]*/g, m => M.has(m) ? `<tspan style="fill:${M.get(m)}">${m}</tspan>` : m);
+    const hh = k === 'g' ? paint(tx.slice(0, i + 1)) + `<tspan style="fill:${col}">${cbEsc(tx.slice(i + 1))}</tspan>` : paint(tx); if (k === 'g') t.style.fill = D1C.ink; if (t.__cbh !== hh && (k === 'g' || hh !== cbEsc(tx))) { t.innerHTML = hh; t.__cbh = hh; } }); };
+const cbCap = (svg, cap) => { const M = cbMap(svg), ans = new Set(); svg.querySelectorAll('text').forEach(t => { const tx = t.textContent || ''; if (/=/.test(tx)) (tx.slice(tx.lastIndexOf('=') + 1).match(/\d[\d,.]*/g) || []).forEach(n => ans.add(n)); });
+  let pk = 0; cap.querySelectorAll('b').forEach(b => { if (b.closest('.fq') || b.querySelector('.fq')) return; const tx = b.textContent.trim(); let c = null;
+    if (/=/.test(tx) && /\d/.test(tx) && !cbMulti(tx)) { const i = tx.lastIndexOf('='), paint = x => cbEsc(x).replace(/\d[\d,.]*/g, m => M.has(m) ? `<span style="color:${M.get(m)}">${m}</span>` : m); b.innerHTML = paint(tx.slice(0, i + 1)) + `<span style="color:${D1C.g}">${cbEsc(tx.slice(i + 1))}</span>`; return; }
+    const ns = tx.match(/\d[\d,.]*/g) || []; if (!ns.length) { for (const [w, col] of M) if (!/^\d/.test(w) && w.length >= 2 && tx.includes(w)) { c = col; break; } }
+    else { const m = ns.find(n => M.has(n)); if (m) c = M.get(m); else if (ns.every(n => ans.has(n))) c = D1C.g; }
+    if (c) b.style.color = c; else b.classList.add(pk++ ? 'cb-n' : 'cb-k'); }); };
 const d1dBoard = (title, o) => T(`<b>ดูภาพ</b> — ${title}`, `ดูภาพ ${title}`, el => el.append(d1dBoardDo({ ...o, beats: o.beats.map(b => Array.isArray(b) ? { ink: b[0], t: b[1], off: b[2] } : b) })));
 /* board drawing helpers (board = 400 × 200) */
 const d1bT = (x, y, t, col = D1C.ink, cls = 'r4d-tx', anc = 'middle') => d1dT(x, y, t, col, cls, anc);

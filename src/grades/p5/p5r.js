@@ -80,6 +80,32 @@ function simBarRate(o) { // o: { mode, story, e, k1, u1, k2, u2, n, per }
   const btn = h('button', { class: 'btn info ia', onclick: e => { e.stopPropagation(); steps[k++](); sfx.pop(k * 2); if (k >= steps.length) { btn.remove(); sfx.ok(); say(mul ? 'รู้ของหนึ่งสิ่ง หาหลายสิ่ง ใช้คูณ' : 'รู้หลายสิ่ง หาของหนึ่งสิ่ง ใช้หาร', true); } } }, icon('right'), h('span', null, 'ขั้นต่อไป'));
   return h('div', { class: 'colstack br-wrap' }, o.story ? h('div', { class: 'storybox', html: o.story }) : null, h('div', { class: 'br-pic' }, top, bar, brace), eq, tab, btn, out);
 }
+/* v459 (ผู้ใช้เลือกแบบ A): ตารางเทียบ 2 แถว + ลูกศร “× n” ทั้งสองข้าง — แตะลูกศรซ้ายก่อน (เพิ่ม/ลดกี่เท่า) แล้วลูกศรขวาขึ้นเอง
+   สี: จำนวนของปริมาณแรก = ฟ้า · ลูกศร = ชมพู · คำตอบ = เขียว · คำบรรยาย 1 บรรทัด */
+function simRatioTab(o) { // o: { mode: 'mul'|'div', k1, u1, k2, u2, n, per }
+  const n = o.n, per = o.per, tot = n * per, mul = o.mode === 'mul', op = mul ? '×' : '÷';
+  const [a1, b1, a2, ans] = mul ? [1, per, n, tot] : [n, tot, 1, per], known = mul ? per : tot;
+  const c = (cls, html) => h('div', { class: 'rt3-c ' + cls, html: String(html) });
+  const lp = h('button', { class: 'rt3-ar l ia nudge', onclick: e => { e.stopPropagation(); if (!lp.dataset.done) ask(); } }, '? ↓'), rp = h('div', { class: 'rt3-ar r' }, `↓ ${op} ${n}`);
+  const ansC = c('b q', '?'), grid = h('div', { class: 'rt3-t' },
+    c('h', ''), c('h', o.k1), c('h', ''), c('h', o.k2), c('h', ''),
+    c('', ''), c('a', `${fmt(a1)} ${o.u1}`), c('ar0', '→'), c('b', `${fmt(b1)} ${o.u2}`), c('', ''),
+    h('div', { class: 'rt3-c' }, lp), c('', ''), c('', ''), c('', ''), h('div', { class: 'rt3-c' }, rp),
+    c('', ''), c('a', `${fmt(a2)} ${o.u1}`), c('ar0', '→'), ansC, c('', ''));
+  const box = h('div', { class: 'rt3-ask' }), sum = h('div', { class: 'rt3-sum' });
+  const tip = h('div', { class: 'rt3-tip', html: `แตะลูกศรซ้าย: ${o.k1}จาก ${fmt(a1)} เป็น ${fmt(a2)} ${mul ? 'เพิ่ม' : 'ลด'}กี่เท่า?` });
+  const opts = mul ? [`× ${n}`, `+ ${n - 1}`, `× ${per}`] : [`÷ ${n}`, `− ${n - 1}`, `× ${n}`];
+  function ask() { box.replaceChildren(h('div', { class: 'rt3-q', html: `${o.k1} ${fmt(a1)} → ${fmt(a2)} ${mul ? 'เพิ่ม' : 'ลด'}กี่เท่า?` }), h('div', { class: 'rowstack' }, ...shuffle(opts.slice()).map(t => { const b = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation();
+      if (t !== opts[0]) { sfx.no(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); tip.className = 'rt3-tip bad'; tip.innerHTML = t[0] === '+' || t[0] === '−' ? `ไม่ใช่${t[0] === '+' ? 'บวก' : 'ลบ'} — ${mul ? `1 × ${n} = ${n}` : `${n} ÷ ${n} = 1`} จึงเป็น ${opts[0]}` : `${fmt(a1)} ${t} ไม่ได้ ${fmt(a2)} ลองใหม่`; return; }
+      sfx.ok(); lp.dataset.done = 1; lp.classList.remove('nudge'); lp.textContent = `${op} ${n} ↓`; box.replaceChildren(); tip.className = 'rt3-tip'; tip.innerHTML = `${o.k1} ${op} ${n} → ${o.k2}ก็ ${op} ${n} เหมือนกัน`;
+      setTimeout(() => { rp.classList.add('on'); sfx.pop(4); }, 450);
+      setTimeout(() => { ansC.className = 'rt3-c g pop'; ansC.innerHTML = `${fmt(ans)} ${o.u2}`; sfx.pop(7);
+        sum.innerHTML = `${o.k1} ${op} ${n} → ${o.k2}ก็ ${op} ${n} : ${fmt(known)} ${op} ${n} = <b>${fmt(ans)} ${o.u2}</b>`; sum.classList.add('on'); tip.remove();
+        say(`${o.k1} ${mul ? 'คูณ' : 'หาร'} ${n} ${o.k2}ก็${mul ? 'คูณ' : 'หาร'} ${n} ได้ ${fmt(ans)} ${o.u2}`, true); teachDone(wrap); }, 1100); } }, t); return b; })));
+    tip.className = 'rt3-tip'; tip.innerHTML = 'เลือกให้ถูก'; }
+  const wrap = h('div', { class: 'colstack rt3-wrap' }, grid, tip, box, sum);
+  return wrap;
+}
 /* สรุป: คูณหรือหาร — ภาพเล็ก 2 แบบเทียบกัน */
 function simMulDivSum() {
   const card = (mul, title, sub) => h('div', { class: 'br-sum ' + (mul ? 'm' : 'd') }, h('b', { class: 'br-st' }, title),
@@ -222,10 +248,10 @@ const LESSONS_P5C4 = [
   L5R(1, 1, 'ถ้ำสองปริมาณ', 'โจทย์ปัญหาการคูณและการหารที่แสดงความสัมพันธ์ระหว่างปริมาณของสิ่ง 2 สิ่ง', 'ความสัมพันธ์ 2 ปริมาณ', 'บอกความสัมพันธ์ของปริมาณ 2 สิ่งที่เปลี่ยนไปพร้อมกัน และใช้การคูณ การหารหาคำตอบ', [
     // v125 (ผู้ใช้ขอ): อธิบายใหม่ให้เห็นภาพ — ① เห็นว่า 2 ปริมาณเปลี่ยนไปด้วยกัน ② แถบรูป: คูณ ③ แถบรูป: หาร ④ สรุปเทียบ 2 แบบ
     T('ยินดีต้อนรับสู่ <b>ถ้ำไตรยางศ์</b>! สมุดเล่มละ 12 บาท — <b>กดเพิ่ม/ลดจำนวนสมุด</b> ดูว่าราคาเปลี่ยนตามอย่างไร', 'ยินดีต้อนรับสู่ถ้ำไตรยางศ์ สมุดเล่มละสิบสองบาท กดเพิ่มลดจำนวนสมุด ดูว่าราคาเปลี่ยนตามอย่างไร', el => el.append(simRate({ e: 'book', k1: 'สมุด', u1: 'เล่ม', u2: 'บาท', per: 12, n0: 3, max: 10 }))),
-    T('<b>รู้ของ 1 สิ่ง → หาหลายสิ่ง</b>: ลุงขับรถชั่วโมงละ 40 กิโลเมตร ขับ 5 ชั่วโมง ได้กี่กิโลเมตร — กดทีละขั้น', 'รู้ของหนึ่งสิ่ง หาหลายสิ่ง ลุงขับรถชั่วโมงละสี่สิบกิโลเมตร ขับห้าชั่วโมง ได้กี่กิโลเมตร กดทีละขั้น',
-      el => el.append(simBarRate({ mode: 'mul', e: 'car', k1: 'ชั่วโมง', u1: 'ชั่วโมง', k2: 'ระยะทาง', u2: 'กม.', n: 5, per: 40 }))),
-    T('<b>รู้ของหลายสิ่ง → หาของ 1 สิ่ง</b>: ซื้อลูกบอล 4 ลูก จ่าย 240 บาท ลูกละกี่บาท — กดทีละขั้น', 'รู้ของหลายสิ่ง หาของหนึ่งสิ่ง ซื้อลูกบอลสี่ลูก จ่ายสองร้อยสี่สิบบาท ลูกละกี่บาท กดทีละขั้น',
-      el => el.append(simBarRate({ mode: 'div', e: 'ball', k1: 'ลูกบอล', u1: 'ลูก', k2: 'ราคา', u2: 'บาท', n: 4, per: 60 }))),
+    T('<b>รู้ของ 1 สิ่ง → หาหลายสิ่ง</b>: ลุงขับรถชั่วโมงละ 40 กิโลเมตร ขับ 5 ชั่วโมง ได้กี่กิโลเมตร — แตะลูกศรซ้าย', 'รู้ของหนึ่งสิ่ง หาหลายสิ่ง ลุงขับรถชั่วโมงละสี่สิบกิโลเมตร ขับห้าชั่วโมง ได้กี่กิโลเมตร แตะลูกศรซ้าย',
+      el => el.append(simRatioTab({ mode: 'mul', k1: 'ชั่วโมง', u1: '', k2: 'ระยะทาง', u2: 'กม.', n: 5, per: 40 }))), /* v459 แบบ A */
+    T('<b>รู้ของหลายสิ่ง → หาของ 1 สิ่ง</b>: ซื้อลูกบอล 4 ลูก จ่าย 240 บาท ลูกละกี่บาท — แตะลูกศรซ้าย', 'รู้ของหลายสิ่ง หาของหนึ่งสิ่ง ซื้อลูกบอลสี่ลูก จ่ายสองร้อยสี่สิบบาท ลูกละกี่บาท แตะลูกศรซ้าย',
+      el => el.append(simRatioTab({ mode: 'div', k1: 'ลูกบอล', u1: 'ลูก', k2: 'ราคา', u2: 'บาท', n: 4, per: 60 }))), /* v459 แบบ A */
     T('สรุป: <b>คูณ</b> หรือ <b>หาร</b>? ดูว่ารู้ของ 1 สิ่ง หรือรู้ของรวมหลายสิ่ง', 'สรุป คูณหรือหาร ดูว่ารู้ของหนึ่งสิ่ง หรือรู้ของรวมหลายสิ่ง', el => el.append(simMulDivSum()))],
     () => [...pkF(P5R_ONE.filter(x => +x.a === 1), 5), ...pkF(P5R_ONE.filter(x => +x.a !== 1), 5)].map(s => Q.tSolve({ ...s, plain: true }))),
   L5R(2, 2, 'ถ้ำสามขั้น', 'การอธิบายวิธีหาคำตอบโดยใช้บัญญัติไตรยางศ์', 'วิธีคิดบัญญัติไตรยางศ์', 'อธิบายวิธีหาคำตอบโดยใช้บัญญัติไตรยางศ์ 3 ขั้น: เขียนสิ่งที่กำหนด → หาค่าของ 1 สิ่ง → หาค่าที่โจทย์ถาม', [
