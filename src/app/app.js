@@ -1032,7 +1032,11 @@ function teachDup(L, q) {
   return (q.__tdup = hit); }
 /* v349b: แบบฝึกหัดเสริมของด่าน (L.extra) ต่อท้ายเกมเสมอ ไม่ผ่านการคัดข้อ — ไม่ใช้ในบอส/ข้อสอบ */
 const gameFull = L => [...gameSet(L), ...(L.extra ? ixBundle(L.extra()) : [])];
-function gameSet(L, N0) {
+/* v453 (ผู้ใช้ขอ): ข้อจับคู่ (และข้อรวมหลายข้อย่อยในข้อเดียว) ไว้ท้ายเกม — ข้อคำนวณ/ตอบทีละข้อขึ้นก่อน (ลำดับเดิมในแต่ละกลุ่มไม่เปลี่ยน) */
+const qIsMatch = q => !!q && (q.__ix === 'match' || q.__multi || /^\s*(<[^>]+>\s*)*จับคู่/.test(String(q.prompt || '')) || /matchBoard\(/.test(String(q.mount || '')));
+const matchLast = list => { const a = list.filter(q => !qIsMatch(q)), b = list.filter(qIsMatch); return a.length ? a.concat(b) : list; };
+function gameSet(L, N0) { return matchLast(gameSet0(L, N0)); }
+function gameSet0(L, N0) {
   const K = L.bonus ? [] : bossKeys(L), out = [], seen = new Set(), spare = [], boss = [];
   const first = ixBundle(L.game()); first.forEach(qKind0);
   const GM = gameMin(L), N = N0 || Math.max(GM, L.gameN || Math.min(15, Math.max(GAME_N, Math.ceil(2.5 * new Set(first.map(q => q.__kind)).size)))), NC = Math.max(N, Math.min(30, N * 2)); /* v190: เกม 40 ข้อ */

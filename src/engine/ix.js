@@ -144,6 +144,6 @@ function ixBundle(qs) {
     else if (k === 'eo') nq = Q.ixGroup({ q: 'จัดจำนวนลงกล่อง <b>จำนวนคู่</b> หรือ <b>จำนวนคี่</b>', bins: ['จำนวนคู่', 'จำนวนคี่'], items: M.map(m => ({ label: fmt(m.n), bin: m.n % 2 })), hint: 'ดูเลขโดดในหลักหน่วย: 0 2 4 6 8 เป็นจำนวนคู่' });
     else if (k === 'nw' || k === 'nwth') nq = Q.ixMatch({ q: 'จับคู่จำนวนกับคำอ่าน', pairs: M.map(m => [m.l, m.r]), wide: true, hint: 'อ่านจำนวนทีละหลักจากซ้าย แล้วหาคำอ่านที่ตรงกัน' });
     else if (k === 'solid' || k === 'shape') nq = Q.ixMatch({ q: 'จับคู่รูปกับชื่อ', pairs: M.map(m => [m.pic, m.name]), hint: 'ดูลักษณะของรูป: จำนวนด้าน มุม หรือผิวโค้ง' });
-    if (!nq) return; nq.__atoms = M.map(mxKey); put[use[0]] = nq; use.slice(1).forEach(i => drop.add(i)); len -= use.length - 1; });
+    if (!nq) return; nq.__multi = 1; nq.__atoms = M.map(mxKey); put[use[0]] = nq; use.slice(1).forEach(i => drop.add(i)); len -= use.length - 1; });
   return qs.map((q, i) => put[i] || q).filter((q, i) => !drop.has(i));
 }
