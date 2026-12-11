@@ -5661,3 +5661,9 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .speech.fix .whyx b,.fnote.fixb .whyx b{color:var(--coral-2)}
 .fnote.fixb{background:var(--coral-soft)!important;box-shadow:inset 0 0 0 1.5px #F5C7CC!important}
 .fnote.fixb .whyx-d{margin-top:6px}
+/* v454: ข้อสรุปใต้รูปของหน้ากดทีละขั้น (g6Under) — จองที่ไว้ ซ่อนจนกดขั้นสุดท้าย */
+.gside-l{flex:0 1 auto;max-width:100%;gap:10px}
+.gside-l:has(> .gch){flex:1 1 500px;max-width:660px;align-items:stretch!important}
+.g6-under:not(.on){visibility:hidden}
+.fnote.xpl.stg.stg-hands .stg-line::before{content:'';left:13px;top:calc(.5em + 7px);width:8px;height:8px;border-radius:50%;background:#E3A21C;box-shadow:0 0 0 2px #FFF3C4} /* v454 ไม่มีเลข */
+.g6-svg .g6h.g6hit{fill:transparent;stroke:none;filter:none} /* v454: พื้นที่แตะรอบจุดลากที่เล็กลง */

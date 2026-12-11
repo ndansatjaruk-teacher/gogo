@@ -21,16 +21,16 @@ function transFig(o = {}) {
   // wedges (tap targets)
   if (o.tap) regs.forEach(r => { const c = X[r.i].p, p1 = g6pt(c, 46, r.a1), p2 = g6pt(c, 46, r.a2); s += `<path class="g6w${hl[r.k] ? ' on' : ''}" data-k="${r.k}" d="M${c[0]} ${c[1]} L${p1[0]} ${p1[1]} A46 46 0 0 0 ${p2[0]} ${p2[1]} Z"/>`; });
   // lines
-  X.forEach((x, i) => { const len = o.len || W / 2 - 28, e1 = [x.c[0] - x.d[0] * len, x.c[1] - x.d[1] * len], e2 = [x.c[0] + x.d[0] * len, x.c[1] + x.d[1] * len], col = (o.lineCol || [])[i] || '#2B2550';
+  X.forEach((x, i) => { const len = (i === 0 && o.len0) || o.len || W / 2 - 28, e1 = [x.c[0] - x.d[0] * len, x.c[1] - x.d[1] * len], e2 = [x.c[0] + x.d[0] * len, x.c[1] + x.d[1] * len], col = (o.lineCol || [])[i] || '#2B2550';
     s += `<path d="M${e1[0]} ${e1[1]} L${e2[0]} ${e2[1]}" stroke="${col}" stroke-width="3" ${o.noArrow ? '' : 'marker-start="url(#g6ar)" marker-end="url(#g6ar)"'}/>`;
     const nm = (o.names || [])[i]; if (nm) s += `<text x="${e1[0] + 6}" y="${e1[1] - 9}" class="g6l">${nm[0]}</text><text x="${e2[0] - 18}" y="${e2[1] - 9}" class="g6l">${nm[1]}</text>`;
     if (o.par) { const m = [x.c[0] + x.d[0] * (len * .62), x.c[1] + x.d[1] * (len * .62)]; for (let q = 0; q < (o.par === 2 && i ? 2 : 1); q++) { const mm = [m[0] + x.d[0] * q * 10, m[1] + x.d[1] * q * 10], n = [-x.d[1], x.d[0]];
       s += `<path d="M${mm[0] - x.d[0] * 7 + n[0] * 6} ${mm[1] - x.d[1] * 7 + n[1] * 6} L${mm[0]} ${mm[1]} L${mm[0] - x.d[0] * 7 - n[0] * 6} ${mm[1] - x.d[1] * 7 - n[1] * 6}" fill="none" stroke="#E5487A" stroke-width="2.6"/>`; } } });
   // transversal
-  if (!o.noTrans) { const a = X[0].p, b = X[X.length - 1].p, top = [a[0] + u[0] * 75, a[1] + u[1] * 75], bot = [b[0] - u[0] * 75, b[1] - u[1] * 75];
+  if (!o.noTrans) { const a = X[0].p, b = X[X.length - 1].p, tx = o.tExt || 75, top = [a[0] + u[0] * tx, a[1] + u[1] * tx], bot = [b[0] - u[0] * tx, b[1] - u[1] * tx];
     s += `<path d="M${top[0]} ${top[1]} L${bot[0]} ${bot[1]}" stroke="${o.tCol || '#7E6ED6'}" stroke-width="3" marker-start="url(#g6ar)" marker-end="url(#g6ar)"/>`;
-    if (o.tn) s += `<text x="${top[0] + 8}" y="${top[1] + 4}" class="g6l">${o.tn[0]}</text><text x="${bot[0] + 8}" y="${bot[1] + 4}" class="g6l">${o.tn[1]}</text>`;
-    if (o.handle) s += `<circle class="g6h" data-h="t" cx="${top[0]}" cy="${top[1]}" r="13"/>`; }
+    if (o.tn) s += `<text x="${top[0] + (o.hr ? 16 : 8)}" y="${top[1] + 4}" class="g6l">${o.tn[0]}</text><text x="${bot[0] + 8}" y="${bot[1] + 4}" class="g6l">${o.tn[1]}</text>`;
+    if (o.handle) s += (o.hr ? `<circle class="g6h g6hit" data-h="t" cx="${top[0]}" cy="${top[1]}" r="22" fill="transparent" stroke="none"/>` : '') + `<circle class="g6h" data-h="t" cx="${top[0]}" cy="${top[1]}" r="${o.hr || 13}"/>`; }
   if (o.handle) X.forEach((x, i) => { if (i && o.handle === 'both') { const e = [x.c[0] + x.d[0] * (W / 2 - 50), x.c[1] + x.d[1] * (W / 2 - 50)]; s += `<circle class="g6h l" data-h="l${i}" cx="${e[0]}" cy="${e[1]}" r="13"/>`; } });
   // distance markers (perpendicular to line 0)
   (o.dist || []).forEach(dx => { const x0 = X[0], x1 = X[1], px = W / 2 + dx, y0 = x0.c[1] - Math.tan(g6r(x0.t)) * dx, y1 = x1.c[1] - Math.tan(g6r(x1.t)) * dx;
@@ -70,7 +70,7 @@ function dragFig(state, render, o = {}) {
   const pt = e => { const sv = box.firstChild, r = sv.getBoundingClientRect(), W = state.W || 600, H = state.H || 330; return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
   box.addEventListener('pointerdown', e => { const hd = e.target.closest('.g6h'); if (!hd) return; e.preventDefault(); drag = hd.dataset.h; try { box.setPointerCapture(e.pointerId); } catch (_) {} sfx.tap(); });
   box.addEventListener('pointermove', e => { if (!drag) return; const [x, y] = pt(e), G = transGeom(state);
-    if (drag === 't') { const c = G.X[0].p; let a = Math.atan2(c[1] - y, x - c[0]) * 180 / Math.PI; if (a < 0) a += 180; state.phi = Math.max(o.minPhi || 25, Math.min(o.maxPhi || 155, Math.round(a))); }
+    if (drag === 't') { const c = G.X[0].p; let a = Math.atan2(c[1] - y, x - c[0]) * 180 / Math.PI; if (a < 0) a += 180; a = Math.round(a); if (o.snap90 && Math.abs(a - 90) <= 4) a = 90; /* v454: ดูดเข้า 90° */ state.phi = Math.max(o.minPhi || 25, Math.min(o.maxPhi || 155, a)); }
     else { const i = +drag.slice(1), c = [((state.W || 600) / 2), state.lines[i].y]; let a = Math.atan2(c[1] - y, x - c[0]) * 180 / Math.PI; a = Math.max(-18, Math.min(18, Math.round(a))); if (Math.abs(a) <= 1) a = 0; state.lines[i].t = a; }
     draw(); o.onChange && o.onChange(state); });
   let moves = 0; const up = () => { if (drag) { sfx.pop(3); if (++moves >= 2 && typeof teachDone === 'function') teachDone(box); } drag = null; }; /* v414: เดิมตัวปรับ +/− ถูกถอดออก หน้าลากจุดเลยไม่มีอะไรปลดล็อก “ถัดไป” (ถ้ำเส้นขนาน ด่าน 621–628) — ลาก 2 ครั้งแล้วไปต่อได้ */ box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
@@ -83,9 +83,9 @@ const g6step = (lab, get, set, lo, hi, after) => stepper(lab, get, set, () => lo
    ========================================================= */
 /* perpendicular: rotate a line across another, watch the 4 angles */
 function simPerp() {
-  const st = { lines: [{ y: 175, t: 0 }], phi: 60, x0: 300, H: 330, names: [['A', 'B']], tn: ['C', 'D'], handle: true };
+  const st = { lines: [{ y: 200, t: 0 }], phi: 60, x0: 300, H: 400, names: [['A', 'B']], tn: ['C', 'D'], handle: true, len0: 250, tExt: 178, hr: 10 }; /* v454 (ผู้ใช้ขอ): สัดส่วน AB : CD เท่ารูปในหน้าดูภาพ (400 : 284) จุดลากเล็กลง */
   const big = h('div', { class: 'fbig g6big' }), out = fNote();
-  const fig = dragFig(st, s => ({ arcs: [1, 2, 3, 4], vals: { 1: true, 2: true, 3: true, 4: true }, hl: s.phi === 90 ? { 1: 'c', 2: 'c', 3: 'c', 4: 'c' } : { 2: 'a', 3: 'a', 1: 'b', 4: 'b' } }), { onChange: () => { info(); syncAll(); } });
+  const fig = dragFig(st, s => ({ arcs: [1, 2, 3, 4], vals: { 1: true, 2: true, 3: true, 4: true }, hl: s.phi === 90 ? { 1: 'c', 2: 'c', 3: 'c', 4: 'c' } : { 2: 'a', 3: 'a', 1: 'b', 4: 'b' } }), { onChange: () => { info(); syncAll(); }, snap90: true });
   const info = () => { const p = st.phi; big.innerHTML = p === 90 ? '<b class="g6ok">AB ⊥ CD</b> (ตั้งฉากกัน)' : `มุมที่เกิดขึ้น ${p}° และ ${180 - p}°`;
     out.innerHTML = p === 90 ? 'มุมทั้ง 4 มุมเป็น<b>มุมฉาก (90°)</b> → เส้นตรงสองเส้น<b>ตั้งฉากกัน</b> เขียน AB ⊥ CD' : `ยังไม่ตั้งฉาก — มุมคู่ที่อยู่ติดกันรวมกันได้ 180° (${p} + ${180 - p}) ลาก<b>จุดสีม่วง</b>ให้ได้ 90°`; };
   const sp = g6step('มุม (องศา)', () => st.phi, x => st.phi = x, 25, 155, () => { fig.draw(); info(); });
@@ -133,12 +133,15 @@ function simProp(kind = 'side') {
   return h('div', { class: 'colstack' }, big, fig, h('div', { class: 'rowstack' }, sp, sp2), out);
 }
 /* a construction drawn one step at a time */
+/* v454 (ผู้ใช้ขอ): ข้อสรุปตอนจบขั้นตอนอยู่ใต้รูป และจองที่ไว้ตั้งแต่แรก (ซ่อนไว้) — ไม่ให้รูป/รายการขั้นตอนขยับหรือถูกบีบเป็น 3 คอลัมน์ */
+function g6Under(fig, out, final) { out.classList.add('no-side', 'g6-under'); out.innerHTML = final || '&nbsp;'; return h('div', { class: 'colstack gside-l' }, fig, out); }
+function g6UnderShow(out) { out.classList.add('on'); say(out.textContent, true); }
 function simLayers(base, steps, final) {
   const fig = h('div', { class: 'g6-fig' }), list = h('div', { class: 'colstack fstory' }), out = fNote(); let k = 0;
   const draw = () => { fig.innerHTML = `<svg viewBox="0 0 600 300" class="g6-svg" aria-hidden="true"><defs><marker id="g6ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#2B2550"/></marker></defs>${base}${steps.slice(0, k).map((s, i) => `<g class="g6lay${i === k - 1 ? ' new' : ''}">${s[2]}</g>`).join('')}</svg>`; };
   const btn = h('button', { class: 'btn info ia', onclick: e => { e.stopPropagation(); const [lab, body] = steps[k]; k++; list.append(h('div', { class: 'fst-row' }, h('b', null, lab), h('span', { html: body }))); draw(); sfx.pop(k);
-    if (k >= steps.length) { btn.remove(); out.innerHTML = final || ''; sfx.ok(); } } }, icon('right'), 'ขั้นต่อไป');
-  draw(); return h('div', { class: 'gside' }, fig, h('div', { class: 'colstack gside-r' }, list, btn, out));
+    if (k >= steps.length) { btn.remove(); g6UnderShow(out); sfx.ok(); } } }, icon('right'), 'ขั้นต่อไป');
+  draw(); return h('div', { class: 'gside' }, g6Under(fig, out, final), h('div', { class: 'colstack gside-r' }, list, btn));
 }
 const L6 = (x1, y1, x2, y2, c = '#2B2550', w = 3, extra = '') => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 const T6 = (x, y, t, c = '#2B2550') => `<text x="${x}" y="${y}" class="g6l" fill="${c}">${t}</text>`;

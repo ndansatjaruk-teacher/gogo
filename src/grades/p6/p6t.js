@@ -193,8 +193,8 @@ function simConstruct(kind) {
   let kk = 0; const fig = h('div', { class: 't6-board' }), list = h('div', { class: 'colstack fstory' }), out = fNote();
   const draw = () => { fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="t6-svg" aria-hidden="true">${STEPS.slice(0, kk).map(s => s[2]).join('')}</svg>`; };
   const btn = h('button', { class: 'btn info ia', onclick: e => { e.stopPropagation(); const [l, b] = STEPS[kk]; kk++; list.append(h('div', { class: 'fst-row' }, h('b', null, l), h('span', null, b))); draw(); sfx.pop(kk);
-    if (kk >= STEPS.length) { btn.remove(); out.innerHTML = 'สร้างเสร็จ! ตรวจสอบโดยวัดความยาวด้านและขนาดมุมอีกครั้ง'; sfx.ok(); } } }, icon('right'), 'ขั้นต่อไป');
-  draw(); return h('div', { class: 'gside' }, fig, h('div', { class: 'colstack gside-r' }, list, btn, out));
+    if (kk >= STEPS.length) { btn.remove(); g6UnderShow(out); sfx.ok(); } } }, icon('right'), 'ขั้นต่อไป');
+  draw(); return h('div', { class: 'gside' }, g6Under(fig, out, 'สร้างเสร็จ! ตรวจสอบโดยวัดความยาวด้านและขนาดมุมอีกครั้ง'), h('div', { class: 'colstack gside-r' }, list, btn));
 }
 /* ---------- perimeter: unroll the three sides onto a line ---------- */
 function simPerim() {

@@ -176,8 +176,8 @@ function simBuild(spec, notes) {
 function gWalk(spec, rows, final) {
   const c = dataChart(spec), list = h('div', { class: 'colstack fstory' }), out = fNote(); let k = 0;
   const btn = h('button', { class: 'btn info ia', onclick: e => { e.stopPropagation(); const [lab, body, st] = rows[k]; list.append(h('div', { class: 'fst-row' }, h('b', null, lab), h('span', { html: body }))); if (st) c.draw(st); sfx.pop(k); k++;
-    if (k >= rows.length) { btn.remove(); out.innerHTML = final || ''; sfx.ok(); } } }, icon('right'), 'ขั้นต่อไป');
-  return h('div', { class: 'gside' }, c, h('div', { class: 'colstack gside-r' }, list, btn, out));
+    if (k >= rows.length) { btn.remove(); g6UnderShow(out); sfx.ok(); } } }, icon('right'), 'ขั้นต่อไป');
+  return h('div', { class: 'gside' }, g6Under(c, out, final), h('div', { class: 'colstack gside-r' }, list, btn));
 }
 
 /* =========================================================

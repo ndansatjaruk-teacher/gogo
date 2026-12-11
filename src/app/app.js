@@ -814,11 +814,11 @@ function markAns(root, ok) {
 }
 function trackPick(root) { root.addEventListener('pointerdown', e => { const t = e.target.closest('.ncard, .ixchip, .ixt, .tchip'); if (t) root.__lastPick = t; }, true); }
 function fitBody(body, opts = {}) {
-  let first = !opts.noJump, raf = 0;
+  let first = !opts.noJump, raf = 0; const t0 = Date.now(); /* v454 (ผู้ใช้ขอ): ตัดสินใจวางคำอธิบายข้างรูปครั้งเดียวตอนเปิดหน้า — ข้อสรุปที่โผล่ตอนกดขั้นสุดท้ายไม่ทำให้จัดหน้าใหม่เป็น 3 คอลัมน์ */
   const fit = () => { raf = 0; if (!body.isConnected) { ro.disconnect(); mo.disconnect(); return; }
     const st0 = body.scrollTop; // keep the child's place: a refit after a key press must not jump back to the top (ผู้ใช้ขอ)
     body.classList.remove('tall'); fitShrink(body); let tall = body.scrollHeight > body.clientHeight + 4 || body.scrollWidth > body.clientWidth + 4;
-    if (opts.side && sideNotes(body, opts.xpl, tall)) { fitShrink(body); tall = body.scrollHeight > body.clientHeight + 4 || body.scrollWidth > body.clientWidth + 4; }
+    if (opts.side && Date.now() - t0 < 1600 && sideNotes(body, opts.xpl, tall)) { fitShrink(body); tall = body.scrollHeight > body.clientHeight + 4 || body.scrollWidth > body.clientWidth + 4; }
     body.classList.toggle('tall', tall); if (tall && st0 && !first) body.scrollTop = st0;
     if (tall && first) { first = false; const a = body.querySelector('.ans .keypad, .ans'); if (a && a.getBoundingClientRect().bottom > body.getBoundingClientRect().bottom) setTimeout(() => { const f = body.querySelector('.p2q > :first-child, .p4-q > .p4-fig:first-child'), ft = f ? f.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 6 : 1e9;
       body.scrollTo({ top: Math.min(body.scrollHeight, a.offsetTop + a.offsetHeight - body.clientHeight + 16, Math.max(0, ft)), behavior: 'smooth' }); }, 350); } };
@@ -1476,7 +1476,9 @@ if (!SAVE.seen) { SAVE.seen = LESSONS.filter((L, i) => unlocked(i)).map(L => L.i
   const SPLIT = /<br\s*\/?>|\s·\s|\s*<i class="dsep"[^>]*><\/i>\s*/;
   const FB_OK = /^\s*(✓|ถูกต้อง|เยี่ยม|ใช่แล้ว|เก่งมาก)/, FB_BAD = /^\s*(✗|ยังไม่|ไม่ใช่|ไม่ถูก|ผิด|ลองใหม่|ลองอีก)/;
   const tone = () => {}; // v84: instruction/notes keep their colour — only the child's answer turns green/red (markAns)
-  const run = el => { if (!el || el.dataset.stgBusy) return; tone(el); const html = el.innerHTML; if (el.dataset.stg === html) return;
+  const run = el => { if (!el || el.dataset.stgBusy) return; tone(el); let html = el.innerHTML; if (el.dataset.stg === html) return;
+    /* v454: ข้อความถูกแก้ทั้งที่แบ่งบรรทัดไปแล้ว (เช่นตัวแปลงจุดคั่น) — แกะบรรทัดเดิมออกก่อน ไม่ให้ซ้อนกันเป็นเลข 1 ทับเลข 2 */
+    if (el.querySelector(':scope > .stg-line')) { const leaf = [...el.querySelectorAll('.stg-line')].filter(l => !l.querySelector('.stg-line')).map(l => { const c = l.cloneNode(true); c.querySelectorAll('.kvl').forEach(b => { b.classList.remove('kvl'); if (!b.className) b.removeAttribute('class'); }); return c.innerHTML.replace(/<span class="kvv">([\s\S]*?)<\/span>$/, ' $1'); }); if (leaf.length) html = leaf.join('<br>'); }
     const parts = html.split(SPLIT).map(x => x.trim()).filter(x => x && x !== '<b></b>');
     if (!parts.length || /<(div|button|svg|table|ul|ol)/i.test(html) || el.closest('.qsim, .speech, .bubble')) { el.dataset.stg = html; return; }
     // live notes (updated while dragging / sliding): animate once, then update in place without replaying
@@ -1486,6 +1488,7 @@ if (!SAVE.seen) { SAVE.seen = LESSONS.filter((L, i) => unlocked(i)).map(L => L.i
     const rows = parts.map(kv), isKv = rows.filter(Boolean).length >= 2;
     /* v98: explanation steps on teaching pages open one at a time — the child taps “ขั้นต่อไป” (ผู้ใช้ขอ: ให้เด็กกดเอง ทีละอัน) */
     const sp = document.querySelector('#stage .speech'), hands = !!sp && /^\s*(ลงมือเอง|ลองปรับเอง)/.test(sp.textContent); /* v451 (ผู้ใช้ไม่ชอบ): หน้า “ลงมือเอง” คำอธิบายที่ขึ้นตามที่เด็กแตะ แสดงครบทันที ไม่มีปุ่ม “ขั้นต่อไป” */
+    el.classList.toggle('stg-hands', hands); /* v454: หน้าลงมือเอง ไม่มีเลขลำดับหน้าบรรทัด */
     const tap = parts.length >= 2 && !hands && el.closest('.visual') && !el.closest('.qsim, .prac, .speech, .bubble, .lrn-page');
     const shown = tap ? Math.min(parts.length, live ? Math.max(1, +el.dataset.stgShow || 1) : 1) : parts.length; if (tap) el.dataset.stgShow = shown;
     el.dataset.stgBusy = 1; el.innerHTML = parts.map((p, i) => { const body = isKv && rows[i] ? rows[i] : p, cls = 'stg-line' + (isKv && rows[i] ? ' kv' : '') + (live ? ' now' : ''); return live ? `<span class="${cls}">${body}</span>` : `<span class="${cls}" style="animation-delay:${i * .6}s">${body}</span>`; }).join(''); el.classList.add('stg'); el.classList.toggle('stg-kv', isKv);
