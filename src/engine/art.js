@@ -321,33 +321,48 @@ function starArt(on, cls = '') {
   return s;
 }
 
-/* ---------- mascot: น้องเจี๊ยบ (moods: happy · wow · sad · think) ---------- */
+/* ---------- mascot: Stella ดาวน้อยของ The Ascent (v459 ผู้ใช้ให้มา แทนน้องเจี๊ยบ) ----------
+   moods: happy (ยิ้ม) · wow (เชียร์ ตอบถูก) · sad (มุ่งมั่น “ลองใหม่” ตอนตอบผิด) · think (คิด คำใบ้) · hero (ถือธง หมุดบนแผนที่) · rest (หลับ)
+   v462 เพิ่ม: wave (โบกมือ หน้าต้อนรับ/หน้าแรก) · oops (เฉลยหลังตอบผิด) · proud (แก้ถูกหลังตอบผิด) · celebrate (ผ่านด่าน/เรียนครบ) · ทุกอารมณ์ขยับได้ (CSS .stella.mood-*)
+   รูปต้นฉบับ viewBox -150 -140 300 270 → ย่อลงกรอบ 0 0 120 120 เดิม (class m-svg m-body m-eyes m-shadow คงเดิม ให้ท่าทางขยับเหมือนเดิม) */
+const STELLA_INK = '#1B1538';
+const STELLA_STAR = '<polygon points="0,-120 34.1,-46.9 114.1,-37.1 55.2,17.9 70.5,97.1 0,58 -70.5,97.1 -55.2,17.9 -114.1,-37.1 -34.1,-46.9" fill="#FFCB3D" stroke="#FFCB3D" stroke-width="30" stroke-linejoin="round"/>'
+  + `<ellipse cx="-76" cy="106" rx="22" ry="14" fill="${STELLA_INK}"/><ellipse cx="76" cy="106" rx="22" ry="14" fill="${STELLA_INK}"/>`;
+const STELLA_CHEEK = '<ellipse cx="-44" cy="16" rx="11" ry="6.5" fill="#FFA8BA"/><ellipse cx="44" cy="16" rx="11" ry="6.5" fill="#FFA8BA"/>';
+const STELLA_EYES = `<g class="m-eyes"><ellipse cx="-22" cy="-6" rx="10" ry="14" fill="${STELLA_INK}"/><ellipse cx="22" cy="-6" rx="10" ry="14" fill="${STELLA_INK}"/><circle cx="-18" cy="-11" r="3.5" fill="#fff"/><circle cx="26" cy="-11" r="3.5" fill="#fff"/></g>`;
+const STELLA_SMILE = `<path d="M-14 18 Q0 32 14 18" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>`;
+const STELLA = {
+  happy: { rot: -8, face: STELLA_EYES + STELLA_CHEEK + STELLA_SMILE },
+  wow: { rot: 6, pre: `<path d="M-128 -96 L-112 -80 M-136 -60 L-116 -60 M128 -96 L112 -80 M136 -60 L116 -60" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>`,
+    face: `<path d="M-34 -2 Q-22 -20 -10 -2 M10 -2 Q22 -20 34 -2" fill="none" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/>` + STELLA_CHEEK + `<path d="M-18 14 Q0 44 18 14 Z" fill="${STELLA_INK}" stroke="${STELLA_INK}" stroke-width="4" stroke-linejoin="round"/>` },
+  sad: { rot: -14, face: `<path d="M-36 -30 L-12 -20 M36 -30 L12 -20" fill="none" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/><g class="m-eyes"><ellipse cx="-22" cy="-2" rx="9" ry="11" fill="${STELLA_INK}"/><ellipse cx="22" cy="-2" rx="9" ry="11" fill="${STELLA_INK}"/><circle cx="-19" cy="-6" r="3" fill="#fff"/><circle cx="25" cy="-6" r="3" fill="#fff"/></g><path d="M-12 24 Q0 20 12 24" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>` },
+  /* คิด (เพิ่มเอง): ตามองขึ้นขวา คิ้วข้างหนึ่งยก ปากเล็ก + จุดความคิด 3 จุด */
+  think: { rot: -4, pre: `<circle class="st-dot d2" cx="104" cy="-92" r="7" fill="#B3AECB"/><circle class="st-dot d3" cx="122" cy="-114" r="10" fill="#8E89A8"/><circle class="st-dot d1" cx="96" cy="-70" r="4.5" fill="#CFCAE0"/>`,
+    face: `<path d="M8 -36 Q22 -44 36 -34" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/><g class="m-eyes"><ellipse cx="-20" cy="-6" rx="9" ry="13" fill="${STELLA_INK}"/><ellipse cx="24" cy="-6" rx="9" ry="13" fill="${STELLA_INK}"/><circle cx="-15" cy="-13" r="3.5" fill="#fff"/><circle cx="29" cy="-13" r="3.5" fill="#fff"/></g>` + STELLA_CHEEK + `<path d="M2 22 Q9 18 16 22" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>` },
+  hero: { rot: -10, pre: `<line x1="110" y1="-36" x2="140" y2="-158" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/><path class="st-flag" d="M140 -158 L184 -142 L136 -122 Z" fill="${STELLA_INK}" stroke="${STELLA_INK}" stroke-width="6" stroke-linejoin="round"/>`,
+    face: STELLA_EYES + '<ellipse cx="-44" cy="16" rx="11" ry="6.5" fill="#FF8FA8" opacity=".7"/><ellipse cx="44" cy="16" rx="11" ry="6.5" fill="#FF8FA8" opacity=".7"/>' + STELLA_SMILE },
+  /* v462 (ผู้ใช้ขอ: ศึกษา Stella แล้วสร้างอารมณ์เพิ่มให้เข้ากับเกม) */
+  /* โบกมือทักทาย (หน้าต้อนรับ / หน้าแรกของบทเรียน): ยิ้มกว้าง + เส้นโบกที่แฉกขวาบน */
+  wave: { rot: -8, pre: `<g class="st-wl"><path d="M132 -78 Q148 -60 138 -40" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/><path d="M152 -94 Q172 -64 158 -32" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round" opacity=".55"/></g>`,
+    face: STELLA_EYES + STELLA_CHEEK + `<path d="M-17 15 Q0 38 17 15 Z" fill="${STELLA_INK}" stroke="${STELLA_INK}" stroke-width="4" stroke-linejoin="round"/><path d="M-8 27 Q0 33 8 27" fill="#FF8FA8"/>` },
+  /* อุ๊ปส์ (เฉลยหลังตอบผิด / หมดเวลา): ตาโต คิ้วยก ปากกลม เหงื่อหยด */
+  oops: { rot: 4, pre: '<path class="st-drop" d="M-98 -74 q-17 26 0 34 q17 -8 0 -34 z" fill="#8CCBF5" stroke="#4E9BD6" stroke-width="3"/>',
+    face: `<path d="M-36 -34 Q-24 -42 -10 -36 M10 -36 Q24 -42 36 -34" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/><g class="m-eyes"><ellipse cx="-22" cy="-6" rx="11" ry="13" fill="#fff" stroke="${STELLA_INK}" stroke-width="4"/><ellipse cx="22" cy="-6" rx="11" ry="13" fill="#fff" stroke="${STELLA_INK}" stroke-width="4"/><circle cx="-22" cy="-4" r="6" fill="${STELLA_INK}"/><circle cx="22" cy="-4" r="6" fill="${STELLA_INK}"/></g>` + STELLA_CHEEK + `<ellipse cx="0" cy="24" rx="7" ry="8" fill="${STELLA_INK}"/>` },
+  /* ภูมิใจ (แก้ถูกหลังตอบผิด): ตายิ้มปิด + ประกายวิบวับ */
+  proud: { rot: -6, pre: ['M-128 -92', 'M128 -104', 'M148 22'].map((m, i) => `<path class="st-spark s${i}" d="${m} l6 -16 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 z" fill="#FFB020"/>`).join(''),
+    face: `<path d="M-34 -4 Q-22 -18 -10 -4 M10 -4 Q22 -18 34 -4" fill="none" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/>` + STELLA_CHEEK + `<path d="M-15 16 Q0 31 15 16" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>` },
+  /* ฉลอง (ผ่านด่าน / เรียนครบ): เชียร์ + กระดาษสีโปรย */
+  celebrate: { rot: 6, pre: [['#E5487A', -130, -120, 20], ['#3F8BDB', -80, -150, -25], ['#1B8862', 90, -150, 35], ['#FFB020', 140, -110, -15], ['#7E6ED6', -150, -40, 40], ['#FF8A3D', 150, -30, -30]].map(([c, x, y, r], i) => `<rect class="st-conf c${i}" x="${x}" y="${y}" width="16" height="9" rx="2" fill="${c}" transform="rotate(${r} ${x + 8} ${y + 4})"/>`).join('')
+    + `<path d="M-128 -86 L-112 -70 M-136 -50 L-116 -50 M128 -86 L112 -70 M136 -50 L116 -50" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>`,
+    face: `<path d="M-34 -2 Q-22 -20 -10 -2 M10 -2 Q22 -20 34 -2" fill="none" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/>` + STELLA_CHEEK + `<path d="M-18 14 Q0 44 18 14 Z" fill="${STELLA_INK}" stroke="${STELLA_INK}" stroke-width="4" stroke-linejoin="round"/>` },
+  rest: { rot: -4, pre: '<text class="st-z z1" x="92" y="-92" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="34" fill="#8E89A8">z</text><text class="st-z z2" x="118" y="-118" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="24" fill="#B3AECB">z</text>',
+    face: `<path d="M-34 -6 Q-22 6 -10 -6 M10 -6 Q22 6 34 -6" fill="none" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/>` + STELLA_CHEEK + `<circle cx="0" cy="24" r="6" fill="${STELLA_INK}"/>` }
+};
 function mascotSVG(mood = 'happy') {
-  const eyes = {
-    happy: '<g class="m-eyes"><ellipse cx="47" cy="56" rx="4.2" ry="5.4" fill="#2B2550"/><ellipse cx="73" cy="56" rx="4.2" ry="5.4" fill="#2B2550"/><circle cx="45.6" cy="53.8" r="1.6" fill="#fff"/><circle cx="71.6" cy="53.8" r="1.6" fill="#fff"/></g>',
-    wow: '<g class="m-eyes"><ellipse cx="47" cy="55" rx="5.2" ry="6.6" fill="#2B2550"/><ellipse cx="73" cy="55" rx="5.2" ry="6.6" fill="#2B2550"/><circle cx="45" cy="52.3" r="2.2" fill="#fff"/><circle cx="71" cy="52.3" r="2.2" fill="#fff"/><circle cx="49" cy="58" r="1" fill="#fff"/><circle cx="75" cy="58" r="1" fill="#fff"/></g>',
-    sad: '<g class="m-eyes"><ellipse cx="47" cy="58" rx="4" ry="4.6" fill="#2B2550"/><ellipse cx="73" cy="58" rx="4" ry="4.6" fill="#2B2550"/><circle cx="45.8" cy="56.4" r="1.4" fill="#fff"/><circle cx="71.8" cy="56.4" r="1.4" fill="#fff"/></g><path d="M40 48 q6 -3 11 0 M69 48 q5 -3 11 0" stroke="#B9822A" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-    think: '<g class="m-eyes"><path d="M42 57 q5 -5 10 0 M68 57 q5 -5 10 0" stroke="#2B2550" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
-  }[mood] || '';
-  const beak = mood === 'wow' ? '<ellipse cx="60" cy="68" rx="6" ry="6.5" fill="#E8742A"/><path d="M53 66 q7 -6 14 0" fill="#FFA14A"/>'
-    : mood === 'sad' ? '<path d="M54 68 l6 -3 l6 3 l-6 4 z" fill="#FFA14A" stroke="#D9732A" stroke-width="1.4" stroke-linejoin="round"/>'
-      : '<path d="M53 64 l7 -3 l7 3 l-7 8 z" fill="#FFA14A" stroke="#D9732A" stroke-width="1.4" stroke-linejoin="round"/>';
-  const wings = mood === 'wow'
-    ? '<path class="m-wl" d="M22 66 q-14 -10 -14 -24 q12 4 18 16 z" fill="url(#g-yellow)" stroke="#D18E1C" stroke-width="1.8" stroke-linejoin="round"/><path class="m-wr" d="M98 66 q14 -10 14 -24 q-12 4 -18 16 z" fill="url(#g-yellow)" stroke="#D18E1C" stroke-width="1.8" stroke-linejoin="round"/>'
-    : '<path class="m-wl" d="M22 64 q-12 6 -9 18 q10 -2 14 -10 z" fill="url(#g-yellow)" stroke="#D18E1C" stroke-width="1.8" stroke-linejoin="round"/><path class="m-wr" d="M98 64 q12 6 9 18 q-10 -2 -14 -10 z" fill="url(#g-yellow)" stroke="#D18E1C" stroke-width="1.8" stroke-linejoin="round"/>';
-  return `<svg viewBox="0 0 120 120" class="m-svg" aria-hidden="true">
-  <ellipse class="m-shadow" cx="60" cy="113" rx="30" ry="4.5" fill="#2B2550" opacity=".12"/>
-  <g class="m-body">
-    <path d="M53 18 q4 -12 10 -3 q5 -9 9 1" fill="none" stroke="#D18E1C" stroke-width="2.6" stroke-linecap="round"/>
-    ${wings}
-    <path d="M60 18 C 88 18 101 42 101 66 C 101 92 83 106 60 106 C 37 106 19 92 19 66 C 19 42 32 18 60 18 Z" fill="url(#g-yellow)" stroke="#D18E1C" stroke-width="2"/>
-    <ellipse cx="42" cy="36" rx="12" ry="7" transform="rotate(-28 42 36)" fill="#fff" opacity=".5"/>
-    <ellipse cx="60" cy="88" rx="22" ry="13" fill="#FFF6D2" opacity=".75"/>
-    ${eyes}
-    <ellipse cx="36" cy="69" rx="6" ry="3.6" fill="#FF8FA3" opacity=".6"/><ellipse cx="84" cy="69" rx="6" ry="3.6" fill="#FF8FA3" opacity=".6"/>
-    ${beak}
-    <path d="M49 106 v6 m-5 0 h10 M71 106 v6 m-5 0 h10" stroke="#F08A2E" stroke-width="3" stroke-linecap="round"/>
-  </g></svg>`;
+  const M = STELLA[mood] || STELLA.happy;
+  return `<svg viewBox="0 0 120 120" class="m-svg stella mood-${STELLA[mood] ? mood : 'happy'}" aria-hidden="true">
+  <ellipse class="m-shadow" cx="60" cy="110" rx="34" ry="4.5" fill="${STELLA_INK}" opacity=".12"/>
+  <g class="m-body"><g transform="translate(60 61) scale(.355)">${M.pre || ''}<g transform="rotate(${M.rot})">${STELLA_STAR}${M.face}</g></g></g></svg>`;
 }
 
 /* ---------- map scenery ---------- */

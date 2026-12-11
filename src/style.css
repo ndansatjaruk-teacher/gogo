@@ -5745,3 +5745,38 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 /* v461 ตัวเลือกประโยคยาวในเกมเสริม: ตัดบรรทัดอยู่ในกรอบ ไม่ล้น */
 .pw1-o.ad1-sent{white-space:normal;overflow-wrap:anywhere}
 .pw1-o.ad1-sent.ad1-long{height:auto!important;min-height:64px;line-height:1.2!important;display:flex;align-items:center;justify-content:center;font-size:21px!important;padding:6px 12px!important;text-wrap:balance}
+/* v462 Stella ขยับตามอารมณ์ (art.js STELLA · mascotSVG ใส่ class mood-*) — เล่นท่าหลัก 1–2 ครั้ง แล้วกลับไปหายใจ (idle) */
+.mascot .stella .m-body{transform-origin:60px 106px}
+.mascot .stella.mood-wave .m-body{animation:stWave 1.4s ease-in-out,idle 3.2s var(--ease) 1.4s infinite}
+.mascot .stella.mood-wow .m-body,.mascot .stella.mood-celebrate .m-body{animation:stJump .6s cubic-bezier(.3,1.6,.5,1) 2,idle 3.2s var(--ease) 1.2s infinite}
+.mascot .stella.mood-sad .m-body{animation:stLean .7s ease-out,idle 3.2s var(--ease) .7s infinite}
+.mascot .stella.mood-oops .m-body{animation:stShake .5s ease-in-out,idle 3.2s var(--ease) .5s infinite}
+.mascot .stella.mood-proud .m-body{animation:stPuff .9s ease-out,idle 3.2s var(--ease) .9s infinite}
+.mascot .stella.mood-think .m-body{animation:stTilt 3s ease-in-out infinite}
+.mascot .stella.mood-rest .m-body{animation:stBreath 3.6s ease-in-out infinite}
+.mascot .stella.mood-hero .m-body{animation:idle 3.2s var(--ease) infinite}
+@keyframes stWave{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}35%{transform:rotate(9deg)}55%{transform:rotate(-7deg)}75%{transform:rotate(6deg)}}
+@keyframes stJump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.9)}55%{transform:translateY(-14px) scale(.95,1.06)}80%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes stLean{0%{transform:rotate(0)}40%{transform:rotate(-6deg) translateX(-3px)}100%{transform:rotate(0)}}
+@keyframes stShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(3deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes stPuff{0%{transform:scale(1)}35%{transform:scale(1.12)}65%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes stTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@keyframes stBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+.mascot .stella .st-wl{animation:stBlink .5s steps(2) 3;transform-box:fill-box}
+.mascot .stella .st-drop{transform-box:fill-box;transform-origin:center top;animation:stDrop 1.6s ease-in infinite}
+.mascot .stella .st-spark{transform-box:fill-box;transform-origin:center;animation:stTwinkle 1.4s ease-in-out infinite}
+.mascot .stella .st-spark.s1{animation-delay:.45s}.mascot .stella .st-spark.s2{animation-delay:.9s}
+.mascot .stella .st-conf{transform-box:fill-box;transform-origin:center;animation:stConf 1.8s ease-in infinite}
+.mascot .stella .st-conf.c1{animation-delay:.3s}.mascot .stella .st-conf.c2{animation-delay:.6s}.mascot .stella .st-conf.c3{animation-delay:.9s}.mascot .stella .st-conf.c4{animation-delay:1.2s}.mascot .stella .st-conf.c5{animation-delay:1.5s}
+.mascot .stella .st-dot{transform-box:fill-box;transform-origin:center;animation:stDot 1.8s ease-in-out infinite}
+.mascot .stella .st-dot.d2{animation-delay:.3s}.mascot .stella .st-dot.d3{animation-delay:.6s}
+.mascot .stella .st-z{animation:stZ 2.4s ease-in-out infinite}.mascot .stella .st-z.z2{animation-delay:1.2s}
+.mascot .stella .st-flag{transform-box:fill-box;transform-origin:0 50%;animation:stFlag 1s ease-in-out infinite alternate}
+@keyframes stBlink{0%{opacity:1}50%{opacity:.15}100%{opacity:1}}
+@keyframes stDrop{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+@keyframes stTwinkle{0%,100%{transform:scale(.4) rotate(0);opacity:.3}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+@keyframes stConf{0%{transform:translateY(-10px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(60px) rotate(220deg);opacity:0}}
+@keyframes stDot{0%,100%{transform:scale(.7);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+@keyframes stZ{0%{transform:translate(0,6px);opacity:0}30%{opacity:1}100%{transform:translate(8px,-14px);opacity:0}}
+@keyframes stFlag{0%{transform:skewY(-8deg) scaleX(.92)}100%{transform:skewY(6deg) scaleX(1.04)}}
+@media (prefers-reduced-motion:reduce){.mascot .stella *,.mascot .stella .m-body{animation:none!important}}

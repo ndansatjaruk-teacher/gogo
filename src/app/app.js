@@ -101,7 +101,7 @@ function levelToken(L, i, state, opts = {}) {
   const tok = h('div', { class: 'token' }, state === 'locked' ? icon('lock') : L.boss ? icon('crown') : L.bonus ? icon('star') : h('span', { class: 'n' }, L.no));
   const stand = h('div', { class: 'stand' }, h('div', { class: 'ground' }), tok, state === 'done' ? h('span', { class: 'tag' }, icon('check')) : null);
   const el = h(opts.static ? 'div' : 'button', { class: `lvl ${state}${L.bonus ? ' bonus' : ''}${L.boss ? ' boss' : ''}`, style: { ...toneVars(L), '--fd': (i % 4) * .5 + 's' }, 'aria-label': `${kindLabel(L)} ${L.short}` },
-    state === 'current' && !opts.static ? h('div', { class: 'pin' }, mascot('happy')) : null,
+    state === 'current' && !opts.static ? h('div', { class: 'pin' }, mascot('hero')) : null, /* v461 Stella ถือธง */
     stand,
     opts.static ? null : h('div', { class: 'stars' }, [0, 1, 2].map(k => starArt(k < st))),
     opts.static ? null : h('div', { class: 'name' + (L.place ? ' place' : '') }, L.place ? [h('b', null, L.place), h('small', null, L.short)] : L.short));
@@ -715,13 +715,13 @@ function startTeach(li, at = 0, seen = false) {
     const card = h('div', { class: 'card stage-card teach-card', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, bub, vis);
     stage.append(h('div', { class: 'screen teach' + (dir < 0 ? ' back' : '') }, card, hint));
     if (i < L.teach.length) {
-      const s = L.teach[i]; bub.set(s.t, null, 'happy'); window.__teachBub = bub; mountStep(s); say(s.s || s.t);
+      const s = L.teach[i]; bub.set(s.t, null, i === 0 ? 'wave' : 'happy'); /* v462 Stella โบกมือหน้าแรก */ window.__teachBub = bub; mountStep(s); say(s.s || s.t);
       if (vis.querySelector('.ia, button, canvas, .tappable')) bub.querySelector('.speech').insertBefore(h('button', { class: 'btn sm restart ia', 'aria-label': 'เริ่มใหม่', onclick: e => { e.stopPropagation(); sfx.page(); mountStep(s); vis.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 300 }); } }, icon('replay'), 'เริ่มใหม่'), bub.querySelector('.spk'));
       next.firstChild.textContent = 'ถัดไป';
     } else {
       gate = null; setLock(false);
-      bub.set('เก่งมาก! เรียนครบแล้ว ไปเล่นเกมผ่านด่านกันเลย', 'good', 'wow'); say('เก่งมาก เรียนครบแล้ว ไปเล่นเกมผ่านด่านกันเลย');
-      vis.append(h('div', { class: 'colstack' }, mascot('wow', 'big'), h('button', { class: 'btn accent lg ia', onclick: e => { e.stopPropagation(); startGame(li); } }, icon('game'), 'เริ่มเกม')));
+      bub.set('เก่งมาก! เรียนครบแล้ว ไปเล่นเกมผ่านด่านกันเลย', 'good', 'celebrate'); say('เก่งมาก เรียนครบแล้ว ไปเล่นเกมผ่านด่านกันเลย');
+      vis.append(h('div', { class: 'colstack' }, mascot('celebrate', 'big'), h('button', { class: 'btn accent lg ia', onclick: e => { e.stopPropagation(); startGame(li); } }, icon('game'), 'เริ่มเกม')));
       hint.style.visibility = 'hidden';
       next.firstChild.textContent = 'เริ่มเกม';
     }
@@ -1123,7 +1123,7 @@ function startGame(li) {
           done = true; qh && qh.done(); markAns(body, true); if (!attempts) firstTry++; else missed.push(q.say || q.prompt);
           sfx.ok(); const praise = pick(['ถูกต้อง! เก่งมาก', 'เยี่ยมไปเลย!', 'สุดยอด!', 'ถูกต้องแล้ว เก่งจัง']);
           const why = attempts && lastWhy ? `<div class="whyx"><b>ทำไมคำตอบก่อนหน้านี้ผิด</b> ${lastWhy}</div>` : ''; // wrong first, right later → still explain the mistake (ผู้ใช้ขอ)
-          if (why) { bub.set(why, 'fix', 'wow'); say(String(lastWhy).replace(/<[^>]+>/g, '')); } /* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก → ไม่ต้องมีโจทย์และคำชม เหลือแค่คำอธิบาย บนพื้นสีแดงอ่อน */
+          if (why) { bub.set(why, 'fix', 'proud'); say(String(lastWhy).replace(/<[^>]+>/g, '')); } /* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก → ไม่ต้องมีโจทย์และคำชม เหลือแค่คำอธิบาย บนพื้นสีแดงอ่อน */
           else { bub.set(q.prompt + `<div class="bsub">${attempts ? 'ถูกต้องแล้ว! แก้ได้เก่งมาก' : praise}</div>`, 'good', 'wow'); say(attempts ? 'ถูกต้องแล้ว' : praise); }
           try { ctx.onRight && ctx.onRight(); } catch (e) { console.warn('onRight', e); } // a failing after-effect must never block “ข้อต่อไป”
           card.querySelectorAll('.ans').forEach(a => a.reveal && a.classList.add('done'));
@@ -1137,7 +1137,7 @@ function startGame(li) {
           attempts++; { const pk = ctx.__pick; ctx.__pick = null; const hs = hint ? String(hint) : ''; if (hs || pk) lastWhy = (pk && pk.length < 60 ? `เลือก “${pk}” ซึ่งไม่ถูก` + (hs ? ' — ' : '') : '') + hs; } sfx.no(); markAns(body, false); const r = tryStep(attempts, hint, body); if (qh && qh.hint && hint && !hintLeaks(String(hint), body)) qh.hint(hint); /* v208: ? บอกคำใบ้หลังตอบผิด */
           if (r.reveal) { // 3rd wrong try: show the answer, then move on
             done = true; qh && qh.done(); missed.push(q.say || q.prompt); revealAll(body, ctx, q); awaiting = true;
-            bub.set(q.prompt + `<div class="bsub">${r.html}</div>`, 'bad', 'think'); say(r.say);
+            bub.set(q.prompt + `<div class="bsub">${r.html}</div>`, 'bad', 'oops'); say(r.say);
             pbar.firstChild.style.width = ((i + 1) / qs.length * 100) + '%';
             document.body.append(h('div', { class: 'sheet rv-sheet' }, h('span', { class: 'ok' }, icon('eye')), h('span', { class: 't' }, 'ดูเฉลยแล้ว จำไว้นะ'),
               h('button', { class: 'btn primary', onclick: e => { e.stopPropagation(); advance(); } }, h('span', null, i + 1 < qs.length ? 'ข้อต่อไป' : 'ดูผล'), icon(i + 1 < qs.length ? 'right' : 'trophy'))));
@@ -1165,7 +1165,7 @@ function startGame(li) {
     const msg = stars === 3 ? 'ยอดเยี่ยม! ผ่านด่านแบบเต็มดาว' : stars === 2 ? 'เก่งมาก! ผ่านด่านแล้ว' : 'ผ่านด่านแล้ว!';
     say(msg + (stars < 3 ? ' ลองเล่นอีกครั้งเพื่อเก็บดาวเพิ่มนะ' : ''));
     stage.append(h('div', { class: 'screen result' },
-      h('div', { class: 'halo' }, mascot('wow', 'big react-hop')),
+      h('div', { class: 'halo' }, mascot('celebrate', 'big react-hop')),
       h('div', { class: 'bigstars' }, [0, 1, 2].map(k => { const s = starArt(k < stars); s.style.animationDelay = 300 + k * 220 + 'ms'; return s; })),
       h('h2', null, msg),
       h('div', { class: 'sub' }, `ตอบถูกตั้งแต่ครั้งแรก ${firstTry} จาก ${qs.length} ข้อ`, stars < 3 ? ' · เล่นอีกครั้งเพื่อเก็บดาวเพิ่มได้' : ''),
