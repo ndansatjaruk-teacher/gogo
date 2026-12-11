@@ -5703,6 +5703,32 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .c7lab-row{gap:10px;flex-wrap:wrap;justify-content:center}
 .c7lab-b{display:inline-flex;align-items:center;gap:6px;font-size:17px}
 .c7lab-b.on{box-shadow:inset 0 0 0 2.5px #1B8862;background:#E8F8EF}
+/* v458 คำอธิบายจัดวางเฉพาะเรื่อง (nxRows / nxEq / nxVs) */
+.nx{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;font-size:1.1em}
+.nx-h{font-weight:800;color:var(--ink-2);font-size:.92em}
+.nx-t{border-collapse:collapse}
+.nx-t td{padding:3px 6px;vertical-align:middle}
+.nx-t td.k{color:var(--ink);font-weight:500}
+.nx-t td.v{text-align:right;font-weight:800;font-family:var(--font-num);white-space:nowrap;padding-left:14px}
+.nx-t td.n{color:var(--ink-2);font-size:.9em;padding-left:10px}
+.nx-t td.op{color:var(--ink-2);font-weight:800;text-align:center;width:1.1em}
+.nx-t tr.tot td{border-top:2.5px solid var(--ink);padding-top:8px}
+.nx-t tr.em td.v{color:#1B8862}
+.nx-t tr.bad td.v{color:#D23F4E}
+.nx-t b.ring{display:inline-flex;align-items:center;justify-content:center;min-width:2.6em;height:2em;border-radius:999px;box-shadow:inset 0 0 0 2.5px #E5487A;color:#C2185B;padding:0 .45em}
+.nx-t.nx-eq td.l{text-align:right;font-weight:700;white-space:nowrap}
+.nx-t.nx-eq td.r{text-align:left;font-weight:700;white-space:nowrap}
+.nx-t.nx-eq td.op{color:var(--ink)}
+.nx-t tr.rel td{text-align:center;font-weight:800;color:#C2185B;padding:4px 0}
+.nx-f{font-weight:700}
+.nx-f.s{font-weight:500;color:var(--ink-2);font-size:.95em}
+.fnote .nx b{color:inherit}
+/* v458: หน้าลงมือเอง ข้อความแบ่งบรรทัดธรรมดา (ไม่มีจุด ไม่มีกล่องฟ้าแต่ละบรรทัด) */
+.fnote.stg.stg-hands .stg-line{background:none!important;box-shadow:none!important;padding:2px 0!important;text-align:left}
+.fnote.stg.stg-hands .stg-line::before{content:none!important}
+.fnote.stg.stg-hands .stg-line + .stg-line{margin-top:6px}
+.fnote.stg.stg-hands .stg-line:last-child:not(:first-child){font-weight:700}
+.nx-clk{display:flex;align-items:flex-start;gap:6px;font-family:var(--font-num)}.nx-clk span{display:flex;flex-direction:column;align-items:center}.nx-clk b{font-size:1.9em;line-height:1.1}.nx-clk b.c{font-size:1.9em;line-height:1.1}.nx-clk i{font-style:normal;font-size:.8em;color:var(--ink-2);font-weight:700}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -9020,6 +9046,19 @@ function cvnBoard(o) {
   return box;
 }
 
+/* =========================================================
+   v458 (ผู้ใช้ขอ): คำอธิบายในหน้าลงมือเองแบบ “จัดวางเฉพาะเรื่อง” แทนรายการ bullet
+   nxRows(rows, foot)  ตาราง ชื่อ | ค่า (ค่าชิดขวา) · แถว { op: '+', k, v, tot: true (ขีดเส้นรวม + วงค่า), em: true }
+   nxEq(lines, foot)   สมการเรียงบรรทัด จัดเครื่องหมาย = ให้ตรงกัน (ซ้าย | = | ขวา) · บรรทัดขึ้นต้น '=' = ทำต่อจากบรรทัดบน
+   nxVs(a, b, rel, foot) เปรียบเทียบสองสิ่ง: สองแถว แล้วคำเปรียบเทียบตรงกลาง
+   foot = ประโยคสรุป (string หรือ array) อยู่แยกด้านล่าง ไม่มีจุดนำหน้า
+   ========================================================= */
+const nxFoot = f => (Array.isArray(f) ? f : f ? [f] : []).filter(Boolean).map((x, i) => `<div class="nx-f${i ? ' s' : ''}">${x}</div>`).join('');
+const nxRows = (rows, foot, o = {}) => `<div class="nx${o.cls ? ' ' + o.cls : ''}">${o.head ? `<div class="nx-h">${o.head}</div>` : ''}<table class="nx-t">${rows.map(r => `<tr class="${r.tot ? 'tot' : ''}${r.em ? ' em' : ''}${r.bad ? ' bad' : ''}">${o.ops ? `<td class="op">${r.op || ''}</td>` : ''}<td class="k">${r.k}</td><td class="v">${(r.tot || r.hi) && o.ring !== false ? `<b class="ring">${r.v}</b>` : r.v}</td>${r.n != null ? `<td class="n">${r.n}</td>` : ''}</tr>`).join('')}</table>${nxFoot(foot)}</div>`;
+const nxEqAt = s => { let d = 0; for (let k = 0; k < s.length; k++) { const c = s[k]; if (c === '<') d++; else if (c === '>') d--; else if (c === '=' && !d) return k; } return -1; } /* '=' นอกแท็ก HTML */;
+const nxEq = (lines, foot, o = {}) => `<div class="nx${o.cls ? ' ' + o.cls : ''}">${o.head ? `<div class="nx-h">${o.head}</div>` : ''}<table class="nx-t nx-eq">${lines.map(l => { const s = String(l), i = nxEqAt(s), L = i < 0 ? s : s.slice(0, i).trim(), R = i < 0 ? '' : s.slice(i + 1).trim(); return `<tr><td class="l">${L}</td><td class="op">${i < 0 ? '' : '='}</td><td class="r">${R}</td></tr>`; }).join('')}</table>${nxFoot(foot)}</div>`;
+const nxVs = (a, b, rel, foot) => `<div class="nx"><table class="nx-t"><tr><td class="k">${a[0]}</td><td class="v">${a[1]}</td></tr><tr class="rel"><td colspan="2">${rel}</td></tr><tr><td class="k">${b[0]}</td><td class="v">${b[1]}</td></tr></table>${nxFoot(foot)}</div>`;
+
 /* v167 — กระดานกระโดดบนเส้นจำนวน: เริ่มที่ a แล้วแตะทีละช่อง (บวก → ขวา · ลบ → ซ้าย) ครบ b ครั้งจึงได้คำตอบ */
 function hopLine(ctx, a, b, op, lo, hi) { const nl = numberLine(lo, hi, { hi: [a] }), e = eqRow([a, op, b, '=', '?'], { sm: true }), d = op === '+' ? 1 : -1, ans = a + d * b; nl.classList.add('ia', 'tapline', 'hopline'); let cur = a, k = 0;
   const T = [...nl.querySelectorAll('.tick')], tk = n => T[n - lo], dir = op === '+' ? 'ขวา' : 'ซ้าย';
@@ -11927,7 +11966,7 @@ function simConv({ big: BU, small: SU, ratio, max, start, pic = 'bar', steps }) 
     view.innerHTML = pic === 'scale' ? svgScale() : pic === 'jug' ? svgJug() : svgBar();
     const A = Math.floor(v / ratio), B = v % ratio, dec = decStr(Rr(v, ratio));
     read.innerHTML = `<span class="cv-u">${A ? `${fmt(A)} ${BU}` : ''}${A && B ? ' ' : ''}${B || !A ? `${fmt(B)} ${SU}` : ''}</span> <b class="fop">=</b> <span class="cv-u"><b class="dnum">${fmtDec(dec)}</b> ${BU}</span> <b class="fop">=</b> <span class="cv-u"><b class="dnum">${fmt(v)}</b> ${SU}</span>`;
-    out.innerHTML = `1 ${BU} = ${fmt(ratio)} ${SU} → 1 ${SU} = ${fqHTML(1, fmt(ratio))} ${BU} = ${decStr(Rr(1, ratio))} ${BU}`; range.value = v;
+    out.innerHTML = nxEq([`1 ${BU} = ${fmt(ratio)} ${SU}`, `1 ${SU} = ${fqHTML(1, fmt(ratio))} ${BU}`, `= ${decStr(Rr(1, ratio))} ${BU}`], `${SU} → ${BU}: หารด้วย ${fmt(ratio)}`); /* v458 */ range.value = v;
   }
   if (pic !== 'scale' && pic !== 'jug') { let drag = false; const setFrom = e => { const sv = view.querySelector('svg'), r = sv.getBoundingClientRect(), f = Math.max(0, Math.min(1, ((e.clientX - r.left) / r.width * 600 - 20) / 560)); v = Math.round(f * Mx / stp[0]) * stp[0]; draw(); };
     view.classList.add('ia'); view.addEventListener('pointerdown', e => { drag = true; try { view.setPointerCapture(e.pointerId); } catch (_) {} setFrom(e); }); view.addEventListener('pointermove', e => drag && setFrom(e)); view.addEventListener('pointerup', () => { drag = false; sfx.pop(2); }); view.addEventListener('pointercancel', () => drag = false); }
@@ -12397,7 +12436,7 @@ function simBreak(spec, start0 = 0) {
   const full = { ...spec, min: 0, max: spec.max, step: niceStep(spec.max) }; let s0 = start0; const out = fNote(), wrap = h('div');
   const half = Math.round(spec.min / 2 / spec.step) * spec.step, uniq = [...new Set([0, half, spec.min].filter(v => v >= 0))];
   const draw = () => { const sp = s0 ? { ...spec, min: s0, step: niceStep(spec.max - s0) } : full; wrap.innerHTML = ''; wrap.append(dataChart(sp));
-    out.innerHTML = s0 ? `แกนตั้งเริ่มที่ 0 แล้ว<b>ข้าม (ย่น)</b>ไปเริ่มที่ <b>${gNum(s0)}</b> — รอยหยัก ⌇ บอกว่าตัดช่วงนี้ออก ความต่างของแต่ละแท่งจึง<b>เห็นชัดขึ้น</b>` : 'แกนตั้งเริ่มที่ 0 ทุกแท่งสูงเกือบเท่ากัน <b>ดูความต่างยาก</b> — ลองกดย่นระยะ'; };
+    out.innerHTML = s0 ? nxRows([{ k: 'แกนตั้ง', v: `เริ่ม 0 แล้วข้ามไป ${gNum(s0)}` }], ['รอยหยัก ⌇ = ตัดช่วงนี้ออก', 'ความต่างของแต่ละแท่งจึงเห็นชัดขึ้น']) : nxRows([{ k: 'แกนตั้ง', v: 'เริ่มที่ 0' }], ['ทุกแท่งสูงเกือบเท่ากัน ดูความต่างยาก', 'ลองกดย่นระยะ']); }; /* v458 */
   const st = h('div', { class: 'rowstack' }, ...uniq.map(v => { const b = h('button', { class: 'btn sm ia' + (v === s0 ? ' on' : '') }, v ? `เริ่มที่ ${gNum(v)}` : 'เริ่มที่ 0'); b.onclick = e => { e.stopPropagation(); s0 = v; st.querySelectorAll('.btn').forEach(x => x.classList.toggle('on', x === b)); sfx.pop(3); draw(); }; return b; }));
   draw(); return h('div', { class: 'colstack' }, wrap, h('div', { class: 'cap' }, 'ย่นระยะแกนตั้ง:'), st, out);
 }
@@ -12407,14 +12446,14 @@ function simReadBar(spec) {
   const c = dataChart(spec, { onTap: (ci, si) => { picks.push([ci, si]); if (picks.length > 2) picks = [[ci, si]]; sfx.pop(picks.length * 2);
     const v = k => spec.series[picks[k][1]].v[picks[k][0]], nm = k => gCat(spec, picks[k][0]) + (spec.series.length > 1 ? ` (${spec.series[picks[k][1]].name})` : '');
     c.draw({ guide: picks, hl: picks.map(p => p.join(':')), diff: picks.length === 2 ? picks : null });
-    out.innerHTML = picks.length === 1 ? `<b>${nm(0)}</b> = ${gNum(v(0))} ${spec.unit || ''} — ลากสายตาจากปลายแท่งไปที่แกนตั้ง · แตะอีกแท่งเพื่อเปรียบเทียบ` : `${nm(0)} ${gNum(v(0))} · ${nm(1)} ${gNum(v(1))} → ต่างกัน <b>${gNum(Math.abs(v(0) - v(1)))}</b> ${spec.unit || ''}`; } });
+    { const u = spec.unit ? ' ' + spec.unit : ''; if (picks.length === 1) out.innerHTML = nxRows([{ k: nm(0), v: gNum(v(0)) + u }], ['ลากสายตาจากปลายแท่งไปที่แกนตั้ง', 'แตะอีกแท่งเพื่อเปรียบเทียบ']); else { const [a, b] = v(0) >= v(1) ? [0, 1] : [1, 0]; out.innerHTML = nxRows([{ k: nm(a), v: gNum(v(a)) + u }, { op: '−', k: nm(b), v: gNum(v(b)) + u }, { k: 'ต่างกัน', v: gNum(v(a) - v(b)) + u, tot: 1 }], '', { ops: true }); } } } }); /* v458 */
   out.innerHTML = '<b>แตะแท่ง</b>เพื่ออ่านค่า แตะ 2 แท่งเพื่อหาผลต่าง'; return h('div', { class: 'colstack' }, c, out);
 }
 /* double bar chart: legend on/off, tap a category for both values */
 function simDouble(spec) {
   const out = fNote(); let off = [], c;
   const show = ci => { const vs = spec.series.map(se => se.v[ci]); c.draw({ off, hlc: [ci], guide: spec.series.map((_, si) => [ci, si]).filter(([, si]) => !off.includes(si)), hl: spec.series.map((_, si) => ci + ':' + si) });
-    out.innerHTML = `<b>${gCat(spec, ci)}</b>: ` + spec.series.map((se, si) => `<span class="gsw" style="background:${se.col || GCOL[si]}"></span>${se.name} ${gNum(vs[si])}`).join(', ') + (vs.length === 2 ? ` → ต่างกัน <b>${gNum(Math.abs(vs[0] - vs[1]))}</b>` : ''); sfx.pop(ci + 2); };
+    out.innerHTML = nxRows([...spec.series.map((se, si) => ({ k: `<span class="gsw" style="background:${se.col || GCOL[si]}"></span>${se.name}`, v: gNum(vs[si]) })), ...(vs.length === 2 ? [{ k: 'ต่างกัน', v: gNum(Math.abs(vs[0] - vs[1])), tot: 1 }] : [])], '', { head: gCat(spec, ci) }); /* v458 */ sfx.pop(ci + 2); };
   c = dataChart(spec, { onTap: ci => show(ci), onLegend: si => { off = off.includes(si) ? off.filter(x => x !== si) : [...off, si]; if (off.length === spec.series.length) off = []; c.draw({ off }); sfx.tap(); out.innerHTML = `แสดง: ${spec.series.filter((_, k) => !off.includes(k)).map(se => se.name).join(', ')} — สีของแท่งบอกว่าเป็นข้อมูลชุดไหน (ดูที่<b>คำอธิบายสัญลักษณ์</b>)`; } });
   out.innerHTML = 'แตะ<b>กลุ่มแท่ง</b>เพื่ออ่านค่าทั้งสองชุด · แตะ<b>สัญลักษณ์สี</b>ด้านบนเพื่อซ่อน/แสดงข้อมูลแต่ละชุด'; return h('div', { class: 'colstack' }, c, out);
 }
@@ -12422,14 +12461,14 @@ function simDouble(spec) {
 function simLineRead(spec) {
   const out = fNote(); const vs = spec.series[0].v; let c;
   c = dataChart(spec, { nearest: true, onTap: ci => { const prev = ci > 0 ? ci - 1 : null; c.draw({ guide: [[ci, 0]], hl: [ci + ':0'], seg: prev });
-    out.innerHTML = `<b>${gCat(spec, ci)}</b> = ${gNum(vs[ci])} ${spec.unit || ''}` + (prev != null ? ` · จาก${gCat(spec, prev)} ${vs[ci] >= vs[prev] ? '<b class="up">เพิ่มขึ้น</b>' : '<b class="dn">ลดลง</b>'} ${gNum(Math.abs(vs[ci] - vs[prev]))} (เส้น${vs[ci] >= vs[prev] ? 'ชันขึ้น' : 'ลาดลง'})` : ''); sfx.pop(ci + 1); } });
+    out.innerHTML = nxRows([{ k: gCat(spec, ci), v: `${gNum(vs[ci])} ${spec.unit || ''}` }, ...(prev != null ? [{ k: `เทียบกับ${gCat(spec, prev)}`, v: (vs[ci] >= vs[prev] ? '<b class="up">เพิ่มขึ้น</b> ' : '<b class="dn">ลดลง</b> ') + gNum(Math.abs(vs[ci] - vs[prev])) }] : [])], prev != null ? `เส้น${vs[ci] >= vs[prev] ? 'ชันขึ้น' : 'ลาดลง'}` : 'จุดแรก — แตะจุดถัดไปเพื่อเทียบ'); /* v458 */ sfx.pop(ci + 1); } });
   out.innerHTML = '<b>แตะจุด</b>บนเส้น — ดูค่า และดูว่าเพิ่มขึ้นหรือลดลงจากจุดก่อนหน้าเท่าไร'; return h('div', { class: 'colstack' }, c, out);
 }
 /* step-by-step writing: table → builder → check */
 function simBuild(spec, notes) {
   const b = chartBuilder(spec, { empty: spec.kind === 'line' }), out = fNote(), list = h('div', { class: 'colstack fstory' });
   (notes || []).forEach(([lab, body]) => list.append(h('div', { class: 'fst-row' }, h('b', null, lab), h('span', { html: body }))));
-  const btn = h('button', { class: 'btn primary ia', onclick: e => { e.stopPropagation(); const w = b.check(); if (!w.length) { btn.remove(); out.innerHTML = '<b>ถูกต้องทั้งหมด!</b> ' + (spec.kind === 'line' ? 'จุดทุกจุดตรงกับข้อมูล แล้วลากเส้นต่อจุด' : 'ทุกแท่งสูงตรงกับข้อมูล'); sfx.ok(); say('ถูกต้องทั้งหมด', true); } else { sfx.no(); out.innerHTML = `ยังไม่ตรง <b>${w.length}</b> ${spec.kind === 'line' ? 'จุด' : 'แท่ง'} — ดูว่าเส้นตารางแต่ละเส้นมีค่าเท่าไร แล้วลากใหม่`; } } }, icon('check'), 'ตรวจ');
+  const btn = h('button', { class: 'btn primary ia', onclick: e => { e.stopPropagation(); const w = b.check(); if (!w.length) { btn.remove(); out.innerHTML = nxRows([{ k: 'ตรวจแล้ว', v: `ตรงทั้ง ${spec.series[0].v.length} ${spec.kind === 'line' ? 'จุด' : 'แท่ง'}`, hi: 1 }], ['ถูกต้องทั้งหมด!', spec.kind === 'line' ? 'จุดทุกจุดตรงกับข้อมูล แล้วลากเส้นต่อจุด' : 'ทุกแท่งสูงตรงกับข้อมูล']); /* v458 */ sfx.ok(); say('ถูกต้องทั้งหมด', true); } else { sfx.no(); out.innerHTML = `ยังไม่ตรง <b>${w.length}</b> ${spec.kind === 'line' ? 'จุด' : 'แท่ง'} — ดูว่าเส้นตารางแต่ละเส้นมีค่าเท่าไร แล้วลากใหม่`; } } }, icon('check'), 'ตรวจ');
   const help = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); b.fill(); sfx.page(); out.innerHTML = 'ดูเฉลยแล้ว — กด “ตรวจ” เพื่อยืนยัน'; } }, icon('eye'), 'ดูเฉลย');
   out.innerHTML = `ลาก${spec.kind === 'line' ? 'จุด' : 'แท่ง'}ขึ้นลงให้ตัวเลขตรงกับตาราง แล้วกด “ตรวจ”`;
   return h('div', { class: 'gside' }, b, h('div', { class: 'colstack gside-r' }, gTable(spec, { sm: true, notitle: true }), list, h('div', { class: 'rowstack' }, btn, help), out));
@@ -13293,7 +13332,7 @@ function simPerp() {
   const big = h('div', { class: 'fbig g6big' }), out = fNote();
   const fig = dragFig(st, s => ({ arcs: [1, 2, 3, 4], vals: { 1: true, 2: true, 3: true, 4: true }, hl: s.phi === 90 ? { 1: 'c', 2: 'c', 3: 'c', 4: 'c' } : { 2: 'a', 3: 'a', 1: 'b', 4: 'b' } }), { onChange: () => { info(); syncAll(); }, snap90: true });
   const info = () => { const p = st.phi; big.innerHTML = p === 90 ? '<b class="g6ok">AB ⊥ CD</b> (ตั้งฉากกัน)' : `มุมที่เกิดขึ้น ${p}° และ ${180 - p}°`;
-    out.innerHTML = p === 90 ? 'มุมทั้ง 4 มุมเป็น<b>มุมฉาก (90°)</b> → เส้นตรงสองเส้น<b>ตั้งฉากกัน</b> เขียน AB ⊥ CD' : `ยังไม่ตั้งฉาก — มุมคู่ที่อยู่ติดกันรวมกันได้ 180° (${p} + ${180 - p}) ลาก<b>จุดสีม่วง</b>ให้ได้ 90°`; };
+    out.innerHTML = p === 90 ? nxRows([{ k: 'มุมทั้ง 4 มุม', v: '90° (มุมฉาก)', hi: 1 }], ['เส้นตรงสองเส้นตั้งฉากกัน', 'เขียนว่า AB ⊥ CD']) : nxRows([{ k: 'มุมคู่ที่อยู่ติดกัน', v: `${p}° + ${180 - p}° = 180°` }], ['ยังไม่ตั้งฉาก', 'ลากจุดสีม่วงให้ได้ 90°']); }; /* v458 */
   const sp = g6step('มุม (องศา)', () => st.phi, x => st.phi = x, 25, 155, () => { fig.draw(); info(); });
   const syncAll = () => sp.sync(); info();
   return h('div', { class: 'colstack' }, big, fig, sp, out);
@@ -13304,7 +13343,7 @@ function simParLines() {
   const big = h('div', { class: 'fbig g6big' }), out = fNote();
   const fig = dragFig(st, s => ({ par: s.lines[1].t === 0 }), { onChange: () => { info(); syncAll(); } });
   const info = () => { const t = st.lines[1].t; big.innerHTML = t === 0 ? '<b class="g6ok">AB // CD</b> (ขนานกัน)' : 'AB กับ CD <b>ไม่ขนานกัน</b>';
-    out.innerHTML = t === 0 ? 'ระยะห่างทุกที่<b>เท่ากัน</b> → ลากต่อออกไปเท่าไรก็<b>ไม่ตัดกัน</b> = เส้นขนาน (สัญลักษณ์ //) · ระยะห่างวัดตาม<b>แนวตั้งฉาก</b>' : 'ระยะห่างแต่ละที่<b>ไม่เท่ากัน</b> ถ้าลากต่อออกไปจะตัดกัน — ลาก<b>จุดสีฟ้า</b>ให้ระยะห่างเท่ากันทุกที่'; };
+    out.innerHTML = t === 0 ? nxRows([{ k: 'ระยะห่างทุกที่', v: 'เท่ากัน', hi: 1 }, { k: 'ลากต่อออกไป', v: 'ไม่ตัดกัน' }], ['จึงเป็นเส้นขนาน เขียนว่า AB // CD', 'ระยะห่างวัดตามแนวตั้งฉาก']) : nxRows([{ k: 'ระยะห่างแต่ละที่', v: 'ไม่เท่ากัน', bad: 1 }, { k: 'ลากต่อออกไป', v: 'จะตัดกัน' }], 'ลากจุดสีฟ้าให้ระยะห่างเท่ากันทุกที่'); }; /* v458 */
   const sp = g6step('เอียงเส้น CD', () => st.lines[1].t, x => st.lines[1].t = x, -15, 15, () => { fig.draw(); info(); });
   const syncAll = () => sp.sync(); info();
   return h('div', { class: 'colstack' }, big, fig, sp, out);
@@ -13316,12 +13355,12 @@ function simAngles8(groups = ['int', 'ext', 'alt', 'side']) {
   const draw = () => { box.innerHTML = transFig({ ...st, hl, arcs: Object.keys(hl).map(Number) }); };
   const G = { int: ['มุมภายใน', () => { hl = {}; G6_INT.forEach(k => hl[k] = 'b'); return 'มุม 3 4 5 6 อยู่<b>ระหว่าง</b>เส้น AB กับ CD = <b>มุมภายใน</b>'; }],
     ext: ['มุมภายนอก', () => { hl = {}; [1, 2, 7, 8].forEach(k => hl[k] = 'd'); return 'มุม 1 2 7 8 อยู่<b>นอก</b>เส้นคู่นั้น = <b>มุมภายนอก</b>'; }],
-    alt: ['มุมแย้ง', () => { hl = { 3: 'a', 6: 'a', 4: 'c', 5: 'c' }; return '<b>มุมแย้ง</b> = มุมภายในที่อยู่<b>คนละข้าง</b>ของเส้นตัด และอยู่คนละเส้น (รูปตัว Z): <b>3 กับ 6</b> — <b>4 กับ 5</b>'; }],
-    side: ['มุมภายในบนข้างเดียวกัน', () => { hl = { 3: 'a', 5: 'a', 4: 'c', 6: 'c' }; return '<b>มุมภายในที่อยู่บนข้างเดียวกันของเส้นตัด</b> (รูปตัว C/U): <b>3 กับ 5</b> — <b>4 กับ 6</b>'; }],
-    corr: ['มุมภายนอก-ภายในตรงข้าม', () => { hl = { 1: 'a', 5: 'a', 4: 'c', 8: 'c' }; return '<b>มุมภายนอกและมุมภายในที่อยู่ตรงข้ามบนข้างเดียวกันของเส้นตัด</b> (รูปตัว F): 1 กับ 5 — 4 กับ 8'; }] };
+    alt: ['มุมแย้ง', () => { hl = { 3: 'a', 6: 'a', 4: 'c', 5: 'c' }; return nxRows([{ k: 'คู่ที่ 1', v: 'มุม 3 กับ มุม 6' }, { k: 'คู่ที่ 2', v: 'มุม 4 กับ มุม 5' }], ['มุมภายใน คนละข้างของเส้นตัด', 'เป็นรูปตัว Z'], { head: 'มุมแย้ง' }); } /* v458 */],
+    side: ['มุมภายในบนข้างเดียวกัน', () => { hl = { 3: 'a', 5: 'a', 4: 'c', 6: 'c' }; return nxRows([{ k: 'คู่ที่ 1', v: 'มุม 3 กับ มุม 5' }, { k: 'คู่ที่ 2', v: 'มุม 4 กับ มุม 6' }], ['มุมภายใน อยู่ข้างเดียวกันของเส้นตัด', 'เป็นรูปตัว C หรือ U'], { head: 'มุมภายในบนข้างเดียวกัน' }); } /* v458 */],
+    corr: ['มุมภายนอก-ภายในตรงข้าม', () => { hl = { 1: 'a', 5: 'a', 4: 'c', 8: 'c' }; return nxRows([{ k: 'คู่ที่ 1', v: 'มุม 1 กับ มุม 5' }, { k: 'คู่ที่ 2', v: 'มุม 4 กับ มุม 8' }], ['มุมภายนอกกับมุมภายในที่อยู่ตรงข้าม', 'ข้างเดียวกันของเส้นตัด เป็นรูปตัว F'], { head: 'มุมภายนอก-ภายในตรงข้าม' }); } /* v458 */] };
   box.addEventListener('click', e => { const w = e.target.closest('.g6w'); if (!w) return; e.stopPropagation(); const k = +w.dataset.k, nm = G6_INT.includes(k) ? 'มุมภายใน' : 'มุมภายนอก', a = g6partner(k, 'alt'), s2 = g6partner(k, 'side');
     hl = { [k]: 'a' }; if (a) hl[a] = 'c'; if (s2) hl[s2] = 'b'; draw(); sfx.pop(k);
-    out.innerHTML = `มุม ${k} เป็น<b>${nm}</b>` + (a ? ` — มุมแย้งของมุม ${k} คือ <b style="color:${G6COL.c}">มุม ${a}</b> — มุมภายในบนข้างเดียวกันคือ <b style="color:${G6COL.b}">มุม ${s2}</b>` : ` — มุมตรงข้ามของมุม ${k} คือมุม ${g6partner(k, 'vert')}`); });
+    out.innerHTML = nxRows([{ k: `มุม ${k}`, v: nm }, ...(a ? [{ k: 'มุมแย้ง', v: `<b style="color:${G6COL.c}">มุม ${a}</b>` }, { k: 'มุมภายในบนข้างเดียวกัน', v: `<b style="color:${G6COL.b}">มุม ${s2}</b>` }] : [{ k: 'มุมตรงข้าม', v: `มุม ${g6partner(k, 'vert')}` }])], ''); }); /* v458 */
   const btns = h('div', { class: 'rowstack' }, ...groups.map(g => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); out.innerHTML = G[g][1](); draw(); sfx.page(); } }, G[g][0])));
   draw(); out.innerHTML = 'เส้น EF <b>ตัดขวาง</b>เส้น AB และ CD เกิดมุม <b>8 มุม</b> — กดปุ่มดูกลุ่มมุม หรือ<b>แตะมุม</b>ที่อยากรู้';
   return h('div', { class: 'colstack' }, box, btns, out);
@@ -13333,7 +13372,7 @@ function simProp(kind = 'side') {
   const fig = dragFig(st, s => ({ hl: { [pair[0]]: 'a', [pair[1]]: 'a', [pair2[0]]: 'c', [pair2[1]]: 'c' }, vals: { [pair[0]]: true, [pair[1]]: true, [pair2[0]]: true, [pair2[1]]: true }, par: s.lines[1].t === 0 }), { onChange: () => { info(); syncAll(); } });
   const info = () => { const R = transGeom(st).regs, v = k => Math.round(R[k - 1].v), par = st.lines[1].t === 0;
     big.innerHTML = kind === 'side' ? `∠${pair[0]} + ∠${pair[1]} = ${v(pair[0])}° + ${v(pair[1])}° = <b class="${v(pair[0]) + v(pair[1]) === 180 ? 'g6ok' : ''}">${v(pair[0]) + v(pair[1])}°</b>` : `∠${pair[0]} = ${v(pair[0])}° · ∠${pair[1]} = ${v(pair[1])}° ${v(pair[0]) === v(pair[1]) ? '<b class="g6ok">เท่ากัน</b>' : '(ไม่เท่ากัน)'}`;
-    out.innerHTML = par ? (kind === 'side' ? '<b>AB // CD</b> → มุมภายในที่อยู่บนข้างเดียวกันของเส้นตัด<b>รวมกันได้ 180°</b> เสมอ (ลองลากเส้นตัดดู ผลรวมยังเป็น 180°)' : '<b>AB // CD</b> → <b>มุมแย้งมีขนาดเท่ากัน</b> เสมอ (ลองลากเส้นตัดดู มุมแย้งยังเท่ากัน)') : 'AB กับ CD ยังไม่ขนานกัน — ลาก<b>จุดสีฟ้า</b>หรือกดปรับ จนเส้นขนานกัน แล้วสังเกตมุม'; };
+    out.innerHTML = par ? (kind === 'side' ? nxRows([{ k: 'เส้น', v: 'AB // CD' }, { k: 'มุมภายในบนข้างเดียวกัน รวมกัน', v: '180°', hi: 1 }], 'ลองลากเส้นตัดดู ผลรวมยังเป็น 180° เสมอ') : nxRows([{ k: 'เส้น', v: 'AB // CD' }, { k: 'มุมแย้ง', v: 'เท่ากัน', hi: 1 }], 'ลองลากเส้นตัดดู มุมแย้งยังเท่ากันเสมอ')) : nxRows([{ k: 'AB กับ CD', v: 'ยังไม่ขนานกัน', bad: 1 }], ['ลากจุดสีฟ้าหรือกดปรับ จนเส้นขนานกัน', 'แล้วสังเกตมุม']); }; /* v458 */
   const sp = g6step('เอียงเส้น CD', () => st.lines[1].t, x => st.lines[1].t = x, -15, 15, () => { fig.draw(); info(); }), sp2 = g6step('มุมเส้นตัด', () => st.phi, x => st.phi = x, 35, 145, () => { fig.draw(); info(); });
   const syncAll = () => { sp.sync(); sp2.sync(); }; info();
   return h('div', { class: 'colstack' }, big, fig, h('div', { class: 'rowstack' }, sp, sp2), out);
@@ -14631,7 +14670,7 @@ function simRatioMix(a0 = 3, b0 = 2) {
     for (let i = 0; i < a + b; i++) s += `<circle cx="${22 + i * 34}" cy="25" r="14" fill="${i < a ? P6COL[0] : P6COL[1]}" stroke="#2B2550" stroke-width="1.6"/><ellipse cx="${17 + i * 34}" cy="19" rx="4" ry="2.6" fill="#fff" opacity=".6"/>`;
     pic.innerHTML = s + '</svg>';
     big.innerHTML = `<span class="p6-r a">แดง</span> : <span class="p6-r b">ฟ้า</span> <b class="fop">=</b> <b class="p6-num">${a} : ${b}</b>`;
-    out.innerHTML = `อ่านว่า “${a} ต่อ ${b}” · สลับลำดับ ฟ้า : แดง = <b>${b} : ${a}</b> (ความหมายเปลี่ยน!) · แดง : ทั้งหมด = <b>${a} : ${a + b}</b>`; };
+    out.innerHTML = nxRows([{ k: 'แดง : ฟ้า', v: `${a} : ${b}` }, { k: 'ฟ้า : แดง', v: `${b} : ${a}` }, { k: 'แดง : ทั้งหมด', v: `${a} : ${a + b}` }], [`${a} : ${b} อ่านว่า “${a} ต่อ ${b}”`, 'สลับลำดับ ความหมายเปลี่ยน!']); }; /* v458 */
   draw(); return h('div', { class: 'colstack' }, pic, big, h('div', { class: 'rowstack' }, stepper('ลูกปัดแดง', () => a, x => a = x, () => 1, () => 9, draw), stepper('ลูกปัดฟ้า', () => b, x => b = x, () => 1, () => 9, draw)), out);
 }
 
@@ -14643,7 +14682,7 @@ function simEqRatio(a0 = 2, b0 = 3) {
       for (let i = 0; i < b; i++) s += `<rect x="${6 + i * 24}" y="31" width="20" height="20" rx="4" fill="${P6COL[1]}" stroke="#2B2550" stroke-width="1.4"/>`;
       pic.insertAdjacentHTML('beforeend', `<div class="p6-grp">${s}</svg></div>`); }
     tbl.innerHTML = range(1, 5).map(j => `<div class="p6-eqc${j === k ? ' on' : ''}"><small>× ${j}</small><b>${a * j} : ${b * j}</b></div>`).join('');
-    out.innerHTML = `${k} กลุ่ม: วงกลม ${a * k} ชิ้น สี่เหลี่ยม ${b * k} ชิ้น → <b>${a * k} : ${b * k} = ${a} : ${b}</b> · คูณ (หรือหาร) ทั้งสองจำนวนด้วยจำนวนเดียวกัน ได้อัตราส่วนที่เท่ากัน`; };
+    out.innerHTML = nxRows([{ k: 'วงกลม', v: `${a} × ${k} = ${a * k} ชิ้น` }, { k: 'สี่เหลี่ยม', v: `${b} × ${k} = ${b * k} ชิ้น` }, { k: 'อัตราส่วน', v: `${a * k} : ${b * k} = ${a} : ${b}`, tot: 1 }], 'คูณหรือหารทั้งสองจำนวนด้วยจำนวนเดียวกัน ได้อัตราส่วนที่เท่ากัน', { head: `${k} กลุ่ม` }); }; /* v458 */
   draw(); return h('div', { class: 'colstack' }, pic, tbl, h('div', { class: 'rowstack' }, stepper('จำนวนกลุ่ม', () => k, x => k = x, () => 1, () => 5, draw), stepper('วงกลม/กลุ่ม', () => a, x => a = x, () => 1, () => 5, draw), stepper('สี่เหลี่ยม/กลุ่ม', () => b, x => b = x, () => 1, () => 5, draw)), out);
 }
 
@@ -14682,7 +14721,7 @@ function simPlan(o) { // { places, cols, rows, unit (per square), u }
     box.querySelectorAll('.p6-pl').forEach(g => g.addEventListener('click', e => { e.stopPropagation(); const i = +g.dataset.i; sfx.tap();
       if (i === ref) { out.innerHTML = `จุดอ้างอิงคือ <b>${o.places[ref].n}</b> — แตะสถานที่อื่น`; return; }
       const A = o.places[ref], B = o.places[i], straight = A.x === B.x || A.y === B.y, n = Math.abs(A.x - B.x) + Math.abs(A.y - B.y);
-      out.innerHTML = `<b>${B.n}</b> อยู่ทางทิศ<b>${p6dir(A, B)}</b>ของ${A.n}` + (straight ? ` · ห่าง ${n} ช่อง = ${n} × ${o.unit} = <b>${fmt(n * o.unit)} ${o.u}</b>` : ` · (เดินตามเส้นตาราง ${Math.abs(A.x - B.x)} + ${Math.abs(A.y - B.y)} = ${n} ช่อง = ${fmt(n * o.unit)} ${o.u})`);
+      out.innerHTML = nxRows([{ k: 'ทิศ', v: `ทิศ${p6dir(A, B)}ของ${A.n}` }, { k: 'จำนวนช่อง', v: straight ? `${n} ช่อง` : `${Math.abs(A.x - B.x)} + ${Math.abs(A.y - B.y)} = ${n} ช่อง` }, { k: 'ระยะ', v: `${n} × ${o.unit} = ${fmt(n * o.unit)} ${o.u}`, tot: 1 }], straight ? '' : 'เดินตามเส้นตาราง', { head: B.n }); /* v458 */
       draw([ref, i], [ref, i]); })); };
   const pick = h('div', { class: 'rowstack' }, h('span', { class: 'cap' }, 'จุดอ้างอิง:'), ...o.places.map((p, i) => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); ref = i; sfx.page(); draw(); out.innerHTML = `จุดอ้างอิงคือ <b>${p.n}</b> — แตะสถานที่ในแผนผัง`; } }, p.n)));
   out.innerHTML = `จุดอ้างอิงคือ <b>${o.places[0].n}</b> — แตะสถานที่ในแผนผังเพื่อดูทิศและระยะ (ทิศเหนืออยู่ด้านบนเสมอ)`;
@@ -14701,8 +14740,8 @@ function simScale(o) { // { pts:[{n,x,y}], segs:[[i,j,cm]] } (cm in tenths writt
     tabs.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === si));
     box.querySelectorAll('.p6-seg').forEach(g => g.addEventListener('click', e => { e.stopPropagation(); const k = +g.dataset.k, [i, j, c] = o.segs[k], cm = rMul(DQ(String(c)), Rr(S.k)); used.add(k); sfx.tap();
       big.innerHTML = `${c} ซม. <b class="fop">×</b> ${fmt(S.k)} <b class="fop">=</b> ${dH(cm)} ซม.`;
-      out.innerHTML = `ระยะบนแผนที่ ${o.pts[i].n}–${o.pts[j].n} = ${c} ซม. · มาตราส่วน ${S.t} หมายถึง 1 ซม. บนแผนที่ = ${fmt(S.k)} ซม. จริง → <b>${p6real(rVal(cm))}</b>`; draw(); })); };
-  P6SC.forEach((S, i) => tabs.append(h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); si = i; sfx.page(); big.innerHTML = ''; out.innerHTML = `มาตราส่วน ${S.t}: 1 ซม. บนแผนที่ แทนระยะจริง ${fmt(S.k)} ซม. = ${p6real(S.k)} — แตะถนนเพื่อคำนวณ`; draw(); } }, S.t)));
+      out.innerHTML = nxRows([{ k: `ระยะบนแผนที่ ${o.pts[i].n}–${o.pts[j].n}`, v: `${c} ซม.` }, { k: 'มาตราส่วน', v: S.t }, { k: 'ระยะจริง', v: p6real(rVal(cm)), tot: 1 }], `1 ซม. บนแผนที่ = ${fmt(S.k)} ซม. จริง`); /* v458 */ draw(); })); };
+  P6SC.forEach((S, i) => tabs.append(h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); si = i; sfx.page(); big.innerHTML = ''; out.innerHTML = nxEq([`1 ซม. บนแผนที่ = ${fmt(S.k)} ซม. จริง`, `= ${p6real(S.k)}`], 'แตะถนนเพื่อคำนวณ', { head: `มาตราส่วน ${S.t}` }); /* v458 */ draw(); } }, S.t)));
   out.innerHTML = 'แตะเส้นทางบนแผนที่ แล้วเปลี่ยนมาตราส่วนดูว่าระยะจริงเปลี่ยนอย่างไร';
   draw(); return h('div', { class: 'colstack' }, tabs, box, big, out);
 }
@@ -15155,7 +15194,7 @@ function simTriDrag(mode = 'angle') {
   const out = fNote(), tag = h('div', { class: 't6-tags' });
   const brd = triBoard(T6_PRE[mode === 'side' ? 'iso' : 'acute'], { showGrid: true, render: p => { const inf = t6info(p); return { names: ['A', 'B', 'C'], angles: mode !== 'side' ? [true, true, true] : null, sides: mode !== 'angle' ? [true, true, true] : null, ticks: mode !== 'angle' ? t6tick(inf) : null }; },
     onChange: (p, inf) => { tag.innerHTML = (mode !== 'side' ? `<span class="t6-tag a">${T6_A[inf.byA]}</span>` : '') + (mode !== 'angle' ? `<span class="t6-tag s">${T6_S[inf.byS]}</span>` : '');
-      out.innerHTML = (mode !== 'side' ? `มุม ${inf.A.join('° + ')}° = 180° · ${T6_AW[inf.byA]}` : '') + (mode === 'both' ? '<br>' : '') + (mode !== 'angle' ? `ด้าน ${inf.S.join(', ')} ซม. · ${T6_SW[inf.byS]}` : ''); } });
+      out.innerHTML = nxRows([...(mode !== 'side' ? [{ k: 'มุม', v: `${inf.A.join('° + ')}° = 180°` }, { k: 'ชนิดตามมุม', v: T6_A[inf.byA].replace('รูป', ''), hi: 1 }] : []), ...(mode !== 'angle' ? [{ k: 'ด้าน', v: `${inf.S.join(', ')} ซม.` }, { k: 'ชนิดตามด้าน', v: T6_S[inf.byS].replace('รูป', ''), hi: 1 }] : [])], [mode !== 'side' ? T6_AW[inf.byA] : '', mode !== 'angle' ? T6_SW[inf.byS] : '']); } }); /* v458 */
   const keys = mode === 'angle' ? ['acute', 'right', 'obtuse'] : mode === 'side' ? ['equi', 'iso', 'scal'] : ['acute', 'right', 'obtuse', 'equi', 'iso', 'scal'];
   const pre = h('div', { class: 'rowstack' }, ...keys.map(k => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.page(); brd.set(T6_PRE[k]); } }, (T6_A[k] || T6_S[k]).replace('รูปสามเหลี่ยม', ''))));
   return h('div', { class: 'colstack' }, tag, brd, h('div', { class: 'cap' }, 'ลากจุดสีม่วงเพื่อเปลี่ยนรูป · หรือกดเลือกแบบ'), pre, out);
@@ -15166,7 +15205,7 @@ function simTriParts() {
   const brd = triBoard([[200, 40], [60, 200], [310, 200]], { sideHit: true, onSide: k => { base = k; sfx.pop(k * 2); },
     render: () => { const ap = (base + 2) % 3; return { names: N, base, sideHit: true, arcs: [0, 1, 2], arcCol: { [base]: '#3F8BDB', [(base + 1) % 3]: '#3F8BDB', [ap]: '#E5487A' }, hlSides: [(base + 1) % 3, ap], hlV: [ap] }; },
     onChange: () => { const b1 = base, b2 = (base + 1) % 3, ap = (base + 2) % 3;
-      out.innerHTML = `<b style="color:#E5487A">ฐาน</b> ${N[b1]}${N[b2]} · <b style="color:#3F8BDB">มุมที่ฐาน</b> ∠${N[b1]} และ ∠${N[b2]} · <b>มุมยอด</b> ∠${N[ap]} · <b style="color:#1B8862">ด้านประกอบมุมยอด</b> ${N[ap]}${N[b1]} และ ${N[ap]}${N[b2]}`; } });
+      out.innerHTML = nxRows([{ k: '<b style="color:#E5487A">ฐาน</b>', v: `${N[b1]}${N[b2]}` }, { k: '<b style="color:#3F8BDB">มุมที่ฐาน</b>', v: `∠${N[b1]} และ ∠${N[b2]}` }, { k: 'มุมยอด', v: `∠${N[ap]}` }, { k: '<b style="color:#1B8862">ด้านประกอบมุมยอด</b>', v: `${N[ap]}${N[b1]} และ ${N[ap]}${N[b2]}` }], 'มุมยอดอยู่ตรงข้ามกับฐาน'); } }); /* v458 */
   return h('div', { class: 'colstack' }, brd, h('div', { class: 'cap' }, 'แตะด้านใดก็ได้ให้เป็น “ฐาน” · ลากจุดสีม่วงเปลี่ยนรูป'), out);
 }
 /* ---------- heights: choose a base, see the height from the apex (outside for obtuse) ---------- */
@@ -15175,14 +15214,14 @@ function simHeight() {
   const brd = triBoard([[110, 50], [40, 200], [250, 200]], { sideHit: true, onSide: k => { base = k; sfx.pop(k * 2); }, showGrid: true,
     render: p => { const ap = (base + 2) % 3; return { names: N, base, sideHit: true, height: { v: ap, k: base }, footName: 'D' }; },
     onChange: p => { const ap = (base + 2) % 3, A = p[base], B = p[(base + 1) % 3], { F, t } = t6foot(p[ap], A, B), hcm = Math.round(t6d(p[ap], F) / T6PX * 10) / 10;
-      out.innerHTML = `ฐาน ${N[base]}${N[(base + 1) % 3]} → ส่วนสูงคือ ${N[ap]}D (ลากจากมุมยอดมาตั้งฉากกับฐาน) ยาว <b>${hcm} ซม.</b>${t < 0 || t > 1 ? ' · ฐานต้อง<b>ต่อออกไป</b> เพราะส่วนสูงอยู่นอกรูป' : ''}`; } });
+      out.innerHTML = nxRows([{ k: 'ฐาน', v: `${N[base]}${N[(base + 1) % 3]}` }, { k: 'ส่วนสูง', v: `${N[ap]}D = ${hcm} ซม.`, hi: 1 }], ['ส่วนสูง = เส้นที่ลากจากมุมยอดมาตั้งฉากกับฐาน', t < 0 || t > 1 ? 'ส่วนสูงอยู่นอกรูป ฐานต้องต่อออกไป' : '']); } }); /* v458 */
   return h('div', { class: 'colstack' }, brd, h('div', { class: 'cap' }, 'แตะด้านที่จะเป็นฐาน · ลากจุดยอดดูว่าส่วนสูงอยู่ตรงไหน'), out);
 }
 /* ---------- angle sum: tear off the three angles and line them up ---------- */
 function simAngleSum() {
   const out = fNote(), line = h('div', { class: 't6-line' }); let shown = false;
   const COL = ['#FF7B86', '#6FB2F5', '#4FD1A1'];
-  const brd = triBoard([[150, 40], [50, 190], [320, 190]], { render: () => ({ names: ['A', 'B', 'C'], angles: [true, true, true], arcs: [0, 1, 2], arcCol: COL }), onChange: (p, inf) => { out.innerHTML = `${inf.A[0]}° + ${inf.A[1]}° + ${inf.A[2]}° = <b>180°</b>`; if (shown) drawLine(inf); } });
+  const brd = triBoard([[150, 40], [50, 190], [320, 190]], { render: () => ({ names: ['A', 'B', 'C'], angles: [true, true, true], arcs: [0, 1, 2], arcCol: COL }), onChange: (p, inf) => { out.innerHTML = nxRows([{ k: '∠A', v: `${inf.A[0]}°` }, { op: '+', k: '∠B', v: `${inf.A[1]}°` }, { op: '+', k: '∠C', v: `${inf.A[2]}°` }, { k: 'รวม', v: '180°', tot: 1 }], 'มุมภายในทั้งสามมุมรวมกันได้ 180° เสมอ', { ops: true }); /* v458 */ if (shown) drawLine(inf); } });
   const drawLine = inf => { const cx = 180, cy = 90, r = 70; let a = 180, s = `<svg viewBox="0 0 360 110" aria-hidden="true"><path d="M20 ${cy} H340" stroke="#2B2550" stroke-width="2.4"/>`;
     inf.A.forEach((v, i) => { const a2 = a - v, p1 = [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)], p2 = [cx + r * Math.cos(a2 * Math.PI / 180), cy - r * Math.sin(a2 * Math.PI / 180)];
       s += `<path d="M${cx} ${cy} L${p1} A${r} ${r} 0 0 1 ${p2} Z" fill="${COL[i]}" fill-opacity=".8" stroke="#2B2550" stroke-width="1.4"/>`; const m = (a + a2) / 2; s += `<text x="${cx + r * .62 * Math.cos(m * Math.PI / 180)}" y="${cy - r * .62 * Math.sin(m * Math.PI / 180) + 5}" text-anchor="middle" class="t6-av">${v}°</text>`; a = a2; });
@@ -15207,11 +15246,11 @@ function simBuild3(kind, v0) {
   const rng = kind === 'SSS' ? [[2, 10], [2, 10], [2, 10]] : kind === 'SAS' ? [[2, 9], [20, 150], [2, 9]] : [[3, 9], [20, 140], [20, 140]];
   const step = kind === 'SSS' ? [1, 1, 1] : kind === 'SAS' ? [1, 10, 1] : [1, 10, 10];
   const draw = () => { const T = t6build(kind, v);
-    if (!T) { fig.innerHTML = '<div class="t6-no">✗</div>'; out.innerHTML = kind === 'SSS' ? `สร้างไม่ได้! ด้านสองด้านรวมกันต้อง<b>ยาวกว่า</b>ด้านที่เหลือเสมอ (${[...v].sort((a, b) => a - b).slice(0, 2).join(' + ')} = ${[...v].sort((a, b) => a - b).slice(0, 2).reduce((a, b) => a + b)} ≤ ${Math.max(...v)})` : `สร้างไม่ได้! มุม B + มุม C = ${v[1] + v[2]}° ต้องน้อยกว่า 180°`; return; }
+    if (!T) { fig.innerHTML = '<div class="t6-no">✗</div>'; { const sv = [...v].sort((a, b) => a - b); out.innerHTML = kind === 'SSS' ? nxRows([{ k: 'ด้านสั้นสองด้านรวมกัน', v: `${sv[0]} + ${sv[1]} = ${sv[0] + sv[1]}`, bad: 1 }, { k: 'ด้านที่ยาวที่สุด', v: `${sv[2]}` }], ['สร้างไม่ได้!', 'ด้านสองด้านรวมกันต้องยาวกว่าด้านที่เหลือเสมอ']) : nxRows([{ k: 'มุม B + มุม C', v: `${v[1] + v[2]}°`, bad: 1 }], ['สร้างไม่ได้!', 'มุม B + มุม C ต้องน้อยกว่า 180°']); } return; } /* v458 */
     const p = t6fit(T), inf = t6info(p), sc = Math.round(Math.hypot(T.A[0], T.A[1]) * 10) / 10, sb = Math.round(Math.hypot(T.A[0] - T.C[0], T.A[1]) * 10) / 10;
     fig.innerHTML = triSVG(p, { names: ['A', 'B', 'C'], sides: kind === 'SSS' ? [`${v[2]} ซม.`, `${v[0]} ซม.`, `${v[1]} ซม.`] : kind === 'SAS' ? [`${v[0]} ซม.`, `${v[2]} ซม.`, `${sb} ซม.`] : [`${sc} ซม.`, `${v[0]} ซม.`, `${sb} ซม.`],
       angles: kind === 'SSS' ? [true, true, true] : kind === 'SAS' ? [true, v[1], true] : [true, v[1], v[2]], ticks: t6tick(inf) });
-    out.innerHTML = `${T6_A[inf.byA]} · ${T6_S[inf.byS]}${kind !== 'SSS' ? ` · ${kind === 'SAS' ? `ได้ CA ≈ ${sb} ซม.` : `ได้มุม A = ${180 - v[1] - v[2]}°`}` : ''}`; };
+    out.innerHTML = nxRows([{ k: 'ตามมุม', v: T6_A[inf.byA].replace('รูป', '') }, { k: 'ตามด้าน', v: T6_S[inf.byS].replace('รูป', '') }, ...(kind === 'SAS' ? [{ k: 'ด้าน CA', v: `≈ ${sb} ซม.`, hi: 1 }] : kind !== 'SSS' ? [{ k: 'มุม A', v: `180° − ${v[1]}° − ${v[2]}° = ${180 - v[1] - v[2]}°`, hi: 1 }] : [])], ''); }; /* v458 */
   const S = v.map((_, i) => stepper(lab[i], () => v[i], x => { const d = Math.sign(x - v[i]) * step[i]; v[i] = Math.max(rng[i][0], Math.min(rng[i][1], v[i] + d)); }, () => rng[i][0] - 1, () => rng[i][1] + 1, () => { S[i].sync(); draw(); }));
   draw(); return h('div', { class: 'colstack' }, fig, h('div', { class: 'rowstack' }, ...S), out);
 }
@@ -15279,7 +15318,7 @@ function simPerim() {
     const p = t6fit(T); fig.innerHTML = triSVG(p, { names: ['A', 'B', 'C'], sides: [`${v[2]} ซม.`, `${v[0]} ซม.`, `${v[1]} ซม.`], hlSides: [] });
     const tot = v[0] + v[1] + v[2], k = 330 / Math.max(tot, 12); let x = 15, s = `<svg viewBox="0 0 360 60" aria-hidden="true">`;
     [v[0], v[1], v[2]].forEach((L, i) => { s += `<path d="M${x} 24 h${L * k}" stroke="${COL[i]}" stroke-width="8" stroke-linecap="round"/><text x="${x + L * k / 2}" y="16" text-anchor="middle" class="t6-sv">${L}</text>`; x += L * k; });
-    strip.innerHTML = s + `<text x="15" y="50" class="t6-sv">ความยาวรอบรูป = ${v[0]} + ${v[1]} + ${v[2]} = ${tot} ซม.</text></svg>`; out.innerHTML = `ความยาวรอบรูป = ผลบวกความยาวของด้านทั้งสาม = <b>${tot} ซม.</b>`; };
+    strip.innerHTML = s + `<text x="15" y="50" class="t6-sv">ความยาวรอบรูป = ${v[0]} + ${v[1]} + ${v[2]} = ${tot} ซม.</text></svg>`; out.innerHTML = nxRows([{ k: 'ด้าน', v: `${v[0]} + ${v[1]} + ${v[2]}` }, { k: 'ความยาวรอบรูป', v: `${tot} ซม.`, tot: 1 }], 'ความยาวรอบรูป = ผลบวกความยาวของด้านทั้งสาม'); }; /* v458 */
   const S = ['BC', 'CA', 'AB'].map((n, i) => stepper(`${n} (ซม.)`, () => v[i], x => v[i] = x, () => 2, () => 10, draw));
   draw(); return h('div', { class: 'colstack' }, fig, strip, h('div', { class: 'rowstack' }, ...S), out);
 }
@@ -15289,8 +15328,8 @@ function simAreaRect(per) {
   const draw = () => { const ox = 30, oy = 30 + hh * U, B = [ox, oy], C = [ox + b * U, oy], A = [ox + s * U, oy - hh * U];
     fig.innerHTML = triSVG([A, B, C], { W: 30 * 2 + 10 * U, H: 60 + 6 * U, grid: U, rect: [ox, oy - hh * U, b * U, hh * U], names: ['A', 'B', 'C'], height: { v: 0, k: 1 }, sides: [null, `ฐาน ${b} ซม.`, null], hLabel: `สูง ${hh}`, fill: '#4FD1A1', rightMarks: false });
     big.innerHTML = `[1/2] × ${b} × ${hh} = <b>${b * hh / 2}</b> ตร.ซม.`.replace('[1/2]', fqHTML(1, 2));
-    out.innerHTML = `สี่เหลี่ยมผืนผ้า ${b} × ${hh} = ${b * hh} ตร.ซม. · สามเหลี่ยมใช้พื้นที่<b>ครึ่งหนึ่ง</b>เสมอ (ส่วนที่ไม่ระบาย 2 ชิ้น ประกอบเป็นสามเหลี่ยมได้อีกรูป) — เลื่อนจุดยอดไป พื้นที่ไม่เปลี่ยน`;
-    if (per) { const ab = Math.hypot(s, hh), ac = Math.hypot(b - s, hh), P = Math.round((b + ab + ac) * 10) / 10; out.innerHTML = `พื้นที่ = ${b * hh / 2} ตร.ซม. (เท่าเดิมเมื่อเลื่อนจุดยอด) · ความยาวรอบรูป ≈ ${b} + ${ab.toFixed(1)} + ${ac.toFixed(1)} ≈ <b>${P} ซม.</b> (เปลี่ยนไป!)`; } };
+    out.innerHTML = nxRows([{ k: 'สี่เหลี่ยมผืนผ้า', v: `${b} × ${hh} = ${b * hh} ตร.ซม.` }, { k: 'สามเหลี่ยม = ครึ่งหนึ่ง', v: `${b * hh / 2} ตร.ซม.`, tot: 1 }], ['ส่วนที่ไม่ระบาย 2 ชิ้น ประกอบเป็นสามเหลี่ยมได้อีกรูป', 'เลื่อนจุดยอดไป พื้นที่ไม่เปลี่ยน']); /* v458 */
+    if (per) { const ab = Math.hypot(s, hh), ac = Math.hypot(b - s, hh), P = Math.round((b + ab + ac) * 10) / 10; out.innerHTML = nxRows([{ k: 'พื้นที่', v: `${b * hh / 2} ตร.ซม.`, n: 'เท่าเดิม' }, { k: 'ความยาวรอบรูป', v: `≈ ${b} + ${ab.toFixed(1)} + ${ac.toFixed(1)} ≈ ${P} ซม.`, n: 'เปลี่ยนไป!', hi: 1 }], 'เลื่อนจุดยอด: พื้นที่เท่าเดิม แต่ความยาวรอบรูปเปลี่ยน'); /* v458 */ } };
   draw(); return h('div', { class: 'colstack' }, fig, big, h('div', { class: 'rowstack' }, stepper('ฐาน (ซม.)', () => b, x => { b = x; if (s > b) s = b; }, () => 2, () => 10, draw), stepper('ส่วนสูง (ซม.)', () => hh, x => hh = x, () => 1, () => 6, draw), stepper('ตำแหน่งจุดยอด', () => s, x => s = x, () => 0, () => b, draw)), out);
 }
 /* ---------- area formula: any side can be the base ---------- */
@@ -15299,7 +15338,7 @@ function simAreaAny() {
   const brd = triBoard([[120, 40], [40, 200], [280, 200]], { sideHit: true, showGrid: true, onSide: k => { base = k; sfx.pop(k * 2); },
     render: () => ({ names: N, base, sideHit: true, height: { v: (base + 2) % 3, k: base } }),
     onChange: p => { const A = p[base], B = p[(base + 1) % 3], { F } = t6foot(p[(base + 2) % 3], A, B), bl = t6d(A, B) / T6PX, hl = t6d(p[(base + 2) % 3], F) / T6PX, ar = t6area2(p) / 2 / T6PX / T6PX;
-      out.innerHTML = `ฐาน ${N[base]}${N[(base + 1) % 3]} ≈ ${bl.toFixed(1)} ซม. · สูง ≈ ${hl.toFixed(1)} ซม. → [1/2] × ${bl.toFixed(1)} × ${hl.toFixed(1)} ≈ <b>${ar.toFixed(1)} ตร.ซม.</b> — เปลี่ยนฐาน พื้นที่ยังเท่าเดิม`.replace('[1/2]', '½'); } });
+      out.innerHTML = nxRows([{ k: `ฐาน ${N[base]}${N[(base + 1) % 3]}`, v: `≈ ${bl.toFixed(1)} ซม.` }, { k: 'สูง', v: `≈ ${hl.toFixed(1)} ซม.` }, { k: 'พื้นที่ = ½ × ฐาน × สูง', v: `≈ ${ar.toFixed(1)} ตร.ซม.`, tot: 1 }], 'เปลี่ยนฐาน พื้นที่ยังเท่าเดิม'); /* v458 */ } });
   return h('div', { class: 'colstack' }, brd, h('div', { class: 'cap' }, 'แตะด้านที่จะใช้เป็นฐาน · ลากจุดสีม่วงเปลี่ยนรูป'), out);
 }
 
@@ -15605,7 +15644,7 @@ function simPolyMake() {
   const brd = polyBoard(k7reg(5), { render: p => { const L = p.map((q, i) => Math.hypot(...k7sub(p[(i + 1) % p.length], q))), eq = Math.max(...L) - Math.min(...L) < 2; return { names: p.map((_, i) => 'ABCDEFGHIJ'[i]), ticks: eq ? p.map(() => 1) : null }; },
     onChange: (p, inf) => { const L = p.map((q, i) => Math.hypot(...k7sub(p[(i + 1) % p.length], q))), eqS = Math.max(...L) - Math.min(...L) < 2, eqA = Math.max(...inf.raw) - Math.min(...inf.raw) < 1.2, cc = inf.raw.some(a => a > 180);
       tag.innerHTML = `<span class="t6-tag a">${K7N(p.length)}</span>` + (eqS && eqA ? '<span class="t6-tag s">ด้านเท่ามุมเท่า</span>' : '') + (cc ? '<span class="t6-tag c">มีมุมเว้าเข้าไป</span>' : '');
-      out.innerHTML = `มีด้าน <b>${p.length}</b> ด้าน · มีมุม <b>${p.length}</b> มุม · มีจุดยอด <b>${p.length}</b> จุด — ทุกด้านเป็น<b>ส่วนของเส้นตรง</b> และเป็น<b>รูปปิด</b>`; } });
+      out.innerHTML = nxRows([{ k: 'ด้าน', v: `${p.length} ด้าน` }, { k: 'มุม', v: `${p.length} มุม` }, { k: 'จุดยอด', v: `${p.length} จุด` }], [`${K7N(p.length)}: จำนวนด้าน = มุม = จุดยอด`, 'ทุกด้านเป็นส่วนของเส้นตรง และเป็นรูปปิด'], { head: K7N(p.length) }); /* v458 */ } });
   const st = stepper('จำนวนด้าน', () => n, x => n = x, () => 3, () => 10, () => brd.set(k7reg(n)));
   return h('div', { class: 'colstack' }, tag, brd, h('div', { class: 'cap' }, 'เปลี่ยนจำนวนด้าน · ลากจุดสีม่วงให้รูปบิดหรือเว้าได้'), st, out);
 }
@@ -15619,7 +15658,7 @@ const K7_CARDS = [
   { s: k7mini(k7path([[15, 20], [70, 20], [105, 46], [70, 72], [15, 72], [45, 46]])), ok: 1, why: 'รูปปิด ด้านตรง 6 ด้าน → รูปหกเหลี่ยม' }];
 function simIsPoly() {
   const out = fNote(), wrap = h('div', { class: 'k7-cards' }), w8 = h6wait(); let left = K7_CARDS.length;
-  K7_CARDS.forEach(c => { const b = h('button', { class: 'k7-card ia', html: c.s + '<span class="k7-q">?</span>', onclick: e => { e.stopPropagation(); if (b.dataset.on) return; b.dataset.on = 1; b.classList.add(c.ok ? 'yes' : 'no'); b.querySelector('.k7-q').innerHTML = c.ok ? '✓ เป็น' : '✗ ไม่เป็น'; out.innerHTML = c.why; c.ok ? sfx.ok() : sfx.pop(2); if (--left === 0) { out.innerHTML += ' · ครบแล้ว!'; teachDone(wrap); } } }); wrap.append(b); });
+  K7_CARDS.forEach(c => { const b = h('button', { class: 'k7-card ia', html: c.s + '<span class="k7-q">?</span>', onclick: e => { e.stopPropagation(); if (b.dataset.on) return; b.dataset.on = 1; b.classList.add(c.ok ? 'yes' : 'no'); b.querySelector('.k7-q').innerHTML = c.ok ? '✓ เป็น' : '✗ ไม่เป็น'; out.innerHTML = c.why; c.ok ? sfx.ok() : sfx.pop(2); if (--left === 0) { const y = K7_CARDS.filter(x => x.ok).length; out.innerHTML = nxRows([{ k: '✓ เป็นรูปหลายเหลี่ยม', v: `${y} รูป` }, { k: '✗ ไม่เป็น', v: `${K7_CARDS.length - y} รูป` }], ['รูปหลายเหลี่ยม = รูปปิด และทุกด้านเป็นส่วนของเส้นตรง', 'มีเส้นโค้ง หรือไม่ปิด → ไม่เป็น'], { head: 'แตะครบแล้ว' }); teachDone(wrap); } /* v458 */ } }); wrap.append(b); });
   return h('div', { class: 'colstack' }, w8, h('div', { class: 'cap' }, 'แตะแต่ละรูป: เป็นรูปหลายเหลี่ยมหรือไม่'), wrap, out);
 }
 /* ---------- interior angles: drag, angles measured live, sum stays ---------- */
@@ -15691,7 +15730,7 @@ function simCompose() {
     { lab: 'เติมเต็มแล้วลบออก', polys: [[[0, 0], [9, 0], [9, 7], [0, 7]], [[5, 4], [9, 4], [9, 7], [5, 7]]], calc: ['9 × 7 = 63', 'ส่วนที่เติม 4 × 3 = 12', '63 − 12 = 51'], sub: 1 }];
   const draw = w => { fig.innerHTML = polySVG(P, { W: 400, H: 260, fit: true, fillOp: w ? 0 : .55, sides: ['9 ม.', '4 ม.', '4 ม.', '3 ม.', '5 ม.', '7 ม.'], grid: 0,
     polys: w ? w.polys.map((q, i) => ({ pts: q, fill: w.sub && i ? '#FFFFFF' : K7COL[i + 1], op: w.sub && i ? .9 : .6, dash: !!(w.sub && i) })) : [] }); };
-  const btns = WAYS.map(w => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.page(); draw(w); rows.innerHTML = ''; w.calc.forEach((c, i) => rows.append(h('div', { class: 'fst-row' }, h('b', null, i < 2 ? `ชิ้นที่ ${i + 1}` : 'รวม'), h('span', null, c + ' ตร.ม.')))); out.innerHTML = `วิธี “${w.lab}” ได้ <b>51 ตร.ม.</b> — ทุกวิธีได้เท่ากัน`; } }, w.lab));
+  const btns = WAYS.map(w => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.page(); draw(w); rows.innerHTML = ''; w.calc.forEach((c, i) => rows.append(h('div', { class: 'fst-row' }, h('b', null, i < 2 ? `ชิ้นที่ ${i + 1}` : 'รวม'), h('span', null, c + ' ตร.ม.')))); out.innerHTML = nxRows([{ k: `วิธี “${w.lab}”`, v: '51 ตร.ม.', hi: 1 }], 'แบ่งแบบไหนก็ได้พื้นที่เท่ากัน'); /* v458 */ } }, w.lab));
   draw(null); return h('div', { class: 'gside' }, fig, h('div', { class: 'colstack gside-r' }, h('div', { class: 'cap' }, 'เลือกวิธีแบ่งรูป'), h('div', { class: 'rowstack' }, ...btns), rows, out));
 }
 
@@ -15987,7 +16026,7 @@ function simCompass() {
     fig.innerHTML = circSVG({ W: 460, H: 320, raw: arc + `<path d="M${C[0]} ${C[1]} L${C[0] + R} ${C[1]}" stroke="#E5487A" stroke-width="2.4" stroke-dasharray="6 4"/>` + `<path d="M${C[0]} ${C[1] + 130} v-130 M${C[0] + R} ${C[1] + 130} v-130" stroke="#C98612" stroke-width="1" stroke-dasharray="3 4"/>` + ruler,
       pts: [{ p: C, name: 'O', dir: [-.7, .8], big: 1, col: '#E5487A' }], texts: [[[C[0] + R / 2, C[1] - 12], `${fmtDec(String(r))} ซม.`]],
       extra: `<path d="M${C[0]} ${C[1]} L${top[0]} ${top[1]} L${E[0]} ${E[1]}" fill="none" stroke="#6B6489" stroke-width="5" stroke-linecap="round"/><circle cx="${top[0]}" cy="${top[1]}" r="7" fill="#7E6ED6"/><circle cx="${E[0]}" cy="${E[1]}" r="4" fill="#3F8BDB"/>` });
-    out.innerHTML = `กางวงเวียนกว้าง = รัศมี = <b>${fmtDec(String(r))} ซม.</b> · ได้วงกลม O ที่มีเส้นผ่านศูนย์กลาง ${fmtDec(String(r * 2))} ซม.`; };
+    out.innerHTML = nxRows([{ k: 'กางวงเวียนกว้าง', v: `${fmtDec(String(r))} ซม.` }, { k: 'รัศมี', v: `${fmtDec(String(r))} ซม.` }, { k: 'เส้นผ่านศูนย์กลาง', v: `2 × ${fmtDec(String(r))} = ${fmtDec(String(r * 2))} ซม.`, tot: 1 }], 'ความกว้างของวงเวียน = รัศมี'); }; /* v458 */
   const spin = () => { cancelAnimationFrame(raf); const t0 = performance.now(); const f = t => { prog = Math.min(1, (t - t0) / 1400); draw(); if (prog < 1) raf = requestAnimationFrame(f); else sfx.ok(); }; raf = requestAnimationFrame(f); };
   const st = stepper('กางวงเวียน (ซม.)', () => r, x => { r = Math.max(1, Math.min(3, Math.round((r + Math.sign(x - r) * .5) * 2) / 2)); prog = 0; }, () => 0, () => 4, () => { st.sync(); draw(); });
   draw(); return h('div', { class: 'colstack' }, fig, h('div', { class: 'rowstack' }, st, h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.tap(); prog = 0; spin(); } }, icon('replay'), 'หมุนวงเวียน')), out);
@@ -16034,7 +16073,7 @@ function simSectors() {
     s += `<path d="M${x0 + hs} ${yb + 16} h${wv}" stroke="#E5487A" stroke-width="2"/><text x="${x0 + hs + wv / 2}" y="${yb + 34}" text-anchor="middle" class="t6-sv" fill="#E5487A">≈ ครึ่งหนึ่งของเส้นรอบวง = πr</text>
       <path d="M${x0 - 10} ${yb} v${-R}" stroke="#3F8BDB" stroke-width="2"/><text x="${x0 - 16}" y="${yb - R / 2}" text-anchor="end" class="t6-sv" fill="#3F8BDB">r</text>`;
     fig.innerHTML = `<svg viewBox="0 0 560 250" class="t6-svg" aria-hidden="true">${s}</svg>`;
-    out.innerHTML = `ตัดเป็น <b>${n}</b> ชิ้นแล้วเรียงสลับ — ยิ่งตัดมาก ยิ่งใกล้<b>รูปสี่เหลี่ยมผืนผ้า</b> ยาว πr กว้าง r → พื้นที่วงกลม = πr × r = <b>πr²</b>`; };
+    out.innerHTML = nxRows([{ k: 'ตัดเป็น', v: `${n} ชิ้น` }, { k: 'ยาว', v: 'πr' }, { k: 'กว้าง', v: 'r' }, { k: 'พื้นที่ = πr × r', v: 'πr²', tot: 1 }], 'ยิ่งตัดมาก ยิ่งใกล้รูปสี่เหลี่ยมผืนผ้า'); }; /* v458 */
   const st = stepper('จำนวนชิ้น', () => NS[ni], x => { ni = Math.max(0, Math.min(NS.length - 1, ni + Math.sign(x - NS[ni]))); }, () => 3, () => 37, () => { st.sync(); draw(); });
   draw(); return h('div', { class: 'colstack' }, fig, st, out);
 }
@@ -16045,7 +16084,7 @@ function simCircArea() {
     fig.innerHTML = circSVG({ W: 400, H: 260, raw: `<rect x="${C[0] - R}" y="${C[1] - R}" width="${2 * R}" height="${2 * R}" fill="none" stroke="#C98612" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M${C[0]} ${C[1] - R} V${C[1] + R} M${C[0] - R} ${C[1]} H${C[0] + R}" stroke="#C98612" stroke-width="1.2" stroke-dasharray="4 4"/><rect x="${C[0]}" y="${C[1] - R}" width="${R}" height="${R}" fill="#FFE7A3" fill-opacity=".7"/>`,
       circles: [{ c: C, r: R, fill: '#7EDDB8', op: .55 }], segs: [{ a: C, b: [C[0] - R, C[1]], col: '#3F8BDB', label: `r = ${r}`, off: 13 }], texts: [[[C[0] + R / 2, C[1] - R / 2], 'r × r']] });
     big.innerHTML = `${pi === 'f' ? fqHTML(22, 7) : '3.14'} × ${r} × ${r} = <b>${c8n(A)}</b> ตร.ซม.`;
-    out.innerHTML = `สี่เหลี่ยมจัตุรัส r × r = ${r * r} ตร.ซม. · วงกลมใหญ่กว่าประมาณ <b>3.14 เท่า</b> (ไม่ถึง 4 ช่อง) → พื้นที่ = π × r × r`; };
+    out.innerHTML = nxRows([{ k: 'สี่เหลี่ยมจัตุรัส r × r', v: `${r * r} ตร.ซม.` }, { k: 'วงกลม ≈ 3.14 เท่า', v: `≈ ${fmtDec(String(Math.round(3.14 * r * r * 100) / 100))} ตร.ซม.`, tot: 1 }], ['ไม่ถึง 4 ช่อง', 'พื้นที่วงกลม = π × r × r']); }; /* v458 */
   const bp = h('div', { class: 'rowstack' }, ...['f', 'd'].map(k => h('button', { class: 'btn sm ia', html: 'π = ' + (k === 'f' ? fqHTML(22, 7) : '3.14'), onclick: e => { e.stopPropagation(); pi = k; sfx.pop(k === 'f' ? 1 : 3); draw(); } })));
   draw(); return h('div', { class: 'colstack' }, fig, big, h('div', { class: 'rowstack' }, stepper('รัศมี (ซม.)', () => r, x => r = x, () => 1, () => 8, draw), bp), out);
 }
@@ -17342,7 +17381,7 @@ function simParaBase() {
     const ext = t > L ? [{ a: B, b: F, col: '#9790B0', w: 1.6 }] : t < 0 ? [{ a: A, b: F, col: '#9790B0', w: 1.6 }] : [];
     fig.innerHTML = polySVG(P, { fit: true, W: 440, H: 270, pad: 52, fitPts: [F], names: ['A', 'B', 'C', 'D'], fill: '#C4B5FD', par: { 0: 1, 1: 1, 2: 1, 3: 1 }, sides: base === 0 ? ['ฐาน 6 ซม.', null, null, null] : ['6 ซม.', 'ฐาน 5 ซม.', null, null],
       segs: [...ext, { a: P[v], b: F, label: `สูง ${H[base]}`, off: 20, col: '#E5487A' }], rms: [[P[v], F, t > L ? A : B]], rightMarks: false });
-    out.innerHTML = `ฐาน ${base === 0 ? 'AB = 6' : 'BC = 5'} ซม. · ความสูง = ระยะห่างระหว่าง<b>ฐานกับด้านที่ขนานกับฐาน</b> = ${H[base]} ซม.${base === 1 ? ' (ต่อฐานออกไป)' : ''} → ${base === 0 ? 6 : 5} × ${H[base]} = <b>24 ตร.ซม.</b> เท่ากันทั้งสองแบบ`; };
+    out.innerHTML = nxRows([{ k: `ฐาน ${base === 0 ? 'AB' : 'BC'}`, v: `${base === 0 ? 6 : 5} ซม.` }, { k: 'ความสูง', v: `${H[base]} ซม.` }, { k: 'พื้นที่ = ฐาน × สูง', v: `${base === 0 ? 6 : 5} × ${H[base]} = 24 ตร.ซม.`, tot: 1 }], ['ความสูง = ระยะห่างระหว่างฐานกับด้านที่ขนานกับฐาน' + (base === 1 ? ' (ต่อฐานออกไป)' : ''), 'เลือกฐานไหนก็ได้ 24 ตร.ซม. เท่ากัน']); }; /* v458 */
   const btn = [0, 1].map(b => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); base = b; sfx.pop(b + 1); draw(); } }, b ? 'ใช้ BC เป็นฐาน' : 'ใช้ AB เป็นฐาน'));
   draw(); return h('div', { class: 'colstack' }, fig, h('div', { class: 'rowstack' }, ...btn), out);
 }
@@ -17927,7 +17966,7 @@ function simDim() {
   const out = fNote(), wrap = h('div', { class: 'k7-cards' }), w8 = h6wait(); let left = V5_CARDS.length;
   V5_CARDS.forEach(c => { const b = h('button', { class: 'k7-card ia', html: c.s + '<span class="k7-q">?</span>', onclick: e => { e.stopPropagation(); if (b.dataset.on) return; b.dataset.on = 1; b.classList.add(c.d === 3 ? 'yes' : 'no');
     b.querySelector('.k7-q').innerHTML = c.d === 3 ? '3 มิติ' : '2 มิติ'; out.innerHTML = c.d === 3 ? `<b>${c.n}</b> มีความกว้าง ความยาว และ<b>ความสูง (ความหนา)</b> → รูปเรขาคณิตสามมิติ` : `<b>${c.n}</b> แบนราบ มีแค่ความกว้างและความยาว → รูปเรขาคณิตสองมิติ`; sfx.pop(c.d);
-    if (--left === 0) { out.innerHTML += ' · ครบแล้ว!'; teachDone(wrap); } } }); wrap.append(b); });
+    if (--left === 0) { const n3 = V5_CARDS.filter(x => x.d === 3).length; out.innerHTML = nxRows([{ k: 'สองมิติ (แบนราบ)', v: `${V5_CARDS.length - n3} รูป` }, { k: 'สามมิติ (มีความหนา)', v: `${n3} รูป` }], ['มีความสูงหรือความหนาด้วย → สามมิติ', 'มีแค่ความกว้างและความยาว → สองมิติ'], { head: 'แตะครบแล้ว' }); teachDone(wrap); } /* v458 */ } }); wrap.append(b); });
   return h('div', { class: 'colstack' }, w8, h('div', { class: 'cap' }, 'แตะแต่ละรูป: สองมิติหรือสามมิติ?'), wrap, out);
 }
 /* ---------- L2: prisms only ---------- */
@@ -17980,7 +18019,7 @@ function simCubeStack() {
   const view = s9viewer(() => [s9under(0, -.06, 0, 4, .06, 3, '#E8E2F5'), ...v5cubes(H)], { W: 400, H: 270, yaw: .55, pitch: .5, opts: () => ({ center: [2, 1.2, 1.5], k: 50 }) });
   const grid = h('div', { class: 'v5-grid' }), upd = () => { view.redraw(); const n = H.flat().reduce((a, b) => a + b, 0); big.innerHTML = `ปริมาตร = <b>${n}</b> ลูกบาศก์หน่วย`;
     grid.querySelectorAll('button').forEach(b => { b.textContent = H[+b.dataset.r][+b.dataset.c]; });
-    out.innerHTML = 'แตะช่องในแผนผังด้านล่าง (มองจากด้านบน) เพื่อวางลูกบาศก์ซ้อนขึ้นไป · ลูกบาศก์ 1 ก้อน = <b>1 ลูกบาศก์หน่วย</b> นับจำนวนก้อนได้ปริมาตร'; };
+    out.innerHTML = nxRows([{ k: 'ลูกบาศก์ 1 ก้อน', v: '1 ลูกบาศก์หน่วย' }, { k: 'วางแล้ว', v: `${n} ก้อน` }, { k: 'ปริมาตร', v: `${n} ลูกบาศก์หน่วย`, tot: 1 }], 'แตะช่องในแผนผัง (มองจากด้านบน) เพื่อวางซ้อนขึ้นไป'); }; /* v458 */
   H.forEach((row, r) => row.forEach((_, c) => grid.append(h('button', { class: 'v5-cell ia', 'data-r': r, 'data-c': c, onclick: e => { e.stopPropagation(); H[r][c] = (H[r][c] + 1) % 4; sfx.pop(H[r][c] + 1); upd(); } }, '0'))));
   upd(); return h('div', { class: 'colstack' }, view, big, h('div', { class: 'cap' }, 'แผนผังมองจากด้านบน (ตัวเลข = จำนวนชั้น)'), grid, out);
 }
@@ -18651,7 +18690,10 @@ function simCmpBar(sc) {
   const box = h('div', { class: 'colstack' }), fig = h('div', { class: 'p4-fig' }), q = h('div', { class: 'storybox' }), out = fNote(), seg = h('div', { class: 'seg p4seg' });
   const set = u => { fig.innerHTML = p4cmpSVG({ ...sc, unk: u }); q.innerHTML = sc.q[u];
     const d = sc.big - sc.small, e = u === 'big' ? `${fmt(sc.small)} + ${fmt(d)} = ${fmt(sc.big)}` : u === 'small' ? `${fmt(sc.big)} − ${fmt(d)} = ${fmt(sc.small)}` : `${fmt(sc.big)} − ${fmt(sc.small)} = ${fmt(d)}`;
-    out.innerHTML = (u === 'big' ? 'ไม่รู้<b>จำนวนที่มาก</b> → ส่วนน้อย + ผลต่าง = ใช้<b>การบวก</b>' : u === 'small' ? 'ไม่รู้<b>จำนวนที่น้อย</b> → ส่วนมาก − ผลต่าง = ใช้<b>การลบ</b>' : 'ไม่รู้<b>ผลต่าง</b> → ส่วนมาก − ส่วนน้อย = ใช้<b>การลบ</b>') + `<br><span class="num">${e}</span>`;
+    /* v458 (ผู้ใช้ขอ): ตั้งเป็นแถวแบบตั้งบวก/ลบ วงคำตอบ แล้วบอกเหตุผลแยกบรรทัด */
+    out.innerHTML = u === 'big' ? nxRows([{ k: 'ส่วนน้อย', v: fmt(sc.small) }, { op: '+', k: 'ผลต่าง', v: fmt(d) }, { k: 'ส่วนมาก', v: fmt(sc.big), tot: 1 }], 'ไม่รู้จำนวนที่มาก → ใช้การบวก', { ops: 1 })
+      : u === 'small' ? nxRows([{ k: 'ส่วนมาก', v: fmt(sc.big) }, { op: '−', k: 'ผลต่าง', v: fmt(d) }, { k: 'ส่วนน้อย', v: fmt(sc.small), tot: 1 }], 'ไม่รู้จำนวนที่น้อย → ใช้การลบ', { ops: 1 })
+      : nxRows([{ k: 'ส่วนมาก', v: fmt(sc.big) }, { op: '−', k: 'ส่วนน้อย', v: fmt(sc.small) }, { k: 'ผลต่าง', v: fmt(d), tot: 1 }], 'ไม่รู้ผลต่าง → ใช้การลบ', { ops: 1 }); void e;
     seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.u === u)); sfx.tap(); };
   seg.append(...[['big', 'ไม่รู้จำนวนที่มาก'], ['small', 'ไม่รู้จำนวนที่น้อย'], ['diff', 'ไม่รู้ผลต่าง']].map(([u, t]) => h('button', { 'data-u': u, class: 'ia', onclick: e => { e.stopPropagation(); set(u); } }, t)));
   set('diff'); box.append(seg, q, fig, out); return box;
@@ -20016,7 +20058,7 @@ function simWall(items, o = {}) {
       topG.innerHTML = pick.map(j => `<line x1="68" x2="${G.cx[j]}" y1="${G.y(items[j].cm)}" y2="${G.y(items[j].cm)}" class="p2w-g on"/><text x="${G.cx[j]}" y="${G.y(items[j].cm) - 8}" text-anchor="middle" class="p2w-v">${o.mc ? mcTxt(items[j].cm, 1) : items[j].cm + ' ซม.'}</text>`).join('');
       if (pick.length === 2) { const [A, B] = pick.map(j => items[j]), hi = A.cm >= B.cm ? A : B, lo = hi === A ? B : A, d = hi.cm - lo.cm;
         const bx = G.W - 18; topG.innerHTML += d ? `<path d="M${bx - 8} ${G.y(hi.cm)} h8 v${d * G.k} h-8" fill="none" stroke="#E5505E" stroke-width="2.4"/><text x="${bx - 12}" y="${G.y(hi.cm) + d * G.k / 2 + 5}" text-anchor="end" class="p2w-d">${d} ซม.</text>` : '';
-        out.innerHTML = d ? `${hi.name}สูง ${o.mc ? mcTxt(hi.cm) : hi.cm + ' ซม.'} · ${lo.name}สูง ${o.mc ? mcTxt(lo.cm) : lo.cm + ' ซม.'}<br><b>${hi.name}สูงกว่า${lo.name} ${d} เซนติเมตร</b>${o.mc ? ` (${hi.cm} − ${lo.cm})` : ` (${hi.cm} − ${lo.cm})`}` : `<b>${A.name}สูงเท่ากับ${B.name}</b>`;
+        out.innerHTML = d ? nxRows([{ k: hi.name, v: o.mc ? mcTxt(hi.cm) : hi.cm + ' ซม.', n: o.mc ? `= ${hi.cm} ซม.` : null }, { op: '−', k: lo.name, v: o.mc ? mcTxt(lo.cm) : lo.cm + ' ซม.', n: o.mc ? `= ${lo.cm} ซม.` : null }, { k: 'ต่างกัน', v: `${d} ซม.`, tot: 1 }], `${hi.name}สูงกว่า${lo.name} ${d} เซนติเมตร`, { ops: 1 }) : nxRows([{ k: A.name, v: o.mc ? mcTxt(A.cm) : A.cm + ' ซม.' }, { k: B.name, v: o.mc ? mcTxt(B.cm) : B.cm + ' ซม.' }], `${A.name}สูงเท่ากับ${B.name}`); /* v458 */
         say(out.textContent, true); teachDone(wrap); } })); }
   else {
     let v = o.start ?? G.max;
@@ -20026,7 +20068,7 @@ function simWall(items, o = {}) {
       if (hit >= 0) { const it = items[hit]; if (!got.has(hit)) { got.add(hit); sfx.pop(got.size + 2); topG.innerHTML += `<text x="${G.cx[hit]}" y="${G.y(it.cm) - 8}" text-anchor="middle" class="p2w-v">${o.mc ? mcTxt(it.cm, 1) : it.cm + ' ซม.'}</text>`; svg.querySelector(`.p2w-it[data-i="${hit}"]`).classList.add('on'); }
         out.innerHTML = `ไม้วัดแตะยอดของ<b>${it.name}</b> พอดี → สูง <b>${tell(v)}</b>`; }
       else out.innerHTML = `ไม้วัดอยู่ที่ <b>${v} ซม.</b> — เลื่อนลงให้แตะยอดพอดี (วัดแล้ว ${got.size} จาก ${items.length})`;
-      if (got.size === items.length && !wrap.dataset.done) { wrap.dataset.done = 1; const s = [...items].sort((a, b) => b.cm - a.cm); out.innerHTML = `วัดครบแล้ว! <b>${s[0].name}</b>สูงที่สุด · <b>${s[s.length - 1].name}</b>เตี้ยที่สุด`; sfx.ok(); say(out.textContent, true); teachDone(wrap); } };
+      if (got.size === items.length && !wrap.dataset.done) { wrap.dataset.done = 1; const s = [...items].sort((a, b) => b.cm - a.cm); out.innerHTML = nxRows(s.map(it => ({ k: it.name, v: tell(it.cm) })), [`วัดครบแล้ว! ${s[0].name}สูงที่สุด`, `${s[s.length - 1].name}เตี้ยที่สุด`], { head: 'เรียงจากสูงไปเตี้ย' }); /* v458 */ sfx.ok(); say(out.textContent, true); teachDone(wrap); } };
     const setY = e => { const p = p2svgPt(svg, e); v = Math.max(0, Math.min(G.max, Math.round((G.base - p.y) / G.k / snap) * snap)); draw(); };
     plate.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); (() => { try { plate.setPointerCapture(e.pointerId); } catch (_) {} })(); const mv = ev => { const ov = v; setY(ev); if (v !== ov) sfx.tap(); }, up = () => { plate.removeEventListener('pointermove', mv); plate.removeEventListener('pointerup', up); }; plate.addEventListener('pointermove', mv); plate.addEventListener('pointerup', up); });
     svg.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('.p2w-plate')) return; setY(e); sfx.tap(); });
@@ -20125,8 +20167,8 @@ function p2mapTap(el, onTap) { el.querySelectorAll('.p2m-e').forEach(g => g.addE
 function simRoute(M, tasks) {
   let k = 0; const box = h('div', { class: 'colstack' }, h6wait()), wrap = h('div', { class: 'p2mwrap ia', html: p2mapSVG(M) }), goal = h('div', { class: 'cap p2goal' }), out = fNote(), done = [];
   const sel = () => [...wrap.querySelectorAll('.p2m-e.on')].map(g => +g.dataset.i).sort((a, b) => a - b);
-  const upd = () => { const S = sel(), sum = S.reduce((a, i) => a + M.edges[i][2], 0); out.innerHTML = S.length ? `ถนนที่เลือก: ${S.map(i => fmt(M.edges[i][2])).join(' + ')} = <b>${fmt(sum)} เมตร</b>` : 'แตะถนนทีละเส้นตามเส้นทาง';
-    const T = tasks[k]; if (T && S.length >= T.e.length && S.join() !== [...T.e].sort((a, b) => a - b).join()) out.innerHTML += `<br><span style="color:#C2185B">ยังไม่ใช่เส้นทาง${T.q} — แตะถนนที่ไม่ได้ผ่านอีกครั้งเพื่อเอาออก (หรือกด ล้างถนน)</span>`; /* v412: เลือกผิดแล้วไม่มีอะไรบอก เด็กค้าง */
+  const upd = () => { const S = sel(), sum = S.reduce((a, i) => a + M.edges[i][2], 0); out.innerHTML = S.length ? nxRows(S.map((i, j) => ({ op: j ? '+' : '', k: `ถนนเส้นที่ ${j + 1}`, v: `${fmt(M.edges[i][2])} ม.` })).concat(S.length > 1 ? [{ k: 'รวม', v: `${fmt(sum)} ม.`, tot: 1 }] : []), null, { ops: 1, head: 'ถนนที่เลือก' }) : 'แตะถนนทีละเส้นตามเส้นทาง'; /* v458 */
+    const T = tasks[k]; if (T && S.length >= T.e.length && S.join() !== [...T.e].sort((a, b) => a - b).join()) out.innerHTML = out.innerHTML.replace(/<\/div>$/, `<div class="nx-f" style="color:#C2185B">ยังไม่ใช่เส้นทาง${T.q}</div><div class="nx-f s">แตะถนนที่ไม่ได้ผ่านอีกครั้งเพื่อเอาออก</div></div>`); /* v412: เลือกผิดแล้วไม่มีอะไรบอก เด็กค้าง */
     if (T && S.join() === [...T.e].sort((a, b) => a - b).join()) { sfx.ok(); done.push(`${T.q}: <b>${fmt(sum)} เมตร</b>`); k++; setTimeout(show, 700); } };
   const show = () => { wrap.querySelectorAll('.p2m-e.on').forEach(g => g.classList.remove('on'));
     if (k >= tasks.length) { goal.innerHTML = done.join('<br>') + (tasks.length > 1 ? `<br>→ ${o2(tasks)}` : ''); out.innerHTML = ''; teachDone(box); say('เปรียบเทียบระยะทางแล้ว เส้นทางที่ระยะทางน้อยกว่า ใกล้กว่า', true); return; }
@@ -20521,7 +20563,7 @@ function simStretch() {
       <g class="g2h" data-h="x"><circle cx="${150 + rx}" cy="100" r="13"/><path d="M${150 + rx - 6} 100 h12 M${150 + rx - 6} 100 l4 -4 M${150 + rx - 6} 100 l4 4 M${150 + rx + 6} 100 l-4 -4 M${150 + rx + 6} 100 l-4 4"/></g>
       <g class="g2h" data-h="y"><circle cx="150" cy="${100 - ry}" r="13"/><path d="M150 ${100 - ry - 6} v12 M150 ${100 - ry - 6} l-4 4 M150 ${100 - ry - 6} l4 4 M150 ${100 - ry + 6} l-4 -4 M150 ${100 - ry + 6} l4 -4"/></g></svg>`;
     const k = eq ? 'circle' : 'ellipse'; made.add(k);
-    out.innerHTML = eq ? '<b>วงกลม</b> — จากจุดตรงกลางไปถึงขอบ <b>ยาวเท่ากันทุกเส้น</b> (เส้นสีเขียว)' : '<b>วงรี</b> — จากจุดตรงกลางไปถึงขอบ <b>ยาวไม่เท่ากัน</b> (ยาวด้านหนึ่ง สั้นอีกด้าน)';
+    out.innerHTML = nxRows([{ k: 'จากจุดตรงกลางไปถึงขอบ', v: eq ? 'ยาวเท่ากันทุกเส้น' : 'ยาวไม่เท่ากัน' }], eq ? 'นี่คือ วงกลม' : ['นี่คือ วงรี', 'ยาวด้านหนึ่ง สั้นอีกด้าน'], { head: eq ? 'วงกลม' : 'วงรี' }); /* v458 */
     if (made.size === 2 && !box.dataset.ok) { box.dataset.ok = 1; teachDone(box); }
     wrap.querySelectorAll('.g2h').forEach(g => !g.__bd && (g.__bd = 1) && g.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const svg = wrap.firstChild, ax = g.dataset.h; try { g.setPointerCapture(e.pointerId); } catch (_) {}
       const mv = ev => { const p = p2svgPt(svg, ev); if (ax === 'x') rx = Math.max(24, Math.min(140, Math.round(p.x - 150))); else ry = Math.max(24, Math.min(92, Math.round(100 - p.y))); if (Math.abs(rx - ry) < 4) (ax === 'x' ? rx = ry : ry = rx); draw(); };
@@ -21088,7 +21130,7 @@ function simEst1L(list) {
   list.forEach((it, i) => sel.append(h('button', { class: 'btn sm ia vsel', onclick: e => { e.stopPropagation(); cur = i; st = 0; sel.querySelectorAll('.vsel').forEach((b, j) => b.classList.toggle('on', j === i)); sfx.tap(); draw(); out.innerHTML = `ทายก่อน: ${it.name}จะ<b>ล้น</b>หรือ<b>ไม่เต็ม</b>? แล้วกด “เทขวด 1 ลิตร”`; } }, it.name)));
   const pour = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); if (cur == null) { out.innerHTML = 'เลือกภาชนะก่อน'; return; } if (st) return; st = 1; const it = list[cur]; tried.add(cur); draw(); sfx.pop(3);
     out.innerHTML = it.cap < 1 ? `น้ำ<b>ล้น</b>! ${it.name}ใส่ได้<b>น้อยกว่า 1 ลิตร</b>` : `ยัง<b>ไม่เต็ม</b> ${it.name}ใส่ได้<b>มากกว่า 1 ลิตร</b>`;
-    if (tried.size === list.length) { out.innerHTML += '<br><b>คาดคะเน</b> = นึกถึงขวด 1 ลิตร แล้วเทียบว่าภาชนะใส่ได้มากกว่าหรือน้อยกว่า'; teachDone(box); } else out.innerHTML += ' — ลองภาชนะอื่น'; say(out.textContent, true); vShow(out); } }, 'เทขวด 1 ลิตร');
+    if (tried.size === list.length) { out.innerHTML = nxRows(list.map(x => ({ k: x.name, v: x.cap < 1 ? 'น้อยกว่า 1 ลิตร' : 'มากกว่า 1 ลิตร', n: x.cap < 1 ? '(น้ำล้น)' : '(ยังไม่เต็ม)' })), 'คาดคะเน = นึกถึงขวด 1 ลิตร แล้วเทียบว่าใส่ได้มากกว่าหรือน้อยกว่า', { head: 'เทขวด 1 ลิตร ลงในภาชนะ' }); teachDone(box); } /* v458 */ else out.innerHTML += ' — ลองภาชนะอื่น'; say(out.textContent, true); vShow(out); } }, 'เทขวด 1 ลิตร');
   out.innerHTML = 'เลือกภาชนะ แล้วเทน้ำจากขวด 1 ลิตรลงไป'; draw(); box.append(sel, fig, pour, out); return box;
 }
 /* compare capacity without numbers: fill A, pour into empty B — spills → A holds more */
@@ -21466,7 +21508,7 @@ function simW2Cmp(L, kind = 'kd') {
   const m = kind, out = fNote(); let sel = [];
   const g = h('div', { class: 'w2row ia' }, ...L.map(([e, n, v], i) => { const c = h('button', { class: 'g2cell w2card', html: `${w2DialSVG(v, kind, { items: [e], col: ['coral', 'mint', 'sky'][i % 3] })}<b>${n}</b>` });
     c.onclick = ev => { ev.stopPropagation(); sel = [...sel.filter(j => j !== i), i].slice(-2); g.querySelectorAll('.w2card').forEach((b, j) => b.classList.toggle('on', sel.includes(j))); sfx.tap();
-      if (sel.length === 2) { const [A, B] = sel.map(j => L[j]); out.innerHTML = `${A[1]} ${w2t(A[2], m)} <b>${A[2] > B[2] ? 'หนักกว่า' : A[2] < B[2] ? 'เบากว่า' : 'หนักเท่ากับ'}</b> ${B[1]} ${w2t(B[2], m)}`; say(out.textContent, true); teachDone(g); } }; return c; }));
+      if (sel.length === 2) { const [A, B] = sel.map(j => L[j]); { const rel = A[2] > B[2] ? 'หนักกว่า' : A[2] < B[2] ? 'เบากว่า' : 'หนักเท่ากับ'; out.innerHTML = nxVs([A[1], w2t(A[2], m)], [B[1], w2t(B[2], m)], rel, `${A[1]}${rel}${B[1]}`); } /* v458 */ say(out.textContent, true); teachDone(g); } }; return c; }));
   out.innerHTML = 'แตะตาชั่ง 2 เครื่อง เพื่อเปรียบเทียบ'; return h('div', { class: 'colstack' }, g, out);
 }
 /* different units: change both to the same unit, then compare */
@@ -21476,7 +21518,7 @@ function simW2Conv(pairs) {
     const [a, b, u] = pairs[k], conv = [false, false], row = h('div', { class: 'rowstack w2cv' });
     const card = (x, i) => { const c = h('button', { class: 'p2card w2cvc ia', html: `<b>${x[0]}</b><span>${x[1]}</span>` }); c.onclick = e => { e.stopPropagation(); if (conv[i]) return; conv[i] = true; sfx.pop(i + 2);
         c.innerHTML = `<b>${x[0]}</b><span>${x[1]}</span><span class="w2to">= ${w2t(x[2], u)}</span>`; c.classList.add('on');
-        if (conv[0] && conv[1]) { const w = a[2] > b[2] ? 'หนักกว่า' : a[2] < b[2] ? 'เบากว่า' : 'หนักเท่ากับ'; out.innerHTML = `${w2t(a[2], u)} กับ ${w2t(b[2], u)} → ${a[0]} <b>${w}</b> ${b[0]}`; say(out.textContent, true); k++; setTimeout(show, 1600); } }; return c; };
+        if (conv[0] && conv[1]) { const w = a[2] > b[2] ? 'หนักกว่า' : a[2] < b[2] ? 'เบากว่า' : 'หนักเท่ากับ'; out.innerHTML = nxVs([a[0], w2t(a[2], u)], [b[0], w2t(b[2], u)], w, `${a[0]}${w}${b[0]}`); /* v458 */ say(out.textContent, true); k++; setTimeout(show, 1600); } }; return c; };
     row.append(card(a, 0), h('span', { class: 'fsign' }, '?'), card(b, 1)); out.before(row); out.innerHTML = `แตะการ์ดเพื่อเปลี่ยนเป็น<b>${u === 'g' ? 'กรัม' : 'ขีด'}</b>ทั้งคู่`; };
   box.append(out); show(); return box;
 }
@@ -22798,7 +22840,7 @@ function simTkDay() { // 24 hours: tap an hour → clock + กลางวัน
   const ACT = { 0: 'เที่ยงคืน', 6: 'ตื่นนอน', 7: 'ไปโรงเรียน', 12: 'กินข้าวกลางวัน (เที่ยงวัน)', 16: 'เลิกเรียน', 19: 'ทำการบ้าน', 21: 'เข้านอน' };
   range(0, 23).forEach(hh => strip.append(h('button', { class: 'tkh ' + (tkDayTime(hh) ? 'day' : 'night'), onclick: e => { e.stopPropagation(); sfx.tap(); show(hh); } }, String(hh))));
   const show = hh => { strip.querySelectorAll('.tkh').forEach((b, i) => b.classList.toggle('on', i === hh)); clk.innerHTML = tkClk(hh, 0, { sky: true }); seen.add(tkDayTime(hh) ? 'd' + hh : 'n' + hh);
-    out.innerHTML = `<b>${hh} นาฬิกา</b> · เวลา${tkDayTime(hh) ? 'กลางวัน' : 'กลางคืน'}${ACT[hh] ? `<br>${ACT[hh]}` : ''}<br>เข็มสั้นชี้เลข ${hh % 12 || 12} · เข็มยาวชี้เลข 12`; say(`${hh} นาฬิกา เวลา${tkDayTime(hh) ? 'กลางวัน' : 'กลางคืน'}`, true);
+    out.innerHTML = nxRows([{ k: 'เข็มสั้น', v: `ชี้เลข ${hh % 12 || 12}` }, { k: 'เข็มยาว', v: 'ชี้เลข 12' }, { k: 'เวลา', v: `${hh} นาฬิกา`, tot: 1 }], [`เวลา${tkDayTime(hh) ? 'กลางวัน' : 'กลางคืน'}`, ACT[hh] || '']); /* v458 */ say(`${hh} นาฬิกา เวลา${tkDayTime(hh) ? 'กลางวัน' : 'กลางคืน'}`, true);
     if ([...seen].some(x => x[0] === 'd') && [...seen].some(x => x[0] === 'n') && seen.size >= 4) teachDone(box); };
   clk.innerHTML = tkClk(7, 0, { sky: true }); out.innerHTML = 'แตะชั่วโมงในแถบ 0–23<br>สีเหลือง = กลางวัน (6–17) · สีน้ำเงิน = กลางคืน (18–5)';
   box.append(strip, clk, out); return box; }
@@ -22820,7 +22862,7 @@ function simTkMins(h1, m1, add) { // +5 minutes at a time, elapsed arc
   draw(); out.innerHTML = `เริ่ม ${tkTxt(h1, m1)}<br>ช่องใหญ่ 1 ช่อง = 5 นาที`; box.append(fig, go, out); return box; }
 function simTkDigital() { // analog ↔ digital live
   const box = h('div', { class: 'colstack' }, h6wait()), dig = h('div', { class: 'pw-fig' }), out = fNote(); let pm = true, hh = 3, mm = 10, n = 0;
-  const draw = () => { const H24 = (hh % 12) + (pm ? 12 : 0); dig.innerHTML = tkDigSVG(H24, mm, pm ? '#FFD45C' : '#9DB7F5', 200); out.innerHTML = `<b>${tkDig(H24, mm)}</b> อ่านว่า <b>${tkTxt(H24, mm)}</b><br>ตัวเลขหน้า : คือนาฬิกา · หลัง : คือนาที`; if (++n >= 4) teachDone(box); };
+  const draw = () => { const H24 = (hh % 12) + (pm ? 12 : 0); dig.innerHTML = tkDigSVG(H24, mm, pm ? '#FFD45C' : '#9DB7F5', 200); { const [a1, b1] = tkDig(H24, mm).split(/[:.]/); out.innerHTML = `<div class="nx"><div class="nx-clk"><span><b>${a1}</b><i>นาฬิกา</i></span><b class="c">:</b><span><b>${b1}</b><i>นาที</i></span></div><div class="nx-f">อ่านว่า ${tkTxt(H24, mm)}</div></div>`; } /* v458 */ if (++n >= 4) teachDone(box); };
   const c = tkClock(hh, mm, { onSet: (a, b) => { hh = a; mm = b; draw(); } });
   const sw = h('div', { class: 'rowstack ia' }, ...[['กลางวัน', true], ['กลางคืน', false]].map(([t, v], i) => h('button', { class: 'btn sm vsel' + (i ? '' : ' on'), onclick: e => { e.stopPropagation(); pm = v; sw.querySelectorAll('.vsel').forEach((b, j) => b.classList.toggle('on', j === i)); sfx.tap(); draw(); } }, t)));
   draw(); n = 0; box.append(h('div', { class: 'tk-pair' }, c, dig), sw, out); return box; }
@@ -23843,7 +23885,7 @@ function simV3Pour(items, cap = 1000) { // tap a drink: it is poured into the me
   jug.innerHTML = v3JugSVG(cap, 0);
   items.forEach(([name, ml, kind, col], i) => row.append(h('button', { class: 'g2cell v3it', html: `${vCont(kind, .8, { col: V3C[col] })}<small>${name}</small>`, onclick: e => { e.stopPropagation(); sfx.pop(i + 2); seen.add(i);
     row.querySelectorAll('.v3it').forEach(b => b.classList.toggle('on', b === e.currentTarget)); jug.innerHTML = v3JugSVG(cap, ml, { col: V3C[col] });
-    out.innerHTML = `เท${name}ลงถ้วยตวง<br>ระดับน้ำตรงขีด <b>${ml >= 1000 ? v3t(ml) : fmt(ml) + ' มิลลิลิตร'}</b>`; say(`${name} ${ml >= 1000 ? v3t(ml) : ml + ' มิลลิลิตร'}`, true); if (seen.size >= 2) teachDone(box); } })));
+    out.innerHTML = nxRows([{ k: `เท${name}ลงถ้วยตวง`, v: '' }, { k: 'ระดับน้ำตรงขีด', v: ml >= 1000 ? v3t(ml) : fmt(ml) + ' มิลลิลิตร', hi: 1 }], ml >= 1000 ? `${fmt(ml)} มิลลิลิตร = ${v3t(ml)}` : 'อ่านขีดที่ผิวน้ำ'); /* v458 */ say(`${name} ${ml >= 1000 ? v3t(ml) : ml + ' มิลลิลิตร'}`, true); if (seen.size >= 2) teachDone(box); } })));
   out.innerHTML = 'แตะเครื่องดื่ม เพื่อเทลงถ้วยตวง<br>อ่านตัวเลขที่ระดับน้ำ'; box.append(row, jug, out); return box; }
 function simV3Tool(items) { const box = h('div', { class: 'colstack' }, h6wait()), row = h('div', { class: 'rowstack w3items ia' }), tools = h('div', { class: 'rowstack w3tools ia', html: Object.keys(V3_TOOL).map(k => v3ToolCard(k)).join('') }), out = fNote(); let cur = null, good = 0;
   items.forEach(it => row.append(h('button', { class: 'btn sm', onclick: e => { e.stopPropagation(); cur = it; row.querySelectorAll('.btn').forEach(b => b.classList.toggle('on', b === e.currentTarget)); sfx.tap(); out.innerHTML = `${it[0]} ${fmt(it[1])} มิลลิลิตร<br>แตะเครื่องตวงที่เหมาะสม`; } }, it[0])));
@@ -25496,13 +25538,13 @@ function simSyFold(list) { // fold each figure along its dashed line → does it
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'pw-fig' }), out = fNote(), done = new Set(); let i = 0, fe = null;
   const show = () => { const [k, a] = list[i]; fe = syFoldEl(SYF[k], a); fig.innerHTML = ''; fig.append(fe); out.innerHTML = `${SYF[k].n} · กด <b>พับ</b> ดูว่าสองข้างทับกันสนิทไหม`; };
   const fold = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); const [k, a] = list[i], ok = syIsAx(SYF[k], a); sfx.tap();
-    fe.state() < 0 ? fe.fold(1) : fe.fold(-1, () => { out.innerHTML = ok ? `ทับกันสนิท ✓<br>เส้นประ<b>เป็นแกนสมมาตร</b>` : `ทับกันไม่สนิท มีส่วนเกินออกมา ✗<br>เส้นประ<b>ไม่เป็นแกนสมมาตร</b>`; ok ? sfx.ok() : sfx.no(); done.add(i); if (done.size >= list.length) teachDone(box); }); } }, 'พับ / คลี่');
+    fe.state() < 0 ? fe.fold(1) : fe.fold(-1, () => { out.innerHTML = nxRows([{ k: 'พับตามเส้นประ', v: ok ? 'ทับกันสนิท ✓' : 'ทับกันไม่สนิท ✗', hi: ok, bad: !ok }], ok ? 'เส้นประเป็นแกนสมมาตร' : ['มีส่วนเกินออกมา', 'เส้นประไม่เป็นแกนสมมาตร']); /* v458 */ ok ? sfx.ok() : sfx.no(); done.add(i); if (done.size >= list.length) teachDone(box); }); } }, 'พับ / คลี่');
   const next = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); i = (i + 1) % list.length; sfx.tap(); show(); } }, 'รูปถัดไป', icon('right'));
   show(); box.append(fig, h('div', { class: 'rowstack' }, fold, next), out); return box; }
 function simSyRotate(keys, need = 2) { // turn the line; collect every axis
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'pw-fig' }), out = fNote(), full = new Set(); let k = keys[0], re = null;
   const tabs = h('div', { class: 'rowstack' }, ...keys.map(kk => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); k = kk; sfx.tap(); show(); } }, SYF[kk].n)));
-  const msg = (n, on) => { const F = SYF[k], tot = syN(F); out.innerHTML = `${F.n} · พบแกนสมมาตรแล้ว <b>${n}</b> แกน${on ? ' — เงาสีม่วงทับรูปพอดี!' : ''}<br>${tot === Infinity ? (n >= 4 ? 'หมุนไปทางไหนก็เป็นแกน → วงกลมมีแกนสมมาตร<b>มากมายนับไม่ถ้วน</b>' : 'ลองหมุนต่อไปเรื่อย ๆ') : n >= tot ? `ครบแล้ว! ${F.n}มีแกนสมมาตร <b>${tot}</b> แกน` : 'หมุนเส้นต่อไป หาให้ครบ'}`;
+  const msg = (n, on) => { const F = SYF[k], tot = syN(F); out.innerHTML = nxRows([{ k: 'รูป', v: F.n }, { k: 'พบแกนสมมาตรแล้ว', v: `${n} แกน`, hi: on }], [on ? 'เงาสีม่วงทับรูปพอดี!' : '', tot === Infinity ? (n >= 4 ? 'หมุนไปทางไหนก็เป็นแกน → วงกลมมีแกนสมมาตรมากมายนับไม่ถ้วน' : 'ลองหมุนต่อไปเรื่อย ๆ') : n >= tot ? `ครบแล้ว! ${F.n}มีแกนสมมาตร ${tot} แกน` : 'หมุนเส้นต่อไป หาให้ครบ']); /* v458 */
     if ((tot === Infinity && n >= 4) || n >= tot) { full.add(k); if (full.size >= need) teachDone(box); } };
   const show = () => { re = syRotEl(SYF[k], { onFound: n => msg(n, true), onMove: (a, on) => { if (!on) msg(re ? re.found() : 0, false); } }); fig.innerHTML = ''; fig.append(re); out.innerHTML = 'ลากจุดสีแดงหมุนเส้น · เงาเส้นประสีม่วง = ภาพที่พับมาทับ<br>ถ้าเงาทับรูปพอดี เส้นนั้นคือแกนสมมาตร'; };
   show(); box.append(tabs, fig, h('div', { class: 'rowstack' }, h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); re.turn(-15); } }, '⟲ 15°'), h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); re.turn(15); } }, '⟳ 15°')), out); return box; }
@@ -25513,14 +25555,14 @@ function simSyMirror(D) { // tap any cell: its mirror cell lights up the same di
   fig.addEventListener('click', e => { const r = e.target.closest('.sy-cell'); if (!r) return; e.stopPropagation(); const [x, y] = r.dataset.k.split(',').map(Number), m = D.ax === 'v' ? [2 * D.a - 1 - x, y] : [x, 2 * D.a - 1 - y], k1 = `${x},${y}`, k2 = m.join(','), on = !user[k1];
     if (on) { user[k1] = user[k2] = 'c'; } else { delete user[k1]; delete user[k2]; } sfx.pop(++n % 8 + 1); draw([k1, k2]);
     const d = D.ax === 'v' ? Math.min(Math.abs(x - D.a), Math.abs(x + 1 - D.a)) : Math.min(Math.abs(y - D.a), Math.abs(y + 1 - D.a));
-    out.innerHTML = `ช่องนี้ห่างเส้นแกน <b>${d}</b> ช่อง<br>ช่องคู่ของมันอีกข้างก็ห่าง <b>${d}</b> ช่อง (เหมือนส่องกระจก)`; if (n >= 5) teachDone(box); });
+    out.innerHTML = nxRows([{ k: 'ช่องที่แตะ ห่างเส้นแกน', v: `${d} ช่อง` }, { k: 'ช่องคู่อีกข้าง ห่างเส้นแกน', v: `${d} ช่อง` }], 'ห่างเท่ากัน เหมือนส่องกระจก'); /* v458 */ if (n >= 5) teachDone(box); });
   out.innerHTML = 'แตะช่องใดก็ได้ ข้างใดก็ได้<br>ดูว่าช่องอีกข้างที่เปลี่ยนสีอยู่ตรงไหน'; draw(); box.append(fig, out); return box; }
 function simSyCut(keys) { // fold the paper, cut along the dashed line, unfold
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'pw-fig' }), out = fNote(), seen = new Set(); let k = keys[0];
   const show = () => { fig.innerHTML = syPaperSVG(k); out.innerHTML = `${SYH_N[k]}: พับกระดาษครึ่ง แล้ววาดรูปครึ่งเดียวติดรอยพับ<br>กด <b>ตัดแล้วคลี่</b>`; };
   const cut = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.tap();
     fig.innerHTML = ''; const fe = syFoldEl({ p: syFull(SYH[k]), c: [100, 100], ax: [] }, 90, { noLine: true, col: 'coral' }); fe.fold(-1, null, 1); fig.append(fe);
-    setTimeout(() => fe.fold(1, () => { fe.querySelector('svg').insertAdjacentHTML('beforeend', '<line class="sy-ax" x1="100" y1="-8" x2="100" y2="208"/>'); out.innerHTML = `คลี่ออกได้<b>${SYH_N[k]}</b>ทั้งรูป<br>รอยพับกลายเป็น<b>แกนสมมาตร</b> สองข้างเหมือนกันแต่กลับด้าน`; sfx.ok(); seen.add(k); if (seen.size >= 2) teachDone(box); }, 1300), 350); } }, 'ตัดแล้วคลี่');
+    setTimeout(() => fe.fold(1, () => { fe.querySelector('svg').insertAdjacentHTML('beforeend', '<line class="sy-ax" x1="100" y1="-8" x2="100" y2="208"/>'); out.innerHTML = nxRows([{ k: 'คลี่ออกได้', v: `${SYH_N[k]}ทั้งรูป` }, { k: 'รอยพับ', v: 'แกนสมมาตร', hi: 1 }], 'สองข้างเหมือนกันแต่กลับด้าน'); /* v458 */ sfx.ok(); seen.add(k); if (seen.size >= 2) teachDone(box); }, 1300), 350); } }, 'ตัดแล้วคลี่');
   const tabs = h('div', { class: 'rowstack' }, ...keys.map(kk => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); k = kk; sfx.tap(); show(); } }, SYH_N[kk])));
   show(); box.append(tabs, fig, h('div', { class: 'rowstack' }, cut), out); return box; }
 
@@ -26534,7 +26576,7 @@ const t4mon = (d, m, y) => `${d} ${TK_MON[m]} ${y}`;
 /* ---------- sims ---------- */
 function simT4Watch() { // a real stopwatch: start / stop, then read seconds ↔ minutes
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'pw-fig' }), out = fNote(); let sec = 0, run = 0, n = 0;
-  const paint = () => { fig.innerHTML = t4WatchSVG(sec, { lab: `${Math.floor(sec / 60)}:${pad2(sec % 60)}` }); out.innerHTML = `ผ่านไป <b>${fmt(sec)} วินาที</b>` + (sec >= 60 ? ` = <b>${t4ms(sec)}</b><br>เพราะ 1 นาที = 60 วินาที` : '<br>ครบ 60 วินาที = 1 นาที'); };
+  const paint = () => { fig.innerHTML = t4WatchSVG(sec, { lab: `${Math.floor(sec / 60)}:${pad2(sec % 60)}` }); out.innerHTML = sec >= 60 ? nxEq([`ผ่านไป ${fmt(sec)} วินาที = ${Math.floor(sec / 60) * 60} + ${sec % 60} วินาที`, `= ${t4ms(sec)}`], 'เพราะ 60 วินาที = 1 นาที') : nxRows([{ k: 'ผ่านไป', v: `${fmt(sec)} วินาที` }], 'ครบ 60 วินาที = 1 นาที'); }; /* v458 */
   const tick = () => { if (!box.isConnected) { clearInterval(run); return; } sec += 5; paint(); };
   const go = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); if (run) { clearInterval(run); run = 0; go.textContent = '▶ เดินต่อ'; if (sec >= 60 && ++n >= 1) teachDone(box); } else { run = setInterval(tick, 160); go.textContent = '⏸ หยุด'; } sfx.tap(); } }, '▶ เริ่มจับเวลา');
   const jump = (k, lab) => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sec = Math.max(0, sec + k); sfx.pop(2); paint(); if (sec >= 60) teachDone(box); } }, lab);
@@ -27636,14 +27678,14 @@ function a4Drag(fig, { down, move, up }) { let id = null, raf = 0, last = null; 
 function simA4Plane() { const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'a4-board ia' }), out = fNote(), P = {}; let k = 0;
   const draw = () => { fig.innerHTML = a4SVG({ vb: [380, 230], plane: [20, 20, 340, 190], pts: P, lab: Object.fromEntries(Object.keys(P).map(n => [n, 60])) }); };
   fig.addEventListener('click', e => { e.stopPropagation(); if (k >= 6) return; const [x, y] = a4pt(fig.querySelector('svg'), e); if (y < 26 || y > 204) return; const n = A4_LAT[k++]; P[n] = [x, y]; sfx.pop(k); draw();
-    out.innerHTML = `วางจุด <b>${n}</b> แล้ว · จุดใช้บอก<b>ตำแหน่ง</b> ไม่มีความกว้าง ความยาว<br>เรียกชื่อจุดด้วยตัวอักษร เช่น จุด ${Object.keys(P).join(', จุด ')}`; if (k >= 3) teachDone(box); });
+    out.innerHTML = nxRows([{ k: 'วางจุดแล้ว', v: `${n} จุด` }, { k: 'ชื่อจุด', v: 'จุด ' + Object.keys(P).join(', จุด ') }], ['จุดใช้บอกตำแหน่ง ไม่มีความกว้าง ความยาว', 'เรียกชื่อจุดด้วยตัวอักษร']); /* v458 */ if (k >= 3) teachDone(box); });
   out.innerHTML = 'แตะบนระนาบ (พื้นผิวเรียบสีฟ้า) เพื่อวางจุด 3 จุดขึ้นไป'; draw(); out.classList.add('a4-out'); box.append(fig, out); return box; }
 /* line / ray / segment: drag A and B, switch kind, swap the name */
 function simA4Line() { const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'a4-board ia' }), out = fNote(), seg = h('div', { class: 'seg' }); const P = { A: [110, 140], B: [250, 90] }; let k = 'line', drag = null, seen = new Set(), rev = false;
   const draw = () => { const [p, q] = rev ? ['B', 'A'] : ['A', 'B'];
     fig.innerHTML = a4SVG({ vb: [380, 230], pts: P, lines: [{ a: p, b: q, k, ext: 60 }], hl: k === 'ray' ? [p] : [] }).replace('</svg>', Object.entries(P).map(([n, v]) => `<circle class="a4-drag" data-n="${n}" cx="${v[0]}" cy="${v[1]}" r="11" fill="rgba(111,178,245,.18)" stroke="#6FB2F5" stroke-width="1.5"/>`).join('') + '</svg>');
     const nm = p + q, len = a4n(Math.hypot(P.A[0] - P.B[0], P.A[1] - P.B[1]) / 40);
-    out.innerHTML = `${A4K[k]} ${a4Sym(k, nm)} อ่านว่า ${A4K[k]} ${nm}<br>` + (k === 'line' ? 'ยาวออกไปไม่สิ้นสุดทั้งสองข้าง ไม่มีจุดปลาย · เส้นตรง AB กับ BA คือเส้นเดียวกัน' : k === 'ray' ? `มีจุดเริ่มต้นที่จุด ${p} (สีชมพู) ยาวไปทาง ${q} ไม่สิ้นสุด · ชื่อต้องขึ้นต้นด้วยจุดเริ่มต้น` : `มีจุดปลาย 2 จุด วัดความยาวได้ ≈ ${len} ซม. · AB กับ BA คือเส้นเดียวกัน`);
+    out.innerHTML = nxRows([{ k: 'เขียนว่า', v: a4Sym(k, nm) }, { k: 'อ่านว่า', v: `${A4K[k]} ${nm}` }, ...(k === 'line' ? [{ k: 'จุดปลาย', v: 'ไม่มี (ยาวไม่สิ้นสุดทั้งสองข้าง)' }] : k === 'ray' ? [{ k: 'จุดเริ่มต้น', v: `จุด ${p} (สีชมพู)` }, { k: 'ยาวไปทาง', v: `${q} ไม่สิ้นสุด` }] : [{ k: 'จุดปลาย', v: '2 จุด' }, { k: 'ความยาว', v: `≈ ${len} ซม.` }])], k === 'ray' ? 'ชื่อต้องขึ้นต้นด้วยจุดเริ่มต้น' : `${A4K[k]} AB กับ BA คือเส้นเดียวกัน`, { head: A4K[k] }); /* v458 */
     seen.add(k); if (seen.size >= 3) teachDone(box); };
   [['line', 'เส้นตรง'], ['ray', 'รังสี'], ['seg', 'ส่วนของเส้นตรง']].forEach(([v, t]) => seg.append(h('button', { class: v === k ? 'on' : '', onclick: e => { e.stopPropagation(); k = v; seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.currentTarget)); sfx.tap(); draw(); } }, t)));
   a4Drag(fig, { down: p => { let best = null, bd = 42; Object.entries(P).forEach(([n, v]) => { const d = Math.hypot(p[0] - v[0], p[1] - v[1]); if (d < bd) { bd = d; best = n; } }); if (!best) return false; drag = best; },
@@ -27659,9 +27701,9 @@ function simA4Angle(mode) { const box = h('div', { class: 'colstack' }, h6wait()
     const s = a4SVG({ vb: [360, 230], pts: P, lines: [{ a: 'B', b: 'A', k: 'ray' }, { a: 'B', b: 'C', k: 'ray' }], arcs: [{ v: 'B', a: 'A', b: 'C', reflex: a > 180, rm: mode !== 'cmp', lab: mode === 'deg' ? a + '°' : null }], under: cor, lab: { B: a > 180 ? a / 2 : a / 2 + 180 } });
     const k = a4pt; const knob = a4P(V, L, a); fig.innerHTML = s.replace('</svg>', `<circle class="a4-drag" cx="${a4n(knob[0])}" cy="${a4n(knob[1])}" r="11" fill="rgba(229,72,122,.16)" stroke="#E5487A" stroke-width="1.6"/></svg>`);
     const kd = a4kind(a);
-    if (mode === 'name') out.innerHTML = `มุม ${a4Ang('ABC')} หรือ มุม ${a4Ang('CBA')} · จุดยอดมุม = <b>จุด B</b> (อยู่ตรงกลางของชื่อ)<br>แขนของมุม = ${a4Sym('ray', 'BA')} และ ${a4Sym('ray', 'BC')}`;
-    else if (mode === 'cmp') out.innerHTML = a === 90 ? 'แขนทับมุมกระดาษพอดี → <b>มุมฉาก</b>' : a === 180 ? 'แขนทั้งสองอยู่ในแนวเส้นตรงเดียวกัน → <b>มุมตรง</b>' : a < 90 ? 'แขน BC อยู่ภายในมุมกระดาษ → <b>เล็กกว่ามุมฉาก</b>' : 'แขน BC อยู่นอกมุมกระดาษ → <b>ใหญ่กว่ามุมฉาก</b>';
-    else out.innerHTML = `${a4Ang('ABC')} เป็น <b>${A4KIND[kd]}</b>${mode === 'deg' ? ` · ${a4m('ABC')} = ${a}°` : ''}<br><small>${A4WHY[kd]}</small>`;
+    if (mode === 'name') out.innerHTML = nxRows([{ k: 'ชื่อมุม', v: `${a4Ang('ABC')} หรือ ${a4Ang('CBA')}` }, { k: 'จุดยอดมุม', v: 'จุด B', hi: 1 }, { k: 'แขนของมุม', v: `${a4Sym('ray', 'BA')} และ ${a4Sym('ray', 'BC')}` }], 'จุดยอดมุมอยู่ตรงกลางของชื่อเสมอ'); /* v458 */
+    else if (mode === 'cmp') { const [w, r] = a === 90 ? ['ทับมุมกระดาษพอดี', 'มุมฉาก'] : a === 180 ? ['อยู่ในแนวเส้นตรงเดียวกับ BA', 'มุมตรง'] : a < 90 ? ['อยู่ภายในมุมกระดาษ', 'เล็กกว่ามุมฉาก'] : ['อยู่นอกมุมกระดาษ', 'ใหญ่กว่ามุมฉาก']; out.innerHTML = nxRows([{ k: 'แขน BC', v: w }, { k: 'มุม ABC', v: r, hi: 1 }], ''); } /* v458 */
+    else out.innerHTML = nxRows([...(mode === 'deg' ? [{ k: 'ขนาด', v: `${a}°` }] : []), { k: 'ชนิด', v: A4KIND[kd], hi: 1 }], A4KIND[kd] + ' คือมุมที่' + A4WHY[kd], { head: a4Ang('ABC') }); /* v458 */
     if (mode === 'kind') { kinds.add(kd); if (kinds.size >= 4) teachDone(box); } else if (++moves > 5) teachDone(box); };
   a4Drag(fig, { down: p => { if (Math.hypot(p[0] - V[0], p[1] - V[1]) < 30) return false; drag = true; move(p); }, move: p => move(p), up: () => { drag = false; } });
   const move = p => { if (!drag || Math.hypot(p[0] - V[0], p[1] - V[1]) < 24) return; let d = Math.round(a4dir(V, p)); if (d < 4 || d > maxA) d = d > 270 && maxA < 360 ? 4 : d < 4 ? 4 : maxA; for (const s of [90, 180, 270]) if (Math.abs(d - s) <= 3) d = s; if (d !== a) { a = d; draw(); } };
@@ -27693,7 +27735,7 @@ function simA4Reflex() { const box = h('div', { class: 'colstack' }, h6wait()), 
   const draw = () => { const P = { A: a4P(V, 125, 0), B: V, C: a4P(V, 105, a) }, sm = 360 - a;
     fig.innerHTML = a4SVG({ vb: [370, 250], pts: P, lines: [{ a: 'B', b: 'A', k: 'ray', ext: 14 }, { a: 'B', b: 'C', k: 'ray', ext: 14 }], arcs: [{ v: 'B', a: 'A', b: 'C', reflex: true, r: 26, lab: a + '°', labR: 18 }, { v: 'B', a: 'A', b: 'C', r: 44, col: '#3C8DDB', fill: 'rgba(60,141,219,.10)', lab: sm + '°' }],
       prot: { c: V, rot: 0, flip: true, R: 92, inner: false }, lab: { B: 90 + 0 } }).replace('</svg>', `<circle class="a4-drag" cx="${a4n(P.C[0])}" cy="${a4n(P.C[1])}" r="11" fill="rgba(229,72,122,.16)" stroke="#E5487A" stroke-width="1.6"/></svg>`);
-    out.innerHTML = `มุมกลับ ${a4Ang('ABC')} (สีชมพู) กับมุมสีฟ้ารวมกันได้ <b>1 รอบ = 360°</b><br>วัดมุมสีฟ้าได้ ${sm}° → มุมกลับ = 360° − ${sm}° = <b>${a}°</b>` + (a > 180 ? `<br><small>หรือ 180° + ${a - 180}° = ${a}°</small>` : ''); if (++moves > 4) teachDone(box); };
+    out.innerHTML = nxRows([{ k: 'มุมสีฟ้า (วัดได้)', v: `${sm}°` }, { k: 'มุมกลับสีชมพู = 360° − ' + sm + '°', v: `${a}°`, tot: 1 }], ['มุมกลับ + มุมสีฟ้า = 1 รอบ = 360°', a > 180 ? `ตรวจ: 180° + ${a - 180}° = ${a}°` : ''], { head: 'มุมกลับ ' + a4Ang('ABC') }); /* v458 */ if (++moves > 4) teachDone(box); };
   a4Drag(fig, { down: p => { if (Math.hypot(p[0] - V[0], p[1] - V[1]) < 30) return false; drag = true; mv(p); }, move: p => mv(p), up: () => { drag = false; } });
   const mv = p => { if (!drag || Math.hypot(p[0] - V[0], p[1] - V[1]) < 24) return; let d = Math.round(a4dir(V, p)); d = Math.max(185, Math.min(355, d < 90 ? 355 : d)); if (d !== a) { a = d; draw(); } };
   out.classList.add('a4-out'); box.append(h('div', { class: 'cap' }, 'ลากจุดสีชมพูหมุนแขน BC (มุมกลับอยู่ระหว่าง 180° กับ 360°)'), fig, out); draw(); moves = 0; return box; }
@@ -45641,7 +45683,7 @@ const fcG4 = () => { const p = fcNz(-8, 8), q0 = fcNz(-8, 8), q = q0 === -p ? q0
     fcNum('mid', { q: `(x + ${Math.abs(p)})(x + ${Math.abs(q)}) = x² + □x + ${Math.abs(p * q)} ช่อง □ คือเท่าใด`, a: Math.abs(p) + Math.abs(q), hint: 'พจน์กลาง = ผลบวกของสองจำนวน', sig: 'md' + p + q, diff: 1 }),
     fcNum('end', { q: `(x + ${Math.abs(p)})(x + ${Math.abs(q)}) = x² + ${Math.abs(p) + Math.abs(q)}x + □ ช่อง □ คือเท่าใด`, a: Math.abs(p * q), hint: 'พจน์ท้าย = ผลคูณของสองจำนวน', sig: 'ed' + p + q, diff: 1 }),
     fcOpt('xx', { q: `${fcXX(p, q)} เท่ากับข้อใด`, opts: [fcQ(1, p + q, p * q), fcQ(1, 0, p * q), fcQ(1, p * q, p + q)], right: fcQ(1, p + q, p * q), hint: 'คูณครบ 4 คู่ แล้วรวมพจน์ที่คล้ายกัน', sig: 'xx' + p + q, diff: 2 }),
-    fcOpt('ax', { q: `${fcF(1, fcL(a + 1, p), fcL(1, q))} เท่ากับข้อใด`, opts: [fcExp(fcL(a + 1, p), fcL(1, q)), fcQ(a + 1, p + q, p * q), pnW.ends(fcL(a + 1, p), fcL(1, q))], right: fcExp(fcL(a + 1, p), fcL(1, q)), hint: 'พจน์กลาง = (a+1)·q + p·1', sig: 'ax' + a + p + q, diff: 4 }),
+    ((q) => fcOpt('ax', { q: `${fcF(1, fcL(a + 1, p), fcL(1, q))} เท่ากับข้อใด`, opts: [fcExp(fcL(a + 1, p), fcL(1, q)), fcQ(a + 1, p + q, p * q), pnW.ends(fcL(a + 1, p), fcL(1, q))], right: fcExp(fcL(a + 1, p), fcL(1, q)), hint: 'พจน์กลาง = (a+1)·q + p·1', sig: 'ax' + a + p + q, diff: 4 }))([q, q + 1, q + 2, -q].find(v => v && (a + 1) * v + p !== 0)), /* v458: พจน์กลางเป็น 0 แล้วซ้ำกับตัวเลือก ends */
     fcNum('sum', { q: `(x + p)(x + q) = x² + ${r}x + ${r - 1} ถ้า p และ q เป็นจำนวนเต็มบวก p + q เท่ากับเท่าใด`, a: r, hint: 'สัมประสิทธิ์ของ x คือ p + q', sig: 'sm' + r, diff: 3 }),
     fcTF(`(x + ${r})² = x² + ${r * r}`, false, `ลืมพจน์กลาง 2·${r}·x ที่ถูกคือ x² + ${2 * r}x + ${r * r}`, 3),
     fcOpt('sq', { q: `(x ${s < 0 ? '−' : '+'} ${Math.abs(s)})² เท่ากับข้อใด`, opts: [fcQ(1, 2 * s, s * s), fcQ(1, 0, s * s), fcQ(1, s, s * s)], right: fcQ(1, 2 * s, s * s), hint: '(x + s)(x + s) คูณครบ 4 คู่', sig: 'sq' + s, diff: 4 }),
@@ -55825,7 +55867,7 @@ const H6D_TEACH = {
         let s = h6dDots(x0, y0, full, c, g, H6C.b, Math.min(9, g * .34)) + (rem ? h6dDots(x0, y0 + full * g, 1, rem, g, H6C.bad, Math.min(9, g * .34)) : '');
         if (!rem) { found.add(c); found.add(n / c); }
         const fs = [...found].sort((a, b) => a - b), all = [2, 3, 6, 9].every(x => found.has(x));
-        return { s, H: 200, ok: !rem, done: all, note: rem ? `แถวละ ${c} ได้ ${full} แถว <b>เหลือ ${rem}</b> → ${c} ไม่ใช่ตัวประกอบของ 18` : `${full} แถว แถวละ ${c} พอดี → ${c} และ ${full} เป็นตัวประกอบ${all ? ' ครบแล้ว! ตัวประกอบของ 18 คือ 1, 2, 3, 6, 9, 18' : ` (พบแล้ว ${fs.join(', ')})`}` }; })); }),
+        return { s, H: 200, ok: !rem, done: all, note: rem ? nxRows([{ k: `แถวละ ${c}`, v: `${full} แถว` }, { k: 'เหลือ', v: `${rem}`, bad: 1 }], `${c} ไม่ใช่ตัวประกอบของ 18`) : nxRows([{ k: `18 = ${full} × ${c}`, v: 'พอดี ✓' }, { k: all ? 'ตัวประกอบของ 18' : 'พบแล้ว', v: all ? '1, 2, 3, 6, 9, 18' : fs.join(', '), hi: all }], all ? 'ครบแล้ว!' : `${c} และ ${full} เป็นตัวประกอบของ 18`) /* v458 */ }; })); }),
     r4dShow('หาตัวประกอบของ 20 โดยการหาร', { W: 400, H: 240, q: 'หาตัวประกอบทั้งหมดของ 20', fig: h6dT(200, 30, 'ตัวประกอบของ 20', H6C.fade, 'r4d-tx'),
       steps: (() => { const X = v => ({ 1: 50, 2: 110, 4: 170, 5: 230, 10: 290, 20: 350 })[v], y = 206, num = v => h6dT(X(v), y + 8, String(v), H6C.ink, 'r4d-big'), arc = (a, b, c) => h6dArc(X(a), X(b), y - 16, (X(b) - X(a)) * .26, c);
         return [{ ink: num(1) + num(20) + arc(1, 20, H6C.b), w: '20 ÷ 1 = 20', n: 'หารลงตัว ได้คู่ 1 กับ 20' }, { ink: num(2) + num(10) + arc(2, 10, H6C.o), w: '20 ÷ 2 = 10', n: 'ได้คู่ 2 กับ 10' },
@@ -56016,7 +56058,7 @@ const H6D_TEACH = {
           let s = lens.map((n, i) => h6dT(72, y(i) + 19, `${n}`, H6C.ink, 'r4d-sm', 'end') + `<rect x="80" y="${y(i)}" width="${n * sx2}" height="28" rx="5" fill="${CO[i]}" fill-opacity=".35" stroke="${CO[i]}" stroke-width="1.6"/>`).join('');
           if (c == null) return { s, H: 180, note: 'แตะความยาวชิ้นด้านล่าง' };
           let ok = true, tot = 0; lens.forEach((n, i) => { for (let v = c; v < n; v += c) s += `<path d="M${80 + v * sx2} ${y(i) - 4} V${y(i) + 32}" stroke="${H6C.ink}" stroke-width="2.2"/>`; const r = n % c; tot += Math.floor(n / c); if (r) { ok = false; s += `<rect x="${80 + (n - r) * sx2}" y="${y(i)}" width="${r * sx2}" height="28" rx="4" fill="#fff" stroke="${H6C.bad}" stroke-width="2" stroke-dasharray="4 3"/>`; } });
-          return { s, H: 180, ok, done: ok && c === best, note: !ok ? `ชิ้นละ ${c} ซม. มีเส้นที่<b>เหลือเศษ</b> ✗` : c === best ? `ชิ้นละ 4 ซม. พอดีทุกเส้น และ<b>ยาวที่สุด</b> = ห.ร.ม. ของ 12, 20, 28 ได้ ${tot} ชิ้น` : `ชิ้นละ ${c} ซม. พอดี ✓ ลองให้ยาวกว่านี้ได้ไหม` }; }, { lab: v => `${v} ซม.` })); }),
+          return { s, H: 180, ok, done: ok && c === best, note: !ok ? nxRows([{ k: 'ตัดชิ้นละ', v: `${c} ซม.` }], 'มีเส้นที่เหลือเศษ ✗') : c === best ? nxRows([{ k: '12 ÷ 4', v: '3 ชิ้น' }, { k: '20 ÷ 4', v: '5 ชิ้น' }, { k: '28 ÷ 4', v: '7 ชิ้น' }, { k: 'รวม', v: `${tot} ชิ้น`, tot: 1 }], ['ชิ้นละ 4 ซม. พอดีทุกเส้น และยาวที่สุด', 'ห.ร.ม. ของ 12, 20, 28 = 4']) : nxRows([{ k: 'ตัดชิ้นละ', v: `${c} ซม.` }], ['พอดีทุกเส้น ✓', 'ลองให้ยาวกว่านี้ได้ไหม']) /* v458 */ }; }, { lab: v => `${v} ซม.` })); }),
       r4dShow('โจทย์ ห.ร.ม. ผ้า 3 ผืน', { W: 360, H: 220, q: 'ผ้า 3 ผืน ยาว 36, 48 และ 60 เซนติเมตร ตัดเป็นชิ้นยาวเท่ากัน<b>ยาวที่สุด</b>โดยไม่เหลือเศษ ได้ชิ้นละกี่เซนติเมตร และได้ทั้งหมดกี่ชิ้น', fig: D.num(0),
         steps: [{ ink: '', w: 'ยาวที่สุด → ห.ร.ม.', n: 'ตัดให้ยาวเท่ากัน คำสำคัญ “ยาวที่สุด”' }, { ink: D.bar(0) + D.num(1) + D.bar(1) + D.num(2) + D.bar(2) + D.num(3), w: 'ตั้งหาร 36, 48, 60', n: 'หารด้วย 2, 2, 3' },
           { ink: D.ring(), w: 'ห.ร.ม. = 2 × 2 × 3 = 12', n: 'ชิ้นละ 12 ซม.' }, { ink: `<rect x="${a4n(D.X(0) - 22)}" y="${D.Y(3) - 18}" width="${a4n(D.X(2) - D.X(0) + 44)}" height="34" rx="12" fill="none" stroke="${H6C.o}" stroke-width="2.6"/>`, w: '3 + 4 + 5 = 12 ชิ้น', n: 'แถวล่างคือจำนวนชิ้นของแต่ละผืน', ans: 1 }],
@@ -56076,7 +56118,7 @@ const H6D_TEACH = {
           const cw = Math.floor(w / s), cd = Math.floor(d / s), ok = !(w % s) && !(d % s);
           for (let i = 0; i < cw; i++) for (let j = 0; j < cd; j++) g += `<rect x="${a4n(x0 + i * s * K2 + 1)}" y="${a4n(y0 + j * s * K2 + 1)}" width="${a4n(s * K2 - 2)}" height="${a4n(s * K2 - 2)}" rx="3" fill="${(i + j) % 2 ? '#6FB2F5' : '#9FCBF7'}"/>`;
           if (!ok) g += `<rect x="${a4n(x0 + cw * s * K2)}" y="${y0}" width="${a4n((w - cw * s) * K2)}" height="${d * K2}" fill="#FF7B86" fill-opacity=".35"/><rect x="${x0}" y="${a4n(y0 + cd * s * K2)}" width="${w * K2}" height="${a4n((d - cd * s) * K2)}" fill="#FF7B86" fill-opacity=".35"/>`;
-          return { s: g, H: 170, ok, done: ok && s === best, note: !ok ? `แผ่นละ ${s} × ${s} ซม. ปู<b>ไม่พอดี</b> ✗ (ส่วนสีแดงต้องตัด)` : s === best ? `แผ่นละ 12 ซม. พอดีและ<b>ใหญ่ที่สุด</b> = ห.ร.ม. ของ 36 และ 24 ใช้ ${cw} × ${cd} = ${cw * cd} แผ่น` : `แผ่นละ ${s} ซม. พอดี ✓ ใช้ ${cw * cd} แผ่น ลองให้ใหญ่กว่านี้ได้ไหม` }; }, { lab: v => `${v} ซม.` })); }),
+          return { s: g, H: 170, ok, done: ok && s === best, note: !ok ? nxRows([{ k: 'กระเบื้อง', v: `${s} × ${s} ซม.` }], ['ปูไม่พอดี ✗', 'ส่วนสีแดงต้องตัดทิ้ง']) : s === best ? nxRows([{ k: 'กระเบื้อง', v: '12 × 12 ซม.' }, { k: 'ด้านยาว 36 ÷ 12', v: `${cw} แผ่น` }, { k: 'ด้านกว้าง 24 ÷ 12', v: `${cd} แผ่น` }, { k: 'ใช้ทั้งหมด', v: `${cw} × ${cd} = ${cw * cd} แผ่น`, tot: 1 }], ['พอดีและใหญ่ที่สุด', 'ห.ร.ม. ของ 36 และ 24 = 12']) : nxRows([{ k: 'กระเบื้อง', v: `${s} × ${s} ซม.` }, { k: 'ใช้', v: `${cw * cd} แผ่น` }], ['ปูพอดี ✓', 'ลองให้ใหญ่กว่านี้ได้ไหม']) /* v458 */ }; }, { lab: v => `${v} ซม.` })); }),
       r4dShow('โจทย์ เหลือเศษเท่ากัน', { W: 360, H: 200, q: 'จำนวนนับที่<b>น้อยที่สุด</b> ซึ่งหารด้วย 6, 8 และ 12 แล้ว<b>เหลือเศษ 5</b> ทุกครั้ง คือจำนวนใด', fig: '',
         steps: [{ ink: '', w: 'เอาเศษ 5 ออกก่อน', n: 'คิดย้อนกลับ จะหารด้วย 6, 8, 12 ลงตัว' }, { ink: D.num(0) + D.bar(0) + D.num(1) + D.bar(1) + D.num(2) + D.bar(2) + D.num(3), w: 'ตั้งหาร 6, 8, 12', n: '' },
           { ink: D.ell(), w: 'ค.ร.น. = 24', n: 'คูณรูปตัว L: 2 × 2 × 3 × 1 × 2 × 1' }, { ink: h6dT(310, 100, '24 + 5', H6C.g, 'r4d-big') + h6dT(310, 136, '= 29', H6C.g, 'r4d-big'), w: '24 + 5 = 29', n: 'บวกเศษกลับ ตรวจ 29 ÷ 8 = 3 เศษ 5', ans: 1 }],
@@ -57191,7 +57233,7 @@ const C8D_TEACH = {
       'เส้นรอบวง ≈ 3.14 เท่าของเส้นผ่านศูนย์กลาง', { H: 236 }),
     h6dOld('แตะเลือกขนาดล้อ กลิ้ง 1 รอบ', el => { const seen = new Set();
       el.append(h6dChip('แตะเลือก<b>เส้นผ่านศูนย์กลาง</b> ของล้อ แล้วดูระยะที่กลิ้ง 1 รอบ', [1, 2, 3, 4], d => { if (d == null) return { s: c8dC(60, 120, 30, C8DC.fill) + `<path d="M16 150 H390" stroke="${H6C.ink}" stroke-width="2"/>` + h6dT(220, 110, 'ล้อขนาดเท่าไร?', '#8E86B0', 'r4d-tx'), H: 200, note: 'แตะขนาดล้อด้านล่าง' };
-        seen.add(d); return { s: c8dRoll(d, 22, 36, 150, true, true) + h6dT(200, 210, `${c8dN(Math.PI * d)} ÷ ${d} ≈ 3.14`, H6C.g, 'r4d-sm'), H: 220, ok: true, done: seen.size >= 3, note: `ล้อ ${d} ซม. กลิ้ง 1 รอบ ≈ <b>${c8dN(Math.PI * d)} ซม.</b> หารด้วย ${d} ได้ ≈ 3.14 ทุกขนาด` }; }, { lab: d => `d = ${d} ซม.` })); }),
+        seen.add(d); return { s: c8dRoll(d, 22, 36, 150, true, true) + h6dT(200, 210, `${c8dN(Math.PI * d)} ÷ ${d} ≈ 3.14`, H6C.g, 'r4d-sm'), H: 220, ok: true, done: seen.size >= 3, note: nxRows([{ k: 'เส้นผ่านศูนย์กลาง', v: `${d} ซม.` }, { k: 'กลิ้ง 1 รอบ ได้ระยะ', v: `≈ ${c8dN(Math.PI * d)} ซม.` }, { k: 'ระยะ ÷ เส้นผ่านศูนย์กลาง', v: `≈ 3.14`, tot: 1 }], 'ล้อทุกขนาดได้ ≈ 3.14 เท่ากัน') /* v458 */ }; }, { lab: d => `d = ${d} ซม.` })); }),
     f6dEq('วัดรอบแล้วหารด้วยเส้นผ่านศูนย์กลาง', [{ e: 'เส้นรอบวง ÷ d = π' }, { e: '62.8 ÷ 20 = 3.14', w: 'จาน ได้ 3.14', n: 'd 20 · รอบ 62.8' }, { e: '94.2 ÷ 30 = *3.14', w: 'ฝาหม้อ ได้ 3.14', n: 'd 30 · รอบ 94.2', ans: 1 }],
       { q: 'จานเส้นผ่านศูนย์กลาง 20 ซม. วัดรอบได้ 62.8 ซม. ฝาหม้อเส้นผ่านศูนย์กลาง 30 ซม. วัดรอบได้ 94.2 ซม. หาเส้นรอบวง ÷ เส้นผ่านศูนย์กลาง', fin: 'วงเล็กหรือวงใหญ่ หารแล้วได้ประมาณ 3.14 เท่ากัน', say: 'วงเล็กหรือวงใหญ่ หารแล้วได้ประมาณสามจุดหนึ่งสี่เท่ากัน' }),
     f6dTry(844, () => pick([Q.t6Num({ q: 'ล้อเส้นผ่านศูนย์กลาง 21 ซม. กลิ้งไป 1 รอบ ได้ระยะทางกี่เซนติเมตร (π = 22/7)', a: '66', unit: 'ซม.', hint: '22/7 × 21' }), Q.t6Num({ q: 'ล้อเส้นผ่านศูนย์กลาง 15 ซม. กลิ้งไป 1 รอบ ได้ระยะทางกี่เซนติเมตร (π = 3.14)', a: '47.1', unit: 'ซม.', hint: '3.14 × 15' })]), 'เส้นรอบวงกับ π')],
@@ -57252,7 +57294,7 @@ const C8D_TEACH = {
       h6dOld('แตะเลือกวงเล็ก ดูพื้นที่วงแหวน', el => { const seen = new Set();
         el.append(h6dChip('วงใหญ่รัศมี 6 ซม. แตะเลือก<b>รัศมีวงเล็ก</b>', [1, 2, 3, 4, 5], r => { if (r == null) return { s: ring(110, 110, 96, 0.01) + h6dT(300, 114, 'วงเล็ก ?', '#8E86B0', 'r4d-tx'), H: 220, note: 'แตะรัศมีวงเล็กด้านล่าง' };
           seen.add(r); const A = 3.14 * (36 - r * r); return { s: ring(110, 110, 96, r * 16) + h6dT(300, 70, '113.04', H6C.ink, 'r4d-sm') + h6dT(300, 104, `− ${c8dN(3.14 * r * r)}`, C8DC.r, 'r4d-sm') + h6dT(300, 146, `= ${c8dN(A)}`, H6C.g, 'r4d-tx'),
-            H: 220, ok: true, done: seen.size >= 3, note: `วงแหวน = 113.04 − 3.14 × ${r} × ${r} = <b>${c8dN(A)} ตร.ซม.</b> (วงเล็กใหญ่ขึ้น วงแหวนเล็กลง)` }; }, { lab: r => `r = ${r}` })); }),
+            H: 220, ok: true, done: seen.size >= 3, note: nxRows([{ k: 'วงใหญ่', v: '113.04' }, { op: '−', k: `วงเล็ก 3.14 × ${r} × ${r}`, v: c8dN(3.14 * r * r) }, { k: 'วงแหวน', v: `${c8dN(A)} ตร.ซม.`, tot: 1 }], 'วงเล็กใหญ่ขึ้น วงแหวนเล็กลง', { ops: true }) /* v458 */ }; }, { lab: r => `r = ${r}` })); }),
       f6dEq('ผ้าสี่เหลี่ยมตัดวงกลมออก', [{ e: '28 × 28 − {22|7} × 14 × 14' }, { e: '28 × 28 = 784', w: 'สี่เหลี่ยมจัตุรัส', n: '' }, { e: '{22|7} × 14 × 14 = 616', w: 'วงกลมรัศมี 14', n: '28 ÷ 2 = 14' }, { e: '784 − 616 = *168', w: 'เหลือ 168 ตร.ซม.', n: '', ans: 1 }],
         { q: 'ผ้าสี่เหลี่ยมจัตุรัสด้านละ 28 ซม. ตัดวงกลมใหญ่ที่สุดออก เหลือผ้ากี่ตารางเซนติเมตร (π = 22/7)', fin: 'ทั้งหมด − ส่วนที่ตัดออก', say: 'ทั้งหมด ลบ ส่วนที่ตัดออก' }),
       f6dTry(848, () => Q.t6Num({ fig: circSVG({ rings: [{ c: [200, 130], R: 110, r: 44, fill: '#FFD27A' }], segs: [{ a: [200, 130], b: c8xy([200, 130], 110, -10), label: '10 ซม.', at: .75 }, { a: [200, 130], b: c8xy([200, 130], 44, 140), label: '4 ซม.', off: 14 }], pts: [{ p: [200, 130] }] }),
@@ -57690,7 +57732,7 @@ const F5D_TEACH = {
       'เศษ × เศษ และ ส่วน × ส่วน', { H: 250 }),
     h6dOld('แตะเลือกเศษส่วนที่สอง ดูส่วนที่ทับกัน', el => { const seen = new Set(), F = [[1, 2], [1, 4], [3, 4], [2, 5]];
       el.append(h6dChip(`เศษส่วนแรก 2/3 (สีฟ้า) แตะเลือก<b>เศษส่วนที่สอง</b>`, [0, 1, 2, 3], i => { if (i == null) return { s: f5dArea(100, 20, 200, 150, 3, 2, 1, 0), H: 190, note: 'แตะเศษส่วนด้านล่าง' };
-        seen.add(i); const [n, d] = F[i]; return { s: f5dArea(100, 20, 200, 150, 3, 2, d, n) + h6dT(200, 186, `2/3 × ${n}/${d} = ${2 * n}/${3 * d}`, H6C.g, 'r4d-tx'), H: 196, ok: true, done: seen.size >= 3, note: `ทับกัน ${2 * n} ช่อง จาก ${3 * d} ช่อง = <b>${2 * n}/${3 * d}</b>` }; }, { lab: i => `${F[i][0]}/${F[i][1]}` })); }),
+        seen.add(i); const [n, d] = F[i]; return { s: f5dArea(100, 20, 200, 150, 3, 2, d, n) + h6dT(200, 186, `2/3 × ${n}/${d} = ${2 * n}/${3 * d}`, H6C.g, 'r4d-tx'), H: 196, ok: true, done: seen.size >= 3, note: nxRows([{ k: 'ช่องที่ทับกัน', v: `${2 * n} ช่อง` }, { k: 'ทั้งหมด', v: `${3 * d} ช่อง` }], `ได้ ${2 * n}/${3 * d} ของทั้งรูป`) /* v458 */ }; }, { lab: i => `${F[i][0]}/${F[i][1]}` })); }),
     f6dEq('4/9 × 3/8', [{ e: '{4|9} × {3|8}' }, { e: '= {!1|!3} × {!1|!2}', w: 'ตัด 4 กับ 8, 3 กับ 9', n: 'ตัดทอนไขว้' }, { e: '= {*1|*6}', w: 'ตอบ 1/6', n: '1 × 1 และ 3 × 2', ans: 1 }], { q: 'หาผลคูณ 4/9 × 3/8', fin: 'ตัดทอนก่อน แล้วคูณเศษกับเศษ ส่วนกับส่วน', say: 'ตัดทอนก่อน แล้วคูณเศษกับเศษ ส่วนกับส่วน' }),
     f5dCalc(514, ['3/5 × 10/21', '5/6 × 9/10', '2/7 × 7/8'], 'เศษส่วนคูณเศษส่วน')],
 
@@ -57927,7 +57969,7 @@ const D5D_TEACH = {
   551: L => [
     h6dB('0.6 × 0.4 ด้วยตาราง 100 ช่อง', [[d5dGrid(30, 20, 190, 0, D5C.a, [0, 0, 6]), '0.6: ระบาย 6 แถวตั้ง (ฟ้า)'], [d5dGrid(30, 20, 190, 0, D5C.a, [6, 4, 6]) + `<rect x="30" y="${20 + 190 * .6}" width="190" height="${190 * .4}" fill="#FFE7A3" fill-opacity=".45"/>`, '0.4: ระบาย 4 แถวนอน (เหลือง) ส่วนที่ทับกัน 24 ช่อง'],
       [h6dT(310, 90, '6/10 × 4/10', H6C.ink, 'r4d-sm') + h6dT(310, 124, '= 24/100', H6C.p, 'r4d-tx') + h6dT(310, 160, '= 0.24', H6C.g, 'r4d-big'), 'ส่วนสิบ × ส่วนสิบ = ส่วนร้อย: 0.24']], 'ทศนิยม 1 ตำแหน่ง × 1 ตำแหน่ง ได้ 2 ตำแหน่ง', { H: 232 }),
-    d5dChipGrid('ตัวตั้ง 0.6 แตะเลือกตัวคูณ', [2, 5, 7, 9], v => `0.${v}`, v => v == null ? { s: d5dGrid(30, 10, 170, 0, D5C.a, [0, 0, 6]), H: 190, note: 'แตะตัวคูณด้านล่าง' } : { s: d5dGrid(30, 10, 170, 0, D5C.a, [6, v, 6]) + h6dT(300, 90, `0.6 × 0.${v}`, H6C.ink, 'r4d-tx') + h6dT(300, 126, `= ${fmtDec(String(Math.round(6 * v) / 100))}`, H6C.g, 'r4d-tx'), H: 190, note: `ทับกัน ${6 * v} ช่อง จาก 100 = <b>${fmtDec(String(6 * v / 100))}</b>` }),
+    d5dChipGrid('ตัวตั้ง 0.6 แตะเลือกตัวคูณ', [2, 5, 7, 9], v => `0.${v}`, v => v == null ? { s: d5dGrid(30, 10, 170, 0, D5C.a, [0, 0, 6]), H: 190, note: 'แตะตัวคูณด้านล่าง' } : { s: d5dGrid(30, 10, 170, 0, D5C.a, [6, v, 6]) + h6dT(300, 90, `0.6 × 0.${v}`, H6C.ink, 'r4d-tx') + h6dT(300, 126, `= ${fmtDec(String(Math.round(6 * v) / 100))}`, H6C.g, 'r4d-tx'), H: 190, note: nxRows([{ k: 'ช่องที่ทับกัน', v: `${6 * v} ช่อง` }, { k: 'ทั้งหมด', v: '100 ช่อง' }, { k: `0.6 × 0.${v}`, v: fmtDec(String(6 * v / 100)), tot: 1 }], `${6 * v} ส่วน 100 = ${fmtDec(String(6 * v / 100))}`) /* v458 */ }),
     f6dEq('2.5 × 1.2', [{ e: '2.5 × 1.2' }, { e: '= {25|10} × {12|10}', w: 'เป็นเศษส่วน', n: '' }, { e: '= {300|100}', w: '25 × 12 = 300', n: '' }, { e: '= *3', w: 'ตอบ 3', n: '3.00', ans: 1 }], { q: 'หาผลคูณ 2.5 × 1.2 โดยใช้เศษส่วน', fin: 'ตำแหน่งทศนิยมของผลคูณ = ผลบวกตำแหน่งของตัวตั้งและตัวคูณ', say: 'ตำแหน่งทศนิยมของผลคูณ เท่ากับผลบวกตำแหน่งของตัวตั้งและตัวคูณ' }),
     d5dTry(551, () => Q.d5Work({ expr: pick(['0.6 × 0.8', '1.5 × 0.3', '0.25 × 0.4']), mode: 'frac' }), 'ทศนิยมคูณทศนิยม')],
 
@@ -58634,7 +58676,7 @@ const V5D_TEACH = {
       [s9dSol('prism', 5, 'all', 0, 6, .78) + h6dT(400, 112, 'หน้าข้าง 5 หน้า', S9_HL.side, 'r4d-tx'), '<b>หน้าข้าง</b>มีเท่ากับจำนวนด้านของหน้าตัด'],
       { ink: [3, 4, 6].map((n, i) => s9dSol('prism', n, 'base', i * 160, 24, .4) + h6dT(80 + i * 160, 160, `ปริซึม${S9_TH[n]}`, H6C.ink, 'r4d-sm')).join(''), t: 'เรียกชื่อตาม<b>รูปหน้าตัด</b>', clear: 1 }], 'ปริซึม: หน้าตัด 2 หน้าเท่ากันและขนานกัน ชื่อตามรูปหน้าตัด', { W: 480, H: 226 }),
     r5dChip('แตะเลือกจำนวนด้านของหน้าตัด', 'แตะเลือก<b>จำนวนด้านของหน้าตัด</b>', [3, 4, 5, 6], n => `${n} ด้าน`, n => n == null ? { s: h6dT(200, 90, 'หน้าตัดมีกี่ด้าน?', '#8E86B0', 'r4d-tx'), H: 180, note: 'แตะตัวเลือกด้านล่าง' } :
-      { s: s9dSol('prism', n, 'base', -10, 0, .62) + h6dT(330, 50, `ปริซึม${S9_TH[n]}`, H6C.ink, 'r4d-tx') + h6dT(330, 86, `หน้า ${n + 2}`, H6C.b, 'r4d-sm') + h6dT(330, 114, `สัน ${3 * n}`, H6C.p, 'r4d-sm') + h6dT(330, 142, `จุดยอด ${2 * n}`, H6C.g, 'r4d-sm'), H: 180, note: `หน้าตัด${S9_TH[n]} → <b>ปริซึม${S9_TH[n]}</b> หน้า ${n} + 2 = ${n + 2} สัน ${3 * n} จุดยอด ${2 * n}` }),
+      { s: s9dSol('prism', n, 'base', -10, 0, .62) + h6dT(330, 50, `ปริซึม${S9_TH[n]}`, H6C.ink, 'r4d-tx') + h6dT(330, 86, `หน้า ${n + 2}`, H6C.b, 'r4d-sm') + h6dT(330, 114, `สัน ${3 * n}`, H6C.p, 'r4d-sm') + h6dT(330, 142, `จุดยอด ${2 * n}`, H6C.g, 'r4d-sm'), H: 180, note: nxRows([{ k: 'หน้า', v: `${n} + 2 = ${n + 2}` }, { k: 'สัน', v: `${n} × 3 = ${3 * n}` }, { k: 'จุดยอด', v: `${n} × 2 = ${2 * n}` }], `หน้าตัด${S9_TH[n]} จึงเรียกว่า ปริซึม${S9_TH[n]}`, { head: `ปริซึม${S9_TH[n]}` }) /* v458 */ }),
     ...s9dHFV('prism', 5),
     f6dEq('นับส่วนต่าง ๆ ของปริซึมแปดเหลี่ยม', [{ e: 'หน้าตัดมี 8 ด้าน' }, { e: 'หน้า = 8 + 2 = 10', w: 'หน้า 10 หน้า', n: 'ข้าง 8 + ฐาน 2' }, { e: 'สัน = 8 × 3 = 24', w: 'สัน 24 สัน', n: 'บน ล่าง ข้าง' }, { e: 'จุดยอด = 8 × 2 = *16', w: 'จุดยอด 16 จุด', n: 'บน 8 ล่าง 8', ans: 1 }],
       { q: 'ปริซึมแปดเหลี่ยมมีหน้า สัน และจุดยอดอย่างละเท่าใด', fin: 'ปริซึม n เหลี่ยม: หน้า n + 2 สัน 3n จุดยอด 2n', say: 'นับแยกบน ล่าง ข้าง แล้วรวม' }),
@@ -61836,7 +61878,7 @@ const X3D_TEACH = {
       [x3dT(180, 132, '6 × (25 ÷ 5) = (25 ÷ 5) × 6', H6C.o, 'r4d-sm'), '<b>สลับที่การคูณ</b> ผลเท่าเดิม'], [x3dT(180, 172, '0 × (…) = 0', H6C.g), '<b>คูณด้วย 0</b> ได้ 0 เสมอ ไม่ต้องคำนวณในวงเล็บ']], 'หาส่วนที่เหมือนกันก่อน แล้วดูส่วนที่ต่าง', { W: 360, H: 190 }),
     q5dChip('แตะเลือกจำนวน x', '(x + 250) − 400 กับ (x + 250) − 150 แตะเลือก<b>x</b>', [200, 600, 1000], x => `x = ${fmt(x)}`, x => { if (x == null) return { s: x3dT(200, 40, '(x + 250) − 400', H6C.b) + x3dT(200, 90, '?', '#8E86B0', 'r4d-big') + x3dT(200, 140, '(x + 250) − 150', H6C.o), H: 165 };
       const a = x + 250 - 400, b = x + 250 - 150, M = Math.max(a, b, 1), bar = (y, v, c) => `<rect x="20" y="${y}" width="${Math.max(6, v / M * 290)}" height="22" rx="6" fill="${c}"/>` + h6dT(28 + Math.max(6, v / M * 290), y + 17, fmt(v), c, 'r4d-sm', 'start');
-      return { s: h6dT(20, 22, `(${fmt(x)} + 250) − 400`, H6C.b, 'r4d-sm', 'start') + bar(30, a, '#7FB8F0') + h6dT(20, 82, `(${fmt(x)} + 250) − 150`, H6C.o, 'r4d-sm', 'start') + bar(90, b, '#FFB27A') + x3dT(200, 150, `${fmt(a)} < ${fmt(b)}`, H6C.g), H: 165, note: 'เปลี่ยน x เท่าไร ก็ยังเป็น <b>&lt;</b> เพราะ (x + 250) เท่ากัน แต่ลบ 400 มากกว่า' }; }),
+      return { s: h6dT(20, 22, `(${fmt(x)} + 250) − 400`, H6C.b, 'r4d-sm', 'start') + bar(30, a, '#7FB8F0') + h6dT(20, 82, `(${fmt(x)} + 250) − 150`, H6C.o, 'r4d-sm', 'start') + bar(90, b, '#FFB27A') + x3dT(200, 150, `${fmt(a)} < ${fmt(b)}`, H6C.g), H: 165, note: nxRows([{ k: '(x + 250)', v: 'เท่ากันทั้งสองข้าง' }, { k: 'ข้างซ้าย', v: 'ลบ 400' }, { k: 'ข้างขวา', v: 'ลบ 150' }], ['ลบมากกว่า เหลือน้อยกว่า → เป็น &lt; เสมอ', 'เปลี่ยน x เท่าไรก็ได้ผลเหมือนเดิม']) /* v458 */ }; }),
     ...s9dKeep(L, [L.__old.length - 1]),
     f6dEq('เปรียบเทียบโดยไม่ต้องคูณ', [{ e: '700 ÷ 7 ? 700 ÷ 2' }, { e: '100 ? 350', w: '× 3 เหมือนกัน ดูแค่ในวงเล็บ', n: '' }, { e: '100 < 350', w: 'หาร 7 ได้น้อยกว่าหาร 2', n: '' }, { e: 'ตอบ *<', w: 'ฝั่งซ้ายน้อยกว่า', n: '', ans: 1 }], { q: '(700 ÷ 7) × 3 ◯ (700 ÷ 2) × 3 ควรเติมเครื่องหมายใด', fin: 'ดูส่วนที่ต่างกันเท่านั้น', say: 'ดูส่วนที่ต่างกันเท่านั้น' }),
     w3dTry(L, 'ความรู้สึกเชิงจำนวน')],
@@ -74570,7 +74612,7 @@ const RJD_TEACH = {
       [rjdT(210, 212, '√n อตรรกยะ เมื่อ n ไม่ใช่กำลังสองสมบูรณ์', H6C.g), 'เช่น √3, √5, √8 · แต่ √9 = 3 เป็นตรรกยะ']], 'ไม่รู้จบ + ไม่ซ้ำ = อตรรกยะ', { W: 420, H: 230 }),
     q5dChip('ซูมดู √2', 'แตะทศนิยมของ √2 ทีละตำแหน่ง ยกกำลังสองแล้วได้ 2 พอดีไหม (ลองให้ครบ 3)', ['1.4', '1.41', '1.414', '1.4142', '1.41421'], t => t, t => { if (t == null) return { s: rjdT(200, 100, 'แตะทศนิยมด้านล่าง', '#8E86B0'), H: 200 };
       const v = +t, sq = Math.round(v * v * 1e10) / 1e10, gap = Math.round((2 - sq) * 1e10) / 1e10;
-      return { s: rjdT(200, 60, `${t}² = ${sq}`, H6C.ink, 'r4d-big') + rjdT(200, 110, `ยังขาดอีก ${gap}`, H6C.p) + rjdT(200, 156, 'ใกล้ 2 ขึ้นเรื่อย ๆ แต่ไม่เท่ากับ 2 พอดี', H6C.b), H: 200, note: `ทศนิยมกี่ตำแหน่งก็ยังไม่เท่ากับ 2 พอดี — √2 เป็นทศนิยม<b>ไม่รู้จบแบบไม่ซ้ำ</b>` }; }),
+      return { s: rjdT(200, 60, `${t}² = ${sq}`, H6C.ink, 'r4d-big') + rjdT(200, 110, `ยังขาดอีก ${gap}`, H6C.p) + rjdT(200, 156, 'ใกล้ 2 ขึ้นเรื่อย ๆ แต่ไม่เท่ากับ 2 พอดี', H6C.b), H: 200, note: nxRows([{ k: `${t}²`, v: `${sq}` }, { k: 'ยังขาดอีก', v: `${gap}`, bad: 1 }], ['ทศนิยมกี่ตำแหน่งก็ยังไม่เท่ากับ 2 พอดี', '√2 เป็นทศนิยมไม่รู้จบแบบไม่ซ้ำ']) /* v458 */ }; }),
     h6dOld('แตะเลือก ตรรกยะ หรือ อตรรกยะ', el => el.append(rjdPick('แต่ละจำนวนเป็นจำนวนตรรกยะหรืออตรรกยะ', [['√5', 1], ['√16', 0], [d1Rep('0.[27]'), 0], ['π', 1], ['0.1010010001…', 1], [rjF(22, 7), 0]], ['ตรรกยะ', 'อตรรกยะ'],
       i => ['5 ไม่ใช่กำลังสองสมบูรณ์ √5 จึงไม่รู้จบแบบไม่ซ้ำ', '√16 = 4 เขียนเป็น 4/1 ได้', 'ทศนิยมซ้ำเขียนเป็นเศษส่วนได้', 'π ไม่รู้จบแบบไม่ซ้ำ', 'แต่ละครั้งมี 0 เพิ่มขึ้น ไม่มีชุดซ้ำ', '22/7 เป็นเศษส่วน (เป็นค่าประมาณของ π)'][i]))),
     pgdShow('นับจำนวนอตรรกยะ', { W: 400, H: 120, fig: rjdT(200, 50, '√1, √2, √3, …, √10', H6C.ink, 'r4d-big'), q: 'ในจำนวน √1 ถึง √10 มีจำนวนอตรรกยะกี่จำนวน',
@@ -74852,7 +74894,7 @@ const CYD_TEACH = {
         [cydT(220, 290, 'พื้นที่ผิวด้านข้าง = 14 × 6 = 84 ตร.หน่วย', H6C.g, 'r4d-big'), 'แถบเป็นสี่เหลี่ยมผืนผ้า ยาว 14 กว้าง 6 (ความสูง)']], 'พื้นที่ผิวด้านข้าง = ความยาวรอบฐาน × ความสูง', { W: 440, H: 305 }),
       q5dChip('คลี่หน้าข้างของปริซึมหลายแบบ', 'แตะเลือกปริซึม (สูง 5) ดูแถบหน้าข้าง (ลองให้ครบ 3 แบบ)', [0, 1, 2], i => ['ฐานสามเหลี่ยม 3, 4, 5', 'ฐานสี่เหลี่ยม 6 × 2', 'ฐานหกเหลี่ยม ด้าน 2'][i], i => { if (i == null) return { s: cydT(200, 100, 'แตะปริซึมด้านล่าง', '#8E86B0'), H: 200 };
         const B = [cyRT(4, 3), cyRect(6, 2), cyHex(2)][i], sd = [['4', '5', '3'], ['6', '2', '6', '2'], ['2', '2', '2', '2', '2', '2']][i], P = [12, 16, 12][i], N2 = cyNet(B, 5, { W: 400, H: 200, lab: { sides: sd, h: '5' } });
-        return { s: cydIn(N2.svg), H: 200, note: `รอบฐาน = ${sd.join(' + ')} = ${P} · พื้นที่ผิวด้านข้าง = ${P} × 5 = <b>${P * 5}</b> ตร.หน่วย` }; }),
+        return { s: cydIn(N2.svg), H: 200, note: nxEq([`รอบฐาน = ${sd.join(' + ')} = ${P}`, `พื้นที่ผิวด้านข้าง = รอบฐาน × สูง`, `= ${P} × 5 = ${P * 5} ตร.หน่วย`], 'แถบหน้าข้างคลี่ออกเป็นสี่เหลี่ยมผืนผ้า') /* v458 */ }; }),
       pgdShow('ทาสีรอบเสาหกเหลี่ยม', { W: 300, H: 230, fig: cydAt(0, 0, cyPrism(cyHex(1.4), 8, { W: 300, H: 230, kd: .9, lab: [{ e: [0, 1], t: '0.5 ม.' }, { r: 1, t: '4 ม.' }] })), q: 'เสาหกเหลี่ยมด้านเท่า ยาวด้านละ 0.5 ม. สูง 4 ม. ทาสีรอบเสา (ไม่ทาฐาน) ต้องทาพื้นที่เท่าใด',
         steps: [{ w: 'รอบฐาน = 6 × 0.5 = 3 ม.', n: '' }, { w: 'พื้นที่ผิวด้านข้าง = 3 × 4 = 12 ตร.ม.', n: '', ans: 1 }], fin: 'ทาสีรอบเสา = พื้นที่ผิวด้านข้าง', say: 'ต้องทาสิบสองตารางเมตร' }),
       pgdTry(L, 'พื้นที่ผิวด้านข้าง', 5)]; },
@@ -74926,7 +74968,7 @@ const CYD_TEACH = {
     h6dB('ปริมาตรทรงกระบอก', [[cydAt(0, 10, cyPrism(cyHex(1.3), 4, { W: 180, H: 180, pad: 24 })), 'ปริซึม: V = พื้นที่ฐาน × สูง'], [cydAt(220, 10, cyCyl(4, 5, { W: 200, H: 180, pad: 26 })), 'ทรงกระบอกก็หาแบบเดียวกัน ฐานเป็นวงกลม'],
       [cydT(220, 210, 'V = πr² × h = πr²h', H6C.p, 'r4d-big'), 'พื้นที่ฐาน = πr² แล้วคูณความสูง']], 'V = πr²h', { W: 440, H: 230 }),
     q5dChip('รัศมีเพิ่ม ปริมาตรเพิ่มเท่าใด', 'แตะเลือกรัศมี (สูง 10 เท่าเดิม) ดูปริมาตร (ลองให้ครบ 3 ค่า)', [3.5, 7, 14, 21], r => `r = ${r}`, r => r == null ? { s: cydT(200, 100, 'แตะรัศมีด้านล่าง', '#8E86B0'), H: 200 } : (() => { const V = 22 / 7 * r * r * 10;
-      return { s: cydAt(0, 0, cyCyl(r, 10, { W: 200, H: 200, pad: 22 })) + cydT(300, 70, `πr² = ${22 / 7 * r * r}`, '#C2185B') + cydT(300, 120, `V = ${V.toLocaleString('en-US')}`, H6C.p, 'r4d-big'), H: 200, note: `รัศมี ${r} → ปริมาตร <b>${V.toLocaleString('en-US')}</b> ลบ.หน่วย (รัศมีเพิ่ม 2 เท่า ปริมาตรเพิ่ม 4 เท่า)` }; })()),
+      return { s: cydAt(0, 0, cyCyl(r, 10, { W: 200, H: 200, pad: 22 })) + cydT(300, 70, `πr² = ${22 / 7 * r * r}`, '#C2185B') + cydT(300, 120, `V = ${V.toLocaleString('en-US')}`, H6C.p, 'r4d-big'), H: 200, note: nxRows([{ k: 'รัศมี', v: `${r}` }, { k: 'ปริมาตร', v: `${V.toLocaleString('en-US')} ลบ.หน่วย`, hi: 1 }], 'รัศมีเพิ่ม 2 เท่า ปริมาตรเพิ่ม 4 เท่า (เพราะ r × r)') /* v458 */ }; })()),
     pgdShow('ถังน้ำจุกี่ลิตร', { W: 300, H: 230, fig: cydAt(0, 0, cyCyl(7, 10, { r: '70 ซม.', h: '100 ซม.', W: 300, H: 230 })), q: 'ถังน้ำทรงกระบอก รัศมีภายใน 70 ซม. สูง 100 ซม. จุน้ำได้กี่ลิตร (π ≈ 22/7)',
       steps: [{ w: 'พื้นที่ฐาน = 22/7 × 70 × 70 = 15,400', n: '' }, { w: 'V = 15,400 × 100 = 1,540,000 ลบ.ซม.', n: '' }, { w: '= 1,540 ลิตร', n: 'หาร 1,000', ans: 1 }], fin: 'ลบ.ซม. หาร 1,000 ได้ลิตร', say: 'จุน้ำได้หนึ่งพันห้าร้อยสี่สิบลิตร' }),
     f6dEq('ท่อกลวง', [{ e: 'V = πR²h − πr²h' }, { e: '= {22|7} × 14² × 20 − {22|7} × 7² × 20', w: 'ทรงกระบอกนอก − ทรงกระบอกใน', n: '' }, { e: '= 12,320 − 3,080', w: '', n: '' }, { e: '= *9,240 ลบ.ซม.', w: '', n: '', ans: 1 }], { q: 'ท่อยาว 20 ซม. รัศมีนอก 14 ซม. รัศมีใน 7 ซม. เนื้อท่อมีปริมาตรเท่าใด (π ≈ 22/7)', fin: 'ปริมาตรเนื้อท่อ = นอก − ใน', say: 'เก้าพันสองร้อยสี่สิบลูกบาศก์เซนติเมตร' }),
@@ -75543,7 +75585,7 @@ const CGD_TEACH = {
     h6dB('เส้น มุม วงกลม', [[`<path d="M30 50 H170 M30 90 H170" stroke="${CGC.a}" stroke-width="3"/>` + cgTicks([30, 50], [170, 50], 1) + cgTicks([30, 90], [170, 90], 1) + cgdT(100, 124, 'AB ≅ CD', CGC.a), 'ส่วนของเส้นตรงยาวเท่ากัน → AB ≅ CD'], [`<path d="M250 110 L370 110 M250 110 L327 18" stroke="${CGC.b}" stroke-width="3"/>` + cgArc([370, 110], [250, 110], [327, 18], 1) + cgdT(310, 140, 'มุมขนาดเท่ากัน', CGC.b), 'มุมขนาดเท่ากันเท่ากันทุกประการ (ความยาวของแขนไม่เกี่ยว)'],
       [`<circle cx="120" cy="210" r="40" fill="${CGC.af}" stroke="${CGC.a}" stroke-width="2.6"/><circle cx="300" cy="210" r="40" fill="${CGC.bf}" stroke="${CGC.b}" stroke-width="2.6"/><path d="M120 210 h40 M300 210 h40" stroke="${CGC.ink}" stroke-width="2"/>` + cgdT(140, 202, 'r', CGC.ink, 'r4d-sm') + cgdT(320, 202, 'r', CGC.ink, 'r4d-sm'), 'วงกลมรัศมีเท่ากันเท่ากันทุกประการ']], 'ยาวเท่ากัน มุมเท่ากัน รัศมีเท่ากัน', { W: 420, H: 260 }),
     q5dChip('แขนยาวขึ้น มุมเปลี่ยนไหม', 'แตะเลือกความยาวของแขนมุม (ลองให้ครบ 3 แบบ)', [60, 110, 160], v => `แขนยาว ${v / 20} ซม.`, v => { const V = [60, 170], a = 50 * Math.PI / 180; if (v == null) return { s: cgdT(200, 100, 'แตะความยาวด้านล่าง', '#8E86B0'), H: 200 }; const P = [V[0] + v * 1.4, V[1]], Q = [V[0] + v * 1.4 * Math.cos(a), V[1] - v * 1.4 * Math.sin(a)];
-      return { s: `<path d="M${Q} L${V} L${P}" fill="none" stroke="${CGC.a}" stroke-width="3"/>` + cgArc(P, V, Q, 1) + cgdT(V[0] + 52, V[1] - 14, '50°', CGC.ang, 'r4d-sm', 'start'), H: 200, note: `แขนยาว ${v / 20} ซม. มุมยังเป็น <b>50°</b> เท่าเดิม — ขนาดของมุมไม่ขึ้นกับความยาวแขน` }; }),
+      return { s: `<path d="M${Q} L${V} L${P}" fill="none" stroke="${CGC.a}" stroke-width="3"/>` + cgArc(P, V, Q, 1) + cgdT(V[0] + 52, V[1] - 14, '50°', CGC.ang, 'r4d-sm', 'start'), H: 200, note: nxRows([{ k: 'แขนยาว', v: `${v / 20} ซม.` }, { k: 'ขนาดมุม', v: '50°', hi: 1 }], ['มุมยังเท่าเดิม', 'ขนาดของมุมไม่ขึ้นกับความยาวแขน']) /* v458 */ }; }),
     f6dEq('จุดกึ่งกลาง', [{ e: 'M เป็นจุดกึ่งกลางของ AB ยาว 14 ซม.' }, { e: 'AM ≅ MB', w: 'จุดกึ่งกลางแบ่งเท่ากัน', n: '' }, { e: 'AM = 14 ÷ 2', w: '', n: '' }, { e: '= *7 ซม.', w: '', n: '', ans: 1 }], { q: 'หาความยาว AM', fin: 'AM ≅ MB จึงยาวครึ่งหนึ่งของ AB', say: 'เจ็ดเซนติเมตร' }),
     pgdTry(L, 'เส้น มุม วงกลม', 3)],
 
@@ -76235,7 +76277,7 @@ const FCD_TEACH = {
       steps: [{ w: 'ac = 3 × 8 = 24 หาคู่ที่บวกได้ 10: 4 กับ 6', n: '' }, { w: '3x² + 4x + 6x + 8', n: 'แยกพจน์กลาง' }, { w: '= x(3x + 4) + 2(3x + 4)', n: 'จัดกลุ่ม' }, { w: '= (3x + 4)(x + 2)', n: '', ans: 1 }], fin: 'ตรวจ: (3x + 4)(x + 2) = 3x² + 10x + 8 ✓', say: 'สามเอ็กซ์บวกสี่ คูณ เอ็กซ์บวกสอง' }),
     pgdTry(L, 'ax² + bx + c', 5)],
   9114: L => [
-    q5dChip('กำลังสองสมบูรณ์', 'แตะเลือกค่า b ดูรูปพื้นที่ของ (x + b)² (ลองให้ครบ 3 ค่า)', [1, 2, 3], v => `b = ${v}`, v => v == null ? { s: fcdT(200, 120, 'แตะค่า b ด้านล่าง', '#8E86B0'), H: 260 } : { s: fcdSqDraw(v), H: 270, note: `(x + ${v})² = x² + ${v}x + ${v}x + ${v * v} = <b>${pnNw(fcQ(1, 2 * v, v * v))}</b> — พจน์กลาง = 2 × x × ${v}` }),
+    q5dChip('กำลังสองสมบูรณ์', 'แตะเลือกค่า b ดูรูปพื้นที่ของ (x + b)² (ลองให้ครบ 3 ค่า)', [1, 2, 3], v => `b = ${v}`, v => v == null ? { s: fcdT(200, 120, 'แตะค่า b ด้านล่าง', '#8E86B0'), H: 260 } : { s: fcdSqDraw(v), H: 270, note: nxEq([`(x + ${v})² = x² + ${v}x + ${v}x + ${v * v}`, `= ${pnNw(fcQ(1, 2 * v, v * v))}`], `พจน์กลาง ${2 * v}x = 2 × x × ${v}`) /* v458 */ }),
     h6dB('สังเกตรูปแบบ', [[fcdT(210, 40, 'a² + 2ab + b² = (a + b)²', H6C.ink, 'r4d-big'), 'สูตร'], [fcdT(210, 90, 'x² + 10x + 25: 25 = 5², 10x = 2 × x × 5 ✓', H6C.p, 'r4d-sm'), 'ตรวจสามอย่าง'], [fcdT(210, 136, '= (x + 5)²', H6C.g, 'r4d-big'), '']], 'พจน์แรก² พจน์ท้าย² พจน์กลาง 2ab', { W: 420, H: 156 }),
     pgdTry(L, 'กำลังสองสมบูรณ์', 4)],
   9115: L => [
@@ -76243,7 +76285,7 @@ const FCD_TEACH = {
     h6dOld('ใช่กำลังสองสมบูรณ์ไหม', el => el.append(rjdPick('แต่ละข้อเป็นกำลังสองสมบูรณ์หรือไม่', [['x² − 6x + 9', 0], ['x² − 6x − 9', 1], ['x² + 4x + 4', 0], ['x² − 5x + 25', 1], ['4x² − 12x + 9', 0], ['x² + 9', 1]], ['ใช่', 'ไม่ใช่'], i => ['(x − 3)²', 'ค่าคงตัวติดลบ', '(x + 2)²', 'พจน์กลางต้องเป็น 10x', '(2x − 3)²', 'ไม่มีพจน์กลาง'][i]))),
     pgdTry(L, 'กำลังสองสมบูรณ์ (ลบ)', 5)],
   9116: L => [
-    q5dChip('ตัดมุมแล้วต่อใหม่', 'แตะเลือกค่า b ดู x² − b² กลายเป็นสี่เหลี่ยมผืนผ้า (ลองให้ครบ 3 ค่า)', [1, 2, 3], v => `b = ${v}`, v => v == null ? { s: fcdT(200, 120, 'แตะค่า b ด้านล่าง', '#8E86B0'), H: 240 } : { s: fcdDiffDraw(v), H: 240, note: `ตัด ${v}² ออกจาก x² แล้วย้ายแถบมาต่อ ได้สี่เหลี่ยม (x + ${v})(x − ${v}) → <b>${pnNw(`x² − ${v * v} = ${fcF(1, fcL(1, v), fcL(1, -v))}`)}</b>` }),
+    q5dChip('ตัดมุมแล้วต่อใหม่', 'แตะเลือกค่า b ดู x² − b² กลายเป็นสี่เหลี่ยมผืนผ้า (ลองให้ครบ 3 ค่า)', [1, 2, 3], v => `b = ${v}`, v => v == null ? { s: fcdT(200, 120, 'แตะค่า b ด้านล่าง', '#8E86B0'), H: 240 } : { s: fcdDiffDraw(v), H: 240, note: nxEq([`x² − ${v * v} = ${pnNw(fcF(1, fcL(1, v), fcL(1, -v)))}`], [`ตัด ${v}² ออกจาก x² แล้วย้ายแถบมาต่อ`, `ได้สี่เหลี่ยมผืนผ้า กว้าง x − ${v} ยาว x + ${v}`]) /* v458 */ }),
     h6dB('ผลต่างของกำลังสอง', [[fcdT(210, 40, 'a² − b² = (a + b)(a − b)', H6C.ink, 'r4d-big'), 'สูตร'], [fcdT(210, 90, '9x² − 25 = (3x)² − 5² = (3x + 5)(3x − 5)', H6C.p, 'r4d-sm'), 'เขียนให้เห็นกำลังสองก่อน'], [fcdT(210, 136, 'x² + 25 แยกไม่ได้ (ผลบวก ไม่ใช่ผลต่าง)', H6C.o), 'ระวัง']], 'ผลต่างแยกได้ ผลบวกแยกไม่ได้', { W: 420, H: 156 }),
     pgdTry(L, 'ผลต่างกำลังสอง', 5)],
   9117: L => [
@@ -76873,7 +76915,7 @@ const PCSD_TEACH = {
     f6dEq('พื้นที่ผิวทรงกลม', [{ e: '4πr² = 4 × {22|7} × 14²' }, { e: '= 4 × 616', w: '22/7 × 196 = 616', n: '' }, { e: '= *2,464 ตร.ซม.', w: '', n: '', ans: 1 }], { q: 'ทรงกลมรัศมี 14 ซม. มีพื้นที่ผิวเท่าใด (π ≈ 22/7)', fin: 'หา πr² แล้วคูณ 4', say: 'สองพันสี่ร้อยหกสิบสี่ตารางเซนติเมตร' }),
     f6dEq('หารัศมีจากพื้นที่ผิว', [{ e: '4 × {22|7} × r² = 5,544' }, { e: 'r² = 5,544 × 7 ÷ 88 = 441', w: 'หาร 4 × 22/7', n: '' }, { e: 'r = √441 = *21', w: 'ถอดรากที่สอง', n: '', ans: 1 }], { q: 'ทรงกลมมีพื้นที่ผิว 5,544 ตร.ซม. รัศมียาวเท่าใด (π ≈ 22/7)', fin: 'หา r² ก่อน แล้วถอดรากที่สอง', say: 'รัศมียี่สิบเอ็ดเซนติเมตร' }),
     q5dChip('ทั้งลูกหรือครึ่งลูก', 'แตะเลือกสิ่งของ (รัศมี 7 ซม.) ดูพื้นที่ผิว (ลองให้ครบ 3 แบบ)', [0, 1, 2], i => ['ลูกบอลทั้งลูก', 'โดม (ผิวโค้ง)', 'ครึ่งทรงกลมตัน'][i], i => { if (i == null) return { s: pcsdT(200, 100, 'แตะสิ่งของด้านล่าง', '#8E86B0'), H: 200 };
-      const A = [616, 308, 462][i], t = ['4πr²', '2πr²', '2πr² + πr² = 3πr²'][i]; return { s: pcsdAt(0, 0, pcsSph({ W: 200, H: 200, half: i > 0 })) + pcsdT(300, 80, t, H6C.b, 'r4d-sm') + pcsdT(300, 135, `${A} ตร.ซม.`, H6C.p, 'r4d-big'), H: 200, note: ['ผิวทรงกลมทั้งลูก = <b>616</b>', 'โดมมีแค่ผิวโค้งครึ่งลูก = <b>308</b>', 'ครึ่งทรงกลมตันมีหน้าตัดวงกลมด้วย = 308 + 154 = <b>462</b>'][i] }; }),
+      const A = [616, 308, 462][i], t = ['4πr²', '2πr²', '2πr² + πr² = 3πr²'][i]; return { s: pcsdAt(0, 0, pcsSph({ W: 200, H: 200, half: i > 0 })) + pcsdT(300, 80, t, H6C.b, 'r4d-sm') + pcsdT(300, 135, `${A} ตร.ซม.`, H6C.p, 'r4d-big'), H: 200, note: [nxRows([{ k: 'ผิวทรงกลมทั้งลูก 4πr²', v: '616 ตร.ซม.', hi: 1 }], ''), nxRows([{ k: 'ผิวโค้งครึ่งลูก 2πr²', v: '308 ตร.ซม.', hi: 1 }], 'โดมมีแค่ผิวโค้ง'), nxRows([{ k: 'ผิวโค้งครึ่งลูก', v: '308' }, { op: '+', k: 'หน้าตัดวงกลม πr²', v: '154' }, { k: 'รวม', v: '462 ตร.ซม.', tot: 1 }], 'ครึ่งทรงกลมตันมีหน้าตัดวงกลมด้วย', { ops: true })][i] /* v458 */ }; }),
     pgdShow('ทาสีหลังคาโดม', { W: 260, H: 210, fig: pcsdAt(20, 0, pcsSph({ W: 220, H: 210, half: 1 })), q: 'หลังคาโดมครึ่งทรงกลมรัศมี 7 ม. ทาสีผิวโค้งด้านนอก ตารางเมตรละ 50 บาท เป็นเงินเท่าใด (π ≈ 22/7)',
       steps: [{ w: 'ผิวโค้ง = 2πr² = 2 × 22/7 × 49', n: 'ครึ่งหนึ่งของ 4πr²' }, { w: '= 308 ตร.ม.', n: '' }, { w: 'ค่าสี = 308 × 50 = 15,400 บาท', n: '', ans: 1 }], fin: 'โดม = ครึ่งหนึ่งของผิวทรงกลม', say: 'หนึ่งหมื่นห้าพันสี่ร้อยบาท' }),
     pgdTry(L, 'หาผิวทรงกลม', 6)],
