@@ -5683,6 +5683,26 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .t9pc .t9pc-h{font-size:1.05em}.t9pc .t9pc-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.t9pc .t9pc-r > span:first-child{min-width:3.2em;color:var(--ink-2)}
 .t9pc .t9pc-a{font-size:1.25em;color:#C2410C;background:#FFF1DC;padding:0 .3em;border-radius:8px}
 .t9pc .fq{font-size:1.3em}
+/* v457 (ผู้ใช้ขอ): ไม่ใช้กรอบสีเหลือง ★ ตอนทำครบ — คำอธิบายเหมือนเดิม ไม่เปลี่ยนกรอบ */
+.fnote.fres{background:none!important;box-shadow:none!important;color:inherit!important;padding:0!important;font-size:inherit!important;font-weight:inherit!important;border-radius:0!important}
+.fnote.fres:before{content:none!important}
+.fnote.fres b{color:inherit}
+/* v457: รายการบวกเรียงแถว (ร้อยละ/จำนวนแต่ละส่วน → รวม) */
+.sumx{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left}
+.sumx-t{border-collapse:collapse;font-size:1.08em}
+.sumx-t td{padding:3px 6px}
+.sumx-t td.v{text-align:right;font-weight:800;font-family:var(--font-num);min-width:3.2em}
+.sumx-t td.op{color:var(--ink-2);font-weight:700;width:1em;text-align:center}
+.sumx-t tr.tot td{border-top:2.5px solid var(--ink);padding-top:8px}
+.sumx-t tr.tot td.v b{display:inline-flex;align-items:center;justify-content:center;min-width:2.9em;height:2.1em;border-radius:50%;box-shadow:inset 0 0 0 2.5px #E5487A;color:#C2185B;padding:0 .35em}
+.sumx-f{font-weight:700;font-size:1.02em}
+.sumx-s{color:var(--ink-2);font-size:.95em}
+/* v457 ด่าน 240 ชนิดของเครื่องชั่ง */
+.c7lab{width:min(620px,92cqw)}
+.c7lab-svg{width:100%;height:auto;display:block}
+.c7lab-row{gap:10px;flex-wrap:wrap;justify-content:center}
+.c7lab-b{display:inline-flex;align-items:center;gap:6px;font-size:17px}
+.c7lab-b.on{box-shadow:inset 0 0 0 2.5px #1B8862;background:#E8F8EF}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -16922,7 +16942,8 @@ function simPieBuild() {
   const fig = h('div', { class: 't6-board ia s9-view' }), out = fNote(), W = 420, H = 300, C = [280, 172];
   const draw = () => { fig.innerHTML = pieSVG(D, { W, H, handles: true });
     const it = D.items, big = it.reduce((b, x, i) => x[1] > it[b][1] ? i : b, 0);
-    out.innerHTML = `${it.map(x => `${x[0]} <b>${x[1]}%</b>`).join(' + ')} = <b>100%</b> · วงกลมทั้งวงแทนข้อมูลทั้งหมด · ส่วนที่ใหญ่ที่สุด: ${it[big][0]}`; };
+    /* v457 (ผู้ใช้ขอ): เขียนเรียงแถวแบบตั้งบวก วง 100% ไว้ แล้วสรุปแยกบรรทัดด้านล่าง */
+    out.innerHTML = `<div class="sumx"><table class="sumx-t">${it.map((x, i) => `<tr><td class="op">${i ? '+' : ''}</td><td>${x[0]}</td><td class="v">${x[1]}%</td></tr>`).join('')}<tr class="tot"><td class="op"></td><td>รวม</td><td class="v"><b>100%</b></td></tr></table><div class="sumx-f">วงกลมทั้งวงแทนข้อมูลทั้งหมด</div><div class="sumx-s">ส่วนที่ใหญ่ที่สุด: ${it[big][0]} ${it[big][1]}%</div></div>`; };
   fig.addEventListener('pointerdown', e => { const hd = e.target.closest('.pz-h'); if (!hd) return; e.preventDefault(); drag = +hd.dataset.k; try { fig.setPointerCapture(e.pointerId); } catch (_) { } });
   fig.addEventListener('pointermove', e => { if (drag == null) return; const p = c8pt(e); let ang = Math.atan2(p[1] - C[1], p[0] - C[0]) * 180 / Math.PI + 90; if (ang < 0) ang += 360;
     const it = D.items, before = it.slice(0, drag).reduce((s, x) => s + x[1], 0), pair = it[drag][1] + it[drag + 1][1]; let v = Math.round(ang / 3.6) - before; v = Math.max(1, Math.min(pair - 1, v)); it[drag][1] = v; it[drag + 1][1] = pair - v; draw(); });
@@ -49864,6 +49885,63 @@ Object.assign(AD1_GAMES, {
 });
 
 /* =========================================================
+   v457 (ผู้ใช้ขอ): ด่าน 240 ชนิดของเครื่องชั่ง — ทำไมต้องชั่ง · ทำไมมีหลายแบบ · แต่ละแบบใช้ทำอะไร (ภาษา ป.1)
+   c7Sc(kind, cx, by, k, o) วาดเครื่องชั่ง 4 แบบ (สีตรง ไม่ใช้ gradient จึงใช้ได้ทั้งกระดานครูและเกม):
+   'bal' สองแขน (o.l / o.r ของบนจาน, o.tilt) · 'dial' สปริงมีหน้าปัด (o.v กก. 0–8, o.item) · 'body' ชั่งน้ำหนักตัว (o.v, o.item = คนยืน) · 'digi' ดิจิทัล (o.v ตัวเลขบนจอ, o.item)
+   ========================================================= */
+const C7_SC = { bal: 'เครื่องชั่งสองแขน', dial: 'เครื่องชั่งสปริง', body: 'เครื่องชั่งน้ำหนักตัว', digi: 'เครื่องชั่งดิจิทัล' };
+const C7_SCUSE = { bal: 'บอกว่าอะไรหนักกว่า เบากว่า', dial: 'เข็มชี้ตัวเลข ชั่งผลไม้ ผัก', body: 'ยืนชั่งตัวเรา', digi: 'ตัวเลขขึ้นที่จอ ชั่งของเล็ก ๆ' };
+function c7Sc(kind, cx, by, k = 1, o = {}) {
+  const ink = '#2B2550', T = (x, y, t, s = 12, c = ink) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="800" fill="${c}" font-family="var(--font-num)">${t}</text>`;
+  const art = (e, x, y, sz) => e ? p1Art(e, x, y, sz) : ''; let s = '';
+  if (kind === 'bal') { const t = (o.tilt || 0) * Math.PI / 180, dx = 54 * Math.cos(t), dy = 54 * Math.sin(t), y0 = by - 92, L = [cx - dx, y0 - dy], R = [cx + dx, y0 + dy];
+    const pan = (p, e, n) => `<path d="M${p[0]} ${p[1]} L${p[0] - 22} ${p[1] + 34} M${p[0]} ${p[1]} L${p[0] + 22} ${p[1] + 34}" stroke="#9C8B6E" stroke-width="1.6"/><path d="M${p[0] - 28} ${p[1] + 34} q28 12 56 0 z" fill="#E9D9B4" stroke="#9C8B6E" stroke-width="1.8"/>` + (e ? Array.from({ length: n || 1 }, (_, i) => art(e, p[0] - (n > 1 ? 10 : 0) + i * 20, p[1] + 34, n > 1 ? 22 : 30)).join('') : '');
+    s = `<rect x="${cx - 40}" y="${by - 10}" width="80" height="10" rx="5" fill="#9C8B6E"/><path d="M${cx - 6} ${by - 10} L${cx - 4} ${y0} H${cx + 4} L${cx + 6} ${by - 10} Z" fill="#B8A88A"/><path d="M${L[0]} ${L[1]} L${R[0]} ${R[1]}" stroke="#6E5B3E" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${y0}" r="6" fill="#FFD45C" stroke="#6E5B3E" stroke-width="2"/>` + pan(L, o.l, o.ln) + pan(R, o.r, o.rn); }
+  else if (kind === 'dial') { const a = ((o.v || 0) % 8) / 8 * 2 * Math.PI, nx = cx + 20 * Math.sin(a), ny = by - 38 - 20 * Math.cos(a);
+    s = `<rect x="${cx - 36}" y="${by - 72}" width="72" height="72" rx="14" fill="#FF8A8A" stroke="#C24E4E" stroke-width="2"/><rect x="${cx - 6}" y="${by - 82}" width="12" height="12" fill="#C24E4E"/><path d="M${cx - 44} ${by - 84} h88 l-6 -6 h-76 z" fill="#E0E3EA" stroke="#8A8FA0" stroke-width="1.6"/>`
+      + `<circle cx="${cx}" cy="${by - 38}" r="27" fill="#fff" stroke="#C24E4E" stroke-width="2"/>` + Array.from({ length: 8 }, (_, i) => { const b = i / 8 * 2 * Math.PI; return `<path d="M${cx + 23 * Math.sin(b)} ${by - 38 - 23 * Math.cos(b)} L${cx + 27 * Math.sin(b)} ${by - 38 - 27 * Math.cos(b)}" stroke="${ink}" stroke-width="1.6"/>` + (i % 2 ? '' : T(cx + 16 * Math.sin(b), by - 34 - 16 * Math.cos(b), i, 8)); }).join('')
+      + `<path d="M${cx} ${by - 38} L${nx} ${ny}" stroke="#E5487A" stroke-width="2.6" stroke-linecap="round"/><circle cx="${cx}" cy="${by - 38}" r="3" fill="#E5487A"/>` + art(o.item, cx, by - 88, o.sz || 40); }
+  else if (kind === 'body') { s = (o.item ? art(o.item, cx, by - 14, o.sz || 92) : '') + `<rect x="${cx - 52}" y="${by - 18}" width="104" height="18" rx="9" fill="#7EC8E3" stroke="#3E8FB0" stroke-width="2"/><rect x="${cx - 16}" y="${by - 15}" width="32" height="12" rx="3" fill="#fff" stroke="#3E8FB0" stroke-width="1.4"/>` + (o.v != null ? T(cx, by - 5.5, o.v, 10) : ''); }
+  else if (kind === 'digi') { s = `<rect x="${cx - 48}" y="${by - 30}" width="96" height="30" rx="10" fill="#B9A6F5" stroke="#7E6ED6" stroke-width="2"/><rect x="${cx - 52}" y="${by - 38}" width="104" height="8" rx="4" fill="#E0E3EA" stroke="#8A8FA0" stroke-width="1.4"/><rect x="${cx - 24}" y="${by - 25}" width="48" height="18" rx="4" fill="#DFF7E6" stroke="#1B8862" stroke-width="1.4"/>`
+      + T(cx, by - 11.5, o.v != null ? o.v : '0', 12, '#1B8862') + art(o.item, cx, by - 38, o.sz || 36); }
+  return k === 1 ? s : `<g transform="translate(${cx} ${by}) scale(${k}) translate(${-cx} ${-by})">${s}</g>`;
+}
+/* ด่าน 240 ลงมือเอง: แตะของ → ของไปอยู่บนเครื่องชั่งที่เหมาะ (เข็ม/ตัวเลข/คาน แสดงผล) พร้อมเหตุผลสั้น ๆ — ครบ 4 อย่างจึงไปต่อ */
+const C7_LAB = [['girl', 'น้องฟ้า', 'body', 'น้องฟ้าตัวใหญ่ ต้องยืนบน<b>เครื่องชั่งน้ำหนักตัว</b>', 20], ['watermelon', 'แตงโม', 'dial', 'แม่ค้าชั่งแตงโมด้วย<b>เครื่องชั่งสปริง</b> เข็มชี้ 4', 4], ['egg', 'ไข่ไก่', 'digi', 'ไข่ไก่เบามาก ใช้<b>เครื่องชั่งดิจิทัล</b> ตัวเลขขึ้นที่จอ', 1], ['orange', 'ส้มกับแอปเปิล', 'bal', 'อยากรู้ว่าอะไรหนักกว่า ใช้<b>เครื่องชั่งสองแขน</b> ข้างที่ต่ำลงหนักกว่า', 0]];
+function c7Lab() {
+  const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 't6-board c7lab' }), out = fNote(), seen = new Set(); let cur = -1;
+  const draw = () => { const it = C7_LAB[cur] || [], on = k => it[2] === k; let s = `<svg viewBox="0 0 520 250" class="c7lab-svg" aria-hidden="true"><rect width="520" height="250" rx="16" fill="#FFFDF8"/><rect y="200" width="520" height="50" fill="#F3E6C8"/>`;
+    [['bal', 70], ['dial', 195], ['body', 330], ['digi', 455]].forEach(([k, x]) => { s += `<rect x="${x - 62}" y="18" width="124" height="214" rx="14" fill="${on(k) ? '#E8F8EF' : 'none'}" stroke="${on(k) ? '#1B8862' : 'none'}" stroke-width="2.4"/>`;
+      s += c7Sc(k, x, 200, 1, k === 'bal' ? (on(k) ? { l: 'orange', r: 'apple', tilt: -8 } : {}) : k === 'dial' ? (on(k) ? { v: 4, item: 'watermelon', sz: 46 } : { v: 0 }) : k === 'body' ? (on(k) ? { v: 20, item: 'girl' } : { v: 0 }) : (on(k) ? { v: 1, item: 'egg', sz: 26 } : { v: 0 }));
+      s += `<text x="${x}" y="226" text-anchor="middle" font-size="13" font-weight="800" fill="#2B2550">${C7_SC[k].replace('เครื่องชั่ง', '')}</text>`; });
+    fig.innerHTML = s + '</svg>'; };
+  const btns = C7_LAB.map((it, i) => h('button', { class: 'btn ia c7lab-b', onclick: e => { e.stopPropagation(); cur = i; seen.add(i); btns.forEach((b, j) => b.classList.toggle('on', j === i)); draw(); sfx.pop(i + 2);
+    out.innerHTML = it[3]; say(out.textContent, true); if (seen.size === C7_LAB.length) teachDone(box); } }, h('span', { html: `<svg viewBox="0 0 64 64" width="34" height="34">${ART[it[0]] || ''}</svg>` }), it[1]));
+  draw(); out.innerHTML = 'แตะของข้างล่าง ดูว่าใช้เครื่องชั่งแบบไหน'; box.append(fig, h('div', { class: 'rowstack c7lab-row' }, ...btns), out); return box;
+}
+
+/* ด่าน 240 แบบฝึกหัดเสริม: ร้านช่วยเลือกเครื่องชั่ง (lv 0 ของ → เครื่องชั่ง · lv 1 เครื่องชั่ง → ของ · lv 2 ทำไมต้องชั่ง) */
+const C7_PICK = [['girl', 'น้องฟ้า', 'body'], ['watermelon', 'แตงโม', 'dial'], ['durian', 'ทุเรียน', 'dial'], ['pumpkin', 'ฟักทอง', 'dial'], ['pineapple', 'สับปะรด', 'dial'], ['egg', 'ไข่ไก่ 1 ฟอง', 'digi'], ['cookie', 'คุกกี้ 1 ชิ้น', 'digi'], ['strawberry', 'สตรอว์เบอร์รี', 'digi']];
+const C7_WHY = [['แม่ซื้อส้ม 2 กิโลกรัม แม่ค้าชั่งส้มทำไม', 'ให้ได้ส้มพอดีกับที่ขอ'], ['คุณหมอชั่งน้ำหนักตัวเด็กทำไม', 'ดูว่าเด็กโตขึ้นไหม'], ['ทำขนม ต้องชั่งแป้งทำไม', 'ให้ใส่แป้งพอดี ขนมจะอร่อย']];
+Object.assign(AD1_GEN, { c7Pick: i => i === 3 ? [rnd(0, C7_WHY.length - 1), 0, 2] : [i === 1 ? rnd(0, 3) : rnd(0, C7_PICK.length - 1), 0, i === 1 ? 1 : 0] });
+Object.assign(AD1_GAMES, {
+  c7Pick(v, _b, _m, r) { const lv = r.lv || 0, KS = ['bal', 'dial', 'body', 'digi'];
+    if (lv === 2) { const [q, ans] = C7_WHY[v], wrong = ['ให้ของสีสวยขึ้น', 'ให้ของยาวขึ้น', 'ให้ของเย็นขึ้น'];
+      return { ready: true, ask: () => q, hint: () => 'เราชั่งเพื่อรู้ว่าของหนักเท่าไร', draw(st) { return `<rect width="600" height="340" fill="#FFF7EC"/><rect y="262" width="600" height="78" fill="#F3E6C8"/>` + (v === 1 ? c7Sc('body', 300, 262, 1.6, { v: st.done ? 20 : 0, item: 'girl' }) : c7Sc(v === 0 ? 'dial' : 'digi', 300, 262, 1.9, { v: st.done ? 2 : 0, item: v === 0 ? 'orange' : 'cupcake', sz: 40 })) + p1Move('p1-bob', p1Art('rabbit', 500, 262, 84), 0); },
+        steps: [{ ans, opts: [ans, ...shuffle(wrong).slice(0, 2)] }], dots: () => [], doneMsg: () => `ใช่แล้ว! ${ans}` }; }
+    if (lv === 1) { const k = KS[v], items = shuffle(C7_PICK.filter(p => p[2] === k)).slice(0, 1).concat(shuffle(C7_PICK.filter(p => p[2] !== k && !(k === 'bal'))).slice(0, 2)), ok = items[0][1];
+      return { ready: true, ask: () => k === 'bal' ? 'เครื่องชั่งสองแขนนี้ใช้ทำอะไร' : `ของใดควรชั่งด้วย${C7_SC[k]}`, hint: () => C7_SCUSE[k],
+        draw() { return `<rect width="600" height="340" fill="#F2F8FF"/><rect y="262" width="600" height="78" fill="#E3EDF8"/>` + c7Sc(k, 300, 262, 1.9, k === 'bal' ? { l: 'orange', r: 'apple', tilt: -8 } : { v: 0 }) + ad1T(300, 30, C7_SC[k], { s: 20, th: 1 }); },
+        steps: [k === 'bal' ? { ans: 'บอกว่าอะไรหนักกว่า', opts: ['บอกว่าอะไรหนักกว่า', 'บอกว่าอะไรยาวกว่า', 'บอกเวลา'] } : { ans: ok, opts: shuffle(items.map(p => p[1])) }], dots: () => [], doneMsg: () => `ถูกต้อง! ${C7_SC[k]} ${C7_SCUSE[k]}` }; }
+    const [e, n, k] = C7_PICK[v];
+    return { ready: true, ask: () => `ชั่ง${n} ใช้เครื่องชั่งแบบไหนดี`, hint: () => k === 'body' ? 'คนต้องยืนขึ้นไปได้' : k === 'digi' ? 'ของเล็กเบามาก ดูตัวเลขที่จอ' : 'ของใหญ่ที่ตลาด วางบนจานแล้วอ่านเข็ม',
+      draw(st) { let s = `<rect width="600" height="340" fill="#FFF7EC"/><rect y="262" width="600" height="78" fill="#F3E6C8"/>` + `<rect x="24" y="40" width="160" height="200" rx="18" fill="#FFFDF8" stroke="#DCD6EA" stroke-width="2"/>` + p1Art(e, 104, k === 'body' ? 220 : 190, k === 'body' ? 140 : 96) + ad1T(104, 262, n, { s: 15, th: 1 });
+        ['dial', 'body', 'digi'].forEach((q, i) => { const x = 270 + i * 120, on = st.done && q === k; s += c7Sc(q, x, 250, 1, on ? (q === 'body' ? { v: 20, item: e } : { v: q === 'dial' ? 4 : 1, item: e, sz: 34 }) : { v: 0 }) + ad1T(x, 282, C7_SC[q].replace('เครื่องชั่ง', ''), { s: 14, th: 1 }); });
+        return s; },
+      steps: [{ ans: C7_SC[k], opts: shuffle(['dial', 'body', 'digi'].map(q => C7_SC[q])) }], dots: () => [], doneMsg: () => `ถูกต้อง! ${n} ชั่งด้วย${C7_SC[k]}` }; }
+});
+
+/* =========================================================
    v362 (ผู้ใช้ขอ “ทำ” จากภาพตัวอย่าง · ด่าน 253 ตามรูปเกม “Dónde está?” ที่ผู้ใช้ส่งมา): แบบฝึกหัดเสริม ป.1 บทที่ 8 เมืองตำแหน่ง (ด่าน 251–254)
    โครง Q.addPlay (p1ax.js) + ภาพ ART ของเกมหลัก · สุ่มใหม่ทุกครั้ง · ขยับเบา ๆ · ชื่อบนสุดใช้คำนำหน้า pq (c8… มีใน p6o.js แล้ว)
    251 c8Place  ช่างภาพจัดฉาก: วางของตามคำสั่ง ข้างซ้าย ข้างขวา ระหว่าง ข้างหน้า ข้างหลัง (จุดข้างหลังถูกบังครึ่งหนึ่ง)
@@ -52700,6 +52778,29 @@ function compareScales(a, b, va, vb, unit = 'kg') {
   return h('div', { class: 'colstack' }, h('div', { class: 'rowstack' }, springScale({ v: va, unit, e: a.e, n: 2, sm: true, col: 'coral', label: `${a.name} ${va} ${u}` }), springScale({ v: vb, unit, e: b.e, n: 2, sm: true, col: 'sky', label: `${b.name} ${vb} ${u}` })), btn, out);
 }
 const LESSONS_CH7 = [
+  /* v457 (ผู้ใช้ขอ): ด่านแรกของเมืองตาชั่ง — ทำไมต้องชั่ง · ทำไมเครื่องชั่งมีหลายแบบ · แต่ละแบบใช้ทำอะไร (หน้าสอนจริงอยู่ใน p1wd.js R1W_TEACH[240]) */
+  { id: 240, title: 'ชนิดของเครื่องชั่ง', short: 'ชนิดเครื่องชั่ง', tone: 'mint',
+    goal: 'บอกได้ว่าเราชั่งน้ำหนักเพื่ออะไร รู้จักเครื่องชั่งสองแขน เครื่องชั่งสปริง เครื่องชั่งน้ำหนักตัว และเครื่องชั่งดิจิทัล และเลือกเครื่องชั่งให้เหมาะกับสิ่งที่จะชั่ง',
+    teach: [
+      { t: 'ยินดีต้อนรับสู่ <b>เมืองตาชั่ง</b>! เราชั่งน้ำหนักทำไม และเครื่องชั่งมีแบบไหนบ้าง', s: 'ยินดีต้อนรับสู่เมืองตาชั่ง เราชั่งน้ำหนักทำไม และเครื่องชั่งมีแบบไหนบ้าง', v: el => el.append(h('div', { class: 't6-board c7lab', html: `<svg viewBox="0 0 520 250" class="c7lab-svg"><rect width="520" height="250" rx="16" fill="#FFFDF8"/>${c7Sc('bal', 70, 220, 1, { l: 'orange', r: 'apple', tilt: -8 })}${c7Sc('dial', 195, 220, 1, { v: 4, item: 'watermelon', sz: 46 })}${c7Sc('body', 330, 220, 1, { v: 20, item: 'girl' })}${c7Sc('digi', 455, 220, 1, { v: 1, item: 'egg', sz: 26 })}</svg>` })) },
+      { t: 'แตะของ ดูว่าใช้เครื่องชั่งแบบไหน', s: 'แตะของ ดูว่าใช้เครื่องชั่งแบบไหน', v: el => el.append(c7Lab()) }
+    ],
+    game: () => { const S = C7_SC, F = k => c7Sc(k, 80, 150, 1, k === 'bal' ? { l: 'orange', r: 'apple', tilt: -8 } : { v: 0 }), fig = ks => ks.map(k => `<svg viewBox="0 0 160 160" width="150">${F(k)}</svg>`);
+      const pickFig = (q, want, hint) => { const ks = shuffle(['bal', 'dial', 'body', 'digi'].filter(k => k !== want)).slice(0, 2).concat(want), o = shuffle(ks); return { ...Q.lFig({ q, figs: fig(o), right: o.indexOf(want), hint }), __sig: 'c7fig ' + q }; };
+      const itemFig = (q, want, others, hint) => { const o = shuffle([want, ...others]); return { ...Q.lFig({ q, figs: o.map(e => `<svg viewBox="0 0 120 120" width="120">${p1Art(e, 60, 108, 92)}</svg>`), right: o.indexOf(want), hint }), __sig: 'c7item ' + q }; };
+      return shuffle([
+        pickFig('ชั่งน้ำหนักตัวเรา ใช้เครื่องชั่งแบบใด', 'body', 'คนต้องยืนขึ้นไปได้'),
+        pickFig('อยากรู้ว่าส้มกับแอปเปิล อะไรหนักกว่า ใช้เครื่องชั่งแบบใด', 'bal', 'วางของสองข้าง ดูข้างที่ต่ำลง'),
+        pickFig('แม่ค้าชั่งแตงโมที่ตลาด ใช้เครื่องชั่งแบบใด', 'dial', 'วางบนจาน แล้วอ่านตัวเลขที่เข็มชี้'),
+        pickFig('ชั่งแป้งทำขนมในครัว ให้ตัวเลขขึ้นที่จอ ใช้เครื่องชั่งแบบใด', 'digi', 'ตัวเลขขึ้นที่จอ'),
+        pickFig('เครื่องชั่งแบบใดมี<b>เข็มชี้</b>ตัวเลข', 'dial', 'ดูหน้าปัดที่มีเข็ม'),
+        pickFig('เครื่องชั่งแบบใดมี<b>ตัวเลขขึ้นที่จอ</b>', 'digi', 'ดูจอสี่เหลี่ยมเล็ก ๆ'),
+        itemFig('ของใดควรชั่งด้วยเครื่องชั่งน้ำหนักตัว', 'girl', ['egg', 'apple'], 'คนยืนขึ้นไปชั่ง'),
+        itemFig('ของใดเบามาก ควรชั่งด้วยเครื่องชั่งดิจิทัลเล็ก ๆ', 'egg', ['watermelon', 'pumpkin'], 'ของเล็ก เบามาก'),
+        Q.dPick({ q: 'เราชั่งน้ำหนักเพื่ออะไร', opts: ['เพื่อรู้ว่าของหนักเท่าไร', 'เพื่อรู้ว่าของยาวเท่าไร', 'เพื่อรู้ว่าของมีกี่ชิ้น'], right: 'เพื่อรู้ว่าของหนักเท่าไร', hint: 'ชั่ง = ดูว่าหนักหรือเบา' }),
+        Q.dPick({ q: 'ทำไมเครื่องชั่งมีหลายแบบ', opts: ['ของเล็ก ของใหญ่ หนักไม่เท่ากัน ต้องใช้ให้เหมาะ', 'เพราะเครื่องชั่งมีหลายสี', 'เพราะชั่งได้แต่ผลไม้'], right: 'ของเล็ก ของใหญ่ หนักไม่เท่ากัน ต้องใช้ให้เหมาะ', hint: 'คิดถึงไข่ 1 ฟองกับคนทั้งตัว' }),
+        Q.dPick({ q: 'เครื่องชั่งสองแขนบอกอะไรเราได้', opts: ['อะไรหนักกว่า อะไรเบากว่า', 'ของยาวกี่เซนติเมตร', 'ตอนนี้กี่โมง'], right: 'อะไรหนักกว่า อะไรเบากว่า', hint: 'ข้างที่ต่ำลงหนักกว่า' }),
+        Q.dPick({ q: 'คุณหมอชั่งน้ำหนักตัวเด็กเพื่ออะไร', opts: ['ดูว่าเด็กโตขึ้นไหม', 'ดูว่าเด็กสูงเท่าไร', 'ดูว่าเด็กใส่เสื้อสีอะไร'], right: 'ดูว่าเด็กโตขึ้นไหม', hint: 'ชั่งน้ำหนัก ไม่ใช่วัดความสูง' })]); } },
   { id: 241, title: 'การวัดน้ำหนักโดยใช้เครื่องชั่งสองแขนอย่างง่าย', short: 'เครื่องชั่งสองแขน', tone: 'yellow',
     goal: 'เปรียบเทียบน้ำหนักโดยใช้เครื่องชั่งสองแขน ใช้คำว่า หนักกว่า เบากว่า หนักเท่ากับ และวัดน้ำหนักด้วยหน่วยที่ไม่ใช่หน่วยมาตรฐาน',
     teach: [
@@ -52757,8 +52858,10 @@ const LESSONS_CH7 = [
 ];
 /* v360 แบบฝึกหัดเสริม ป.1 บทที่ 7 เมืองตาชั่ง (p1wx.js) */
 LESSONS_CH7.find(L => L.id === 241).extra = () => [Q.addPlay({ kinds: ['c7Marble', 'c7Champ'], rounds: 4, title: 'ลูกแก้วถ่วงสมดุล และชิงแชมป์ตาชั่ง' })];
-[[242, 'c7Order', 3, 'ร้านผลไม้ชั่งตามสั่ง'], [243, 'c7Truck', 3, 'ขนของขึ้นรถบรรทุก'], [244, 'c7Fish', 4, 'นักตกปลาชั่งน้ำหนัก'], [245, 'c7Even', 3, 'เติมให้หนักเท่ากัน'], [246, 'c7Load', 3, 'ด่านชั่งรถบรรทุก โจทย์น้ำหนัก'], [247, 'c7Mystery', 3, 'กล่องปริศนาน้ำหนักเดิม']].forEach(([id, kind, rounds, title]) => { LESSONS_CH7.find(L => L.id === id).extra = () => [Q.addPlay({ kinds: [kind], rounds, title })]; });
+[[240, 'c7Pick', 4, 'ร้านช่วยเลือกเครื่องชั่ง'], [242, 'c7Order', 3, 'ร้านผลไม้ชั่งตามสั่ง'], [243, 'c7Truck', 3, 'ขนของขึ้นรถบรรทุก'], [244, 'c7Fish', 4, 'นักตกปลาชั่งน้ำหนัก'], [245, 'c7Even', 3, 'เติมให้หนักเท่ากัน'], [246, 'c7Load', 3, 'ด่านชั่งรถบรรทุก โจทย์น้ำหนัก'], [247, 'c7Mystery', 3, 'กล่องปริศนาน้ำหนักเดิม']].forEach(([id, kind, rounds, title]) => { LESSONS_CH7.find(L => L.id === id).extra = () => [Q.addPlay({ kinds: [kind], rounds, title })]; });
 const EXAM_CH7 = [
+  { q: 'ชั่งน้ำหนักตัวเรา ควรใช้เครื่องชั่งแบบใด', opts: ['เครื่องชั่งน้ำหนักตัว', 'เครื่องชั่งสองแขน', 'เครื่องชั่งดิจิทัลเล็ก ๆ'], a: 0 }, /* v457 ด่าน 240 */
+  { q: 'เราชั่งน้ำหนักเพื่ออะไร', opts: ['เพื่อรู้ว่าของหนักเท่าไร', 'เพื่อรู้ว่าของยาวเท่าไร', 'เพื่อรู้ว่าของมีกี่ชิ้น'], a: 0 },
   { q: 'จากเครื่องชั่ง ทุเรียน ... กล้วย', opts: ['หนักกว่า', 'เบากว่า', 'หนักเท่ากับ'], a: 0, bal: [['durian', 2], ['banana', 2], 1] },
   { q: 'จากเครื่องชั่ง มะเขือเทศ ... ชมพู่', opts: ['หนักเท่ากับ', 'หนักกว่า', 'เบากว่า'], a: 0, bal: [['tomato', 3], ['chompoo', 3], 0] },
   { q: 'จากเครื่องชั่ง กุ้ง ... เนื้อไก่', opts: ['เบากว่า', 'หนักกว่า', 'หนักเท่ากับ'], a: 0, bal: [['shrimp', 3], ['chicken', 1], -1] },
@@ -73378,6 +73481,23 @@ const r1wBal = (L, R, tilt, x = 180, y = 40, w = 240) => { const a = tilt * 9 * 
   const pan = (px, py, it) => `<path d="M${px} ${py} L${px - 40} ${py + 44} M${px} ${py} L${px + 40} ${py + 44}" stroke="${H6C.fade}" stroke-width="1.6"/><ellipse cx="${px}" cy="${py + 46}" rx="50" ry="9" fill="#C9C2B4"/>` + (it ? Array.from({ length: it[1] }, (_, i) => mtIco(it[0], px - (Math.min(it[1], 4) * (it[2] || 30)) / 2 + (i % 4) * (it[2] || 30), py + 46 - (it[2] || 30) - Math.floor(i / 4) * ((it[2] || 30) - 6), it[2] || 30)).join('') : '');
   return `<path d="M${x} ${y} L${x - 26} ${y + 120} H${x + 26} Z" fill="#B8A88A"/><rect x="${x - 60}" y="${y + 118}" width="120" height="12" rx="6" fill="#9C8B6E"/>` + `<path d="M${lx} ${ly} L${rx} ${ry}" stroke="#6E5B3E" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="8" fill="#E3A21C"/>` + pan(lx, ly, L) + pan(rx, ry, R); };
 const R1W_TEACH = {
+  /* v457 ด่าน 240 ชนิดของเครื่องชั่ง (ภาษา ป.1): ① ดูภาพ ทำไมต้องชั่ง → ดูภาพ เครื่องชั่ง 4 แบบ ใช้ทำอะไร → ลงมือเอง (c7Lab) → ② ทำให้ดู → ③ ลองทำ */
+  240: L => [
+    h6dB('ทำไมต้องชั่ง', [[c7Sc('dial', 70, 196, 1, { v: 2, item: 'orange', sz: 40 }) + h6dT(70, 222, 'ซื้อของ', H6C.b, 'r4d-sm'), '<b>ซื้อของ</b> แม่ค้าชั่งส้มให้ <b>พอดี</b>กับที่เราขอ'],
+      [c7Sc('digi', 200, 196, 1, { v: 3, item: 'cupcake', sz: 34 }) + h6dT(200, 222, 'ทำขนม', H6C.b, 'r4d-sm'), '<b>ทำขนม</b> ชั่งแป้งให้พอดี ขนมจึงอร่อย'],
+      [c7Sc('body', 330, 196, 1, { v: 20, item: 'girl', sz: 84 }) + h6dT(330, 222, 'ดูว่าเราโต', H6C.b, 'r4d-sm'), '<b>คุณหมอ</b>ชั่งน้ำหนักตัว ดูว่าเราโตขึ้นไหม']], 'เราชั่งเพื่อรู้ว่าของ<b>หนักเท่าไร</b>', { W: 400, H: 236 }),
+    h6dB('เครื่องชั่งมีหลายแบบ', [[c7Sc('bal', 64, 170, .82, { l: 'orange', r: 'apple', tilt: -8 }) + h6dT(64, 196, 'สองแขน', H6C.ink, 'r4d-sm'), '<b>เครื่องชั่งสองแขน</b> บอกว่าอะไรหนักกว่า เบากว่า'],
+      [c7Sc('dial', 160, 170, .82, { v: 4, item: 'watermelon', sz: 44 }) + h6dT(160, 196, 'สปริง', H6C.ink, 'r4d-sm'), '<b>เครื่องชั่งสปริง</b> เข็มชี้ตัวเลข ชั่งผลไม้ ผัก'],
+      [c7Sc('body', 255, 170, .82, { v: 20, item: 'girl', sz: 84 }) + h6dT(255, 196, 'น้ำหนักตัว', H6C.ink, 'r4d-sm'), '<b>เครื่องชั่งน้ำหนักตัว</b> ยืนชั่งตัวเรา'],
+      [c7Sc('digi', 350, 170, .82, { v: 1, item: 'egg', sz: 26 }) + h6dT(350, 196, 'ดิจิทัล', H6C.ink, 'r4d-sm'), '<b>เครื่องชั่งดิจิทัล</b> ตัวเลขขึ้นที่จอ ชั่งของเล็ก ๆ'],
+      [h6dT(205, 228, 'ของเล็ก ของใหญ่ หนักไม่เท่ากัน', H6C.p, 'r4d-sm'), 'ของเล็ก ของใหญ่ หนักไม่เท่ากัน จึงต้องใช้เครื่องชั่ง<b>ให้เหมาะ</b>']], 'เลือกเครื่องชั่งให้เหมาะกับของ', { W: 410, H: 240 }),
+    ...s9dKeep(L, [1]),
+    r4dShow('ชั่งน้ำหนักตัวน้อง', { W: 380, H: 220, fig: p1Art('girl', 50, 196, 120) + c7Sc('bal', 150, 196, .8, {}) + c7Sc('digi', 245, 196, .8, { v: 0 }) + c7Sc('body', 335, 196, .8, { v: 0 }), q: 'ชั่งน้ำหนักตัวน้อง ใช้เครื่องชั่งแบบไหน',
+      steps: [{ ink: h6dT(50, 214, 'ตัวใหญ่', H6C.b, 'r4d-sm'), w: 'น้องตัวใหญ่ ต้องยืนขึ้นไปได้', n: '' },
+        { ink: `<path d="M120 120 l60 60 M180 120 l-60 60 M215 140 l60 50 M275 140 l-60 50" stroke="${H6C.bad}" stroke-width="3.5" stroke-linecap="round"/>`, w: 'สองแขน ดิจิทัล เล็กเกินไป ยืนไม่ได้', n: '' },
+        { ink: `<rect x="285" y="150" width="100" height="56" rx="12" fill="none" stroke="${H6C.g}" stroke-width="3"/>` + h6dT(335, 140, 'ใช่!', H6C.g, 'r4d-sm'), w: 'ใช้เครื่องชั่งน้ำหนักตัว', n: '', ans: 1 }],
+      fin: 'ดูว่าของเล็กหรือใหญ่ แล้วเลือกเครื่องชั่งให้เหมาะ', say: 'ดูว่าของเล็กหรือใหญ่ แล้วเลือกเครื่องชั่งให้เหมาะ' }),
+    w3dTry(L, 'เลือกเครื่องชั่ง')],
   241: L => [
     h6dB('เครื่องชั่งสองแขน', [[r1wBal(['watermelon', 1, 44], ['apple', 1, 30], -1), 'แตงโมกับแอปเปิล'], [h6dT(60, 200, 'ต่ำลง หนักกว่า', H6C.p, 'r4d-sm') + h6dT(300, 200, 'ยกขึ้น เบากว่า', H6C.b, 'r4d-sm'), 'ข้างที่<b>ต่ำลง</b>หนักกว่า ข้างที่<b>ยกขึ้น</b>เบากว่า'],
       { ink: r1wBal(['orange', 2, 30], ['apple', 2, 30], 0) + h6dT(180, 200, 'แนวระดับ หนักเท่ากัน', H6C.g, 'r4d-sm'), t: 'เครื่องชั่ง<b>อยู่ในแนวระดับ</b> สองข้างหนักเท่ากัน', clear: 1 }, { ink: r1wBal(['teddy', 1, 44], ['marble', 5, 24], 0) + h6dT(180, 200, 'ตุ๊กตาหนักเท่ากับลูกแก้ว 5 ลูก', H6C.g, 'r4d-sm'), t: 'ใช้<b>ลูกแก้ว</b>ชั่ง: ใส่จนสมดุล แล้วนับว่ากี่ลูก', clear: 1 }], 'ข้างต่ำหนักกว่า แนวระดับหนักเท่ากัน', { W: 360, H: 214 }),
@@ -80619,7 +80739,7 @@ function gameSet0(L, N0) {
   const atomSeen = new Set(), atomHit = q => qAtoms(q).some(a => atomSeen.has(a) || (L.__prac && L.__prac.has(a))), regA = q => qAtoms(q).forEach(a => atomSeen.add(a)); // v130: ข้อย่อยถูก/ผิดไม่ซ้ำในเกม
   const dupSeen = new Set(), dupOf = q => (qSig(q), q.__dup || q.__sig), isDup = q => dupSeen.has(dupOf(q)) || !!(L.__prac && L.__prac.has(dupOf(q))) || atomHit(q) || teachDup(L, q);
   const add = q => { const k = qSig(q); if (isDup(q)) return false; dupSeen.add(dupOf(q)); regA(q); seen.add(k); out.push(q); const l = lk(q); look[l] = (look[l] || 0) + 1; if (q.__base) base[q.__base] = (base[q.__base] || 0) + 1; };
-  const take = q => { qKind0(q); if (out.length >= NC) return; if (bossLike(q, K)) { boss.push(q); return; } const k = qSig(q); if (isDup(q)) return; if (seen.has(k) || (L.__prac && L.__prac.has(k)) || (q.__base && (base[q.__base] || 0) >= (q.__baseCap || 2)) || look[lk(q)]) spare.push(q); else add(q); };
+  const tdSpare = []; const take = q => { qKind0(q); if (out.length >= NC) return; if (bossLike(q, K)) { boss.push(q); return; } const k = qSig(q); if (isDup(q)) { if (!dupSeen.has(dupOf(q)) && !(L.__prac && L.__prac.has(dupOf(q))) && !atomHit(q) && tdSpare.length < 6) tdSpare.push(q); return; } if (seen.has(k) || (L.__prac && L.__prac.has(k)) || (q.__base && (base[q.__base] || 0) >= (q.__baseCap || 2)) || look[lk(q)]) spare.push(q); else add(q); };
   first.forEach(take); if (L.bonus) return out.length ? out : ixBundle(L.game());
   for (let t = 0; t < 14 && out.length < NC; t++) { let more; __VARY = t >= 3; try { more = ixBundle(L.game()); } catch (_) { __VARY = false; break; } __VARY = false; more.forEach(take); }
   { const exD = new Set(), exA = new Set(), ex = out.length >= N ? spare.filter(q => { if (!q || (q.__baseHard && (base[q.__base] || 0) >= q.__baseCap) || seen.has(qSig(q)) || isDup(q) || exD.has(dupOf(q)) || qAtoms(q).some(a => exA.has(a)) || (L.__prac && L.__prac.has(qSig(q))) || (look[lk(q)] || 0) >= 2) return false; exD.add(dupOf(q)); qAtoms(q).forEach(a => exA.add(a)); return true; }) : [], B = qBalance(out, N, ex).slice();
@@ -80630,6 +80750,8 @@ function gameSet0(L, N0) {
   /* v96: a question already in this game or tried on the practice page is not asked again (ผู้ใช้เจอข้อซ้ำ) — only a very small pool (< 3) may repeat */
   for (let j = 0; j < spare.length && out.length < NF; j++) { const q = spare[j]; if (!q) continue; const k = qSig(q); if (seen.has(k) || (q.__baseHard && (base[q.__base] || 0) >= q.__baseCap) || (L.__prac && L.__prac.has(k))) continue; add(q); spare[j] = null; }
   for (let j = 0; j < spare.length && out.length < 3; j++) { const q = spare[j]; if (!q || isDup(q) || (q.__baseHard && (base[q.__base] || 0) >= q.__baseCap)) continue; out.push(q); dupSeen.add(dupOf(q)); regA(q); seen.add(qSig(q)); spare[j] = null; } // v110: never the same question twice, even in a tiny pool
+  /* v457: ข้อที่ตัวเลขซ้ำกับลองทำ/ทำให้ดู ใช้เฉพาะเมื่อเกมสั้นกว่าขั้นต่ำจริง ๆ (ด่านที่มีโจทย์ตายตัวไม่กี่ข้อ) */
+  for (const q of tdSpare) { if (out.length >= NF) break; if (dupSeen.has(dupOf(q))) continue; out.push(q); dupSeen.add(dupOf(q)); regA(q); }
   // boss-like questions are never used, even when the lesson runs short (ผู้ใช้ย้ำ)
   const srt = out.map((q, i) => ({ q, i, d: qDiff(q) })).sort((a, b) => a.d - b.d || a.i - b.i).map(o => o.q); // easy → hard
   if (srt.some(q => q.__tier != null)) return srt; // the lesson set its own order (ขั้นช่วยคิด → บล็อก → ตอบเลย)
