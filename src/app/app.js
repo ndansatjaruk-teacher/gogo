@@ -645,7 +645,7 @@ function teachPractice(L) {
   /* ONE practice question before the game (ผู้ใช้ขอ: เหลือข้อเดียว; เดิม 2 ข้อ) */
   [1].forEach(n => L.teach.push({ t: `<b>ลองทำเอง 1 ข้อ</b> — อ่านโจทย์ แล้วตอบ`, s: `ลองทำเองหนึ่งข้อ อ่านโจทย์แล้วตอบ`, prac: n,
     v(el) { const q = pickQ(); if (!q) { el.append(fNote('ทบทวนตัวอย่างอีกครั้ง แล้วไปเล่นเกมกันเลย')); return; } L.__prac.add(qSig(q)); if (q.__dup) L.__prac.add(q.__dup); qAtoms(q).forEach(a => L.__prac.add(a)); { const tx = `${q.prompt || ''} ${q.story || ''} ${q.__txt || ''}`; (L.__pracK = L.__pracK || []).push({ norm: TNORM(tx), nums: TNUMS(tx), ops: TOPS(tx) }); } /* v456 */
-      promptOnce(q); this.t = q.prompt; this.s = q.say || q.prompt; // v109: the chick asks the question, like in the game
+      promptOnce(q); qLiftFig(q); this.t = q.prompt; this.s = q.say || q.prompt; // v109: the chick asks the question, like in the game
       const sim = qSim(q, 'เก่งมาก!', { bub: window.__teachBub }) /* v200: the last page says “ไปเล่นเกม” — say it once only */, tg = null /* ตัวช่วยคิด removed (ผู้ใช้ขอ) — thinkGuide kept for later */, pr = h('div', { class: 'colstack prac' }, tg, sim);
       /* picture LEFT · question top-right · thinking helper under it · answer bottom-right (qsArrange), fixed places so nothing moves after answering */
       const R = sim.querySelector(':scope > .qs-r') || (sim.classList.contains('qs-stack') ? sim : null); if (R && tg) R.insertBefore(tg, R.querySelector(':scope > .qsim-body')); pr.classList.toggle('qs-figp', !!R);
@@ -911,6 +911,12 @@ const gameMin = L => { const g = (cityOf(L) || {}).grade; return g === 9 ? 8 : g
    so the same question with shuffled options looked new and was asked again (ผู้ใช้เจอโจทย์ซ้ำ) */
 const qText = d => { const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), a = []; let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t) a.push(t); } return a.join(' '); };
 /* the question text already printed in the card → the bubble only says what to do (ผู้ใช้เจอโจทย์ 2 ครั้งในหน้าเดียว) */
+/* v459 (ผู้ใช้ขอ): รูปที่อยู่ในคำถาม (แถบลูกไก่ด้านบน) ย้ายลงมาไว้ในพื้นที่คำตอบ ให้เห็นชัด — แถบด้านบนเหลือแค่คำถาม */
+function qLiftFig(q) { if (!q || q.__lf) return q; q.__lf = 1; const p = String(q.prompt || ''); if (!/<(svg|img)\b/i.test(p)) return q;
+  try { const d = document.createElement('div'); d.innerHTML = p; const figs = [];
+    [...d.children].forEach(c => { const sv = c.matches('svg,img') ? c : c.querySelector('svg,img'); if (!sv || c.tagName === 'SPAN' || c.matches('.fq,.dnum,.fbig,b,i,small')) return; const w = parseFloat(sv.getAttribute('width') || ''); if (w && w < 60) return; figs.push(c.outerHTML); c.remove(); });
+    if (!figs.length || !d.textContent.trim()) return q; q.prompt = d.innerHTML.trim(); const m0 = q.mount;
+    q.mount = function (bd, ctx) { bd.append(h('div', { class: 'qlift', html: figs.join('') })); return m0.call(this, bd, ctx); }; } catch (_) { } return q; }
 function promptOnce(q) { if (!q || q.__p1) return q; q.__p1 = 1; try { qSig(q); const p = String(q.prompt || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); if (p.length <= 25) return q;
     const tx = String(q.__txt || '').slice(String(q.prompt || '').length + String(q.say || '').length + 2).replace(/\s+/g, ' ');
     if (tx.includes(p.slice(0, 25)) && tx.includes(p.slice(-12))) { q.say = q.say || p; q.prompt = 'อ่านโจทย์ แล้วตอบ'; } } catch (_) { } return q; } /* v155: ต้องเจอทั้งต้นและท้ายโจทย์ในการ์ด (เดิมดูแค่ 25 ตัวแรก — ชื่อแผนภูมิตรงกับต้นโจทย์ ทำให้โจทย์หาย) */
@@ -1102,7 +1108,7 @@ function startGame(li) {
     $('.sheet')?.remove(); awaiting = false;
     const q = qs[i]; pbar.firstChild.style.width = (i / qs.length * 100) + '%'; cnt.textContent = `ข้อ ${i + 1} จาก ${qs.length}`;
     stage.innerHTML = '';
-    promptOnce(q);
+    promptOnce(q); qLiftFig(q);
     const bub = bubbleRow(q.prompt + '<div class="bsub ph">&nbsp;</div>', { speak: q.say || q.prompt }), body = h('div', { class: 'qbody' });
     bub.classList.add('in-card');
     const card = h('div', { class: 'card stage-card', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, bub, body);

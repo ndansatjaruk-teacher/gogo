@@ -453,6 +453,58 @@ function animateDigit(canvas, d, opts = {}) {
   return () => { stop = true; };
 }
 
+/* ---------------- v459 วาดแล้วกดค้าง (แบบ Goodnotes “Draw and Hold”) · prefix ish ----------------
+   ลากเส้นแล้ว “ค้างปลายปากกาไว้นิ่ง ๆ” ~0.55 วิ (ไม่ยก) → ดูว่าตั้งใจวาดรูปอะไร แล้วเปลี่ยนเป็นรูปเรียบร้อย (ค่อย ๆ แปลงร่าง 0.18 วิ)
+   เส้นตรง (จุดเริ่ม/จุดจบเดิม · เกือบแนวนอน/ตั้ง/45° จะตรงพอดี) · เส้นหักหลายช่วง (มุม) · วงกลม/วงรี · สามเหลี่ยม · สี่เหลี่ยม (มุมเกือบฉาก → สี่เหลี่ยมมุมฉาก) · หลายเหลี่ยม
+   หลังเป็นเส้นตรงแล้วยังลากต่อได้ (ปลายเส้นตามปากกา) · ย้อน (undo) ครั้งแรก = กลับเป็นเส้นเดิมที่วาดมือ
+   กันพลาดตอนเขียนตัวหนังสือ: ต้องยาว ≥ 40 px กรอบ ≥ 30 px ค้างนิ่ง (ขยับ < 5 px) และรูปต้องเข้ากันดีพอ ไม่งั้นไม่ทำอะไร */
+const ISH = { hold: 550, still: 5, minLen: 40, minBox: 30 };
+const ishLen = P => P.reduce((a, p, i) => i ? a + Math.hypot(p.x - P[i - 1].x, p.y - P[i - 1].y) : 0, 0);
+const ishSegD = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / L)) : 0; return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
+function ishRDP(P, eps) { if (P.length < 3) return P.slice(); let m = 0, k = 0; for (let i = 1; i < P.length - 1; i++) { const d = ishSegD(P[i], P[0], P[P.length - 1]); if (d > m) { m = d; k = i; } }
+  if (m <= eps) return [P[0], P[P.length - 1]]; const a = ishRDP(P.slice(0, k + 1), eps), b = ishRDP(P.slice(k), eps); return a.slice(0, -1).concat(b); }
+const ishSnapAng = (a, b) => { const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ang = Math.atan2(dy, dx), st = Math.PI / 4, q = Math.round(ang / st) * st; return Math.abs(ang - q) < 4 * Math.PI / 180 ? { x: a.x + L * Math.cos(q), y: a.y + L * Math.sin(q) } : b; };
+const ishDense = (V, closed) => scrubRes(closed ? V.concat([V[0]]) : V, 3);
+function ishRecognize(raw) {
+  const P = scrubRes(raw, 4); if (P.length < 6) return null; const L = ishLen(P); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; P.forEach(p => { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
+  const W = x1 - x0, H = y1 - y0, D = Math.hypot(W, H); if (L < ISH.minLen || D < ISH.minBox) return null;
+  const a = P[0], z = P[P.length - 1], chord = Math.hypot(z.x - a.x, z.y - a.y);
+  /* เส้นตรง */ if (chord > .82 * L && Math.max(...P.map(p => ishSegD(p, a, z))) <= Math.max(6, .07 * chord)) return { kind: 'line', V: [a, ishSnapAng(a, z)] };
+  const closed = chord < Math.max(18, .2 * D) && L > 2 * D;
+  if (!closed) { const V = ishRDP(P, Math.max(6, .06 * D)); if (V.length >= 3 && V.length <= 5 && V.slice(1).every((v, i) => Math.hypot(v.x - V[i].x, v.y - V[i].y) > .12 * D)) {
+      const err = P.reduce((m, p) => Math.max(m, Math.min(...V.slice(1).map((v, i) => ishSegD(p, V[i], v)))), 0); if (err <= Math.max(4, .035 * D) && P.reduce((t, p) => t + Math.min(...V.slice(1).map((v, i) => ishSegD(p, V[i], v))), 0) / P.length <= Math.max(2, .015 * D)) return { kind: 'poly', V }; } return null; }
+  /* วงกลม / วงรี */ const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = W / 2, ry = H / 2;
+  const eErr = P.reduce((t, p) => t + Math.abs(Math.hypot((p.x - cx) / (rx || 1), (p.y - cy) / (ry || 1)) - 1), 0) / P.length;
+  const Q = P.slice(); if (Math.hypot(Q[0].x - Q[Q.length - 1].x, Q[0].y - Q[Q.length - 1].y) > 1) Q.push(Q[0]);
+  let V = ishRDP(Q, Math.max(7, .07 * D)); V = V.slice(0, -1); if (V.length > 2 && Math.hypot(V[0].x - V[V.length - 1].x, V[0].y - V[V.length - 1].y) < .12 * D) V.pop();
+  /* มุมที่แทบเป็นเส้นตรง (ป้านมาก) ไม่นับเป็นมุม */ for (let pass = 0; pass < 3 && V.length > 3; pass++) V = V.filter((v, i) => { const p = V[(i - 1 + V.length) % V.length], q = V[(i + 1) % V.length], u = Math.atan2(p.y - v.y, p.x - v.x), w = Math.atan2(q.y - v.y, q.x - v.x); let d = Math.abs(u - w) * 180 / Math.PI; if (d > 180) d = 360 - d; return d < 158; });
+  const pErr = V.length >= 3 ? P.reduce((t, p) => t + Math.min(...V.map((v, i) => ishSegD(p, v, V[(i + 1) % V.length]))), 0) / P.length / D : 1;
+  if (eErr < .13 && (V.length > 6 || eErr * 1.0 < pErr * 2.2 || V.length < 3)) { const N = 72, r = Math.abs(rx - ry) < .15 * Math.max(rx, ry) ? (rx + ry) / 2 : 0, out = [];
+    for (let i = 0; i < N; i++) { const t = i / N * 2 * Math.PI; out.push({ x: cx + (r || rx) * Math.cos(t), y: cy + (r || ry) * Math.sin(t) }); } return { kind: r ? 'circle' : 'ellipse', V: out, closed: 1 }; }
+  if (V.length < 3 || V.length > 8 || pErr > .045) return null;
+  if (V.length === 4) { const ang = i => { const p = V[(i + 3) % 4], v = V[i], q = V[(i + 1) % 4]; return Math.abs(Math.atan2((p.x - v.x) * (q.y - v.y) - (p.y - v.y) * (q.x - v.x), (p.x - v.x) * (q.x - v.x) + (p.y - v.y) * (q.y - v.y))) * 180 / Math.PI; };
+    if ([0, 1, 2, 3].every(i => Math.abs(ang(i) - 90) < 14)) { const th0 = Math.atan2(V[1].y - V[0].y, V[1].x - V[0].x), st = Math.PI / 2, q = Math.round(th0 / st) * st, th = Math.abs(th0 - q) < 6 * Math.PI / 180 ? q : th0;
+      const c = { x: V.reduce((t, v) => t + v.x, 0) / 4, y: V.reduce((t, v) => t + v.y, 0) / 4 }, w = (Math.hypot(V[1].x - V[0].x, V[1].y - V[0].y) + Math.hypot(V[3].x - V[2].x, V[3].y - V[2].y)) / 2, hh = (Math.hypot(V[2].x - V[1].x, V[2].y - V[1].y) + Math.hypot(V[0].x - V[3].x, V[0].y - V[3].y)) / 2;
+      const ux = Math.cos(th), uy = Math.sin(th), sg = ((V[1].x - V[0].x) * (V[2].y - V[1].y) - (V[1].y - V[0].y) * (V[2].x - V[1].x)) > 0 ? 1 : -1, vx = -uy * sg, vy = ux * sg;
+      const R = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => ({ x: c.x + i * w / 2 * ux + j * hh / 2 * vx, y: c.y + i * w / 2 * uy + j * hh / 2 * vy })); return { kind: 'rect', V: R, closed: 1 }; } }
+  return { kind: V.length === 3 ? 'triangle' : 'poly', V, closed: 1 }; }
+/* เริ่มรูปใหม่ที่จุดที่ใกล้จุดเริ่มเดิม และวนทางเดียวกับที่วาด */
+function ishAlign(V, raw) { const ar = Q => Q.reduce((t, p, i) => { const q = Q[(i + 1) % Q.length]; return t + p.x * q.y - q.x * p.y; }, 0); let W = V.slice(); if (Math.sign(ar(W)) !== Math.sign(ar(scrubRes(raw, 6)))) W.reverse();
+  let k = 0, m = 1e9; W.forEach((p, i) => { const d = Math.hypot(p.x - raw[0].x, p.y - raw[0].y); if (d < m) { m = d; k = i; } }); return W.slice(k).concat(W.slice(0, k)); }
+/* ใช้กับ Scratch และ InkPad ({ shapes: true }) — host: { redraw(), strokes } · เรียก ishMove ทุกครั้งที่มีจุดใหม่ (ก่อนเพิ่มจุด) */
+function ishMove(host, s, p) {
+  if (s.__shape) { if (s.__shape === 'line') { const a = s.pts[0], b = ishSnapAng(a, p); s.pts = ishDense([a, b]); s.__V = [a, b]; host.redraw(); } return true; }
+  const hd = s.__hold || (s.__hold = { x: p.x, y: p.y }); clearTimeout(hd.t);
+  if (Math.hypot(p.x - hd.x, p.y - hd.y) > ISH.still) { hd.x = p.x; hd.y = p.y; }
+  hd.t = setTimeout(() => ishFire(host, s), ISH.hold); return false; }
+function ishFire(host, s) { if (s.__done || s.__shape || s.__scrub || s.erase || !host.strokes.includes(s)) return; const raw = s.pts.slice(), r = ishRecognize(raw); if (!r) return;
+  const V = r.closed ? ishAlign(r.V, raw) : r.V, tgt = ishDense(V, r.closed); s.__orig = raw; s.__shape = r.kind; s.__V = V; s.__closed = !!r.closed;
+  const N = 60, A = scrubRes(raw, Math.max(1, ishLen(raw) / N)), B = scrubRes(tgt, Math.max(1, ishLen(tgt) / N)), n = Math.min(A.length, B.length), t0 = performance.now(), dur = 180;
+  const step = () => { const k = Math.min(1, (performance.now() - t0) / dur), e = 1 - Math.pow(1 - k, 3); if (k < 1) { s.pts = Array.from({ length: n }, (_, i) => { const a = A[Math.round(i * (A.length - 1) / (n - 1))], b = B[Math.round(i * (B.length - 1) / (n - 1))]; return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e }; }); host.redraw(); requestAnimationFrame(step); }
+    else { if (s.__shape === r.kind) s.pts = tgt; host.redraw(); } };
+  requestAnimationFrame(step); try { navigator.vibrate && navigator.vibrate(8); } catch (_) { } }
+const ishEnd = s => { if (s.__hold) clearTimeout(s.__hold.t); s.__done = 1; };
+
 /* ---------------- Scratch layer (ทด) ---------------- */
 /* v330 (ผู้ใช้ขอ: เขียนด้วยปากกาติดบ้างไม่ติดบ้าง) ที่ที่ Apple Pencil เริ่มเขียนทดได้เมื่อปิดโหมดทด: ที่ว่าง และกระดานครู (.d1b ทั้งแผ่น — เดิมกระดานเป็น .ia ทั้งแผ่น เขียนทับไม่ติดเลย)
    ไม่เริ่มบนปุ่ม ตัวเลือก ของที่ลาก แป้นตัวเลข ช่องเขียนคำตอบ และแถบบน/ล่าง · แตะเบา ๆ (ไม่ลาก) = แตะปกติ (ส่งคลิกให้เอง) */
@@ -525,6 +577,7 @@ const Scratch = {
   move(e) {
     const r = this.er; if (r && e.pointerId === r.id) { const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; let p = r.last; for (const ev of (evs.length ? evs : [e])) { const q = { x: ev.clientX, y: ev.clientY }; if (inkErase(this.strokes, p, q, this.emode)) r.ch = true; p = q; } r.last = p; this.redraw(); inkCursor(this.x, p, this.emode); return; }
     const s = this.cur; if (!s || e.pointerId !== s.id) return;
+    if (ishMove(this, s, { x: e.clientX, y: e.clientY })) return; /* v459 วาดแล้วกดค้าง */
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     for (const ev of (evs.length ? evs : [e])) { const l = s.pts[s.pts.length - 1]; s.moved += Math.hypot(ev.clientX - l.x, ev.clientY - l.y); s.pts.push({ x: ev.clientX, y: ev.clientY }); if (!s.__scrub) this.drawSeg(s); }
     if (scrubLive(s, this.strokes) || s.__scrub) this.redraw(); /* v263: กำลังขีดลบ → รอยขีดเป็นสีเทาจาง เส้นที่จะถูกลบจางลง */
@@ -540,14 +593,14 @@ const Scratch = {
         if (this.er && this.er.id === e.pointerId) { this.strokes = this.er.snap; this.er = null; this.redraw(); }
         this.tapAt(T.x, T.y); return; } }
     const r = this.er; if (r && e.pointerId === r.id) { this.er = null; if (r.ch && e.type !== 'pointercancel') { this.hist.push({ snap: r.snap, after: this.strokes.slice() }); this.fwd = []; } else if (r.ch) this.strokes = r.snap; this.redraw(); return; }
-    const s = this.cur; if (!s || e.pointerId !== s.id) return; this.cur = null;
+    const s = this.cur; if (!s || e.pointerId !== s.id) return; this.cur = null; ishEnd(s);
     if (s.passive && s.moved < 6) { this.strokes.pop(); this.redraw(); if (e.type !== 'pointercancel') this.tapAt(s.pts[0].x, s.pts[0].y); return; } if (s.passive) this.blockClickUntil = Date.now() + 400; /* v330: ปากกาแตะ = แตะ (ส่งคลิกเอง — iPad ไม่ส่งคลิกเพราะกัน touchstart ไว้) */
-    const gone = e.type !== 'pointercancel' && scrubDo(s, this.strokes); /* v263: ขีดซ้ำเพื่อลบ */
-    this.hist.push(gone ? { gone } : { add: s }); this.fwd = []; this.redraw();
+    const gone = e.type !== 'pointercancel' && !s.__shape && scrubDo(s, this.strokes); /* v263: ขีดซ้ำเพื่อลบ */
+    this.hist.push(gone ? { gone } : { add: s }); if (s.__shape) { if (s.__V && s.__shape !== 'line') s.pts = ishDense(s.__V, s.__closed); this.hist.push({ shape: s, orig: s.__orig, now: s.pts }); } /* v459: ย้อนครั้งแรก = กลับเป็นเส้นที่วาดมือ */ this.fwd = []; this.redraw();
   },
   /* v263: ย้อน / ทำซ้ำ (รวมการขีดลบและการล้าง) */
-  undo() { const h = this.hist.pop(); if (!h) { this.strokes.pop(); this.redraw(); return; } if (h.add) { const i = this.strokes.lastIndexOf(h.add); if (i >= 0) this.strokes.splice(i, 1); } else if (h.gone) scrubBack(this.strokes, h.gone); else if (h.snap) this.strokes = h.snap.slice(); else if (h.all) this.strokes = h.all.slice(); this.fwd.push(h); this.redraw(); },
-  redo() { const h = this.fwd.pop(); if (!h) return; if (h.add) this.strokes.push(h.add); else if (h.gone) h.gone.slice().reverse().forEach(({ s }) => { const i = this.strokes.indexOf(s); if (i >= 0) this.strokes.splice(i, 1); }); else if (h.snap) this.strokes = h.after.slice(); else if (h.all) this.strokes = []; this.hist.push(h); this.redraw(); },
+  undo() { const h = this.hist.pop(); if (!h) { this.strokes.pop(); this.redraw(); return; } if (h.shape) { h.shape.pts = h.orig; h.shape.__shape = null; } else if (h.add) { const i = this.strokes.lastIndexOf(h.add); if (i >= 0) this.strokes.splice(i, 1); } else if (h.gone) scrubBack(this.strokes, h.gone); else if (h.snap) this.strokes = h.snap.slice(); else if (h.all) this.strokes = h.all.slice(); this.fwd.push(h); this.redraw(); },
+  redo() { const h = this.fwd.pop(); if (!h) return; if (h.shape) h.shape.pts = h.now; else if (h.add) this.strokes.push(h.add); else if (h.gone) h.gone.slice().reverse().forEach(({ s }) => { const i = this.strokes.indexOf(s); if (i >= 0) this.strokes.splice(i, 1); }); else if (h.snap) this.strokes = h.after.slice(); else if (h.all) this.strokes = []; this.hist.push(h); this.redraw(); },
   drawSeg(s) {
     const x = this.x, p = s.pts, n = p.length; x.strokeStyle = s.color; x.fillStyle = s.color; x.lineWidth = 4; x.lineCap = 'round'; x.lineJoin = 'round';
     if (n === 1) { x.beginPath(); x.arc(p[0].x, p[0].y, 2, 0, 7); x.fill(); return; }

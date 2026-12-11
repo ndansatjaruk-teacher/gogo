@@ -5740,3 +5740,5 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .rt3-sum{display:none;background:#FFF6D9;box-shadow:inset 0 0 0 2px #F3D27A;border-radius:14px;padding:12px 20px;font-size:21px;font-weight:700}
 .rt3-sum.on{display:block}.rt3-sum b{color:#1B8862;font-family:var(--font-num)}
 .rt3-ask .btn{font:800 22px var(--font-num);min-width:84px;min-height:50px}
+/* v459 รูปจากคำถามย้ายลงพื้นที่คำตอบ */
+.qlift{display:flex;justify-content:center;align-items:center;gap:16px;width:100%}.qlift > *{margin:0}.qlift svg{width:min(380px,70cqw);height:auto;max-height:min(300px,40cqh)}.qlift .g6-inl .g6-svg{max-width:380px}
