@@ -111,7 +111,7 @@ sample_loaded:['โหลดข้อมูลตัวอย่างแล้�
 mig_t:['พบข้อมูลที่เคยบันทึกในเบราว์เซอร์นี้ ({0} คาบ)','Found data saved earlier in this browser ({0} sessions)'],mig_b:['ย้ายเข้าบัญชี','Move to my account'],dismiss:['ไม่ใช่ตอนนี้','Not now'],
 err_quota:['พื้นที่เก็บข้อมูลเต็ม ลองลบคาบเก่าที่ไม่ใช้','Storage is full — delete some old sessions'],err_save:['บันทึกไม่สำเร็จ ลองอีกครั้ง','Couldn’t save — please try again'],err_ro:['หน้านี้ดูได้อย่างเดียว การแก้ไขจะไม่ถูกบันทึก','This view is read-only; changes won’t be saved'],
 keys:['คีย์ลัด: N สร้างคาบ · T วันนี้ · ← → เลื่อน · D W M มุมมอง · Ctrl+Z เลิกทำ','Keys: N new · T today · ← → move · D W M view · Ctrl+Z undo'],
-untitled:['คาบสอน','Session'],trial:['ทดลองเรียน','Trial lesson'],f_kind:['ประเภทคาบ','Session type'],k_regular:['นักเรียนประจำ','Regular student'],k_trial:['ทดลองเรียน (ฟรี)','Trial (free)'],f_trial_name:['ชื่อเด็ก (ไม่ใส่ก็ได้)','Name (optional)'],ph_trial:['เช่น น้องมิว','e.g. Mew'],trial_h:['ไม่คิดค่าเรียน และไม่เพิ่มชื่อลงรายชื่อนักเรียน ถ้าเด็กสมัครเรียนต่อ เปิดคาบนี้แล้วเปลี่ยนเป็น “นักเรียนประจำ”','No charge, and the name isn’t added to your students. If they sign up, open this session and switch to “Regular student”.'],free:['ฟรี','Free'],online:['ออนไลน์','Online'],loading:['กำลังโหลดข้อมูล…','Loading your data…'],
+untitled:['คาบสอน','Session'],k_group:['กลุ่ม','Group'],f_group:['กลุ่ม','Group'],ph_group:['เลือกกลุ่ม หรือพิมพ์ชื่อกลุ่มใหม่','Pick a group or type a new name'],g_kids:['เด็กในคาบนี้','Students in this session'],ph_gadd:['+ เพิ่มเด็ก (พิมพ์ชื่อ)','+ Add a student (type a name)'],g_here:['มา','Here'],g_away:['ขาด','Absent'],g_h:['แตะ “มา/ขาด” เฉพาะคาบนี้ · เด็กที่ขาดไม่คิดเงิน · เพิ่ม เอาออก หรือแก้ราคา จะใช้กับคาบนี้และคาบต่อ ๆ ไปของกลุ่ม','“Here/Absent” is for this session only · absent students aren’t charged · adding, removing or changing a price applies to this and later sessions of the group'],g_none:['ยังไม่มีเด็ก — พิมพ์ชื่อด้านล่างเพื่อเพิ่ม','No students yet — type a name below to add one'],g_remove:['เอาออกจากกลุ่ม','Remove from group'],err_group:['เลือกหรือพิมพ์ชื่อกลุ่ม','Choose or type a group'],err_kids:['เพิ่มเด็กในกลุ่มอย่างน้อย 1 คน','Add at least one student'],f_color_grp:['สีของกลุ่มนี้','This group’s colour'],f_color_grp_h:['ใช้สีนี้กับทุกคาบของกลุ่มนี้','Used for every session of this group'],groups_h:['กลุ่มเรียน','Groups'],grp_new:['สร้างกลุ่ม','New group'],grp_edit:['แก้ไขกลุ่ม','Edit group'],grp_name:['ชื่อกลุ่ม','Group name'],ph_grp_name:['เช่น กลุ่ม ม.2 เสาร์เช้า','e.g. Grade 8 Saturday'],grp_kids:['เด็กในกลุ่ม และราคาต่อคน (฿/ชม.)','Students and price each (฿/hr)'],grp_kids_h:['แต่ละคนคิดราคาของตัวเอง เปลี่ยนแล้วมีผลกับคาบที่ยังไม่ถึงของกลุ่มนี้','Each student pays their own price; changes apply to the group’s upcoming sessions'],grp_empty:['ยังไม่มีกลุ่ม — กลุ่มคือการสอนเด็กหลายคนในคาบเดียว แต่ละคนคิดราคาของตัวเอง','No groups yet — a group is several students in one session, each at their own price'],grp_del:['ลบกลุ่มนี้?','Delete this group?'],grp_del_b:['คาบของกลุ่มที่สร้างไว้แล้วยังอยู่ในปฏิทินและประวัติ','Sessions already made for this group stay in the calendar and history'],grp_sess:['สร้างคาบของกลุ่มนี้','New session for this group'],n_kids:['{0} คน','{0} students'],n_here:['มา {0}/{1} คน','{0}/{1} here'],g_rate_sum:['รวม ฿{0}/ชม. จากเด็กที่มา {1} คน','฿{0}/hr from {1} students present'],in_grp:['กลุ่ม {0}','Group {0}'],trial:['ทดลองเรียน','Trial lesson'],f_kind:['ประเภทคาบ','Session type'],k_regular:['นักเรียนประจำ','Regular student'],k_trial:['ทดลองเรียน (ฟรี)','Trial (free)'],f_trial_name:['ชื่อเด็ก (ไม่ใส่ก็ได้)','Name (optional)'],ph_trial:['เช่น น้องมิว','e.g. Mew'],trial_h:['ไม่คิดค่าเรียน และไม่เพิ่มชื่อลงรายชื่อนักเรียน ถ้าเด็กสมัครเรียนต่อ เปิดคาบนี้แล้วเปลี่ยนเป็น “นักเรียนประจำ”','No charge, and the name isn’t added to your students. If they sign up, open this session and switch to “Regular student”.'],free:['ฟรี','Free'],online:['ออนไลน์','Online'],loading:['กำลังโหลดข้อมูล…','Loading your data…'],
 sync_off:['ออฟไลน์ · จะบันทึกขึ้นระบบเมื่อกลับมาออนไลน์','Offline · will save when you’re back online'],sync_off_n:['ออฟไลน์ · รอบันทึก {0} รายการ','Offline · {0} changes waiting'],
 load_err:['โหลดข้อมูลไม่สำเร็จ','Couldn’t load your data'],retry:['ลองอีกครั้ง','Try again'],
 acct:['บัญชี','Account'],acct_p:['ข้อมูลทั้งหมดผูกกับอีเมลนี้ เข้าสู่ระบบด้วยอีเมลเดียวกันจากเครื่องไหนก็เห็นข้อมูลชุดเดียวกัน','All data belongs to this email. Sign in with it on any device to see the same data.'],
@@ -153,8 +153,8 @@ const fmtDS=s=>fmtD(s,{day:'numeric',month:'short',year:'numeric'});
 
 /* ───────────── store & persistence ───────────── */
 const DEF={lang:'th',weekStart:1,dayStart:8,dayEnd:21,defaultDuration:60,defaultFee:500,defaultRate:400,defaultStart:'16:00',colorMode:'student',countNoShow:false,autoSettle:true,subjectColors:{},colorLabels:{}};
-const COLLS=['students','classes','sessions','series'];
-const ST={students:new Map(),classes:new Map(),sessions:new Map(),series:new Map(),settings:{...DEF}};
+const COLLS=['students','classes','sessions','series','groups'];
+const ST={students:new Map(),classes:new Map(),sessions:new Map(),series:new Map(),groups:new Map(),settings:{...DEF}};
 /* Backend: Supabase (email sign-in + Postgres). One table `items` holds every record as JSON,
    keyed by (user_id, coll, id); row-level security keeps each tutor's rows private.
    Without config.js filled in, the app runs in demo mode and keeps data in this browser only. */
@@ -185,6 +185,10 @@ function applyPending(){
     if(c==='settings'){if(j.op==='set')ST.settings={...DEF,...j.data}}
     else if(ST[c]){if(j.op==='set')ST[c].set(id,{...j.data,id});else ST[c].delete(id)}}
 }
+/* the server table only allows the original collection names, so groups are stored as 'classes' rows marked _kind:'group' */
+const srvColl=c=>c==='groups'?'classes':c;
+const locColl=(c,d)=>c==='classes'&&d&&d._kind==='group'?'groups':c;
+const stripKind=d=>{if(d&&d._kind){d={...d};delete d._kind}return d};
 let flushT=null,flushing=false,backoff=0;
 function scheduleFlush(ms=350){clearTimeout(flushT);flushT=setTimeout(flush,ms)}
 const netErr=e=>!navigator.onLine||/fetch|network|load failed|timeout/i.test(String(e&&(e.message||e)));
@@ -193,8 +197,8 @@ async function flush(){
   if(flushing||!P.user||!SB||!Q.pending.size)return;
   flushing=true;renderSync();
   const uid=P.user.id,batch=[...Q.pending.entries()].slice(0,300),sets=[],dels={};
-  for(const[k,j]of batch){const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);
-    if(j.op==='set')sets.push({[KEYC()]:uid,coll:c,id,data:j.data,updated_at:new Date().toISOString()});else(dels[c]=dels[c]||[]).push(id)}
+  for(const[k,j]of batch){const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1),sc=srvColl(c);
+    if(j.op==='set')sets.push({[KEYC()]:uid,coll:sc,id,data:c==='groups'?{...j.data,_kind:'group'}:j.data,updated_at:new Date().toISOString()});else(dels[sc]=dels[sc]||[]).push(id)}
   try{
     if(sets.length){const r=await SB.from(TBL()).upsert(sets,{onConflict:KEYC()+',coll,id'});if(r.error)throw r.error}
     for(const c in dels)for(let i=0;i<dels[c].length;i+=100){const r=await SB.from(TBL()).delete().eq(KEYC(),uid).eq('coll',c).in('id',dels[c].slice(i,i+100));if(r.error)throw r.error}
@@ -211,7 +215,7 @@ async function fetchAll(uid){
   const rows=[];
   for(let from=0;;from+=1000){const r=await SB.from(TBL()).select('coll,id,data').eq(KEYC(),uid).order('id').range(from,from+999);if(r.error)throw r.error;rows.push(...(r.data||[]));if(!r.data||r.data.length<1000)break}
   const o={settings:{}};COLLS.forEach(c=>o[c]=[]);
-  for(const r of rows){if(r.coll==='settings')o.settings=r.data||{};else if(o[r.coll])o[r.coll].push({...r.data,id:r.id})}
+  for(const r of rows){const c=locColl(r.coll,r.data);if(c==='settings')o.settings=r.data||{};else if(o[c])o[c].push({...stripKind(r.data),id:r.id})}
   return o;
 }
 async function loadCloud(silent){
@@ -245,9 +249,10 @@ function subscribe(uid){
     P.chan=SB.channel('items-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'items',filter:'user_id=eq.'+uid},p=>{
       const del=p.eventType==='DELETE',r=del?p.old:p.new;
       if(!r||!r.coll||(r.user_id&&r.user_id!==uid))return;
-      const key=r.coll+'/'+r.id;if(Q.pending.has(key))return;
-      if(r.coll==='settings'){if(!del)ST.settings={...DEF,...(r.data||{})}}
-      else if(ST[r.coll]){if(del)ST[r.coll].delete(r.id);else ST[r.coll].set(r.id,{...(r.data||{}),id:r.id})}
+      let c=locColl(r.coll,r.data);if(del&&c==='classes'&&ST.groups.has(r.id))c='groups';
+      const key=c+'/'+r.id;if(Q.pending.has(key))return;
+      if(c==='settings'){if(!del)ST.settings={...DEF,...(r.data||{})}}
+      else if(ST[c]){if(del)ST[c].delete(r.id);else ST[c].set(r.id,{...(stripKind(r.data)||{}),id:r.id})}
       saveCacheSoon();scheduleRender();
     }).subscribe();
   }catch(e){P.chan=null}
@@ -441,11 +446,12 @@ function unifyStuColors(){
 
 
 /* ───────────── domain helpers ───────────── */
-const stu=id=>ST.students.get(id), cls=id=>ST.classes.get(id);
+const stu=id=>ST.students.get(id), cls=id=>ST.classes.get(id), grp=id=>id?ST.groups.get(id):null;
+const hereN=s=>(s.att||[]).filter(a=>a.here!==false).length;
 const stuName=id=>id?(stu(id)?.name??t('deleted_name')):'';
-const titleOf=s=>stuName(s.studentId)||s.title||(s.trial?t('trial'):t('untitled'));
+const titleOf=s=>s.groupId?(grp(s.groupId)?.name||s.title||t('k_group')):stuName(s.studentId)||s.title||(s.trial?t('trial'):t('untitled'));
 /* who a row is for, in lists/CSV: trial lessons have no student record, only an optional name */
-const whoOf=s=>s.studentId?stuName(s.studentId):s.trial?(s.title?`${s.title} (${t('trial')})`:t('trial')):(s.title||'—');
+const whoOf=s=>s.groupId?`${titleOf(s)} (${t('n_here',hereN(s),(s.att||[]).length)})`:s.studentId?stuName(s.studentId):s.trial?(s.title?`${s.title} (${t('trial')})`:t('trial')):(s.title||'—');
 const subjectOf=s=>cls(s.classId)?.subject||s.title||t('untitled');
 /* calendar blocks: whole hours as just the hour (16), others in full (16:30) */
 const tS=hm=>{const[h,m]=String(hm||'').split(':');return m==='00'?String(+h):`${+h}:${m}`};
@@ -456,7 +462,25 @@ const feeFor=(rate,min)=>Math.round((+rate||0)*(+min||0)/60);
 const rateOf=s=>{if(+s.rate>0)return +s.rate;const d=durMin(s);return d>0?Math.round((+s.fee||0)/(d/60)):0};
 const clsRate=c=>!c?0:+c.rate>0?+c.rate:(+c.fee>0&&+c.duration>0?Math.round(c.fee/(c.duration/60)):0);
 function stuRate(id){if(!id)return 0;const x=stu(id);if(x&&+x.rate>0)return +x.rate;let b=null;for(const v of ST.sessions.values())if(v.studentId===id&&(!b||(v.createdAt||0)>(b.createdAt||0)))b=v;return b?rateOf(b):0}
-const reFee=s=>{s.fee=feeFor(s.rate,durMin(s));return s};
+/* group sessions: rate = sum of the prices of the students who came; fee = rate × hours */
+const attRate=s=>(s.att||[]).reduce((a,x)=>a+(x.here!==false?+x.rate||0:0),0);
+const reFee=s=>{if(s.groupId)s.rate=attRate(s);s.fee=feeFor(s.rate,durMin(s));return s};
+/* a group session seen from one student: their own price; absent = not charged, shown as "ขาด" */
+function kidView(s,a){const fee=a.here!==false?feeFor(a.rate,durMin(s)):0,f=+s.fee||0,p=+s.paid||0;return{...s,studentId:a.sid,rate:+a.rate||0,fee,paid:f>0?(p>=f?fee:Math.round(p*fee/f)):0,status:a.here===false&&s.status!=='cancelled'?'noshow':s.status,grpView:true}}
+const kidRows=l=>l.flatMap(s=>s.groupId&&Array.isArray(s.att)?s.att.map(a=>kidView(s,a)):[s]);
+const attFrom=g=>(g?.members||[]).map(m=>({sid:m.sid,rate:+m.rate||0,here:true}));
+function newStudent(name,rate){begin();const o={id:uid('u'),name,grade:'',school:'',parent:'',notes:'',color:nextColor(),rate:+rate||0,archived:false,createdAt:Date.now()};put('students',o);commit(null,{undo:false,silent:true});return o}
+/* group changed (students / prices / colour) → update its booked sessions from `from` on; history stays as it was */
+function syncGroup(g,from,skipId){
+  const mem=g.members||[];
+  for(const v of ST.sessions.values()){
+    if(v.groupId!==g.id||v.id===skipId)continue;
+    const u=clone(v);u.color=g.color||u.color;u.colorSet=false;u.title=g.name;
+    if(v.status==='scheduled'&&v.date>=from){const old=new Map((v.att||[]).map(a=>[a.sid,a]));u.att=mem.map(m=>({sid:m.sid,rate:+m.rate||0,here:old.has(m.sid)?old.get(m.sid).here!==false:true}));reFee(u)}
+    if(JSON.stringify(u)!==JSON.stringify(v))put('sessions',u);
+  }
+  for(const x of ST.series.values())if(x.tpl&&x.tpl.groupId===g.id&&(x.tpl.color!==g.color||x.tpl.title!==g.name)){const y=clone(x);y.tpl.color=g.color;y.tpl.colorSet=false;y.tpl.title=g.name;put('series',y)}
+}
 const payState=s=>{const f=+s.fee||0,p=+s.paid||0;if(f<=0)return'none';return p<=0?'unpaid':p>=f?'paid':'partial'};
 const isEarned=s=>s.status==='completed'||(s.status==='noshow'&&!!ST.settings.countNoShow);
 const payShown=s=>s.status!=='cancelled'&&payState(s)!=='none'&&(isEarned(s)||+s.paid>0);
@@ -465,7 +489,7 @@ const subjColor=sb=>ST.settings.subjectColors?.[sb]||COLORS[hashStr(sb)%COLORS.l
 function colorOf(s){
   if(s.colorSet&&s.color)return s.color;
   const m=ST.settings.colorMode;
-  if(m!=='session')return stu(s.studentId)?.color||(s.trial?'amber':s.color||'gray');
+  if(m!=='session')return s.groupId?(grp(s.groupId)?.color||s.color||'gray'):stu(s.studentId)?.color||(s.trial?'amber':s.color||'gray');
   return ckey(s.color||'blue');
 }
 const allSessions=()=>[...ST.sessions.values()];
@@ -484,7 +508,7 @@ const inRange=(s,[a,b])=>s.date>=a&&s.date<=b;
 /* ───────────── recurrence engine ─────────────
    A series stores the rule + template; every occurrence is a real session document
    (own status, notes, payment). Editing a series never touches completed history.   */
-const TPL=['studentId','classId','title','trial','start','end','fee','rate','location','color','colorSet'];
+const TPL=['studentId','classId','groupId','title','trial','start','end','fee','rate','location','color','colorSet'];
 function normRule(r){
   if(!r)return null;
   const days=Array.isArray(r.days)&&r.days.length?[...new Set(r.days.map(Number))].sort():(r.start?[dow(r.start)]:[]);
@@ -532,7 +556,7 @@ function ruleLabel(r){
   return s;
 }
 const pickTpl=o=>{const t2={};TPL.forEach(k=>t2[k]=o[k]??(k==='fee'||k==='rate'?0:k==='colorSet'?false:''));return t2};
-function mkSession(ser,d){return{id:uid('s'),seriesId:ser.id,origDate:d,date:d,...clone(ser.tpl),notes:ser.notes||'',status:'scheduled',paid:0,paidDate:'',detached:false,createdAt:Date.now()}}
+function mkSession(ser,d){const s={id:uid('s'),seriesId:ser.id,origDate:d,date:d,...clone(ser.tpl),notes:ser.notes||'',status:'scheduled',paid:0,paidDate:'',detached:false,createdAt:Date.now()};if(s.groupId){s.att=attFrom(grp(s.groupId));reFee(s)}return s}
 const members=id=>allSessions().filter(s=>s.seriesId===id);
 function genInto(ser,from,keep){
   const dates=genDates(ser.rule,{from:ser.rule.endType==='count'?null:from}).filter(d=>d>=from);
@@ -589,7 +613,7 @@ function applyEdit(orig,next,newRule,scope,msg){
     for(const m of aff){
       if(m.id===orig.id){put('sessions',{...next,seriesId:tgt.id,origDate:addDays(m.origDate||m.date,shift),detached:false});continue}
       const u=clone(m);u.seriesId=tgt.id;
-      if(m.status==='scheduled'){Object.assign(u,clone(ch));if(+u.rate>0)reFee(u);u.date=addDays(m.date,shift);u.origDate=addDays(m.origDate||m.date,shift)}
+      if(m.status==='scheduled'){Object.assign(u,clone(ch));if(u.groupId&&!Array.isArray(u.att))u.att=attFrom(grp(u.groupId));if(+u.rate>0||u.groupId)reFee(u);u.date=addDays(m.date,shift);u.origDate=addDays(m.origDate||m.date,shift)}
       put('sessions',u);
     }
     put('series',tgt);
@@ -777,7 +801,7 @@ function gridHTML(days){
   return`<div class="dhead" style="--n:${days.length}"><div></div>${head}</div><div class="scroller" id="scroller"><div class="tgrid" style="--n:${days.length};--hours:${h1-h0};--hh:${hh}px"><div class="gut">${gut}</div>${cols}</div></div>`;
 }
 function evHTML(e,h0,hh){
-  const s=e.s,top=(e.a-h0*60)/60*hh,ht=Math.max((e.b-e.a)/60*hh-2,18),c=colorOf(s),compact=ht<40,title=titleOf(s),who=stuName(s.studentId);
+  const s=e.s,top=(e.a-h0*60)/60*hh,ht=Math.max((e.b-e.a)/60*hh-2,18),c=colorOf(s),compact=ht<40,title=titleOf(s),who=s.groupId?'':stuName(s.studentId);
   const owe=isEarned(s)&&payState(s)!=='paid'&&payState(s)!=='none';
   const rep=s.seriesId?ic('repeat',11):'';
   const style=`top:${top}px;height:${ht}px;left:calc(${e.col/e.n*100}% + 2px);width:calc(${100/e.n}% - 4px)`;
@@ -787,7 +811,7 @@ function evHTML(e,h0,hh){
   return`<div class="ev c-${c} st-${s.status}${s.trial?' trial':''}" data-id="${esc(s.id)}" style="${style}" role="button" tabindex="0" aria-label="${esc(label)}"><div class="rz t" data-edge="t"></div>${compact
     ?`<div class="et"><span class="nm">${esc(name)}</span><span class="tm">${tS(s.start)}</span>${ow}</div>`
     :ht>58
-      ?`<div class="nm">${esc(name)}</div><div class="et"><span class="tm">${tR(s)}</span>${rep}</div>${fee?`<div class="em">${fee}${ow}</div>`:ow}`
+      ?`<div class="nm">${esc(name)}</div><div class="et"><span class="tm">${tR(s)}</span>${rep}</div>${fee?`<div class="em">${fee}${s.groupId?`<span class="gn">${ic('users',11)}${hereN(s)}/${(s.att||[]).length}</span>`:''}${ow}</div>`:ow}`
       :`<div class="nm">${esc(name)}</div><div class="et"><span class="tm">${tR(s)}</span>${fee?' · '+fee:''}${ow}</div>`}<div class="rz b" data-edge="b"></div></div>`;
 }
 function monthHTML(days){
@@ -917,10 +941,11 @@ function refreshPop(){
   const ser=s.seriesId&&ST.series.get(s.seriesId),ps=payState(s),c=colorOf(s),loc2=s.location||cls(s.classId)?.location||'';
   const stb=['scheduled','completed','cancelled','noshow'].map(x=>`<button data-act="pstatus" data-v="${x}" aria-pressed="${s.status===x}">${t('st_'+x)}</button>`).join('');
   pop.innerHTML=`<div class="pop-h c-${c}"><span class="sw"></span><div><div class="pop-t">${esc(titleOf(s))}</div><div class="pop-s">${esc(fmtD(s.date,{weekday:'long',day:'numeric',month:'long'}))} · <span class="num">${s.start}–${s.end}</span> (${fmtH(durMin(s))})</div></div><button class="btn ghost ib sm" data-act="pclose" aria-label="${t('close')}">${ic('x')}</button></div>
-<div class="pop-dl">${loc2?`<div>${ic('pin',16)}<span>${esc(loc2)}</span></div>`:''}<div>${ic('coin',16)}<span class="num">${s.trial?`${t('trial')} · ${t('free')}`:`${fmtB(s.fee)} <small class="hint">(${fmtB(rateOf(s))}${t('per_h')})</small>`}${+s.paid&&ps==='partial'?` · ${t('collected')} ${fmtB(s.paid)}`:''}</span>${payShown(s)?`<span class="badge b-${ps}">${t('pay_'+ps)}</span>`:''}</div>${ser?`<div>${ic('repeat',16)}<span>${esc(ruleLabel(ser.rule))}</span></div>`:''}${s.notes?`<div class="note">${ic('note',16)}<span>${esc(s.notes)}</span></div>`:''}</div>
+<div class="pop-dl">${loc2?`<div>${ic('pin',16)}<span>${esc(loc2)}</span></div>`:''}${s.groupId?`<div class="pop-kids">${(s.att||[]).map(a=>{const x=stu(a.sid),on=a.here!==false;return`<button class="kid c-${x?.color||'gray'} ${on?'on':''}" data-act="patt" data-id="${esc(a.sid)}" aria-pressed="${on}"><i class="dot"></i><span>${esc(x?.name||t('deleted_name'))}</span><small class="num">${on?fmtB(feeFor(a.rate,durMin(s))):t('g_away')}</small></button>`}).join('')}</div>`:''}<div>${ic('coin',16)}<span class="num">${s.groupId?`${fmtB(s.fee)} <small class="hint">(${t('n_here',hereN(s),(s.att||[]).length)})</small>`:s.trial?`${t('trial')} · ${t('free')}`:`${fmtB(s.fee)} <small class="hint">(${fmtB(rateOf(s))}${t('per_h')})</small>`}${+s.paid&&ps==='partial'?` · ${t('collected')} ${fmtB(s.paid)}`:''}</span>${payShown(s)?`<span class="badge b-${ps}">${t('pay_'+ps)}</span>`:''}</div>${ser?`<div>${ic('repeat',16)}<span>${esc(ruleLabel(ser.rule))}</span></div>`:''}${s.notes?`<div class="note">${ic('note',16)}<span>${esc(s.notes)}</span></div>`:''}</div>
 <div class="seg" role="group" aria-label="${t('f_status')}">${stb}</div>
 <div class="pop-act">${isEarned(s)&&(ps==='unpaid'||ps==='partial')?`<button class="btn sm acc" data-act="ppaid">${ic('check',16)} ${t('p_mark_paid')}</button>`:''}<span class="sp"></span><button class="btn sm ghost ib" data-act="pdup" title="${t('dup')}" aria-label="${t('dup')}">${ic('copy',16)}</button><button class="btn sm ghost ib danger" data-act="pdel" title="${t('del')}" aria-label="${t('del')}">${ic('trash',16)}</button><button class="btn sm" data-act="pedit">${ic('edit',16)} ${t('edit')}</button></div>`;
 }
+function toggleAtt(id,sid){const s=ST.sessions.get(id);if(!s||!s.att)return;const u=clone(s),a=u.att.find(x=>x.sid===sid);if(!a)return;const wasFull=+s.fee>0&&+s.paid===+s.fee;a.here=a.here===false;reFee(u);if(wasFull||(u.autoKey&&+s.paid>=+s.fee))u.paid=u.fee;begin();put('sessions',u);commit(t('saved'))}
 function setStatus(id,st){const s=ST.sessions.get(id);if(!s||s.status===st)return;begin();put('sessions',{...clone(s),status:st,autoKey:s.date+' '+s.end});commit(t('status_set',t('st_'+st)))}
 function markPaid(id){const s=ST.sessions.get(id);if(!s)return;begin();put('sessions',{...clone(s),paid:+s.fee||0,paidDate:s.paidDate||today()});commit(t('paid_set'))}
 async function deleteSession(id){
@@ -932,7 +957,7 @@ async function deleteSession(id){
 /* ───────────── drawer + session form ───────────── */
 let F=null;const COMBO={};
 function openDrawer(kind,wide=false){UI.drawer=kind;const d=$('#drawer');d.classList.toggle('wide',wide);d.classList.add('open');d.setAttribute('aria-hidden','false');$('#scrim').classList.add('on')}
-function closeDrawer(){UI.drawer=null;F=null;const d=$('#drawer');d.classList.remove('open');d.setAttribute('aria-hidden','true');$('#scrim').classList.remove('on')}
+function closeDrawer(){UI.drawer=null;F=null;GF=null;const d=$('#drawer');d.classList.remove('open');d.setAttribute('aria-hidden','true');$('#scrim').classList.remove('on')}
 const defRule=d=>({freq:'none',interval:1,unit:'week',days:[dow(d)],endType:'never',until:addDays(d,90),count:12,start:d});
 function openSession(o){
   closePop();
@@ -943,16 +968,18 @@ function openSession(o){
     const ser=src.seriesId&&ST.series.get(src.seriesId);
     rule=ser&&!dup?{...defRule(src.date),...clone(ser.rule)}:defRule(src.date);
     if(!(+s.rate>0))s.rate=rateOf(s);
-    if(dup){s.id=null;s.seriesId=null;s.status='scheduled';s.paid=0;s.paidDate=''}else origId=src.id;
+    if(dup){s.id=null;s.seriesId=null;s.status='scheduled';s.paid=0;s.paidDate='';if(s.att)s.att.forEach(a=>a.here=true);reFee(s)}else origId=src.id;
   }else{
     const d=o.date||UI.cursor,st=o.start||ST.settings.defaultStart||'16:00';
     s={id:null,seriesId:null,date:d,start:st,end:o.end||fromMin(toMin(st)+(+ST.settings.defaultDuration||60)),studentId:o.studentId||'',classId:'',title:'',trial:false,rate:stuRate(o.studentId)||+ST.settings.defaultRate||0,fee:0,location:'',color:'blue',colorSet:false,notes:'',status:'scheduled',paid:0,paidDate:''};
     rule=defRule(d);reFee(s);
     if(o.classId)applyClass(s,cls(o.classId),true);
+    const g=grp(o.groupId);if(g){s.groupId=g.id;s.title=g.name;s.att=attFrom(g);s.color=g.color||s.color;reFee(s)}
   }
-  F={isNew,origId,s,rule,origRule:clone(rule),err:''};
+  if(s.groupId&&!Array.isArray(s.att))s.att=[];
+  F={isNew,origId,s,rule,origRule:clone(rule),err:'',mode:s.trial?'trial':s.groupId?'group':'one',origAtt:clone(s.att||[])};
   openDrawer('session');renderSessionForm();
-  setTimeout(()=>{if(isNew&&!s.studentId&&!s.classId)$('[data-combo-input="student"]')?.focus()},260);
+  setTimeout(()=>{if(isNew&&!s.studentId&&!s.classId&&!s.groupId)$('[data-combo-input="student"]')?.focus()},260);
 }
 function applyClass(s,c,keepTime){
   if(!c)return;
@@ -982,25 +1009,40 @@ function renderSessionForm(){
     pick:id=>{applyClass(s,cls(id));renderSessionForm()},
     create:q=>{begin();const o={id:uid('c'),name:q,subject:q,studentId:s.studentId||'',grade:stu(s.studentId)?.grade||'',rate:+s.rate||0,fee:+s.fee||0,duration:durMin(s)||60,location:s.location||'',color:stu(s.studentId)?.color||nextColor(),notes:'',archived:false,createdAt:Date.now()};put('classes',o);commit(null,{undo:false,silent:true});s.classId=o.id;s.title=q;renderSessionForm()},
     blur:v=>{const cur=cls(s.classId);if(cur&&cur.name===v)return;s.classId='';s.title=v;updSum()}};
+  const g=grp(s.groupId),gm=F.mode==='group';
+  COMBO.group={items:()=>[...ST.groups.values()].filter(x=>!x.archived||x.id===s.groupId).map(x=>({id:x.id,label:x.name,sub:t('n_kids',(x.members||[]).length),color:x.color})),
+    pick:id=>{const x=grp(id);if(!x)return;s.groupId=id;s.title=x.name;s.att=attFrom(x);F.origAtt=clone(s.att);s.colorSet=false;s.color=x.color||s.color;reFee(s);renderSessionForm()},
+    create:q=>{begin();const o={id:uid('g'),name:q,color:nextColor(),members:[],archived:false,createdAt:Date.now()};put('groups',o);commit(null,{undo:false,silent:true});s.groupId=o.id;s.title=q;s.att=[];F.origAtt=[];s.colorSet=false;s.color=o.color;reFee(s);renderSessionForm();setTimeout(()=>$('[data-combo-input="gadd"]')?.focus(),30)},
+    blur:v=>{const cur=grp(s.groupId);if(cur&&cur.name===v)return;const hit=[...ST.groups.values()].find(x=>norm(x.name)===norm(v));if(hit){COMBO.group.pick(hit.id);return}if(!v){s.groupId='';s.att=[];F.origAtt=[]}else if(cur){s.groupId='';s.att=[];F.origAtt=[]}s.title=v;reFee(s);renderSessionForm()}};
+  COMBO.gadd={items:()=>[...ST.students.values()].filter(x=>!x.archived&&!(s.att||[]).some(a=>a.sid===x.id)).map(x=>({id:x.id,label:x.name,sub:stuRate(x.id)?fmtB(stuRate(x.id))+t('per_h'):'',color:x.color})),
+    pick:id=>{s.att=[...(s.att||[]),{sid:id,rate:stuRate(id)||+ST.settings.defaultRate||0,here:true}];reFee(s);renderSessionForm();setTimeout(()=>$('[data-combo-input="gadd"]')?.focus(),30)},
+    create:q=>{const o=newStudent(q,+ST.settings.defaultRate||0);COMBO.gadd.pick(o.id)},
+    blur:()=>{}};
   const label=c?c.name:(s.title||'');
-  const quick=F.isNew&&!s.studentId&&!s.trial?recentStudents():[];
+  const quick=F.isNew&&F.mode==='one'&&!s.studentId?recentStudents():[];
   const st5=['scheduled','completed','cancelled','noshow'].map(x=>`<button type="button" data-act="fstatus" data-v="${x}" aria-pressed="${s.status===x}">${t('st_'+x)}</button>`).join('');
   const ps=payState(s);
   const locs=[...new Set([t('online'),...[...ST.classes.values()].map(x=>x.location),...allSessions().slice(-200).map(x=>x.location)].filter(Boolean))].slice(0,20);
   $('#drawer').innerHTML=`<div class="dr-h"><h2>${F.isNew?t('f_new'):t('f_edit')}</h2><button class="btn ghost ib" data-act="dclose" aria-label="${t('close')}">${ic('x')}</button></div>
 <form class="dr-b" id="sform" novalidate>
  ${ser?`<p class="hint">${ic('repeat',14)} ${t('f_series')} · ${esc(ruleLabel(ser.rule))}</p>`:''}
- <div class="field"><span class="lbl">${t('f_kind')}</span><div class="seg" role="group" aria-label="${t('f_kind')}"><button type="button" data-act="fkind" data-v="0" aria-pressed="${!s.trial}">${t('k_regular')}</button><button type="button" data-act="fkind" data-v="1" aria-pressed="${!!s.trial}">${t('k_trial')}</button></div></div>
+ <div class="field"><span class="lbl">${t('f_kind')}</span><div class="seg" role="group" aria-label="${t('f_kind')}"><button type="button" data-act="fkind" data-v="0" aria-pressed="${F.mode==='one'}">${t('k_regular')}</button><button type="button" data-act="fkind" data-v="2" aria-pressed="${gm}">${t('k_group')}</button><button type="button" data-act="fkind" data-v="1" aria-pressed="${F.mode==='trial'}">${t('k_trial')}</button></div></div>
  ${quick.length?`<div class="field"><span class="lbl">${t('f_quick')}</span><div class="chips">${quick.map(q=>`<button type="button" class="qc c-${q.color||'gray'}" data-act="fquick" data-id="${esc(q.id)}"><i class="dot"></i>${esc(q.name)}${stuRate(q.id)?` · ${fmtB(stuRate(q.id))}${t('per_h')}`:''}</button>`).join('')}</div></div>`:''}
- ${s.trial?`<div class="field"><label for="f-tn">${t('f_trial_name')}</label><input id="f-tn" class="inp" data-f="title" autocomplete="off" value="${esc(s.title||'')}" placeholder="${esc(t('ph_trial'))}"><span class="hint">${t('trial_h')}</span></div>`
+ ${gm?`<div class="field"><label>${t('f_group')}</label>${comboHTML('group',g?g.name:(s.title||''),g?.color,t('ph_group'))}</div>
+ <div class="field"><span class="lbl">${t('g_kids')}${(s.att||[]).length?` <small class="hint">${t('n_here',hereN(s),s.att.length)}</small>`:''}</span>
+  <div class="gk">${(s.att||[]).map(a=>{const x=stu(a.sid),on=a.here!==false;return`<div class="gm c-${x?.color||'gray'} ${on?'':'off'}"><button type="button" class="gk-here" data-act="fatt" data-id="${esc(a.sid)}" aria-pressed="${on}">${on?ic('check',14):''}${on?t('g_here'):t('g_away')}</button><span class="gm-n">${esc(x?.name||t('deleted_name'))}</span><div class="money"><input class="inp num" type="number" min="0" step="50" inputmode="numeric" data-att="${esc(a.sid)}" value="${+a.rate||0}" aria-label="${esc(x?.name||'')} ${t('f_rate')}"></div><button type="button" class="btn ghost ib sm" data-act="fattdel" data-id="${esc(a.sid)}" title="${t('g_remove')}" aria-label="${t('g_remove')}">${ic('x',16)}</button></div>`}).join('')||`<p class="hint">${t('g_none')}</p>`}</div>
+  ${comboHTML('gadd','',null,t('ph_gadd'))}
+  <span class="hint">${t('g_h')}</span></div>`
+  :s.trial?`<div class="field"><label for="f-tn">${t('f_trial_name')}</label><input id="f-tn" class="inp" data-f="title" autocomplete="off" value="${esc(s.title||'')}" placeholder="${esc(t('ph_trial'))}"><span class="hint">${t('trial_h')}</span></div>`
   :`<div class="field"><label>${t('f_student')}</label>${comboHTML('student',st?st.name:(s.title||''),st?.color,t('ph_student'))}</div>`}
  <div class="r3"><div class="field"><label for="f-date">${t('f_date')}</label><input id="f-date" class="inp" type="date" data-f="date" value="${s.date}" required></div>
  <div class="field"><label for="f-start">${t('f_start')}</label><input id="f-start" class="inp" type="time" step="300" data-f="start" value="${s.start}" required></div>
  <div class="field"><label for="f-end">${t('f_end')}</label><input id="f-end" class="inp" type="time" step="300" data-f="end" value="${s.end}" required></div></div>
  <div class="sum" id="fsum"></div>
- <div class="${s.trial?'':'r2'}">${s.trial?'':`<div class="field"><label for="f-rate">${t('f_rate')}</label><div class="money"><input id="f-rate" class="inp num" type="number" min="0" step="50" inputmode="numeric" data-f="rate" value="${+s.rate||0}"></div><span class="hint">${s.studentId?t('f_rate_h'):t('f_rate_h0')}</span></div>`}
+ <div class="${s.trial||gm?'':'r2'}">${s.trial||gm?'':`<div class="field"><label for="f-rate">${t('f_rate')}</label><div class="money"><input id="f-rate" class="inp num" type="number" min="0" step="50" inputmode="numeric" data-f="rate" value="${+s.rate||0}"></div><span class="hint">${s.studentId?t('f_rate_h'):t('f_rate_h0')}</span></div>`}
  <div class="field"><label for="f-loc">${t('f_loc')}</label><input id="f-loc" class="inp" list="locs" data-f="location" value="${esc(s.location)}" placeholder="${esc(t('ph_loc'))}"><datalist id="locs">${locs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div></div>
- ${s.trial?`<div class="field"><span class="lbl">${t('f_color')}</span>${swatches(s.colorSet?s.color:colorOf({...s,colorSet:false}),'fcolor',!s.colorSet)}</div>`
+ ${gm?`<div class="field"><span class="lbl">${t('f_color_grp')}</span>${swatches(s.colorSet?s.color:(g?.color||s.color||''),'fcolor')}<span class="hint">${t('f_color_grp_h')}</span></div>`
+  :s.trial?`<div class="field"><span class="lbl">${t('f_color')}</span>${swatches(s.colorSet?s.color:colorOf({...s,colorSet:false}),'fcolor',!s.colorSet)}</div>`
   :`<div class="field"><span class="lbl">${t('f_color_stu')}</span>${swatches(s.colorSet?s.color:(st?.color||''),'fcolor')}<span class="hint">${t('f_color_stu_h')}</span></div>`}
  <div class="box" id="frep"></div>
  <div class="box"><div class="field"><span class="lbl">${t('f_status')}</span><div class="seg" role="group">${st5}</div></div>
@@ -1037,7 +1079,7 @@ function updSum(){
   const s=F.s,el=$('#fsum');if(!el)return;
   const d=toMin(s.end)-toMin(s.start);
   if(s.trial){el.innerHTML=`<div>${t('f_duration')}<b class="num">${d>0?fmtH(d):'–'}</b></div><div>${t('f_per')}<b>${t('free')}</b></div>`;return}
-  el.innerHTML=`<div>${t('f_duration')}<b class="num">${d>0?fmtH(d):'–'}</b></div><div>${t('f_per')}<b class="num">${fmtB(s.fee)}</b></div><div>${t('f_calc')}<b class="num">${fmtB(s.rate)} × ${d>0?fmtN(d/60,2):0} ${t('hrs')}</b></div>`;
+  el.innerHTML=`<div>${t('f_duration')}<b class="num">${d>0?fmtH(d):'–'}</b></div><div>${t('f_per')}<b class="num">${fmtB(s.fee)}</b></div><div>${t('f_calc')}<b class="num">${fmtB(s.rate)} × ${d>0?fmtN(d/60,2):0} ${t('hrs')}</b>${s.groupId||F.mode==='group'?`<small class="hint">${t('g_rate_sum',fmtN(attRate(s)),hereN(s))}</small>`:''}</div>`;
   const p=$('#fpay');if(p){const ps=payState(s);p.className='badge b-'+ps;p.textContent=t('pay_'+ps)}
 }
 function onFormInput(e){
@@ -1051,6 +1093,8 @@ function onFormInput(e){
     else s[k]=el.value;
     if(k==='rate'||k==='start'||k==='end')reFee(s);
     updSum();
+  }else if(el.dataset.att){
+    const a=(F.s.att||[]).find(x=>x.sid===el.dataset.att);if(a){a.rate=el.value===''?0:+el.value;reFee(F.s);updSum()}
   }else if(r){
     const R=F.rule;
     if(r==='interval'||r==='count')R[r]=Math.max(1,+el.value||1);else R[r]=el.value;
@@ -1061,9 +1105,26 @@ function onFormInput(e){
 async function saveSession(){
   const s=F.s;reFee(s);
   if(!s.date||!s.start||!s.end||toMin(s.end)<=toMin(s.start)){F.err=t('err_time');$('#ferr').textContent=F.err;return}
-  if(s.trial){s.studentId='';s.classId='';s.rate=0;s.fee=0;s.paid=0;s.paidDate='';s.title=(s.title||'').trim()}
+  if(F.mode==='group'){
+    s.trial=false;s.studentId='';s.classId='';
+    let g=grp(s.groupId);const nm=(s.title||'').trim();
+    if(!g&&nm){g=[...ST.groups.values()].find(x=>norm(x.name)===norm(nm))||null;if(!g){g={id:uid('g'),name:nm,color:s.colorSet&&s.color?s.color:nextColor(),members:[],archived:false,createdAt:Date.now()};begin();put('groups',g);commit(null,{undo:false,silent:true})}s.groupId=g.id}
+    if(!g){F.err=t('err_group');$('#ferr').textContent=F.err;return}
+    if(!(s.att||[]).length){F.err=t('err_kids');$('#ferr').textContent=F.err;return}
+    /* apply what changed in this form (students added / removed, prices) to the group's current list */
+    const was=new Map((F.origAtt||[]).map(a=>[a.sid,a])),now=new Map(s.att.map(a=>[a.sid,a]));
+    let mem=(g.members||[]).filter(m=>!(was.has(m.sid)&&!now.has(m.sid))).map(m=>({...m}));
+    for(const a of s.att){const m=mem.find(x=>x.sid===a.sid);if(!m)mem.push({sid:a.sid,rate:+a.rate||0});else if(!was.has(a.sid)||+was.get(a.sid).rate!==+a.rate)m.rate=+a.rate||0}
+    const ng={...clone(g),members:mem};if(s.colorSet&&s.color)ng.color=s.color;
+    if(JSON.stringify(ng)!==JSON.stringify(g)){begin();put('groups',ng);syncGroup(ng,s.date,F.origId);commit(null,{undo:false,silent:true})}
+    s.color=ng.color||s.color;s.colorSet=false;s.title=ng.name;
+    /* paid in full before (e.g. settled automatically) → stays paid in full when who-came changes */
+    {const o=F.origId&&ST.sessions.get(F.origId),full=o&&+o.fee>0&&+o.paid>=+o.fee&&+s.paid===+o.paid;reFee(s);if(full)s.paid=s.fee}
+  }else{s.groupId='';delete s.att}
+  if(F.mode==='group'){/* handled above */}
+  else if(s.trial){s.studentId='';s.classId='';s.rate=0;s.fee=0;s.paid=0;s.paidDate='';s.title=(s.title||'').trim()}
   else if(!s.studentId&&(s.title||'').trim()){const nm=s.title.trim(),hit=[...ST.students.values()].find(x=>norm(x.name)===norm(nm));if(hit)s.studentId=hit.id;else{begin();const o={id:uid('u'),name:nm,grade:'',school:'',parent:'',notes:'',color:nextColor(),rate:+s.rate||0,archived:false,createdAt:Date.now()};put('students',o);commit(null,{undo:false,silent:true});s.studentId=o.id}s.title=''}
-  if(!s.trial&&!s.studentId){F.err=t('err_who');$('#ferr').textContent=F.err;return}
+  if(F.mode==='one'&&!s.studentId){F.err=t('err_who');$('#ferr').textContent=F.err;return}
   if(!s.colorSet)s.color=colorOf({...s,colorSet:false});
   {const x=stu(s.studentId);if(x){const nx=clone(x);let ch=false;if(+s.rate>0&&+x.rate!==+s.rate){nx.rate=+s.rate;ch=true}if(s.colorSet&&s.color&&s.color!==x.color){nx.color=s.color;ch=true}
     if(ch){begin();put('students',nx);if(nx.color!==x.color)syncStuColor(x.id,nx.color);commit(null,{undo:false,silent:true})}
@@ -1098,7 +1159,7 @@ async function saveSession(){
     put('sessions',{...s});closeDrawer();commit(t('saved'));return;
   }
   const ruleCh=ruleKey(rule)!==ruleKey(ser.rule);
-  const tplCh=s.date!==orig.date||TPL.some(k=>JSON.stringify(s[k]??null)!==JSON.stringify(orig[k]??null));
+  const tplCh=s.date!==orig.date||TPL.some(k=>!(s.groupId&&(k==='rate'||k==='fee'))&&JSON.stringify(s[k]??null)!==JSON.stringify(orig[k]??null));
   if(!ruleCh&&!tplCh){begin();put('sessions',{...s});closeDrawer();commit(t('saved'));return}
   const sc=await askScope('edit',!ruleCh);if(!sc)return;
   closeDrawer();applyEdit(orig,{...s},ruleCh?rule:null,sc,t('saved'));
@@ -1133,7 +1194,7 @@ function comboChoose(o){
 /* ───────────── students ───────────── */
 function stuStats(){
   const m=new Map(),mo=[firstOfMonth(today()),lastOfMonth(today())];
-  for(const s of ST.sessions.values()){if(!s.studentId)continue;(m.get(s.studentId)||m.set(s.studentId,{all:[],mon:[]}).get(s.studentId)).all.push(s);if(inRange(s,mo))m.get(s.studentId).mon.push(s)}
+  for(const s of kidRows(allSessions())){if(!s.studentId)continue;(m.get(s.studentId)||m.set(s.studentId,{all:[],mon:[]}).get(s.studentId)).all.push(s);if(inRange(s,mo))m.get(s.studentId).mon.push(s)}
   return m;
 }
 function studentsHTML(){
@@ -1147,8 +1208,45 @@ function studentsHTML(){
 <div class="sc-foot">${stuRate(x.id)?`<span class="badge">${fmtB(stuRate(x.id))}${t('per_h')}</span>`:''}${all.owed>0?`<span class="badge b-unpaid">${t('owed')} ${fmtB(all.owed)}</span>`:''}${x.archived?`<span class="badge">${t('archived')}</span>`:''}</div></button>`;
   }).join('');
   return`<div class="page"><div class="ph"><div><h1>${t('students')}</h1><p>${total} ${lang()==='en'?'active':'คนที่สอนอยู่'}</p></div>
-<div class="tools"><label class="search">${ic('search',16)}<input class="inp" type="search" data-q="sq" value="${esc(UI.sq)}" placeholder="${t('search')}" aria-label="${t('search')}"></label><label class="switch"><input type="checkbox" data-q="arch" ${UI.arch?'checked':''}>${t('show_arch')}</label><button class="btn pri" data-act="stu-new">${ic('plus')}${t('stu_add')}</button></div></div>
-${list.length?`<div class="grid-cards">${cards}</div>`:`<div class="empty"><p>${t('stu_empty')}</p><button class="btn pri" data-act="stu-new">${ic('plus')}${t('stu_add')}</button></div>`}</div>`;
+<div class="tools"><label class="search">${ic('search',16)}<input class="inp" type="search" data-q="sq" value="${esc(UI.sq)}" placeholder="${t('search')}" aria-label="${t('search')}"></label><label class="switch"><input type="checkbox" data-q="arch" ${UI.arch?'checked':''}>${t('show_arch')}</label><button class="btn" data-act="grp-new">${ic('users')}${t('grp_new')}</button><button class="btn pri" data-act="stu-new">${ic('plus')}${t('stu_add')}</button></div></div>
+${list.length?`<div class="grid-cards">${cards}</div>`:`<div class="empty"><p>${t('stu_empty')}</p><button class="btn pri" data-act="stu-new">${ic('plus')}${t('stu_add')}</button></div>`}
+${groupsSection()}</div>`;
+}
+function groupsSection(){
+  const mo=[firstOfMonth(today()),lastOfMonth(today())],q=norm(UI.sq);
+  const l=[...ST.groups.values()].filter(g=>(UI.arch||!g.archived)&&(!q||norm(g.name+' '+(g.members||[]).map(m=>stuName(m.sid)).join(' ')).includes(q))).sort((a,b)=>(a.archived-b.archived)||a.name.localeCompare(b.name,'th'));
+  const cards=l.map(g=>{const a=agg(allSessions().filter(s=>s.groupId===g.id&&inRange(s,mo)));const mem=g.members||[];
+    return`<button class="sc gc ${g.archived?'arch':''}" data-act="grp-open" data-id="${esc(g.id)}"><div class="sc-h c-${g.color||'gray'}"><span class="av">${ic('users',18)}</span><div><b>${esc(g.name)}</b><small>${t('n_kids',mem.length)}</small></div></div>
+<div class="chips">${mem.map(m=>`<span class="qc c-${stu(m.sid)?.color||'gray'}"><i class="dot"></i>${esc(stuName(m.sid))} · ${fmtB(m.rate)}</span>`).join('')||`<span class="hint">${t('g_none')}</span>`}</div>
+<div class="sc-stats"><div>${t('this_month')}<b class="num">${t('n_sess',a.done)}</b></div><div>${t('hrs')}<b class="num">${fmtN(a.mins/60,1)}</b></div><div>${t('income')}<b class="num">${fmtB(a.earned)}</b></div></div></button>`}).join('');
+  return`<div class="ph sub"><div><h2>${t('groups_h')}</h2></div></div>${l.length?`<div class="grid-cards">${cards}</div>`:`<div class="empty sm"><p>${t('grp_empty')}</p><button class="btn" data-act="grp-new">${ic('users')}${t('grp_new')}</button></div>`}`;
+}
+let GF=null;
+function openGroupForm(id){const g=id?clone(grp(id)):{id:null,name:'',color:nextColor(),members:[],archived:false};if(!g)return;g.members=(g.members||[]).map(m=>({...m}));GF=g;openDrawer('grp-form');renderGroupForm();if(!id)setTimeout(()=>$('#g-name')?.focus(),260)}
+function readGF(){if(!GF)return;const n=$('#g-name');if(n)GF.name=n.value;$$('[data-gm]').forEach(el=>{const m=GF.members.find(x=>x.sid===el.dataset.gm);if(m)m.rate=el.value===''?0:+el.value})}
+function renderGroupForm(){
+  const g=GF;if(!g||UI.drawer!=='grp-form')return;
+  COMBO.gfadd={items:()=>[...ST.students.values()].filter(x=>!x.archived&&!g.members.some(m=>m.sid===x.id)).map(x=>({id:x.id,label:x.name,sub:stuRate(x.id)?fmtB(stuRate(x.id))+t('per_h'):'',color:x.color})),
+    pick:id=>{readGF();g.members.push({sid:id,rate:stuRate(id)||+ST.settings.defaultRate||0});renderGroupForm();setTimeout(()=>$('[data-combo-input="gfadd"]')?.focus(),30)},
+    create:q=>{readGF();const o=newStudent(q,+ST.settings.defaultRate||0);COMBO.gfadd.pick(o.id)},
+    blur:()=>{}};
+  const tot=g.members.reduce((a,m)=>a+(+m.rate||0),0);
+  $('#drawer').innerHTML=`<div class="dr-h"><h2>${g.id?t('grp_edit'):t('grp_new')}</h2><button class="btn ghost ib" data-act="dclose" aria-label="${t('close')}">${ic('x')}</button></div>
+<form class="dr-b" id="grpform" novalidate>
+ <div class="field"><label for="g-name">${t('grp_name')}</label><input id="g-name" class="inp" value="${esc(g.name)}" placeholder="${esc(t('ph_grp_name'))}" autocomplete="off"></div>
+ <div class="field"><span class="lbl">${t('grp_kids')}${g.members.length?` <small class="hint">${t('n_kids',g.members.length)} · ${fmtB(tot)}${t('per_h')}</small>`:''}</span>
+  <div class="gk">${g.members.map(m=>{const x=stu(m.sid);return`<div class="gm c-${x?.color||'gray'}"><i class="dot"></i><span class="gm-n">${esc(x?.name||t('deleted_name'))}</span><div class="money"><input class="inp num" type="number" min="0" step="50" inputmode="numeric" data-gm="${esc(m.sid)}" value="${+m.rate||0}" aria-label="${esc(x?.name||'')} ${t('f_rate')}"></div><button type="button" class="btn ghost ib sm" data-act="gfdel" data-id="${esc(m.sid)}" title="${t('g_remove')}" aria-label="${t('g_remove')}">${ic('x',16)}</button></div>`}).join('')||`<p class="hint">${t('g_none')}</p>`}</div>
+  ${comboHTML('gfadd','',null,t('ph_gadd'))}<span class="hint">${t('grp_kids_h')}</span></div>
+ <div class="field"><span class="lbl">${t('f_color_grp')}</span>${swatches(g.color,'gcolor')}</div>
+ <p class="err" id="gerr" role="alert"></p>
+</form>
+<div class="dr-f">${g.id?`<button class="btn ghost danger" data-act="grp-del">${ic('trash',16)} ${t('del')}</button><button class="btn ghost" data-act="grp-arch">${ic('archive',16)} ${g.archived?t('unarchive'):t('archive')}</button><button class="btn ghost" data-act="grp-sess">${ic('plus',16)} ${t('grp_sess')}</button>`:''}<span class="sp"></span><button class="btn" data-act="dclose">${t('cancel')}</button><button class="btn pri" data-act="grp-save">${t('save')}</button></div>`;
+}
+function saveGroup(){
+  readGF();const g=GF;g.name=(g.name||'').trim();
+  if(!g.name){$('#gerr').textContent=t('err_name');return}
+  const isNew=!g.id;if(isNew){g.id=uid('g');g.createdAt=Date.now()}
+  begin();put('groups',g);syncGroup(g,today());closeDrawer();commit(t('saved'));
 }
 let SF=null;
 function openStudentForm(id){
@@ -1178,11 +1276,11 @@ function saveStudent(){
 function openStuDetail(id){UI.stuId=id;UI.stuMonth=firstOfMonth(today());openDrawer('stu-detail',true);renderStuDetail()}
 function renderStuDetail(){
   const x=stu(UI.stuId);if(!x){closeDrawer();return}
-  const all=allSessions().filter(s=>s.studentId===x.id),A=agg(all);
+  const all=kidRows(allSessions()).filter(s=>s.studentId===x.id),A=agg(all);
   const mo=UI.stuMonth,mon=all.filter(s=>inRange(s,[mo,lastOfMonth(mo)])).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)),M=agg(mon);
   const cl=[...ST.classes.values()].filter(c=>c.studentId===x.id);
   const owedList=all.filter(s=>isEarned(s)&&(+s.fee||0)>(+s.paid||0));
-  const rows=mon.map(s=>{const ps=payState(s);return`<tr data-act="sess-edit" data-id="${esc(s.id)}" class="${s.status==='cancelled'?'cx':''}"><td>${esc(fmtD(s.date,{weekday:'short',day:'numeric',month:'short'}))}</td><td class="num">${s.start}–${s.end}</td><td class="r num">${fmtB(s.fee)}</td><td><span class="badge b-${s.status}">${t('st_'+s.status)}</span></td><td>${payShown(s)?`<span class="badge b-${ps}">${t('pay_'+ps)}</span>`:''}</td></tr>`}).join('');
+  const rows=mon.map(s=>{const ps=payState(s);return`<tr data-act="sess-edit" data-id="${esc(s.id)}" class="${s.status==='cancelled'?'cx':''}"><td>${esc(fmtD(s.date,{weekday:'short',day:'numeric',month:'short'}))}${s.grpView?`<small class="hint"> · ${esc(t('in_grp',titleOf(s)))}</small>`:''}</td><td class="num">${s.start}–${s.end}</td><td class="r num">${fmtB(s.fee)}</td><td><span class="badge b-${s.status}">${t('st_'+s.status)}</span></td><td>${payShown(s)?`<span class="badge b-${ps}">${t('pay_'+ps)}</span>`:''}</td></tr>`}).join('');
   $('#drawer').innerHTML=`<div class="dr-h c-${x.color||'gray'}"><span class="av lg">${esc((x.name||'?').charAt(0).toUpperCase())}</span><div style="flex:1"><h2>${esc(x.name)}</h2><p class="hint">${stuRate(x.id)?`<b>${fmtB(stuRate(x.id))}${t('per_h')}</b> · `:''}${esc([x.grade,x.school,x.parent].filter(Boolean).join(' · ')||'—')} · ${t('stu_id')} ${esc(x.id.slice(-6).toUpperCase())}</p></div><button class="btn ghost ib" data-act="dclose" aria-label="${t('close')}">${ic('x')}</button></div>
 <div class="dr-b">
  <div class="stat-row"><div class="stat">${t('total_hours')}<b class="num">${fmtH(A.mins)}</b></div><div class="stat">${t('total_fees')}<b class="num">${fmtB(A.earned)}</b></div><div class="stat">${t('collected')}<b class="num">${fmtB(A.collected)}</b></div><div class="stat">${t('owed')}<b class="num" style="color:${A.owed?'var(--warn)':'inherit'}">${fmtB(A.owed)}</b></div></div>
@@ -1283,7 +1381,7 @@ function incomeHTML(){
   const tot=agg(all),mo=agg(all.filter(s=>inRange(s,[firstOfMonth(td),lastOfMonth(td)]))),wk0=weekStart(td),wk=agg(all.filter(s=>inRange(s,[wk0,addDays(wk0,6)])));
   const colPart=Math.max(0,A.earned-A.owed),pc=A.earned?colPart/A.earned*100:0;
   const rngs=['today','week','month','year','all','custom'].map(x=>`<button data-act="rng" data-v="${x}" aria-pressed="${UI.rng===x}">${t('r_'+x)}</button>`).join('');
-  const groups=(fn,colorFn)=>{const m=new Map();for(const s of inR){if(!isEarned(s))continue;const k=fn(s);const o=m.get(k)||{v:0,n:0,mins:0,c:colorFn(s),label:k};o.v+=+s.fee||0;o.n++;o.mins+=durMin(s);m.set(k,o)}const l=[...m.values()].sort((a,b)=>b.v-a.v);const mx=l[0]?.v||1;return l.length?`<div class="brk">${l.slice(0,10).map(o=>`<div class="brow c-${o.c}"><div class="bl"><i class="dot"></i><span>${esc(o.label)}</span><small>${t('n_sess',o.n)} · ${fmtH(o.mins)}</small></div><div class="bbar"><i style="width:${(o.v/mx*100).toFixed(1)}%"></i></div><div class="bv">${fmtB(o.v)}</div></div>`).join('')}</div>`:`<p class="hint">${t('no_data')}</p>`};
+  const groups=(fn,colorFn)=>{const m=new Map();for(const s of kidRows(inR)){if(!isEarned(s))continue;const k=fn(s);const o=m.get(k)||{v:0,n:0,mins:0,c:colorFn(s),label:k};o.v+=+s.fee||0;o.n++;o.mins+=durMin(s);m.set(k,o)}const l=[...m.values()].sort((a,b)=>b.v-a.v);const mx=l[0]?.v||1;return l.length?`<div class="brk">${l.slice(0,10).map(o=>`<div class="brow c-${o.c}"><div class="bl"><i class="dot"></i><span>${esc(o.label)}</span><small>${t('n_sess',o.n)} · ${fmtH(o.mins)}</small></div><div class="bbar"><i style="width:${(o.v/mx*100).toFixed(1)}%"></i></div><div class="bv">${fmtB(o.v)}</div></div>`).join('')}</div>`:`<p class="hint">${t('no_data')}</p>`};
   const rows=txRows(r),shown=rows.slice(0,UI.tlim);
   const th=(k,l,cl='')=>`<th class="${cl}"><button data-act="sort" data-k="${k}">${l}${UI.sort.k===k?ic(UI.sort.dir>0?'up':'down',13):''}</button></th>`;
   const {g}=buckets(r);
@@ -1457,7 +1555,24 @@ async function onClick(e){
     case'fsave':saveSession();break;
     case'fdel':deleteSession(F.origId);break;
     case'fdup':{const oid=F.origId;closeDrawer();setTimeout(()=>openSession({id:oid,dup:true}),280);break}
-    case'fkind':{const s=F.s,on=v==='1';if(!!s.trial===on)break;if(on){if(s.studentId&&!s.title)s.title=stuName(s.studentId);s.studentId='';s.trial=true;s.rate=0;s.paid=0;s.paidDate=''}else{s.trial=false;const nm=(s.title||'').trim(),hit=nm&&[...ST.students.values()].find(x=>norm(x.name)===norm(nm));if(hit){s.studentId=hit.id;s.title=''}s.rate=stuRate(s.studentId)||+ST.settings.defaultRate||0}reFee(s);renderSessionForm();break}
+    case'fkind':{const s=F.s,m=v==='1'?'trial':v==='2'?'group':'one',cur=F.mode;if(m===cur)break;
+      if(cur==='group'){s.groupId='';s.att=[];F.origAtt=[];s.title=''}
+      if(cur==='trial')s.trial=false;
+      if(m==='trial'){if(s.studentId&&!s.title)s.title=stuName(s.studentId);s.studentId='';s.trial=true;s.rate=0;s.paid=0;s.paidDate=''}
+      else if(m==='group'){s.studentId='';s.title='';s.groupId='';s.att=[];F.origAtt=[]}
+      else{const nm=(s.title||'').trim(),hit=nm&&[...ST.students.values()].find(x=>norm(x.name)===norm(nm));if(hit){s.studentId=hit.id;s.title=''}s.rate=stuRate(s.studentId)||+ST.settings.defaultRate||0}
+      F.mode=m;s.colorSet=false;reFee(s);renderSessionForm();if(m==='group')setTimeout(()=>$('[data-combo-input="group"]')?.focus(),30);break}
+    case'fatt':{const a=(F.s.att||[]).find(x=>x.sid===id);if(a){a.here=a.here===false;reFee(F.s);renderSessionForm()}break}
+    case'fattdel':{F.s.att=(F.s.att||[]).filter(x=>x.sid!==id);reFee(F.s);renderSessionForm();break}
+    case'patt':toggleAtt(UI.pop,id);break;
+    case'grp-new':openGroupForm(null);break;
+    case'grp-open':openGroupForm(id);break;
+    case'grp-save':saveGroup();break;
+    case'gfdel':{readGF();GF.members=GF.members.filter(m=>m.sid!==id);renderGroupForm();break}
+    case'gcolor':readGF();GF.color=a.dataset.c;renderGroupForm();break;
+    case'grp-del':{const g=grp(GF?.id);if(!g)break;if(!await askConfirm(t('grp_del'),t('grp_del_b'),t('del'),true))break;begin();del('groups',g.id);closeDrawer();commit(t('deleted'));break}
+    case'grp-arch':{const g=grp(GF?.id);if(!g)break;begin();put('groups',{...clone(g),archived:!g.archived});closeDrawer();commit(t('saved'));break}
+    case'grp-sess':{readGF();const gid=GF?.id;if(!gid)break;closeDrawer();setTimeout(()=>openSession({date:today(),start:ST.settings.defaultStart||'16:00',groupId:gid}),280);break}
     case'fstatus':F.s.status=v;$$('[data-act="fstatus"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));break;
     case'fpaidfull':F.s.paid=+F.s.fee||0;if(!F.s.paidDate)F.s.paidDate=today();$('[data-f="paid"]').value=F.s.paid;$('[data-f="paidDate"]').value=F.s.paidDate;updSum();break;
     case'fcolor':if(a.dataset.c==='auto'){F.s.colorSet=false}else{F.s.colorSet=true;F.s.color=a.dataset.c}renderSessionForm();break;
@@ -1472,7 +1587,7 @@ async function onClick(e){
     case'stu-mprev':UI.stuMonth=addMonths(UI.stuMonth,-1);renderStuDetail();break;
     case'stu-mnext':UI.stuMonth=addMonths(UI.stuMonth,1);renderStuDetail();break;
     case'stu-arch':{const x=clone(stu(UI.stuId));x.archived=!x.archived;begin();put('students',x);commit(t('saved'));break}
-    case'stu-del':{const x=stu(UI.stuId);if(!x)break;if(!await askConfirm(t('del_stu'),t('del_stu_b'),t('del'),true))break;begin();del('students',x.id);closeDrawer();commit(t('deleted'));break}
+    case'stu-del':{const x=stu(UI.stuId);if(!x)break;if(!await askConfirm(t('del_stu'),t('del_stu_b'),t('del'),true))break;begin();del('students',x.id);for(const g of ST.groups.values())if((g.members||[]).some(m=>m.sid===x.id)){const ng={...clone(g),members:g.members.filter(m=>m.sid!==x.id)};put('groups',ng);syncGroup(ng,today())}closeDrawer();commit(t('deleted'));break}
     case'stu-payall':{const l=allSessions().filter(s=>s.studentId===UI.stuId&&isEarned(s)&&(+s.fee||0)>(+s.paid||0));begin();l.forEach(s=>put('sessions',{...clone(s),paid:+s.fee||0,paidDate:today()}));commit(t('paid_all_done',l.length));break}
     case'cls-new':{const sid=a.dataset.stu;if(UI.drawer)closeDrawer();setTimeout(()=>openClassForm(null,sid),sid?280:0);break}
     case'cls-open':{if(UI.drawer)closeDrawer();setTimeout(()=>openClassForm(id),UI.view==='classes'?0:280);break}
@@ -1527,7 +1642,7 @@ function onFocusIn(e){const n=e.target.dataset.comboInput;if(n)comboOpen(n,'')}
 function onFocusOut(e){
   const n=e.target.dataset.comboInput;if(!n)return;
   const v=e.target.value.trim();
-  const fo=F;setTimeout(()=>{if(Date.now()-lastPick<600||!F||F!==fo)return;const box=$(`[data-combo="${n}"]`);if(!box||!box.isConnected||box.contains(document.activeElement))return;comboClose(n);COMBO[n]?.blur(v)},150);
+  const fo=F||GF;setTimeout(()=>{if(Date.now()-lastPick<600||!fo||(F||GF)!==fo)return;const box=$(`[data-combo="${n}"]`);if(!box||!box.isConnected||box.contains(document.activeElement))return;comboClose(n);COMBO[n]?.blur(v)},150);
 }
 function onKey(e){
   const tag=(e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable;

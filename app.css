@@ -372,3 +372,25 @@ textarea.inp{min-height:76px;resize:vertical}
 .mtbl .mbar{width:28%;min-width:90px}.mtbl .mbar>div{display:flex;height:10px;border-radius:99px;background:var(--panel2);overflow:hidden}
 .mtbl .mbar i{display:block;height:100%}.mtbl .mbar .k-col{background:var(--acc)}.mtbl .mbar .k-fut{background:color-mix(in oklab,var(--acc) 30%,transparent)}
 @media (max-width:600px){.mtbl .mbar,.mtbl .mbar-h{display:none}}
+
+/* group sessions */
+.ph.sub{margin:32px 0 14px}.ph.sub h2{font:600 22px/1.2 var(--head);margin:0}
+.empty.sm{padding:22px 18px}
+.gk{display:grid;gap:6px;margin-bottom:8px}
+.gm{display:grid;grid-template-columns:auto 1fr 120px auto;gap:8px;align-items:center;padding:6px 6px 6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.gm>.dot{width:10px;height:10px;border-radius:99px;background:var(--ebg);margin:0 4px}
+.gm-n{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm .money .inp{min-height:38px}
+.gm.off .gm-n{color:var(--faint);text-decoration:line-through}
+.gk-here{display:inline-flex;align-items:center;gap:4px;min-height:36px;min-width:64px;justify-content:center;padding:0 10px;border-radius:99px;border:0;font:600 13px/1 var(--body);background:var(--ebg);color:#fff;text-shadow:0 1px 1px rgb(0 0 0/.2)}
+.gk-here[aria-pressed="false"]{background:var(--panel2);color:var(--mute);text-shadow:none;border:1px dashed var(--line)}
+.pop-kids{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.kid{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border-radius:99px;border:1px dashed var(--line);background:var(--panel);color:var(--mute);font-size:13px}
+.kid .dot{width:9px;height:9px;border-radius:99px;background:var(--ebg);opacity:.45}
+.kid small{font-size:12px}
+.kid.on{border:1px solid color-mix(in oklab,var(--ebg) 45%,var(--line));color:var(--ink);background:color-mix(in oklab,var(--ebg) 10%,var(--panel))}
+.kid.on .dot{opacity:1}.kid:not(.on) span{text-decoration:line-through}
+.ev .gn{display:inline-flex;align-items:center;gap:2px;margin-left:6px}
+.gc .chips{gap:5px}.gc .qc{min-height:28px;font-size:12.5px;padding:0 10px}
+.gc .qc .dot{width:8px;height:8px;border-radius:99px;background:var(--ebg)}
+@media (max-width:600px){.gm{grid-template-columns:auto 1fr 96px auto}}
