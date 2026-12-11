@@ -5752,6 +5752,41 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 /* v461 ตัวเลือกประโยคยาวในเกมเสริม: ตัดบรรทัดอยู่ในกรอบ ไม่ล้น */
 .pw1-o.ad1-sent{white-space:normal;overflow-wrap:anywhere}
 .pw1-o.ad1-sent.ad1-long{height:auto!important;min-height:64px;line-height:1.2!important;display:flex;align-items:center;justify-content:center;font-size:21px!important;padding:6px 12px!important;text-wrap:balance}
+/* v462 Stella ขยับตามอารมณ์ (art.js STELLA · mascotSVG ใส่ class mood-*) — เล่นท่าหลัก 1–2 ครั้ง แล้วกลับไปหายใจ (idle) */
+.mascot .stella .m-body{transform-origin:60px 106px}
+.mascot .stella.mood-wave .m-body{animation:stWave 1.4s ease-in-out,idle 3.2s var(--ease) 1.4s infinite}
+.mascot .stella.mood-wow .m-body,.mascot .stella.mood-celebrate .m-body{animation:stJump .6s cubic-bezier(.3,1.6,.5,1) 2,idle 3.2s var(--ease) 1.2s infinite}
+.mascot .stella.mood-sad .m-body{animation:stLean .7s ease-out,idle 3.2s var(--ease) .7s infinite}
+.mascot .stella.mood-oops .m-body{animation:stShake .5s ease-in-out,idle 3.2s var(--ease) .5s infinite}
+.mascot .stella.mood-proud .m-body{animation:stPuff .9s ease-out,idle 3.2s var(--ease) .9s infinite}
+.mascot .stella.mood-think .m-body{animation:stTilt 3s ease-in-out infinite}
+.mascot .stella.mood-rest .m-body{animation:stBreath 3.6s ease-in-out infinite}
+.mascot .stella.mood-hero .m-body{animation:idle 3.2s var(--ease) infinite}
+@keyframes stWave{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}35%{transform:rotate(9deg)}55%{transform:rotate(-7deg)}75%{transform:rotate(6deg)}}
+@keyframes stJump{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.9)}55%{transform:translateY(-14px) scale(.95,1.06)}80%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes stLean{0%{transform:rotate(0)}40%{transform:rotate(-6deg) translateX(-3px)}100%{transform:rotate(0)}}
+@keyframes stShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-3deg)}40%{transform:translateX(5px) rotate(3deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes stPuff{0%{transform:scale(1)}35%{transform:scale(1.12)}65%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes stTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@keyframes stBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+.mascot .stella .st-wl{animation:stBlink .5s steps(2) 3;transform-box:fill-box}
+.mascot .stella .st-drop{transform-box:fill-box;transform-origin:center top;animation:stDrop 1.6s ease-in infinite}
+.mascot .stella .st-spark{transform-box:fill-box;transform-origin:center;animation:stTwinkle 1.4s ease-in-out infinite}
+.mascot .stella .st-spark.s1{animation-delay:.45s}.mascot .stella .st-spark.s2{animation-delay:.9s}
+.mascot .stella .st-conf{transform-box:fill-box;transform-origin:center;animation:stConf 1.8s ease-in infinite}
+.mascot .stella .st-conf.c1{animation-delay:.3s}.mascot .stella .st-conf.c2{animation-delay:.6s}.mascot .stella .st-conf.c3{animation-delay:.9s}.mascot .stella .st-conf.c4{animation-delay:1.2s}.mascot .stella .st-conf.c5{animation-delay:1.5s}
+.mascot .stella .st-dot{transform-box:fill-box;transform-origin:center;animation:stDot 1.8s ease-in-out infinite}
+.mascot .stella .st-dot.d2{animation-delay:.3s}.mascot .stella .st-dot.d3{animation-delay:.6s}
+.mascot .stella .st-z{animation:stZ 2.4s ease-in-out infinite}.mascot .stella .st-z.z2{animation-delay:1.2s}
+.mascot .stella .st-flag{transform-box:fill-box;transform-origin:0 50%;animation:stFlag 1s ease-in-out infinite alternate}
+@keyframes stBlink{0%{opacity:1}50%{opacity:.15}100%{opacity:1}}
+@keyframes stDrop{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+@keyframes stTwinkle{0%,100%{transform:scale(.4) rotate(0);opacity:.3}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+@keyframes stConf{0%{transform:translateY(-10px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(60px) rotate(220deg);opacity:0}}
+@keyframes stDot{0%,100%{transform:scale(.7);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+@keyframes stZ{0%{transform:translate(0,6px);opacity:0}30%{opacity:1}100%{transform:translate(8px,-14px);opacity:0}}
+@keyframes stFlag{0%{transform:skewY(-8deg) scaleX(.92)}100%{transform:skewY(6deg) scaleX(1.04)}}
+@media (prefers-reduced-motion:reduce){.mascot .stella *,.mascot .stella .m-body{animation:none!important}}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -6345,33 +6380,48 @@ function starArt(on, cls = '') {
   return s;
 }
 
-/* ---------- mascot: น้องเจี๊ยบ (moods: happy · wow · sad · think) ---------- */
+/* ---------- mascot: Stella ดาวน้อยของ The Ascent (v459 ผู้ใช้ให้มา แทนน้องเจี๊ยบ) ----------
+   moods: happy (ยิ้ม) · wow (เชียร์ ตอบถูก) · sad (มุ่งมั่น “ลองใหม่” ตอนตอบผิด) · think (คิด คำใบ้) · hero (ถือธง หมุดบนแผนที่) · rest (หลับ)
+   v462 เพิ่ม: wave (โบกมือ หน้าต้อนรับ/หน้าแรก) · oops (เฉลยหลังตอบผิด) · proud (แก้ถูกหลังตอบผิด) · celebrate (ผ่านด่าน/เรียนครบ) · ทุกอารมณ์ขยับได้ (CSS .stella.mood-*)
+   รูปต้นฉบับ viewBox -150 -140 300 270 → ย่อลงกรอบ 0 0 120 120 เดิม (class m-svg m-body m-eyes m-shadow คงเดิม ให้ท่าทางขยับเหมือนเดิม) */
+const STELLA_INK = '#1B1538';
+const STELLA_STAR = '<polygon points="0,-120 34.1,-46.9 114.1,-37.1 55.2,17.9 70.5,97.1 0,58 -70.5,97.1 -55.2,17.9 -114.1,-37.1 -34.1,-46.9" fill="#FFCB3D" stroke="#FFCB3D" stroke-width="30" stroke-linejoin="round"/>'
+  + `<ellipse cx="-76" cy="106" rx="22" ry="14" fill="${STELLA_INK}"/><ellipse cx="76" cy="106" rx="22" ry="14" fill="${STELLA_INK}"/>`;
+const STELLA_CHEEK = '<ellipse cx="-44" cy="16" rx="11" ry="6.5" fill="#FFA8BA"/><ellipse cx="44" cy="16" rx="11" ry="6.5" fill="#FFA8BA"/>';
+const STELLA_EYES = `<g class="m-eyes"><ellipse cx="-22" cy="-6" rx="10" ry="14" fill="${STELLA_INK}"/><ellipse cx="22" cy="-6" rx="10" ry="14" fill="${STELLA_INK}"/><circle cx="-18" cy="-11" r="3.5" fill="#fff"/><circle cx="26" cy="-11" r="3.5" fill="#fff"/></g>`;
+const STELLA_SMILE = `<path d="M-14 18 Q0 32 14 18" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>`;
+const STELLA = {
+  happy: { rot: -8, face: STELLA_EYES + STELLA_CHEEK + STELLA_SMILE },
+  wow: { rot: 6, pre: `<path d="M-128 -96 L-112 -80 M-136 -60 L-116 -60 M128 -96 L112 -80 M136 -60 L116 -60" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>`,
+    face: `<path d="M-34 -2 Q-22 -20 -10 -2 M10 -2 Q22 -20 34 -2" fill="none" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/>` + STELLA_CHEEK + `<path d="M-18 14 Q0 44 18 14 Z" fill="${STELLA_INK}" stroke="${STELLA_INK}" stroke-width="4" stroke-linejoin="round"/>` },
+  sad: { rot: -14, face: `<path d="M-36 -30 L-12 -20 M36 -30 L12 -20" fill="none" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/><g class="m-eyes"><ellipse cx="-22" cy="-2" rx="9" ry="11" fill="${STELLA_INK}"/><ellipse cx="22" cy="-2" rx="9" ry="11" fill="${STELLA_INK}"/><circle cx="-19" cy="-6" r="3" fill="#fff"/><circle cx="25" cy="-6" r="3" fill="#fff"/></g><path d="M-12 24 Q0 20 12 24" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>` },
+  /* คิด (เพิ่มเอง): ตามองขึ้นขวา คิ้วข้างหนึ่งยก ปากเล็ก + จุดความคิด 3 จุด */
+  think: { rot: -4, pre: `<circle class="st-dot d2" cx="104" cy="-92" r="7" fill="#B3AECB"/><circle class="st-dot d3" cx="122" cy="-114" r="10" fill="#8E89A8"/><circle class="st-dot d1" cx="96" cy="-70" r="4.5" fill="#CFCAE0"/>`,
+    face: `<path d="M8 -36 Q22 -44 36 -34" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/><g class="m-eyes"><ellipse cx="-20" cy="-6" rx="9" ry="13" fill="${STELLA_INK}"/><ellipse cx="24" cy="-6" rx="9" ry="13" fill="${STELLA_INK}"/><circle cx="-15" cy="-13" r="3.5" fill="#fff"/><circle cx="29" cy="-13" r="3.5" fill="#fff"/></g>` + STELLA_CHEEK + `<path d="M2 22 Q9 18 16 22" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>` },
+  hero: { rot: -10, pre: `<line x1="110" y1="-36" x2="140" y2="-158" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/><path class="st-flag" d="M140 -158 L184 -142 L136 -122 Z" fill="${STELLA_INK}" stroke="${STELLA_INK}" stroke-width="6" stroke-linejoin="round"/>`,
+    face: STELLA_EYES + '<ellipse cx="-44" cy="16" rx="11" ry="6.5" fill="#FF8FA8" opacity=".7"/><ellipse cx="44" cy="16" rx="11" ry="6.5" fill="#FF8FA8" opacity=".7"/>' + STELLA_SMILE },
+  /* v462 (ผู้ใช้ขอ: ศึกษา Stella แล้วสร้างอารมณ์เพิ่มให้เข้ากับเกม) */
+  /* โบกมือทักทาย (หน้าต้อนรับ / หน้าแรกของบทเรียน): ยิ้มกว้าง + เส้นโบกที่แฉกขวาบน */
+  wave: { rot: -8, pre: `<g class="st-wl"><path d="M132 -78 Q148 -60 138 -40" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/><path d="M152 -94 Q172 -64 158 -32" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round" opacity=".55"/></g>`,
+    face: STELLA_EYES + STELLA_CHEEK + `<path d="M-17 15 Q0 38 17 15 Z" fill="${STELLA_INK}" stroke="${STELLA_INK}" stroke-width="4" stroke-linejoin="round"/><path d="M-8 27 Q0 33 8 27" fill="#FF8FA8"/>` },
+  /* อุ๊ปส์ (เฉลยหลังตอบผิด / หมดเวลา): ตาโต คิ้วยก ปากกลม เหงื่อหยด */
+  oops: { rot: 4, pre: '<path class="st-drop" d="M-98 -74 q-17 26 0 34 q17 -8 0 -34 z" fill="#8CCBF5" stroke="#4E9BD6" stroke-width="3"/>',
+    face: `<path d="M-36 -34 Q-24 -42 -10 -36 M10 -36 Q24 -42 36 -34" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/><g class="m-eyes"><ellipse cx="-22" cy="-6" rx="11" ry="13" fill="#fff" stroke="${STELLA_INK}" stroke-width="4"/><ellipse cx="22" cy="-6" rx="11" ry="13" fill="#fff" stroke="${STELLA_INK}" stroke-width="4"/><circle cx="-22" cy="-4" r="6" fill="${STELLA_INK}"/><circle cx="22" cy="-4" r="6" fill="${STELLA_INK}"/></g>` + STELLA_CHEEK + `<ellipse cx="0" cy="24" rx="7" ry="8" fill="${STELLA_INK}"/>` },
+  /* ภูมิใจ (แก้ถูกหลังตอบผิด): ตายิ้มปิด + ประกายวิบวับ */
+  proud: { rot: -6, pre: ['M-128 -92', 'M128 -104', 'M148 22'].map((m, i) => `<path class="st-spark s${i}" d="${m} l6 -16 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 z" fill="#FFB020"/>`).join(''),
+    face: `<path d="M-34 -4 Q-22 -18 -10 -4 M10 -4 Q22 -18 34 -4" fill="none" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/>` + STELLA_CHEEK + `<path d="M-15 16 Q0 31 15 16" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>` },
+  /* ฉลอง (ผ่านด่าน / เรียนครบ): เชียร์ + กระดาษสีโปรย */
+  celebrate: { rot: 6, pre: [['#E5487A', -130, -120, 20], ['#3F8BDB', -80, -150, -25], ['#1B8862', 90, -150, 35], ['#FFB020', 140, -110, -15], ['#7E6ED6', -150, -40, 40], ['#FF8A3D', 150, -30, -30]].map(([c, x, y, r], i) => `<rect class="st-conf c${i}" x="${x}" y="${y}" width="16" height="9" rx="2" fill="${c}" transform="rotate(${r} ${x + 8} ${y + 4})"/>`).join('')
+    + `<path d="M-128 -86 L-112 -70 M-136 -50 L-116 -50 M128 -86 L112 -70 M136 -50 L116 -50" fill="none" stroke="${STELLA_INK}" stroke-width="6" stroke-linecap="round"/>`,
+    face: `<path d="M-34 -2 Q-22 -20 -10 -2 M10 -2 Q22 -20 34 -2" fill="none" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/>` + STELLA_CHEEK + `<path d="M-18 14 Q0 44 18 14 Z" fill="${STELLA_INK}" stroke="${STELLA_INK}" stroke-width="4" stroke-linejoin="round"/>` },
+  rest: { rot: -4, pre: '<text class="st-z z1" x="92" y="-92" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="34" fill="#8E89A8">z</text><text class="st-z z2" x="118" y="-118" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="24" fill="#B3AECB">z</text>',
+    face: `<path d="M-34 -6 Q-22 6 -10 -6 M10 -6 Q22 6 34 -6" fill="none" stroke="${STELLA_INK}" stroke-width="7" stroke-linecap="round"/>` + STELLA_CHEEK + `<circle cx="0" cy="24" r="6" fill="${STELLA_INK}"/>` }
+};
 function mascotSVG(mood = 'happy') {
-  const eyes = {
-    happy: '<g class="m-eyes"><ellipse cx="47" cy="56" rx="4.2" ry="5.4" fill="#2B2550"/><ellipse cx="73" cy="56" rx="4.2" ry="5.4" fill="#2B2550"/><circle cx="45.6" cy="53.8" r="1.6" fill="#fff"/><circle cx="71.6" cy="53.8" r="1.6" fill="#fff"/></g>',
-    wow: '<g class="m-eyes"><ellipse cx="47" cy="55" rx="5.2" ry="6.6" fill="#2B2550"/><ellipse cx="73" cy="55" rx="5.2" ry="6.6" fill="#2B2550"/><circle cx="45" cy="52.3" r="2.2" fill="#fff"/><circle cx="71" cy="52.3" r="2.2" fill="#fff"/><circle cx="49" cy="58" r="1" fill="#fff"/><circle cx="75" cy="58" r="1" fill="#fff"/></g>',
-    sad: '<g class="m-eyes"><ellipse cx="47" cy="58" rx="4" ry="4.6" fill="#2B2550"/><ellipse cx="73" cy="58" rx="4" ry="4.6" fill="#2B2550"/><circle cx="45.8" cy="56.4" r="1.4" fill="#fff"/><circle cx="71.8" cy="56.4" r="1.4" fill="#fff"/></g><path d="M40 48 q6 -3 11 0 M69 48 q5 -3 11 0" stroke="#B9822A" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-    think: '<g class="m-eyes"><path d="M42 57 q5 -5 10 0 M68 57 q5 -5 10 0" stroke="#2B2550" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
-  }[mood] || '';
-  const beak = mood === 'wow' ? '<ellipse cx="60" cy="68" rx="6" ry="6.5" fill="#E8742A"/><path d="M53 66 q7 -6 14 0" fill="#FFA14A"/>'
-    : mood === 'sad' ? '<path d="M54 68 l6 -3 l6 3 l-6 4 z" fill="#FFA14A" stroke="#D9732A" stroke-width="1.4" stroke-linejoin="round"/>'
-      : '<path d="M53 64 l7 -3 l7 3 l-7 8 z" fill="#FFA14A" stroke="#D9732A" stroke-width="1.4" stroke-linejoin="round"/>';
-  const wings = mood === 'wow'
-    ? '<path class="m-wl" d="M22 66 q-14 -10 -14 -24 q12 4 18 16 z" fill="url(#g-yellow)" stroke="#D18E1C" stroke-width="1.8" stroke-linejoin="round"/><path class="m-wr" d="M98 66 q14 -10 14 -24 q-12 4 -18 16 z" fill="url(#g-yellow)" stroke="#D18E1C" stroke-width="1.8" stroke-linejoin="round"/>'
-    : '<path class="m-wl" d="M22 64 q-12 6 -9 18 q10 -2 14 -10 z" fill="url(#g-yellow)" stroke="#D18E1C" stroke-width="1.8" stroke-linejoin="round"/><path class="m-wr" d="M98 64 q12 6 9 18 q-10 -2 -14 -10 z" fill="url(#g-yellow)" stroke="#D18E1C" stroke-width="1.8" stroke-linejoin="round"/>';
-  return `<svg viewBox="0 0 120 120" class="m-svg" aria-hidden="true">
-  <ellipse class="m-shadow" cx="60" cy="113" rx="30" ry="4.5" fill="#2B2550" opacity=".12"/>
-  <g class="m-body">
-    <path d="M53 18 q4 -12 10 -3 q5 -9 9 1" fill="none" stroke="#D18E1C" stroke-width="2.6" stroke-linecap="round"/>
-    ${wings}
-    <path d="M60 18 C 88 18 101 42 101 66 C 101 92 83 106 60 106 C 37 106 19 92 19 66 C 19 42 32 18 60 18 Z" fill="url(#g-yellow)" stroke="#D18E1C" stroke-width="2"/>
-    <ellipse cx="42" cy="36" rx="12" ry="7" transform="rotate(-28 42 36)" fill="#fff" opacity=".5"/>
-    <ellipse cx="60" cy="88" rx="22" ry="13" fill="#FFF6D2" opacity=".75"/>
-    ${eyes}
-    <ellipse cx="36" cy="69" rx="6" ry="3.6" fill="#FF8FA3" opacity=".6"/><ellipse cx="84" cy="69" rx="6" ry="3.6" fill="#FF8FA3" opacity=".6"/>
-    ${beak}
-    <path d="M49 106 v6 m-5 0 h10 M71 106 v6 m-5 0 h10" stroke="#F08A2E" stroke-width="3" stroke-linecap="round"/>
-  </g></svg>`;
+  const M = STELLA[mood] || STELLA.happy;
+  return `<svg viewBox="0 0 120 120" class="m-svg stella mood-${STELLA[mood] ? mood : 'happy'}" aria-hidden="true">
+  <ellipse class="m-shadow" cx="60" cy="110" rx="34" ry="4.5" fill="${STELLA_INK}" opacity=".12"/>
+  <g class="m-body"><g transform="translate(60 61) scale(.355)">${M.pre || ''}<g transform="rotate(${M.rot})">${STELLA_STAR}${M.face}</g></g></g></svg>`;
 }
 
 /* ---------- map scenery ---------- */
@@ -11505,7 +11555,7 @@ const L5 = (no, place, title, short, goal, teach, game) => ({ id: 500 + no, plac
 const T = (t, s, v) => ({ t: FX(t), s, v });
 const LESSONS_P5C1 = [
   L5(1, 'ถ้ำครึ่งหนึ่ง', 'การเปรียบเทียบเศษส่วน กับ 1/2', 'เทียบกับ 1/2', 'บอกได้ว่าเศษส่วนมากกว่า น้อยกว่า หรือเท่ากับ 1/2', [
-    T('ยินดีต้อนรับสู่ <b>ถ้ำเศษส่วน ป.5</b>! ด่านแรกมาเทียบเศษส่วนกับ <b>ครึ่งหนึ่ง</b> กัน', 'ยินดีต้อนรับสู่ถ้ำเศษส่วน ป ห้า ด่านแรกมาเทียบเศษส่วนกับครึ่งหนึ่งกัน', el => el.append(mascot('wow', 'big'))),
+    T('ยินดีต้อนรับสู่ <b>ถ้ำเศษส่วน ป.5</b>! ด่านแรกมาเทียบเศษส่วนกับ <b>ครึ่งหนึ่ง</b> กัน', 'ยินดีต้อนรับสู่ถ้ำเศษส่วน ป ห้า ด่านแรกมาเทียบเศษส่วนกับครึ่งหนึ่งกัน', el => el.append(mascot('wave', 'big'))),
     T('ปรับ<b>ตัวเศษ</b>และ<b>ตัวส่วน</b> ดูว่าแถบสีเลยเส้นครึ่งหรือไม่ · เคล็ดลับ: เทียบ <b>เศษ × 2</b> กับ <b>ส่วน</b>', 'ปรับตัวเศษและตัวส่วน ดูว่าแถบสีเลยเส้นครึ่งหรือไม่ เคล็ดลับ เทียบเศษคูณสองกับส่วน', el => el.append(simHalf(5, 12))),
     T('ตัวอย่างคิดทีละขั้น: [5/8] กับ [1/2]', 'ตัวอย่างคิดทีละขั้น ห้าส่วนแปด กับ หนึ่งส่วนสอง', el => el.append(dcWalk(FX('[5/8] <b class="fop">?</b> [1/2]'), [['① คูณเศษด้วย 2', '5 × 2 = 10'], ['② เทียบกับส่วน', '10 มากกว่าส่วน 8'], ['③ สรุป', '[5/8] <b>มากกว่า</b> [1/2] (เพราะครึ่งหนึ่งของ 8 คือ 4 แต่เรามี 5 ส่วน)']], fracBars(FR('5/8'), { half: true }).outerHTML)))],
     () => [...pkF(P5_HALF, 5).map(a => Q.fHalf({ a })), Q.fPick({ q: 'เศษส่วนใด<span class="hl">มากกว่า</span> [1/2]?', opts: ['3/7', '5/9', '4/10'], right: '5/9', hint: 'เศษ × 2 มากกว่าส่วน → มากกว่าครึ่ง' }), Q.fPick({ q: 'เศษส่วนใด<span class="hl">เท่ากับ</span> [1/2]?', opts: ['6/12', '5/12', '7/12'], right: '6/12', hint: 'เศษ × 2 เท่ากับส่วน → เท่ากับครึ่ง' })]),
@@ -52015,7 +52065,7 @@ const LESSONS_CH1 = [
     id: 1, title: 'การนับหนึ่งถึงห้า และศูนย์', short: 'นับ 1–5 และ 0', tone: 'yellow',
     goal: 'นับสิ่งต่าง ๆ ที่มีจำนวน 1 ถึง 5 ได้ และบอกได้ว่า “ไม่มีเลย” คือ 0 (ศูนย์)',
     teach: [
-      { t: 'สวัสดีจ้ะ! เราคือ <b>น้องเจี๊ยบ</b> วันนี้มาฝึก “นับ” กันนะ', v: el => el.append(mascot('happy', 'big')) },
+      { t: 'สวัสดีจ้ะ! เราคือ <b>สเตลล่า</b> ดาวน้อยของ The Ascent วันนี้มาฝึก “นับ” กันนะ', v: el => el.append(mascot('wave', 'big')) },
       { t: 'มีแอปเปิล 1 ผล นับว่า <span class="hl">“หนึ่ง”</span>', v: el => el.append(objRow('apple', 1, { pop: true, size: 'clamp(70px,12vw,120px)' }), bigNum(1)) },
       { t: 'เพิ่มอีก 1 ผล นับ หนึ่ง <span class="hl">สอง</span> — มี 2 ผล', v: el => el.append(objRow('apple', 2, { pop: true, size: 'clamp(60px,10vw,110px)' }), bigNum(2)) },
       { t: 'นับต่อ หนึ่ง สอง <span class="hl">สาม</span> — มี 3 ผล', v: el => el.append(objRow('apple', 3, { pop: true, size: 'clamp(56px,9vw,100px)' }), bigNum(3)) },
@@ -52211,7 +52261,7 @@ const LESSONS_CH2 = [
     id: 21, no: 1, title: 'การรวมจำนวนสองจำนวน', short: 'รวมจำนวน', tone: 'coral',
     goal: 'หาผลรวมของจำนวนสองจำนวนได้ โดยการนับรวม และการนับต่อ',
     teach: [
-      { t: 'ยินดีต้อนรับสู่ <b>เมืองบวกเลข</b>! ที่นี่เราจะเรียนเรื่อง <span class="hl">การรวม</span>', v: el => el.append(mascot('wow', 'big')) },
+      { t: 'ยินดีต้อนรับสู่ <b>เมืองบวกเลข</b>! ที่นี่เราจะเรียนเรื่อง <span class="hl">การรวม</span>', v: el => el.append(mascot('wave', 'big')) },
       { t: 'มีคุกกี้ 2 กล่อง กล่องแรก 4 ชิ้น กล่องที่สอง 5 ชิ้น', v: el => el.append(h('div', { class: 'story' }, groupBox('cookie', 4, '4 ชิ้น'), groupBox('cookie', 5, '5 ชิ้น', { delay0: .4 }))) },
       { t: '<b>แตะปุ่ม “รวมกัน”</b> แล้วนับคุกกี้ทั้งหมดดูนะ', s: 'แตะปุ่มรวมกัน แล้วนับคุกกี้ทั้งหมดดูนะ', v: el => el.append(mergeDemo('cookie', 4, 5)) },
       { t: '<span class="hl">4 รวมกับ 5 เป็น 9</span> — การนำของมารวมกัน เรียกว่า <b>การรวม</b>', v: el => el.append(h('div', { class: 'word' }, '4 รวมกับ 5 เป็น 9'), tenFrame2(4, 5)) },
@@ -52366,7 +52416,7 @@ const LESSONS_CH3 = [
     id: 31, title: 'การลบโดยการเอาออก', short: 'ลบโดยเอาออก', tone: 'sky',
     goal: 'หาผลลบโดยการเอาออก เขียนและอ่านประโยคสัญลักษณ์แสดงการลบได้ รวมถึงการลบด้วย 0',
     teach: [
-      { t: 'ยินดีต้อนรับสู่ <b>เมืองลบเลข</b>! ที่นี่เราจะเรียนเรื่อง <span class="hl2">การลบ</span>', v: el => el.append(mascot('wow', 'big')) },
+      { t: 'ยินดีต้อนรับสู่ <b>เมืองลบเลข</b>! ที่นี่เราจะเรียนเรื่อง <span class="hl2">การลบ</span>', v: el => el.append(mascot('wave', 'big')) },
       { t: 'มีลูกโป่ง 6 ลูก <b>แตะเอาออก 3 ลูก</b> แล้วดูว่าเหลือกี่ลูก', s: 'มีลูกโป่งหกลูก แตะเอาออกสามลูก แล้วดูว่าเหลือกี่ลูก', v: el => el.append(popDemo('balloon', 6, 3)) },
       { t: '6 เอาออก 3 เหลือ 3 เขียนเป็น <span class="hl2">6 − 3 = 3</span> เครื่องหมาย <b>−</b> อ่านว่า “ลบ”', s: 'หกเอาออกสามเหลือสาม เขียนเป็น หกลบสามเท่ากับสาม', v: el => el.append(crossedRow('balloon', 6, 3), eqRow([6, '−', 3, '=', 3])) },
       { t: 'แต่ละตัวมีชื่อ: <b>ตัวตั้ง</b> − <b>ตัวลบ</b> = <b>ผลลบ</b>', v: el => el.append(eqRow([6, '−', 3, '=', 3], { labels: 'sub' })) },
@@ -52523,7 +52573,7 @@ const LESSONS_CH4 = [
   { id: 201, title: 'การนับสิบเอ็ดถึงยี่สิบ', short: 'นับ 11–20', tone: 'yellow',
     goal: 'นับสิ่งต่าง ๆ ที่มีจำนวน 11 ถึง 20 โดยนับต่อจาก 10 และบอกจำนวนได้',
     teach: [
-      { t: 'ยินดีต้อนรับสู่ <b>เมืองนับถึงยี่สิบ</b>! เรานับถึง 10 ได้แล้ว มานับต่อกัน', s: 'ยินดีต้อนรับสู่เมืองนับถึงยี่สิบ เรานับถึงสิบได้แล้ว มานับต่อกัน', v: el => el.append(mascot('wow', 'big')) },
+      { t: 'ยินดีต้อนรับสู่ <b>เมืองนับถึงยี่สิบ</b>! เรานับถึง 10 ได้แล้ว มานับต่อกัน', s: 'ยินดีต้อนรับสู่เมืองนับถึงยี่สิบ เรานับถึงสิบได้แล้ว มานับต่อกัน', v: el => el.append(mascot('wave', 'big')) },
       { t: 'มีแอปเปิล <b>10</b> ผล เพิ่มอีก 1 ผล เป็น <span class="hl">สิบเอ็ด</span> (11)', s: 'มีแอปเปิลสิบผล เพิ่มอีกหนึ่งผล เป็นสิบเอ็ด', v: el => el.append(h('div', { class: 'rows20' }, objRow('apple', 10, { pop: true, size: 'clamp(30px,4.2vw,48px)' }), objRow('apple', 1, { pop: true, delay0: 1, size: 'clamp(30px,4.2vw,48px)' })), h('div', { class: 'bignum sm' }, 11)) },
       { t: '<b>กดเพิ่มอีก 1</b> ไปเรื่อย ๆ นับต่อจาก 10: สิบเอ็ด สิบสอง สิบสาม … ยี่สิบ', s: 'กดเพิ่มอีกหนึ่งไปเรื่อย ๆ นับต่อจากสิบ', v: el => el.append(frameMachine(10)) },
       { t: 'บนเส้นจำนวน นับ<b>เพิ่ม</b>ทีละ 1 ขยับไปทาง<b>ขวา</b> นับ<b>ลด</b>ทีละ 1 ขยับไปทาง<b>ซ้าย</b>', v: el => el.append(numberLine(10, 20, { hi: [11, 12, 13] })) },
@@ -52720,7 +52770,7 @@ const LESSONS_CH5 = [
   { id: 211, title: 'การหาผลบวกโดยใช้การนับต่อ', short: 'บวก: นับต่อ', tone: 'yellow',
     goal: 'หาผลบวกที่ไม่เกิน 20 โดยเริ่มจากจำนวนที่มากกว่า แล้วนับต่อ รวมถึงการบวกจำนวนเดียวกันและการบวกสามจำนวน',
     teach: [
-      { t: 'ยินดีต้อนรับสู่ <b>เมืองบวกลบยี่สิบ</b>! ตอนนี้เรานับถึง 20 ได้แล้ว มาบวกลบกัน', s: 'ยินดีต้อนรับสู่เมืองบวกลบยี่สิบ มาบวกลบกัน', v: el => el.append(mascot('wow', 'big')) },
+      { t: 'ยินดีต้อนรับสู่ <b>เมืองบวกลบยี่สิบ</b>! ตอนนี้เรานับถึง 20 ได้แล้ว มาบวกลบกัน', s: 'ยินดีต้อนรับสู่เมืองบวกลบยี่สิบ มาบวกลบกัน', v: el => el.append(mascot('wave', 'big')) },
       { t: '9 + 4: เริ่มที่ <b>9</b> แล้ว<b>นับต่อ</b>อีก 4 — กดนับต่อทีละ 1', s: 'เก้า บวก สี่ เริ่มที่เก้า แล้วนับต่ออีกสี่ กดนับต่อทีละหนึ่ง', v: el => el.append(countOnTap(9, 4)) },
       { t: 'เริ่มจาก<b>จำนวนที่มากกว่า</b>จะนับน้อยกว่า: 2 + 11 เริ่มที่ 11 นับต่ออีก 2', s: 'เริ่มจากจำนวนที่มากกว่าจะนับน้อยกว่า', v: el => el.append(countOnTap(2, 11)) },
       { t: '<b>บวกจำนวนเดียวกัน</b> เช่น 6 + 6 = 12 ลองกด + − เปลี่ยนจำนวนดู', s: 'บวกจำนวนเดียวกัน ลองกดบวกลบเปลี่ยนจำนวนดู', v: el => el.append(doublesDemo(6)) },
@@ -52870,7 +52920,7 @@ const LESSONS_CH6 = [
   { id: 231, title: 'การอ่านแผนภูมิรูปภาพอย่างง่าย', short: 'แผนภูมิอย่างง่าย', tone: 'mint',
     goal: 'จัดรูปภาพชนิดเดียวกันเป็นแผนภูมิรูปภาพ และอ่านจำนวนของแต่ละชนิดจากแผนภูมิได้',
     teach: [
-      { t: 'ยินดีต้อนรับสู่ <b>เมืองแผนภูมิ</b>! มาเรียนวิธีนับของหลายชนิดให้ง่ายขึ้นกัน', s: 'ยินดีต้อนรับสู่เมืองแผนภูมิ มาเรียนวิธีนับของหลายชนิดให้ง่ายขึ้นกัน', v: el => el.append(mascot('wow', 'big')) },
+      { t: 'ยินดีต้อนรับสู่ <b>เมืองแผนภูมิ</b>! มาเรียนวิธีนับของหลายชนิดให้ง่ายขึ้นกัน', s: 'ยินดีต้อนรับสู่เมืองแผนภูมิ มาเรียนวิธีนับของหลายชนิดให้ง่ายขึ้นกัน', v: el => el.append(mascot('wave', 'big')) },
       { t: 'แม่ค้าขายผักหลายชนิดปนกัน นับยากใช่ไหม? <b>แตะปุ่ม</b>เพื่อจัดเรียง', s: 'แม่ค้าขายผักหลายชนิดปนกัน นับยากใช่ไหม แตะปุ่มเพื่อจัดเรียง', v: el => el.append(sortToChart(C_VEG)) },
       { t: 'ภาพที่จัดเรียงแบบนี้เรียกว่า <span class="hl">แผนภูมิรูปภาพ</span> มี<b>ชื่อแผนภูมิ</b>อยู่ด้านบน และ<b>ชื่อแต่ละชนิด</b>อยู่ใต้แถว', v: el => el.append(chartNode(C_VEG)) },
       { t: '<b>แตะแต่ละแถว</b>เพื่อนับว่าสัตว์น้ำแต่ละชนิดมีกี่ตัว', s: 'แตะแต่ละแถวเพื่อนับว่าสัตว์น้ำแต่ละชนิดมีกี่ตัว', v: el => el.append(rowCounter(C_SEA)) },
@@ -53022,7 +53072,7 @@ const LESSONS_CH7 = [
   { id: 241, title: 'การวัดน้ำหนักโดยใช้เครื่องชั่งสองแขนอย่างง่าย', short: 'เครื่องชั่งสองแขน', tone: 'yellow',
     goal: 'เปรียบเทียบน้ำหนักโดยใช้เครื่องชั่งสองแขน ใช้คำว่า หนักกว่า เบากว่า หนักเท่ากับ และวัดน้ำหนักด้วยหน่วยที่ไม่ใช่หน่วยมาตรฐาน',
     teach: [
-      { t: 'ยินดีต้อนรับสู่ <b>เมืองตาชั่ง</b>! วันนี้เราจะมาชั่งน้ำหนักของสิ่งต่าง ๆ กัน', s: 'ยินดีต้อนรับสู่เมืองตาชั่ง วันนี้เราจะมาชั่งน้ำหนักของสิ่งต่าง ๆ กัน', v: el => el.append(mascot('wow', 'big')) },
+      { t: 'ยินดีต้อนรับสู่ <b>เมืองตาชั่ง</b>! วันนี้เราจะมาชั่งน้ำหนักของสิ่งต่าง ๆ กัน', s: 'ยินดีต้อนรับสู่เมืองตาชั่ง วันนี้เราจะมาชั่งน้ำหนักของสิ่งต่าง ๆ กัน', v: el => el.append(mascot('wave', 'big')) },
       { t: '<b>เครื่องชั่งสองแขน</b>: ข้างที่<b>ต่ำลง</b>หนักกว่า ข้างที่<b>ยกขึ้น</b>เบากว่า — กดเปลี่ยนของแต่ละข้างดูนะ', s: 'เครื่องชั่งสองแขน ข้างที่ต่ำลงหนักกว่า ข้างที่ยกขึ้นเบากว่า กดเปลี่ยนของดูนะ', v: el => el.append(balanceLab([{ ...W.durian, w: 5 }, { ...W.banana, w: 2 }, { ...W.apple, w: 1 }, { ...W.orange, w: 1 }, { ...W.pineapple, w: 3 }])) },
       { t: 'ถ้าเครื่องชั่ง<b>อยู่ในแนวระดับ</b> แปลว่าสองข้าง<span class="hl">หนักเท่ากัน</span>', v: el => el.append(balance({ e: 'tomato', n: 3 }, { e: 'chompoo', n: 3 }, { wl: 1, wr: 1, labels: ['มะเขือเทศ', 'ชมพู่'] }), h('div', { class: 'word', style: { fontSize: 'clamp(18px,2.3vw,26px)' } }, 'มะเขือเทศ หนักเท่ากับ ชมพู่')) },
       { t: 'ใช้<b>ลูกแก้ว</b>ชั่งได้ด้วย: ใส่ลูกแก้วจนเครื่องชั่งสมดุล แล้วนับว่ากี่ลูก', s: 'ใช้ลูกแก้วชั่งได้ด้วย ใส่ลูกแก้วจนเครื่องชั่งสมดุล แล้วนับว่ากี่ลูก', v: el => el.append(marbleLab(W.orange, 6)) }
@@ -53204,7 +53254,7 @@ const LESSONS_CH8 = [
   { id: 251, title: 'การบอกตำแหน่งของสิ่งต่าง ๆ', short: 'บอกตำแหน่ง', tone: 'sky',
     goal: 'บอกตำแหน่งของสิ่งต่าง ๆ โดยใช้คำว่า ข้างซ้าย ข้างขวา ตรงกลาง ระหว่าง ข้างหน้า ข้างหลัง',
     teach: [
-      { t: 'ยินดีต้อนรับสู่ <b>ภาคเรียนที่ 2</b> และ <b>เมืองตำแหน่ง</b>! มาบอกว่าใครอยู่ตรงไหนกัน', s: 'ยินดีต้อนรับสู่ภาคเรียนที่สอง และเมืองตำแหน่ง มาบอกว่าใครอยู่ตรงไหนกัน', v: el => el.append(mascot('wow', 'big')) },
+      { t: 'ยินดีต้อนรับสู่ <b>ภาคเรียนที่ 2</b> และ <b>เมืองตำแหน่ง</b>! มาบอกว่าใครอยู่ตรงไหนกัน', s: 'ยินดีต้อนรับสู่ภาคเรียนที่สอง และเมืองตำแหน่ง มาบอกว่าใครอยู่ตรงไหนกัน', v: el => el.append(mascot('wave', 'big')) },
       { t: '<b>ข้างซ้าย</b> = ทางมือซ้ายของเรา · <b>ข้างขวา</b> = ทางมือขวาของเรา — <b>แตะเด็กแต่ละคน</b>ดูนะ', s: 'ข้างซ้ายคือทางมือซ้ายของเรา ข้างขวาคือทางมือขวาของเรา แตะเด็กแต่ละคนดูนะ', v: el => el.append(lineTap(WS8_LINE)) },
       { t: '<b>ข้างหน้า</b> = แถวที่อยู่ใกล้เรา · <b>ข้างหลัง</b> = แถวที่อยู่ไกลออกไป — แตะดูได้เลย', s: 'ข้างหน้าคือแถวที่อยู่ใกล้เรา ข้างหลังคือแถวที่อยู่ไกลออกไป แตะดูได้เลย', v: el => el.append(gridTap(WS8_GRID)) }
     ],
@@ -54517,7 +54567,7 @@ const LESSONS_P2C1 = [
   { id: 41, place: 'หาดนับกระโดด', title: 'การนับทีละ 2 และทีละ 5', short: 'นับทีละ 2 ทีละ 5', tone: 'sky',
     goal: 'นับเพิ่มทีละ 2 และทีละ 5 เพื่อบอกจำนวนของสิ่งต่าง ๆ ได้อย่างรวดเร็ว',
     teach: [
-      { t: 'ยินดีต้อนรับสู่ <b>ชายหาด ป.2</b>! ด่านแรก <b>หาดนับกระโดด</b> มาฝึกนับทีละหลาย ๆ กัน', s: 'ยินดีต้อนรับสู่ชายหาด ป สอง ด่านแรก หาดนับกระโดด มาฝึกนับทีละหลาย ๆ กัน', v: el => el.append(mascot('wow', 'big')) },
+      { t: 'ยินดีต้อนรับสู่ <b>ชายหาด ป.2</b>! ด่านแรก <b>หาดนับกระโดด</b> มาฝึกนับทีละหลาย ๆ กัน', s: 'ยินดีต้อนรับสู่ชายหาด ป สอง ด่านแรก หาดนับกระโดด มาฝึกนับทีละหลาย ๆ กัน', v: el => el.append(mascot('wave', 'big')) },
       { t: 'จัดของเป็นกลุ่มละ 2 แล้ว<b>นับทีละ 2</b>: 2, 4, 6, 8, … <b>แตะปุ่ม</b>นับดูนะ', s: 'จัดของเป็นกลุ่มละสอง แล้วนับทีละสอง แตะปุ่มนับดูนะ', v: el => el.append(skipDemo('strawberry', 14, 2)) },
       { t: 'จัดเป็นกลุ่มละ 5 แล้ว<b>นับทีละ 5</b>: 5, 10, 15, 20, …', s: 'จัดเป็นกลุ่มละห้า แล้วนับทีละห้า', v: el => el.append(skipDemo('fish', 25, 5)) },
       { t: 'นับทีละ 2 ทีละ 5 เร็วกว่านับทีละ 1 เยอะเลย!', v: el => el.append(numStrip([2, 4, 6, 8, 10, 12], [], { step: 2 }), numStrip([5, 10, 15, 20, 25, 30], [], { step: 5 })) }
@@ -54737,7 +54787,7 @@ const LESSONS_P3C1 = [
   { id: 101, place: 'ป่าหมื่นใบไม้', title: 'จำนวนนับไม่เกิน 10,000', short: 'จำนวนไม่เกิน 10,000', tone: 'mint',
     goal: 'บอกจำนวน อ่านและเขียนตัวเลขฮินดูอารบิก ตัวเลขไทย ตัวหนังสือ แสดงจำนวนนับไม่เกิน 10,000 ได้',
     teach: [
-      { t: 'ยินดีต้อนรับสู่ <b>ป่าดิบชื้น ป.3</b>! ด่านแรก <b>ป่าหมื่นใบไม้</b> มารู้จักจำนวนที่ใหญ่ขึ้นกัน', s: 'ยินดีต้อนรับสู่ป่าดิบชื้น ป สาม ด่านแรก ป่าหมื่นใบไม้ มารู้จักจำนวนที่ใหญ่ขึ้นกัน', v: el => el.append(mascot('wow', 'big')) },
+      { t: 'ยินดีต้อนรับสู่ <b>ป่าดิบชื้น ป.3</b>! ด่านแรก <b>ป่าหมื่นใบไม้</b> มารู้จักจำนวนที่ใหญ่ขึ้นกัน', s: 'ยินดีต้อนรับสู่ป่าดิบชื้น ป สาม ด่านแรก ป่าหมื่นใบไม้ มารู้จักจำนวนที่ใหญ่ขึ้นกัน', v: el => el.append(mascot('wave', 'big')) },
       { t: 'นับเพิ่ม<b>ทีละพัน</b>: 1,000 2,000 3,000 … กดดูทีละจำนวน', s: 'นับเพิ่มทีละพัน กดดูทีละจำนวน', v: el => el.append(hopStrip(1000, 1000, 10)) },
       { t: '<b>สิบพัน</b> เท่ากับ <span class="hl">หนึ่งหมื่น</span> เขียน 10,000 ตัวเลขไทย ๑๐,๐๐๐', s: 'สิบพัน เท่ากับหนึ่งหมื่น', v: el => el.append(abacus(10000, { rods: 5 }), triple100(10000)) },
       { t: 'เครื่องมือใหม่: <b>ลูกคิด</b> แต่ละแกนคือ 1 หลัก <b>แตะแกน</b>หรือกด + − สร้างจำนวนดูนะ', s: 'เครื่องมือใหม่ ลูกคิด แต่ละแกนคือหนึ่งหลัก แตะแกนหรือกดบวกลบ สร้างจำนวนดูนะ', v: el => el.append(abacusMachine(3456, 4)) },
@@ -80046,7 +80096,7 @@ function levelToken(L, i, state, opts = {}) {
   const tok = h('div', { class: 'token' }, state === 'locked' ? icon('lock') : L.boss ? icon('crown') : L.bonus ? icon('star') : h('span', { class: 'n' }, L.no));
   const stand = h('div', { class: 'stand' }, h('div', { class: 'ground' }), tok, state === 'done' ? h('span', { class: 'tag' }, icon('check')) : null);
   const el = h(opts.static ? 'div' : 'button', { class: `lvl ${state}${L.bonus ? ' bonus' : ''}${L.boss ? ' boss' : ''}`, style: { ...toneVars(L), '--fd': (i % 4) * .5 + 's' }, 'aria-label': `${kindLabel(L)} ${L.short}` },
-    state === 'current' && !opts.static ? h('div', { class: 'pin' }, mascot('happy')) : null,
+    state === 'current' && !opts.static ? h('div', { class: 'pin' }, mascot('hero')) : null, /* v461 Stella ถือธง */
     stand,
     opts.static ? null : h('div', { class: 'stars' }, [0, 1, 2].map(k => starArt(k < st))),
     opts.static ? null : h('div', { class: 'name' + (L.place ? ' place' : '') }, L.place ? [h('b', null, L.place), h('small', null, L.short)] : L.short));
@@ -80660,13 +80710,13 @@ function startTeach(li, at = 0, seen = false) {
     const card = h('div', { class: 'card stage-card teach-card', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, bub, vis);
     stage.append(h('div', { class: 'screen teach' + (dir < 0 ? ' back' : '') }, card, hint));
     if (i < L.teach.length) {
-      const s = L.teach[i]; bub.set(s.t, null, 'happy'); window.__teachBub = bub; mountStep(s); say(s.s || s.t);
+      const s = L.teach[i]; bub.set(s.t, null, i === 0 ? 'wave' : 'happy'); /* v462 Stella โบกมือหน้าแรก */ window.__teachBub = bub; mountStep(s); say(s.s || s.t);
       if (vis.querySelector('.ia, button, canvas, .tappable')) bub.querySelector('.speech').insertBefore(h('button', { class: 'btn sm restart ia', 'aria-label': 'เริ่มใหม่', onclick: e => { e.stopPropagation(); sfx.page(); mountStep(s); vis.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 300 }); } }, icon('replay'), 'เริ่มใหม่'), bub.querySelector('.spk'));
       next.firstChild.textContent = 'ถัดไป';
     } else {
       gate = null; setLock(false);
-      bub.set('เก่งมาก! เรียนครบแล้ว ไปเล่นเกมผ่านด่านกันเลย', 'good', 'wow'); say('เก่งมาก เรียนครบแล้ว ไปเล่นเกมผ่านด่านกันเลย');
-      vis.append(h('div', { class: 'colstack' }, mascot('wow', 'big'), h('button', { class: 'btn accent lg ia', onclick: e => { e.stopPropagation(); startGame(li); } }, icon('game'), 'เริ่มเกม')));
+      bub.set('เก่งมาก! เรียนครบแล้ว ไปเล่นเกมผ่านด่านกันเลย', 'good', 'celebrate'); say('เก่งมาก เรียนครบแล้ว ไปเล่นเกมผ่านด่านกันเลย');
+      vis.append(h('div', { class: 'colstack' }, mascot('celebrate', 'big'), h('button', { class: 'btn accent lg ia', onclick: e => { e.stopPropagation(); startGame(li); } }, icon('game'), 'เริ่มเกม')));
       hint.style.visibility = 'hidden';
       next.firstChild.textContent = 'เริ่มเกม';
     }
@@ -81068,7 +81118,7 @@ function startGame(li) {
           done = true; qh && qh.done(); markAns(body, true); if (!attempts) firstTry++; else missed.push(q.say || q.prompt);
           sfx.ok(); const praise = pick(['ถูกต้อง! เก่งมาก', 'เยี่ยมไปเลย!', 'สุดยอด!', 'ถูกต้องแล้ว เก่งจัง']);
           const why = attempts && lastWhy ? `<div class="whyx"><b>ทำไมคำตอบก่อนหน้านี้ผิด</b> ${lastWhy}</div>` : ''; // wrong first, right later → still explain the mistake (ผู้ใช้ขอ)
-          if (why) { bub.set(why, 'fix', 'wow'); say(String(lastWhy).replace(/<[^>]+>/g, '')); } /* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก → ไม่ต้องมีโจทย์และคำชม เหลือแค่คำอธิบาย บนพื้นสีแดงอ่อน */
+          if (why) { bub.set(why, 'fix', 'proud'); say(String(lastWhy).replace(/<[^>]+>/g, '')); } /* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก → ไม่ต้องมีโจทย์และคำชม เหลือแค่คำอธิบาย บนพื้นสีแดงอ่อน */
           else { bub.set(q.prompt + `<div class="bsub">${attempts ? 'ถูกต้องแล้ว! แก้ได้เก่งมาก' : praise}</div>`, 'good', 'wow'); say(attempts ? 'ถูกต้องแล้ว' : praise); }
           try { ctx.onRight && ctx.onRight(); } catch (e) { console.warn('onRight', e); } // a failing after-effect must never block “ข้อต่อไป”
           card.querySelectorAll('.ans').forEach(a => a.reveal && a.classList.add('done'));
@@ -81082,7 +81132,7 @@ function startGame(li) {
           attempts++; { const pk = ctx.__pick; ctx.__pick = null; const hs = hint ? String(hint) : ''; if (hs || pk) lastWhy = (pk && pk.length < 60 ? `เลือก “${pk}” ซึ่งไม่ถูก` + (hs ? ' — ' : '') : '') + hs; } sfx.no(); markAns(body, false); const r = tryStep(attempts, hint, body); if (qh && qh.hint && hint && !hintLeaks(String(hint), body)) qh.hint(hint); /* v208: ? บอกคำใบ้หลังตอบผิด */
           if (r.reveal) { // 3rd wrong try: show the answer, then move on
             done = true; qh && qh.done(); missed.push(q.say || q.prompt); revealAll(body, ctx, q); awaiting = true;
-            bub.set(q.prompt + `<div class="bsub">${r.html}</div>`, 'bad', 'think'); say(r.say);
+            bub.set(q.prompt + `<div class="bsub">${r.html}</div>`, 'bad', 'oops'); say(r.say);
             pbar.firstChild.style.width = ((i + 1) / qs.length * 100) + '%';
             document.body.append(h('div', { class: 'sheet rv-sheet' }, h('span', { class: 'ok' }, icon('eye')), h('span', { class: 't' }, 'ดูเฉลยแล้ว จำไว้นะ'),
               h('button', { class: 'btn primary', onclick: e => { e.stopPropagation(); advance(); } }, h('span', null, i + 1 < qs.length ? 'ข้อต่อไป' : 'ดูผล'), icon(i + 1 < qs.length ? 'right' : 'trophy'))));
@@ -81110,7 +81160,7 @@ function startGame(li) {
     const msg = stars === 3 ? 'ยอดเยี่ยม! ผ่านด่านแบบเต็มดาว' : stars === 2 ? 'เก่งมาก! ผ่านด่านแล้ว' : 'ผ่านด่านแล้ว!';
     say(msg + (stars < 3 ? ' ลองเล่นอีกครั้งเพื่อเก็บดาวเพิ่มนะ' : ''));
     stage.append(h('div', { class: 'screen result' },
-      h('div', { class: 'halo' }, mascot('wow', 'big react-hop')),
+      h('div', { class: 'halo' }, mascot('celebrate', 'big react-hop')),
       h('div', { class: 'bigstars' }, [0, 1, 2].map(k => { const s = starArt(k < stars); s.style.animationDelay = 300 + k * 220 + 'ms'; return s; })),
       h('h2', null, msg),
       h('div', { class: 'sub' }, `ตอบถูกตั้งแต่ครั้งแรก ${firstTry} จาก ${qs.length} ข้อ`, stars < 3 ? ' · เล่นอีกครั้งเพื่อเก็บดาวเพิ่มได้' : ''),
