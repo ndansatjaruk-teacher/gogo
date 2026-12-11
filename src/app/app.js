@@ -1105,7 +1105,8 @@ function startGame(li) {
           done = true; qh && qh.done(); markAns(body, true); if (!attempts) firstTry++; else missed.push(q.say || q.prompt);
           sfx.ok(); const praise = pick(['ถูกต้อง! เก่งมาก', 'เยี่ยมไปเลย!', 'สุดยอด!', 'ถูกต้องแล้ว เก่งจัง']);
           const why = attempts && lastWhy ? `<div class="whyx"><b>ทำไมคำตอบก่อนหน้านี้ผิด</b> ${lastWhy}</div>` : ''; // wrong first, right later → still explain the mistake (ผู้ใช้ขอ)
-          bub.set(q.prompt + `<div class="bsub">${attempts ? 'ถูกต้องแล้ว! แก้ได้เก่งมาก' : praise}${why}</div>`, 'good', 'wow'); say(attempts ? 'ถูกต้องแล้ว ' + String(lastWhy || '').replace(/<[^>]+>/g, '') : praise);
+          if (why) { bub.set(why, 'fix', 'wow'); say(String(lastWhy).replace(/<[^>]+>/g, '')); } /* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก → ไม่ต้องมีโจทย์และคำชม เหลือแค่คำอธิบาย บนพื้นสีแดงอ่อน */
+          else { bub.set(q.prompt + `<div class="bsub">${attempts ? 'ถูกต้องแล้ว! แก้ได้เก่งมาก' : praise}</div>`, 'good', 'wow'); say(attempts ? 'ถูกต้องแล้ว' : praise); }
           try { ctx.onRight && ctx.onRight(); } catch (e) { console.warn('onRight', e); } // a failing after-effect must never block “ข้อต่อไป”
           card.querySelectorAll('.ans').forEach(a => a.reveal && a.classList.add('done'));
           awaiting = true;

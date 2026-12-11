@@ -5655,3 +5655,9 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .cns-rt{font-size:11.5px}
 .gtbl.sm{font-size:15px}
 .w3toolopts .v3tl .v3mini{width:72px}.w3toolopts .v3mini .v3jug,.w3toolopts .v3tl .v3mini svg.v3jug{height:100px!important} /* v450: รูปเครื่องตวงในตัวเลือกเล็กมาก ขีดบอกปริมาตรอ่านไม่ออก */
+/* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก — กล่องคำอธิบายสีแดงอ่อนเดียวกับตัวเลือกที่ผิด (.opt.wrong) ไม่มีโจทย์/คำชม */
+.speech.fix,.tutor.in-card .speech.fix{background:var(--coral-soft);box-shadow:inset 0 0 0 1.5px #F5C7CC;padding:6px 12px}
+.speech.fix .whyx,.fnote.fixb .whyx{margin:0;padding:0;background:none;box-shadow:none;font-size:1em}
+.speech.fix .whyx b,.fnote.fixb .whyx b{color:var(--coral-2)}
+.fnote.fixb{background:var(--coral-soft)!important;box-shadow:inset 0 0 0 1.5px #F5C7CC!important}
+.fnote.fixb .whyx-d{margin-top:6px}
