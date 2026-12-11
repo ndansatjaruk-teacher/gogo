@@ -5696,3 +5696,29 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .c7lab-row{gap:10px;flex-wrap:wrap;justify-content:center}
 .c7lab-b{display:inline-flex;align-items:center;gap:6px;font-size:17px}
 .c7lab-b.on{box-shadow:inset 0 0 0 2.5px #1B8862;background:#E8F8EF}
+/* v458 คำอธิบายจัดวางเฉพาะเรื่อง (nxRows / nxEq / nxVs) */
+.nx{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;font-size:1.1em}
+.nx-h{font-weight:800;color:var(--ink-2);font-size:.92em}
+.nx-t{border-collapse:collapse}
+.nx-t td{padding:3px 6px;vertical-align:middle}
+.nx-t td.k{color:var(--ink);font-weight:500}
+.nx-t td.v{text-align:right;font-weight:800;font-family:var(--font-num);white-space:nowrap;padding-left:14px}
+.nx-t td.n{color:var(--ink-2);font-size:.9em;padding-left:10px}
+.nx-t td.op{color:var(--ink-2);font-weight:800;text-align:center;width:1.1em}
+.nx-t tr.tot td{border-top:2.5px solid var(--ink);padding-top:8px}
+.nx-t tr.em td.v{color:#1B8862}
+.nx-t tr.bad td.v{color:#D23F4E}
+.nx-t b.ring{display:inline-flex;align-items:center;justify-content:center;min-width:2.6em;height:2em;border-radius:999px;box-shadow:inset 0 0 0 2.5px #E5487A;color:#C2185B;padding:0 .45em}
+.nx-t.nx-eq td.l{text-align:right;font-weight:700;white-space:nowrap}
+.nx-t.nx-eq td.r{text-align:left;font-weight:700;white-space:nowrap}
+.nx-t.nx-eq td.op{color:var(--ink)}
+.nx-t tr.rel td{text-align:center;font-weight:800;color:#C2185B;padding:4px 0}
+.nx-f{font-weight:700}
+.nx-f.s{font-weight:500;color:var(--ink-2);font-size:.95em}
+.fnote .nx b{color:inherit}
+/* v458: หน้าลงมือเอง ข้อความแบ่งบรรทัดธรรมดา (ไม่มีจุด ไม่มีกล่องฟ้าแต่ละบรรทัด) */
+.fnote.stg.stg-hands .stg-line{background:none!important;box-shadow:none!important;padding:2px 0!important;text-align:left}
+.fnote.stg.stg-hands .stg-line::before{content:none!important}
+.fnote.stg.stg-hands .stg-line + .stg-line{margin-top:6px}
+.fnote.stg.stg-hands .stg-line:last-child:not(:first-child){font-weight:700}
+.nx-clk{display:flex;align-items:flex-start;gap:6px;font-family:var(--font-num)}.nx-clk span{display:flex;flex-direction:column;align-items:center}.nx-clk b{font-size:1.9em;line-height:1.1}.nx-clk b.c{font-size:1.9em;line-height:1.1}.nx-clk i{font-style:normal;font-size:.8em;color:var(--ink-2);font-weight:700}

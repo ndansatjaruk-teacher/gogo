@@ -87,7 +87,7 @@ function simPerp() {
   const big = h('div', { class: 'fbig g6big' }), out = fNote();
   const fig = dragFig(st, s => ({ arcs: [1, 2, 3, 4], vals: { 1: true, 2: true, 3: true, 4: true }, hl: s.phi === 90 ? { 1: 'c', 2: 'c', 3: 'c', 4: 'c' } : { 2: 'a', 3: 'a', 1: 'b', 4: 'b' } }), { onChange: () => { info(); syncAll(); }, snap90: true });
   const info = () => { const p = st.phi; big.innerHTML = p === 90 ? '<b class="g6ok">AB ⊥ CD</b> (ตั้งฉากกัน)' : `มุมที่เกิดขึ้น ${p}° และ ${180 - p}°`;
-    out.innerHTML = p === 90 ? 'มุมทั้ง 4 มุมเป็น<b>มุมฉาก (90°)</b> → เส้นตรงสองเส้น<b>ตั้งฉากกัน</b> เขียน AB ⊥ CD' : `ยังไม่ตั้งฉาก — มุมคู่ที่อยู่ติดกันรวมกันได้ 180° (${p} + ${180 - p}) ลาก<b>จุดสีม่วง</b>ให้ได้ 90°`; };
+    out.innerHTML = p === 90 ? nxRows([{ k: 'มุมทั้ง 4 มุม', v: '90° (มุมฉาก)', hi: 1 }], ['เส้นตรงสองเส้นตั้งฉากกัน', 'เขียนว่า AB ⊥ CD']) : nxRows([{ k: 'มุมคู่ที่อยู่ติดกัน', v: `${p}° + ${180 - p}° = 180°` }], ['ยังไม่ตั้งฉาก', 'ลากจุดสีม่วงให้ได้ 90°']); }; /* v458 */
   const sp = g6step('มุม (องศา)', () => st.phi, x => st.phi = x, 25, 155, () => { fig.draw(); info(); });
   const syncAll = () => sp.sync(); info();
   return h('div', { class: 'colstack' }, big, fig, sp, out);
@@ -98,7 +98,7 @@ function simParLines() {
   const big = h('div', { class: 'fbig g6big' }), out = fNote();
   const fig = dragFig(st, s => ({ par: s.lines[1].t === 0 }), { onChange: () => { info(); syncAll(); } });
   const info = () => { const t = st.lines[1].t; big.innerHTML = t === 0 ? '<b class="g6ok">AB // CD</b> (ขนานกัน)' : 'AB กับ CD <b>ไม่ขนานกัน</b>';
-    out.innerHTML = t === 0 ? 'ระยะห่างทุกที่<b>เท่ากัน</b> → ลากต่อออกไปเท่าไรก็<b>ไม่ตัดกัน</b> = เส้นขนาน (สัญลักษณ์ //) · ระยะห่างวัดตาม<b>แนวตั้งฉาก</b>' : 'ระยะห่างแต่ละที่<b>ไม่เท่ากัน</b> ถ้าลากต่อออกไปจะตัดกัน — ลาก<b>จุดสีฟ้า</b>ให้ระยะห่างเท่ากันทุกที่'; };
+    out.innerHTML = t === 0 ? nxRows([{ k: 'ระยะห่างทุกที่', v: 'เท่ากัน', hi: 1 }, { k: 'ลากต่อออกไป', v: 'ไม่ตัดกัน' }], ['จึงเป็นเส้นขนาน เขียนว่า AB // CD', 'ระยะห่างวัดตามแนวตั้งฉาก']) : nxRows([{ k: 'ระยะห่างแต่ละที่', v: 'ไม่เท่ากัน', bad: 1 }, { k: 'ลากต่อออกไป', v: 'จะตัดกัน' }], 'ลากจุดสีฟ้าให้ระยะห่างเท่ากันทุกที่'); }; /* v458 */
   const sp = g6step('เอียงเส้น CD', () => st.lines[1].t, x => st.lines[1].t = x, -15, 15, () => { fig.draw(); info(); });
   const syncAll = () => sp.sync(); info();
   return h('div', { class: 'colstack' }, big, fig, sp, out);
@@ -110,12 +110,12 @@ function simAngles8(groups = ['int', 'ext', 'alt', 'side']) {
   const draw = () => { box.innerHTML = transFig({ ...st, hl, arcs: Object.keys(hl).map(Number) }); };
   const G = { int: ['มุมภายใน', () => { hl = {}; G6_INT.forEach(k => hl[k] = 'b'); return 'มุม 3 4 5 6 อยู่<b>ระหว่าง</b>เส้น AB กับ CD = <b>มุมภายใน</b>'; }],
     ext: ['มุมภายนอก', () => { hl = {}; [1, 2, 7, 8].forEach(k => hl[k] = 'd'); return 'มุม 1 2 7 8 อยู่<b>นอก</b>เส้นคู่นั้น = <b>มุมภายนอก</b>'; }],
-    alt: ['มุมแย้ง', () => { hl = { 3: 'a', 6: 'a', 4: 'c', 5: 'c' }; return '<b>มุมแย้ง</b> = มุมภายในที่อยู่<b>คนละข้าง</b>ของเส้นตัด และอยู่คนละเส้น (รูปตัว Z): <b>3 กับ 6</b> — <b>4 กับ 5</b>'; }],
-    side: ['มุมภายในบนข้างเดียวกัน', () => { hl = { 3: 'a', 5: 'a', 4: 'c', 6: 'c' }; return '<b>มุมภายในที่อยู่บนข้างเดียวกันของเส้นตัด</b> (รูปตัว C/U): <b>3 กับ 5</b> — <b>4 กับ 6</b>'; }],
-    corr: ['มุมภายนอก-ภายในตรงข้าม', () => { hl = { 1: 'a', 5: 'a', 4: 'c', 8: 'c' }; return '<b>มุมภายนอกและมุมภายในที่อยู่ตรงข้ามบนข้างเดียวกันของเส้นตัด</b> (รูปตัว F): 1 กับ 5 — 4 กับ 8'; }] };
+    alt: ['มุมแย้ง', () => { hl = { 3: 'a', 6: 'a', 4: 'c', 5: 'c' }; return nxRows([{ k: 'คู่ที่ 1', v: 'มุม 3 กับ มุม 6' }, { k: 'คู่ที่ 2', v: 'มุม 4 กับ มุม 5' }], ['มุมภายใน คนละข้างของเส้นตัด', 'เป็นรูปตัว Z'], { head: 'มุมแย้ง' }); } /* v458 */],
+    side: ['มุมภายในบนข้างเดียวกัน', () => { hl = { 3: 'a', 5: 'a', 4: 'c', 6: 'c' }; return nxRows([{ k: 'คู่ที่ 1', v: 'มุม 3 กับ มุม 5' }, { k: 'คู่ที่ 2', v: 'มุม 4 กับ มุม 6' }], ['มุมภายใน อยู่ข้างเดียวกันของเส้นตัด', 'เป็นรูปตัว C หรือ U'], { head: 'มุมภายในบนข้างเดียวกัน' }); } /* v458 */],
+    corr: ['มุมภายนอก-ภายในตรงข้าม', () => { hl = { 1: 'a', 5: 'a', 4: 'c', 8: 'c' }; return nxRows([{ k: 'คู่ที่ 1', v: 'มุม 1 กับ มุม 5' }, { k: 'คู่ที่ 2', v: 'มุม 4 กับ มุม 8' }], ['มุมภายนอกกับมุมภายในที่อยู่ตรงข้าม', 'ข้างเดียวกันของเส้นตัด เป็นรูปตัว F'], { head: 'มุมภายนอก-ภายในตรงข้าม' }); } /* v458 */] };
   box.addEventListener('click', e => { const w = e.target.closest('.g6w'); if (!w) return; e.stopPropagation(); const k = +w.dataset.k, nm = G6_INT.includes(k) ? 'มุมภายใน' : 'มุมภายนอก', a = g6partner(k, 'alt'), s2 = g6partner(k, 'side');
     hl = { [k]: 'a' }; if (a) hl[a] = 'c'; if (s2) hl[s2] = 'b'; draw(); sfx.pop(k);
-    out.innerHTML = `มุม ${k} เป็น<b>${nm}</b>` + (a ? ` — มุมแย้งของมุม ${k} คือ <b style="color:${G6COL.c}">มุม ${a}</b> — มุมภายในบนข้างเดียวกันคือ <b style="color:${G6COL.b}">มุม ${s2}</b>` : ` — มุมตรงข้ามของมุม ${k} คือมุม ${g6partner(k, 'vert')}`); });
+    out.innerHTML = nxRows([{ k: `มุม ${k}`, v: nm }, ...(a ? [{ k: 'มุมแย้ง', v: `<b style="color:${G6COL.c}">มุม ${a}</b>` }, { k: 'มุมภายในบนข้างเดียวกัน', v: `<b style="color:${G6COL.b}">มุม ${s2}</b>` }] : [{ k: 'มุมตรงข้าม', v: `มุม ${g6partner(k, 'vert')}` }])], ''); }); /* v458 */
   const btns = h('div', { class: 'rowstack' }, ...groups.map(g => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); out.innerHTML = G[g][1](); draw(); sfx.page(); } }, G[g][0])));
   draw(); out.innerHTML = 'เส้น EF <b>ตัดขวาง</b>เส้น AB และ CD เกิดมุม <b>8 มุม</b> — กดปุ่มดูกลุ่มมุม หรือ<b>แตะมุม</b>ที่อยากรู้';
   return h('div', { class: 'colstack' }, box, btns, out);
@@ -127,7 +127,7 @@ function simProp(kind = 'side') {
   const fig = dragFig(st, s => ({ hl: { [pair[0]]: 'a', [pair[1]]: 'a', [pair2[0]]: 'c', [pair2[1]]: 'c' }, vals: { [pair[0]]: true, [pair[1]]: true, [pair2[0]]: true, [pair2[1]]: true }, par: s.lines[1].t === 0 }), { onChange: () => { info(); syncAll(); } });
   const info = () => { const R = transGeom(st).regs, v = k => Math.round(R[k - 1].v), par = st.lines[1].t === 0;
     big.innerHTML = kind === 'side' ? `∠${pair[0]} + ∠${pair[1]} = ${v(pair[0])}° + ${v(pair[1])}° = <b class="${v(pair[0]) + v(pair[1]) === 180 ? 'g6ok' : ''}">${v(pair[0]) + v(pair[1])}°</b>` : `∠${pair[0]} = ${v(pair[0])}° · ∠${pair[1]} = ${v(pair[1])}° ${v(pair[0]) === v(pair[1]) ? '<b class="g6ok">เท่ากัน</b>' : '(ไม่เท่ากัน)'}`;
-    out.innerHTML = par ? (kind === 'side' ? '<b>AB // CD</b> → มุมภายในที่อยู่บนข้างเดียวกันของเส้นตัด<b>รวมกันได้ 180°</b> เสมอ (ลองลากเส้นตัดดู ผลรวมยังเป็น 180°)' : '<b>AB // CD</b> → <b>มุมแย้งมีขนาดเท่ากัน</b> เสมอ (ลองลากเส้นตัดดู มุมแย้งยังเท่ากัน)') : 'AB กับ CD ยังไม่ขนานกัน — ลาก<b>จุดสีฟ้า</b>หรือกดปรับ จนเส้นขนานกัน แล้วสังเกตมุม'; };
+    out.innerHTML = par ? (kind === 'side' ? nxRows([{ k: 'เส้น', v: 'AB // CD' }, { k: 'มุมภายในบนข้างเดียวกัน รวมกัน', v: '180°', hi: 1 }], 'ลองลากเส้นตัดดู ผลรวมยังเป็น 180° เสมอ') : nxRows([{ k: 'เส้น', v: 'AB // CD' }, { k: 'มุมแย้ง', v: 'เท่ากัน', hi: 1 }], 'ลองลากเส้นตัดดู มุมแย้งยังเท่ากันเสมอ')) : nxRows([{ k: 'AB กับ CD', v: 'ยังไม่ขนานกัน', bad: 1 }], ['ลากจุดสีฟ้าหรือกดปรับ จนเส้นขนานกัน', 'แล้วสังเกตมุม']); }; /* v458 */
   const sp = g6step('เอียงเส้น CD', () => st.lines[1].t, x => st.lines[1].t = x, -15, 15, () => { fig.draw(); info(); }), sp2 = g6step('มุมเส้นตัด', () => st.phi, x => st.phi = x, 35, 145, () => { fig.draw(); info(); });
   const syncAll = () => { sp.sync(); sp2.sync(); }; info();
   return h('div', { class: 'colstack' }, big, fig, h('div', { class: 'rowstack' }, sp, sp2), out);

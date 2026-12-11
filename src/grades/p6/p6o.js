@@ -60,7 +60,7 @@ function simCompass() {
     fig.innerHTML = circSVG({ W: 460, H: 320, raw: arc + `<path d="M${C[0]} ${C[1]} L${C[0] + R} ${C[1]}" stroke="#E5487A" stroke-width="2.4" stroke-dasharray="6 4"/>` + `<path d="M${C[0]} ${C[1] + 130} v-130 M${C[0] + R} ${C[1] + 130} v-130" stroke="#C98612" stroke-width="1" stroke-dasharray="3 4"/>` + ruler,
       pts: [{ p: C, name: 'O', dir: [-.7, .8], big: 1, col: '#E5487A' }], texts: [[[C[0] + R / 2, C[1] - 12], `${fmtDec(String(r))} ซม.`]],
       extra: `<path d="M${C[0]} ${C[1]} L${top[0]} ${top[1]} L${E[0]} ${E[1]}" fill="none" stroke="#6B6489" stroke-width="5" stroke-linecap="round"/><circle cx="${top[0]}" cy="${top[1]}" r="7" fill="#7E6ED6"/><circle cx="${E[0]}" cy="${E[1]}" r="4" fill="#3F8BDB"/>` });
-    out.innerHTML = `กางวงเวียนกว้าง = รัศมี = <b>${fmtDec(String(r))} ซม.</b> · ได้วงกลม O ที่มีเส้นผ่านศูนย์กลาง ${fmtDec(String(r * 2))} ซม.`; };
+    out.innerHTML = nxRows([{ k: 'กางวงเวียนกว้าง', v: `${fmtDec(String(r))} ซม.` }, { k: 'รัศมี', v: `${fmtDec(String(r))} ซม.` }, { k: 'เส้นผ่านศูนย์กลาง', v: `2 × ${fmtDec(String(r))} = ${fmtDec(String(r * 2))} ซม.`, tot: 1 }], 'ความกว้างของวงเวียน = รัศมี'); }; /* v458 */
   const spin = () => { cancelAnimationFrame(raf); const t0 = performance.now(); const f = t => { prog = Math.min(1, (t - t0) / 1400); draw(); if (prog < 1) raf = requestAnimationFrame(f); else sfx.ok(); }; raf = requestAnimationFrame(f); };
   const st = stepper('กางวงเวียน (ซม.)', () => r, x => { r = Math.max(1, Math.min(3, Math.round((r + Math.sign(x - r) * .5) * 2) / 2)); prog = 0; }, () => 0, () => 4, () => { st.sync(); draw(); });
   draw(); return h('div', { class: 'colstack' }, fig, h('div', { class: 'rowstack' }, st, h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.tap(); prog = 0; spin(); } }, icon('replay'), 'หมุนวงเวียน')), out);
@@ -107,7 +107,7 @@ function simSectors() {
     s += `<path d="M${x0 + hs} ${yb + 16} h${wv}" stroke="#E5487A" stroke-width="2"/><text x="${x0 + hs + wv / 2}" y="${yb + 34}" text-anchor="middle" class="t6-sv" fill="#E5487A">≈ ครึ่งหนึ่งของเส้นรอบวง = πr</text>
       <path d="M${x0 - 10} ${yb} v${-R}" stroke="#3F8BDB" stroke-width="2"/><text x="${x0 - 16}" y="${yb - R / 2}" text-anchor="end" class="t6-sv" fill="#3F8BDB">r</text>`;
     fig.innerHTML = `<svg viewBox="0 0 560 250" class="t6-svg" aria-hidden="true">${s}</svg>`;
-    out.innerHTML = `ตัดเป็น <b>${n}</b> ชิ้นแล้วเรียงสลับ — ยิ่งตัดมาก ยิ่งใกล้<b>รูปสี่เหลี่ยมผืนผ้า</b> ยาว πr กว้าง r → พื้นที่วงกลม = πr × r = <b>πr²</b>`; };
+    out.innerHTML = nxRows([{ k: 'ตัดเป็น', v: `${n} ชิ้น` }, { k: 'ยาว', v: 'πr' }, { k: 'กว้าง', v: 'r' }, { k: 'พื้นที่ = πr × r', v: 'πr²', tot: 1 }], 'ยิ่งตัดมาก ยิ่งใกล้รูปสี่เหลี่ยมผืนผ้า'); }; /* v458 */
   const st = stepper('จำนวนชิ้น', () => NS[ni], x => { ni = Math.max(0, Math.min(NS.length - 1, ni + Math.sign(x - NS[ni]))); }, () => 3, () => 37, () => { st.sync(); draw(); });
   draw(); return h('div', { class: 'colstack' }, fig, st, out);
 }
@@ -118,7 +118,7 @@ function simCircArea() {
     fig.innerHTML = circSVG({ W: 400, H: 260, raw: `<rect x="${C[0] - R}" y="${C[1] - R}" width="${2 * R}" height="${2 * R}" fill="none" stroke="#C98612" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M${C[0]} ${C[1] - R} V${C[1] + R} M${C[0] - R} ${C[1]} H${C[0] + R}" stroke="#C98612" stroke-width="1.2" stroke-dasharray="4 4"/><rect x="${C[0]}" y="${C[1] - R}" width="${R}" height="${R}" fill="#FFE7A3" fill-opacity=".7"/>`,
       circles: [{ c: C, r: R, fill: '#7EDDB8', op: .55 }], segs: [{ a: C, b: [C[0] - R, C[1]], col: '#3F8BDB', label: `r = ${r}`, off: 13 }], texts: [[[C[0] + R / 2, C[1] - R / 2], 'r × r']] });
     big.innerHTML = `${pi === 'f' ? fqHTML(22, 7) : '3.14'} × ${r} × ${r} = <b>${c8n(A)}</b> ตร.ซม.`;
-    out.innerHTML = `สี่เหลี่ยมจัตุรัส r × r = ${r * r} ตร.ซม. · วงกลมใหญ่กว่าประมาณ <b>3.14 เท่า</b> (ไม่ถึง 4 ช่อง) → พื้นที่ = π × r × r`; };
+    out.innerHTML = nxRows([{ k: 'สี่เหลี่ยมจัตุรัส r × r', v: `${r * r} ตร.ซม.` }, { k: 'วงกลม ≈ 3.14 เท่า', v: `≈ ${fmtDec(String(Math.round(3.14 * r * r * 100) / 100))} ตร.ซม.`, tot: 1 }], ['ไม่ถึง 4 ช่อง', 'พื้นที่วงกลม = π × r × r']); }; /* v458 */
   const bp = h('div', { class: 'rowstack' }, ...['f', 'd'].map(k => h('button', { class: 'btn sm ia', html: 'π = ' + (k === 'f' ? fqHTML(22, 7) : '3.14'), onclick: e => { e.stopPropagation(); pi = k; sfx.pop(k === 'f' ? 1 : 3); draw(); } })));
   draw(); return h('div', { class: 'colstack' }, fig, big, h('div', { class: 'rowstack' }, stepper('รัศมี (ซม.)', () => r, x => r = x, () => 1, () => 8, draw), bp), out);
 }

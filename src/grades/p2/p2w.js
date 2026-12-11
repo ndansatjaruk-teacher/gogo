@@ -143,7 +143,7 @@ function simW2Cmp(L, kind = 'kd') {
   const m = kind, out = fNote(); let sel = [];
   const g = h('div', { class: 'w2row ia' }, ...L.map(([e, n, v], i) => { const c = h('button', { class: 'g2cell w2card', html: `${w2DialSVG(v, kind, { items: [e], col: ['coral', 'mint', 'sky'][i % 3] })}<b>${n}</b>` });
     c.onclick = ev => { ev.stopPropagation(); sel = [...sel.filter(j => j !== i), i].slice(-2); g.querySelectorAll('.w2card').forEach((b, j) => b.classList.toggle('on', sel.includes(j))); sfx.tap();
-      if (sel.length === 2) { const [A, B] = sel.map(j => L[j]); out.innerHTML = `${A[1]} ${w2t(A[2], m)} <b>${A[2] > B[2] ? 'หนักกว่า' : A[2] < B[2] ? 'เบากว่า' : 'หนักเท่ากับ'}</b> ${B[1]} ${w2t(B[2], m)}`; say(out.textContent, true); teachDone(g); } }; return c; }));
+      if (sel.length === 2) { const [A, B] = sel.map(j => L[j]); { const rel = A[2] > B[2] ? 'หนักกว่า' : A[2] < B[2] ? 'เบากว่า' : 'หนักเท่ากับ'; out.innerHTML = nxVs([A[1], w2t(A[2], m)], [B[1], w2t(B[2], m)], rel, `${A[1]}${rel}${B[1]}`); } /* v458 */ say(out.textContent, true); teachDone(g); } }; return c; }));
   out.innerHTML = 'แตะตาชั่ง 2 เครื่อง เพื่อเปรียบเทียบ'; return h('div', { class: 'colstack' }, g, out);
 }
 /* different units: change both to the same unit, then compare */
@@ -153,7 +153,7 @@ function simW2Conv(pairs) {
     const [a, b, u] = pairs[k], conv = [false, false], row = h('div', { class: 'rowstack w2cv' });
     const card = (x, i) => { const c = h('button', { class: 'p2card w2cvc ia', html: `<b>${x[0]}</b><span>${x[1]}</span>` }); c.onclick = e => { e.stopPropagation(); if (conv[i]) return; conv[i] = true; sfx.pop(i + 2);
         c.innerHTML = `<b>${x[0]}</b><span>${x[1]}</span><span class="w2to">= ${w2t(x[2], u)}</span>`; c.classList.add('on');
-        if (conv[0] && conv[1]) { const w = a[2] > b[2] ? 'หนักกว่า' : a[2] < b[2] ? 'เบากว่า' : 'หนักเท่ากับ'; out.innerHTML = `${w2t(a[2], u)} กับ ${w2t(b[2], u)} → ${a[0]} <b>${w}</b> ${b[0]}`; say(out.textContent, true); k++; setTimeout(show, 1600); } }; return c; };
+        if (conv[0] && conv[1]) { const w = a[2] > b[2] ? 'หนักกว่า' : a[2] < b[2] ? 'เบากว่า' : 'หนักเท่ากับ'; out.innerHTML = nxVs([a[0], w2t(a[2], u)], [b[0], w2t(b[2], u)], w, `${a[0]}${w}${b[0]}`); /* v458 */ say(out.textContent, true); k++; setTimeout(show, 1600); } }; return c; };
     row.append(card(a, 0), h('span', { class: 'fsign' }, '?'), card(b, 1)); out.before(row); out.innerHTML = `แตะการ์ดเพื่อเปลี่ยนเป็น<b>${u === 'g' ? 'กรัม' : 'ขีด'}</b>ทั้งคู่`; };
   box.append(out); show(); return box;
 }

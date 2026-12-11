@@ -31,7 +31,7 @@ const t4mon = (d, m, y) => `${d} ${TK_MON[m]} ${y}`;
 /* ---------- sims ---------- */
 function simT4Watch() { // a real stopwatch: start / stop, then read seconds ↔ minutes
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'pw-fig' }), out = fNote(); let sec = 0, run = 0, n = 0;
-  const paint = () => { fig.innerHTML = t4WatchSVG(sec, { lab: `${Math.floor(sec / 60)}:${pad2(sec % 60)}` }); out.innerHTML = `ผ่านไป <b>${fmt(sec)} วินาที</b>` + (sec >= 60 ? ` = <b>${t4ms(sec)}</b><br>เพราะ 1 นาที = 60 วินาที` : '<br>ครบ 60 วินาที = 1 นาที'); };
+  const paint = () => { fig.innerHTML = t4WatchSVG(sec, { lab: `${Math.floor(sec / 60)}:${pad2(sec % 60)}` }); out.innerHTML = sec >= 60 ? nxEq([`ผ่านไป ${fmt(sec)} วินาที = ${Math.floor(sec / 60) * 60} + ${sec % 60} วินาที`, `= ${t4ms(sec)}`], 'เพราะ 60 วินาที = 1 นาที') : nxRows([{ k: 'ผ่านไป', v: `${fmt(sec)} วินาที` }], 'ครบ 60 วินาที = 1 นาที'); }; /* v458 */
   const tick = () => { if (!box.isConnected) { clearInterval(run); return; } sec += 5; paint(); };
   const go = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); if (run) { clearInterval(run); run = 0; go.textContent = '▶ เดินต่อ'; if (sec >= 60 && ++n >= 1) teachDone(box); } else { run = setInterval(tick, 160); go.textContent = '⏸ หยุด'; } sfx.tap(); } }, '▶ เริ่มจับเวลา');
   const jump = (k, lab) => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sec = Math.max(0, sec + k); sfx.pop(2); paint(); if (sec >= 60) teachDone(box); } }, lab);

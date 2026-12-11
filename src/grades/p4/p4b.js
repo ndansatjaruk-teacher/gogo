@@ -157,7 +157,10 @@ function simCmpBar(sc) {
   const box = h('div', { class: 'colstack' }), fig = h('div', { class: 'p4-fig' }), q = h('div', { class: 'storybox' }), out = fNote(), seg = h('div', { class: 'seg p4seg' });
   const set = u => { fig.innerHTML = p4cmpSVG({ ...sc, unk: u }); q.innerHTML = sc.q[u];
     const d = sc.big - sc.small, e = u === 'big' ? `${fmt(sc.small)} + ${fmt(d)} = ${fmt(sc.big)}` : u === 'small' ? `${fmt(sc.big)} − ${fmt(d)} = ${fmt(sc.small)}` : `${fmt(sc.big)} − ${fmt(sc.small)} = ${fmt(d)}`;
-    out.innerHTML = (u === 'big' ? 'ไม่รู้<b>จำนวนที่มาก</b> → ส่วนน้อย + ผลต่าง = ใช้<b>การบวก</b>' : u === 'small' ? 'ไม่รู้<b>จำนวนที่น้อย</b> → ส่วนมาก − ผลต่าง = ใช้<b>การลบ</b>' : 'ไม่รู้<b>ผลต่าง</b> → ส่วนมาก − ส่วนน้อย = ใช้<b>การลบ</b>') + `<br><span class="num">${e}</span>`;
+    /* v458 (ผู้ใช้ขอ): ตั้งเป็นแถวแบบตั้งบวก/ลบ วงคำตอบ แล้วบอกเหตุผลแยกบรรทัด */
+    out.innerHTML = u === 'big' ? nxRows([{ k: 'ส่วนน้อย', v: fmt(sc.small) }, { op: '+', k: 'ผลต่าง', v: fmt(d) }, { k: 'ส่วนมาก', v: fmt(sc.big), tot: 1 }], 'ไม่รู้จำนวนที่มาก → ใช้การบวก', { ops: 1 })
+      : u === 'small' ? nxRows([{ k: 'ส่วนมาก', v: fmt(sc.big) }, { op: '−', k: 'ผลต่าง', v: fmt(d) }, { k: 'ส่วนน้อย', v: fmt(sc.small), tot: 1 }], 'ไม่รู้จำนวนที่น้อย → ใช้การลบ', { ops: 1 })
+      : nxRows([{ k: 'ส่วนมาก', v: fmt(sc.big) }, { op: '−', k: 'ส่วนน้อย', v: fmt(sc.small) }, { k: 'ผลต่าง', v: fmt(d), tot: 1 }], 'ไม่รู้ผลต่าง → ใช้การลบ', { ops: 1 }); void e;
     seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.u === u)); sfx.tap(); };
   seg.append(...[['big', 'ไม่รู้จำนวนที่มาก'], ['small', 'ไม่รู้จำนวนที่น้อย'], ['diff', 'ไม่รู้ผลต่าง']].map(([u, t]) => h('button', { 'data-u': u, class: 'ia', onclick: e => { e.stopPropagation(); set(u); } }, t)));
   set('diff'); box.append(seg, q, fig, out); return box;

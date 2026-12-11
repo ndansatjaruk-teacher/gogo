@@ -82,7 +82,7 @@ function simPolyMake() {
   const brd = polyBoard(k7reg(5), { render: p => { const L = p.map((q, i) => Math.hypot(...k7sub(p[(i + 1) % p.length], q))), eq = Math.max(...L) - Math.min(...L) < 2; return { names: p.map((_, i) => 'ABCDEFGHIJ'[i]), ticks: eq ? p.map(() => 1) : null }; },
     onChange: (p, inf) => { const L = p.map((q, i) => Math.hypot(...k7sub(p[(i + 1) % p.length], q))), eqS = Math.max(...L) - Math.min(...L) < 2, eqA = Math.max(...inf.raw) - Math.min(...inf.raw) < 1.2, cc = inf.raw.some(a => a > 180);
       tag.innerHTML = `<span class="t6-tag a">${K7N(p.length)}</span>` + (eqS && eqA ? '<span class="t6-tag s">ด้านเท่ามุมเท่า</span>' : '') + (cc ? '<span class="t6-tag c">มีมุมเว้าเข้าไป</span>' : '');
-      out.innerHTML = `มีด้าน <b>${p.length}</b> ด้าน · มีมุม <b>${p.length}</b> มุม · มีจุดยอด <b>${p.length}</b> จุด — ทุกด้านเป็น<b>ส่วนของเส้นตรง</b> และเป็น<b>รูปปิด</b>`; } });
+      out.innerHTML = nxRows([{ k: 'ด้าน', v: `${p.length} ด้าน` }, { k: 'มุม', v: `${p.length} มุม` }, { k: 'จุดยอด', v: `${p.length} จุด` }], [`${K7N(p.length)}: จำนวนด้าน = มุม = จุดยอด`, 'ทุกด้านเป็นส่วนของเส้นตรง และเป็นรูปปิด'], { head: K7N(p.length) }); /* v458 */ } });
   const st = stepper('จำนวนด้าน', () => n, x => n = x, () => 3, () => 10, () => brd.set(k7reg(n)));
   return h('div', { class: 'colstack' }, tag, brd, h('div', { class: 'cap' }, 'เปลี่ยนจำนวนด้าน · ลากจุดสีม่วงให้รูปบิดหรือเว้าได้'), st, out);
 }
@@ -96,7 +96,7 @@ const K7_CARDS = [
   { s: k7mini(k7path([[15, 20], [70, 20], [105, 46], [70, 72], [15, 72], [45, 46]])), ok: 1, why: 'รูปปิด ด้านตรง 6 ด้าน → รูปหกเหลี่ยม' }];
 function simIsPoly() {
   const out = fNote(), wrap = h('div', { class: 'k7-cards' }), w8 = h6wait(); let left = K7_CARDS.length;
-  K7_CARDS.forEach(c => { const b = h('button', { class: 'k7-card ia', html: c.s + '<span class="k7-q">?</span>', onclick: e => { e.stopPropagation(); if (b.dataset.on) return; b.dataset.on = 1; b.classList.add(c.ok ? 'yes' : 'no'); b.querySelector('.k7-q').innerHTML = c.ok ? '✓ เป็น' : '✗ ไม่เป็น'; out.innerHTML = c.why; c.ok ? sfx.ok() : sfx.pop(2); if (--left === 0) { out.innerHTML += ' · ครบแล้ว!'; teachDone(wrap); } } }); wrap.append(b); });
+  K7_CARDS.forEach(c => { const b = h('button', { class: 'k7-card ia', html: c.s + '<span class="k7-q">?</span>', onclick: e => { e.stopPropagation(); if (b.dataset.on) return; b.dataset.on = 1; b.classList.add(c.ok ? 'yes' : 'no'); b.querySelector('.k7-q').innerHTML = c.ok ? '✓ เป็น' : '✗ ไม่เป็น'; out.innerHTML = c.why; c.ok ? sfx.ok() : sfx.pop(2); if (--left === 0) { const y = K7_CARDS.filter(x => x.ok).length; out.innerHTML = nxRows([{ k: '✓ เป็นรูปหลายเหลี่ยม', v: `${y} รูป` }, { k: '✗ ไม่เป็น', v: `${K7_CARDS.length - y} รูป` }], ['รูปหลายเหลี่ยม = รูปปิด และทุกด้านเป็นส่วนของเส้นตรง', 'มีเส้นโค้ง หรือไม่ปิด → ไม่เป็น'], { head: 'แตะครบแล้ว' }); teachDone(wrap); } /* v458 */ } }); wrap.append(b); });
   return h('div', { class: 'colstack' }, w8, h('div', { class: 'cap' }, 'แตะแต่ละรูป: เป็นรูปหลายเหลี่ยมหรือไม่'), wrap, out);
 }
 /* ---------- interior angles: drag, angles measured live, sum stays ---------- */
@@ -168,7 +168,7 @@ function simCompose() {
     { lab: 'เติมเต็มแล้วลบออก', polys: [[[0, 0], [9, 0], [9, 7], [0, 7]], [[5, 4], [9, 4], [9, 7], [5, 7]]], calc: ['9 × 7 = 63', 'ส่วนที่เติม 4 × 3 = 12', '63 − 12 = 51'], sub: 1 }];
   const draw = w => { fig.innerHTML = polySVG(P, { W: 400, H: 260, fit: true, fillOp: w ? 0 : .55, sides: ['9 ม.', '4 ม.', '4 ม.', '3 ม.', '5 ม.', '7 ม.'], grid: 0,
     polys: w ? w.polys.map((q, i) => ({ pts: q, fill: w.sub && i ? '#FFFFFF' : K7COL[i + 1], op: w.sub && i ? .9 : .6, dash: !!(w.sub && i) })) : [] }); };
-  const btns = WAYS.map(w => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.page(); draw(w); rows.innerHTML = ''; w.calc.forEach((c, i) => rows.append(h('div', { class: 'fst-row' }, h('b', null, i < 2 ? `ชิ้นที่ ${i + 1}` : 'รวม'), h('span', null, c + ' ตร.ม.')))); out.innerHTML = `วิธี “${w.lab}” ได้ <b>51 ตร.ม.</b> — ทุกวิธีได้เท่ากัน`; } }, w.lab));
+  const btns = WAYS.map(w => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.page(); draw(w); rows.innerHTML = ''; w.calc.forEach((c, i) => rows.append(h('div', { class: 'fst-row' }, h('b', null, i < 2 ? `ชิ้นที่ ${i + 1}` : 'รวม'), h('span', null, c + ' ตร.ม.')))); out.innerHTML = nxRows([{ k: `วิธี “${w.lab}”`, v: '51 ตร.ม.', hi: 1 }], 'แบ่งแบบไหนก็ได้พื้นที่เท่ากัน'); /* v458 */ } }, w.lab));
   draw(null); return h('div', { class: 'gside' }, fig, h('div', { class: 'colstack gside-r' }, h('div', { class: 'cap' }, 'เลือกวิธีแบ่งรูป'), h('div', { class: 'rowstack' }, ...btns), rows, out));
 }
 

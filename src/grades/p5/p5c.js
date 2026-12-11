@@ -135,7 +135,7 @@ function simBreak(spec, start0 = 0) {
   const full = { ...spec, min: 0, max: spec.max, step: niceStep(spec.max) }; let s0 = start0; const out = fNote(), wrap = h('div');
   const half = Math.round(spec.min / 2 / spec.step) * spec.step, uniq = [...new Set([0, half, spec.min].filter(v => v >= 0))];
   const draw = () => { const sp = s0 ? { ...spec, min: s0, step: niceStep(spec.max - s0) } : full; wrap.innerHTML = ''; wrap.append(dataChart(sp));
-    out.innerHTML = s0 ? `แกนตั้งเริ่มที่ 0 แล้ว<b>ข้าม (ย่น)</b>ไปเริ่มที่ <b>${gNum(s0)}</b> — รอยหยัก ⌇ บอกว่าตัดช่วงนี้ออก ความต่างของแต่ละแท่งจึง<b>เห็นชัดขึ้น</b>` : 'แกนตั้งเริ่มที่ 0 ทุกแท่งสูงเกือบเท่ากัน <b>ดูความต่างยาก</b> — ลองกดย่นระยะ'; };
+    out.innerHTML = s0 ? nxRows([{ k: 'แกนตั้ง', v: `เริ่ม 0 แล้วข้ามไป ${gNum(s0)}` }], ['รอยหยัก ⌇ = ตัดช่วงนี้ออก', 'ความต่างของแต่ละแท่งจึงเห็นชัดขึ้น']) : nxRows([{ k: 'แกนตั้ง', v: 'เริ่มที่ 0' }], ['ทุกแท่งสูงเกือบเท่ากัน ดูความต่างยาก', 'ลองกดย่นระยะ']); }; /* v458 */
   const st = h('div', { class: 'rowstack' }, ...uniq.map(v => { const b = h('button', { class: 'btn sm ia' + (v === s0 ? ' on' : '') }, v ? `เริ่มที่ ${gNum(v)}` : 'เริ่มที่ 0'); b.onclick = e => { e.stopPropagation(); s0 = v; st.querySelectorAll('.btn').forEach(x => x.classList.toggle('on', x === b)); sfx.pop(3); draw(); }; return b; }));
   draw(); return h('div', { class: 'colstack' }, wrap, h('div', { class: 'cap' }, 'ย่นระยะแกนตั้ง:'), st, out);
 }
@@ -145,14 +145,14 @@ function simReadBar(spec) {
   const c = dataChart(spec, { onTap: (ci, si) => { picks.push([ci, si]); if (picks.length > 2) picks = [[ci, si]]; sfx.pop(picks.length * 2);
     const v = k => spec.series[picks[k][1]].v[picks[k][0]], nm = k => gCat(spec, picks[k][0]) + (spec.series.length > 1 ? ` (${spec.series[picks[k][1]].name})` : '');
     c.draw({ guide: picks, hl: picks.map(p => p.join(':')), diff: picks.length === 2 ? picks : null });
-    out.innerHTML = picks.length === 1 ? `<b>${nm(0)}</b> = ${gNum(v(0))} ${spec.unit || ''} — ลากสายตาจากปลายแท่งไปที่แกนตั้ง · แตะอีกแท่งเพื่อเปรียบเทียบ` : `${nm(0)} ${gNum(v(0))} · ${nm(1)} ${gNum(v(1))} → ต่างกัน <b>${gNum(Math.abs(v(0) - v(1)))}</b> ${spec.unit || ''}`; } });
+    { const u = spec.unit ? ' ' + spec.unit : ''; if (picks.length === 1) out.innerHTML = nxRows([{ k: nm(0), v: gNum(v(0)) + u }], ['ลากสายตาจากปลายแท่งไปที่แกนตั้ง', 'แตะอีกแท่งเพื่อเปรียบเทียบ']); else { const [a, b] = v(0) >= v(1) ? [0, 1] : [1, 0]; out.innerHTML = nxRows([{ k: nm(a), v: gNum(v(a)) + u }, { op: '−', k: nm(b), v: gNum(v(b)) + u }, { k: 'ต่างกัน', v: gNum(v(a) - v(b)) + u, tot: 1 }], '', { ops: true }); } } } }); /* v458 */
   out.innerHTML = '<b>แตะแท่ง</b>เพื่ออ่านค่า แตะ 2 แท่งเพื่อหาผลต่าง'; return h('div', { class: 'colstack' }, c, out);
 }
 /* double bar chart: legend on/off, tap a category for both values */
 function simDouble(spec) {
   const out = fNote(); let off = [], c;
   const show = ci => { const vs = spec.series.map(se => se.v[ci]); c.draw({ off, hlc: [ci], guide: spec.series.map((_, si) => [ci, si]).filter(([, si]) => !off.includes(si)), hl: spec.series.map((_, si) => ci + ':' + si) });
-    out.innerHTML = `<b>${gCat(spec, ci)}</b>: ` + spec.series.map((se, si) => `<span class="gsw" style="background:${se.col || GCOL[si]}"></span>${se.name} ${gNum(vs[si])}`).join(', ') + (vs.length === 2 ? ` → ต่างกัน <b>${gNum(Math.abs(vs[0] - vs[1]))}</b>` : ''); sfx.pop(ci + 2); };
+    out.innerHTML = nxRows([...spec.series.map((se, si) => ({ k: `<span class="gsw" style="background:${se.col || GCOL[si]}"></span>${se.name}`, v: gNum(vs[si]) })), ...(vs.length === 2 ? [{ k: 'ต่างกัน', v: gNum(Math.abs(vs[0] - vs[1])), tot: 1 }] : [])], '', { head: gCat(spec, ci) }); /* v458 */ sfx.pop(ci + 2); };
   c = dataChart(spec, { onTap: ci => show(ci), onLegend: si => { off = off.includes(si) ? off.filter(x => x !== si) : [...off, si]; if (off.length === spec.series.length) off = []; c.draw({ off }); sfx.tap(); out.innerHTML = `แสดง: ${spec.series.filter((_, k) => !off.includes(k)).map(se => se.name).join(', ')} — สีของแท่งบอกว่าเป็นข้อมูลชุดไหน (ดูที่<b>คำอธิบายสัญลักษณ์</b>)`; } });
   out.innerHTML = 'แตะ<b>กลุ่มแท่ง</b>เพื่ออ่านค่าทั้งสองชุด · แตะ<b>สัญลักษณ์สี</b>ด้านบนเพื่อซ่อน/แสดงข้อมูลแต่ละชุด'; return h('div', { class: 'colstack' }, c, out);
 }
@@ -160,14 +160,14 @@ function simDouble(spec) {
 function simLineRead(spec) {
   const out = fNote(); const vs = spec.series[0].v; let c;
   c = dataChart(spec, { nearest: true, onTap: ci => { const prev = ci > 0 ? ci - 1 : null; c.draw({ guide: [[ci, 0]], hl: [ci + ':0'], seg: prev });
-    out.innerHTML = `<b>${gCat(spec, ci)}</b> = ${gNum(vs[ci])} ${spec.unit || ''}` + (prev != null ? ` · จาก${gCat(spec, prev)} ${vs[ci] >= vs[prev] ? '<b class="up">เพิ่มขึ้น</b>' : '<b class="dn">ลดลง</b>'} ${gNum(Math.abs(vs[ci] - vs[prev]))} (เส้น${vs[ci] >= vs[prev] ? 'ชันขึ้น' : 'ลาดลง'})` : ''); sfx.pop(ci + 1); } });
+    out.innerHTML = nxRows([{ k: gCat(spec, ci), v: `${gNum(vs[ci])} ${spec.unit || ''}` }, ...(prev != null ? [{ k: `เทียบกับ${gCat(spec, prev)}`, v: (vs[ci] >= vs[prev] ? '<b class="up">เพิ่มขึ้น</b> ' : '<b class="dn">ลดลง</b> ') + gNum(Math.abs(vs[ci] - vs[prev])) }] : [])], prev != null ? `เส้น${vs[ci] >= vs[prev] ? 'ชันขึ้น' : 'ลาดลง'}` : 'จุดแรก — แตะจุดถัดไปเพื่อเทียบ'); /* v458 */ sfx.pop(ci + 1); } });
   out.innerHTML = '<b>แตะจุด</b>บนเส้น — ดูค่า และดูว่าเพิ่มขึ้นหรือลดลงจากจุดก่อนหน้าเท่าไร'; return h('div', { class: 'colstack' }, c, out);
 }
 /* step-by-step writing: table → builder → check */
 function simBuild(spec, notes) {
   const b = chartBuilder(spec, { empty: spec.kind === 'line' }), out = fNote(), list = h('div', { class: 'colstack fstory' });
   (notes || []).forEach(([lab, body]) => list.append(h('div', { class: 'fst-row' }, h('b', null, lab), h('span', { html: body }))));
-  const btn = h('button', { class: 'btn primary ia', onclick: e => { e.stopPropagation(); const w = b.check(); if (!w.length) { btn.remove(); out.innerHTML = '<b>ถูกต้องทั้งหมด!</b> ' + (spec.kind === 'line' ? 'จุดทุกจุดตรงกับข้อมูล แล้วลากเส้นต่อจุด' : 'ทุกแท่งสูงตรงกับข้อมูล'); sfx.ok(); say('ถูกต้องทั้งหมด', true); } else { sfx.no(); out.innerHTML = `ยังไม่ตรง <b>${w.length}</b> ${spec.kind === 'line' ? 'จุด' : 'แท่ง'} — ดูว่าเส้นตารางแต่ละเส้นมีค่าเท่าไร แล้วลากใหม่`; } } }, icon('check'), 'ตรวจ');
+  const btn = h('button', { class: 'btn primary ia', onclick: e => { e.stopPropagation(); const w = b.check(); if (!w.length) { btn.remove(); out.innerHTML = nxRows([{ k: 'ตรวจแล้ว', v: `ตรงทั้ง ${spec.series[0].v.length} ${spec.kind === 'line' ? 'จุด' : 'แท่ง'}`, hi: 1 }], ['ถูกต้องทั้งหมด!', spec.kind === 'line' ? 'จุดทุกจุดตรงกับข้อมูล แล้วลากเส้นต่อจุด' : 'ทุกแท่งสูงตรงกับข้อมูล']); /* v458 */ sfx.ok(); say('ถูกต้องทั้งหมด', true); } else { sfx.no(); out.innerHTML = `ยังไม่ตรง <b>${w.length}</b> ${spec.kind === 'line' ? 'จุด' : 'แท่ง'} — ดูว่าเส้นตารางแต่ละเส้นมีค่าเท่าไร แล้วลากใหม่`; } } }, icon('check'), 'ตรวจ');
   const help = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); b.fill(); sfx.page(); out.innerHTML = 'ดูเฉลยแล้ว — กด “ตรวจ” เพื่อยืนยัน'; } }, icon('eye'), 'ดูเฉลย');
   out.innerHTML = `ลาก${spec.kind === 'line' ? 'จุด' : 'แท่ง'}ขึ้นลงให้ตัวเลขตรงกับตาราง แล้วกด “ตรวจ”`;
   return h('div', { class: 'gside' }, b, h('div', { class: 'colstack gside-r' }, gTable(spec, { sm: true, notitle: true }), list, h('div', { class: 'rowstack' }, btn, help), out));

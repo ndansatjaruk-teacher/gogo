@@ -69,7 +69,7 @@ function simStretch() {
       <g class="g2h" data-h="x"><circle cx="${150 + rx}" cy="100" r="13"/><path d="M${150 + rx - 6} 100 h12 M${150 + rx - 6} 100 l4 -4 M${150 + rx - 6} 100 l4 4 M${150 + rx + 6} 100 l-4 -4 M${150 + rx + 6} 100 l-4 4"/></g>
       <g class="g2h" data-h="y"><circle cx="150" cy="${100 - ry}" r="13"/><path d="M150 ${100 - ry - 6} v12 M150 ${100 - ry - 6} l-4 4 M150 ${100 - ry - 6} l4 4 M150 ${100 - ry + 6} l-4 -4 M150 ${100 - ry + 6} l4 -4"/></g></svg>`;
     const k = eq ? 'circle' : 'ellipse'; made.add(k);
-    out.innerHTML = eq ? '<b>วงกลม</b> — จากจุดตรงกลางไปถึงขอบ <b>ยาวเท่ากันทุกเส้น</b> (เส้นสีเขียว)' : '<b>วงรี</b> — จากจุดตรงกลางไปถึงขอบ <b>ยาวไม่เท่ากัน</b> (ยาวด้านหนึ่ง สั้นอีกด้าน)';
+    out.innerHTML = nxRows([{ k: 'จากจุดตรงกลางไปถึงขอบ', v: eq ? 'ยาวเท่ากันทุกเส้น' : 'ยาวไม่เท่ากัน' }], eq ? 'นี่คือ วงกลม' : ['นี่คือ วงรี', 'ยาวด้านหนึ่ง สั้นอีกด้าน'], { head: eq ? 'วงกลม' : 'วงรี' }); /* v458 */
     if (made.size === 2 && !box.dataset.ok) { box.dataset.ok = 1; teachDone(box); }
     wrap.querySelectorAll('.g2h').forEach(g => !g.__bd && (g.__bd = 1) && g.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const svg = wrap.firstChild, ax = g.dataset.h; try { g.setPointerCapture(e.pointerId); } catch (_) {}
       const mv = ev => { const p = p2svgPt(svg, ev); if (ax === 'x') rx = Math.max(24, Math.min(140, Math.round(p.x - 150))); else ry = Math.max(24, Math.min(92, Math.round(100 - p.y))); if (Math.abs(rx - ry) < 4) (ax === 'x' ? rx = ry : ry = rx); draw(); };

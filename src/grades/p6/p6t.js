@@ -79,7 +79,7 @@ function simTriDrag(mode = 'angle') {
   const out = fNote(), tag = h('div', { class: 't6-tags' });
   const brd = triBoard(T6_PRE[mode === 'side' ? 'iso' : 'acute'], { showGrid: true, render: p => { const inf = t6info(p); return { names: ['A', 'B', 'C'], angles: mode !== 'side' ? [true, true, true] : null, sides: mode !== 'angle' ? [true, true, true] : null, ticks: mode !== 'angle' ? t6tick(inf) : null }; },
     onChange: (p, inf) => { tag.innerHTML = (mode !== 'side' ? `<span class="t6-tag a">${T6_A[inf.byA]}</span>` : '') + (mode !== 'angle' ? `<span class="t6-tag s">${T6_S[inf.byS]}</span>` : '');
-      out.innerHTML = (mode !== 'side' ? `มุม ${inf.A.join('° + ')}° = 180° · ${T6_AW[inf.byA]}` : '') + (mode === 'both' ? '<br>' : '') + (mode !== 'angle' ? `ด้าน ${inf.S.join(', ')} ซม. · ${T6_SW[inf.byS]}` : ''); } });
+      out.innerHTML = nxRows([...(mode !== 'side' ? [{ k: 'มุม', v: `${inf.A.join('° + ')}° = 180°` }, { k: 'ชนิดตามมุม', v: T6_A[inf.byA].replace('รูป', ''), hi: 1 }] : []), ...(mode !== 'angle' ? [{ k: 'ด้าน', v: `${inf.S.join(', ')} ซม.` }, { k: 'ชนิดตามด้าน', v: T6_S[inf.byS].replace('รูป', ''), hi: 1 }] : [])], [mode !== 'side' ? T6_AW[inf.byA] : '', mode !== 'angle' ? T6_SW[inf.byS] : '']); } }); /* v458 */
   const keys = mode === 'angle' ? ['acute', 'right', 'obtuse'] : mode === 'side' ? ['equi', 'iso', 'scal'] : ['acute', 'right', 'obtuse', 'equi', 'iso', 'scal'];
   const pre = h('div', { class: 'rowstack' }, ...keys.map(k => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.page(); brd.set(T6_PRE[k]); } }, (T6_A[k] || T6_S[k]).replace('รูปสามเหลี่ยม', ''))));
   return h('div', { class: 'colstack' }, tag, brd, h('div', { class: 'cap' }, 'ลากจุดสีม่วงเพื่อเปลี่ยนรูป · หรือกดเลือกแบบ'), pre, out);
@@ -90,7 +90,7 @@ function simTriParts() {
   const brd = triBoard([[200, 40], [60, 200], [310, 200]], { sideHit: true, onSide: k => { base = k; sfx.pop(k * 2); },
     render: () => { const ap = (base + 2) % 3; return { names: N, base, sideHit: true, arcs: [0, 1, 2], arcCol: { [base]: '#3F8BDB', [(base + 1) % 3]: '#3F8BDB', [ap]: '#E5487A' }, hlSides: [(base + 1) % 3, ap], hlV: [ap] }; },
     onChange: () => { const b1 = base, b2 = (base + 1) % 3, ap = (base + 2) % 3;
-      out.innerHTML = `<b style="color:#E5487A">ฐาน</b> ${N[b1]}${N[b2]} · <b style="color:#3F8BDB">มุมที่ฐาน</b> ∠${N[b1]} และ ∠${N[b2]} · <b>มุมยอด</b> ∠${N[ap]} · <b style="color:#1B8862">ด้านประกอบมุมยอด</b> ${N[ap]}${N[b1]} และ ${N[ap]}${N[b2]}`; } });
+      out.innerHTML = nxRows([{ k: '<b style="color:#E5487A">ฐาน</b>', v: `${N[b1]}${N[b2]}` }, { k: '<b style="color:#3F8BDB">มุมที่ฐาน</b>', v: `∠${N[b1]} และ ∠${N[b2]}` }, { k: 'มุมยอด', v: `∠${N[ap]}` }, { k: '<b style="color:#1B8862">ด้านประกอบมุมยอด</b>', v: `${N[ap]}${N[b1]} และ ${N[ap]}${N[b2]}` }], 'มุมยอดอยู่ตรงข้ามกับฐาน'); } }); /* v458 */
   return h('div', { class: 'colstack' }, brd, h('div', { class: 'cap' }, 'แตะด้านใดก็ได้ให้เป็น “ฐาน” · ลากจุดสีม่วงเปลี่ยนรูป'), out);
 }
 /* ---------- heights: choose a base, see the height from the apex (outside for obtuse) ---------- */
@@ -99,14 +99,14 @@ function simHeight() {
   const brd = triBoard([[110, 50], [40, 200], [250, 200]], { sideHit: true, onSide: k => { base = k; sfx.pop(k * 2); }, showGrid: true,
     render: p => { const ap = (base + 2) % 3; return { names: N, base, sideHit: true, height: { v: ap, k: base }, footName: 'D' }; },
     onChange: p => { const ap = (base + 2) % 3, A = p[base], B = p[(base + 1) % 3], { F, t } = t6foot(p[ap], A, B), hcm = Math.round(t6d(p[ap], F) / T6PX * 10) / 10;
-      out.innerHTML = `ฐาน ${N[base]}${N[(base + 1) % 3]} → ส่วนสูงคือ ${N[ap]}D (ลากจากมุมยอดมาตั้งฉากกับฐาน) ยาว <b>${hcm} ซม.</b>${t < 0 || t > 1 ? ' · ฐานต้อง<b>ต่อออกไป</b> เพราะส่วนสูงอยู่นอกรูป' : ''}`; } });
+      out.innerHTML = nxRows([{ k: 'ฐาน', v: `${N[base]}${N[(base + 1) % 3]}` }, { k: 'ส่วนสูง', v: `${N[ap]}D = ${hcm} ซม.`, hi: 1 }], ['ส่วนสูง = เส้นที่ลากจากมุมยอดมาตั้งฉากกับฐาน', t < 0 || t > 1 ? 'ส่วนสูงอยู่นอกรูป ฐานต้องต่อออกไป' : '']); } }); /* v458 */
   return h('div', { class: 'colstack' }, brd, h('div', { class: 'cap' }, 'แตะด้านที่จะเป็นฐาน · ลากจุดยอดดูว่าส่วนสูงอยู่ตรงไหน'), out);
 }
 /* ---------- angle sum: tear off the three angles and line them up ---------- */
 function simAngleSum() {
   const out = fNote(), line = h('div', { class: 't6-line' }); let shown = false;
   const COL = ['#FF7B86', '#6FB2F5', '#4FD1A1'];
-  const brd = triBoard([[150, 40], [50, 190], [320, 190]], { render: () => ({ names: ['A', 'B', 'C'], angles: [true, true, true], arcs: [0, 1, 2], arcCol: COL }), onChange: (p, inf) => { out.innerHTML = `${inf.A[0]}° + ${inf.A[1]}° + ${inf.A[2]}° = <b>180°</b>`; if (shown) drawLine(inf); } });
+  const brd = triBoard([[150, 40], [50, 190], [320, 190]], { render: () => ({ names: ['A', 'B', 'C'], angles: [true, true, true], arcs: [0, 1, 2], arcCol: COL }), onChange: (p, inf) => { out.innerHTML = nxRows([{ k: '∠A', v: `${inf.A[0]}°` }, { op: '+', k: '∠B', v: `${inf.A[1]}°` }, { op: '+', k: '∠C', v: `${inf.A[2]}°` }, { k: 'รวม', v: '180°', tot: 1 }], 'มุมภายในทั้งสามมุมรวมกันได้ 180° เสมอ', { ops: true }); /* v458 */ if (shown) drawLine(inf); } });
   const drawLine = inf => { const cx = 180, cy = 90, r = 70; let a = 180, s = `<svg viewBox="0 0 360 110" aria-hidden="true"><path d="M20 ${cy} H340" stroke="#2B2550" stroke-width="2.4"/>`;
     inf.A.forEach((v, i) => { const a2 = a - v, p1 = [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)], p2 = [cx + r * Math.cos(a2 * Math.PI / 180), cy - r * Math.sin(a2 * Math.PI / 180)];
       s += `<path d="M${cx} ${cy} L${p1} A${r} ${r} 0 0 1 ${p2} Z" fill="${COL[i]}" fill-opacity=".8" stroke="#2B2550" stroke-width="1.4"/>`; const m = (a + a2) / 2; s += `<text x="${cx + r * .62 * Math.cos(m * Math.PI / 180)}" y="${cy - r * .62 * Math.sin(m * Math.PI / 180) + 5}" text-anchor="middle" class="t6-av">${v}°</text>`; a = a2; });
@@ -131,11 +131,11 @@ function simBuild3(kind, v0) {
   const rng = kind === 'SSS' ? [[2, 10], [2, 10], [2, 10]] : kind === 'SAS' ? [[2, 9], [20, 150], [2, 9]] : [[3, 9], [20, 140], [20, 140]];
   const step = kind === 'SSS' ? [1, 1, 1] : kind === 'SAS' ? [1, 10, 1] : [1, 10, 10];
   const draw = () => { const T = t6build(kind, v);
-    if (!T) { fig.innerHTML = '<div class="t6-no">✗</div>'; out.innerHTML = kind === 'SSS' ? `สร้างไม่ได้! ด้านสองด้านรวมกันต้อง<b>ยาวกว่า</b>ด้านที่เหลือเสมอ (${[...v].sort((a, b) => a - b).slice(0, 2).join(' + ')} = ${[...v].sort((a, b) => a - b).slice(0, 2).reduce((a, b) => a + b)} ≤ ${Math.max(...v)})` : `สร้างไม่ได้! มุม B + มุม C = ${v[1] + v[2]}° ต้องน้อยกว่า 180°`; return; }
+    if (!T) { fig.innerHTML = '<div class="t6-no">✗</div>'; { const sv = [...v].sort((a, b) => a - b); out.innerHTML = kind === 'SSS' ? nxRows([{ k: 'ด้านสั้นสองด้านรวมกัน', v: `${sv[0]} + ${sv[1]} = ${sv[0] + sv[1]}`, bad: 1 }, { k: 'ด้านที่ยาวที่สุด', v: `${sv[2]}` }], ['สร้างไม่ได้!', 'ด้านสองด้านรวมกันต้องยาวกว่าด้านที่เหลือเสมอ']) : nxRows([{ k: 'มุม B + มุม C', v: `${v[1] + v[2]}°`, bad: 1 }], ['สร้างไม่ได้!', 'มุม B + มุม C ต้องน้อยกว่า 180°']); } return; } /* v458 */
     const p = t6fit(T), inf = t6info(p), sc = Math.round(Math.hypot(T.A[0], T.A[1]) * 10) / 10, sb = Math.round(Math.hypot(T.A[0] - T.C[0], T.A[1]) * 10) / 10;
     fig.innerHTML = triSVG(p, { names: ['A', 'B', 'C'], sides: kind === 'SSS' ? [`${v[2]} ซม.`, `${v[0]} ซม.`, `${v[1]} ซม.`] : kind === 'SAS' ? [`${v[0]} ซม.`, `${v[2]} ซม.`, `${sb} ซม.`] : [`${sc} ซม.`, `${v[0]} ซม.`, `${sb} ซม.`],
       angles: kind === 'SSS' ? [true, true, true] : kind === 'SAS' ? [true, v[1], true] : [true, v[1], v[2]], ticks: t6tick(inf) });
-    out.innerHTML = `${T6_A[inf.byA]} · ${T6_S[inf.byS]}${kind !== 'SSS' ? ` · ${kind === 'SAS' ? `ได้ CA ≈ ${sb} ซม.` : `ได้มุม A = ${180 - v[1] - v[2]}°`}` : ''}`; };
+    out.innerHTML = nxRows([{ k: 'ตามมุม', v: T6_A[inf.byA].replace('รูป', '') }, { k: 'ตามด้าน', v: T6_S[inf.byS].replace('รูป', '') }, ...(kind === 'SAS' ? [{ k: 'ด้าน CA', v: `≈ ${sb} ซม.`, hi: 1 }] : kind !== 'SSS' ? [{ k: 'มุม A', v: `180° − ${v[1]}° − ${v[2]}° = ${180 - v[1] - v[2]}°`, hi: 1 }] : [])], ''); }; /* v458 */
   const S = v.map((_, i) => stepper(lab[i], () => v[i], x => { const d = Math.sign(x - v[i]) * step[i]; v[i] = Math.max(rng[i][0], Math.min(rng[i][1], v[i] + d)); }, () => rng[i][0] - 1, () => rng[i][1] + 1, () => { S[i].sync(); draw(); }));
   draw(); return h('div', { class: 'colstack' }, fig, h('div', { class: 'rowstack' }, ...S), out);
 }
@@ -203,7 +203,7 @@ function simPerim() {
     const p = t6fit(T); fig.innerHTML = triSVG(p, { names: ['A', 'B', 'C'], sides: [`${v[2]} ซม.`, `${v[0]} ซม.`, `${v[1]} ซม.`], hlSides: [] });
     const tot = v[0] + v[1] + v[2], k = 330 / Math.max(tot, 12); let x = 15, s = `<svg viewBox="0 0 360 60" aria-hidden="true">`;
     [v[0], v[1], v[2]].forEach((L, i) => { s += `<path d="M${x} 24 h${L * k}" stroke="${COL[i]}" stroke-width="8" stroke-linecap="round"/><text x="${x + L * k / 2}" y="16" text-anchor="middle" class="t6-sv">${L}</text>`; x += L * k; });
-    strip.innerHTML = s + `<text x="15" y="50" class="t6-sv">ความยาวรอบรูป = ${v[0]} + ${v[1]} + ${v[2]} = ${tot} ซม.</text></svg>`; out.innerHTML = `ความยาวรอบรูป = ผลบวกความยาวของด้านทั้งสาม = <b>${tot} ซม.</b>`; };
+    strip.innerHTML = s + `<text x="15" y="50" class="t6-sv">ความยาวรอบรูป = ${v[0]} + ${v[1]} + ${v[2]} = ${tot} ซม.</text></svg>`; out.innerHTML = nxRows([{ k: 'ด้าน', v: `${v[0]} + ${v[1]} + ${v[2]}` }, { k: 'ความยาวรอบรูป', v: `${tot} ซม.`, tot: 1 }], 'ความยาวรอบรูป = ผลบวกความยาวของด้านทั้งสาม'); }; /* v458 */
   const S = ['BC', 'CA', 'AB'].map((n, i) => stepper(`${n} (ซม.)`, () => v[i], x => v[i] = x, () => 2, () => 10, draw));
   draw(); return h('div', { class: 'colstack' }, fig, strip, h('div', { class: 'rowstack' }, ...S), out);
 }
@@ -213,8 +213,8 @@ function simAreaRect(per) {
   const draw = () => { const ox = 30, oy = 30 + hh * U, B = [ox, oy], C = [ox + b * U, oy], A = [ox + s * U, oy - hh * U];
     fig.innerHTML = triSVG([A, B, C], { W: 30 * 2 + 10 * U, H: 60 + 6 * U, grid: U, rect: [ox, oy - hh * U, b * U, hh * U], names: ['A', 'B', 'C'], height: { v: 0, k: 1 }, sides: [null, `ฐาน ${b} ซม.`, null], hLabel: `สูง ${hh}`, fill: '#4FD1A1', rightMarks: false });
     big.innerHTML = `[1/2] × ${b} × ${hh} = <b>${b * hh / 2}</b> ตร.ซม.`.replace('[1/2]', fqHTML(1, 2));
-    out.innerHTML = `สี่เหลี่ยมผืนผ้า ${b} × ${hh} = ${b * hh} ตร.ซม. · สามเหลี่ยมใช้พื้นที่<b>ครึ่งหนึ่ง</b>เสมอ (ส่วนที่ไม่ระบาย 2 ชิ้น ประกอบเป็นสามเหลี่ยมได้อีกรูป) — เลื่อนจุดยอดไป พื้นที่ไม่เปลี่ยน`;
-    if (per) { const ab = Math.hypot(s, hh), ac = Math.hypot(b - s, hh), P = Math.round((b + ab + ac) * 10) / 10; out.innerHTML = `พื้นที่ = ${b * hh / 2} ตร.ซม. (เท่าเดิมเมื่อเลื่อนจุดยอด) · ความยาวรอบรูป ≈ ${b} + ${ab.toFixed(1)} + ${ac.toFixed(1)} ≈ <b>${P} ซม.</b> (เปลี่ยนไป!)`; } };
+    out.innerHTML = nxRows([{ k: 'สี่เหลี่ยมผืนผ้า', v: `${b} × ${hh} = ${b * hh} ตร.ซม.` }, { k: 'สามเหลี่ยม = ครึ่งหนึ่ง', v: `${b * hh / 2} ตร.ซม.`, tot: 1 }], ['ส่วนที่ไม่ระบาย 2 ชิ้น ประกอบเป็นสามเหลี่ยมได้อีกรูป', 'เลื่อนจุดยอดไป พื้นที่ไม่เปลี่ยน']); /* v458 */
+    if (per) { const ab = Math.hypot(s, hh), ac = Math.hypot(b - s, hh), P = Math.round((b + ab + ac) * 10) / 10; out.innerHTML = nxRows([{ k: 'พื้นที่', v: `${b * hh / 2} ตร.ซม.`, n: 'เท่าเดิม' }, { k: 'ความยาวรอบรูป', v: `≈ ${b} + ${ab.toFixed(1)} + ${ac.toFixed(1)} ≈ ${P} ซม.`, n: 'เปลี่ยนไป!', hi: 1 }], 'เลื่อนจุดยอด: พื้นที่เท่าเดิม แต่ความยาวรอบรูปเปลี่ยน'); /* v458 */ } };
   draw(); return h('div', { class: 'colstack' }, fig, big, h('div', { class: 'rowstack' }, stepper('ฐาน (ซม.)', () => b, x => { b = x; if (s > b) s = b; }, () => 2, () => 10, draw), stepper('ส่วนสูง (ซม.)', () => hh, x => hh = x, () => 1, () => 6, draw), stepper('ตำแหน่งจุดยอด', () => s, x => s = x, () => 0, () => b, draw)), out);
 }
 /* ---------- area formula: any side can be the base ---------- */
@@ -223,7 +223,7 @@ function simAreaAny() {
   const brd = triBoard([[120, 40], [40, 200], [280, 200]], { sideHit: true, showGrid: true, onSide: k => { base = k; sfx.pop(k * 2); },
     render: () => ({ names: N, base, sideHit: true, height: { v: (base + 2) % 3, k: base } }),
     onChange: p => { const A = p[base], B = p[(base + 1) % 3], { F } = t6foot(p[(base + 2) % 3], A, B), bl = t6d(A, B) / T6PX, hl = t6d(p[(base + 2) % 3], F) / T6PX, ar = t6area2(p) / 2 / T6PX / T6PX;
-      out.innerHTML = `ฐาน ${N[base]}${N[(base + 1) % 3]} ≈ ${bl.toFixed(1)} ซม. · สูง ≈ ${hl.toFixed(1)} ซม. → [1/2] × ${bl.toFixed(1)} × ${hl.toFixed(1)} ≈ <b>${ar.toFixed(1)} ตร.ซม.</b> — เปลี่ยนฐาน พื้นที่ยังเท่าเดิม`.replace('[1/2]', '½'); } });
+      out.innerHTML = nxRows([{ k: `ฐาน ${N[base]}${N[(base + 1) % 3]}`, v: `≈ ${bl.toFixed(1)} ซม.` }, { k: 'สูง', v: `≈ ${hl.toFixed(1)} ซม.` }, { k: 'พื้นที่ = ½ × ฐาน × สูง', v: `≈ ${ar.toFixed(1)} ตร.ซม.`, tot: 1 }], 'เปลี่ยนฐาน พื้นที่ยังเท่าเดิม'); /* v458 */ } });
   return h('div', { class: 'colstack' }, brd, h('div', { class: 'cap' }, 'แตะด้านที่จะใช้เป็นฐาน · ลากจุดสีม่วงเปลี่ยนรูป'), out);
 }
 

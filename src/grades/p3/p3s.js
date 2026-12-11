@@ -142,13 +142,13 @@ function simSyFold(list) { // fold each figure along its dashed line → does it
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'pw-fig' }), out = fNote(), done = new Set(); let i = 0, fe = null;
   const show = () => { const [k, a] = list[i]; fe = syFoldEl(SYF[k], a); fig.innerHTML = ''; fig.append(fe); out.innerHTML = `${SYF[k].n} · กด <b>พับ</b> ดูว่าสองข้างทับกันสนิทไหม`; };
   const fold = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); const [k, a] = list[i], ok = syIsAx(SYF[k], a); sfx.tap();
-    fe.state() < 0 ? fe.fold(1) : fe.fold(-1, () => { out.innerHTML = ok ? `ทับกันสนิท ✓<br>เส้นประ<b>เป็นแกนสมมาตร</b>` : `ทับกันไม่สนิท มีส่วนเกินออกมา ✗<br>เส้นประ<b>ไม่เป็นแกนสมมาตร</b>`; ok ? sfx.ok() : sfx.no(); done.add(i); if (done.size >= list.length) teachDone(box); }); } }, 'พับ / คลี่');
+    fe.state() < 0 ? fe.fold(1) : fe.fold(-1, () => { out.innerHTML = nxRows([{ k: 'พับตามเส้นประ', v: ok ? 'ทับกันสนิท ✓' : 'ทับกันไม่สนิท ✗', hi: ok, bad: !ok }], ok ? 'เส้นประเป็นแกนสมมาตร' : ['มีส่วนเกินออกมา', 'เส้นประไม่เป็นแกนสมมาตร']); /* v458 */ ok ? sfx.ok() : sfx.no(); done.add(i); if (done.size >= list.length) teachDone(box); }); } }, 'พับ / คลี่');
   const next = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); i = (i + 1) % list.length; sfx.tap(); show(); } }, 'รูปถัดไป', icon('right'));
   show(); box.append(fig, h('div', { class: 'rowstack' }, fold, next), out); return box; }
 function simSyRotate(keys, need = 2) { // turn the line; collect every axis
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'pw-fig' }), out = fNote(), full = new Set(); let k = keys[0], re = null;
   const tabs = h('div', { class: 'rowstack' }, ...keys.map(kk => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); k = kk; sfx.tap(); show(); } }, SYF[kk].n)));
-  const msg = (n, on) => { const F = SYF[k], tot = syN(F); out.innerHTML = `${F.n} · พบแกนสมมาตรแล้ว <b>${n}</b> แกน${on ? ' — เงาสีม่วงทับรูปพอดี!' : ''}<br>${tot === Infinity ? (n >= 4 ? 'หมุนไปทางไหนก็เป็นแกน → วงกลมมีแกนสมมาตร<b>มากมายนับไม่ถ้วน</b>' : 'ลองหมุนต่อไปเรื่อย ๆ') : n >= tot ? `ครบแล้ว! ${F.n}มีแกนสมมาตร <b>${tot}</b> แกน` : 'หมุนเส้นต่อไป หาให้ครบ'}`;
+  const msg = (n, on) => { const F = SYF[k], tot = syN(F); out.innerHTML = nxRows([{ k: 'รูป', v: F.n }, { k: 'พบแกนสมมาตรแล้ว', v: `${n} แกน`, hi: on }], [on ? 'เงาสีม่วงทับรูปพอดี!' : '', tot === Infinity ? (n >= 4 ? 'หมุนไปทางไหนก็เป็นแกน → วงกลมมีแกนสมมาตรมากมายนับไม่ถ้วน' : 'ลองหมุนต่อไปเรื่อย ๆ') : n >= tot ? `ครบแล้ว! ${F.n}มีแกนสมมาตร ${tot} แกน` : 'หมุนเส้นต่อไป หาให้ครบ']); /* v458 */
     if ((tot === Infinity && n >= 4) || n >= tot) { full.add(k); if (full.size >= need) teachDone(box); } };
   const show = () => { re = syRotEl(SYF[k], { onFound: n => msg(n, true), onMove: (a, on) => { if (!on) msg(re ? re.found() : 0, false); } }); fig.innerHTML = ''; fig.append(re); out.innerHTML = 'ลากจุดสีแดงหมุนเส้น · เงาเส้นประสีม่วง = ภาพที่พับมาทับ<br>ถ้าเงาทับรูปพอดี เส้นนั้นคือแกนสมมาตร'; };
   show(); box.append(tabs, fig, h('div', { class: 'rowstack' }, h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); re.turn(-15); } }, '⟲ 15°'), h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); re.turn(15); } }, '⟳ 15°')), out); return box; }
@@ -159,14 +159,14 @@ function simSyMirror(D) { // tap any cell: its mirror cell lights up the same di
   fig.addEventListener('click', e => { const r = e.target.closest('.sy-cell'); if (!r) return; e.stopPropagation(); const [x, y] = r.dataset.k.split(',').map(Number), m = D.ax === 'v' ? [2 * D.a - 1 - x, y] : [x, 2 * D.a - 1 - y], k1 = `${x},${y}`, k2 = m.join(','), on = !user[k1];
     if (on) { user[k1] = user[k2] = 'c'; } else { delete user[k1]; delete user[k2]; } sfx.pop(++n % 8 + 1); draw([k1, k2]);
     const d = D.ax === 'v' ? Math.min(Math.abs(x - D.a), Math.abs(x + 1 - D.a)) : Math.min(Math.abs(y - D.a), Math.abs(y + 1 - D.a));
-    out.innerHTML = `ช่องนี้ห่างเส้นแกน <b>${d}</b> ช่อง<br>ช่องคู่ของมันอีกข้างก็ห่าง <b>${d}</b> ช่อง (เหมือนส่องกระจก)`; if (n >= 5) teachDone(box); });
+    out.innerHTML = nxRows([{ k: 'ช่องที่แตะ ห่างเส้นแกน', v: `${d} ช่อง` }, { k: 'ช่องคู่อีกข้าง ห่างเส้นแกน', v: `${d} ช่อง` }], 'ห่างเท่ากัน เหมือนส่องกระจก'); /* v458 */ if (n >= 5) teachDone(box); });
   out.innerHTML = 'แตะช่องใดก็ได้ ข้างใดก็ได้<br>ดูว่าช่องอีกข้างที่เปลี่ยนสีอยู่ตรงไหน'; draw(); box.append(fig, out); return box; }
 function simSyCut(keys) { // fold the paper, cut along the dashed line, unfold
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'pw-fig' }), out = fNote(), seen = new Set(); let k = keys[0];
   const show = () => { fig.innerHTML = syPaperSVG(k); out.innerHTML = `${SYH_N[k]}: พับกระดาษครึ่ง แล้ววาดรูปครึ่งเดียวติดรอยพับ<br>กด <b>ตัดแล้วคลี่</b>`; };
   const cut = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); sfx.tap();
     fig.innerHTML = ''; const fe = syFoldEl({ p: syFull(SYH[k]), c: [100, 100], ax: [] }, 90, { noLine: true, col: 'coral' }); fe.fold(-1, null, 1); fig.append(fe);
-    setTimeout(() => fe.fold(1, () => { fe.querySelector('svg').insertAdjacentHTML('beforeend', '<line class="sy-ax" x1="100" y1="-8" x2="100" y2="208"/>'); out.innerHTML = `คลี่ออกได้<b>${SYH_N[k]}</b>ทั้งรูป<br>รอยพับกลายเป็น<b>แกนสมมาตร</b> สองข้างเหมือนกันแต่กลับด้าน`; sfx.ok(); seen.add(k); if (seen.size >= 2) teachDone(box); }, 1300), 350); } }, 'ตัดแล้วคลี่');
+    setTimeout(() => fe.fold(1, () => { fe.querySelector('svg').insertAdjacentHTML('beforeend', '<line class="sy-ax" x1="100" y1="-8" x2="100" y2="208"/>'); out.innerHTML = nxRows([{ k: 'คลี่ออกได้', v: `${SYH_N[k]}ทั้งรูป` }, { k: 'รอยพับ', v: 'แกนสมมาตร', hi: 1 }], 'สองข้างเหมือนกันแต่กลับด้าน'); /* v458 */ sfx.ok(); seen.add(k); if (seen.size >= 2) teachDone(box); }, 1300), 350); } }, 'ตัดแล้วคลี่');
   const tabs = h('div', { class: 'rowstack' }, ...keys.map(kk => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); k = kk; sfx.tap(); show(); } }, SYH_N[kk])));
   show(); box.append(tabs, fig, h('div', { class: 'rowstack' }, cut), out); return box; }
 

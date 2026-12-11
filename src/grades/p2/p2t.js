@@ -160,7 +160,7 @@ function simTkDay() { // 24 hours: tap an hour → clock + กลางวัน
   const ACT = { 0: 'เที่ยงคืน', 6: 'ตื่นนอน', 7: 'ไปโรงเรียน', 12: 'กินข้าวกลางวัน (เที่ยงวัน)', 16: 'เลิกเรียน', 19: 'ทำการบ้าน', 21: 'เข้านอน' };
   range(0, 23).forEach(hh => strip.append(h('button', { class: 'tkh ' + (tkDayTime(hh) ? 'day' : 'night'), onclick: e => { e.stopPropagation(); sfx.tap(); show(hh); } }, String(hh))));
   const show = hh => { strip.querySelectorAll('.tkh').forEach((b, i) => b.classList.toggle('on', i === hh)); clk.innerHTML = tkClk(hh, 0, { sky: true }); seen.add(tkDayTime(hh) ? 'd' + hh : 'n' + hh);
-    out.innerHTML = `<b>${hh} นาฬิกา</b> · เวลา${tkDayTime(hh) ? 'กลางวัน' : 'กลางคืน'}${ACT[hh] ? `<br>${ACT[hh]}` : ''}<br>เข็มสั้นชี้เลข ${hh % 12 || 12} · เข็มยาวชี้เลข 12`; say(`${hh} นาฬิกา เวลา${tkDayTime(hh) ? 'กลางวัน' : 'กลางคืน'}`, true);
+    out.innerHTML = nxRows([{ k: 'เข็มสั้น', v: `ชี้เลข ${hh % 12 || 12}` }, { k: 'เข็มยาว', v: 'ชี้เลข 12' }, { k: 'เวลา', v: `${hh} นาฬิกา`, tot: 1 }], [`เวลา${tkDayTime(hh) ? 'กลางวัน' : 'กลางคืน'}`, ACT[hh] || '']); /* v458 */ say(`${hh} นาฬิกา เวลา${tkDayTime(hh) ? 'กลางวัน' : 'กลางคืน'}`, true);
     if ([...seen].some(x => x[0] === 'd') && [...seen].some(x => x[0] === 'n') && seen.size >= 4) teachDone(box); };
   clk.innerHTML = tkClk(7, 0, { sky: true }); out.innerHTML = 'แตะชั่วโมงในแถบ 0–23<br>สีเหลือง = กลางวัน (6–17) · สีน้ำเงิน = กลางคืน (18–5)';
   box.append(strip, clk, out); return box; }
@@ -182,7 +182,7 @@ function simTkMins(h1, m1, add) { // +5 minutes at a time, elapsed arc
   draw(); out.innerHTML = `เริ่ม ${tkTxt(h1, m1)}<br>ช่องใหญ่ 1 ช่อง = 5 นาที`; box.append(fig, go, out); return box; }
 function simTkDigital() { // analog ↔ digital live
   const box = h('div', { class: 'colstack' }, h6wait()), dig = h('div', { class: 'pw-fig' }), out = fNote(); let pm = true, hh = 3, mm = 10, n = 0;
-  const draw = () => { const H24 = (hh % 12) + (pm ? 12 : 0); dig.innerHTML = tkDigSVG(H24, mm, pm ? '#FFD45C' : '#9DB7F5', 200); out.innerHTML = `<b>${tkDig(H24, mm)}</b> อ่านว่า <b>${tkTxt(H24, mm)}</b><br>ตัวเลขหน้า : คือนาฬิกา · หลัง : คือนาที`; if (++n >= 4) teachDone(box); };
+  const draw = () => { const H24 = (hh % 12) + (pm ? 12 : 0); dig.innerHTML = tkDigSVG(H24, mm, pm ? '#FFD45C' : '#9DB7F5', 200); { const [a1, b1] = tkDig(H24, mm).split(/[:.]/); out.innerHTML = `<div class="nx"><div class="nx-clk"><span><b>${a1}</b><i>นาฬิกา</i></span><b class="c">:</b><span><b>${b1}</b><i>นาที</i></span></div><div class="nx-f">อ่านว่า ${tkTxt(H24, mm)}</div></div>`; } /* v458 */ if (++n >= 4) teachDone(box); };
   const c = tkClock(hh, mm, { onSet: (a, b) => { hh = a; mm = b; draw(); } });
   const sw = h('div', { class: 'rowstack ia' }, ...[['กลางวัน', true], ['กลางคืน', false]].map(([t, v], i) => h('button', { class: 'btn sm vsel' + (i ? '' : ' on'), onclick: e => { e.stopPropagation(); pm = v; sw.querySelectorAll('.vsel').forEach((b, j) => b.classList.toggle('on', j === i)); sfx.tap(); draw(); } }, t)));
   draw(); n = 0; box.append(h('div', { class: 'tk-pair' }, c, dig), sw, out); return box; }

@@ -16,7 +16,7 @@ function simDim() {
   const out = fNote(), wrap = h('div', { class: 'k7-cards' }), w8 = h6wait(); let left = V5_CARDS.length;
   V5_CARDS.forEach(c => { const b = h('button', { class: 'k7-card ia', html: c.s + '<span class="k7-q">?</span>', onclick: e => { e.stopPropagation(); if (b.dataset.on) return; b.dataset.on = 1; b.classList.add(c.d === 3 ? 'yes' : 'no');
     b.querySelector('.k7-q').innerHTML = c.d === 3 ? '3 มิติ' : '2 มิติ'; out.innerHTML = c.d === 3 ? `<b>${c.n}</b> มีความกว้าง ความยาว และ<b>ความสูง (ความหนา)</b> → รูปเรขาคณิตสามมิติ` : `<b>${c.n}</b> แบนราบ มีแค่ความกว้างและความยาว → รูปเรขาคณิตสองมิติ`; sfx.pop(c.d);
-    if (--left === 0) { out.innerHTML += ' · ครบแล้ว!'; teachDone(wrap); } } }); wrap.append(b); });
+    if (--left === 0) { const n3 = V5_CARDS.filter(x => x.d === 3).length; out.innerHTML = nxRows([{ k: 'สองมิติ (แบนราบ)', v: `${V5_CARDS.length - n3} รูป` }, { k: 'สามมิติ (มีความหนา)', v: `${n3} รูป` }], ['มีความสูงหรือความหนาด้วย → สามมิติ', 'มีแค่ความกว้างและความยาว → สองมิติ'], { head: 'แตะครบแล้ว' }); teachDone(wrap); } /* v458 */ } }); wrap.append(b); });
   return h('div', { class: 'colstack' }, w8, h('div', { class: 'cap' }, 'แตะแต่ละรูป: สองมิติหรือสามมิติ?'), wrap, out);
 }
 /* ---------- L2: prisms only ---------- */
@@ -69,7 +69,7 @@ function simCubeStack() {
   const view = s9viewer(() => [s9under(0, -.06, 0, 4, .06, 3, '#E8E2F5'), ...v5cubes(H)], { W: 400, H: 270, yaw: .55, pitch: .5, opts: () => ({ center: [2, 1.2, 1.5], k: 50 }) });
   const grid = h('div', { class: 'v5-grid' }), upd = () => { view.redraw(); const n = H.flat().reduce((a, b) => a + b, 0); big.innerHTML = `ปริมาตร = <b>${n}</b> ลูกบาศก์หน่วย`;
     grid.querySelectorAll('button').forEach(b => { b.textContent = H[+b.dataset.r][+b.dataset.c]; });
-    out.innerHTML = 'แตะช่องในแผนผังด้านล่าง (มองจากด้านบน) เพื่อวางลูกบาศก์ซ้อนขึ้นไป · ลูกบาศก์ 1 ก้อน = <b>1 ลูกบาศก์หน่วย</b> นับจำนวนก้อนได้ปริมาตร'; };
+    out.innerHTML = nxRows([{ k: 'ลูกบาศก์ 1 ก้อน', v: '1 ลูกบาศก์หน่วย' }, { k: 'วางแล้ว', v: `${n} ก้อน` }, { k: 'ปริมาตร', v: `${n} ลูกบาศก์หน่วย`, tot: 1 }], 'แตะช่องในแผนผัง (มองจากด้านบน) เพื่อวางซ้อนขึ้นไป'); }; /* v458 */
   H.forEach((row, r) => row.forEach((_, c) => grid.append(h('button', { class: 'v5-cell ia', 'data-r': r, 'data-c': c, onclick: e => { e.stopPropagation(); H[r][c] = (H[r][c] + 1) % 4; sfx.pop(H[r][c] + 1); upd(); } }, '0'))));
   upd(); return h('div', { class: 'colstack' }, view, big, h('div', { class: 'cap' }, 'แผนผังมองจากด้านบน (ตัวเลข = จำนวนชั้น)'), grid, out);
 }

@@ -1277,3 +1277,16 @@ function cvnBoard(o) {
   box.reveal = () => { let g = 0; while (n < N && g++ < 50) { const k = cards.findIndex((_, j) => !btns[j].classList.contains('used') && o.fits(j, n)); if (k < 0) break; put(k); } };
   return box;
 }
+
+/* =========================================================
+   v458 (ผู้ใช้ขอ): คำอธิบายในหน้าลงมือเองแบบ “จัดวางเฉพาะเรื่อง” แทนรายการ bullet
+   nxRows(rows, foot)  ตาราง ชื่อ | ค่า (ค่าชิดขวา) · แถว { op: '+', k, v, tot: true (ขีดเส้นรวม + วงค่า), em: true }
+   nxEq(lines, foot)   สมการเรียงบรรทัด จัดเครื่องหมาย = ให้ตรงกัน (ซ้าย | = | ขวา) · บรรทัดขึ้นต้น '=' = ทำต่อจากบรรทัดบน
+   nxVs(a, b, rel, foot) เปรียบเทียบสองสิ่ง: สองแถว แล้วคำเปรียบเทียบตรงกลาง
+   foot = ประโยคสรุป (string หรือ array) อยู่แยกด้านล่าง ไม่มีจุดนำหน้า
+   ========================================================= */
+const nxFoot = f => (Array.isArray(f) ? f : f ? [f] : []).filter(Boolean).map((x, i) => `<div class="nx-f${i ? ' s' : ''}">${x}</div>`).join('');
+const nxRows = (rows, foot, o = {}) => `<div class="nx${o.cls ? ' ' + o.cls : ''}">${o.head ? `<div class="nx-h">${o.head}</div>` : ''}<table class="nx-t">${rows.map(r => `<tr class="${r.tot ? 'tot' : ''}${r.em ? ' em' : ''}${r.bad ? ' bad' : ''}">${o.ops ? `<td class="op">${r.op || ''}</td>` : ''}<td class="k">${r.k}</td><td class="v">${(r.tot || r.hi) && o.ring !== false ? `<b class="ring">${r.v}</b>` : r.v}</td>${r.n != null ? `<td class="n">${r.n}</td>` : ''}</tr>`).join('')}</table>${nxFoot(foot)}</div>`;
+const nxEqAt = s => { let d = 0; for (let k = 0; k < s.length; k++) { const c = s[k]; if (c === '<') d++; else if (c === '>') d--; else if (c === '=' && !d) return k; } return -1; } /* '=' นอกแท็ก HTML */;
+const nxEq = (lines, foot, o = {}) => `<div class="nx${o.cls ? ' ' + o.cls : ''}">${o.head ? `<div class="nx-h">${o.head}</div>` : ''}<table class="nx-t nx-eq">${lines.map(l => { const s = String(l), i = nxEqAt(s), L = i < 0 ? s : s.slice(0, i).trim(), R = i < 0 ? '' : s.slice(i + 1).trim(); return `<tr><td class="l">${L}</td><td class="op">${i < 0 ? '' : '='}</td><td class="r">${R}</td></tr>`; }).join('')}</table>${nxFoot(foot)}</div>`;
+const nxVs = (a, b, rel, foot) => `<div class="nx"><table class="nx-t"><tr><td class="k">${a[0]}</td><td class="v">${a[1]}</td></tr><tr class="rel"><td colspan="2">${rel}</td></tr><tr><td class="k">${b[0]}</td><td class="v">${b[1]}</td></tr></table>${nxFoot(foot)}</div>`;

@@ -69,7 +69,7 @@ function simEst1L(list) {
   list.forEach((it, i) => sel.append(h('button', { class: 'btn sm ia vsel', onclick: e => { e.stopPropagation(); cur = i; st = 0; sel.querySelectorAll('.vsel').forEach((b, j) => b.classList.toggle('on', j === i)); sfx.tap(); draw(); out.innerHTML = `ทายก่อน: ${it.name}จะ<b>ล้น</b>หรือ<b>ไม่เต็ม</b>? แล้วกด “เทขวด 1 ลิตร”`; } }, it.name)));
   const pour = h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); if (cur == null) { out.innerHTML = 'เลือกภาชนะก่อน'; return; } if (st) return; st = 1; const it = list[cur]; tried.add(cur); draw(); sfx.pop(3);
     out.innerHTML = it.cap < 1 ? `น้ำ<b>ล้น</b>! ${it.name}ใส่ได้<b>น้อยกว่า 1 ลิตร</b>` : `ยัง<b>ไม่เต็ม</b> ${it.name}ใส่ได้<b>มากกว่า 1 ลิตร</b>`;
-    if (tried.size === list.length) { out.innerHTML += '<br><b>คาดคะเน</b> = นึกถึงขวด 1 ลิตร แล้วเทียบว่าภาชนะใส่ได้มากกว่าหรือน้อยกว่า'; teachDone(box); } else out.innerHTML += ' — ลองภาชนะอื่น'; say(out.textContent, true); vShow(out); } }, 'เทขวด 1 ลิตร');
+    if (tried.size === list.length) { out.innerHTML = nxRows(list.map(x => ({ k: x.name, v: x.cap < 1 ? 'น้อยกว่า 1 ลิตร' : 'มากกว่า 1 ลิตร', n: x.cap < 1 ? '(น้ำล้น)' : '(ยังไม่เต็ม)' })), 'คาดคะเน = นึกถึงขวด 1 ลิตร แล้วเทียบว่าใส่ได้มากกว่าหรือน้อยกว่า', { head: 'เทขวด 1 ลิตร ลงในภาชนะ' }); teachDone(box); } /* v458 */ else out.innerHTML += ' — ลองภาชนะอื่น'; say(out.textContent, true); vShow(out); } }, 'เทขวด 1 ลิตร');
   out.innerHTML = 'เลือกภาชนะ แล้วเทน้ำจากขวด 1 ลิตรลงไป'; draw(); box.append(sel, fig, pour, out); return box;
 }
 /* compare capacity without numbers: fill A, pour into empty B — spills → A holds more */

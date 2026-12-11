@@ -171,7 +171,7 @@ function simParaBase() {
     const ext = t > L ? [{ a: B, b: F, col: '#9790B0', w: 1.6 }] : t < 0 ? [{ a: A, b: F, col: '#9790B0', w: 1.6 }] : [];
     fig.innerHTML = polySVG(P, { fit: true, W: 440, H: 270, pad: 52, fitPts: [F], names: ['A', 'B', 'C', 'D'], fill: '#C4B5FD', par: { 0: 1, 1: 1, 2: 1, 3: 1 }, sides: base === 0 ? ['ฐาน 6 ซม.', null, null, null] : ['6 ซม.', 'ฐาน 5 ซม.', null, null],
       segs: [...ext, { a: P[v], b: F, label: `สูง ${H[base]}`, off: 20, col: '#E5487A' }], rms: [[P[v], F, t > L ? A : B]], rightMarks: false });
-    out.innerHTML = `ฐาน ${base === 0 ? 'AB = 6' : 'BC = 5'} ซม. · ความสูง = ระยะห่างระหว่าง<b>ฐานกับด้านที่ขนานกับฐาน</b> = ${H[base]} ซม.${base === 1 ? ' (ต่อฐานออกไป)' : ''} → ${base === 0 ? 6 : 5} × ${H[base]} = <b>24 ตร.ซม.</b> เท่ากันทั้งสองแบบ`; };
+    out.innerHTML = nxRows([{ k: `ฐาน ${base === 0 ? 'AB' : 'BC'}`, v: `${base === 0 ? 6 : 5} ซม.` }, { k: 'ความสูง', v: `${H[base]} ซม.` }, { k: 'พื้นที่ = ฐาน × สูง', v: `${base === 0 ? 6 : 5} × ${H[base]} = 24 ตร.ซม.`, tot: 1 }], ['ความสูง = ระยะห่างระหว่างฐานกับด้านที่ขนานกับฐาน' + (base === 1 ? ' (ต่อฐานออกไป)' : ''), 'เลือกฐานไหนก็ได้ 24 ตร.ซม. เท่ากัน']); }; /* v458 */
   const btn = [0, 1].map(b => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); base = b; sfx.pop(b + 1); draw(); } }, b ? 'ใช้ BC เป็นฐาน' : 'ใช้ AB เป็นฐาน'));
   draw(); return h('div', { class: 'colstack' }, fig, h('div', { class: 'rowstack' }, ...btn), out);
 }

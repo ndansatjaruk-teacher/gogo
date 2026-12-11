@@ -376,7 +376,7 @@ function simConv({ big: BU, small: SU, ratio, max, start, pic = 'bar', steps }) 
     view.innerHTML = pic === 'scale' ? svgScale() : pic === 'jug' ? svgJug() : svgBar();
     const A = Math.floor(v / ratio), B = v % ratio, dec = decStr(Rr(v, ratio));
     read.innerHTML = `<span class="cv-u">${A ? `${fmt(A)} ${BU}` : ''}${A && B ? ' ' : ''}${B || !A ? `${fmt(B)} ${SU}` : ''}</span> <b class="fop">=</b> <span class="cv-u"><b class="dnum">${fmtDec(dec)}</b> ${BU}</span> <b class="fop">=</b> <span class="cv-u"><b class="dnum">${fmt(v)}</b> ${SU}</span>`;
-    out.innerHTML = `1 ${BU} = ${fmt(ratio)} ${SU} → 1 ${SU} = ${fqHTML(1, fmt(ratio))} ${BU} = ${decStr(Rr(1, ratio))} ${BU}`; range.value = v;
+    out.innerHTML = nxEq([`1 ${BU} = ${fmt(ratio)} ${SU}`, `1 ${SU} = ${fqHTML(1, fmt(ratio))} ${BU}`, `= ${decStr(Rr(1, ratio))} ${BU}`], `${SU} → ${BU}: หารด้วย ${fmt(ratio)}`); /* v458 */ range.value = v;
   }
   if (pic !== 'scale' && pic !== 'jug') { let drag = false; const setFrom = e => { const sv = view.querySelector('svg'), r = sv.getBoundingClientRect(), f = Math.max(0, Math.min(1, ((e.clientX - r.left) / r.width * 600 - 20) / 560)); v = Math.round(f * Mx / stp[0]) * stp[0]; draw(); };
     view.classList.add('ia'); view.addEventListener('pointerdown', e => { drag = true; try { view.setPointerCapture(e.pointerId); } catch (_) {} setFrom(e); }); view.addEventListener('pointermove', e => drag && setFrom(e)); view.addEventListener('pointerup', () => { drag = false; sfx.pop(2); }); view.addEventListener('pointercancel', () => drag = false); }

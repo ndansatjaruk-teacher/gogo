@@ -12,7 +12,7 @@ function simRatioMix(a0 = 3, b0 = 2) {
     for (let i = 0; i < a + b; i++) s += `<circle cx="${22 + i * 34}" cy="25" r="14" fill="${i < a ? P6COL[0] : P6COL[1]}" stroke="#2B2550" stroke-width="1.6"/><ellipse cx="${17 + i * 34}" cy="19" rx="4" ry="2.6" fill="#fff" opacity=".6"/>`;
     pic.innerHTML = s + '</svg>';
     big.innerHTML = `<span class="p6-r a">แดง</span> : <span class="p6-r b">ฟ้า</span> <b class="fop">=</b> <b class="p6-num">${a} : ${b}</b>`;
-    out.innerHTML = `อ่านว่า “${a} ต่อ ${b}” · สลับลำดับ ฟ้า : แดง = <b>${b} : ${a}</b> (ความหมายเปลี่ยน!) · แดง : ทั้งหมด = <b>${a} : ${a + b}</b>`; };
+    out.innerHTML = nxRows([{ k: 'แดง : ฟ้า', v: `${a} : ${b}` }, { k: 'ฟ้า : แดง', v: `${b} : ${a}` }, { k: 'แดง : ทั้งหมด', v: `${a} : ${a + b}` }], [`${a} : ${b} อ่านว่า “${a} ต่อ ${b}”`, 'สลับลำดับ ความหมายเปลี่ยน!']); }; /* v458 */
   draw(); return h('div', { class: 'colstack' }, pic, big, h('div', { class: 'rowstack' }, stepper('ลูกปัดแดง', () => a, x => a = x, () => 1, () => 9, draw), stepper('ลูกปัดฟ้า', () => b, x => b = x, () => 1, () => 9, draw)), out);
 }
 
@@ -24,7 +24,7 @@ function simEqRatio(a0 = 2, b0 = 3) {
       for (let i = 0; i < b; i++) s += `<rect x="${6 + i * 24}" y="31" width="20" height="20" rx="4" fill="${P6COL[1]}" stroke="#2B2550" stroke-width="1.4"/>`;
       pic.insertAdjacentHTML('beforeend', `<div class="p6-grp">${s}</svg></div>`); }
     tbl.innerHTML = range(1, 5).map(j => `<div class="p6-eqc${j === k ? ' on' : ''}"><small>× ${j}</small><b>${a * j} : ${b * j}</b></div>`).join('');
-    out.innerHTML = `${k} กลุ่ม: วงกลม ${a * k} ชิ้น สี่เหลี่ยม ${b * k} ชิ้น → <b>${a * k} : ${b * k} = ${a} : ${b}</b> · คูณ (หรือหาร) ทั้งสองจำนวนด้วยจำนวนเดียวกัน ได้อัตราส่วนที่เท่ากัน`; };
+    out.innerHTML = nxRows([{ k: 'วงกลม', v: `${a} × ${k} = ${a * k} ชิ้น` }, { k: 'สี่เหลี่ยม', v: `${b} × ${k} = ${b * k} ชิ้น` }, { k: 'อัตราส่วน', v: `${a * k} : ${b * k} = ${a} : ${b}`, tot: 1 }], 'คูณหรือหารทั้งสองจำนวนด้วยจำนวนเดียวกัน ได้อัตราส่วนที่เท่ากัน', { head: `${k} กลุ่ม` }); }; /* v458 */
   draw(); return h('div', { class: 'colstack' }, pic, tbl, h('div', { class: 'rowstack' }, stepper('จำนวนกลุ่ม', () => k, x => k = x, () => 1, () => 5, draw), stepper('วงกลม/กลุ่ม', () => a, x => a = x, () => 1, () => 5, draw), stepper('สี่เหลี่ยม/กลุ่ม', () => b, x => b = x, () => 1, () => 5, draw)), out);
 }
 
@@ -63,7 +63,7 @@ function simPlan(o) { // { places, cols, rows, unit (per square), u }
     box.querySelectorAll('.p6-pl').forEach(g => g.addEventListener('click', e => { e.stopPropagation(); const i = +g.dataset.i; sfx.tap();
       if (i === ref) { out.innerHTML = `จุดอ้างอิงคือ <b>${o.places[ref].n}</b> — แตะสถานที่อื่น`; return; }
       const A = o.places[ref], B = o.places[i], straight = A.x === B.x || A.y === B.y, n = Math.abs(A.x - B.x) + Math.abs(A.y - B.y);
-      out.innerHTML = `<b>${B.n}</b> อยู่ทางทิศ<b>${p6dir(A, B)}</b>ของ${A.n}` + (straight ? ` · ห่าง ${n} ช่อง = ${n} × ${o.unit} = <b>${fmt(n * o.unit)} ${o.u}</b>` : ` · (เดินตามเส้นตาราง ${Math.abs(A.x - B.x)} + ${Math.abs(A.y - B.y)} = ${n} ช่อง = ${fmt(n * o.unit)} ${o.u})`);
+      out.innerHTML = nxRows([{ k: 'ทิศ', v: `ทิศ${p6dir(A, B)}ของ${A.n}` }, { k: 'จำนวนช่อง', v: straight ? `${n} ช่อง` : `${Math.abs(A.x - B.x)} + ${Math.abs(A.y - B.y)} = ${n} ช่อง` }, { k: 'ระยะ', v: `${n} × ${o.unit} = ${fmt(n * o.unit)} ${o.u}`, tot: 1 }], straight ? '' : 'เดินตามเส้นตาราง', { head: B.n }); /* v458 */
       draw([ref, i], [ref, i]); })); };
   const pick = h('div', { class: 'rowstack' }, h('span', { class: 'cap' }, 'จุดอ้างอิง:'), ...o.places.map((p, i) => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); ref = i; sfx.page(); draw(); out.innerHTML = `จุดอ้างอิงคือ <b>${p.n}</b> — แตะสถานที่ในแผนผัง`; } }, p.n)));
   out.innerHTML = `จุดอ้างอิงคือ <b>${o.places[0].n}</b> — แตะสถานที่ในแผนผังเพื่อดูทิศและระยะ (ทิศเหนืออยู่ด้านบนเสมอ)`;
@@ -82,8 +82,8 @@ function simScale(o) { // { pts:[{n,x,y}], segs:[[i,j,cm]] } (cm in tenths writt
     tabs.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === si));
     box.querySelectorAll('.p6-seg').forEach(g => g.addEventListener('click', e => { e.stopPropagation(); const k = +g.dataset.k, [i, j, c] = o.segs[k], cm = rMul(DQ(String(c)), Rr(S.k)); used.add(k); sfx.tap();
       big.innerHTML = `${c} ซม. <b class="fop">×</b> ${fmt(S.k)} <b class="fop">=</b> ${dH(cm)} ซม.`;
-      out.innerHTML = `ระยะบนแผนที่ ${o.pts[i].n}–${o.pts[j].n} = ${c} ซม. · มาตราส่วน ${S.t} หมายถึง 1 ซม. บนแผนที่ = ${fmt(S.k)} ซม. จริง → <b>${p6real(rVal(cm))}</b>`; draw(); })); };
-  P6SC.forEach((S, i) => tabs.append(h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); si = i; sfx.page(); big.innerHTML = ''; out.innerHTML = `มาตราส่วน ${S.t}: 1 ซม. บนแผนที่ แทนระยะจริง ${fmt(S.k)} ซม. = ${p6real(S.k)} — แตะถนนเพื่อคำนวณ`; draw(); } }, S.t)));
+      out.innerHTML = nxRows([{ k: `ระยะบนแผนที่ ${o.pts[i].n}–${o.pts[j].n}`, v: `${c} ซม.` }, { k: 'มาตราส่วน', v: S.t }, { k: 'ระยะจริง', v: p6real(rVal(cm)), tot: 1 }], `1 ซม. บนแผนที่ = ${fmt(S.k)} ซม. จริง`); /* v458 */ draw(); })); };
+  P6SC.forEach((S, i) => tabs.append(h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); si = i; sfx.page(); big.innerHTML = ''; out.innerHTML = nxEq([`1 ซม. บนแผนที่ = ${fmt(S.k)} ซม. จริง`, `= ${p6real(S.k)}`], 'แตะถนนเพื่อคำนวณ', { head: `มาตราส่วน ${S.t}` }); /* v458 */ draw(); } }, S.t)));
   out.innerHTML = 'แตะเส้นทางบนแผนที่ แล้วเปลี่ยนมาตราส่วนดูว่าระยะจริงเปลี่ยนอย่างไร';
   draw(); return h('div', { class: 'colstack' }, tabs, box, big, out);
 }
