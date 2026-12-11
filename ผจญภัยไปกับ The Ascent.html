@@ -260,7 +260,7 @@ a{color:var(--sky-2)}
 .opt.n{font-family:var(--font-num);font-weight:900;font-size:clamp(28px,3.4cqw,40px);min-width:92px}
 @media (hover:hover){.opt:hover{transform:translateY(-2px)}}
 .opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--c2)}
-.opt.right{--c:var(--mint-2);--c2:#167A57;color:#fff;animation:popIn var(--t2) var(--spring)}
+.opt.right{--c:#17845A;--c2:#11603F;color:#fff;animation:popIn var(--t2) var(--spring)}
 .opt.wrong{--c:var(--coral-soft);--c2:#F5C7CC;color:var(--coral-2);animation:shake 420ms var(--ease)}
 .opt.group{flex-direction:column;min-width:160px;padding:14px 18px}
 .opt .objs{--os:clamp(30px,3.6cqw,42px);--og:6px;max-width:220px}
@@ -635,7 +635,7 @@ a{color:var(--sky-2)}
 .xq .xqt{flex:1;font-size:clamp(20px,2.5cqw,28px);font-weight:600;line-height:1.45;padding-top:4px}
 .xq .spk{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--sky-2);background:var(--sky-soft);flex:none}
 .legend{display:flex;flex-wrap:wrap;gap:8px}
-.legend span{padding:4px 12px;border-radius:var(--r-pill);background:var(--sky-soft);color:var(--sky-2);font-size:14px;font-weight:600}
+.legend span{padding:4px 12px;border-radius:var(--r-pill);background:var(--sky-soft);color:#215E92;font-size:14px;font-weight:700}
 .legend b{font-family:var(--font-num);font-weight:900}
 .xopts{display:flex;flex-direction:column;gap:var(--s3)}
 .xopt{--c:var(--surface);--c2:#E7E0D1;display:flex;align-items:center;gap:var(--s4);min-height:72px;padding:10px 18px 10px 12px;border-radius:var(--r-lg);text-align:left;
@@ -734,7 +734,7 @@ a{color:var(--sky-2)}
 .pchart .pn{width:100%;text-align:center;padding:6px 8px;font-size:var(--fs-caption);font-weight:600;color:var(--ink-2)}
 .pchart .pc.h .pn{background:var(--gold-soft);color:#8A6200}.pchart .pc.t .pn{background:var(--sky-soft);color:var(--sky-2)}.pchart .pc.u .pn{background:var(--coral-soft);color:var(--coral-2)}
 .pchart .pd{font-size:clamp(40px,5cqw,60px);line-height:1.25;padding:4px 10px}
-.pchart .pv{font-size:15px;color:var(--ink-3);padding-bottom:8px}
+.pchart .pv{font-size:15px;color:var(--ink-2);padding-bottom:8px}
 .pchart .pc.on{background:var(--gold-soft)}.pchart .pc.on .pd{color:var(--coral)}
 .forms.sm .f{min-width:clamp(96px,11cqw,140px)}.forms.sm .f .v{font-size:clamp(26px,3.4cqw,40px)}.forms.sm .f.w .v{font-size:clamp(18px,2.2cqw,26px);padding:12px}
 .sgroups{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:min(620px,100%)}
@@ -1084,7 +1084,7 @@ a{color:var(--sky-2)}
 .kgrid .lu-fig{width:clamp(44px,6cqw,64px);height:clamp(44px,6cqw,64px)}
 .kg-dir{font-size:13px;font-weight:700;color:var(--ink-3);padding:1px 10px;border-radius:var(--r-pill);background:var(--surface-2)}
 .shelf-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
-.shelf{display:grid;grid-template-columns:auto repeat(3,clamp(54px,7cqw,76px));gap:5px;padding:8px;border-radius:var(--r-md);background:#A86B43;box-shadow:var(--e2)}
+.shelf{display:grid;grid-template-columns:auto repeat(3,clamp(54px,7cqw,76px));gap:5px;padding:8px;border-radius:var(--r-md);background:#93582F;box-shadow:var(--e2)}
 .sh-lab{font-weight:700;font-size:13px;color:#fff;display:flex;align-items:center;padding:0 6px;white-space:nowrap}
 .sh-cell{aspect-ratio:1;border-radius:6px;background:#6E3F24;display:flex;align-items:center;justify-content:center;padding:6px;transition:box-shadow var(--t1),background var(--t1)}
 .sh-cell svg{width:100%;height:100%}.sh-cell.on{background:#FFE9A8;box-shadow:0 0 0 3px var(--gold)}
@@ -1565,7 +1565,7 @@ button.solidbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #E7E0D1}
 .teach-card{position:relative}
 .restart{position:absolute;top:10px;right:10px;z-index:3;background:rgba(255,255,255,.92);box-shadow:var(--e1);font-size:13px;gap:4px;min-height:34px;padding:4px 12px}
 .restart svg{width:16px;height:16px}
-.bottombar .btn.primary.waiting{filter:saturate(.25);opacity:.7}
+.bottombar .btn.primary.waiting{filter:saturate(.25) brightness(1.12)} /* v465: ทึบ ไม่ให้ฉากหลัง (เพนกวิน) โผล่ทะลุปุ่ม */
 .bottombar .btn.primary.ready{animation:readyPulse 1.2s var(--ease)}
 @keyframes readyPulse{0%{box-shadow:0 0 0 0 rgba(47,191,140,.7)}100%{box-shadow:0 0 0 18px rgba(47,191,140,0)}}
 .btn.nudge{animation:nudge .9s var(--ease) 2}
@@ -2350,7 +2350,7 @@ body[data-world=desert]{background:linear-gradient(180deg,#FFE3B0 0%,#FCEFD6 50%
 .s2sent.ok{box-shadow:inset 0 0 0 3px #1B8862}
 .s2slot{min-width:58px;height:54px;padding:0 8px;border-radius:12px;border:2px dashed #C9B8FF;background:#fff;font:800 clamp(22px,3cqw,30px) var(--font-num);color:var(--ink);cursor:pointer}
 .s2slot.o{min-width:44px;border-color:#FFB877}.s2slot.filled{border-style:solid;background:#FFF9E0}
-.s2br,.s2eq{font:800 clamp(26px,3.4cqw,36px) var(--font-num);color:var(--ink-3)}.s2res{font:800 clamp(24px,3.2cqw,34px) var(--font-num);color:#1B8862}
+.s2br,.s2eq{font:800 clamp(26px,3.4cqw,36px) var(--font-num);color:var(--ink-2)}.s2res{font:800 clamp(24px,3.2cqw,34px) var(--font-num);color:#1B8862}
 .s2pool .ncard{min-width:72px}.s2op{min-width:56px;font:800 26px var(--font-num)}
 .s2grp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.s2g{display:grid;grid-template-columns:repeat(4,22px);gap:2px;padding:6px;border-radius:12px;background:#FFF3DA;box-shadow:inset 0 0 0 2px #F0DDBA}
 .s2g svg{width:22px;height:22px}
@@ -2747,8 +2747,8 @@ body[data-world=desert]{background:linear-gradient(180deg,#FFE3B0 0%,#FCEFD6 50%
 .ql-grid .d3fig .ldiv.d3b{--ldw:clamp(34px,4.8cqw,52px);font-size:clamp(30px,4.4cqw,46px)}
 .ql-grid .p4colwrap .p4sd{font-size:clamp(30px,4.4cqw,46px)}
 
-.ldiv.d3b{font-size:min(clamp(26px,4cqw,42px),calc(52cqh / var(--rows,4) / 1.35));--ldw:1.15em}
-.ql-grid .d3fig .ldiv.d3b{font-size:min(clamp(28px,4.4cqw,46px),calc(50cqh / var(--rows,4) / 1.35));--ldw:1.15em}
+.ldiv.d3b{font-size:min(clamp(26px,4cqw,42px),calc(68cqh / var(--rows,4) / 1.35));--ldw:1.15em}
+.ql-grid .d3fig .ldiv.d3b{font-size:min(clamp(28px,4.4cqw,46px),calc(66cqh / var(--rows,4) / 1.35));--ldw:1.15em}
 
 /* ---------- P3 ch3 time ---------- */
 .t3line{width:min(600px,92cqw);height:auto;display:block;margin:4px auto}.t3-jl{font:800 13px var(--font)}.t3-jt{font:700 13px var(--font-num);fill:#4A4560}.t3-jt.b{font-size:15px;font-weight:900}
@@ -3661,19 +3661,19 @@ svg.a4-ptov{pointer-events:none}svg.a4-ptov rect{fill:#000;fill-opacity:0}
 .cvn[data-th=beach] .cvn-st.next .cvn-stone{background:#FFD3DD;box-shadow:inset 0 -4px 0 #F59AB0,0 0 0 4px rgba(255,159,181,.4)}
 .cvn[data-th=jungle] .cvn-stone{border-radius:50% 50% 50% 8%;color:#2C5A1E;background:#BFE8A6;box-shadow:inset 0 -4px 0 #8CCB6C,0 2px 0 #6FAF52}
 .cvn[data-th=jungle] .cvn-path::before{border-color:#69B7D9;border-left-style:solid;opacity:.45}
-.cvn[data-th=jungle] .cvn-st.on .cvn-stone{background:#5DBB63;color:#fff;box-shadow:inset 0 -4px 0 #3E9446,0 2px 0 #2E7D3A}
+.cvn[data-th=jungle] .cvn-st.on .cvn-stone{background:#7FCB72;color:#173F12;box-shadow:inset 0 -4px 0 #3E9446,0 2px 0 #2E7D3A}
 .cvn[data-th=jungle] .cvn-st.next .cvn-stone{background:#DDF5C9;box-shadow:inset 0 -4px 0 #9ED67F,0 0 0 4px rgba(93,187,99,.35)}
 .cvn[data-th=mountain] .cvn-stone{border-radius:42% 48% 38% 46%;color:#4A4E63;background:#E2E4EE;box-shadow:inset 0 -4px 0 #B9BDCF,0 2px 0 #9CA1B6}
 .cvn[data-th=mountain] .cvn-path::before{border-color:#A9AEC2}
-.cvn[data-th=mountain] .cvn-st.on .cvn-stone{background:#8FA3D9;color:#fff;box-shadow:inset 0 -4px 0 #6C82BF,0 2px 0 #5468A3}
+.cvn[data-th=mountain] .cvn-st.on .cvn-stone{background:#AFC0EA;color:#1E2A55;box-shadow:inset 0 -4px 0 #6C82BF,0 2px 0 #5468A3}
 .cvn[data-th=mountain] .cvn-st.next .cvn-stone{background:#F1F2F8;box-shadow:inset 0 -4px 0 #C9CDDC,0 0 0 4px rgba(143,163,217,.4)}
 .cvn[data-th=cave] .cvn-stone{border-radius:30%;color:#4B2E7A;background:#E6DCFB;box-shadow:inset 0 -4px 0 #C3B0F0,0 2px 0 #A58FDB}
 .cvn[data-th=cave] .cvn-path::before{border-color:#B6A3E8}
-.cvn[data-th=cave] .cvn-st.on .cvn-stone{background:#9B7BEA;color:#fff;box-shadow:inset 0 -4px 0 #7A58D0,0 0 10px rgba(155,123,234,.7)}
+.cvn[data-th=cave] .cvn-st.on .cvn-stone{background:#7253CF;color:#fff;box-shadow:inset 0 -4px 0 #7A58D0,0 0 10px rgba(155,123,234,.7)}
 .cvn[data-th=cave] .cvn-st.next .cvn-stone{background:#F2ECFF;box-shadow:inset 0 -4px 0 #CDBDF5,0 0 0 4px rgba(155,123,234,.35)}
 .cvn[data-th=city] .cvn-stone{border-radius:12px;color:#3B5A86;background:#E3EEFB;box-shadow:inset 0 -4px 0 #B8CFEE,0 2px 0 #9CB8E0}
 .cvn[data-th=city] .cvn-path::before{border-color:#F3C548;border-left-style:dashed}
-.cvn[data-th=city] .cvn-st.on .cvn-stone{background:#6FB2F5;color:#fff;box-shadow:inset 0 -4px 0 #4C93DB,0 2px 0 #3A7CC2}
+.cvn[data-th=city] .cvn-st.on .cvn-stone{background:#A9D2FA;color:#123A66;box-shadow:inset 0 -4px 0 #4C93DB,0 2px 0 #3A7CC2}
 .cvn[data-th=city] .cvn-st.next .cvn-stone{background:#F1F7FF;box-shadow:inset 0 -4px 0 #C4D8F2,0 0 0 4px rgba(111,178,245,.4)}
 .cvn.h[data-th=jungle] .cvn-path::before,.cvn.h[data-th=city] .cvn-path::before{border-left:0;border-top-width:4px}
 .cvn.h[data-th=jungle] .cvn-path::before{border-top-style:solid}.cvn.h[data-th=city] .cvn-path::before{border-top-style:dashed}
@@ -3786,7 +3786,7 @@ svg.a4-ptov{pointer-events:none}svg.a4-ptov rect{fill:#000;fill-opacity:0}
 .cns-board.shake{animation:h6shake .45s}
 .cns-svg{display:block;width:100%;height:auto;max-height:62vh}
 .cns-n{font:800 18px var(--font);fill:#2B2550}.cns-read{font:800 17px var(--font-num);fill:#E5487A;paint-order:stroke;stroke:#fff;stroke-width:4px}
-.cns-rt{font:700 10px var(--font-num);fill:#8A5A1E}.cns-pt{font:700 10px var(--font-num);fill:#2B6FB8}
+.cns-rt{font:700 10px var(--font-num);fill:#8A5A1E}.cns-pt{font:700 13px var(--font-num);fill:#2B6FB8}
 .cns-h{cursor:grab}
 .q5t-ghost{visibility:hidden;animation:none!important}
 .q5t-r{justify-content:flex-start}.q5t-r > .btn{margin-top:auto;align-self:center}
@@ -3802,7 +3802,7 @@ svg.a4-ptov{pointer-events:none}svg.a4-ptov rect{fill:#000;fill-opacity:0}
 .cnsf-h{background:#FFF6D6}
 .cns-msg.hint{background:#FFF6D6;box-shadow:inset 0 0 0 2px #F3C548;border-radius:12px;padding:8px 10px;color:#5A3D07;animation:lbIn .3s both}
 .cns-ico{font:800 16px var(--font);fill:#fff;pointer-events:none}
-.cns-pt.in{font-size:8.5px;fill:#7FA9D9}
+.cns-pt.in{font-size:13px;fill:#7FA9D9}
 .cns-live{stroke-dasharray:5 4}
 .cns-prot .cns-h,.cns-comp .cns-h{cursor:grab}
 .cns-svg .nop{pointer-events:none}
@@ -4434,7 +4434,7 @@ button.m3-t{cursor:pointer;border:0}
 .m3-vbox{display:block;width:min(260px,30cqw);height:auto;overflow:visible}
 .m3-figbox.v{width:auto}
 .m3-quarter{position:relative;display:flex;width:min(640px,90cqw);height:46px;border-radius:12px;overflow:visible;margin:22px 0 6px}
-.m3-quarter span{flex:1;display:grid;place-items:center;background:var(--c);color:#fff;font:900 clamp(16px,1.9cqw,20px) var(--font-num)}
+.m3-quarter span{flex:1;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 28%,#fff);border-bottom:5px solid var(--c);color:var(--ink);font:900 clamp(16px,1.9cqw,20px) var(--font-num)}
 .m3-quarter span:first-child{border-radius:12px 0 0 12px}.m3-quarter span:last-child{border-radius:0 12px 12px 0}
 .m3-quarter i{position:absolute;top:-24px;transform:translateX(-50%);font:900 18px var(--font-num);font-style:normal;color:var(--ink)}
 .m3-stmt{margin:6px 0;padding:6px 12px;border-radius:10px;background:#F3F8FD;text-align:left;font-size:.92em;line-height:1.5}
@@ -4452,7 +4452,7 @@ button.m3-t{cursor:pointer;border:0}
 /* v231 ม.1 บทที่ 2 ชุดใหม่ — ชนิดของมุม · ระยะเท่ากัน · เส้นตัด */
 .mg-chip{padding:6px 14px;border-radius:999px;background:#fff;box-shadow:var(--e1),inset 0 0 0 2px #E2DCEF;font-weight:800;color:var(--ink-2);font-size:clamp(15px,1.8cqw,18px);transition:all .2s}
 .mg-chip.on{color:var(--ink);box-shadow:var(--e1),inset 0 0 0 2.5px var(--pc);background:color-mix(in srgb,var(--pc) 14%,#fff)}
-.mg-chip.now{transform:scale(1.1);background:var(--pc);color:#fff}
+.mg-chip.now{transform:scale(1.1);background:color-mix(in srgb,var(--pc) 72%,#1E1A40);color:#fff}
 .mg-big{font:900 26px var(--font-num);fill:#2B2550;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .mg-len{font:800 17px var(--font-num);fill:#2B2550;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .mg-len.a{fill:#2F6FB8}.mg-len.b{fill:#B5730A}
@@ -4639,7 +4639,7 @@ button.m3-t.used{opacity:.28;pointer-events:none}
 .tg-live{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:var(--e1)}
 .tg-big{font:900 clamp(22px,2.8cqw,30px) var(--font)}
 .tg-eq{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.3em;font:800 clamp(18px,2.2cqw,24px) var(--font-num);color:var(--ink)}
-.tg-eq .fop{color:var(--ink-3);font-weight:800}
+.tg-eq .fop{color:var(--ink-2);font-weight:800}
 .tg-f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.04;font-family:var(--font-num);font-weight:800;margin:0 .08em}
 .tg-f > i{font-style:normal;font-size:.86em;padding:0 .14em;white-space:nowrap}
 .tg-f > i:first-child{border-bottom:.09em solid currentColor;padding-bottom:.05em}
@@ -4911,7 +4911,7 @@ svg .k1big{font:800 20px var(--font-num);paint-order:stroke;stroke:#fff;stroke-w
 .s2-tapstem i.ia{display:inline-block;min-width:40px;min-height:42px;line-height:42px;text-align:center;border-radius:10px;margin:1px 2px}
 .fop{color:#C93A4C}
 .rp-card .e3p sup{font-size:.78em}
-.m3-t i{font-size:max(13px,.5em);color:#6E6596}
+.m3-t i{font-size:max(13px,.5em);color:#55507A}
 /* v276 ม.1 บทที่ 1 จำนวนเต็ม หน้าสอนเรียงใหม่ (prefix i1d) */
 .i1l{font:800 15px var(--font-num);fill:#2B2550;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 .i1n{font:700 14px var(--font-num);fill:#2B2550}
@@ -5787,6 +5787,27 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 @keyframes stZ{0%{transform:translate(0,6px);opacity:0}30%{opacity:1}100%{transform:translate(8px,-14px);opacity:0}}
 @keyframes stFlag{0%{transform:skewY(-8deg) scaleX(.92)}100%{transform:skewY(6deg) scaleX(1.04)}}
 @media (prefers-reduced-motion:reduce){.mascot .stella *,.mascot .stella .m-body{animation:none!important}}
+/* v465 (UX ทั้งเกม): เลขชี้กำลังตัวเล็กไม่ต่ำกว่า 13px */
+.e3p sup,.ep-ex sup{font-size:max(13px,.68em)}.ep-ex .e3p sup{font-size:max(13px,.6em)}.rp-card .e3p sup{font-size:max(13px,.78em)}
+.opt.right .fop,.opt.right .fop.br,.opt.right .s2br,.opt.right .s2eq{color:inherit} /* v465: เครื่องหมายในปุ่มเฉลยสีเขียวมองเห็น */
+.w3tools .v3tl .v3mini{width:76px}.w3tools .v3mini .v3jug,.w3tools .v3tl .v3mini svg.v3jug{height:118px!important}.w3tools .w3tl small{font-size:14px}.w3tools{gap:14px} /* v465: เครื่องตวงในหน้าลงมือเองใหญ่ขึ้น อ่านขีดได้ */
+.mnpick{max-width:min(720px,96cqw);gap:10px}.mnpick .mn-n{width:clamp(110px,13cqw,140px)}.mnpick .mn-c{width:calc(var(--r) * 3.6px + 12px)}.mnpurse .mn-n{width:clamp(92px,11cqw,118px)}.mnpurse .mn-c{width:calc(var(--r) * 3px + 10px)} /* v465: เหรียญ/ธนบัตรในหน้าลงมือเองใหญ่ขึ้น อ่านตัวเลขได้ */
+/* v465 (UX ทั้งเกม): ตารางบันทึกรายรับรายจ่ายอ่านง่ายขึ้น (เดิม 11–13px) — ล้นเมื่อไรระบบย่อทั้งหน้าเอง */
+.mnled,.mnled-t,.mnled td{font-size:15px}.mnled .hd td{font-size:14px}.mnledw.sm .mnled td{font-size:13px;padding:2px 5px}.t6-q.mnq .mnled td{font-size:14px;padding:3px 6px}.t6-q.mnq .mnled .hd td{font-size:13px}
+/* v465 (UX ทั้งเกม): ปฏิทินอ่าน/แตะง่ายขึ้น — วันที่สูง 38px ชื่อวัน 14px สีวันอาทิตย์เข้มพอ */
+.tkcal{max-width:480px}.tkc-g i{font-size:14px;padding:4px 0;text-shadow:0 1px 0 rgba(0,0,0,.35)}.tkc-g span{min-height:38px;font-size:17px}.tkc-g span.sun{color:#C62F44}.tkc-g span small{font-size:13px!important;line-height:1.1}
+/* v465 (UX ทั้งเกม ป.1–ป.3): ตัวอักษรจางเกินไป (ความต่างสี < 4.5) และตัวเล็กเกิน 13px */
+.opt.right .eqo,.opt.right .eqo.plus,.opt.right .eqo.minus,.opt.right .tile.op{color:inherit!important}
+.hb-name{font-size:14px}.rc-no{color:#C43A4F}.box .cap{color:var(--ink-2)}.rk-n{color:#C43A4F}.lu-kid.on .lu-tag{color:#4A3000}
+.pchart .pc.on .pd{color:#C43A4F}.tile.op{color:#C43A4F}.vadd .vc.hd{font-size:14px;color:var(--ink-2)}.vadd .vc.hd.t{color:#215E92}.vadd .vc.hd.u{color:#C43A4F}.kg-dir{color:var(--ink-2)}
+.rounds i{color:var(--ink-2)}
+.pat6-f small,.pat6-big small,[class*=pat6] small{color:var(--ink-2)!important}
+.g2cell i{color:var(--ink-2)!important}.tkc-g i{background:color-mix(in srgb,var(--wc) 80%,#1E1A40)}.tkc-g span small{color:#9A2F22!important}
+.g2cell i{font-size:13px!important}
+.rl-mid{font-size:13px;color:#B8323F}.rl-val{color:#B8323F}
+.t6-tag.a{background:#6A57C9}.t6-tag.s{background:#166F50}.t6-tag.c{background:#C93A68}
+.p4col .pn{font-size:12.5px;letter-spacing:-.03em}.p4col.e4col .pn,.e4w-fig .p4col.e4w .pn{font-size:12px}.pchart.p5 .pn,.pchart.p6 .pn{font-size:clamp(13px,1.3cqw,14px)} /* v465: ชื่อหลักอ่านได้ (เดิม 8–10px) */
+.p4mt table{font-size:19px}.p4mt th,.p4mt td{padding:6px 12px}.p4mt th{color:#7E4210} /* v465: ตารางค่าเฉลี่ยเล็ก/จาง */
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -12435,12 +12456,12 @@ const GCOL = ['#FF7BA6', '#4FB3F0', '#FFB23E', '#3FC98F', '#9F8FF0'];
 const GSOLO = '#FF8FB1';
 /* spec: { kind:'bar'|'line', title, yName, xName, cats:[..], series:[{ name, v:[..], col }], min (axis start; >0 = broken), max, step, horiz, nolab } */
 function chartGeom(spec) {
-  const W = 640, H = 390, ns = spec.series.length, MT = ns > 1 ? 58 : 40, MB = 64, ML = 70, MR = 22, base = H - MB, br = (spec.min || 0) > 0, gap = br ? 26 : 0;
+  const W = 640, H = 390, ns = spec.series.length, MT = ns > 1 ? 74 : 40, NL = Math.max(1, ...spec.cats.map(c => String(c).split('\n').length)), MB = Math.max(64, 36 + NL * 17 + (spec.xName ? 22 : 0)) /* v465: ป้ายหลายบรรทัด + ชื่อแกน ไม่ทับกัน */, ML = 70, MR = 22, base = H - MB, br = (spec.min || 0) > 0, gap = br ? 26 : 0;
   const top = MT, span = base - gap - top, lo = spec.min || 0, hi = spec.max;
   const y = v => br ? (v <= lo ? base - gap * Math.max(0, v) / lo : base - gap - (v - lo) / (hi - lo) * span) : base - v / hi * (base - top);
   const yInv = py => br ? lo + (base - gap - py) / span * (hi - lo) : (base - py) / (base - top) * hi;
   const n = spec.cats.length, band = (W - ML - MR) / n, x0 = c => ML + band * c;
-  return { W, H, MT, MB, ML, MR, base, br, gap, top, lo, hi, y, yInv, n, band, x0, ns };
+  return { W, H, MT, MB, NL, ML, MR, base, br, gap, top, lo, hi, y, yInv, n, band, x0, ns };
 }
 const niceStep = r => { const p = 10 ** Math.floor(Math.log10(r / 6)); for (const m of [1, 2, 2.5, 5, 10]) if (r / (m * p) <= 7) return m * p; return 10 * p; };
 const gNum = v => fmtDec(decStr(DQ(String(v))));
@@ -12456,10 +12477,10 @@ function chartSVG(spec, st = {}) {
   s += br ? `<path d="M${ML} ${top - 14} V${base - gap} l9 4 l-18 7 l18 7 l-9 4 V${base}" fill="none" stroke="#2B2550" stroke-width="2.4" stroke-linejoin="round"/>` : `<path d="M${ML} ${top - 14} V${base}" stroke="#2B2550" stroke-width="2.4"/>`;
   s += `<path d="M${ML} ${base} H${W - MR + 6}" stroke="#2B2550" stroke-width="2.4"/><path d="M${ML - 6} ${top - 8} L${ML} ${top - 18} L${ML + 6} ${top - 8}" fill="none" stroke="#2B2550" stroke-width="2.4"/>`;
   if (spec.yName) s += `<text x="${ML - 4}" y="${top - 24}" class="gyn">${spec.yName}</text>`;
-  if (spec.xName) s += `<text x="${W - MR + 4}" y="${base + 52}" text-anchor="end" class="gyn">${spec.xName}</text>`;
+  if (spec.xName) s += `<text x="${W - MR + 4}" y="${base + Math.max(52, 24 + G.NL * 17 + 2)}" text-anchor="end" class="gyn">${spec.xName}</text>`;
   // category labels
   spec.cats.forEach((c, ci) => { const cx = x0(ci) + band / 2, lines = String(c).split('\n'), hl = st.hlc && st.hlc.includes(ci);
-    lines.forEach((ln, k) => s += `<text x="${cx}" y="${base + 22 + k * 15}" text-anchor="middle" class="gc${hl ? ' on' : ''}">${ln}</text>`); });
+    lines.forEach((ln, k) => s += `<text x="${cx}" y="${base + 22 + k * 17}" text-anchor="middle" class="gc${hl ? ' on' : ''}">${ln}</text>`); });
   // legend
   if (ns > 1) { let lx = W - MR - spec.series.reduce((a, se) => a + 34 + se.name.length * 10.5, 0); spec.series.forEach((se, si) => { const off = st.off && st.off.includes(si); s += `<g class="glg${off ? ' off' : ''}" data-s="${si}"><rect x="${lx - 6}" y="0" width="${34 + se.name.length * 10.5}" height="36" rx="8" fill="transparent"/><rect x="${lx}" y="10" width="16" height="16" rx="4" fill="${col(si)}"/><text x="${lx + 22}" y="23" class="gl">${se.name}</text></g>`; lx += 34 + se.name.length * 10.5; }); }
   const lab = (x, yy, v, rot, si) => spec.nolab && !(st.show && st.show.includes(si)) ? '' : rot ? `<text transform="translate(${x + 4} ${yy - 6}) rotate(-90)" class="gv">${gNum(v)}</text>` : `<text x="${x}" y="${yy - 7}" text-anchor="middle" class="gv">${gNum(v)}</text>`;
@@ -14145,7 +14166,7 @@ Object.assign(Q, {
   },
   hTF({ text, ok, why }) {
     return { mx: { k: 'tf', text, ok, why }, prompt: `ข้อความนี้<span class="hl">ถูกต้อง</span>หรือไม่`, say: `${speakText(text)} ถูกต้องหรือไม่`,
-      mount(bd, ctx) { bd.append(h('div', { class: 'colstack' }, h('div', { class: 'storybox h6-claim', html: text }), choices(ctx, [{ value: 'y', label: '✓ ถูกต้อง' }, { value: 'n', label: '✗ ไม่ถูกต้อง' }], ok ? 'y' : 'n', { hint: why })));
+      mount(bd, ctx) { bd.append(h('div', { class: 'colstack' }, h('div', { class: 'storybox h6-claim', html: String(text).replace(/ ([−+×÷=]) /g, '\u00A0$1\u00A0').replace(/\([^()<>]{1,18}\)/g, m => `<span style="white-space:nowrap">${m}</span>`) /* v465: (−1, 0) ไม่แยกบรรทัด */ }), choices(ctx, [{ value: 'y', label: '✓ ถูกต้อง' }, { value: 'n', label: '✗ ไม่ถูกต้อง' }], ok ? 'y' : 'n', { hint: why })));
         bd.querySelectorAll('.opt').forEach(o => o.classList.add('fopt', 'txt')); } };
   },
   hNum({ q, head, a, hint, say: sy }) {
@@ -31965,7 +31986,7 @@ function s2DotSVG(arr, o = {}) {
   let s = `<path d="M${pad - 16} ${yAx} H${W - pad + 16}" stroke="#2B2550" stroke-width="2.2"/>`;
   for (let i = 0, v = lo; v <= hi + 1e-9; i++, v = lo + i * step) { const lab = i % every === 0; s += `<path d="M${X(v)} ${yAx - (lab ? 6 : 4)} V${yAx + (lab ? 6 : 4)}" stroke="#2B2550" stroke-width="1.6"/>${lab ? `<text x="${X(v)}" y="${yAx + 23}" text-anchor="middle" class="m3-ax">${s2N(v)}</text>` : ''}`; }
   const k = {}; a.forEach(v => { k[v] = (k[v] || 0) + 1; const c = o.col ? o.col(v, k[v]) : '#7C5CE0'; s += `<circle cx="${X(v)}" cy="${yAx - 5 - r - (k[v] - 1) * (2 * r + 3)}" r="${r}" fill="${c}" stroke="#fff" stroke-width="1.6"/>`; });
-  (o.mark || []).forEach(([v, t, c], j) => { s += `<path d="M${X(v)} ${yAx + 30} l-8 12 h16 z" fill="${c}"/><text x="${X(v)}" y="${yAx + 56}" text-anchor="middle" class="m3-lb" style="fill:${c}">${t}</text>`; });
+  (o.mark || []).forEach(([v, t, c], j, A) => { const nb = A.find((m, k) => k !== j && Math.abs(X(m[0]) - X(v)) < 90), anc = !nb ? 'middle' : X(v) < X(nb[0]) || (X(v) === X(nb[0]) && j === 0) ? 'end' : 'start', lx = anc === 'middle' ? X(v) : (X(v) + X(nb[0])) / 2 + (anc === 'end' ? -5 : 5); /* v465: ป้ายสองอันใกล้กัน → แยกซ้าย/ขวา ไม่ทับ */ s += `<path d="M${X(v)} ${yAx + 30} l-8 12 h16 z" fill="${c}"/><text x="${lx}" y="${yAx + 56}" text-anchor="${anc}" class="m3-lb" style="fill:${c}">${t}</text>`; });
   if (o.unit) s += `<text x="${W - pad + 16}" y="${yAx + (o.mark ? 74 : 44)}" text-anchor="end" class="m3-ax" style="font-size:14px">${o.unit}</text>`;
   return `<svg class="s2-dot" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
 }
@@ -32638,14 +32659,14 @@ function tgSimPyth(t = [3, 4, 5]) {
 
 /* ---------- 4 สามเหลี่ยมคล้าย: ลากขยาย มุมเท่าเดิม อัตราส่วนเท่าเดิม ---------- */
 function tgSimScale() {
-  const U = 28, A = [30, 282], used = new Set(), ks = [1, 1.5, 2, 2.5, 3];
+  const U = 28, A = [30, 276], used = new Set(), ks = [1, 1.5, 2, 2.5, 3];
   const tb = k => `<table class="tg-tb"><tr><th></th><th>ด้าน</th><th>อัตราส่วน</th></tr><tr><td><span style="color:${TG_COL.opp}">ข้าม</span>/<span style="color:${TG_COL.hyp}">ฉาก</span></td><td>${tgN(3 * k)}/${tgN(5 * k)}</td><td><b>0.6</b></td></tr><tr><td><span style="color:${TG_COL.adj}">ชิด</span>/<span style="color:${TG_COL.hyp}">ฉาก</span></td><td>${tgN(4 * k)}/${tgN(5 * k)}</td><td><b>0.8</b></td></tr><tr><td><span style="color:${TG_COL.opp}">ข้าม</span>/<span style="color:${TG_COL.adj}">ชิด</span></td><td>${tgN(3 * k)}/${tgN(4 * k)}</td><td><b>0.75</b></td></tr></table>`;
   const side = h('div', { class: 'tg-side' });
   const W = tgScene({ W: 400, H: 300, st: 1, cap: 'ลากมุม <b>B</b> ขยายสามเหลี่ยม — มุม θ เท่าเดิมตลอด',
     missions: [['ขนาด 1 เท่า', k => k === 1], ['ขยาย 2 เท่า', k => k === 2], ['ขยาย 3 เท่า', k => k === 3]],
     svg: k => { const C = [A[0] + 4 * k * U, A[1]], B = [C[0], A[1] - 3 * k * U]; side.innerHTML = tb(k);
       return `<path d="M${A} L${B} L${C} Z" fill="#E8F4FD"/><path d="M${B} L${C}" stroke="${TG_COL.opp}" stroke-width="4.5"/><path d="M${A} L${C}" stroke="${TG_COL.adj}" stroke-width="4.5"/><path d="M${A} L${B}" stroke="${TG_COL.hyp}" stroke-width="4.5"/>${tgRA(C[0], C[1], -1, -1)}${tgArc(A, 0, Math.atan2(3, 4), 30, '#F08A24')}${tgTx(A[0] + 46, A[1] - 7, 'θ', 'tg-ang', '#F08A24')}`
-        + tgTx((A[0] + C[0]) / 2, A[1] + 24, tgN(4 * k), 'tg-sv', TG_COL.adj) + tgTx(C[0] + 8, (B[1] + C[1]) / 2 + 7, tgN(3 * k), 'tg-sv', TG_COL.opp, 'start') + tgTx((A[0] + B[0]) / 2 - 10, (A[1] + B[1]) / 2 - 8, tgN(5 * k), 'tg-sv', TG_COL.hyp, 'end') + tgHandle(B[0], B[1]); },
+        + tgTx((A[0] + C[0]) / 2, A[1] + 21, tgN(4 * k), 'tg-sv', TG_COL.adj) + tgTx(C[0] + 8, (B[1] + C[1]) / 2 + 7, tgN(3 * k), 'tg-sv', TG_COL.opp, 'start') + tgTx((A[0] + B[0]) / 2 - 10, (A[1] + B[1]) / 2 - 8, tgN(5 * k), 'tg-sv', TG_COL.hyp, 'end') + tgHandle(B[0], B[1]); },
     drag: p => { const t = ((p[0] - A[0]) * 4 + (A[1] - p[1]) * 3) / 5 / (5 * U), k = ks.reduce((b, x) => Math.abs(x - t) < Math.abs(b - t) ? x : b, 1); used.add(k); return k; },
     info: k => used.size >= 3 ? `ขยายแล้วด้านยาวขึ้น แต่<b>อัตราส่วนของด้านคู่เดิมเท่าเดิม</b> เพราะเป็นสามเหลี่ยมคล้ายที่มีมุม θ เท่ากัน → อัตราส่วนนี้จึงเป็น “ค่าประจำมุม θ” เรียกว่า <b>อัตราส่วนตรีโกณมิติ</b>` : `ขยาย ${tgN(k)} เท่า: ด้านยาวขึ้น ${tgN(k)} เท่า — ดูตารางอัตราส่วน`, side });
   return W;
@@ -32699,7 +32720,7 @@ function tgSimElev() {
   const ang = p => Math.round(Math.atan2(E[1] - p[1], p[0] - E[0]) / TG_RAD);
   return tgScene({ W: 480, H: 300, st: [360, 50], cap: 'เพนกวินยืนบนหอสังเกตการณ์ — ลากสิ่งของไปที่ต่าง ๆ ดูมุมที่สายตาทำกับแนวระดับ',
     missions: [['มุมเงย 30°', p => ang(p) === 30], ['มุมก้ม 40°', p => ang(p) === -40], ['มุมก้ม 20°', p => ang(p) === -20]],
-    svg: p => { const a = ang(p), up = a > 0, col = up ? '#2FB5A3' : '#E36A8C', r = Math.abs(a) * TG_RAD;
+    svg: p => { const a = ang(p), up = a > 0, col = up ? '#13836F' : '#C93A68', r = Math.abs(a) * TG_RAD;
       side.innerHTML = `<div class="tg-live"><div class="tg-big" style="color:${col}">${a === 0 ? 'อยู่ในแนวระดับ' : (up ? 'มุมเงย ' : 'มุมก้ม ') + Math.abs(a) + '°'}</div><div class="cap">${up ? 'มองขึ้นจากแนวระดับ' : a < 0 ? 'มองลงจากแนวระดับ' : ''}</div></div>`;
       return `<rect x="0" y="246" width="480" height="54" fill="#9CD3F2"/><path d="M0 246 H480" stroke="#6FB4E0" stroke-width="2"/><rect x="${E[0] - 34}" y="${E[1] + 18}" width="56" height="${246 - E[1] - 18}" fill="#EEF7FD" stroke="#9CCBEA" stroke-width="2"/>`
         + `<path d="M${E} H470" stroke="#5A6A8A" stroke-width="2" stroke-dasharray="6 6"/>${tgTx(462, E[1] - 8, 'แนวระดับ', 'tg-lb', '#5A6A8A', 'end')}<path d="M${E} L${p}" stroke="${col}" stroke-width="3"/>`
@@ -32714,7 +32735,7 @@ function tgSimElev() {
 function tgSimWalk() {
   const T = [420, 60], G = 256, U = 4.6, HT = (G - T[1]) / U, side = h('div', { class: 'tg-side' }); let seen = {};
   const xOf = a => T[0] - HT / Math.tan(a * TG_RAD) * U;
-  return tgScene({ W: 470, H: 290, st: 25, cap: `หอประภาคารสูง ${tgN(HT, 1)} เมตร (โดยประมาณ) — ลากเพนกวินเดินบนพื้น ดูมุมเงยถึงยอดหอ`,
+  return tgScene({ W: 470, H: 300, st: 25, cap: `หอประภาคารสูง ${tgN(HT, 1)} เมตร (โดยประมาณ) — ลากเพนกวินเดินบนพื้น ดูมุมเงยถึงยอดหอ`,
     missions: [['ยืนจุดที่มุมเงย 30°', a => a === 30], ['ยืนจุดที่มุมเงย 60°', a => a === 60]],
     svg: a => { const x = xOf(a), d = (T[0] - x) / U; seen[a] = d;
       side.innerHTML = `<div class="tg-live">${tgEq(`tan ${a}°`, 'สูง/ระยะ')}<div class="cap">ห่างจากหอ ${tgN(d, 1)} ม.</div></div>`;
@@ -39532,7 +39553,7 @@ const T3D_TEACH = {
       t3dOld(O[0]),
       t3dTry(4116, ['e1', 'e2'], 'มุมเงย หรือ มุมก้ม'),
       t3dShow('หาความสูงของหอ', { W: 440, H: 282, fig: t3dScn('tower', { deg: 60, d: '30 ม.', hgt: '' }) + t3dTx(tw.T[0] + 22, (tw.T[1] + tw.F[1]) / 2, 'h', '#B5462F', 'tg-sv t3-q', 'start'), q: 'ยืนห่างหอ 30 เมตร มองเห็นยอดหอเป็นมุมเงย 60° หอสูงเท่าใด',
-        steps: [{ ink: t3dLine(tw.E, tw.F, TG_COL.adj) + t3dChipAt((tw.E[0] + tw.F[0]) / 2, tw.F[1] - 22, 'adj') + t3dLine(tw.F, tw.T, TG_COL.opp) + t3dChipAt(tw.T[0] - 44, (tw.T[1] + tw.F[1]) / 2, 'opp'), w: 'ระยะ 30 = ชิด   h = ข้าม', n: 'มุมเงยอยู่ที่ตาของเรา' },
+        steps: [{ ink: t3dLine(tw.E, tw.F, TG_COL.adj) + t3dChipAt((tw.E[0] + tw.F[0]) / 2 + 30, tw.F[1] - 22, 'adj') + t3dLine(tw.F, tw.T, TG_COL.opp) + t3dChipAt(tw.T[0] - 44, (tw.T[1] + tw.F[1]) / 2, 'opp'), w: 'ระยะ 30 = ชิด   h = ข้าม', n: 'มุมเงยอยู่ที่ตาของเรา' },
           { w: 'tan 60° = h/30', n: 'ข้ามกับชิด ใช้ tan' }, { ink: t3dTx(tw.T[0] + 22, (tw.T[1] + tw.F[1]) / 2 + 28, '= 30√3 ม.', G1C.g, 'tg-sv', 'start'), w: 'h = 30 × √3 = 30√3 ≈ 51.96 เมตร', n: 'tan 60° = √3', ans: 1 }],
         fin: `รู้ระยะบนพื้น หาความสูง → <b>tan</b>`, say: 'รู้ระยะบนพื้น หาความสูง ใช้แทนเจนต์' }),
       t3dTry(4116, ['e3', 'e4', 'e5', 'e6', 'e7'], 'มุมเงย มุมก้ม')]; },
@@ -40505,12 +40526,13 @@ const cbLimit = svg => { if (svg.querySelector('[data-cbkeep]')) return; /* ป�
   if ((F = cnt()).size > 3) T.forEach(t => { if (!t.__cbS && !t.__cbOp && /^\s*(บวก|ลบ|คูณ|หาร|เท่ากับ|ไม่เท่ากับ|มากกว่า|น้อยกว่า)\s*$/.test(t.textContent || '')) { t.__cbOp = 1; t.style.fill = D1C.ink; } });
   const ord = svg.__cbOrd || (svg.__cbOrd = []); T.forEach(t => { const f = fam(t); if (f && !ord.includes(f)) ord.push(f); });
   if ((F = cnt()).size > 3) { const keep = new Set(F.has('g') || ord.includes('g') ? ['g'] : []); for (const f of ord) { if (keep.size >= 3) break; keep.add(f); } F.forEach((n, f) => { if (!keep.has(f)) kill(f); }); } };
+const cbDk = c => { const v = cbRGB(c); if (!v) return c; const L = a => { const x = a.map(u => { u /= 255; return u <= .03928 ? u / 12.92 : ((u + .055) / 1.055) ** 2.4; }); return .2126 * x[0] + .7152 * x[1] + .0722 * x[2]; }; let w = v.slice(); for (let k = 0; k < 12 && 1.0 / (L(w) + .05) < 4.6; k++) w = w.map(u => Math.round(u * .88)); return `rgb(${w.join(',')})`; } /* v465: สีตัวหนาในคำบรรยายต้องอ่านชัด (ความต่างสี ≥ 4.5 บนพื้นอ่อน) */;
 const cbCap = (svg, cap) => { const M = cbMap(svg), ans = new Set(); svg.querySelectorAll('text').forEach(t => { const tx = t.textContent || ''; if (/=/.test(tx)) (tx.slice(tx.lastIndexOf('=') + 1).match(/\d[\d,.]*/g) || []).forEach(n => ans.add(n)); });
   let pk = 0; cap.querySelectorAll('b').forEach(b => { if (b.closest('.fq') || b.querySelector('.fq')) return; const tx = b.textContent.trim(); let c = null;
-    if (/=/.test(tx) && /\d/.test(tx) && !cbMulti(tx) && !cbExpr(tx.slice(tx.lastIndexOf('=') + 1))) { const i = tx.lastIndexOf('='), paint = x => cbEsc(x).replace(/\d[\d,.]*/g, m => M.has(m) ? `<span style="color:${M.get(m)}">${m}</span>` : m); b.innerHTML = paint(tx.slice(0, i + 1)) + `<span style="color:${D1C.g}">${cbEsc(tx.slice(i + 1))}</span>`; return; }
+    if (/=/.test(tx) && /\d/.test(tx) && !cbMulti(tx) && !cbExpr(tx.slice(tx.lastIndexOf('=') + 1))) { const i = tx.lastIndexOf('='), paint = x => cbEsc(x).replace(/\d[\d,.]*/g, m => M.has(m) ? `<span style="color:${cbDk(M.get(m))}">${m}</span>` : m); b.innerHTML = paint(tx.slice(0, i + 1)) + `<span style="color:${D1C.g}">${cbEsc(tx.slice(i + 1))}</span>`; return; }
     const ns = tx.match(/\d[\d,.]*/g) || []; if (!ns.length) { for (const [w, col] of M) if (!/^\d/.test(w) && w.length >= 2 && tx.includes(w)) { c = col; break; } }
     else { const m = ns.find(n => M.has(n)); if (m) c = M.get(m); else if (ns.every(n => ans.has(n))) c = D1C.g; }
-    if (c) b.style.color = c; else b.classList.add(pk++ ? 'cb-n' : 'cb-k'); }); };
+    if (c) b.style.color = cbDk(c); else b.classList.add(pk++ ? 'cb-n' : 'cb-k'); }); };
 const d1dBoard = (title, o) => T(`<b>ดูภาพ</b> — ${title}`, `ดูภาพ ${title}`, el => el.append(d1dBoardDo({ ...o, beats: o.beats.map(b => Array.isArray(b) ? { ink: b[0], t: b[1], off: b[2] } : b) })));
 /* board drawing helpers (board = 400 × 200) */
 const d1bT = (x, y, t, col = D1C.ink, cls = 'r4d-tx', anc = 'middle') => d1dT(x, y, t, col, cls, anc);
@@ -43618,7 +43640,7 @@ function cyPrism(base, L, o = {}) {
   const C = all.map(X).reduce((a, p) => [a[0] + p[0] / all.length, a[1] + p[1] / all.length], [0, 0]);
   const lab = (A, Bp, t, col = CYC.ink, side2) => { const a = X(A), b = X(Bp), M = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ex = b[0] - a[0], ey = b[1] - a[1], el = Math.hypot(ex, ey) || 1; let nx = -ey / el, ny = ex / el;
     if ((M[0] - C[0]) * nx + (M[1] - C[1]) * ny < 0) { nx = -nx; ny = -ny; } const SD = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[side2]; if (SD) { nx = SD[0]; ny = SD[1]; }
-    const tw = String(t).length * 12, off = 10 + Math.abs(nx) * tw / 2 + Math.abs(ny) * 12; return cyT(M[0] + nx * off, M[1] + ny * off + 8, t, col); };
+    const tw = String(t).length * 12, off = 10 + Math.abs(nx) * tw / 2 + Math.abs(ny) * 12, lx = Math.max(tw / 2 + 6, Math.min(W - tw / 2 - 6, M[0] + nx * off)) /* v465: ป้ายไม่ล้นขอบรูป */; return cyT(lx, M[1] + ny * off + 8, t, col); };
   (o.lab || []).forEach(L2 => { if (L2.e) s += lab(F[L2.e[0]], F[L2.e[1]], L2.t, L2.col, L2.side); else if (L2.r != null) s += lab(F[L2.r], B[L2.r], L2.t, L2.col, L2.side); else if (L2.b) s += lab(B[L2.b[0]], B[L2.b[1]], L2.t, L2.col, L2.side);
     else if (L2.in) { const c = F.map(X).reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]); s += cyT(c[0], c[1] + 7, L2.t, L2.col || CYC.ink); } });
   if (o.ra != null) { const i = o.ra, p = F[i], a = F[(i + 1) % n], b = F[(i - 1 + n) % n], u = q => { const d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d); return [d[0] / l, d[1] / l]; }, ua = u(a), ub = u(b), q = 14 / k;
@@ -76154,7 +76176,7 @@ const LND_TEACH = {
 
   8912: L => [
     f6dEq('มุมที่เท่ากัน', [{ e: 'มุม 3 = มุม 6 (แย้งภายใน)' }, { e: '3x − 15 = 2x + 20', w: 'ตั้งสมการ', n: '' }, { e: '3x − 2x = 20 + 15', w: 'ย้ายข้าง', n: '' }, { e: 'x = *35', w: '', n: '', ans: 1 }], { q: 'ℓ // m มุม 3 = (3x − 15)° และมุม 6 = (2x + 20)° หาค่า x', fin: 'คู่ที่เท่ากัน: ตั้งให้เท่ากัน', say: 'เอ็กซ์เท่ากับสามสิบห้า' }),
-    f6dEq('มุมที่รวมกัน 180°', [{ e: 'มุม 4 + มุม 6 = 180° (ภายในข้างเดียวกัน)' }, { e: '(2x + 30) + (x + 15) = 180', w: 'ตั้งสมการ', n: '' }, { e: '3x + 45 = 180', w: 'รวมพจน์', n: '' }, { e: '3x = 135 ได้ x = *45', w: '', n: '', ans: 1 }], { q: 'ℓ // m มุม 4 = (2x + 30)° และมุม 6 = (x + 15)° หาค่า x', fin: 'คู่ที่รวม 180°: ตั้งผลบวกเท่ากับ 180', say: 'เอ็กซ์เท่ากับสี่สิบห้า' }),
+    f6dEq('มุมที่รวมกัน 180°', [{ e: 'มุม 4 + มุม 6 = 180°' }, { e: '(2x + 30) + (x + 15) = 180', w: 'ตั้งสมการ', n: 'มุมภายในข้างเดียวกันรวม 180°' }, { e: '3x + 45 = 180', w: 'รวมพจน์', n: '' }, { e: '3x = 135 ได้ x = *45', w: '', n: '', ans: 1 }], { q: 'ℓ // m มุม 4 = (2x + 30)° และมุม 6 = (x + 15)° หาค่า x', fin: 'คู่ที่รวม 180°: ตั้งผลบวกเท่ากับ 180', say: 'เอ็กซ์เท่ากับสี่สิบห้า' }),
     h6dOld('เท่ากันหรือรวม 180°', el => el.append(rjdPick('ถ้า ℓ // m ควรตั้งสมการแบบใด', [['มุม 2 กับมุม 6', 0], ['มุม 3 กับมุม 5', 1], ['มุม 4 กับมุม 5', 0], ['มุม 2 กับมุม 8', 1], ['มุม 1 กับมุม 8', 0], ['มุม 6 กับมุม 8', 1]], ['ตั้งให้เท่ากัน', 'ผลบวก = 180'], i => ['สมนัย', 'ภายในข้างเดียวกัน', 'แย้งภายใน', 'ภายนอกข้างเดียวกัน', 'แย้งภายนอก', 'อยู่บนเส้นตรงเดียวกัน'][i]))),
     pgdTry(L, 'หาค่าตัวแปร', 5)],
 
@@ -80837,7 +80859,7 @@ function fitBody(body, opts = {}) {
   const ro = new ResizeObserver(req); ro.observe(body); [...body.children].forEach(c => ro.observe(c));
   const mo = new MutationObserver(muts => { muts.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && n.parentNode === body && ro.observe(n))); req(); });
   mo.observe(body, { childList: true, subtree: true });
-  req(); setTimeout(req, 500); setTimeout(() => { if (body.classList.contains('tall')) req(); }, 1300); /* v274: ยังล้นอยู่หลังจอจัดเสร็จ (เครื่องช้า) → จัดอีกรอบ */
+  req(); setTimeout(req, 500); [1300, 2600].forEach(t => setTimeout(() => { if (body.classList.contains('tall') || body.classList.contains('shrunk') || body.scrollHeight > body.clientHeight + 2 || body.scrollWidth > body.clientWidth + 2) req(); }, t)); /* v465: เนื้อหาโตทีหลัง (แป้นตัวเลขโผล่ช้า) → จัดอีกรอบ */ /* v274: ยังล้นอยู่หลังจอจัดเสร็จ (เครื่องช้า) → จัดอีกรอบ */
   fitFigs(body);
 }
 /* grow small question pictures to use the space on big screens — re-measured whenever the play area changes (zoom, rotate, resize) */
@@ -81102,7 +81124,12 @@ function tryStep(n, hint, root) {
   if (n === 1) return { html: 'ยังไม่ถูก ลองคิดอีกครั้งนะ', say: 'ยังไม่ถูก ลองคิดอีกครั้งนะ', hint: '' };
   const hn = !clean || hintLeaks(clean, root) ? 'อ่านโจทย์อีกครั้ง แล้วคิดทีละขั้นนะ' : clean;
   return { html: 'คำใบ้: ' + hn + ' <small>(ผิดอีกครั้งจะเฉลย)</small>', say: 'คำใบ้ ' + hn.replace(/<[^>]+>/g, ''), hint: hn }; }
-function revealAll(root, ctx, q) { root.querySelectorAll('.ans, .opts, .rvl').forEach(a => { try { a.reveal && a.reveal(); } catch (_) {} });
+/* v465 (UX ทั้งเกม): ป้ายบนรูปที่โผล่ตอนเฉลยทับกัน (เช่น (0, 1) กับ (1, 0) ใกล้จุดกำเนิด) → ขยับป้ายที่มาทีหลังขึ้นไปพ้นกัน */
+function svgUnclash(root) { root.querySelectorAll('svg').forEach(svg => { const T = [...svg.querySelectorAll('text')].filter(t => (t.textContent || '').trim().length && (t.textContent || '').length <= 14 && !t.closest('defs,marker') && !t.hasAttribute('transform') && t.hasAttribute('y') && getComputedStyle(t).visibility !== 'hidden');
+  for (let pass = 0; pass < 3; pass++) { let moved = 0; for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { let a, b; try { a = T[i].getBBox(); b = T[j].getBBox(); } catch (e) { continue; } if (!a.width || !b.width || T[i].textContent === T[j].textContent) continue;
+    const x = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x)), y = Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y)); if (x * y < .35 * Math.min(a.width * a.height, b.width * b.height)) continue;
+    const up = b.y <= a.y, dy = up ? -(b.y + b.height - a.y + 2) : (a.y + a.height - b.y + 2), y0 = +(T[j].getAttribute('y') || 0); T[j].setAttribute('y', (y0 + dy).toFixed(1)); moved = 1; } if (!moved) break; } }); }
+function revealAll(root, ctx, q) { setTimeout(() => { try { svgUnclash(root); } catch (e) {} }, 80); root.querySelectorAll('.ans, .opts, .rvl').forEach(a => { try { a.reveal && a.reveal(); } catch (_) {} });
   try { q && q.reveal && q.reveal(root); } catch (_) {} try { ctx && ctx.onRight && ctx.onRight(); } catch (_) {}
   root.querySelectorAll('.ans, .opts, .rvl').forEach(a => a.classList.add('ia-off')); }
 let GAME_LID = 0; // lesson id of the running game (0 = teaching / practice)
