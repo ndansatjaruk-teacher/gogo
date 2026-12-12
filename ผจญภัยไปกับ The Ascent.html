@@ -5828,6 +5828,9 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 
 /* v467: โจทย์ยาวที่ย้ายขึ้นหัวการ์ด → ตัวหนังสือเล็กลงเล็กน้อย ให้พื้นที่ตอบยังพอดีจอ */
 .tutor.in-card.st-long .speech{font-size:clamp(18px,2.05cqw,23px)!important;line-height:1.4}
+/* v468: คำถามกึ่งกลางแนวตั้งตอนถาม (bubPhC) */
+.speech .txt.ph-c{display:flex;flex-direction:column;justify-content:center}
+.speech .txt.ph-c>.bsub.ph{position:absolute;left:0;right:0;bottom:0;margin:0}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -7944,13 +7947,20 @@ function setMood(el, mood) { const m = el.querySelector('.mascot'); if (m && moo
 function react(el, kind) { const m = el.querySelector('.mascot') || el; m.classList.remove('react-hop', 'react-no'); void m.offsetWidth; m.classList.add(kind === 'no' ? 'react-no' : 'react-hop'); }
 
 /* tutor dock: mascot + speech card + replay-voice button */
+/* v468 (ผู้ใช้ขอ): ตอนถาม (บรรทัดคำตอบยังว่าง .bsub.ph) คำถามอยู่กึ่งกลางแนวตั้งข้างสเตลล่า — กล่องยังสูงเท่าเดิม (จอไม่กระโดด)
+   ตอนตอบ/เฉลย (มีบรรทัดผลลัพธ์จริง) วางแบบเดิม */
+function bubPhC(txt, n = 0) { if (!txt.isConnected) { if (n < 30) requestAnimationFrame(() => bubPhC(txt, n + 1)); return; }
+  txt.classList.remove('ph-c'); txt.style.minHeight = ''; if (!txt.querySelector(':scope > .bsub.ph')) return;
+  const hh = txt.offsetHeight; if (!hh) return; const ph = txt.querySelector(':scope > .bsub.ph'), w = h('div', { class: 'ph-in' }); /* ห่อข้อความไว้ก้อนเดียว — ไม่งั้น <span>/<b> ในแนว flex แตกบรรทัด */
+  [...txt.childNodes].forEach(n => { if (n !== ph) w.append(n); }); txt.insertBefore(w, ph); txt.style.minHeight = hh + 'px'; txt.classList.add('ph-c'); }
 function bubbleRow(html, opts = {}) {
   const txt = h('div', { class: 'txt', html });
   const b = h('div', { class: 'speech' }, txt, h('button', { class: 'spk ia', 'aria-label': 'ฟังอีกครั้ง', onclick: e => { e.stopPropagation(); say(opts.speak || txt.innerHTML, 'listen'); } }, icon('sound')));
   const row = h('div', { class: 'tutor' }, mascot(opts.mood), b);
+  bubPhC(txt);
   row.set = (html2, kind, mood) => {
     row.__st = [html2, kind, mood]; /* v379 จำข้อความล่าสุด ไว้คืนหลังคำเตือนชั่วคราว */
-    txt.innerHTML = html2; b.classList.remove('bad', 'good', 'fix'); void b.offsetWidth; if (kind) b.classList.add(kind); setMood(row, mood);
+    txt.innerHTML = html2; bubPhC(txt); b.classList.remove('bad', 'good', 'fix'); void b.offsetWidth; if (kind) b.classList.add(kind); setMood(row, mood);
     if (kind === 'good') react(row, 'hop'); if (kind === 'bad') react(row, 'no');
   };
   return row;
@@ -48222,7 +48232,10 @@ const LSY_ST = [
   () => { const L = lsyP([20, 40]), pa = lsyP([10, 20]), pb = pa + lsyP([20, 40]), pm = pa + (pb - pa) * lsyP([1, 2, 3]) / 4; const yb = L * (pm - pa) / (pb - pa), xa = L - yb; if (!Number.isInteger(xa)) return LSY_ST[0](); return { story: `ผสมน้ำเชื่อมความหวาน ${pa}% กับ ${pb}% ให้ได้ ${L} ลิตร ที่มีความหวาน ${pm}%`, ask: `ต้องใช้น้ำเชื่อม ${pa}% กี่ลิตร`, vx: `น้ำเชื่อม ${pa}% (ลิตร)`, vy: `น้ำเชื่อม ${pb}% (ลิตร)`, e1: `x + y = ${L}`, e2: `${pa}x + ${pb}y = ${pm * L}`, w: [`${pb}x + ${pa}y = ${pm * L}`, `${pa}x + ${pb}y = ${pm}`], a: xa, ay: yb, unit: 'ลิตร' }; }
 ];
 /* ⑮ แปลงโจทย์ภาษาเป็นระบบสมการ */
-const lsyG15 = () => { const pick = () => LSY_ST[lsyR(0, LSY_ST.length - 1)](), A = [pick(), pick(), pick(), pick()];
+/* v468: สัมประสิทธิ์ 1 ไม่เขียน (1x + 1y → x + y) */
+const lsyOne = e => String(e).replace(/(^|[^\d.\/])1([xy])(?![\w])/g, '$1$2');
+const lsyStC = o => ({ ...o, e1: lsyOne(o.e1), e2: lsyOne(o.e2), w: o.w.map(lsyOne) });
+const lsyG15 = () => { const pick = () => lsyStC(LSY_ST[lsyR(0, LSY_ST.length - 1)]()), A = [pick(), pick(), pick(), pick()];
   return [
     lsyOpt('var', { story: A[0].story, q: 'ขั้นแรก ควรกำหนดตัวแปรอย่างไร', opts: [`x แทน${A[0].vx} และ y แทน${A[0].vy}`, 'x แทนเงินทั้งหมด และ y แทนจำนวนทั้งหมด', 'ไม่ต้องกำหนดตัวแปร'], right: `x แทน${A[0].vx} และ y แทน${A[0].vy}`, hint: 'ตัวแปรแทนสิ่งที่ยังไม่ทราบค่า', sig: 'vr' + A[0].story, diff: 2 }),
     lsyOpt('e1', { story: A[1].story + `<br>ให้ x แทน${A[1].vx} y แทน${A[1].vy}`, q: 'สมการจากเงื่อนไขแรกคือข้อใด', opts: [A[1].e1, ...A[1].w.slice(1, 2), A[1].w[0]], right: A[1].e1, hint: 'อ่านเงื่อนไขแรกให้ดี แล้วแปลงทีละคำ', sig: 'e1' + A[1].story, diff: 3 }),
@@ -48238,7 +48251,7 @@ const lsyG15 = () => { const pick = () => LSY_ST[lsyR(0, LSY_ST.length - 1)](), 
 
 /* ⑯ โจทย์ประยุกต์ */
 const lsyG16 = () => { const items = [], used = new Set();
-  for (let i = 0; i < LSY_ST.length; i++) { const t = LSY_ST[i](); if (used.has(t.story)) continue; used.add(t.story);
+  for (let i = 0; i < LSY_ST.length; i++) { const t = lsyStC(LSY_ST[i]()); if (used.has(t.story)) continue; used.add(t.story);
     items.push(lsyNum('ap' + i, { story: t.story, q: t.ask, a: t.a, unit: t.unit, hint: `ให้ x แทน${t.vx} y แทน${t.vy}: ${t.e1} และ ${t.e2}`, sig: 'ap' + i + t.story, diff: 5 + (i % 4) }));
     if (t.extra) items.push(lsyNum('ex' + i, { story: t.story, q: t.extra.q, a: t.extra.a, unit: t.extra.unit, hint: 'หาความกว้างและความยาวก่อน แล้วคูณกัน', sig: 'ex' + t.story, diff: 8 })); }
   return [...items, lsyOpt('sense', { story: 'แก้โจทย์จำนวนไก่และกระต่ายได้ คำตอบเป็น x = −3', q: 'ควรทำอย่างไร', opts: ['ตรวจสมการใหม่ เพราะจำนวนสัตว์ติดลบไม่ได้', 'ตอบ −3 ตัว', 'ปัดเป็น 3 ตัว'], right: 'ตรวจสมการใหม่ เพราะจำนวนสัตว์ติดลบไม่ได้', hint: 'คำตอบต้องสมเหตุสมผลกับสถานการณ์', sig: 'sn', diff: 4 })]; };
@@ -81617,7 +81630,7 @@ function stUp(body, q) { try { const pl = s => String(s || '').replace(/<[^>]+>/
       q.prompt = /^อ่านโจทย์/.test(pp) ? (!pl(how) || /^(ตอบ|หาคำตอบ)$/.test(pl(how)) ? html : `${html} <small>(${how})</small>`) : `${html} ${p0}`; };
     const pq = body.querySelectorAll('.p2picq'); if (pq.length === 1) { up(pq[0].innerHTML.trim()); pq[0].remove(); q.__stUp = 1; return true; } /* โจทย์ใต้ภาพของ ป.2 → ขึ้นหัว ภาพอยู่ที่เดิม */
     const all = [...body.querySelectorAll('.storybox, .tg-story')].filter(s => !s.closest('.opt, .keypad, .qlift, button')); if (all.length !== 1) return false; const sb = all[0];
-    if (sb.querySelector('svg, img, table, canvas, input, button, select, textarea, .ans, .blank, .slot, [contenteditable]') || sb.id) return false;
+    if (sb.querySelector('svg, img, table, canvas, input, button, select, textarea, .ans, .blank, .slot, [contenteditable], div, p, ol, ul, li') || sb.id) return false; /* มีโครงสร้าง (เช่น ระบบสมการ ①②) = เป็นรูป ไม่ย้าย */
     const st = pl(sb.innerHTML); if (st.length < 12 || st.length > 320) return false; const html = sb.innerHTML.trim();
     up(html);
     const par = sb.parentElement; sb.remove(); if (par && par !== body && !par.children.length && !par.textContent.trim()) { const gp = par.parentElement; par.remove(); if (gp && gp.classList.contains('tg-qrow') && gp.children.length === 1) gp.className = 'colstack'; } q.__stUp = 1; return true; } catch (e) { console.warn('stUp', e); return false; } }
