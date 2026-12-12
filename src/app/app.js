@@ -1545,7 +1545,7 @@ function stUp(body, q) { try { const pl = s => String(s || '').replace(/<[^>]+>/
       q.prompt = /^อ่านโจทย์/.test(pp) ? (!pl(how) || /^(ตอบ|หาคำตอบ)$/.test(pl(how)) ? html : `${html} <small>(${how})</small>`) : `${html} ${p0}`; };
     const pq = body.querySelectorAll('.p2picq'); if (pq.length === 1) { up(pq[0].innerHTML.trim()); pq[0].remove(); q.__stUp = 1; return true; } /* โจทย์ใต้ภาพของ ป.2 → ขึ้นหัว ภาพอยู่ที่เดิม */
     const all = [...body.querySelectorAll('.storybox, .tg-story')].filter(s => !s.closest('.opt, .keypad, .qlift, button')); if (all.length !== 1) return false; const sb = all[0];
-    if (sb.querySelector('svg, img, table, canvas, input, button, select, textarea, .ans, .blank, .slot, [contenteditable]') || sb.id) return false;
+    if (sb.querySelector('svg, img, table, canvas, input, button, select, textarea, .ans, .blank, .slot, [contenteditable], div, p, ol, ul, li') || sb.id) return false; /* มีโครงสร้าง (เช่น ระบบสมการ ①②) = เป็นรูป ไม่ย้าย */
     const st = pl(sb.innerHTML); if (st.length < 12 || st.length > 320) return false; const html = sb.innerHTML.trim();
     up(html);
     const par = sb.parentElement; sb.remove(); if (par && par !== body && !par.children.length && !par.textContent.trim()) { const gp = par.parentElement; par.remove(); if (gp && gp.classList.contains('tg-qrow') && gp.children.length === 1) gp.className = 'colstack'; } q.__stUp = 1; return true; } catch (e) { console.warn('stUp', e); return false; } }

@@ -330,7 +330,10 @@ const LSY_ST = [
   () => { const L = lsyP([20, 40]), pa = lsyP([10, 20]), pb = pa + lsyP([20, 40]), pm = pa + (pb - pa) * lsyP([1, 2, 3]) / 4; const yb = L * (pm - pa) / (pb - pa), xa = L - yb; if (!Number.isInteger(xa)) return LSY_ST[0](); return { story: `ผสมน้ำเชื่อมความหวาน ${pa}% กับ ${pb}% ให้ได้ ${L} ลิตร ที่มีความหวาน ${pm}%`, ask: `ต้องใช้น้ำเชื่อม ${pa}% กี่ลิตร`, vx: `น้ำเชื่อม ${pa}% (ลิตร)`, vy: `น้ำเชื่อม ${pb}% (ลิตร)`, e1: `x + y = ${L}`, e2: `${pa}x + ${pb}y = ${pm * L}`, w: [`${pb}x + ${pa}y = ${pm * L}`, `${pa}x + ${pb}y = ${pm}`], a: xa, ay: yb, unit: 'ลิตร' }; }
 ];
 /* ⑮ แปลงโจทย์ภาษาเป็นระบบสมการ */
-const lsyG15 = () => { const pick = () => LSY_ST[lsyR(0, LSY_ST.length - 1)](), A = [pick(), pick(), pick(), pick()];
+/* v468: สัมประสิทธิ์ 1 ไม่เขียน (1x + 1y → x + y) */
+const lsyOne = e => String(e).replace(/(^|[^\d.\/])1([xy])(?![\w])/g, '$1$2');
+const lsyStC = o => ({ ...o, e1: lsyOne(o.e1), e2: lsyOne(o.e2), w: o.w.map(lsyOne) });
+const lsyG15 = () => { const pick = () => lsyStC(LSY_ST[lsyR(0, LSY_ST.length - 1)]()), A = [pick(), pick(), pick(), pick()];
   return [
     lsyOpt('var', { story: A[0].story, q: 'ขั้นแรก ควรกำหนดตัวแปรอย่างไร', opts: [`x แทน${A[0].vx} และ y แทน${A[0].vy}`, 'x แทนเงินทั้งหมด และ y แทนจำนวนทั้งหมด', 'ไม่ต้องกำหนดตัวแปร'], right: `x แทน${A[0].vx} และ y แทน${A[0].vy}`, hint: 'ตัวแปรแทนสิ่งที่ยังไม่ทราบค่า', sig: 'vr' + A[0].story, diff: 2 }),
     lsyOpt('e1', { story: A[1].story + `<br>ให้ x แทน${A[1].vx} y แทน${A[1].vy}`, q: 'สมการจากเงื่อนไขแรกคือข้อใด', opts: [A[1].e1, ...A[1].w.slice(1, 2), A[1].w[0]], right: A[1].e1, hint: 'อ่านเงื่อนไขแรกให้ดี แล้วแปลงทีละคำ', sig: 'e1' + A[1].story, diff: 3 }),
@@ -346,7 +349,7 @@ const lsyG15 = () => { const pick = () => LSY_ST[lsyR(0, LSY_ST.length - 1)](), 
 
 /* ⑯ โจทย์ประยุกต์ */
 const lsyG16 = () => { const items = [], used = new Set();
-  for (let i = 0; i < LSY_ST.length; i++) { const t = LSY_ST[i](); if (used.has(t.story)) continue; used.add(t.story);
+  for (let i = 0; i < LSY_ST.length; i++) { const t = lsyStC(LSY_ST[i]()); if (used.has(t.story)) continue; used.add(t.story);
     items.push(lsyNum('ap' + i, { story: t.story, q: t.ask, a: t.a, unit: t.unit, hint: `ให้ x แทน${t.vx} y แทน${t.vy}: ${t.e1} และ ${t.e2}`, sig: 'ap' + i + t.story, diff: 5 + (i % 4) }));
     if (t.extra) items.push(lsyNum('ex' + i, { story: t.story, q: t.extra.q, a: t.extra.a, unit: t.extra.unit, hint: 'หาความกว้างและความยาวก่อน แล้วคูณกัน', sig: 'ex' + t.story, diff: 8 })); }
   return [...items, lsyOpt('sense', { story: 'แก้โจทย์จำนวนไก่และกระต่ายได้ คำตอบเป็น x = −3', q: 'ควรทำอย่างไร', opts: ['ตรวจสมการใหม่ เพราะจำนวนสัตว์ติดลบไม่ได้', 'ตอบ −3 ตัว', 'ปัดเป็น 3 ตัว'], right: 'ตรวจสมการใหม่ เพราะจำนวนสัตว์ติดลบไม่ได้', hint: 'คำตอบต้องสมเหตุสมผลกับสถานการณ์', sig: 'sn', diff: 4 })]; };

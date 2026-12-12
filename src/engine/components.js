@@ -9,13 +9,20 @@ function setMood(el, mood) { const m = el.querySelector('.mascot'); if (m && moo
 function react(el, kind) { const m = el.querySelector('.mascot') || el; m.classList.remove('react-hop', 'react-no'); void m.offsetWidth; m.classList.add(kind === 'no' ? 'react-no' : 'react-hop'); }
 
 /* tutor dock: mascot + speech card + replay-voice button */
+/* v468 (ผู้ใช้ขอ): ตอนถาม (บรรทัดคำตอบยังว่าง .bsub.ph) คำถามอยู่กึ่งกลางแนวตั้งข้างสเตลล่า — กล่องยังสูงเท่าเดิม (จอไม่กระโดด)
+   ตอนตอบ/เฉลย (มีบรรทัดผลลัพธ์จริง) วางแบบเดิม */
+function bubPhC(txt, n = 0) { if (!txt.isConnected) { if (n < 30) requestAnimationFrame(() => bubPhC(txt, n + 1)); return; }
+  txt.classList.remove('ph-c'); txt.style.minHeight = ''; if (!txt.querySelector(':scope > .bsub.ph')) return;
+  const hh = txt.offsetHeight; if (!hh) return; const ph = txt.querySelector(':scope > .bsub.ph'), w = h('div', { class: 'ph-in' }); /* ห่อข้อความไว้ก้อนเดียว — ไม่งั้น <span>/<b> ในแนว flex แตกบรรทัด */
+  [...txt.childNodes].forEach(n => { if (n !== ph) w.append(n); }); txt.insertBefore(w, ph); txt.style.minHeight = hh + 'px'; txt.classList.add('ph-c'); }
 function bubbleRow(html, opts = {}) {
   const txt = h('div', { class: 'txt', html });
   const b = h('div', { class: 'speech' }, txt, h('button', { class: 'spk ia', 'aria-label': 'ฟังอีกครั้ง', onclick: e => { e.stopPropagation(); say(opts.speak || txt.innerHTML, 'listen'); } }, icon('sound')));
   const row = h('div', { class: 'tutor' }, mascot(opts.mood), b);
+  bubPhC(txt);
   row.set = (html2, kind, mood) => {
     row.__st = [html2, kind, mood]; /* v379 จำข้อความล่าสุด ไว้คืนหลังคำเตือนชั่วคราว */
-    txt.innerHTML = html2; b.classList.remove('bad', 'good', 'fix'); void b.offsetWidth; if (kind) b.classList.add(kind); setMood(row, mood);
+    txt.innerHTML = html2; bubPhC(txt); b.classList.remove('bad', 'good', 'fix'); void b.offsetWidth; if (kind) b.classList.add(kind); setMood(row, mood);
     if (kind === 'good') react(row, 'hop'); if (kind === 'bad') react(row, 'no');
   };
   return row;

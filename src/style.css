@@ -5821,3 +5821,6 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 
 /* v467: โจทย์ยาวที่ย้ายขึ้นหัวการ์ด → ตัวหนังสือเล็กลงเล็กน้อย ให้พื้นที่ตอบยังพอดีจอ */
 .tutor.in-card.st-long .speech{font-size:clamp(18px,2.05cqw,23px)!important;line-height:1.4}
+/* v468: คำถามกึ่งกลางแนวตั้งตอนถาม (bubPhC) */
+.speech .txt.ph-c{display:flex;flex-direction:column;justify-content:center}
+.speech .txt.ph-c>.bsub.ph{position:absolute;left:0;right:0;bottom:0;margin:0}
