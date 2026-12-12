@@ -5828,3 +5828,14 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .speech.fix,.tutor.in-card .speech.fix,.fnote.fixb{background:#FFF3C4!important;box-shadow:inset 0 0 0 1.5px #F2D27A!important}
 .speech.fix .whyx b,.fnote.fixb .whyx b{color:#D93A3A}
 .speech.fix .whyx,.fnote.fixb .whyx{color:var(--ink)}
+
+/* v470 (ผู้ใช้ขอ): ข้อที่โจทย์อยู่บน — ช่องตอบกับแป้นตัวเลขอยู่ติดกันตรงกลาง · รูปเดี่ยวด้านบนขยายเต็มความกว้าง · รูปซ้ายใหญ่ขึ้น */
+.ql-grid.ql-mid{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:clamp(14px,2.6cqw,36px);width:min(1060px,100%)}
+.ql-grid.ql-mid .ql-left{grid-column:2;justify-self:end}
+.ql-grid.ql-mid .ql-right{grid-column:3;justify-self:start}
+.ql-grid.ql-mid .ql-top svg.ql-pic,.ql-grid.ql-mid .ql-top img.ql-pic{width:min(100%,980px)!important;height:auto!important;max-width:100%!important}
+.ql-grid.ql-mid .ql-top:has(.ql-pic){width:100%;justify-self:stretch;display:flex;justify-content:center}
+.ql-grid.ql-mid .ql-top .ql-picw{width:100%!important;max-width:100%!important;display:flex;flex-direction:column;align-items:center}
+.ql-grid.ql-side{width:min(1100px,100%);grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}
+.ql-grid.ql-side .ql-top :is(svg,img):not(.icon):not(.ic):not(.czbar *){width:min(62cqw,720px);max-height:min(68cqh,580px)}
+@container stage (max-width:640px){.ql-grid.ql-mid{grid-template-columns:minmax(0,1fr)}.ql-grid.ql-mid :is(.ql-left,.ql-right){grid-column:1!important;justify-self:center}}

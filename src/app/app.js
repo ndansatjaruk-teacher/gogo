@@ -833,9 +833,10 @@ function fitBody(body, opts = {}) {
 /* reading order for questions with a keypad (ผู้ใช้ขอ): TOP = the problem (story / picture / sum), BOTTOM-LEFT = what the child is
    filling in (step label, answer slots, messages), BOTTOM-RIGHT = the keypad. Done with a CSS grid + display:contents on the
    wrappers, so no element moves in the DOM (components still find their own keypad). Re-runs when a step swaps the answer area. */
+const QL_SIDE = .2; /* v470 (ผู้ใช้ขอ): ข้อที่มีรูป วางรูปซ้าย ตอบขวา (เดิมเฉพาะรูปสูง/กว้าง ≥ .45) — เหลือแค่แถบบางมาก (เส้นจำนวน ไม้บรรทัด) ที่วางบน */
 function qLayout(body) {
   let raf = 0; const CL = ['ql-top', 'ql-left', 'ql-right'];
-  const reset = () => { body.querySelectorAll('.ql-flat').forEach(n => n.classList.remove('ql-flat')); body.querySelectorAll('.ql-grid').forEach(n => n.classList.remove('ql-grid', 'ql-side'));
+  const reset = () => { body.querySelectorAll('.ql-flat').forEach(n => n.classList.remove('ql-flat')); body.querySelectorAll('.ql-grid').forEach(n => n.classList.remove('ql-grid', 'ql-side', 'ql-mid')); body.querySelectorAll('.ql-pic').forEach(n => { n.classList.remove('ql-pic'); n.style.removeProperty('max-height'); }); body.querySelectorAll('.ql-picw').forEach(n => n.classList.remove('ql-picw'));
     body.querySelectorAll('.ql-top,.ql-left,.ql-right').forEach(n => { n.classList.remove(...CL); n.style.gridRow = ''; }); };
   const run = () => { const st0 = body.scrollTop; run0(); if (st0 && body.scrollTop !== st0) body.scrollTop = st0; }; // re-layout must not move the scroll (ผู้ใช้ขอ)
   let wait = 0; const run0 = () => { raf = 0; if (!body.isConnected) { if (wait++ < 90) raf = requestAnimationFrame(run); else mo.disconnect(); return; } /* v331: ข้อลองทำสร้างก่อนติดหน้า — รอจนติดหน้าแล้วจัดวางเหมือนในเกม (เดิมเลิกเลย จัดวางไม่เหมือนเกม) */
@@ -859,15 +860,18 @@ function qLayout(body) {
     const figAsp = c => { const all = [...c.querySelectorAll('svg:not(.icon):not(.ic), img, canvas, table')].filter(n => !n.parentElement.closest('svg, table')), sv = c.querySelector('.w3w, svg:not(.icon):not(.ic), img, canvas, table, .p4col, .ldiv, .d3sd'); if (!sv) return 0; if (all.length > 1 && !sv.matches('.p4col, .ldiv, .d3sd, .w3w') && !c.querySelector('.p4col, .ldiv, .d3sd, .w3w')) return -1; if (sv.matches('.p4col, .ldiv, .d3sd, .w3w')) return 1; /* v136: กระดานหารสั้นของ ป.3 วางซ้ายเหมือนหารยาว */ const vb = sv.viewBox && sv.viewBox.baseVal;
       if (vb && vb.width) return vb.height / vb.width; const r = sv.getBoundingClientRect(); return r.width ? r.height / r.width : 0; };
     const textLen = c => [...c.querySelectorAll('.storybox, p, .word')].reduce((a, n) => a + n.textContent.trim().length, 0);
-    const side = body.clientWidth >= 700 && body.clientWidth > body.clientHeight * 1.12 && tops.length <= 2 && tops.every(c => figAsp(c) >= .45 || (figAsp(c) === 0 && c.textContent.trim().length < 40 && tops.some(t => figAsp(t) >= .45))) && tops.reduce((a, c) => a + textLen(c), 0) < 120 && !root.querySelector('.p2st') && (!root.querySelector('.p4steplab') || tops.some(t => t.querySelector('.p4col, .ldiv, .d3sd, .w3w')) || root.classList.contains('ql-pref-side'));
+    const side = body.clientWidth >= 700 && body.clientWidth > body.clientHeight * 1.12 && tops.length <= 2 && tops.every(c => figAsp(c) >= QL_SIDE || (figAsp(c) === 0 && c.textContent.trim().length < 40 && tops.some(t => figAsp(t) >= QL_SIDE))) && tops.reduce((a, c) => a + textLen(c), 0) < 120 && !root.querySelector('.p2st') && (!root.querySelector('.p4steplab') || tops.some(t => t.querySelector('.p4col, .ldiv, .d3sd, .w3w')) || root.classList.contains('ql-pref-side'));
     if (side) { root.classList.add('ql-side'); const n = left.length + 1;
       tops.forEach((c, i) => { c.classList.add('ql-top'); c.style.gridRow = tops.length === 1 ? `1 / span ${n}` : i ? `2 / span ${n - 1}` : '1'; });
       left.forEach((c, i) => { c.classList.add('ql-left'); c.style.gridRow = String(1 + i); });
       H.classList.add('ql-right'); H.style.gridRow = String(n); }
-    else {
+    else { root.classList.add('ql-mid'); /* v470 (ผู้ใช้ขอ): โจทย์ตัวเลข/รูปแถบบางอยู่บน · ช่องตอบกับแป้นตัวเลขอยู่ติดกันตรงกลาง (เดิมช่องตอบชิดซ้าย แป้นชิดขวา) · รูปเดี่ยวขยายเต็มความกว้าง */
+    tops.forEach(c => { const sv = [...c.querySelectorAll('svg:not(.icon):not(.ic), img')].filter(n => !n.parentElement.closest('svg') && !n.closest('.czbar')); if (sv.length === 1 && !c.querySelector('.p4col, .ldiv, .d3sd, .w3w, table')) { sv[0].classList.add('ql-pic'); for (let n = sv[0].parentElement; n && n !== c; n = n.parentElement) n.classList.add('ql-picw'); } });
     tops.forEach((c, i) => { c.classList.add('ql-top'); c.style.gridRow = String(i + 1); });
     left.forEach((c, i) => { c.classList.add('ql-left'); c.style.gridRow = String(tops.length + 1 + i); });
-    H.classList.add('ql-right'); H.style.gridRow = `${tops.length + 1} / span ${Math.max(1, left.length)}`; }
+    H.classList.add('ql-right'); H.style.gridRow = `${tops.length + 1} / span ${Math.max(1, left.length)}`;
+    const pics = [...root.querySelectorAll('.ql-pic')]; if (pics.length) { /* v470: รูปบนขยายได้เท่าที่ที่เหลือ — ไม่ให้ทั้งข้อถูกย่อจนแป้นตัวเลขเล็ก */ const hh = e => e.getBoundingClientRect().height; pics.forEach(p => p.style.setProperty('max-height', '300px', 'important'));
+      for (let t = 0; t < 3; t++) { const ov = body.scrollHeight - body.clientHeight; if (ov <= 1) break; pics.forEach(p => p.style.setProperty('max-height', Math.max(90, Math.floor(hh(p) - ov - 4)) + 'px', 'important')); } } }
     mo.observe(body, { childList: true, subtree: true }); };
   const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(run); });
   run(); mo.observe(body, { childList: true, subtree: true }); body.addEventListener('click', () => { if (!raf) raf = requestAnimationFrame(run); }, true);
