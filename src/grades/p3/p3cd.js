@@ -7,7 +7,7 @@
 const c3dIc = (e, x, y, s = 26, half) => `<g transform="translate(${a4n(x)} ${a4n(y)}) scale(${s / 64})">${n3dIn(ppI(e))}</g>` + (half ? `<rect x="${a4n(x + s / 2)}" y="${a4n(y - 1)}" width="${a4n(s / 2 + 2)}" height="${s + 2}" fill="#fff"/>` : '');
 /* pictograph: o.rows (subset), o.k, o.hl = row to count, o.cnt = show the running count on that row, o.key */
 function c3dPP(D, o = {}) { const k = o.k || D.k, R = o.rows || D.rows, y0 = o.y0 ?? 44, rh = 36, lx = 14, ix = 120, s = 26; let g = o.title === false ? '' : h6dT(o.cx || 220, y0 - 18, D.title, H6C.ink, 'r4d-sm');
-  R.forEach(([lab, val], i) => { const y = y0 + i * rh, [n, hf] = ppN(val, k); if (o.hl === i) g += `<rect x="6" y="${y - 4}" width="${ix + (n + 1) * 30}" height="${rh - 2}" rx="8" fill="${H6C.y}"/>`;
+  R.forEach(([lab, val], i) => { const y = y0 + i * rh, [n, hf] = ppN(val, k); if (o.hl === i && !o.cnt) g += `<rect x="6" y="${y - 4}" width="${ix + (n + 1) * 30}" height="${rh - 2}" rx="8" fill="${H6C.y}" fill-opacity=".55" data-pop="1"/>`;
     g += h6dT(lx, y + 21, lab, H6C.ink, 'r4d-sm', 'start') + `<path d="M${ix - 8} ${y - 4} V${y + rh - 6}" stroke="${H6C.fade}" stroke-width="1.4"/>`;
     for (let j = 0; j < n + hf; j++) { g += c3dIc(D.keyE, ix + j * 30, y + 2, s, hf && j === n); if (o.cnt && o.hl === i) g += h6dT(ix + j * 30 + 13, y + 1, fmt(Math.min(val, (j + 1) * k)), H6C.p, 'e4d-nm'); } });
   if (o.key !== false) g += h6dT(lx, y0 + R.length * rh + 22, `กำหนดให้ 1 รูป แทน ${k} ${D.unit}`, H6C.b, 'r4d-sm', 'start');
@@ -37,7 +37,7 @@ const C3D_TEACH = {
         [c3dPP(D, { rows: D.rows.slice(0, 3), hl: 0, cnt: 1, key: false, title: false }), `นับเพิ่มทีละ ${D.k}: ${D.rows[0][0]} มี <b>${D.rows[0][1]} ${D.unit}</b>`],
         { ink: c3dPP(E, { rows: E.rows.slice(2, 4) }) + h6dT(260, 190, `ครึ่งรูป = ${E.k / 2} ${E.unit}`, H6C.p, 'r4d-sm'), t: `ครึ่งรูป แทนครึ่งหนึ่งของ 1 รูป = ${E.k / 2} ${E.unit}`, clear: 1 }], 'จำนวน = นับเพิ่มทีละค่าของ 1 รูป', { W: 440, H: 210 }),
       ...s9dKeep(L, [L.__old.length - 1]),
-      (() => { const P = PC3_PP[3]; return r4dShow('อ่านแถวเล่นเกม', { W: 440, H: 250, fig: c3dPP(P), q: `จากแผนภูมิ ${P.rows[1][0]}มีกี่${P.unit}`,
+      (() => { const P = PC3_PP[3]; return r4dShow('อ่านแถวเล่นเกม', { W: 440, H: 270, fig: c3dPP(P), q: `จากแผนภูมิ ${P.rows[1][0]}มีกี่${P.unit}`,
         steps: [{ ink: `<rect x="6" y="${44 + 5 * 36 + 2}" width="250" height="28" rx="8" fill="none" stroke="${H6C.o}" stroke-width="2.4"/>`, w: `1 รูปแทน ${P.k} ${P.unit}`, n: 'ดูกำหนดให้' }, { ink: `<rect x="6" y="${44 + 36 - 4}" width="${120 + 8 * 30}" height="34" rx="8" fill="none" stroke="${H6C.p}" stroke-width="2.4"/>`, w: `เล่นเกม ${ppN(P.rows[1][1], P.k)[0]} รูป`, n: '' },
           { ink: c3dPP(P, { hl: 1, cnt: 1, key: false, title: false }), w: `${P.k}, ${P.k * 2}, … ${P.rows[1][1]}`, n: `นับเพิ่มทีละ ${P.k}` }, { ink: '', w: `${P.rows[1][1]} ${P.unit}`, n: '', ans: 1 }], fin: 'ดูกำหนดให้ก่อน แล้วนับเพิ่มทีละค่าของ 1 รูป', say: 'ดูกำหนดให้ก่อน แล้วนับเพิ่มทีละค่าของหนึ่งรูป' }); })(),
       c3dTry(L, 'อ่านแผนภูมิรูปภาพ')]; },

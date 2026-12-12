@@ -9,7 +9,7 @@
 Object.assign(Q, {
   /* pairs: [[leftHTML, rightHTML]] — identical right labels share one key, so any of them is accepted */
   ixMatch({ q, say: sy, pairs, hint, wide, rows }) {
-    return { __ix: 'match', prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
+    return { __ix: 'match', __pairs: pairs, prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
       const key = r => String(r).replace(/<[^>]+>/g, '');
       const m = matchBoard(ctx, shuffle(pairs.map(([l, r]) => ({ key: key(r), label: l }))), shuffle(pairs.map(([, r]) => ({ key: key(r), label: r }))), { hint: hint || (rows ? 'ลากเส้นหรือแตะการ์ดบนแล้วแตะการ์ดล่างที่เป็นคู่กัน' : 'ลากเส้นหรือแตะการ์ดซ้ายแล้วแตะการ์ดขวาที่เป็นคู่กัน'), rows });
       m.classList.add('ixm'); if (wide) m.classList.add('ixw');
@@ -147,5 +147,12 @@ function ixBundle(qs) {
     else if (k === 'nw' || k === 'nwth') nq = Q.ixMatch({ q: 'จับคู่จำนวนกับคำอ่าน', pairs: M.map(m => [m.l, m.r]), wide: true, hint: 'อ่านจำนวนทีละหลักจากซ้าย แล้วหาคำอ่านที่ตรงกัน' });
     else if (k === 'solid' || k === 'shape') nq = Q.ixMatch({ q: 'จับคู่รูปกับชื่อ', pairs: M.map(m => [m.pic, m.name]), hint: 'ดูลักษณะของรูป: จำนวนด้าน มุม หรือผิวโค้ง' });
     if (!nq) return; nq.__multi = 1; nq.__atoms = M.map(mxKey); put[use[0]] = nq; use.slice(1).forEach(i => drop.add(i)); len -= use.length - 1; });
-  return qs.map((q, i) => put[i] || q).filter((q, i) => !drop.has(i));
+  return qs.map((q, i) => put[i] || q).filter((q, i) => !drop.has(i)).map(ixNoBigMatch);
 }
+/* v466 (ผู้ใช้ขอ): จับคู่ที่ต้องคิดเลขใหญ่ (มีจำนวน 4 หลักขึ้นไป หรือคูณ/หารจำนวน 3 หลัก) ไม่มีที่ทด → เปลี่ยนเป็นตั้งบวก/ลบ/คูณธรรมดา 1 ข้อ */
+const IX_EXPR = /^\s*([\d,]+)\s*([+−\-×])\s*([\d,]+)\s*$/;
+function ixNoBigMatch(q) { if (!q || q.__ix !== 'match' || !Array.isArray(q.__pairs) || typeof Q.colW !== 'function') return q;
+  const ex = q.__pairs.map(p => String(p[0]).replace(/<[^>]+>/g, '').match(IX_EXPR)); if (!ex.length || ex.some(m => !m)) return q;
+  const num = v => +v.replace(/,/g, ''), big = ex.some(m => { const a = num(m[1]), b = num(m[3]), op = m[2]; return op === '×' ? Math.max(a, b) >= 100 : Math.max(a, b) >= 1000; }); if (!big) return q;
+  const m = pick(ex), a = num(m[1]), b = num(m[3]), op = m[2] === '-' ? '−' : m[2], nm = op === '+' ? 'บวก' : op === '−' ? 'ลบ' : 'คูณ';
+  return Q.colW({ nums: [a, b], op, prompt: `ตั้ง${nm} ${fmt(a)} ${op} ${fmt(b)}`, say: `ตั้ง${nm} ${fmt(a)} ${op === '+' ? 'บวก' : op === '−' ? 'ลบ' : 'คูณ'} ${fmt(b)}`, sig: `nbm ${a}${op}${b}` }); }

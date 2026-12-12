@@ -73,9 +73,9 @@ function colWork(bd, ctx, o) {
       : parts.length ? 'คูณด้วยหลักหน่วยก่อน แล้วคูณด้วยหลักสิบ (เติม 0 ทางขวา) แล้วบวกผลคูณย่อย' : 'คูณทีละหลักจากหลักหน่วย ได้ 10 ขึ้นไป เขียนหลักหน่วย แล้วทดไปบวกในหลักถัดไป')); };
   const kp = h('div', { class: 'keypad e4w-kp' }); [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(d => kp.append(h('button', { class: 'btn', onclick: e => { e.stopPropagation(); type(d); } }, d)));
   kp.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: e => { e.stopPropagation(); del(); } }, icon('left')), h('button', { class: 'btn', onclick: e => { e.stopPropagation(); type(0); } }, '0'), h('button', { class: 'btn primary', 'aria-label': 'ตรวจ', onclick: e => { e.stopPropagation(); check(); } }, icon('check')));
-  info.innerHTML = o.info || 'แตะช่องคำตอบ แล้วกดตัวเลขทีละหลัก <b>จากขวาไปซ้าย</b> · ทำครบแล้วกด ✓' + (needZ.length ? '<br>ตำแหน่งไม่เท่ากัน → แตะช่องว่างเพื่อเติม 0' : '')
+  info.innerHTML = (o.info || ((needZ.length ? '<br>ตำแหน่งไม่เท่ากัน → แตะช่องว่างเพื่อเติม 0' : '') /* v466 (ผู้ใช้ขอ): ตัดคำสั่ง “แตะช่องคำตอบ แล้วกดตัวเลขทีละหลัก จากขวาไปซ้าย” */
     + (o.note ? '<br>' + o.note : '') + (o.plain ? '' : op === '+' ? '<br>ทด: แตะช่องเล็กเหนือหลัก (แตะอีกครั้งเพื่อเปลี่ยน/ลบ)' : op === '−' ? '<br>ลบไม่ได้ → แตะตัวเลขตัวตั้งทางซ้ายเพื่อกระจาย' : '<br>ทด: แตะช่องเล็กเหนือหลัก (แตะซ้ำ = เพิ่มทีละ 1)')
-    + (parts.length ? '<br>แถวผลคูณย่อย: คูณด้วยหลักหน่วย → หลักสิบ (ช่องขวาสุดเป็น 0) → บวกกันในแถวล่าง' : '');
+    + (parts.length ? '<br>แถวผลคูณย่อย: คูณด้วยหลักหน่วย → หลักสิบ (ช่องขวาสุดเป็น 0) → บวกกันในแถวล่าง' : ''))).replace(/^(<br>)+/, ''); if (!info.innerHTML.trim()) info.style.display = 'none';
   grid.classList.add('rvl'); grid.ansText = cwFmt(R, p).replace(/,/g, '');
   grid.reveal = () => { needZ.forEach(z => S.zf.add(z));
     if (op === '+') { let c = 0; for (let i = 0; i < n; i++) { const s = V.reduce((t, v) => t + dg(v, i), 0) + c; c = Math.floor(s / 10); if (c && i + 1 <= cTop) S.carry[i + 1] = c; } }

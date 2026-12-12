@@ -34,7 +34,7 @@ function simPc3Survey(S) { // tap every answer once → a tally mark goes to its
   const draw = () => { tab.innerHTML = `<table><tr class="hd"><td>${S.head}</td><td>รอยขีด</td><td>จำนวน (${S.unit})</td></tr>${S.cats.map(([c]) => `<tr><td>${c}</td><td class="tl">${tallySVG(cnt[c], { scale: .9 })}</td><td class="n">${left ? '' : cnt[c]}</td></tr>`).join('')}</table>`; };
   fig.addEventListener('click', e => { const c = e.target.closest('.pc3-chip'); if (!c || c.classList.contains('x')) return; e.stopPropagation(); c.classList.add('x'); cnt[c.textContent]++; left--; sfx.pop(Math.min(8, cnt[c.textContent])); draw();
     out.innerHTML = left ? `${c.textContent} +1 · เหลืออีก ${left} คำตอบ` : `ครบทุกคำตอบ!<br>นับรอยขีด (กลุ่มละ 5) ได้จำนวนของแต่ละรายการ`; if (!left) { sfx.ok(); teachDone(box); } });
-  draw(); out.innerHTML = 'แตะคำตอบทีละคำ (จะขีดฆ่าไว้กันนับซ้ำ)<br>รอยขีดจะไปอยู่ในแถวของคำนั้น'; box.append(fig, tab, out); return box; }
+  draw(); out.innerHTML = 'แตะคำตอบทีละคำ (จะขีดฆ่าไว้กันนับซ้ำ)<br>รอยขีดจะไปอยู่ในแถวของคำนั้น'; box.append(h('div', { class: 'pc3sv' }, fig, h('div', { class: 'pc3sv-r no-side' }, tab, out))); return box; } /* v466 (ผู้ใช้ขอ): ข้อมูลซ้าย · ตารางรอยขีดขวา ไม่หลุดกรอบ */
 function simPc3Read(D) { // tap rows: count by the key
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'ppwrap', html: ppHTML(D) }), out = fNote(), seen = new Set();
   ppTapCount(fig.firstChild, D, { nums: true, out, onTap: i => { seen.add(i); if (seen.size >= 3) teachDone(box); } }); out.innerHTML = `1 รูปแทน ${D.k} ${D.unit} · แตะแถวเพื่อนับเพิ่มทีละ ${D.k}`; box.append(fig, out); return box; }
@@ -50,7 +50,7 @@ const PC3_UNIT = { 'คน': 'คน' };
 Object.assign(Q, {
   pc3Count({ S, c }) { const n = S.cats.find(x => x[0] === c)[1], q = `จากข้อมูล ${S.what}ที่เลือก<b>${c}</b>มีกี่${S.unit}`;
     return { prompt: q + ' <small>(แตะคำเพื่อขีดฆ่าขณะนับ)</small>', say: q.replace(/<[^>]+>/g, ''), __sig: `pc3c ${S.title} ${c}`, mount(bd, ctx) { const f = h('div', { class: 'p4-fig', html: pc3SheetHTML(S) }); pc3Mark(f);
-      bd.append(h('div', { class: 't6-q p4-q p2q' }, f, h('div', { class: 'rowstack' }, answerBox(ctx, String(n), { hint: `หาคำว่า “${c}” ทีละคำ ขีดรอยขีดไว้ ครบ 5 ขีดทับเป็นกลุ่ม` }), h('span', { class: 'cap', style: { fontSize: '20px' } }, S.unit)))); } }; },
+      bd.append(h('div', { class: 't6-q p4-q p2q pc3cnt' }, f, h('div', { class: 'pc3cnt-r' }, h('div', { class: 'rowstack' }, answerBox(ctx, String(n), { hint: `หาคำว่า “${c}” ทีละคำ ขีดรอยขีดไว้ ครบ 5 ขีดทับเป็นกลุ่ม` }), h('span', { class: 'cap', style: { fontSize: '20px' } }, S.unit))))); } }; }, /* v466 (ผู้ใช้ขอ): ข้อมูลซ้าย ที่ตอบขวา เหมือนเกมอื่น */
   pc3Tally({ n, what }) { const q = `รอยขีดนี้แสดงจำนวน${what || ''}เท่าใด`;
     return { prompt: q, say: q, __sig: 'pc3t ' + n, mount(bd, ctx) { bd.append(h('div', { class: 't6-q p4-q p2q' }, h('div', { class: 'p4-fig pc3-tly', html: tallySVG(n, { scale: 1.5 }) }), answerBox(ctx, String(n), { hint: 'นับกลุ่มละ 5 (4 ขีดตั้ง + 1 ขีดทับ) แล้วนับเพิ่มขีดที่เหลือ' }))); } }; },
   pc3TallyPick({ n }) { const opts = [...new Set([n, n + 1, n - 1, n + 5, n - 5].filter(x => x > 0))].slice(0, 4), q = `ข้อใดเป็นรอยขีดแสดงจำนวน <b>${n}</b>`;

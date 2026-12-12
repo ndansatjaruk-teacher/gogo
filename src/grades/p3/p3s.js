@@ -147,11 +147,12 @@ function simSyFold(list) { // fold each figure along its dashed line → does it
   show(); box.append(fig, h('div', { class: 'rowstack' }, fold, next), out); return box; }
 function simSyRotate(keys, need = 2) { // turn the line; collect every axis
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'pw-fig' }), out = fNote(), full = new Set(); let k = keys[0], re = null;
-  const tabs = h('div', { class: 'rowstack' }, ...keys.map(kk => h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); k = kk; sfx.tap(); show(); } }, SYF[kk].n)));
+  const tabs = h('div', { class: 'syr-tabs' }, ...keys.map(kk => h('button', { class: 'btn sm ia' + (kk === k ? ' on' : ''), 'data-k': kk, onclick: e => { e.stopPropagation(); k = kk; sfx.tap(); tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); show(); } }, SYF[kk].n)));
   const msg = (n, on) => { const F = SYF[k], tot = syN(F); out.innerHTML = nxRows([{ k: 'รูป', v: F.n }, { k: 'พบแกนสมมาตรแล้ว', v: `${n} แกน`, hi: on }], [on ? 'เงาสีม่วงทับรูปพอดี!' : '', tot === Infinity ? (n >= 4 ? 'หมุนไปทางไหนก็เป็นแกน → วงกลมมีแกนสมมาตรมากมายนับไม่ถ้วน' : 'ลองหมุนต่อไปเรื่อย ๆ') : n >= tot ? `ครบแล้ว! ${F.n}มีแกนสมมาตร ${tot} แกน` : 'หมุนเส้นต่อไป หาให้ครบ']); /* v458 */
     if ((tot === Infinity && n >= 4) || n >= tot) { full.add(k); if (full.size >= need) teachDone(box); } };
   const show = () => { re = syRotEl(SYF[k], { onFound: n => msg(n, true), onMove: (a, on) => { if (!on) msg(re ? re.found() : 0, false); } }); fig.innerHTML = ''; fig.append(re); out.innerHTML = 'ลากจุดสีแดงหมุนเส้น · เงาเส้นประสีม่วง = ภาพที่พับมาทับ<br>ถ้าเงาทับรูปพอดี เส้นนั้นคือแกนสมมาตร'; };
-  show(); box.append(tabs, fig, h('div', { class: 'rowstack' }, h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); re.turn(-15); } }, '⟲ 15°'), h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); re.turn(15); } }, '⟳ 15°')), out); return box; }
+  show(); box.classList.add('syr'); /* v466 (ผู้ใช้ขอ): จัดใหม่ — ซ้าย: รูป + ปุ่มหมุน · ขวา: เลือกรูป (แถวเดียวกัน) + ผล */
+  box.append(h('div', { class: 'syr-row' }, h('div', { class: 'syr-l' }, fig, h('div', { class: 'rowstack' }, h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); re.turn(-15); } }, '⟲ หมุน 15°'), h('button', { class: 'btn sm ia', onclick: e => { e.stopPropagation(); re.turn(15); } }, '⟳ หมุน 15°'))), h('div', { class: 'syr-r' }, h('div', { class: 'cap' }, 'เลือกรูป'), tabs, out))); return box; }
 function simSyMirror(D) { // tap any cell: its mirror cell lights up the same distance from the axis
   const box = h('div', { class: 'colstack' }, h6wait()), fig = h('div', { class: 'pw-fig' }), out = fNote(), user = {}; let n = 0;
   const M = { ...D, rows: Array(D.ax === 'v' ? D.H : D.a).fill('') };

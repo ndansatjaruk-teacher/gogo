@@ -28,7 +28,7 @@ Object.assign(Q, {
   b3Unk(st) { const S = p4uSolve(st), right = p4ex2(S.expr), opts = b3opts(S.expr).map(p4ex2);
     return { prompt: 'หาค่าของ □: ① เลือกวิธีหา ② ตั้งบวกหรือตั้งลบ', say: 'หาค่าของตัวไม่ทราบค่า', __sig: 'b3u ' + st, mount(bd, ctx) {
       bd.append(h('div', { class: 't6-q p4-q p2q p2st f3-st b3uq' }, h('div', { class: 'p4-fig', html: `<div class="fbig p4big one-line">${p4uHTML(st).replace(P4BOX, '<b class="fsign">□</b>')}</div>` }),
-        tkTwoStep(ctx, '① □ หาได้จากข้อใด', shuffle(opts), right, S.rel, () => b3colStep(S.expr, ctx), `<b>□ = ${right}</b> ✓ (${S.rel}) · ② ตั้ง${S.expr.includes('+') ? 'บวก' : 'ลบ'}หาค่า □`))); } }; }
+        tkTwoStep(ctx, '① □ หาได้จากข้อใด', shuffle(opts), right, S.rel, () => { const w = b3colStep(S.expr, ctx); requestAnimationFrame(() => { const r = w.closest('.f3-st'); r && r.classList.add('k3st2'); }); return w; } /* v466 (ผู้ใช้ขอ): โจทย์อยู่บนสุดเสมอ แล้วจึงวิธีคิด แล้วจึงตั้งหา */, `<b>□ = ${right}</b> ✓ (${S.rel}) · ② ตั้ง${S.expr.includes('+') ? 'บวก' : 'ลบ'}หาค่า □`))); } }; }
 });
 const p3tfQ = items => Q.ixGroup({ q: 'แตะการ์ด แล้วแตะกล่อง ถูก หรือ ผิด', bins: ['ถูก ✓', 'ผิด ✗'], items: items.map(([a, b, r]) => ({ label: `${fmt(a)} − ${fmt(b)} = ${fmt(r)}`, bin: a - b === r ? 0 : 1, why: `${fmt(a)} − ${fmt(b)} = ${fmt(a - b)}` })) });
 const p3matchQ = list => Q.ixMatch({ q: 'จับคู่โจทย์กับผลบวก', pairs: list.map(([a, b]) => [`${fmt(a)} + ${fmt(b)}`, fmt(a + b)]), wide: true });

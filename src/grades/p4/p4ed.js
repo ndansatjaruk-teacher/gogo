@@ -42,7 +42,7 @@ function e4dColDo(a, b, op, o = {}) { const C = e4dColS(a, b, op, o), { P, X, Y 
     if (p && s.i === p - 1) ink += `<text x="${a4n(C.ptX)}" y="${Y.r}" class="e4d-dg" text-anchor="middle" style="fill:${E4DC.p}">.</text>`;
     steps.push({ off: ['.r4d-colhl'], ink, w, n }); });
   steps.push({ off: ['.r4d-colhl'], ink: `<path d="M${a4n(X(P.n - 1) - C.cw * 1.5)} ${Y.ln2} H${a4n(X(0) + C.cw / 2)}" stroke="${E4DC.ink}" stroke-width="2.4"/>`, w: `${fmtDec(a)} ${op} ${fmtDec(b)} = ${fmtDec(R)}`, n: p ? 'ใส่จุดให้ตรงกัน' : 'อ่านคำตอบ', ans: 1 });
-  return r4dDo({ fig: C.s, q: o.q || `หาผล${op === '+' ? 'บวก' : 'ลบ'} ${fmtDec(a)} ${op} ${fmtDec(b)}`, steps, dense: steps.length > 5, fin: o.fin || `ตั้งให้<b>จุดตรงกัน</b> แล้ว${op === '+' ? 'บวก' : 'ลบ'}จากหลักขวาสุด`, say: o.say || `${fmtDec(a)} ${op === '+' ? 'บวก' : 'ลบ'} ${fmtDec(b)} เท่ากับ ${fmtDec(R)}` }); }
+  return r4dDo({ wFirst: 1, fig: C.s, q: o.q || `หาผล${op === '+' ? 'บวก' : 'ลบ'} ${fmtDec(a)} ${op} ${fmtDec(b)}`, steps, dense: steps.length > 5, fin: o.fin || `ตั้งให้<b>จุดตรงกัน</b> แล้ว${op === '+' ? 'บวก' : 'ลบ'}จากหลักขวาสุด`, say: o.say || `${fmtDec(a)} ${op === '+' ? 'บวก' : 'ลบ'} ${fmtDec(b)} เท่ากับ ${fmtDec(R)}` }); }
 
 /* hands-on (no steppers): drag across the squares to paint · drag a digit up or down in the place-value chart */
 function e4dPaint(unit, missions, n0 = 0) { const D = e4dSq(0, unit, { min: unit === 10 ? 3 : 2, empty: true, S: unit === 10 ? 110 : 140, gap: 20, W: 560, H: 250 }), tot = D.wholes * unit, val = n => unit === 10 ? decStr(DQ(e4s(n, 1))) : decStr(DQ(e4s(n, 2)));

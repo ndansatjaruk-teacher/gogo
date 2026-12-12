@@ -5801,3 +5801,20 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .t6-tag.a{background:#6A57C9}.t6-tag.s{background:#166F50}.t6-tag.c{background:#C93A68}
 .p4col .pn{font-size:12.5px;letter-spacing:-.03em}.p4col.e4col .pn,.e4w-fig .p4col.e4w .pn{font-size:12px}.pchart.p5 .pn,.pchart.p6 .pn{font-size:clamp(13px,1.3cqw,14px)} /* v465: ชื่อหลักอ่านได้ (เดิม 8–10px) */
 .p4mt table{font-size:19px}.p4mt th,.p4mt td{padding:6px 12px}.p4mt th{color:#7E4210} /* v465: ตารางค่าเฉลี่ยเล็ก/จาง */
+.h6-chip.h6-wait{opacity:.45;filter:saturate(.3)} /* v466 ยังไม่ถึงลำดับ */
+/* v466 (ผู้ใช้ขอ): หาค่า □ ขั้นที่ 2 — โจทย์อยู่บนสุด (เล็กลงพอดี) → วิธีคิด → ตั้งบวก/ลบ ไม่ให้โจทย์เลื่อนหลุดจอ */
+.f3-st.b3uq.k3st2 > .p4-fig .fbig{font-size:34px!important;line-height:1.15;margin:0}.f3-st.b3uq.k3st2 > .p4-fig{min-height:0!important;padding:2px 0!important}
+.f3-st.k3st2 .p4steplab{font-size:17px!important;padding:6px 14px!important}
+/* v466 (ผู้ใช้ขอ): ตัวเลือกที่เป็นรูป (แกนสมมาตร ฯลฯ) ใหญ่ขึ้น เห็นชัด — จอเหลือที่มาก */
+.opts:has(> .opt .sy-mini) .sy-mini,.opt .sy-mini{width:min(200px,26cqw)!important;max-height:30vh}
+.opts:has(> .opt .sy-mini) > .opt{padding:14px 8px!important}
+.syr-row{display:flex;gap:22px;align-items:center;justify-content:center;width:100%}.syr-l{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}.syr-l .pw-fig{width:min(330px,34cqw)}.syr-r{display:flex;flex-direction:column;gap:10px;flex:1 1 300px;max-width:440px}
+.syr-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.syr-tabs .btn{white-space:nowrap;padding:8px 6px;font-size:16px}.syr-tabs .btn.on{background:var(--sky-soft);box-shadow:inset 0 0 0 3px var(--sky-2)}
+/* v466 (ผู้ใช้ขอ): ข้อมูลอยู่ซ้าย ตาราง/คำตอบอยู่ขวา · คำในตารางข้อมูลไม่ล้นกรอบ */
+.pc3sv{display:flex;gap:18px;align-items:flex-start;justify-content:center;width:100%}.pc3sv > .pw-fig{flex:1 1 55%;min-width:0;max-width:600px}.pc3sv-r{flex:1 1 40%;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pc3sv .pc3-sheet{max-width:100%}.pc3sv .pc3-chips{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.pc3sv .pc3-chip{min-height:40px;font-size:15px;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.pc3-chips{grid-template-columns:repeat(var(--c),minmax(0,auto))}.pc3-chip{min-width:0;overflow-wrap:anywhere}
+.t6-q.pc3cnt{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center;gap:28px}.t6-q.pc3cnt > .p4-fig{flex:1 1 55%;min-width:0}.pc3cnt-r{flex:0 1 40%;display:flex;flex-direction:column;align-items:center;gap:12px}.pc3cnt-r .rowstack{flex-wrap:wrap;justify-content:center}
+.pc3sv .pc3-sheet{width:100%}
+.colstack:has(> .pc3sv){width:100%;align-self:stretch}.pc3sv{width:min(1040px,100%)}.pc3sv > .pw-fig{flex:1 1 58%}
+.pc3cnt .pc3-sheet{width:100%;max-width:600px}.pc3cnt .pc3-chip{font-size:17px;min-height:42px}.pc3cnt .pc3-tt{font-size:18px}.t6-q.pc3cnt > .p4-fig{flex:1 1 60%}
