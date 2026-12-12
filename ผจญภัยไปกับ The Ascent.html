@@ -5831,6 +5831,10 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 /* v468: คำถามกึ่งกลางแนวตั้งตอนถาม (bubPhC) */
 .speech .txt.ph-c{display:flex;flex-direction:column;justify-content:center}
 .speech .txt.ph-c>.bsub.ph{position:absolute;left:0;right:0;bottom:0;margin:0}
+/* v469 (ผู้ใช้ขอ): กล่อง “ทำไมคำตอบก่อนหน้านี้ผิด” พื้นเหลือง หัวข้อสีแดง คำอธิบายสีดำ */
+.speech.fix,.tutor.in-card .speech.fix,.fnote.fixb{background:#FFF3C4!important;box-shadow:inset 0 0 0 1.5px #F2D27A!important}
+.speech.fix .whyx b,.fnote.fixb .whyx b{color:#D93A3A}
+.speech.fix .whyx,.fnote.fixb .whyx{color:var(--ink)}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
