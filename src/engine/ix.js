@@ -93,8 +93,8 @@ function qSim(q, done, opt = {}) {
       else setFb('✓ ถูกต้อง! ' + (done || ''), 'ok'); box.querySelectorAll('.ans').forEach(a => a.classList.add('done')); try { ctx.onRight && ctx.onRight(); } catch (e) { console.warn('onRight', e); } teachDone(box); say(fb.textContent, true); }
       else { sfx.no(); markAns(body, false); { const pk = ctx.__pick; ctx.__pick = null; const hs = hint ? String(hint) : ''; if (hs || pk) ctx.why = (pk && pk.length < 60 ? `เลือก “${pk}” ซึ่งไม่ถูก` + (hs ? ' — ' : '') : '') + hs; } const r = tryStep(++ctx.__n, hint, body); if (r.reveal) { box.dataset.done = 1; box.__qh && box.__qh.done(); revealAll(body, ctx, q); teachDone(box); } setFb(r.html, 'bad'); } },
     say(t) { setFb(t, ''); } };
-  if (G) { box.append(h6wait(), body); setFb(''); trackPick(body); q.mount(body, ctx); box.__qh = qHelp(body, q, () => !!box.dataset.done, { teach: 1 }); ixDropBlank(body); calcZoom(body); qLayout(body); requestAnimationFrame(() => fitBody(body)); return box; }
-  box.append(h6wait(), bub, body); trackPick(body); q.mount(body, ctx); calcZoom(body); qsArrange(box, bub, body); qLayout(body); return box;
+  if (G) { box.append(h6wait(), body); setFb(''); trackPick(body); q.mount(body, ctx); if (stUp(body, q)) setFb(''); box.__qh = qHelp(body, q, () => !!box.dataset.done, { teach: 1 }); ixDropBlank(body); calcZoom(body); qLayout(body); requestAnimationFrame(() => fitBody(body)); return box; }
+  box.append(h6wait(), bub, body); trackPick(body); q.mount(body, ctx); if (stUp(body, q)) pr.innerHTML = q.prompt; calcZoom(body); qsArrange(box, bub, body); qLayout(body); return box;
 }
 /* v136/137 (ผู้ใช้ขอ: หน้าฝึกจัดองค์ประกอบเหมือนในเกม): ลูกเจี๊ยบถามในกรอบคำพูดด้านบน คำถามไม่ซ้ำในการ์ด — ใช้ใน T(title, say, qPlay(q, doneText, lead)) */
 const qPlay = (q, done, lead) => el => { const Q2 = lead ? { ...q, prompt: `${lead} — ${q.prompt}` } : q; el.append(h('div', { class: 'colstack prac prac-game' }, qSim(Q2, done, { bub: window.__teachBub }))); };

@@ -5818,3 +5818,6 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .pc3sv .pc3-sheet{width:100%}
 .colstack:has(> .pc3sv){width:100%;align-self:stretch}.pc3sv{width:min(1040px,100%)}.pc3sv > .pw-fig{flex:1 1 58%}
 .pc3cnt .pc3-sheet{width:100%;max-width:600px}.pc3cnt .pc3-chip{font-size:17px;min-height:42px}.pc3cnt .pc3-tt{font-size:18px}.t6-q.pc3cnt > .p4-fig{flex:1 1 60%}
+
+/* v467: โจทย์ยาวที่ย้ายขึ้นหัวการ์ด → ตัวหนังสือเล็กลงเล็กน้อย ให้พื้นที่ตอบยังพอดีจอ */
+.tutor.in-card.st-long .speech{font-size:clamp(18px,2.05cqw,23px)!important;line-height:1.4}

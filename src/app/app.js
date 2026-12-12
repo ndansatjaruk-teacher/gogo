@@ -1152,7 +1152,7 @@ function startGame(li) {
       },
       say(t) { extra = t; bub.set(withPrompt(), null, 'happy'); say(t); }
     };
-    trackPick(body); q.mount(body, ctx); qh = qHelp(body, q, () => done); ixDropBlank(body); calcZoom(body); qLayout(body); fitBody(body);
+    trackPick(body); q.mount(body, ctx); if (stUp(body, q)) { bub.set(withPrompt(), null, null); bub.classList.toggle('st-long', String(q.prompt).replace(/<[^>]+>/g, '').length > 100); } qh = qHelp(body, q, () => done); ixDropBlank(body); calcZoom(body); qLayout(body); fitBody(body);
     backHandler = () => { sfx.page(); L.teach && L.teach.length ? startTeach(li, L.teach.length - 1, true) : showMap(L.city); };
     window.__dbg = { ctx, advance, q, i };
     say(q.say || q.prompt);
@@ -1538,3 +1538,14 @@ if (!SAVE.seen) { SAVE.seen = LESSONS.filter((L, i) => unlocked(i)).map(L => L.i
   new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(fix); if (m.type === 'characterData') fix(m.target); })).observe(document.body, { childList: true, subtree: true, characterData: true });
   fix(document.body); window.sepFix = fix;   /* v345: สมุดเตรียมสอบ (shadow DOM) ใช้ตัวเดียวกัน */
 })();
+/* v467 (ผู้ใช้ขอ): กล่องโจทย์ (.storybox ตัวหนังสือล้วน) ที่อยู่กลางจอ ย้ายขึ้นไปรวมกับคำถามที่หัวการ์ด ให้โจทย์อยู่ด้วยกันที่เดียว
+   — หัวเดิมเป็นคำสั่ง “อ่านโจทย์ …” → ตัวโจทย์ + (คำสั่งตัวเล็ก) · หัวเดิมเป็นคำถาม → ตัวโจทย์ + คำถาม · มีหลายกล่อง/มีรูป/มีช่องตอบในกล่อง → ไม่ย้าย */
+function stUp(body, q) { try { const pl = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim(), th = s => pl(s).replace(/[^\u0E00-\u0E7F0-9]/g, '');
+    const up = (html, p0 = String(q.prompt || '').trim()) => { const pp = pl(p0); if (th(pp).includes(th(html))) return; const how = p0.replace(/^\s*อ่านโจทย์\s*(→|แล้ว)?\s*/, '');
+      q.prompt = /^อ่านโจทย์/.test(pp) ? (!pl(how) || /^(ตอบ|หาคำตอบ)$/.test(pl(how)) ? html : `${html} <small>(${how})</small>`) : `${html} ${p0}`; };
+    const pq = body.querySelectorAll('.p2picq'); if (pq.length === 1) { up(pq[0].innerHTML.trim()); pq[0].remove(); q.__stUp = 1; return true; } /* โจทย์ใต้ภาพของ ป.2 → ขึ้นหัว ภาพอยู่ที่เดิม */
+    const all = [...body.querySelectorAll('.storybox, .tg-story')].filter(s => !s.closest('.opt, .keypad, .qlift, button')); if (all.length !== 1) return false; const sb = all[0];
+    if (sb.querySelector('svg, img, table, canvas, input, button, select, textarea, .ans, .blank, .slot, [contenteditable]') || sb.id) return false;
+    const st = pl(sb.innerHTML); if (st.length < 12 || st.length > 320) return false; const html = sb.innerHTML.trim();
+    up(html);
+    const par = sb.parentElement; sb.remove(); if (par && par !== body && !par.children.length && !par.textContent.trim()) { const gp = par.parentElement; par.remove(); if (gp && gp.classList.contains('tg-qrow') && gp.children.length === 1) gp.className = 'colstack'; } q.__stUp = 1; return true; } catch (e) { console.warn('stUp', e); return false; } }
