@@ -31,6 +31,8 @@ function p4nextOps(T, F = P4NUM) {
     const md = ops.filter(k => T[k] === '×' || T[k] === '÷'), cand = md.length ? md.filter(k => k - 2 < a || T[k - 2] === '+' || T[k - 2] === '−') : ops.slice(0, 1);
     cand.forEach(k => out.push({ ops: [k], lo: k - 1, hi: k + 1, val: F.op(T[k], F.v(T[k - 1]), F.v(T[k + 1])), part: `${T[k - 1]} ${T[k]} ${T[k + 1]}` })); });
   return { N: out, G }; }
+/* v480: โจทย์ปัญหาแบบกรอกคำตอบ — ประโยคซ้าย · ช่องคำตอบขวา (ใช้กับคำตอบหลายหน่วย เช่น กก. ก. / ชม. นาที) */
+function p4sfinWrap(left, right) { return h('div', { class: 'p2q p4sbox p4sfin ans' }, h('div', { class: 'colstack p4sfin-l' }, h('div', { class: 'fbig p4sline one-line', html: `${left} <b class="fop">=</b>` })), h('div', { class: 'p4sfin-r' }, right)); }
 function p4stepBox(ctx, expr, o = {}) {
   const F = o.dec ? P4DEC : o.frac ? P4FRN : P4NUM, nx = () => p4nextOps(T, F); let T = o.frac || o.dec ? p4tokF(expr) : p4tok(expr), k = 0, pick = null, done = false;
   let swapped = false; if (o.dec && T.filter(p4isOp).every(t => t === '×') && T.some(t => t.includes('/')) && T.every(t => t !== '(')) { const n = T.filter(t => !p4isOp(t)), R = [...n.filter(t => !t.includes('/')), ...n.filter(t => t.includes('/'))]; if (R.join() !== n.join()) { T = R.flatMap((t, i) => i ? ['×', t] : [t]); swapped = true; } } /* v161: คูณล้วน → สลับที่ให้เศษส่วน (เช่น 22/7) อยู่ท้าย จะได้ไม่มีทศนิยมไม่รู้จบ */

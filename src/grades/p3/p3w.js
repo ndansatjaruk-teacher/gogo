@@ -144,8 +144,8 @@ Object.assign(Q, {
     return { prompt: 'อ่านโจทย์ เลือกวิธีคิด แล้วหาคำตอบ', say: text, mount(bd, ctx) {
       bd.append(h('div', { class: 't6-q p4-q p2q p2st w3st' }, h('div', { class: 'p4-fig' }, h('div', { class: 'storybox', html: text })),
         tkTwoStep(ctx, 'ขั้นที่ 1: เลือก<b>วิธีคิด</b>', [sent, ...W], sent, 'รวม/เพิ่ม/ยาวกว่า → บวก · เหลือ/ต่างกัน/สั้นกว่า → ลบ · หลายชิ้นเท่า ๆ กัน → คูณ · แบ่งเท่า ๆ กัน → หาร',
-          () => job ? (job.op === '÷' ? w3DivWork(job.a, job.b, m, ctx) : w3Work(job.a, job.b, job.op, m, ctx)) : m ? duoInput(ctx, w3split(g, m), W3P[m].U, { pre: '' }) : h('div', { class: 'rowstack' }, answerBox(ctx, String(g / W3U[unit]), {}), h('span', { class: 'cap', style: { fontSize: '20px' } }, unit)),
-          `<b>${sent}</b> ✓ · ขั้นที่ 2: ${job && job.op === '÷' ? 'เปลี่ยนหน่วย หารยาว แล้วตอบ' : job ? 'คิดในตารางทีละช่อง' : 'หาคำตอบ'}`))); } };
+          () => m ? p4sfinWrap(sent, duoInput(ctx, w3split(g, m), W3P[m].U, { pre: '' })) : p4sfinWrap(sent, h('div', { class: 'rowstack' }, answerBox(ctx, String(g / W3U[unit]), {}), h('span', { class: 'cap', style: { fontSize: '20px' } }, unit))),
+          `<b>${sent}</b> ✓ · ขั้นที่ 2: หาคำตอบ` /* v480 (ผู้ใช้ขอ): ไม่ตั้งในตารางทีละช่อง กรอกคำตอบอย่างเดียว */))); } };
   }
 });
 const W3W = ['มากกว่า', 'น้อยกว่า', 'เท่ากับ'];

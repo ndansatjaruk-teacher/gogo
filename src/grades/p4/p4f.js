@@ -129,9 +129,9 @@ Object.assign(Q, {
     let pic = null; if (bars) { const P = f4Plan(expr); pic = h('div', { class: 'colstack f4wpic' }, fracBars(Rr(P.a.w * P.a.d + P.a.n, P.a.d), { col: 'a', sm: true }), fracBars(Rr(P.b.w * P.b.d + P.b.n, P.b.d), { col: 'b', sm: true })); }
     bd.append(f4Work(expr, ctx, { pic, lcm })); } }; },
   f4Story2({ text, expr, wrong = [], unit = '' }) { const opts = shuffle([expr, ...wrong].slice(0, 3));
-    return { prompt: 'อ่านโจทย์ เลือกประโยคสัญลักษณ์ แล้วคิดทีละขั้น', say: FXsay(text), __sig: 'f4t ' + text.slice(0, 40), mount(bd, ctx) {
+    return { prompt: 'อ่านโจทย์ เลือกประโยคสัญลักษณ์ แล้วหาคำตอบ', say: FXsay(text), __sig: 'f4t ' + text.slice(0, 40), mount(bd, ctx) {
       const lab = h('div', { class: 'p4steplab', html: '① เลือก<b>ประโยคสัญลักษณ์</b>' }), slot = h('div', { class: 'colstack' }), box = h('div', { class: 'colstack x3st f4st' });
-      const sub = { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(5); ctx.say && ctx.say('ใช่แล้ว! คิดทีละขั้น'); lab.innerHTML = `<b>${exprHTML(expr)}</b> ✓${unit ? ` · ตอบเป็น<b>${unit}</b>` : ''}`; slot.innerHTML = ''; box.classList.add('p4s2on'); slot.append(f4Work(expr, ctx)); slot.querySelector('.f4wtop').remove(); } };
+      const sub = { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(5); ctx.say && ctx.say('ใช่แล้ว! คิดแล้วกรอกคำตอบ'); lab.innerHTML = `<b>${exprHTML(expr)}</b> ✓${unit ? ` · ตอบเป็น<b>${unit}</b>` : ''}`; slot.innerHTML = ''; box.classList.add('p4s2on'); slot.append(p4stepBox(ctx, expr, { frac: true, final: true, head: lab })); } }; /* v480 (ผู้ใช้ขอ): กรอกคำตอบสุดท้ายอย่างเดียว */
       const ch = choices(sub, opts.map(o => ({ value: o, label: exprHTML(o) })), expr, { hint: 'รวม/เพิ่ม → บวก · เหลือ/ต่างกัน → ลบ' }); ch.querySelectorAll('.opt').forEach(o => o.classList.add('fopt')); slot.append(ch);
       box.append(h('div', { class: 'storybox', html: FX(text) }), lab, slot); bd.append(box); } }; }
 });

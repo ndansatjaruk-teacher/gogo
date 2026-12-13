@@ -68,10 +68,10 @@ const x3pickQ = (text, good, res) => { const opts = [good, ...s2wrong(good)].sli
 /* v142 (ผู้ใช้ขอ: ทำตามจุดประสงค์จริง) โจทย์ 2 ขั้นตอน: ① เลือกประโยคสัญลักษณ์ ② คิดในวงเล็บก่อน ③ คิดขั้นที่ 2 แล้วตอบพร้อมหน่วย (เดิมพิมพ์คำตอบสุดท้ายช่องเดียว) */
 Object.assign(Q, {
   x3Story({ text, expr, wrong = [], unit = '' }) { const opts = shuffle([expr, ...wrong].slice(0, 3));
-    return { prompt: 'อ่านโจทย์ เลือกประโยคสัญลักษณ์ แล้วคิดทีละขั้น', say: text.replace(/<[^>]+>/g, ''), mount(bd, ctx) {
+    return { prompt: 'อ่านโจทย์ เลือกประโยคสัญลักษณ์ แล้วหาคำตอบ', say: text.replace(/<[^>]+>/g, ''), mount(bd, ctx) {
       const lab = h('div', { class: 'p4steplab', html: '① เลือก<b>ประโยคสัญลักษณ์</b>' }), slot = h('div', { class: 'colstack' });
-      const sub = { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(5); ctx.say && ctx.say('ใช่แล้ว! คิดในวงเล็บก่อน'); lab.innerHTML = `<b>${exprHTML(expr)}</b> ✓${unit ? ` · คำตอบมีหน่วยเป็น<b>${unit}</b>` : ''}`; slot.innerHTML = '';
-        slot.append(x3stepWork(ctx, expr, { compact: true })); } }; /* v177 */
+      const sub = { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(5); ctx.say && ctx.say('ใช่แล้ว! คิดแล้วกรอกคำตอบ'); lab.innerHTML = `<b>${exprHTML(expr)}</b> ✓${unit ? ` · ตอบเป็น<b>${unit}</b>` : ''}`; slot.innerHTML = '';
+        slot.append(p4stepBox(ctx, expr, { final: true, head: lab })); } }; /* v177 · v480 (ผู้ใช้ขอ): กรอกคำตอบสุดท้ายอย่างเดียว */
       const ch = choices(sub, opts.map(o => ({ value: o, label: exprHTML(o) })), expr, { hint: 'เรื่องที่ต้องรู้ก่อนอยู่ในวงเล็บ · รวม/เพิ่ม → บวก · เหลือ → ลบ · หลายกลุ่มเท่ากัน → คูณ · แบ่งเท่า ๆ กัน → หาร' });
       ch.querySelectorAll('.opt').forEach(o => o.classList.add('fopt')); slot.append(ch);
       bd.append(h('div', { class: 'colstack x3st' }, h('div', { class: 'storybox', html: text }), lab, slot)); } }; }
