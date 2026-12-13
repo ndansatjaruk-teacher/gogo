@@ -112,7 +112,7 @@ def run():
             tapq('.h6d-chips .h6-chip', 3)
         check('hand1', 791, 'รูปที่ n', three)
         check('hand5', 795, 'จำนวนโต๊ะ', three)
-        try: open_(794, 'วางแผน'); res['kept4'] = 'ok' if pg.evaluate("document.querySelectorAll('#stage .d6-pick').length >= 2") else 'ERR no choices'
+        try: open_(795, 'วางแผน')  # v476: หน้าวางแผนโจทย์ของด่านเดิม 794 ย้ายไปด่าน 10 (795); res['kept4'] = 'ok' if pg.evaluate("document.querySelectorAll('#stage .d6-pick').length >= 2") else 'ERR no choices'
         except Exception as e: res['kept4'] = 'ERR ' + str(e)[:60]
     if CH == 6:
         def side3():  # an impossible side keeps the page locked, a possible one too, both → unlocked

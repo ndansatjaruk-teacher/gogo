@@ -1428,7 +1428,7 @@ function startBoss(li, opt = {}) {
     });
     if (q.fig && (q.side || q.num != null || /class="pp [hv]|class="tkcal/.test(q.fig))) card.classList.add('xside');
     if (!card.classList.contains('xside') && !card.querySelector('.xchart, .story') && q.num == null) card.append(h('div', { class: 'xpad ia', 'aria-hidden': 'true', onclick: e => { e.stopPropagation(); if (!Scratch.on) { sfx.tap(); Scratch.toggle(true); } } })); /* v474 (ผู้ใช้ขอ): ที่ว่างท้ายข้อสอบบอสเป็นพื้นที่ทด แตะแล้วเปิดปากกา */ /* v442: q.side = ภาพซ้าย ตัวเลือกขวา */ /* v181 (ผู้ใช้ขอ): แผนภูมิรูปภาพ → ภาพซ้าย ตัวเลือกขวา */
-    bossCard.classList.add('mini'); card.querySelector('.xq').append(bossCard); /* v474 (ผู้ใช้ขอ: บอสกินที่ ตัวหนังสือใหญ่ ไม่มีที่ทด) บอสย่ออยู่มุมขวาบนของการ์ด ที่เหลือเป็นที่ทด */
+    bossCard.classList.add('mini'); { const pad = card.querySelector('.xpad'); (pad || card).append(bossCard); } /* v474 บอสย่อ · v476 (ผู้ใช้ขอ: เอาบอสตัวเล็กไว้ซ้ายล่าง) อยู่มุมซ้ายล่างในพื้นที่ทด (ไม่มีที่ทด → แถวล่างสุดชิดซ้าย) */
     stage.append(h('div', { class: 'screen arena bmini' }, card)); fitBody(card, { noJump: true });
     const readQ = force => say(`ข้อ ${i + 1} ${speakText(q.q)} ` + q.opts.map((o, k) => `${LETTERS[k]} ${optSpeech(o)}`).join(' '), force);
     readQ();
