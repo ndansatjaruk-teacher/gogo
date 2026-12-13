@@ -5905,3 +5905,11 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .xpad{border:0!important;background:none!important;min-height:clamp(180px,34cqh,380px)}
 .arena.bmini .xpad{align-items:flex-end;justify-content:flex-start;padding:0}
 .exam-card > .boss-card.mini{align-self:flex-start;grid-column:1 / -1;justify-self:start;margin-top:auto}
+
+/* v478 โจทย์ปัญหา: กรอกคำตอบสุดท้าย — โจทย์/ประโยคซ้าย · ช่องคำตอบ + แป้นขวา */
+.p4sfin{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(18px,3cqw,40px);width:100%}
+.p4sfin-l{align-items:center;justify-content:center;gap:14px;min-width:0}
+.p4sfin-l .p4steplab:empty{display:none}
+.p4sfin-r{display:flex;justify-content:center}
+.p4sfin-r .ans{display:flex;flex-direction:column;align-items:center;gap:12px}
+.c8fin{width:100%;flex:1;justify-content:center}.c8fin .p4sfin-l .t6-board{max-width:300px}
