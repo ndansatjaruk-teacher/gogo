@@ -295,4 +295,5 @@ app/nbklearn.js
 app/nbkcss.js
 app/nbk.js
 app/gameclean.js
+app/colflip.js
 app/app.js

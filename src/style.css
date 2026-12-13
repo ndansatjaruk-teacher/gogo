@@ -5913,3 +5913,9 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .p4sfin-r{display:flex;justify-content:center}
 .p4sfin-r .ans{display:flex;flex-direction:column;align-items:center;gap:12px}
 .c8fin{width:100%;flex:1;justify-content:center}.c8fin .p4sfin-l .t6-board{max-width:300px}
+
+/* v479 colflip.js: ตั้งบวก ลบ คูณ — เครื่องหมายอยู่ขวา ระหว่างแถว */
+.cf-flip td.cf-sg{position:relative;top:-.62em;background:none!important;text-align:left!important;padding-left:.15em!important}
+.cf-flip > .cf-sg{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;text-align:left!important;padding-left:.12em!important;transform:translateY(-55%);color:var(--ink)}
+/* v479: ตั้งบวก/ลบแนวตั้ง ป.1 (.vert) — เครื่องหมายไปขวา ระหว่างแถว */
+.vert .vr{grid-template-columns:1fr 40px}.vert .vr > :first-child{order:2}.vert .vr .op{text-align:left;padding-left:8px;transform:translateY(-55%)}

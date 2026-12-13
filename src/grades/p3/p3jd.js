@@ -18,7 +18,7 @@ function j3dSteps(N, d) { const D = String(N).split('').map(Number), S = []; let
 /* กระดานหารยาวแบบไทย: d ) N · ผลหารอยู่บนเส้น · ทุกขั้นมีผลคูณ เส้น และผลลบ (ดึงหลักถัดไปลงมา)
    o.upto = แสดงกี่ขั้น · o.hide = { key: true } ช่องที่บังด้วยใบไม้ · o.cur = key ช่องที่กำลังเติม · o.part = 'p' แสดงแค่ผลคูณของขั้นสุดท้าย · ตำแหน่ง x0 y0 cw rh */
 function j3dLD(N, d, o = {}) { const D = String(N).split('').map(Number), L = D.length, S = j3dSteps(N, d), cw = o.cw || 36, rh = o.rh || 32, x0 = o.x0 || 210, y0 = o.y0 || 66, X = c => x0 + c * cw, n = o.upto == null ? S.length : o.upto;
-  const cells = []; let s = `<path d="M${X(0) - 22} ${y0 - 30} q12 22 0 44 M${X(0) - 16} ${y0 - 30} H${X(L - 1) + 20}" fill="none" stroke="#2B2550" stroke-width="3"/>` + ad1T(X(0) - 25, y0 + 1, d, { s: 28, c: '#2F7BC0', a: 'end' }); /* v408: ตัวหารหลายหลักชิดขวาก่อนวงเล็บ */
+  const cells = []; let s = `<g class="cf-no"></g><path d="M${X(0) - 22} ${y0 - 30} q12 22 0 44 M${X(0) - 16} ${y0 - 30} H${X(L - 1) + 20}" fill="none" stroke="#2B2550" stroke-width="3"/>` + ad1T(X(0) - 25, y0 + 1, d, { s: 28, c: '#2F7BC0', a: 'end' }); /* v408: ตัวหารหลายหลักชิดขวาก่อนวงเล็บ */
   D.forEach((x, i) => { cells.push({ k: 'n' + i, x: X(i), y: y0, v: x }); });
   S.forEach((t, k) => { if (k >= n) return; cells.push({ k: 'q' + t.col, x: X(t.col), y: y0 - 40, v: t.q, c: '#C2185B' });
     const py = y0 + rh * (2 * k + 1), ry = py + rh, ps = String(t.prod), cs = String(t.cur);
