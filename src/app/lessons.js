@@ -3171,7 +3171,7 @@ const CITIES = [
 ];
 CITIES.forEach(c => { c.grade = c.grade || 1; });
 const GRADES = [{ id: 1, name: 'ป.1', world: 'เมืองตัวเลข' }, { id: 2, name: 'ป.2', world: 'ชายหาด', cls: 'beach' }, { id: 3, name: 'ป.3', world: 'ป่าดิบชื้น', cls: 'jungle' }, { id: 4, name: 'ป.4', world: 'ทะเลทราย', cls: 'desert' }, { id: 5, name: 'ป.5', world: 'ถ้ำ', cls: 'cave' }, { id: 6, name: 'ป.6', world: 'ภูเขา', cls: 'mountain' }, { id: 7, name: 'ม.1', world: 'แม่น้ำ', cls: 'river' }, { id: 8, name: 'ม.2', world: 'เมืองนักสืบ', cls: 'detect' }, { id: 9, name: 'ม.3', world: 'ขั้วโลกหิมะ', cls: 'polar' }];
-CITIES.forEach(c => c.lessons.forEach((L, k) => { L.city = c.id; if (L.no == null) L.no = L.boss || L.bonus ? null : k + 1; }));
+CITIES.forEach(c => { let n = 0; c.lessons.forEach(L => { L.city = c.id; if (!L.boss && !L.bonus) n++; if (L.no == null) L.no = L.boss || L.bonus ? null : n; }); }); /* v474: ด่านพิเศษกลางเมืองไม่ทำให้เลขด่านถัดไปเลื่อน */
 const LESSONS = CITIES.flatMap(c => c.lessons);
 /* v186 (ผู้ใช้ขอ): ชนะบอสต้องตอบถูกอย่างน้อย 80% ทุกด่านบอส (บอสท้ายบทและบอสใหญ่) — เกณฑ์คิดจากจำนวนข้อจริงของข้อสอบรอบนั้น */
 const BOSS_PASS = .8, bossPassOf = n => Math.ceil(BOSS_PASS * n - 1e-9);

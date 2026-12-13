@@ -842,7 +842,7 @@ function qLayout(body) {
   let wait = 0; const run0 = () => { raf = 0; if (!body.isConnected) { if (wait++ < 90) raf = requestAnimationFrame(run); else mo.disconnect(); return; } /* v331: ข้อลองทำสร้างก่อนติดหน้า — รอจนติดหน้าแล้วจัดวางเหมือนในเกม (เดิมเลิกเลย จัดวางไม่เหมือนเกม) */
     body.querySelectorAll('.rowstack > .ans + .cap').forEach(cap => { const an = cap.previousElementSibling, sl = an.querySelector(':scope > .ans-slot'); if (!sl) return; // keep the unit beside its answer slot (v331: ก่อนทุกแบบ รวมแบบรูปซ้าย-ตอบขวา g4sd ที่เดิมหน่วยหล่นไปใต้แป้น)
       const row = h('div', { class: 'ans-urow' }); sl.replaceWith(row); row.append(sl, cap); });
-    if (body.querySelector('.g4sd, .cw1, .cm1')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
+    if (body.querySelector('.g4sd, .cw1, .cm1, .h6side')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v474 .h6side บท ห.ร.ม. ค.ร.น.: จัดวางเอง (แผนภาพซ้าย ตอบขวา) */ /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
     if (body.closest('.pzprac')) { if (body.querySelector('.ql-grid')) reset(); return; }
     if (body.querySelector('.feq-row')) { if (body.querySelector('.ql-grid')) reset(); return; } // ป.5: own row (fraction with the ? box left · keys right) // own fixed grid (pie-chart practice)
     const kp = [...body.querySelectorAll('.keypad, canvas.pad')].find(k => k.offsetParent !== null), root = body.firstElementChild;
@@ -1122,30 +1122,32 @@ function startGame(li) {
     bub.classList.add('in-card');
     const card = h('div', { class: 'card stage-card', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, bub, body);
     stage.append(h('div', { class: 'screen qwrap' }, card));
-    let attempts = 0, done = false, extra = '', lastWhy = '', qh = null;
+    let attempts = 0, done = false, extra = '', lastWhy = '', qh = null, stepMiss = 0, stT = 0; /* v474: stepMiss = ผิดในขั้นย่อย (ไม่นับเป็นการตอบ ไม่เฉลยกลางทาง) */
     const PH = '<div class="bsub ph">&nbsp;</div>'; // reserve the feedback line so the screen does not jump when feedback appears
     const withPrompt = () => q.prompt + (extra && extra !== q.prompt ? `<div class="bsub">${extra}</div>` : PH);
     const ctx = {
       check(ok, hint) {
         if (done) return;
         if (ok) {
-          done = true; qh && qh.done(); markAns(body, true); if (!attempts) firstTry++; else missed.push(q.say || q.prompt);
+          done = true; qh && qh.done(); markAns(body, true); if (!attempts && !stepMiss) firstTry++; else missed.push(q.say || q.prompt); clearTimeout(stT);
           sfx.ok(); const praise = pick(['ถูกต้อง! เก่งมาก', 'เยี่ยมไปเลย!', 'สุดยอด!', 'ถูกต้องแล้ว เก่งจัง']);
           const why = attempts && lastWhy ? `<div class="whyx"><b>ทำไมคำตอบก่อนหน้านี้ผิด</b> ${lastWhy}</div>` : ''; // wrong first, right later → still explain the mistake (ผู้ใช้ขอ)
           if (why) { bub.set(why, 'fix', 'proud'); say(String(lastWhy).replace(/<[^>]+>/g, '')); } /* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก → ไม่ต้องมีโจทย์และคำชม เหลือแค่คำอธิบาย บนพื้นสีแดงอ่อน */
-          else { bub.set(q.prompt + `<div class="bsub">${attempts ? 'ถูกต้องแล้ว! แก้ได้เก่งมาก' : praise}</div>`, 'good', 'wow'); say(attempts ? 'ถูกต้องแล้ว' : praise); }
+          else { bub.set(q.prompt + `<div class="bsub">${attempts || stepMiss ? 'ถูกต้องแล้ว! แก้ได้เก่งมาก' : praise}</div>`, 'good', 'wow'); say(attempts || stepMiss ? 'ถูกต้องแล้ว' : praise); }
           try { ctx.onRight && ctx.onRight(); } catch (e) { console.warn('onRight', e); } // a failing after-effect must never block “ข้อต่อไป”
           card.querySelectorAll('.ans').forEach(a => a.reveal && a.classList.add('done'));
           awaiting = true;
           pbar.firstChild.style.width = ((i + 1) / qs.length * 100) + '%';
-          const sh = h('div', { class: 'sheet' }, h('span', { class: 'ok' }, icon('check')), h('span', { class: 't' }, attempts ? 'ถูกต้อง!' : 'ถูกต้องตั้งแต่ครั้งแรก!'),
+          const sh = h('div', { class: 'sheet' }, h('span', { class: 'ok' }, icon('check')), h('span', { class: 't' }, attempts || stepMiss ? 'ถูกต้อง!' : 'ถูกต้องตั้งแต่ครั้งแรก!'),
             h('button', { class: 'btn primary', onclick: e => { e.stopPropagation(); advance(); } }, h('span', null, i + 1 < qs.length ? 'ข้อต่อไป' : 'ดูผล'), icon(i + 1 < qs.length ? 'right' : 'trophy')));
           document.body.append(sh);
-          if (attempts === 0 && i % 3 === 2) confetti(18);
+          if (attempts === 0 && !stepMiss && i % 3 === 2) confetti(18);
         } else {
           attempts++; { const pk = ctx.__pick; ctx.__pick = null; const hs = hint ? String(hint) : ''; if (hs || pk) lastWhy = (pk && pk.length < 60 ? `เลือก “${pk}” ซึ่งไม่ถูก` + (hs ? ' — ' : '') : '') + hs; } sfx.no(); markAns(body, false); const r = tryStep(attempts, hint, body); if (qh && qh.hint && hint && !hintLeaks(String(hint), body)) qh.hint(hint); /* v208: ? บอกคำใบ้หลังตอบผิด */
           if (r.reveal) { // 3rd wrong try: show the answer, then move on
-            done = true; qh && qh.done(); missed.push(q.say || q.prompt); revealAll(body, ctx, q); awaiting = true;
+            done = true; qh && qh.done(); clearTimeout(stT); missed.push(q.say || q.prompt); revealAll(body, ctx, q); awaiting = true;
+            const qw = typeof q.why === 'function' ? q.why() : q.why; /* v474: เฉลยบอกวิธีคิดเต็ม ๆ แทน “ดูคำตอบที่ถูกบนจอ” */
+            if (qw) { r.html = `<b>เฉลย</b> — ${qw}`; r.say = 'ดูเฉลยนะ ' + String(qw).replace(/<[^>]+>/g, ''); }
             bub.set(q.prompt + `<div class="bsub">${r.html}</div>`, 'bad', 'oops'); say(r.say);
             pbar.firstChild.style.width = ((i + 1) / qs.length * 100) + '%';
             document.body.append(h('div', { class: 'sheet rv-sheet' }, h('span', { class: 'ok' }, icon('eye')), h('span', { class: 't' }, 'ดูเฉลยแล้ว จำไว้นะ'),
@@ -1154,7 +1156,10 @@ function startGame(li) {
             setTimeout(() => { if (!done) bub.set(r.hint ? q.prompt + `<div class="bsub"><small>คำใบ้: ${r.hint}</small></div>` : withPrompt(), null, 'think'); }, 2600); }
         }
       },
-      say(t) { extra = t; bub.set(withPrompt(), null, 'happy'); say(t); }
+      say(t) { extra = t; bub.set(withPrompt(), null, 'happy'); say(t); },
+      /* v474 (ผู้ใช้ขอ: กดผิดขั้นแรกแล้วเฉลยข้ามไปเลย ไม่ได้ทำจนจบ) — ผิดใน “ขั้นย่อย” ของข้อหลายขั้น: บอกเหตุผล ให้ลองขั้นเดิมต่อ ไม่เฉลยกลางทาง (ข้อนี้ไม่นับว่าถูกตั้งแต่ครั้งแรก) */
+      stepOk() { if (done) return; clearTimeout(stT); bub.set(withPrompt(), null, 'happy'); },
+      step(hint) { if (done) return; stepMiss++; sfx.no(); const hs = hint ? String(hint) : ''; if (hs) lastWhy = hs; bub.set(q.prompt + `<div class="bsub">${hs || 'ยังไม่ถูก ลองใหม่นะ'}</div>`, 'bad', 'sad'); say(hs ? hs.replace(/<[^>]+>/g, '') : 'ยังไม่ถูก ลองใหม่นะ'); clearTimeout(stT); stT = setTimeout(() => { if (!done) bub.set(withPrompt(), null, 'think'); }, 3200); }
     };
     trackPick(body); q.mount(body, ctx); if (stUp(body, q)) { bub.set(withPrompt(), null, null); bub.classList.toggle('st-long', String(q.prompt).replace(/<[^>]+>/g, '').length > 100); } qh = qHelp(body, q, () => done); ixDropBlank(body); calcZoom(body); qLayout(body); fitBody(body);
     backHandler = () => { sfx.page(); L.teach && L.teach.length ? startTeach(li, L.teach.length - 1, true) : showMap(L.city); };
@@ -1411,7 +1416,7 @@ function startBoss(li, opt = {}) {
       q.vert ? h('div', { class: 'xchart' }, vertLayout(q.vert[0], q.vert[1], {})) : null,
       q.vsub ? h('div', { class: 'xchart' }, vertSubLayout(q.vsub[0], q.vsub[1], {})) : null,
       opts);
-    if (q.opts.length >= 3 && q.opts.every(o => (typeof o === 'string' ? o : o.html ? (o.html.includes('<svg') ? '' : o.html) : '').replace(/<[^>]+>/g, '').length <= 16)) opts.classList.add('two');
+    { const len = o => (typeof o === 'string' ? o : o.html ? (o.html.includes('<svg') ? '' : o.html) : '').replace(/<[^>]+>/g, '').length; if (q.opts.length >= 3 && q.opts.every(o => len(o) <= 16)) opts.classList.add('two'); else if (q.opts.length === 4 && q.opts.every(o => len(o) <= 36)) opts.classList.add('two', 'two2'); } /* v474 (ผู้ใช้ขอ: บอสแทบไม่มีที่ทด) ตัวเลือกยาวไม่เกิน 2 บรรทัด → 2 คอลัมน์ */
     if (q.num != null) { /* v443 (ผู้ใช้ขอ): ข้อเติมคำตอบในบอส — { q, num, unit } ใช้แป้นตัวเลข ม.ต้น (miAns) ตอบได้ครั้งเดียว ผิดแล้วเฉลยทันที */
       opts.classList.add('xnum'); let wrap = null;
       wrap = miAns({ check: ok => { if (opts.dataset.done) return; opts.dataset.done = 1; if (!ok) wrap.reveal(); answer(ok ? q.a : -1, null, null); } }, q.num, { unit: q.unit });
@@ -1421,8 +1426,10 @@ function startBoss(li, opt = {}) {
       b.onclick = e => { e.stopPropagation(); if (opts.dataset.done) return; opts.dataset.done = 1; answer(k, b, opts); };
       opts.append(b);
     });
-    if (q.fig && (q.side || q.num != null || /class="pp [hv]|class="tkcal/.test(q.fig))) card.classList.add('xside'); /* v442: q.side = ภาพซ้าย ตัวเลือกขวา */ /* v181 (ผู้ใช้ขอ): แผนภูมิรูปภาพ → ภาพซ้าย ตัวเลือกขวา */
-    stage.append(h('div', { class: 'screen arena' }, bossCard, card)); fitBody(card, { noJump: true });
+    if (q.fig && (q.side || q.num != null || /class="pp [hv]|class="tkcal/.test(q.fig))) card.classList.add('xside');
+    if (!card.classList.contains('xside') && !card.querySelector('.xchart, .story') && q.num == null) card.append(h('div', { class: 'xpad ia', 'aria-hidden': 'true', onclick: e => { e.stopPropagation(); if (!Scratch.on) { sfx.tap(); Scratch.toggle(true); } } })); /* v474 (ผู้ใช้ขอ): ที่ว่างท้ายข้อสอบบอสเป็นพื้นที่ทด แตะแล้วเปิดปากกา */ /* v442: q.side = ภาพซ้าย ตัวเลือกขวา */ /* v181 (ผู้ใช้ขอ): แผนภูมิรูปภาพ → ภาพซ้าย ตัวเลือกขวา */
+    bossCard.classList.add('mini'); card.querySelector('.xq').append(bossCard); /* v474 (ผู้ใช้ขอ: บอสกินที่ ตัวหนังสือใหญ่ ไม่มีที่ทด) บอสย่ออยู่มุมขวาบนของการ์ด ที่เหลือเป็นที่ทด */
+    stage.append(h('div', { class: 'screen arena bmini' }, card)); fitBody(card, { noJump: true });
     const readQ = force => say(`ข้อ ${i + 1} ${speakText(q.q)} ` + q.opts.map((o, k) => `${LETTERS[k]} ${optSpeech(o)}`).join(' '), force);
     readQ();
   }

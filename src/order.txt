@@ -23,6 +23,7 @@ grades/p5/p5r.js
 grades/p5/p5p.js
 grades/p5/p5g.js
 grades/p6/p6h.js
+grades/p6/p6hz.js
 grades/p6/p6f.js
 grades/p6/p6d.js
 grades/p6/p6p.js

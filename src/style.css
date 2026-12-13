@@ -5860,3 +5860,46 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .sc-txt{font:600 clamp(18px,2.1cqw,23px)/1.4 var(--font);color:var(--ink)}
 .sc-b{color:#1D63B5}.sc-p{color:#C42A5E}.sc-g{color:#13774F}.sc-o{color:#A9530A}.sc-v{color:#5E3FC4} /* v472: เข้มขึ้นให้อ่านชัดบนพื้นเขียวอ่อน (ux_audit faint ≥ 4.5:1) */
 .sc-chips.v{flex-direction:column;gap:2px}.sc-chips.v .sc-ar{line-height:1}
+/* v474 บท ห.ร.ม. ค.ร.น.: ผิดขั้นเดิม 3 ครั้ง → ปุ่ม/ชิปที่ถูกกระพริบ · เฉลยชิป · คำใบ้ท้ายป้ายขั้น */
+.h6help{animation:h6glow 1.1s ease-in-out infinite;box-shadow:var(--e1),inset 0 0 0 3px var(--mint-2),0 0 0 4px rgba(27,136,98,.25)!important}
+@keyframes h6glow{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.h6-chip.rvx{background:var(--coral-soft);box-shadow:var(--e1),inset 0 0 0 3px var(--coral-2);text-decoration:line-through}
+.h6-chip.dim{opacity:.4}
+.h6tip{color:var(--mint-2);margin-left:6px}
+.h6-cdl .cm.on{color:#fff;background:var(--mint);border-radius:8px;padding:0 6px;font-weight:800}
+@media (prefers-reduced-motion:reduce){.h6help{animation:none}}
+/* v474 (ผู้ใช้ขอ: ข้อสอบบอสแทบไม่มีพื้นที่ทด) — บอสแคบลง · ตัวเลือกยาว 2 คอลัมน์ · พื้นที่ทดตารางจุดท้ายการ์ด แตะแล้วเปิดปากกา */
+.arena .boss-card{width:clamp(150px,16cqw,196px)}
+.xopts.two2 .xopt{min-height:0;padding-top:10px;padding-bottom:10px}
+.xopts.two2 .xc{font-size:clamp(17px,1.9cqw,22px);line-height:1.35}
+.xpad{flex:1 1 auto;min-height:clamp(130px,24cqh,260px);border-radius:16px;border:2px dashed #D8CFB8;background-color:#FFFDF6;background-image:radial-gradient(#E3DCC8 1.2px,transparent 1.3px);background-size:22px 22px;display:flex;align-items:flex-start;justify-content:flex-end;padding:8px 12px;cursor:pointer}
+.xpad-l{display:inline-flex;align-items:center;gap:6px;font:600 14px/1 var(--font);color:#9A8F72;background:#FFFDF6;padding:4px 8px;border-radius:999px}
+.xpad-l .ic{width:16px;height:16px}
+/* v474 (ผู้ใช้ขอ: กรอบรูปขาวหน้าดูภาพให้เต็มหน้า ไม่ดูคับแคบ) — แบบรูปซ้าย: กรอบรูปสูงเต็มพื้นที่ รูปอยู่กลางกรอบ */
+.d1b.side{height:calc(100cqh - 14px);max-height:100%;align-content:stretch}
+.d1b.side .d1b-bd{align-self:stretch;justify-self:stretch;height:100%;max-width:none!important;display:flex;align-items:center;justify-content:center;padding:4px;box-sizing:border-box}
+.d1b.side .d1b-bd > svg{width:100%;height:100%;max-height:100%}
+/* v474b (ผู้ใช้ขอ) บท ห.ร.ม. ค.ร.น.: แผนภาพ/แถวที่แยกตัวประกอบอยู่ซ้าย · ป้ายขั้น + แป้น/ช่องตอบอยู่ขวา */
+.h6side{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;column-gap:clamp(16px,3cqw,40px);width:min(1060px,96cqw)}
+.h6side > :first-child{justify-self:center;align-self:center}
+.h6side > .h6r{justify-self:stretch;align-items:center}
+.h6side .h6-prow{flex-wrap:wrap;justify-content:center;max-width:100%}
+.h6side .h6-chips{max-width:100%}
+.h6side .p4steplab{text-align:center}
+.h6side .h6pfrows .h6live{opacity:1}
+/* v474b บอสย่อมุมขวาบน · ตัวหนังสือเล็กลง · ที่ทดกว้างขึ้น ไม่มีกรอบ */
+.arena.bmini{display:flex}
+.arena.bmini .exam-card{flex:1}
+.boss-card.mini{width:auto!important;flex:none;padding:0 0 0 6px;margin:-8px -8px 0 0;background:none!important;box-shadow:none!important;border:0;gap:2px;display:grid;grid-template-columns:auto;justify-items:center;min-width:96px}
+.boss-card.mini .boss-figw{width:72px}.boss-card.mini .boss-fig{width:72px;max-width:72px}
+.boss-card.mini .bname{display:none}
+.boss-card.mini .hp{width:92px;height:8px}
+.boss-card.mini .hpl{width:92px;font-size:13px}.boss-card.mini .hpl span:first-child{display:none}
+.boss-card.mini .boss-say{top:6px;bottom:auto;left:auto;right:calc(100% + 6px);transform:none;font-size:13px;line-height:1.3;white-space:normal;width:max-content;max-width:min(300px,40cqw);text-align:left} /* อยู่ซ้ายของบอส ตัดบรรทัดได้ ไม่ดันการ์ดให้ย่อ */
+.boss-card.mini .btimer{position:static;transform:none;font-size:13px}
+.boss-card.mini.mega .boss-fig{width:80px;max-width:80px;margin:0}
+.exam-card .xq .xqt{font-size:clamp(17px,2cqw,23px)}
+.exam-card .xopt{min-height:56px;padding-top:6px;padding-bottom:6px}
+.exam-card .xopt .xt,.exam-card .xopt .xt.fx{font-size:clamp(17px,1.95cqw,23px)}
+.exam-card .xopt .xl{width:36px;height:36px;font-size:17px}
+.xpad{border:0!important;background:none!important;min-height:clamp(180px,34cqh,380px)}

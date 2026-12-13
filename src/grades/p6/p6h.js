@@ -267,6 +267,7 @@ function h6multi(ctx, items, right, hint) {
     if (ok) { wrap.dataset.done = 1; chips.querySelectorAll('.h6-chip.on').forEach(c => c.classList.add('ok')); chk.remove(); }
     else chips.querySelectorAll('.h6-chip.on').forEach(c => { if (!R.has(c.dataset.v)) { c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad'); } });
     ctx.check(ok, ok ? '' : `${[...sel].filter(x => !R.has(x)).length ? 'มีตัวที่ไม่ใช่ปนอยู่ · ' : ''}${[...R].filter(x => !sel.has(x)).length ? 'ยังเลือกไม่ครบ · ' : ''}${hint}`); } }, icon('check'), 'ตรวจคำตอบ');
+  wrap.classList.add('rvl'); wrap.reveal = () => { wrap.dataset.done = 1; chk.remove(); chips.querySelectorAll('.h6-chip').forEach(c => { const r = R.has(c.dataset.v); c.classList.toggle('ok', r); c.classList.toggle('rvx', !r && c.classList.contains('on')); c.classList.toggle('dim', !r && !c.classList.contains('on')); }); }; /* v474: เฉลยแล้วเห็นคำตอบที่ถูกเป็นสีเขียว */
   wrap.append(chips, chk); return wrap;
 }
 const h6num = (ctx, bd, head, ans, hint) => { bd.append(h('div', { class: 'rowstack' }, head ? h('div', { class: 'fbig h6-q', html: head }) : null, answerBox(ctx, ans, { hint })));
@@ -283,51 +284,58 @@ const H6HOW = {
    h6Ladder: ตั้งหารสั้นเอง ① แตะจำนวนเฉพาะที่ใช้หาร (ผิดบอกเหตุผล) ② พิมพ์ผลหารทีละจำนวน (ค.ร.น. ตัวที่หารไม่ลงตัวดึงลงมาให้) ③ กด “หยุดหาร” เมื่อหารต่อไม่ได้ ④ พิมพ์ ห.ร.ม./ค.ร.น.
    h6PFWork: ① แยกตัวประกอบทีละจำนวน (แตะจำนวนเฉพาะ) ② พิมพ์ ห.ร.ม./ค.ร.น. จากตัวประกอบที่เรียงไว้ */
 const H6PRX = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43];
+/* v474 (ผู้ใช้ขอ: กดผิดขั้นแรกแล้วขึ้นเฉลย ข้ามไปข้อถัดไป — ต้องให้เด็กทำจนจบ) ผิดใน “ขั้นย่อย”: บอกเหตุผลแล้วลองขั้นเดิมต่อ (ctx.step ไม่เฉลยกลางทาง)
+   ผิดครั้งที่ 3 ในขั้นเดียวกัน → ปุ่ม/ชิปที่ถูกกระพริบให้ดู แต่เด็กยังต้องแตะเอง · ที่ที่ไม่มี ctx.step (บอส/ข้อสอบ) ใช้ ctx.check(false) แบบเดิม */
+function h6miss(ctx, st, hint, help) { st.n = (st.n || 0) + 1; if (st.n >= 3 && help) { try { help(); } catch (e) {} hint = (hint ? hint + ' · ' : '') + 'ดูที่กระพริบ แล้วแตะเลย'; } if (ctx.step) ctx.step(hint); else ctx.check(false, hint); }
+const h6ok = (ctx, st) => { if (st && st.n && ctx.stepOk) ctx.stepOk(); };
+const h6glow = (root, sel, test) => { root && root.querySelectorAll(sel).forEach(b => b.classList.toggle('h6help', !!test(b))); };
+const h6pad = nums => [...new Set([...H6PR, ...nums.flatMap(h6pfList)])].sort((a, b) => a - b); /* v474: จำนวนเฉพาะที่ต้องใช้แต่ไม่มีบนแป้น (31, 41) เพิ่มให้ — เดิมข้อ 93 = 3 × 31 และ 82 = 2 × 41 ทำต่อไม่ได้ */
 function h6Ladder(ctx, nums, mode) {
   const box = h6sdBox(nums), lab = h('div', { class: 'p4steplab' }), slot = h('div', { class: 'colstack h6lslot' }); let cur = nums.slice(); const ds = [];
   const anyValid = () => H6PRX.some(q => h6valid(mode, q, cur)), M = mode === 'hcf' ? 'ห.ร.ม.' : 'ค.ร.น.';
   const pad = h('div', { class: 'h6-prow ia' });
-  const sub = f => ({ check: (ok, hn) => { if (!ok) return ctx.check(false, hn); f(); }, say: ctx.say });
+  let st = {}; const sub = (f, ans) => ({ check: (ok, hn) => { if (!ok) return h6miss(ctx, st, hn, () => { hn = ''; slot.querySelectorAll('.ans').forEach(a => a.classList.add('h6help')); lab.innerHTML += ` <b class="h6tip">= ${fmt(ans)}</b>`; }); h6ok(ctx, st); st = {}; f(); }, say: ctx.say });
   const askPrime = () => { slot.innerHTML = ''; lab.innerHTML = `แตะ<b>จำนวนเฉพาะ</b>ที่${mode === 'hcf' ? 'หาร<b>ทุกจำนวน</b>ลงตัว' : 'หารลงตัว<b>อย่างน้อย 2 จำนวน</b>'} — ถ้าไม่มีแล้วกด <b>หยุดหาร</b>`; slot.append(pad); };
   const askQuot = p => { const idx = cur.map((x, i) => x % p === 0 ? i : -1).filter(i => i >= 0), nx = cur.slice(); let j = 0;
     const one = () => { slot.innerHTML = ''; if (j >= idx.length) { box.add(p, nx); ds.push(p); cur = nx; sfx.pop(ds.length + 2); return askPrime(); }
       const i = idx[j]; lab.innerHTML = `<b>${fmt(cur[i])} ÷ ${p}</b> = ?${mode === 'lcm' && idx.length < cur.length && j === 0 ? ` · ${cur.filter(x => x % p).map(fmt).join(', ')} หาร ${p} ไม่ลงตัว ดึงลงมา` : ''}`;
-      slot.append(answerBox(sub(() => { nx[i] = cur[i] / p; j++; sfx.pop(j + 2); one(); }), String(cur[i] / p), { hint: `${p} × อะไร = ${fmt(cur[i])}` })); };
+      slot.append(answerBox(sub(() => { nx[i] = cur[i] / p; j++; sfx.pop(j + 2); one(); }, cur[i] / p), String(cur[i] / p), { hint: `${p} × อะไร = ${fmt(cur[i])}` })); };
     one(); };
-  [2, 3, 5, 7, 11, 13].forEach(p => pad.append(h('button', { class: 'btn', onclick: e => { e.stopPropagation(); if (h6valid(mode, p, cur)) { sfx.tap(); return askQuot(p); }
-    const y = cur.filter(x => x % p === 0); ctx.check(false, mode === 'hcf' ? `${p} หาร ${cur.filter(x => x % p).map(fmt).join(', ')} ไม่ลงตัว — ต้องหารลงตัวทุกจำนวน` : y.length ? `${p} หารลงตัวแค่ ${fmt(y[0])} จำนวนเดียว — ต้องหารลงตัวอย่างน้อย 2 จำนวน` : `${p} หารไม่ลงตัวเลย`); } }, String(p))));
+  const okP = () => H6PRX.find(q => h6valid(mode, q, cur)), glowP = () => h6glow(pad, 'button', b => +b.textContent === okP());
+  [...new Set([2, 3, 5, 7, 11, 13, ...nums.flatMap(h6pfList).filter(q => H6PRX.includes(q) && nums.filter(x => x % q === 0).length >= (mode === 'hcf' ? nums.length : 2))])].sort((a, b) => a - b).forEach(p => pad.append(h('button', { class: 'btn', onclick: e => { e.stopPropagation(); if (h6valid(mode, p, cur)) { sfx.tap(); h6ok(ctx, st); st = {}; pad.querySelectorAll('.h6help').forEach(b => b.classList.remove('h6help')); return askQuot(p); }
+    const y = cur.filter(x => x % p === 0); h6miss(ctx, st, mode === 'hcf' ? `${p} หาร ${cur.filter(x => x % p).map(fmt).join(', ')} ไม่ลงตัว — ต้องหารลงตัวทุกจำนวน` : y.length ? `${p} หารลงตัวแค่ ${fmt(y[0])} จำนวนเดียว — ต้องหารลงตัวอย่างน้อย 2 จำนวน` : `${p} หารไม่ลงตัวเลย`, glowP); } }, String(p))));
   pad.append(h('button', { class: 'btn h6stop', onclick: e => { e.stopPropagation();
-    if (anyValid()) return ctx.check(false, `ยังหารต่อได้ — ยังมีจำนวนเฉพาะที่หาร${mode === 'hcf' ? 'ทุกจำนวน' : 'อย่างน้อย 2 จำนวน'}ลงตัว ลองไล่ 2, 3, 5, 7`);
-    sfx.tap(); box.classList.add(mode === 'lcm' ? 'fin-l' : 'fin'); slot.innerHTML = ''; const rest = cur.filter(x => x > 1), res = mode === 'hcf' ? h6gcd(nums) : h6lcm(nums);
+    if (anyValid()) return h6miss(ctx, st, `ยังหารต่อได้ — ยังมีจำนวนเฉพาะที่หาร${mode === 'hcf' ? 'ทุกจำนวน' : 'อย่างน้อย 2 จำนวน'}ลงตัว ลองไล่ 2, 3, 5, 7`, glowP);
+    sfx.tap(); h6ok(ctx, st); st = {}; box.classList.add(mode === 'lcm' ? 'fin-l' : 'fin'); slot.innerHTML = ''; const rest = cur.filter(x => x > 1), res = mode === 'hcf' ? h6gcd(nums) : h6lcm(nums);
     lab.innerHTML = mode === 'hcf' ? (ds.length ? `${M} = คูณ<b>ตัวหารทางซ้าย</b>ทั้งหมด` : `ไม่มีจำนวนเฉพาะใดหารทุกจำนวนลงตัว → ${M} = ?`) : `${M} = คูณ<b>ตัวหารทางซ้าย</b>กับ<b>ผลหารแถวล่างสุด</b>`;
     slot.append(answerBox(ctx, String(res), { hint: mode === 'hcf' ? (ds.length ? h6x(ds) : 'ถ้าไม่มีตัวหารร่วม ห.ร.ม. คือ 1') : h6x([...ds, ...rest]) })); } }, 'หยุดหาร'));
-  askPrime(); return h('div', { class: 'colstack h6lad' }, box, lab, slot); }
+  askPrime(); return h('div', { class: 'h6side h6lad' }, box, h('div', { class: 'colstack h6r' }, lab, slot)); }
 function h6PFWork(ctx, nums, mode) {
   const rows = h('div', { class: 'colstack h6pfrows' }), lab = h('div', { class: 'p4steplab' }), slot = h('div', { class: 'colstack' }); let k = 0;
   const M = mode === 'hcf' ? 'ห.ร.ม.' : 'ค.ร.น.';
   const factor = () => { slot.innerHTML = ''; if (k >= nums.length) return final();
-    const n = nums[k], got = [], line = h('div', { class: 'fbig h6-pfl' }), pad = h('div', { class: 'h6-prow ia' }), prod = () => got.reduce((a, b) => a * b, 1);
+    const n = nums[k], got = [], line = h('div', { class: 'fbig h6-pfl' }), pad = h('div', { class: 'h6-prow ia' }), prod = () => got.reduce((a, b) => a * b, 1); let st = {};
     lab.innerHTML = `แยกตัวประกอบของ <b>${fmt(n)}</b> — แตะจำนวนเฉพาะมาคูณกัน`;
     const show = () => { line.innerHTML = `${h6N(n)} = ${got.length ? h6x(got) : '<span class="fsign">?</span>'}`; };
-    H6PR.forEach(p => pad.append(h('button', { class: 'btn', onclick: e => { e.stopPropagation(); const rest = n / prod();
-      if (rest % p) return ctx.check(false, `${h6x(got.length ? [...got, p] : [p])} หาร ${fmt(n)} ไม่ลงตัว — ลองจำนวนเฉพาะอื่น`);
-      got.push(p); sfx.pop(got.length); show(); if (prod() === n) { got.sort((a, b) => a - b); rows.append(h('div', { class: 'fbig h6-pfl h6pfdone', html: `${h6N(n)} = ${h6x(got)}` })); k++; factor(); } } }, String(p))));
+    h6pad(nums).forEach(p => pad.append(h('button', { class: 'btn', onclick: e => { e.stopPropagation(); const rest = n / prod();
+      if (rest % p) return h6miss(ctx, st, `${p} หาร ${fmt(rest)} ไม่ลงตัว — ลองจำนวนเฉพาะอื่น`, () => h6glow(pad, 'button', b => +b.textContent === h6pfList(rest)[0]));
+      h6ok(ctx, st); st = {}; pad.querySelectorAll('.h6help').forEach(b => b.classList.remove('h6help')); got.push(p); sfx.pop(got.length); show(); if (prod() === n) { got.sort((a, b) => a - b); line.remove(); rows.append(h('div', { class: 'fbig h6-pfl h6pfdone', html: `${h6N(n)} = ${h6x(got)}` })); k++; factor(); } } }, String(p))));
     pad.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: e => { e.stopPropagation(); got.pop(); sfx.tap(); show(); } }, icon('left')));
-    show(); slot.append(line, pad); };
+    show(); line.classList.add('h6live'); rows.append(line); slot.append(pad); }; /* v474: แผนภาพซ้าย แป้นขวา — แถวที่กำลังแยกอยู่ฝั่งซ้ายกับแถวที่เสร็จแล้ว */
   /* v363 (ผู้ใช้ขอ: บังคับให้ใช้วิธีของด่าน) — ขั้นสุดท้ายต้อง “เขียน ห.ร.ม./ค.ร.น. เป็นผลคูณของตัวประกอบเฉพาะ” จากตารางที่เรียงตรงหลักก่อน แล้วจึงบอกผลคูณ */
   const final = () => { const res = mode === 'hcf' ? h6gcd(nums) : h6lcm(nums), want = h6pfList(res);
     rows.innerHTML = ''; rows.append(h6Align(nums)); slot.innerHTML = '';
     const value = () => { slot.innerHTML = ''; lab.innerHTML = `${M} = ${want.length ? h6x(want) : '1'} = ?`; slot.append(answerBox(ctx, String(res), { hint: want.length ? `คูณทีละคู่: ${h6x(want)}` : 'ไม่มีตัวประกอบเฉพาะร่วม ห.ร.ม. คือ 1' })); };
     if (!want.length) { lab.innerHTML = 'ไม่มีหลักไหนที่มีตัวประกอบเฉพาะครบทุกจำนวน'; return value(); }
     lab.innerHTML = mode === 'hcf' ? `เขียน ${M} เป็นผลคูณ: แตะตัวประกอบเฉพาะจาก<b>หลักที่มีครบทุกจำนวน</b>` : `เขียน ${M} เป็นผลคูณ: แตะตัวประกอบเฉพาะ<b>ทุกหลัก หลักละ 1 ตัว</b>`;
-    const got = [], line = h('div', { class: 'fbig h6-pfl' }), pad = h('div', { class: 'h6-prow ia' }), show = () => { line.innerHTML = `${M} = ${got.length ? h6x(got) : '<span class="fsign">?</span>'}`; };
+    const got = [], line = h('div', { class: 'fbig h6-pfl' }), pad = h('div', { class: 'h6-prow ia' }), show = () => { line.innerHTML = `${M} = ${got.length ? h6x(got) : '<span class="fsign">?</span>'}`; }; let st = {};
     [...new Set(nums.flatMap(h6pfList))].sort((a, b) => a - b).forEach(q => pad.append(h('button', { class: 'btn', onclick: e => { e.stopPropagation(); got.push(q); sfx.pop(got.length); show(); } }, String(q))));
     pad.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: e => { e.stopPropagation(); got.pop(); sfx.tap(); show(); } }, icon('left')));
     const chk = h('button', { class: 'btn primary ia', onclick: e => { e.stopPropagation(); const a = got.slice().sort((x, y) => x - y).join(), b = want.join();
       if (a === b) { sfx.ok(); rows.querySelectorAll('.h6al td.f').forEach(td => td.classList.toggle('pick', mode === 'lcm' || rows.querySelectorAll(`.h6al td.f[data-c="${td.dataset.c}"]`).length === nums.length)); return value(); }
-      ctx.check(false, mode === 'hcf' ? 'เลือกเฉพาะหลักที่มีตัวประกอบครบทุกจำนวน หลักละ 1 ตัว' : 'ทุกหลักต้องใช้ 1 ตัว ตัวที่ซ้ำกันในหลักเดียวกันใช้ครั้งเดียว'); } }, icon('check'), 'ตรวจ');
+      got.length = 0; show(); h6miss(ctx, st, mode === 'hcf' ? 'เลือกเฉพาะหลักที่มีตัวประกอบครบทุกจำนวน หลักละ 1 ตัว' : 'ทุกหลักต้องใช้ 1 ตัว ตัวที่ซ้ำกันในหลักเดียวกันใช้ครั้งเดียว', () => { rows.querySelectorAll('.h6al td.f').forEach(td => td.classList.toggle('pick', mode === 'lcm' || rows.querySelectorAll(`.h6al td.f[data-c="${td.dataset.c}"]`).length === nums.length)); lab.innerHTML += ` <b class="h6tip">${M} = ${h6x(want)}</b>`; }); } }, icon('check'), 'ตรวจ');
     show(); slot.append(line, pad, chk); };
-  factor(); return h('div', { class: 'colstack h6pfw' }, rows, lab, slot); }
+  factor(); return h('div', { class: 'h6side h6pfw' }, rows, h('div', { class: 'colstack h6r' }, lab, slot)); }
 /* v363 ตัวประกอบเฉพาะเรียงจากน้อยไปมาก · ตารางเรียงตรงหลัก (ตัวเดียวกันอยู่หลักเดียวกัน) */
 const h6pfList = n => { const a = []; let m = n; for (let q = 2; m > 1 && q <= m; q++) while (m % q === 0) { a.push(q); m /= q; } return a; };
 function h6Align(nums) { const P = nums.map(h6pfList), cols = []; [...new Set(P.flat())].sort((a, b) => a - b).forEach(q => { const k = Math.max(...P.map(L => L.filter(x => x === q).length)); for (let i = 0; i < k; i++) cols.push([q, i]); });
@@ -335,27 +343,27 @@ function h6Align(nums) { const P = nums.map(h6pfList), cols = []; [...new Set(P.
 /* v363 ห.ร.ม. โดยการหาตัวหารร่วม: ① แตะตัวประกอบทั้งหมดของทุกจำนวน (ทีละจำนวน) ② แตะตัวประกอบร่วม ③ แตะตัวที่มากที่สุด */
 function h6CdWork(ctx, nums) {
   const rows = h('div', { class: 'colstack h6pfrows' }), lab = h('div', { class: 'p4steplab' }), slot = h('div', { class: 'colstack' }), F = nums.map(h6fac), g = h6gcd(nums), C = F[0].filter(x => F.every(L => L.includes(x)));
-  const sub = f => ({ check: (ok, hn) => { if (!ok) return ctx.check(false, hn); f(); }, say: ctx.say }); let k = 0;
+  let st = {}; const sub = (f, right) => ({ check: (ok, hn) => { if (!ok) return h6miss(ctx, st, hn, () => h6glow(slot, '.h6-chip', b => (right || []).map(String).includes(b.dataset.v))); h6ok(ctx, st); st = {}; f(); }, say: ctx.say }); let k = 0; /* v474 ผิดขั้นย่อยไม่เฉลยกลางทาง */
   const step = () => { slot.innerHTML = ''; if (k < nums.length) { const n = nums[k], pool = range(2, n - 1).filter(x => n % x), extra = shuffle(pool).slice(0, Math.max(3, Math.min(pool.length, 11 - F[k].length)));
       lab.innerHTML = `① แตะ<b>ตัวประกอบทั้งหมด</b>ของ ${h6N(n)} (จำนวนที่หาร ${fmt(n)} ลงตัว)`;
-      slot.append(h6multi(sub(() => { rows.append(h('div', { class: 'h6-cdl', html: `ตัวประกอบของ ${h6N(n)}: ${F[k].map(x => C.includes(x) ? `<b class="cm">${x}</b>` : x).join(', ')}` })); k++; step(); }), [...F[k], ...extra].sort((a, b) => a - b), F[k], `ลองหาร ${fmt(n)} ด้วยแต่ละจำนวน (อย่าลืม 1 และ ${fmt(n)})`)); return; }
-    if (k === nums.length) { lab.innerHTML = `② แตะ<b>ตัวประกอบร่วม</b> — มีอยู่ใน<b>ทุก</b>แถวด้านบน`; slot.append(h6multi(sub(() => { rows.querySelectorAll('.cm').forEach(b => b.classList.add('on')); k++; step(); }), [...new Set(F.flat())].sort((a, b) => a - b), C, 'ตัวประกอบร่วมต้องมีในทุกแถว')); return; }
+      slot.append(h6multi(sub(() => { rows.append(h('div', { class: 'h6-cdl', html: `ตัวประกอบของ ${h6N(n)}: ${F[k].map(x => C.includes(x) ? `<span class="cm">${x}</span>` : x).join(', ')}` })); k++; step(); }, F[k]), [...F[k], ...extra].sort((a, b) => a - b), F[k], `ลองหาร ${fmt(n)} ด้วยแต่ละจำนวน (อย่าลืม 1 และ ${fmt(n)})`)); return; }
+    if (k === nums.length) { lab.innerHTML = `② แตะ<b>ตัวประกอบร่วม</b> — มีอยู่ใน<b>ทุก</b>แถวด้านบน`; slot.append(h6multi(sub(() => { rows.querySelectorAll('.cm').forEach(b => b.classList.add('on')); k++; step(); }, C), [...new Set(F.flat())].sort((a, b) => a - b), C, 'ตัวประกอบร่วมต้องมีในทุกแถว')); return; }
     lab.innerHTML = `③ ห.ร.ม. = ตัวประกอบร่วมที่<b>มากที่สุด</b> — แตะตัวนั้น`;
-    slot.append(h6multi({ check: (ok, hn) => { if (ok) { lab.innerHTML = `ห.ร.ม. ของ ${h6and(nums)} = <b class="h6n">${g}</b>`; } ctx.check(ok, ok ? '' : 'เลือกตัวประกอบร่วมที่มีค่ามากที่สุดเพียงตัวเดียว'); }, say: ctx.say }, C, [g], 'มากที่สุด')); };
-  step(); return h('div', { class: 'colstack h6cdw' }, rows, lab, slot);
+    slot.append(h6multi({ check: (ok, hn) => { if (ok) { lab.innerHTML = `ห.ร.ม. ของ ${h6and(nums)} = <b class="h6n">${g}</b>`; return ctx.check(true); } h6miss(ctx, st, 'เลือกตัวประกอบร่วมที่มีค่ามากที่สุดเพียงตัวเดียว', () => h6glow(slot, '.h6-chip', b => +b.dataset.v === g)); }, say: ctx.say }, C, [g], 'มากที่สุด')); };
+  step(); return h('div', { class: 'h6side h6cdw' }, rows, h('div', { class: 'colstack h6r' }, lab, slot));
 }
 /* v363 ค.ร.น. โดยการหาพหุคูณร่วม: ① แตะพหุคูณของแต่ละจำนวน (ไม่เกิน U) ② แตะพหุคูณร่วม ③ แตะตัวที่น้อยที่สุด */
 function h6CmWork(ctx, nums) {
   const l = h6lcm(nums), U = l / Math.min(...nums) > 9 ? l : l + Math.max(...nums), rows = h('div', { class: 'colstack h6pfrows' }), lab = h('div', { class: 'p4steplab' }), slot = h('div', { class: 'colstack' });
   const M = nums.map(n => range(1, Math.floor(U / n)).map(k => n * k)), C = M[0].filter(x => M.every(L => L.includes(x))), ALL = [...new Set(M.flat())].sort((a, b) => a - b), POOL = nums.length > 2 ? ALL.filter(x => M.filter(L => L.includes(x)).length > 1) : ALL; /* 3 จำนวน: ตัวเลือกเฉพาะที่อยู่ ≥ 2 แถว (ไม่ให้ปุ่มล้นจอ) */
-  const sub = f => ({ check: (ok, hn) => { if (!ok) return ctx.check(false, hn); f(); }, say: ctx.say }); let k = 0;
+  let st = {}; const sub = (f, right) => ({ check: (ok, hn) => { if (!ok) return h6miss(ctx, st, hn, () => h6glow(slot, '.h6-chip', b => (right || []).map(String).includes(b.dataset.v))); h6ok(ctx, st); st = {}; f(); }, say: ctx.say }); let k = 0; /* v474 ผิดขั้นย่อยไม่เฉลยกลางทาง */
   const step = () => { slot.innerHTML = ''; if (k < nums.length) { const n = nums[k], near = [...new Set(M[k].flatMap(x => [x + 1, x - 1, x + 2]).filter(x => x > 1 && x <= U && x % n))], extra = shuffle(near).slice(0, Math.min(6, Math.max(3, 14 - M[k].length)));
       lab.innerHTML = `① แตะ<b>พหุคูณของ ${fmt(n)}</b> ทั้งหมดที่ไม่เกิน ${fmt(U)} (${fmt(n)} × 1, ${fmt(n)} × 2, …)`;
-      slot.append(h6multi(sub(() => { rows.append(h('div', { class: 'h6-cdl', html: `พหุคูณของ ${h6N(n)}: ${M[k].map(x => C.includes(x) ? `<b class="cm">${x}</b>` : x).join(', ')}` })); k++; step(); }), [...M[k], ...extra].sort((a, b) => a - b), M[k], `นับเพิ่มทีละ ${fmt(n)}: ${M[k].slice(0, 3).join(', ')} …`)); return; }
-    if (k === nums.length && C.length > 1) { lab.innerHTML = `② แตะ<b>พหุคูณร่วม</b> — มีอยู่ใน<b>ทุก</b>แถวด้านบน`; slot.append(h6multi(sub(() => { rows.querySelectorAll('.cm').forEach(b => b.classList.add('on')); k++; step(); }), POOL, C, 'พหุคูณร่วมต้องมีในทุกแถว')); return; }
+      slot.append(h6multi(sub(() => { rows.append(h('div', { class: 'h6-cdl', html: `พหุคูณของ ${h6N(n)}: ${M[k].map(x => C.includes(x) ? `<span class="cm">${x}</span>` : x).join(', ')}` })); k++; step(); }, M[k]), [...M[k], ...extra].sort((a, b) => a - b), M[k], `นับเพิ่มทีละ ${fmt(n)}: ${M[k].slice(0, 3).join(', ')} …`)); return; }
+    if (k === nums.length && C.length > 1) { lab.innerHTML = `② แตะ<b>พหุคูณร่วม</b> — มีอยู่ใน<b>ทุก</b>แถวด้านบน`; slot.append(h6multi(sub(() => { rows.querySelectorAll('.cm').forEach(b => b.classList.add('on')); k++; step(); }, C), POOL, C, 'พหุคูณร่วมต้องมีในทุกแถว')); return; }
     lab.innerHTML = `${C.length > 1 ? '③' : '②'} ค.ร.น. = พหุคูณร่วมที่<b>น้อยที่สุด</b> — แตะตัวนั้น`;
-    slot.append(h6multi({ check: (ok, hn) => { if (ok) { rows.querySelectorAll('.cm').forEach(b => b.classList.add('on')); lab.innerHTML = `ค.ร.น. ของ ${h6and(nums)} = <b class="h6n">${l}</b>`; } ctx.check(ok, ok ? '' : 'หาจำนวนที่อยู่ในทุกแถว แล้วเลือกตัวที่น้อยที่สุด'); }, say: ctx.say }, C.length > 1 ? C : POOL, [l], 'ต้องอยู่ในทุกแถว และน้อยที่สุด')); };
-  step(); return h('div', { class: 'colstack h6cdw' }, rows, lab, slot);
+    slot.append(h6multi({ check: (ok, hn) => { if (ok) { rows.querySelectorAll('.cm').forEach(b => b.classList.add('on')); lab.innerHTML = `ค.ร.น. ของ ${h6and(nums)} = <b class="h6n">${l}</b>`; return ctx.check(true); } h6miss(ctx, st, 'หาจำนวนที่อยู่ในทุกแถว แล้วเลือกตัวที่น้อยที่สุด', () => h6glow(slot, '.h6-chip', b => +b.dataset.v === l)); }, say: ctx.say }, C.length > 1 ? C : POOL, [l], 'ต้องอยู่ในทุกแถว และน้อยที่สุด')); };
+  step(); return h('div', { class: 'h6side h6cdw' }, rows, h('div', { class: 'colstack h6r' }, lab, slot));
 }
 Object.assign(Q, {
   hLadder({ nums, mode }) { const M = mode === 'hcf' ? 'ห.ร.ม.' : 'ค.ร.น.';
@@ -382,14 +390,15 @@ Object.assign(Q, {
   /* build the prime factorisation by tapping primes */
   hPF({ n }) {
     return { prompt: `แยกตัวประกอบของ ${fmt(n)} — แตะจำนวนเฉพาะมาคูณกันให้ได้ ${fmt(n)}`, say: `แยกตัวประกอบของ ${n}`,
-      mount(bd, ctx) { const got = [], line = h('div', { class: 'fbig h6-pfl' }), msg = h('div', { class: 'cap' }), pad = h('div', { class: 'h6-prow ia' });
+      why: `${fmt(n)} = ${h6x(h6pfList(n))}`, __dup: 'hpf' + n,
+      mount(bd, ctx) { const got = [], line = h('div', { class: 'fbig h6-pfl' }), msg = h('div', { class: 'cap' }), pad = h('div', { class: 'h6-prow ia' }); let st = {};
         const prod = () => got.reduce((a, b) => a * b, 1);
         const show = () => { line.innerHTML = `${h6N(n)} = ${got.length ? h6x(got) : '<span class="fsign">?</span>'}`; msg.textContent = got.length ? 'แตะจำนวนเฉพาะต่อ จนผลคูณเท่ากับ ' + n : 'เริ่มจากจำนวนเฉพาะที่หาร ' + n + ' ลงตัว'; }; /* v156: ไม่บอกผลคูณ/ที่เหลือให้ (เด็กคิดเอง) */
-        H6PR.forEach(p => pad.append(h('button', { class: 'btn', onclick: e => { e.stopPropagation(); if (pad.dataset.done) return; const rest = n / prod();
-          if (rest % p) { ctx.check(false, `${p} หาร ${fmt(rest)} ไม่ลงตัว — ลองจำนวนเฉพาะอื่น`); return; }
-          got.push(p); sfx.pop(got.length); show(); if (prod() === n) { pad.dataset.done = 1; ctx.onRight = () => { got.sort((a, b) => a - b); line.innerHTML = `${h6N(n)} = ${h6x(got)}`; }; ctx.check(true); } } }, String(p))));
+        h6pad([n]).forEach(p => pad.append(h('button', { class: 'btn', onclick: e => { e.stopPropagation(); if (pad.dataset.done) return; const rest = n / prod();
+          if (rest % p) { h6miss(ctx, st, `${p} หาร ${fmt(rest)} ไม่ลงตัว — ลองจำนวนเฉพาะอื่น`, () => h6glow(pad, 'button', b => +b.textContent === h6pfList(rest)[0])); return; }
+          h6ok(ctx, st); st = {}; pad.querySelectorAll('.h6help').forEach(b => b.classList.remove('h6help')); got.push(p); sfx.pop(got.length); show(); if (prod() === n) { pad.dataset.done = 1; ctx.onRight = () => { got.sort((a, b) => a - b); line.innerHTML = `${h6N(n)} = ${h6x(got)}`; }; ctx.check(true); } } }, String(p))));
         pad.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: e => { e.stopPropagation(); if (pad.dataset.done) return; got.pop(); sfx.tap(); show(); } }, icon('left')));
-        show(); bd.append(h('div', { class: 'colstack' }, line, msg, pad)); } };
+        show(); bd.append(h('div', { class: 'h6side h6pf1' }, h('div', { class: 'colstack' }, line), h('div', { class: 'colstack h6r' }, msg, pad))); } };
   },
   /* v363 (ผู้ใช้ขอ: ถามธรรมดาเด็กใช้วิธีอื่นได้ → บังคับวิธีของด่าน) how: cd = หาตัวหารร่วม (h6CdWork) · pf = แยกตัวประกอบ (h6PFWork) · div = ตั้งหาร (h6Ladder) · อื่น ๆ = พิมพ์คำตอบ */
   hGcd({ nums, how = 'cd' }) {
@@ -438,6 +447,15 @@ Object.assign(Q, {
         bd.append(h('div', { class: 'colstack' }, lab, ch, step2)); } };
   }
 });
+
+/* v474 (ผู้ใช้ขอ: เฉลยแปลก ๆ งง ๆ “ดูคำตอบที่ถูกบนจอ” แต่บนจอไม่มีอะไร) — ทุกข้อมีเฉลยบอกวิธีคิด (q.why) ขึ้นที่ Stella ตอนเฉลย */
+{ const W = { hLadder: o => o.mode, hPFWork: o => o.mode, hGcd: () => 'hcf', hLcm: () => 'lcm' };
+  Object.keys(W).forEach(k => { const f = Q[k]; Q[k] = o => { const q = f(o); if (!q.why) { const md = W[k](o), r = md === 'hcf' ? h6gcd(o.nums) : h6lcm(o.nums), L = h6pfList(r);
+    q.why = `${md === 'hcf' ? 'ห.ร.ม.' : 'ค.ร.น.'} ของ ${h6and(o.nums)} = ${L.length > 1 ? h6x(L) + ' = ' : ''}<b>${fmt(r)}</b>`; } return q; }; });
+  const LS = { hFac: o => `ตัวประกอบของ ${fmt(o.n)} คือ ${h6fac(o.n).join(', ')}`, hPrime: o => `จำนวนเฉพาะ คือ ${o.nums.filter(h6prime).sort((a, b) => a - b).join(', ')}`, hPFs: o => `ตัวประกอบเฉพาะของ ${fmt(o.n)} คือ ${h6fac(o.n).filter(h6prime).join(', ')}`,
+    hCommon: o => `ตัวประกอบร่วม คือ ${h6fac(h6gcd(o.nums)).join(', ')}`, hCmul: o => `พหุคูณร่วม คือ ${range(1, o.upto).filter(x => o.nums.every(n => x % n === 0)).join(', ')}` };
+  Object.keys(LS).forEach(k => { const f = Q[k]; Q[k] = o => { const q = f(o); q.why = q.why || LS[k](o); if (k === 'hFac') q.__dup = 'hfac' + o.n; return q; }; });
+  const fN = Q.hNum; Q.hNum = o => fN({ ...o, head: o.head === '<span class="fsign">?</span>' ? '' : o.head }); } /* v474: “?” เดี่ยว ๆ เหนือแป้น เอาออก (ผู้ใช้ขอ) */
 
 /* =========================================================
    LEVELS 701–714
