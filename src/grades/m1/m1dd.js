@@ -47,11 +47,11 @@ const d1dChips = (y, list, cx = 180) => { const w = list.map(t => Math.max(54, e
 function d1dBB(svg, e, W, H) { const R = svg.getBoundingClientRect(); if (!R.width) { try { return e.getBBox(); } catch (_) { return null; } } const r = e.getBoundingClientRect(); if (!r.width && !r.height) { try { return e.getBBox(); } catch (_) { return null; } }
   const k = W / R.width, kh = H / R.height; return { x: (r.left - R.left) * k, y: (r.top - R.top) * kh, width: r.width * k, height: r.height * kh }; }
 function d1dPt(svg, e, q, W, H) { const R = svg.getBoundingClientRect(), m = e.getScreenCTM && e.getScreenCTM(); if (!R.width || !m) return [q.x, q.y]; const p = new DOMPoint(q.x, q.y).matrixTransform(m); return [(p.x - R.left) * W / R.width, (p.y - R.top) * H / R.height]; }
-const D1B_SIDE_G = new Set([7]); /* v471: ชั้นที่หน้าดูภาพเป็นแบบรูปซ้าย คำอธิบายขวา (ม.1) */
+const D1B_SIDE_G = new Set([7, 8]); /* v471: ชั้นที่หน้าดูภาพเป็นแบบรูปซ้าย คำอธิบายขวา (ม.1) · v472: + ม.2 */
 const d1bSideOn = () => { try { const L = typeof TEACH_LID !== 'undefined' && LESSONS.find(x => x.id === TEACH_LID), c = L && CITIES.find(c => c.id === L.city); return !!c && D1B_SIDE_G.has(c.grade); } catch (_) { return false; } };
 /* v471 (ผู้ใช้ขอ): กล่องสรุปท้ายหน้าดูภาพ ออกแบบเฉพาะหน้า (สั้น ๆ) — แถว: "= สมการ" ตัวใหญ่ · "> ข้อความเด่น" · "ซ้าย → ขวา" · "[ชิป] → [ชิป]" · "· หมายเหตุ" · สี {b:} ฟ้า {p:} ชมพู {g:} เขียว {o:} ส้ม {v:} ม่วง */
 const d1bCol = t => String(t).replace(/\{([bpgov]):([^{}]*)\}/g, (_, c, x) => `<span class="sc-${c}">${x}</span>`);
-const d1bCard = rows => `<div class="sc">${rows.map(r => { r = String(r);
+const d1bCard = rows => `<div class="sc">${rows.map(r => { r = String(r).replace(/− /g, '−\u00a0'); /* v472: เครื่องหมายลบไม่แยกบรรทัดจากตัวเลข */
   if (r.startsWith('= ')) { const t = r.slice(2), i = t.lastIndexOf('= '); return `<div class="sc-eq">${i > 0 && !/\{/.test(t.slice(i)) ? d1bCol(t.slice(0, i + 2)) + `<span class="sc-g">${t.slice(i + 2)}</span>` : d1bCol(t)}</div>`; }
   if (r.startsWith('> ')) return `<div class="sc-big">${d1bCol(r.slice(2))}</div>`;
   if (r.startsWith('· ')) return `<div class="sc-note">${d1bCol(r.slice(2))}</div>`;
@@ -63,7 +63,7 @@ function d1dBoardDo(o) {
   const root = h('div', { class: 'd1b ia' }), bd = h('div', { class: 'd1b-bd', style: { maxWidth: `min(1000px, calc((100cqh - 112px) * ${(W / H).toFixed(3)}))` } }), /* v271: รูปทุกขนาด (กระดานของทุกบท) */ cap = h('div', { class: 'd1b-say' }),  dots = h('div', { class: 'd1b-dots' }, ...S.map(() => h('i')));
   bd.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="r4d-svg d1b-svg" aria-hidden="true">${o.fig || ''}<g class="d1b-lay"></g></svg>`;
   if (!o.sum && typeof SB_FIN !== 'undefined') { const tt = String(window.__teachT || '').replace(/<[^>]+>/g, '').replace(/^\s*ดูภาพ\s*[—–-]\s*/, '').trim(); o.sum = SB_FIN[`${typeof TEACH_LID !== 'undefined' ? TEACH_LID : ''}|${tt}`]; } /* v471: สรุปเฉพาะหน้า */
-  const side = o.side !== 0 && H / W >= .45 && d1bSideOn(); if (side) { root.classList.add('side'); root.style.setProperty('--asp', (H / W).toFixed(3)); } /* v471: ม.1 รูปซ้าย คำอธิบายขวา */
+  const side = o.side !== 0 && H / W >= .25 && d1bSideOn(); if (side) { root.classList.add('side'); root.style.setProperty('--asp', (H / W).toFixed(3)); } /* v471: ม.1 รูปซ้าย คำอธิบายขวา · v472: รูปกว้าง (สูง/กว้าง ≥ .25) ก็วางซ้าย — ม.2 มีรูปเส้นจำนวน/สูตรที่กว้าง */
   const svg = bd.firstChild, lay = svg.querySelector('.d1b-lay'), pen = h('div', { class: 'r4d-pen', html: R4D_PEN }); bd.append(pen);
   let k = 0, tm = null, pF = [W * .92, H * .9], started = false, phase = 'wait', cur = null;
   const A = (el, kf, op) => el.animate ? el.animate(kf, { fill: 'both', ...op, duration: op.duration * F(), delay: (op.delay || 0) * F() }) : null;
