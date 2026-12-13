@@ -5912,6 +5912,14 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .xpad{border:0!important;background:none!important;min-height:clamp(180px,34cqh,380px)}
 .arena.bmini .xpad{align-items:flex-end;justify-content:flex-start;padding:0}
 .exam-card > .boss-card.mini{align-self:flex-start;grid-column:1 / -1;justify-self:start;margin-top:auto}
+
+/* v478 โจทย์ปัญหา: กรอกคำตอบสุดท้าย — โจทย์/ประโยคซ้าย · ช่องคำตอบ + แป้นขวา */
+.p4sfin{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(18px,3cqw,40px);width:100%}
+.p4sfin-l{align-items:center;justify-content:center;gap:14px;min-width:0}
+.p4sfin-l .p4steplab:empty{display:none}
+.p4sfin-r{display:flex;justify-content:center}
+.p4sfin-r .ans{display:flex;flex-direction:column;align-items:center;gap:12px}
+.c8fin{width:100%;flex:1;justify-content:center}.c8fin .p4sfin-l .t6-board{max-width:300px}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -13129,11 +13137,11 @@ Object.assign(Q, {
     const S = plain ? (x, y, z) => +x === 1 ? `${D(y)} ÷ ${D(z)}` : +z === 1 ? `${D(x)} × ${D(y)}` : `${D(x)} × ${D(y)} ÷ ${D(z)}` : (x, y, z) => +x === 1 ? rFrac(y, z) : `${fmtDec(String(x))} × ${rFrac(y, z)}`, right = S(c, b, a), opts = plain ? shuffle(+a === 1 ? [right, `${D(b)} ÷ ${D(c)}`, `${D(b)} + ${D(c)}`] : [right, `${D(b)} × ${D(a)}`, `${D(b)} − ${D(a)}`]) : shuffle([...new Set([right, S(c, a, b), S(a, b, c), S(b, c, a)])].slice(0, 3)); if (!opts.includes(right)) opts[0] = right;
     return { prompt: text, say: text.replace(/<[^>]+>/g, ''),
       mount(bd, ctx) { const step2 = h('div', { class: 'colstack', style: { display: 'none' } });
-        const ch = choices({ check: (ok, hint) => { if (ok) { ch.style.display = 'none'; step2.style.display = ''; sfx.pop(5); ctx.say(round ? 'ใช่แล้ว! คำนวณ แล้วอย่าลืมดูว่าต้องปัดอย่างไร' : 'ใช่แล้ว! คำนวณหาคำตอบเลย'); } else ctx.check(false, hint); } },
+        const ch = choices({ check: (ok, hint) => { if (ok) { ch.style.display = 'none'; step2.style.display = ''; if (!round) { const cp = ch.parentNode && ch.parentNode.querySelector(':scope > .cap'); if (cp) cp.style.display = 'none'; } sfx.pop(5); ctx.say(round ? 'ใช่แล้ว! คำนวณ แล้วอย่าลืมดูว่าต้องปัดอย่างไร' : 'ใช่แล้ว! คำนวณหาคำตอบเลย'); } else ctx.check(false, hint); } },
           opts.map(o => ({ value: o, label: `<span class="fexpr">${o}</span>` })), right, { hint: `หาค่าของ 1 หน่วยก่อน (${fmtDec(String(b))} ÷ ${fmtDec(String(a))}) แล้วคูณด้วยจำนวนที่ถาม (${fmtDec(String(c))})` });
         ch.querySelectorAll('.opt').forEach(o => o.classList.add('fopt'));
         const sx = +c === 1 ? `${b} ÷ ${a}` : +a === 1 ? `${c} × ${b}` : `${c} × ${b} ÷ ${a}`; /* v165: ② คิดทีละขั้น (คูณก่อนแล้วหาร) เมื่อไม่ต้องปัด */
-        if (!round && typeof p4stepBox === 'function') step2.append(p4stepBox(ctx, sx, { dec: true })); else step2.append(h('div', { class: 'fbig', html: `${right} <b class="fop">=</b> <span class="fsign">?</span>` }), decAnswer(ctx, ans, { hint: round === 'down' ? `ได้ ${dTxt(exact)} แต่ซื้อ/ทำได้แค่จำนวนเต็ม จึงปัดทิ้ง` : round === 'up' ? `ได้ ${dTxt(exact)} ต้องให้พอ จึงปัดขึ้น` : 'คูณก่อนแล้วค่อยหาร จะได้ตัวเลขลงตัวง่าย', unit }));
+        if (!round && typeof p4stepBox === 'function') step2.append(p4stepBox(ctx, sx, { dec: true, final: true })); else step2.append(h('div', { class: 'fbig', html: `${right} <b class="fop">=</b> <span class="fsign">?</span>` }), decAnswer(ctx, ans, { hint: round === 'down' ? `ได้ ${dTxt(exact)} แต่ซื้อ/ทำได้แค่จำนวนเต็ม จึงปัดทิ้ง` : round === 'up' ? `ได้ ${dTxt(exact)} ต้องให้พอ จึงปัดขึ้น` : 'คูณก่อนแล้วค่อยหาร จะได้ตัวเลขลงตัวง่าย', unit }));
         bd.append(h('div', { class: 'colstack' }, h('div', { class: 'cap' }, plain ? '① รู้ของ 1 สิ่ง หรือรู้ของรวม? เลือกวิธีคิด (คูณ หรือ หาร)' : '① เลือกวิธีคิดแบบบัญญัติไตรยางศ์'), ch, step2)); ctx.onRight = () => { const q = step2.querySelector('.fsign'); if (q) q.outerHTML = `<b class="dnum">${dTxt(exact)}</b>`; }; } };
   },
   /* fill the 3-row table: value of one, then the answer */
@@ -16660,7 +16668,7 @@ const c8num = o => Q.t6Num({ fig: o.fig, q: o.q, a: o.a, unit: o.unit, hint: o.h
 const c8calc = o => { const e0 = o.hint.split('→').pop().trim(), F = e0.split(' × '), pi = F.find(x => x === '22/7' || x === '3.14'), N = F.filter(x => x !== pi), expr = [...N, pi].join(' × '), circ = /เส้นรอบวง/.test(o.q);
   const W = circ ? (N.length === 2 ? [`${N[1]} × ${N[1]} × ${pi}`, `${N[1]} × ${pi}`] : [`2 × ${N[0]} × ${pi}`, `${N[0]} × ${N[0]} × ${pi}`]) : [`2 × ${N[0]} × ${pi}`, `${N[0]} × ${pi}`];
   return { prompt: o.q, say: o.q, __sig: 'c8c ' + expr, mount(bd, ctx) { const lab = h('div', { class: 'p4steplab', html: '① เลือก<b>วิธีคิด</b>' }), slot = h('div', { class: 'colstack' });
-    const sub = { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(5); ctx.say && ctx.say('ใช่แล้ว! คิดทีละขั้น'); lab.innerHTML = `<b>${exprHTML(expr)}</b> ✓ · ตอบเป็น<b>${o.unit}</b>`; slot.innerHTML = ''; slot.append(p4stepBox(ctx, expr, { dec: true })); } };
+    const sub = { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(5); ctx.say && ctx.say('ใช่แล้ว! คิดแล้วกรอกคำตอบ'); lab.innerHTML = `<b>${exprHTML(expr)}</b> ✓ · ตอบเป็น<b>${o.unit}</b>`; slot.innerHTML = ''; const G = bd.querySelector('.c8calc'), fg = G && G.querySelector(':scope > .t6-board'), host = h('div', { class: 'colstack c8fin' }); if (G) G.replaceWith(host); host.append(p4stepBox(ctx, expr, { dec: true, final: true, head: h('div', { class: 'colstack' }, ...(fg ? [fg] : []), lab) })); } }; /* v478: รูป + ประโยคซ้าย · แป้นขวา */
     slot.append(choices(sub, shuffle([expr, ...W]).map(x => ({ value: x, label: exprHTML(x) })), expr, { hint: circ ? 'เส้นรอบวง = 2 × รัศมี × π = เส้นผ่านศูนย์กลาง × π' : 'พื้นที่ = รัศมี × รัศมี × π (ถ้าโจทย์ให้เส้นผ่านศูนย์กลาง ให้หารสองก่อน)' }));
     slot.querySelectorAll('.opt').forEach(x => x.classList.add('fopt'));
     bd.append(h('div', { class: 'gside c8calc' }, h('div', { class: 't6-board sm', html: o.fig }), h('div', { class: 'colstack gside-r' }, lab, slot))); } }; };
@@ -19911,38 +19919,39 @@ function p4stepBox(ctx, expr, o = {}) {
   let swapped = false; if (o.dec && T.filter(p4isOp).every(t => t === '×') && T.some(t => t.includes('/')) && T.every(t => t !== '(')) { const n = T.filter(t => !p4isOp(t)), R = [...n.filter(t => !t.includes('/')), ...n.filter(t => t.includes('/'))]; if (R.join() !== n.join()) { T = R.flatMap((t, i) => i ? ['×', t] : [t]); swapped = true; } } /* v161: คูณล้วน → สลับที่ให้เศษส่วน (เช่น 22/7) อยู่ท้าย จะได้ไม่มีทศนิยมไม่รู้จบ */
   const line = h('div', { class: 'fbig p4sline one-line' }), log = h('div', { class: 'colstack fsteps p4slog' }), lab = h('div', { class: 'p4steplab' }), slot = h('div', { class: 'p4sslot' });
   const draw = () => { line.innerHTML = ''; line.classList.toggle('lock', !!pick || done);
-    T.forEach((t, i) => { if (p4isOp(t)) line.append(h('button', { class: 'fop p4sop' + (pick && pick.ops.includes(i) ? ' on' : ''), onclick: e => { e.stopPropagation(); tap(i); } }, t));
+    T.forEach((t, i) => { if (p4isOp(t)) line.append(h('button', { class: 'fop p4sop' + (pick && !pick.all && pick.ops.includes(i) ? ' on' : ''), onclick: e => { e.stopPropagation(); tap(i); } }, t));
       else if (t === '(' || t === ')') line.append(h('b', { class: 'fop p4spar' + (pick && (i === pick.lo - 1 || i === pick.hi + 1) && T[pick.lo - 1] === '(' && T[pick.hi + 1] === ')' ? ' p4shl' : '') }, t));
-      else line.append(h('b', { class: 'num' + (pick && i >= pick.lo && i <= pick.hi ? ' p4shl' : ''), html: F.html(t) })); });
-    if (!done) line.append(h('b', { class: 'fop' }, '='), h('span', { class: 'fsign' }, '?')); };
+      else line.append(h('b', { class: 'num' + (pick && !pick.all && i >= pick.lo && i <= pick.hi ? ' p4shl' : ''), html: F.html(t) })); });
+    if (!done) { line.append(h('b', { class: 'fop' }, '=')); if (!(pick && pick.all)) line.append(h('span', { class: 'fsign' }, '?')); } };
   const apply = P => { T = [...T.slice(0, P.lo), F.s(P.val), ...T.slice(P.hi + 1)];
     for (let i = 1; i < T.length - 1; i++) if (T[i - 1] === '(' && T[i + 1] === ')') { T.splice(i + 1, 1); T.splice(i - 1, 1); i = 0; } };
   const addLog = P => log.append(h('div', { class: 'fstep-row' }, h('span', { class: 'ms-lab' }, `ขั้นที่ ${k}`), h('span', { html: `${exprHTML(P.part)} <b class="fop">=</b> <b class="num">${F.vh(P.val)}</b> ✓` })));
   const ask = () => { slot.innerHTML = ''; pick = null; draw();
     if (T.length === 1) { done = true; draw(); lab.innerHTML = `${exprHTML(expr)} = <b>${F.html(T[0])}</b>`; return; }
+    if (o.final && !k) { const T0 = T; while (T.length > 1) apply(nx().N[0]); const v = F.v(T[0]); T = T0; return choose({ ops: T.map((t, i) => p4isOp(t) ? i : -1).filter(i => i >= 0), lo: 0, hi: T.length - 1, val: v, part: expr, all: 1 }, true); } /* v478 (ผู้ใช้ขอ): โจทย์ปัญหา ไม่ต้องคิดทีละขั้น — เด็กทดเองแล้วกรอกคำตอบสุดท้าย (เฉลยยังแสดงทีละขั้น) */
     const { N } = nx(), nOps = T.filter(p4isOp).length;
     if (nOps === 1 || (N.length === 1 && N[0].ops.length === nOps)) return choose(N[0], true);
     lab.innerHTML = `ขั้นที่ ${k + 1}: แตะ<b>เครื่องหมาย</b>ที่ต้องคิดก่อน${swapped && !k ? ' <small>(คูณสลับที่ได้ — ย้ายเศษส่วนไว้ท้าย)</small>' : ''}`; };
   const choose = (P, auto) => { pick = P; draw(); const last = T.length === P.hi - P.lo + 1;
-    lab.innerHTML = `ขั้นที่ ${k + 1}: ${exprHTML(P.part)} = ?`;
+    lab.innerHTML = P.all ? '' : `ขั้นที่ ${k + 1}: ${exprHTML(P.part)} = ?`;
     const sub = last ? ctx : { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); k++; sfx.pop(Math.min(8, k + 2)); addLog(P); apply(P); ask(); }, say: ctx.say };
-    const hint = o.frac ? (P.ops.length > 1 ? 'ทำตัวส่วนให้เท่ากัน แล้วรวมทุกจำนวนในวงเล็บ' : /[+−]/.test(T[P.ops[0]]) ? 'ทำตัวส่วนให้เท่ากัน แล้วบวก/ลบตัวเศษ' : T[P.ops[0]] === '×' ? 'เปลี่ยนจำนวนคละเป็นเศษเกิน แล้วเศษคูณเศษ ส่วนคูณส่วน' : 'หารด้วยเศษส่วน = คูณด้วยส่วนกลับของตัวหาร') : null;
-    slot.append(o.dec && !p4term(P.val) ? numOrFrac(sub, P.val, 'คิดเป็นเศษส่วน (ตัดทอนก่อนคูณได้)') : o.dec ? decAnswer(sub, P.val, { hint: /[×÷]/.test(T[P.ops[0]]) ? (T[P.ops[0]] === '×' ? 'คูณแบบจำนวนนับ แล้วนับตำแหน่งทศนิยมรวมของตัวตั้งและตัวคูณ' : 'ทำตัวหารให้เป็นจำนวนนับ (เลื่อนจุดทั้งสองจำนวนเท่ากัน) แล้วหาร') : 'ตั้งให้จุดตรงกัน แล้วบวก/ลบ' }) : o.frac ? numOrFrac(sub, P.val, hint) : answerBox(sub, String(P.val), { hint: P.ops.length > 1 ? `รวมทุกจำนวนในวงเล็บ` : /[×÷]/.test(P.part) && P.val > 999 ? `ตั้ง${P.part.includes('×') ? 'คูณ' : 'หาร'} ${exprHTML(P.part)} ในกระดาษทด` : `คิด ${exprHTML(P.part)}` }));
-    if (last) { const r = ctx.onRight; ctx.onRight = () => { if (!done) { k++; addLog(P); apply(P); ask(); } r && r(); }; }
+    const AH = 'วงเล็บก่อน → คูณ หาร → บวก ลบ', hint = P.all ? AH : o.frac ? (P.ops.length > 1 ? 'ทำตัวส่วนให้เท่ากัน แล้วรวมทุกจำนวนในวงเล็บ' : /[+−]/.test(T[P.ops[0]]) ? 'ทำตัวส่วนให้เท่ากัน แล้วบวก/ลบตัวเศษ' : T[P.ops[0]] === '×' ? 'เปลี่ยนจำนวนคละเป็นเศษเกิน แล้วเศษคูณเศษ ส่วนคูณส่วน' : 'หารด้วยเศษส่วน = คูณด้วยส่วนกลับของตัวหาร') : null;
+    slot.append(o.dec && !p4term(P.val) ? numOrFrac(sub, P.val, 'คิดเป็นเศษส่วน (ตัดทอนก่อนคูณได้)') : o.dec ? decAnswer(sub, P.val, { hint: P.all ? AH : /[×÷]/.test(T[P.ops[0]]) ? (T[P.ops[0]] === '×' ? 'คูณแบบจำนวนนับ แล้วนับตำแหน่งทศนิยมรวมของตัวตั้งและตัวคูณ' : 'ทำตัวหารให้เป็นจำนวนนับ (เลื่อนจุดทั้งสองจำนวนเท่ากัน) แล้วหาร') : 'ตั้งให้จุดตรงกัน แล้วบวก/ลบ' }) : o.frac ? numOrFrac(sub, P.val, hint) : answerBox(sub, String(P.val), { hint: P.all ? AH : P.ops.length > 1 ? `รวมทุกจำนวนในวงเล็บ` : /[×÷]/.test(P.part) && P.val > 999 ? `ตั้ง${P.part.includes('×') ? 'คูณ' : 'หาร'} ${exprHTML(P.part)} ในกระดาษทด` : `คิด ${exprHTML(P.part)}` }));
+    if (last) { const r = ctx.onRight; ctx.onRight = () => { if (!done) { k++; if (!P.all) addLog(P); apply(P); ask(); } r && r(); }; }
     if (!auto && ctx.say && k === 0) ctx.say('ใช่แล้ว! คิดส่วนนี้ก่อน'); };
   function tap(i) { if (pick || done) return; const { N, G } = nx(), P = N.find(x => x.ops.includes(i)); if (P) { sfx.tap(); return choose(P); }
     const inG = G.some(([a, b]) => i > a && i < b), t = T[i];
     ctx.check(false, G.length && !inG ? `${t} อยู่นอกวงเล็บ — ต้องคิดในวงเล็บก่อน` : (t === '+' || t === '−') && N.some(x => /[×÷]/.test(T[x.ops[0]])) ? `ต้องคูณ หาร ก่อน แล้วจึง${t === '+' ? 'บวก' : 'ลบ'}` : 'บวก ลบ (หรือ คูณ หาร) ทำจากซ้ายไปขวา — เริ่มที่เครื่องหมายทางซ้ายก่อน'); }
-  const wrap = h('div', { class: 'colstack p2q p4sbox ans' }, line, log, lab, slot);
+  const wrap = o.final ? h('div', { class: 'p2q p4sbox p4sfin ans' }, h('div', { class: 'colstack p4sfin-l' }, ...(o.head ? [o.head] : []), line, log, lab), h('div', { class: 'p4sfin-r' }, slot)) /* v478 (ผู้ใช้ขอ): โจทย์ซ้าย · ช่องคำตอบ + แป้นขวา */ : h('div', { class: 'colstack p2q p4sbox ans' }, line, log, lab, slot);
   wrap.reveal = () => { while (T.length > 1) { const P = nx().N[0]; k++; addLog(P); apply(P); } slot.innerHTML = ''; done = true; pick = null; draw(); lab.innerHTML = `${exprHTML(expr)} = <b>${F.html(T[0])}</b>`; };
   ask(); return wrap; }
 Object.assign(Q, {
   p4Steps({ expr }) { return { prompt: `หาผลลัพธ์ ${exprHTML(expr)} — ทำทีละขั้นตามลำดับ`, say: `หาผลลัพธ์ ${speakText(expr)}`, __sig: 'p4st ' + expr, mount(bd, ctx) { bd.append(p4stepBox(ctx, expr)); } }; },
   /* โจทย์ 2 ขั้นตอน/ค่าเฉลี่ย: ① เลือกประโยคสัญลักษณ์ ② คิดทีละขั้น */
   p4Story2({ text, expr, wrong = [], unit = '', frac = false, dec = false }) { const opts = shuffle([expr, ...wrong].slice(0, 3));
-    return { prompt: 'อ่านโจทย์ เลือกประโยคสัญลักษณ์ แล้วคิดทีละขั้น', say: frac ? FXsay(text) : text.replace(/<[^>]+>/g, ''), __sig: 'p4s2 ' + expr, mount(bd, ctx) {
+    return { prompt: 'อ่านโจทย์ เลือกประโยคสัญลักษณ์ แล้วหาคำตอบ', say: frac ? FXsay(text) : text.replace(/<[^>]+>/g, ''), __sig: 'p4s2 ' + expr, mount(bd, ctx) {
       const lab = h('div', { class: 'p4steplab', html: '① เลือก<b>ประโยคสัญลักษณ์</b>' }), slot = h('div', { class: 'colstack' });
-      const sub = { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(5); ctx.say && ctx.say('ใช่แล้ว! คิดทีละขั้น'); lab.innerHTML = `<b>${exprHTML(expr)}</b> ✓${unit ? ` · ตอบเป็น<b>${unit}</b>` : ''}`; slot.innerHTML = ''; slot.append(p4stepBox(ctx, expr, { frac, dec })); const X = bd.querySelector('.x3st'); X && X.classList.add('p4s2on'); } };
+      const sub = { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(5); ctx.say && ctx.say('ใช่แล้ว! คิดแล้วกรอกคำตอบ'); lab.innerHTML = `<b>${exprHTML(expr)}</b> ✓${unit ? ` · ตอบเป็น<b>${unit}</b>` : ''}`; slot.innerHTML = ''; slot.append(p4stepBox(ctx, expr, { frac, dec, final: true, head: lab })); const X = bd.querySelector('.x3st'); X && X.classList.add('p4s2on'); } };
       const ch = choices(sub, opts.map(o => ({ value: o, label: exprHTML(o) })), expr, { hint: 'เรื่องที่ต้องรู้ก่อนอยู่ในวงเล็บ · รวม/เพิ่ม → บวก · เหลือ → ลบ · หลายกลุ่มเท่ากัน → คูณ · แบ่งเท่า ๆ กัน → หาร' });
       ch.querySelectorAll('.opt').forEach(o => o.classList.add('fopt')); slot.append(ch);
       bd.append(h('div', { class: 'colstack x3st' }, h('div', { class: 'storybox', html: frac ? FX(text) : text }), lab, slot)); } }; },
@@ -27145,7 +27154,7 @@ Object.assign(Q, {
     return { prompt: 'อ่านโจทย์ แล้วหาคำตอบ', say: text.replace(/<[^>]+>/g, ''), __sig: 't4s ' + text.slice(0, 40), mount(bd, ctx) {
       bd.append(h('div', { class: 't6-q p4-q p2q p2st f3-st' }, h('div', { class: 'p4-fig' }, h('div', { class: 'storybox', html: text })),
         tkTwoStep(ctx, '① เลือกวิธีคิด', shuffle([how, ...opts]), how, 'อ่านว่าโจทย์ถามอะไร: เวลาสิ้นสุด → บวก · ต่างกัน/เหลือ → ลบ · ทุกวัน หลายครั้ง → คูณ · แบ่งเท่า ๆ กัน → หาร',
-          () => work && typeof w3Work === 'function' ? w3Work(work[0], work[1], work[2], work[3], ctx) : /^[\d\s()+−×÷,]+$/.test(how) && typeof p4stepBox === 'function' ? p4stepBox(ctx, how) : units.length > 1 ? duoInput(ctx, ans, units, { pre: pre || '', hint: how }) : h('div', { class: 'rowstack' }, answerBox(ctx, String(ans[0]), { hint: how }), h('span', { class: 'cap', style: { fontSize: '22px' } }, units[0])), `<b>${how}</b> ✓ · ② หาคำตอบ`))); } }; }
+          () => work && typeof w3Work === 'function' ? w3Work(work[0], work[1], work[2], work[3], ctx) : /^[\d\s()+−×÷,]+$/.test(how) && typeof p4stepBox === 'function' ? p4stepBox(ctx, how, { final: true }) : units.length > 1 ? duoInput(ctx, ans, units, { pre: pre || '', hint: how }) : h('div', { class: 'rowstack' }, answerBox(ctx, String(ans[0]), { hint: how }), h('span', { class: 'cap', style: { fontSize: '22px' } }, units[0])), `<b>${how}</b> ✓ · ② หาคำตอบ`))); } }; }
 });
 const t4SortQ = items => ({ ...Q.ixSort({ q: 'เรียงระยะเวลาจาก<b>น้อยไปมาก</b>', items: items.map(s => ({ label: s, v: t4val(s, t4fam(t4parts(s).map(x => x[1]))) })), dir: 'asc', hint: 'เปลี่ยนเป็นหน่วยเดียวกันทั้งหมดก่อน' }), __sig: 't4o ' + items.join() });
 const t4MatchQ = P => ({ ...Q.ixMatch({ q: 'จับคู่ระยะเวลาที่เท่ากัน', pairs: P, wide: true, hint: '1 นาที = 60 วินาที · 1 ชั่วโมง = 60 นาที · 1 วัน = 24 ชั่วโมง' }), __sig: 't4x ' + P.map(x => x[0]).join() });
@@ -82080,7 +82089,7 @@ function qLayout(body) {
   let wait = 0; const run0 = () => { raf = 0; if (!body.isConnected) { if (wait++ < 90) raf = requestAnimationFrame(run); else mo.disconnect(); return; } /* v331: ข้อลองทำสร้างก่อนติดหน้า — รอจนติดหน้าแล้วจัดวางเหมือนในเกม (เดิมเลิกเลย จัดวางไม่เหมือนเกม) */
     body.querySelectorAll('.rowstack > .ans + .cap').forEach(cap => { const an = cap.previousElementSibling, sl = an.querySelector(':scope > .ans-slot'); if (!sl) return; // keep the unit beside its answer slot (v331: ก่อนทุกแบบ รวมแบบรูปซ้าย-ตอบขวา g4sd ที่เดิมหน่วยหล่นไปใต้แป้น)
       const row = h('div', { class: 'ans-urow' }); sl.replaceWith(row); row.append(sl, cap); });
-    if (body.querySelector('.g4sd, .cw1, .cm1, .h6side')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v474 .h6side บท ห.ร.ม. ค.ร.น.: จัดวางเอง (แผนภาพซ้าย ตอบขวา) */ /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
+    if (body.querySelector('.g4sd, .cw1, .cm1, .h6side, .p4sfin')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v474 .h6side บท ห.ร.ม. ค.ร.น.: จัดวางเอง (แผนภาพซ้าย ตอบขวา) */ /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
     if (body.closest('.pzprac')) { if (body.querySelector('.ql-grid')) reset(); return; }
     if (body.querySelector('.feq-row')) { if (body.querySelector('.ql-grid')) reset(); return; } // ป.5: own row (fraction with the ? box left · keys right) // own fixed grid (pie-chart practice)
     const kp = [...body.querySelectorAll('.keypad, canvas.pad')].find(k => k.offsetParent !== null), root = body.firstElementChild;
