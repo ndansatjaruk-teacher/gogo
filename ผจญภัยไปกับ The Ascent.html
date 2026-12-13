@@ -5937,6 +5937,9 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 
 /* v482 (ผู้ใช้ขอ): คำอธิบายด้านขวาของหน้าลงมือเอง (แตะชิป) ตัวใหญ่ขึ้น อ่านง่าย */
 .sidelay > .sidecol > .fnote.word{font-size:clamp(24px,2.8cqw,32px)!important;line-height:1.45}
+.t3m-dur{display:inline-flex;gap:.3em;align-items:baseline;padding:2px 12px;border-radius:12px;background:#FFF6DC;box-shadow:inset 0 0 0 2px #FFD45C}.t3m-dur big{font-size:1.9em;line-height:1;font-family:var(--font-num)}.t3m-h{color:#2F7BC0}.t3m-m{color:#C9640E}
+.e4w-zf{display:flex;flex-direction:column;align-items:center;max-width:none}
+.k3st2 .e4w-fig .p4col{font-size:clamp(24px,min(4.4cqw,4.6vh),44px)}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -10966,7 +10969,7 @@ function colWork(bd, ctx, o) {
     else if (!parts.length) { let c = 0; for (let i = 0; i < len(V[0]); i++) { const s = dg(V[0], i) * V[1] + c; c = Math.floor(s / 10); if (c) S.carry[i + 1] = c; } }
     parts.forEach(pt => { const s = String(pt.v) + '0'.repeat(pt.r); range(0, cellsOf('p' + pt.r) - 1).forEach(i => { if (i < s.length) S.res['p' + pt.r][i] = s[s.length - 1 - i]; }); });
     range(0, n - 1).forEach(i => { const w = want(i); if (w === '') delete S.res.r[i]; else S.res.r[i] = w; }); S.bad = new Set(); S.ok = true; undo.style.display = 'none'; info.innerHTML = `${eq} = <b>${ans}</b>`; say1(''); paint(); };
-  paint(); bd.append(g4Side(h('div', { class: 'e4w-fig' }, grid), info, kp, msg, undo)); return grid;
+  paint(); const zf = h('div', { class: 'e4w-zf' }, grid), fig = h('div', { class: 'e4w-fig' }, zf, undo); bd.append(g4Side(fig, info, kp, msg)); cwFitW(fig, zf); return grid; /* v483 (ผู้ใช้ขอ): ย้อนการกระจายอยู่ใต้ตาราง (ฝั่งขวาไม่สูงจนล้นจอ) · ตารางย่อให้พอดีความกว้าง ไม่ถูกตัดซ้ายขวา */
 }
 /* v188: กระดานหน่วยผสมในเกม — keypad ขวา · lab (ถ้ามี) ไว้บนสุดของคอลัมน์ขวา */
 function cwMount(el, ctx, o, lab) { el.classList.add('w2cw'); colWork(el, ctx, o); const R = el.querySelector('.g4sd-r'); if (R && lab) R.prepend(lab); return el; }
@@ -11050,6 +11053,11 @@ function colWalk(nums0, op, o = {}) {
   paint();
   return h('div', { class: 'cwk-wrap' }, wait, g4Side(h('div', { class: 'e4w-fig' }, grid), now, h('div', { class: 'rowstack' }, bk, nx), log));
 }
+/* v483: ตารางตั้งหลักกว้างกว่ากรอบ (หน้าลองทำ/คอลัมน์แคบ) → ย่อทั้งตารางให้พอดี แทนการตัดหลักหมื่น/เครื่องหมายทิ้ง */
+function cwFitW(fig, zf) { if (typeof ResizeObserver === 'undefined') return; let raf = 0;
+  const go = () => { raf = 0; if (!fig.isConnected) { ro.disconnect(); return; } zf.style.zoom = ''; const have = fig.clientWidth, need = zf.scrollWidth; if (have && need > have + 1) zf.style.zoom = Math.max(.5, (have - 2) / need).toFixed(3); };
+  const ro = new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(go); }); ro.observe(fig); requestAnimationFrame(go); }
+
 
 /* =========================================================
    INTERACTIVE KIT — shared hands-on question types used by every grade
@@ -35449,7 +35457,7 @@ function t3mLine(a, step, max, missions, cap) {
       if (mins) g += `<path d="M${X(hrs * 60) + 3} ${Y - 14} Q${X(hrs * 60 + mins / 2)} ${Y - 50} ${X(s.d) - 3} ${Y - 14}" fill="none" stroke="#EC7F1E" stroke-width="2.6"/><text x="${X(hrs * 60 + mins / 2)}" y="${Y - 46}" class="t3m-jl" text-anchor="middle" fill="#C9640E">${mins} นาที</text>`;
       return g + `<circle cx="${X0}" cy="${Y}" r="8" fill="#2FA36B"/>` + tgHandle(X(s.d), Y, '#E5505E'); },
     drag: p => ({ d: Math.max(step, Math.min(max, Math.round((p[0] - X0) / L * max / step) * step)) }),
-    info: s => `เริ่ม <b>${t3dotM(a)}</b> ถึง <b>${t3dotM(a + s.d)}</b> ใช้เวลา <b>${t3d(s.d)}</b>` });
+    info: s => { const hh = Math.floor(s.d / 60), mm = s.d % 60; return `เริ่ม <b>${t3dotM(a)}</b> ถึง <b>${t3dotM(a + s.d)}</b> ใช้เวลา <span class="t3m-dur">${hh ? `<b class="t3m-h"><big>${hh}</big> ชั่วโมง</b>` : ''}${hh && mm ? ' ' : ''}${mm ? `<b class="t3m-m"><big>${mm}</big> นาที</b>` : ''}</span>`; } }); /* v483 (ผู้ใช้ขอ): คำตอบเป็นจุดโฟกัส — ตัวใหญ่ สีเดียวกับโค้ง (ชม. ฟ้า นาที ส้ม) */
 }
 /* ---------- ③ a fixed-length activity block: drag it along the afternoon — start + length = end ---------- */
 function t3mBlock(dur, from, to, missions, what) {
@@ -61002,7 +61010,7 @@ const B3D_TEACH = {
       [h6dT(260, 246, 'ตรวจ: 36,000 + 25,000 = 61,000 ✓', H6C.b, 'r4d-sm'), 'ตรวจด้วยการแทนค่า']], 'ไม่รู้ส่วนย่อย ใช้การลบ', { W: 520, H: 260 }),
     q5dChip('แตะเลือกประโยค ดูแถบ', 'แตะเลือก<b>ประโยคสัญลักษณ์</b>', [[41250, 45450, 2], [25348, 34652, 2], [57667, 15198, 1]], ([x, y, u]) => u === 2 ? `${fmt(x)} + □ = ${fmt(x + y)}` : `□ + ${fmt(x)} = ${fmt(x + y)}`,
       v => { if (v == null) return { s: h6dT(200, 80, 'แตะประโยคด้านล่าง', '#8E86B0', 'r4d-tx'), H: 170 }; const [x, y, u] = v, w = x + y;
-        return { s: b3dBarS(u === 2 ? { w, p1: x, p2: y, unk: '2', l1: 'ตัวตั้ง', l2: 'ตัวบวก', lw: 'ผลบวก' } : { w, p1: y, p2: x, unk: '1', l1: 'ตัวตั้ง', l2: 'ตัวบวก', lw: 'ผลบวก' }) + h6dT(200, 150, `□ = ${fmt(w)} − ${fmt(x)} = ${fmt(y)}`, H6C.g, 'r4d-tx'), H: 170, note: `ไม่รู้ส่วนย่อย: □ = ${fmt(w)} − ${fmt(x)} = <b>${fmt(y)}</b>` }; }),
+        return { s: b3dBarS(u === 2 ? { w, p1: x, p2: y, unk: '2', l1: 'ตัวตั้ง', l2: 'ตัวบวก', lw: 'ผลบวก' } : { w, p1: y, p2: x, unk: '1', l1: 'ตัวตั้ง', l2: 'ตัวบวก', lw: 'ผลบวก' }) + h6dT(200, 150, `□ = ${fmt(w)} − ${fmt(x)} = ${fmt(y)}`, H6C.g, 'r4d-tx'), H: 170 }; }), /* v483 (ผู้ใช้ขอ): ไม่มีข้อความซ้ำใต้ชิป (สมการอยู่บนรูปแล้ว) */
     f6dEq('หาค่าของ □', [{ e: '38,250 + □ = 72,615' }, { e: '□ = 72,615 − 38,250', w: 'ส่วนรวม − ส่วนที่รู้', n: '' }, { e: '□ = *34,365', w: '□ = 34,365', n: 'ตั้งลบ', ans: 1 }, { e: '38,250 + 34,365 = 72,615', w: 'ตรวจ ✓', n: 'แทนค่า' }], { q: '38,250 + □ = 72,615 หาค่าของ □', fin: 'ไม่รู้ส่วนย่อย ใช้ลบ แล้วแทนค่าตรวจ', say: 'ไม่รู้ส่วนย่อย ใช้ลบ แล้วแทนค่าตรวจ' }),
     f6dTry(115, () => Q.b3Unk(pick(P3W_UA)), 'หาค่าของ □')],
   /* 6 ตัวไม่ทราบค่า (ลบ) */
@@ -61011,8 +61019,8 @@ const B3D_TEACH = {
       [h6dT(260, 186, '□ = 25,000 + 35,000 = 60,000', H6C.g, 'r4d-tx'), '□ = 25,000 + 35,000 = <b>60,000</b>'], { ink: b3dBar({ w: 60000, p1: 25000, p2: 35000, unk: '1', l1: 'ตัวลบ', l2: 'ผลลบ', lw: 'ตัวตั้ง' }, 0, 12) + h6dT(260, 186, '□ = 60,000 − 35,000 = 25,000', H6C.g, 'r4d-tx'), t: '60,000 − □ = 35,000 → ไม่รู้<b>ตัวลบ</b> (ส่วนย่อย) → ลบ', clear: 1 }], 'ไม่รู้ตัวตั้ง ใช้บวก ไม่รู้ตัวลบ ใช้ลบ', { W: 520, H: 206 }),
     q5dChip('แตะเลือกประโยค ดูแถบ', 'แตะเลือก<b>ประโยคสัญลักษณ์</b>', [[18500, 42300, 'w'], [75000, 28640, '1'], [50000, 13877, 'w']], ([x, y, u]) => u === 'w' ? `□ − ${fmt(x)} = ${fmt(y)}` : `${fmt(x)} − □ = ${fmt(y)}`,
       v => { if (v == null) return { s: h6dT(200, 80, 'แตะประโยคด้านล่าง', '#8E86B0', 'r4d-tx'), H: 170 }; const [x, y, u] = v;
-        return u === 'w' ? { s: b3dBarS({ w: x + y, p1: x, p2: y, unk: 'w', l1: 'ตัวลบ', l2: 'ผลลบ', lw: 'ตัวตั้ง' }) + h6dT(200, 150, `□ = ${fmt(x)} + ${fmt(y)} = ${fmt(x + y)}`, H6C.g, 'r4d-tx'), H: 170, note: `ไม่รู้ตัวตั้ง: บวก ได้ <b>${fmt(x + y)}</b>` }
-          : { s: b3dBarS({ w: x, p1: x - y, p2: y, unk: '1', l1: 'ตัวลบ', l2: 'ผลลบ', lw: 'ตัวตั้ง' }) + h6dT(200, 150, `□ = ${fmt(x)} − ${fmt(y)} = ${fmt(x - y)}`, H6C.g, 'r4d-tx'), H: 170, note: `ไม่รู้ตัวลบ: ลบ ได้ <b>${fmt(x - y)}</b>` }; }),
+        return u === 'w' ? { s: b3dBarS({ w: x + y, p1: x, p2: y, unk: 'w', l1: 'ตัวลบ', l2: 'ผลลบ', lw: 'ตัวตั้ง' }) + h6dT(200, 150, `□ = ${fmt(x)} + ${fmt(y)} = ${fmt(x + y)}`, H6C.g, 'r4d-tx'), H: 170 }
+          : { s: b3dBarS({ w: x, p1: x - y, p2: y, unk: '1', l1: 'ตัวลบ', l2: 'ผลลบ', lw: 'ตัวตั้ง' }) + h6dT(200, 150, `□ = ${fmt(x)} − ${fmt(y)} = ${fmt(x - y)}`, H6C.g, 'r4d-tx'), H: 170 }; }),
     f6dEq('หาค่าของ □', [{ e: '□ − 26,480 = 41,325' }, { e: '□ = 41,325 + 26,480', w: 'ไม่รู้ตัวตั้ง → บวก', n: '' }, { e: '□ = *67,805', w: '□ = 67,805', n: 'ตั้งบวก', ans: 1 }, { e: '67,805 − 26,480 = 41,325', w: 'ตรวจ ✓', n: 'แทนค่า' }], { q: '□ − 26,480 = 41,325 หาค่าของ □', fin: 'ไม่รู้ตัวตั้ง บวกตัวลบกับผลลบ', say: 'ไม่รู้ตัวตั้ง บวกตัวลบกับผลลบ' }),
     f6dTry(116, () => Q.b3Unk(pick(P3W_US)), 'หาค่าของ □')],
   /* 7 โจทย์ปัญหา (1) */
@@ -61213,7 +61221,8 @@ const TM3D_TEACH = {
       fin: 'อ่านเข็มสั้น → นับขีดเข็มยาว → ดูกลางวันกลางคืน', say: 'อ่านเข็มสั้น นับขีดเข็มยาว แล้วดูกลางวันกลางคืน' }),
     tm3dTry(L, 'อ่านเวลา')],
   1202: L => [
-    h6dB('เขียนบอกเวลา', [[h6dT(180, 60, '08.30 น. = 08:30 น.', H6C.ink, 'r4d-big'), 'ใช้<b>มหัพภาค (.)</b> หรือ<b>ทวิภาค (:)</b> ก็ได้'], [h6dT(110, 100, 'นาฬิกา', '#E5505E', 'r4d-sm') + h6dT(220, 100, 'นาที', H6C.b, 'r4d-sm'), 'หน้าเครื่องหมาย = <b>นาฬิกา</b> หลังเครื่องหมาย = <b>นาที</b>'],
+    h6dB('เขียนบอกเวลา', [[h6dT(180, 60, `<tspan style="fill:#E5505E">08</tspan>.<tspan style="fill:${H6C.b}">30</tspan> น. = <tspan style="fill:#E5505E">08</tspan>:<tspan style="fill:${H6C.b}">30</tspan> น.`, H6C.ink, 'r4d-big'), 'ใช้<b>มหัพภาค (.)</b> หรือ<b>ทวิภาค (:)</b> ก็ได้'], /* v483 (ผู้ใช้ขอ): สีตรงกับป้าย — นาฬิกาชมพู นาทีฟ้า */
+      [`<path d="M97 70 L90 84 M128 70 L136 84" stroke="#B9B2D3" stroke-width="1.6" fill="none"/>` + h6dT(90, 102, 'นาฬิกา', '#E5505E', 'r4d-sm') + h6dT(136, 102, 'นาที', H6C.b, 'r4d-sm'), 'หน้าเครื่องหมาย = <b>นาฬิกา</b> หลังเครื่องหมาย = <b>นาที</b>'],
       [h6dT(180, 144, '9 นาฬิกา 5 นาที = 09.05 น.', H6C.g, 'r4d-tx'), 'นาทีเขียน <b>2 หลัก</b> เสมอ: 5 → 05'], [h6dT(180, 186, 'เที่ยงคืน 20 นาที = 00.20 น.', H6C.p, 'r4d-tx'), 'เที่ยงคืน = 0 นาฬิกา และลงท้ายด้วย <b>น.</b>']], 'นาฬิกา . นาที (2 หลัก) น.', { W: 360, H: 200 }),
     ...s9dKeep(L, [0]),
     f6dEq('เขียน 19 นาฬิกา 4 นาที', [{ e: '19 นาฬิกา 4 นาที' }, { e: '4 → 04', w: 'นาทีเขียน 2 หลัก', n: '' }, { e: '*19.04 น.', w: 'แบบมหัพภาค', n: '', ans: 1 }, { e: '19:04 น.', w: 'แบบทวิภาค', n: '' }], { q: '19 นาฬิกา 4 นาที เขียนแบบใช้ . และ : อย่างไร', fin: 'นาทีต้องมี 2 หลักเสมอ', say: 'นาทีต้องมีสองหลักเสมอ' }),
