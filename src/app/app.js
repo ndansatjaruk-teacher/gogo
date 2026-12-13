@@ -715,7 +715,7 @@ function startTeach(li, at = 0, seen = false) {
     const card = h('div', { class: 'card stage-card teach-card', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, bub, vis);
     stage.append(h('div', { class: 'screen teach' + (dir < 0 ? ' back' : '') }, card, hint));
     if (i < L.teach.length) {
-      const s = L.teach[i]; bub.set(s.t, null, i === 0 ? 'wave' : 'happy'); /* v462 Stella โบกมือหน้าแรก */ window.__teachBub = bub; mountStep(s); say(s.s || s.t);
+      const s = L.teach[i]; window.__teachT = s.t; /* v471: หัวข้อหน้า (ให้ d1dBoardDo หาสรุปเฉพาะหน้า SB_FIN) */ bub.set(s.t, null, i === 0 ? 'wave' : 'happy'); /* v462 Stella โบกมือหน้าแรก */ window.__teachBub = bub; mountStep(s); say(s.s || s.t);
       if (vis.querySelector('.ia, button, canvas, .tappable')) bub.querySelector('.speech').insertBefore(h('button', { class: 'btn sm restart ia', 'aria-label': 'เริ่มใหม่', onclick: e => { e.stopPropagation(); sfx.page(); mountStep(s); vis.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 300 }); } }, icon('replay'), 'เริ่มใหม่'), bub.querySelector('.spk'));
       next.firstChild.textContent = 'ถัดไป';
     } else {

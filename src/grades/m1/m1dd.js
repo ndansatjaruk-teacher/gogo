@@ -47,10 +47,23 @@ const d1dChips = (y, list, cx = 180) => { const w = list.map(t => Math.max(54, e
 function d1dBB(svg, e, W, H) { const R = svg.getBoundingClientRect(); if (!R.width) { try { return e.getBBox(); } catch (_) { return null; } } const r = e.getBoundingClientRect(); if (!r.width && !r.height) { try { return e.getBBox(); } catch (_) { return null; } }
   const k = W / R.width, kh = H / R.height; return { x: (r.left - R.left) * k, y: (r.top - R.top) * kh, width: r.width * k, height: r.height * kh }; }
 function d1dPt(svg, e, q, W, H) { const R = svg.getBoundingClientRect(), m = e.getScreenCTM && e.getScreenCTM(); if (!R.width || !m) return [q.x, q.y]; const p = new DOMPoint(q.x, q.y).matrixTransform(m); return [(p.x - R.left) * W / R.width, (p.y - R.top) * H / R.height]; }
+const D1B_SIDE_G = new Set([7]); /* v471: ชั้นที่หน้าดูภาพเป็นแบบรูปซ้าย คำอธิบายขวา (ม.1) */
+const d1bSideOn = () => { try { const L = typeof TEACH_LID !== 'undefined' && LESSONS.find(x => x.id === TEACH_LID), c = L && CITIES.find(c => c.id === L.city); return !!c && D1B_SIDE_G.has(c.grade); } catch (_) { return false; } };
+/* v471 (ผู้ใช้ขอ): กล่องสรุปท้ายหน้าดูภาพ ออกแบบเฉพาะหน้า (สั้น ๆ) — แถว: "= สมการ" ตัวใหญ่ · "> ข้อความเด่น" · "ซ้าย → ขวา" · "[ชิป] → [ชิป]" · "· หมายเหตุ" · สี {b:} ฟ้า {p:} ชมพู {g:} เขียว {o:} ส้ม {v:} ม่วง */
+const d1bCol = t => String(t).replace(/\{([bpgov]):([^{}]*)\}/g, (_, c, x) => `<span class="sc-${c}">${x}</span>`);
+const d1bCard = rows => `<div class="sc">${rows.map(r => { r = String(r);
+  if (r.startsWith('= ')) { const t = r.slice(2), i = t.lastIndexOf('= '); return `<div class="sc-eq">${i > 0 && !/\{/.test(t.slice(i)) ? d1bCol(t.slice(0, i + 2)) + `<span class="sc-g">${t.slice(i + 2)}</span>` : d1bCol(t)}</div>`; }
+  if (r.startsWith('> ')) return `<div class="sc-big">${d1bCol(r.slice(2))}</div>`;
+  if (r.startsWith('· ')) return `<div class="sc-note">${d1bCol(r.slice(2))}</div>`;
+  if (r.startsWith('[')) { const tk = r.match(/\[[^\]]*\]|→/g) || [], v = tk.includes('→') && tk.join('').replace(/\{[bpgov]:|[{}\[\]→]/g, '').length > 26; /* ลำดับยาว → เรียงลงทีละบรรทัด */ return `<div class="sc-chips${v ? ' v' : ''}">${tk.map(c => c === '→' ? `<span class="sc-ar">${v ? '↓' : '→'}</span>` : `<span class="sc-chip">${d1bCol(c.slice(1, -1))}</span>`).join('')}</div>`; }
+  const m = r.split(' → '); if (m.length === 2) return `<div class="sc-kv"><span class="k">${d1bCol(m[0])}</span><span class="sc-ar">→</span><span class="v">${d1bCol(m[1])}</span></div>`;
+  return `<div class="sc-txt">${d1bCol(r)}</div>`; }).join('')}</div>`;
 function d1dBoardDo(o) {
   const W = o.W || 400, H = o.H || 200, S = o.beats, F = () => window.__D1B_FAST || 1;
   const root = h('div', { class: 'd1b ia' }), bd = h('div', { class: 'd1b-bd', style: { maxWidth: `min(1000px, calc((100cqh - 112px) * ${(W / H).toFixed(3)}))` } }), /* v271: รูปทุกขนาด (กระดานของทุกบท) */ cap = h('div', { class: 'd1b-say' }),  dots = h('div', { class: 'd1b-dots' }, ...S.map(() => h('i')));
   bd.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="r4d-svg d1b-svg" aria-hidden="true">${o.fig || ''}<g class="d1b-lay"></g></svg>`;
+  if (!o.sum && typeof SB_FIN !== 'undefined') { const tt = String(window.__teachT || '').replace(/<[^>]+>/g, '').replace(/^\s*ดูภาพ\s*[—–-]\s*/, '').trim(); o.sum = SB_FIN[`${typeof TEACH_LID !== 'undefined' ? TEACH_LID : ''}|${tt}`]; } /* v471: สรุปเฉพาะหน้า */
+  const side = o.side !== 0 && H / W >= .45 && d1bSideOn(); if (side) { root.classList.add('side'); root.style.setProperty('--asp', (H / W).toFixed(3)); } /* v471: ม.1 รูปซ้าย คำอธิบายขวา */
   const svg = bd.firstChild, lay = svg.querySelector('.d1b-lay'), pen = h('div', { class: 'r4d-pen', html: R4D_PEN }); bd.append(pen);
   let k = 0, tm = null, pF = [W * .92, H * .9], started = false, phase = 'wait', cur = null;
   const A = (el, kf, op) => el.animate ? el.animate(kf, { fill: 'both', ...op, duration: op.duration * F(), delay: (op.delay || 0) * F() }) : null;
@@ -88,8 +101,8 @@ function d1dBoardDo(o) {
     const d1 = b.ink ? ink(b.ink, b.ink ? old : null) : 0; speak(b.t); /* v396 (ผู้ใช้ขอ): คำอธิบายขึ้นพร้อมดินสอเริ่มเขียน — ข้อความใต้กระดานตรงกับสิ่งที่ดินสอกำลังเขียน ไม่ค้างของขั้นก่อน */
     tm = setTimeout(() => { if (!root.isConnected) return; pen.classList.remove('on'); phase = 'talk'; tip.classList.add('wait'); }, d1 * F()); }; /* v272 (ผู้ใช้ขอ): ไม่ไปขั้นถัดไปเอง — รอแตะ / Space / ถัดไป */
   const again = h('button', { class: 'btn sm ia d1b-again', style: { display: 'none' }, onclick: e => { e.stopPropagation(); clearTimeout(tm); svg.querySelectorAll('*').forEach(x => x.getAnimations && x.getAnimations().forEach(a => a.cancel())); lay.innerHTML = ''; k = 0; pF = [W * .92, H * .9];
-    [...dots.children].forEach(i => { i.className = ''; }); cap.innerHTML = ''; cap.classList.remove('on', 'fin'); again.style.display = 'none'; root.classList.add('ia'); phase = 'wait'; sfx.tap(); tm = setTimeout(step, 400 * F()); } }, icon('replay'), h('span', null, 'ดูอีกครั้ง'));
-  const end = () => { phase = 'end'; tip.classList.remove('wait'); root.classList.remove('ia'); tip.textContent = 'ครบแล้ว — แตะหรือกด Space ไปหน้าถัดไป'; pen.classList.remove('on'); if (o.fin) { cap.innerHTML = `<span>★ ${o.fin}</span>`; cbCap(svg, cap); cap.classList.add('fin'); A(cap, [{ transform: 'scale(.96)' }, { transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 420 }); } again.style.display = ''; sfx.ok(); teachDone(root); };
+    [...dots.children].forEach(i => { i.className = ''; }); cap.innerHTML = ''; cap.classList.remove('on', 'fin', 'card'); again.style.display = 'none'; root.classList.add('ia'); phase = 'wait'; sfx.tap(); tm = setTimeout(step, 400 * F()); } }, icon('replay'), h('span', null, 'ดูอีกครั้ง'));
+  const end = () => { phase = 'end'; tip.classList.remove('wait'); root.classList.remove('ia'); tip.textContent = 'ครบแล้ว — แตะหรือกด Space ไปหน้าถัดไป'; pen.classList.remove('on'); if (o.sum && o.sum.length) { cap.innerHTML = d1bCard(o.sum); cap.classList.add('fin', 'card'); A(cap, [{ transform: 'scale(.97)' }, { transform: 'scale(1.02)' }, { transform: 'none' }], { duration: 420 }); } else if (o.fin) { cap.innerHTML = `<span>★ ${o.fin}</span>`; cbCap(svg, cap); cap.classList.add('fin'); A(cap, [{ transform: 'scale(.96)' }, { transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 420 }); } again.style.display = ''; sfx.ok(); teachDone(root); };
   const go = () => { if (started) return; if (!root.isConnected) { setTimeout(go, 150); return; } started = true; tm = setTimeout(step, 700 * F()); }; setTimeout(go, 30);
   /* v270 (ผู้ใช้ขอ): กดเองทีละขั้นได้ — แตะหน้าจอ / Space / → / Enter: กำลังเขียนอยู่ → เขียนเสร็จทันทีและขึ้นคำอธิบาย · ขึ้นคำอธิบายแล้ว → ไปขั้นถัดไปเลย (ไม่ต้องรอ) */
   const tip = h('span', { class: 'd1b-tip' }, 'แตะหน้าจอ หรือกด Space ไปขั้นต่อไป');

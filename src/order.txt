@@ -155,6 +155,7 @@ grades/p1/p1ls.js
 grades/p1/p1qz.js
 app/lessons.js
 app/seeboard.js
+app/sbfin.js
 app/learn.js
 app/wpic.js
 app/xteach.js
