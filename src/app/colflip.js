@@ -27,7 +27,7 @@ function cfTable(tb) {
   tb.classList.add('cf-flip'); tb.__cfHTML = tb.innerHTML; }
 function cfSvg(svg) {
   if (svg.querySelector('.cf-no') || svg.closest('.cf-no')) return;
-  const all = [...svg.querySelectorAll('text')].filter(t => !t.children.length && !t.closest('defs')), ops = all.filter(t => !t.dataset.cf && CF_OP.test((t.textContent || '').trim())); if (!ops.length) return;
+  const all = [...svg.querySelectorAll('text')].filter(t => !t.children.length && !t.closest('defs, .r4d-tmp') && !t.__hid && t.style.visibility !== 'hidden'), /* v482: ข้อความของรูปก่อนหน้าที่กำลังจางหาย ไม่นับ (เคยทำให้ + ไปอยู่กลางแถว) */ ops = all.filter(t => !t.dataset.cf && CF_OP.test((t.textContent || '').trim())); if (!ops.length) return;
   const R0 = t => { const r = t.getBoundingClientRect(); return r.width ? { t, l: r.left, r: r.right, cy: (r.top + r.bottom) / 2, h: r.height, w: r.width, n: CF_N.test((t.textContent || '').trim()), d: /^[.,]$/.test((t.textContent || '').trim()), eq: /^[=?]$/.test((t.textContent || '').trim()) } : null; };
   const T = all.map(R0).filter(Boolean);
   for (const o of ops) { const dup = all.find(t => t !== o && t.dataset.cf && t.dataset.ox === o.getAttribute('x') && t.dataset.oy === o.getAttribute('y') && t.textContent === o.textContent);
@@ -44,9 +44,10 @@ function cfSvg(svg) {
     const dx = (nx - (so.l + so.r) / 2) * k, dy = (ny - so.cy) * k;
     o.dataset.ox = o.getAttribute('x') || ''; o.dataset.oy = o.getAttribute('y') || ''; o.setAttribute('x', +(o.getAttribute('x') || 0) + dx); o.setAttribute('y', +(o.getAttribute('y') || 0) + dy); o.classList.add('cf-sg'); o.dataset.cf = 1; }
 }
-let cfQ = false; const cfRun = () => { cfQ = false; const st = document.getElementById('stage') || document.body; if (!st) return;
-  st.querySelectorAll('svg').forEach(s => { try { cfSvg(s); } catch (e) {} });
-  st.querySelectorAll('table').forEach(t => { try { cfTable(t); } catch (e) {} });
-  st.querySelectorAll('.p4col, .e4col, .cw, [style*="grid-template-columns"]').forEach(g => { try { if (getComputedStyle(g).display.includes('grid')) cfGrid(g); } catch (e) {} }); };
-const cfKick = () => { if (cfQ) return; cfQ = true; requestAnimationFrame(cfRun); };
+let cfQ = false; const cfSt = () => document.getElementById('stage') || document.body;
+const cfRun = () => { cfQ = false; const st = cfSt(); if (!st) return; st.querySelectorAll('svg').forEach(s => { try { cfSvg(s); } catch (e) {} }); cfHtml(); };
+/* v482 (ผู้ใช้ขอ — กดตอบแล้วโจทย์ขยับ): ตาราง/กริด HTML สลับทันทีใน MutationObserver (ก่อนวาดจอ) ไม่รอเฟรมถัดไป */
+const cfHtml = () => { const st = cfSt(); if (!st) return; st.querySelectorAll('table').forEach(t => { try { cfTable(t); } catch (e) {} });
+  st.querySelectorAll('.p4col, .e4col, .cw, [style*="grid-template-columns"]').forEach(g => { try { if (g.__cfHTML !== g.innerHTML && getComputedStyle(g).display.includes('grid')) cfGrid(g); } catch (e) {} }); };
+const cfKick = () => { cfHtml(); if (cfQ) return; cfQ = true; requestAnimationFrame(cfRun); };
 if (typeof MutationObserver !== 'undefined') { const cfStart = () => { new MutationObserver(cfKick).observe(document.body, { childList: true, subtree: true }); cfKick(); }; if (document.body) cfStart(); else addEventListener('DOMContentLoaded', cfStart); }

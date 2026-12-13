@@ -234,7 +234,7 @@ a{color:var(--sky-2)}
 .ans{display:flex;flex-direction:column;align-items:center;gap:var(--s3)}
 .ans-slot{min-width:120px;height:96px;padding:0 18px;border-radius:var(--r-lg);background:var(--well);box-shadow:var(--inset);
   font-family:var(--font-num);font-weight:900;font-size:64px;color:#CFC8BA;display:flex;align-items:center;justify-content:center;transition:all var(--t2) var(--ease)}
-.ans-slot.filled{background:var(--surface);color:var(--coral-2);box-shadow:var(--e1),inset 0 0 0 2px var(--coral-soft)}
+.ans-slot.filled{background:var(--surface);color:var(--ink);box-shadow:var(--e1),inset 0 0 0 2px var(--coral-soft)}
 .ans.done .ans-slot{background:var(--mint-soft);color:var(--mint-2);box-shadow:inset 0 0 0 2px var(--mint)}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .keypad .btn{width:clamp(60px,7cqw,74px);min-height:clamp(54px,6.4cqw,64px);padding:0;font-family:var(--font-num);font-weight:800;font-size:30px}
@@ -5919,3 +5919,14 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .cf-flip > .cf-sg{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;text-align:left!important;padding-left:.12em!important;transform:translateY(-55%);color:var(--ink)}
 /* v479: ตั้งบวก/ลบแนวตั้ง ป.1 (.vert) — เครื่องหมายไปขวา ระหว่างแถว */
 .vert .vr{grid-template-columns:1fr 40px}.vert .vr > :first-child{order:2}.vert .vr .op{text-align:left;padding-left:8px;transform:translateY(-55%)}
+/* v482 (ผู้ใช้ขอ): ข้อเลือกตอบที่มีรูป — รูปซ้าย ตัวเลือกขวา (qlCside ใน app.js) */
+.colstack.ql-cside{flex-direction:row;justify-content:center;align-items:center;gap:clamp(20px,4cqw,56px);width:min(1000px,100%);margin:auto}
+.colstack.ql-cside > :first-child{flex:0 1 auto;min-width:0;max-width:52%}
+.colstack.ql-cside > .opts{flex:0 1 440px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px}
+.colstack.ql-cside > .opts .opt{max-width:none;width:100%}
+.colstack.ql-cside > .abacus{zoom:1.7}
+@container stage (max-width:640px){.colstack.ql-cside{flex-direction:column}.colstack.ql-cside > :first-child{max-width:100%}.colstack.ql-cside > .abacus{zoom:1}}
+.screen.result:not(.boss-result) .sub{padding:4px 16px;border-radius:999px;background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--ink)}
+
+/* v482 (ผู้ใช้ขอ): คำอธิบายด้านขวาของหน้าลงมือเอง (แตะชิป) ตัวใหญ่ขึ้น อ่านง่าย */
+.sidelay > .sidecol > .fnote.word{font-size:clamp(24px,2.8cqw,32px)!important;line-height:1.45}

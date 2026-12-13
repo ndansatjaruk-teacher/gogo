@@ -16,7 +16,7 @@ function b3dCol(a, b, op, upto, o = {}) { const P = b3dPlan(a, b, op), cw = 46, 
   B3D_NM.forEach((n, i) => { if (4 - i > LP) return; s += h6dT(X(4 - i), y0 + 30, n, '#7A70A0', 'e4d-nm'); });
   if (upto > 0 && upto <= P.steps.length && o.hi !== false) s += `<rect x="${X(P.steps[upto - 1].p) - 21}" y="${y0 + 40}" width="42" height="160" rx="8" fill="${H6C.y}" opacity=".75"/>`;
   const done = P.steps.slice(0, upto), cross = new Map(); done.forEach(st => (st.ch || []).forEach(([p, v]) => cross.set(p, v)));
-  P.A.forEach((d, p) => { if (d == null) return; s += h6dT(X(p), y0 + 96, String(d), cross.has(p) ? '#9A93B8' : H6C.ink, 'e4d-dg'); if (cross.has(p)) s += `<path d="M${X(p) - 11} ${y0 + 98} L${X(p) + 11} ${y0 + 72}" stroke="${H6C.p}" stroke-width="2.4"/>` + h6dT(X(p), y0 + 58, String(cross.get(p)), H6C.p, 'r4d-sm'); });
+  P.A.map((d, p) => [d, p]).reverse().forEach(([d, p]) => { if (d == null) return; s += h6dT(X(p), y0 + 96, String(d), cross.has(p) ? '#9A93B8' : H6C.ink, 'e4d-dg'); if (cross.has(p)) s += `<path d="M${X(p) - 11} ${y0 + 98} L${X(p) + 11} ${y0 + 72}" stroke="${H6C.p}" stroke-width="2.4"/>` + h6dT(X(p), y0 + 58, String(cross.get(p)), H6C.p, 'r4d-sm'); });
   P.B.forEach((d, p) => { if (d != null) s += h6dT(X(p), y0 + 140, String(d), H6C.ink, 'e4d-dg'); });
   s += h6dT(X(LP) - 34, y0 + 140, op, H6C.ink, 'e4d-dg') + `<path d="M${X(LP) - 50} ${y0 + 154} H${X(0) + 24}" stroke="${H6C.ink}" stroke-width="2.4"/>`;
   if (op === '+') done.forEach(st => { if (st.carryOut && st.p < 4) s += h6dT(X(st.p + 1), y0 + 60, '1', H6C.p, 'r4d-sm'); });
@@ -44,20 +44,20 @@ const B3D_TEACH = {
   112: L => [
     h6dB('ครบ 10 ต้องทด', [[Array.from({ length: 15 }, (_, i) => `<circle cx="${a4n(40 + (i % 8) * 26)}" cy="${a4n(70 + Math.floor(i / 8) * 30)}" r="10" fill="${i < 8 ? '#9FD0F0' : '#FFC24C'}" stroke="${H6C.ink}" stroke-width="1.2"/>`).join('') + h6dT(290, 86, '8 + 7 = ?', H6C.ink, 'r4d-tx'), '8 + 7 = 15 เกิน 10'],
       { ink: Array.from({ length: 15 }, (_, i) => `<circle cx="${a4n(i < 10 ? 40 + (i % 5) * 24 : 230 + (i - 10) * 24)}" cy="${a4n(i < 10 ? 66 + Math.floor(i / 5) * 26 : 80)}" r="10" fill="${i < 8 ? '#9FD0F0' : '#FFC24C'}" stroke="${H6C.ink}" stroke-width="1.2"/>`).join('') + `<rect x="24" y="50" width="128" height="58" rx="10" fill="none" stroke="${H6C.p}" stroke-width="2.6"/>` + h6dT(88, 136, 'ครบ 10 = ทด 1 สิบ', H6C.p, 'r4d-sm') + h6dT(278, 136, 'เหลือ 5', H6C.g, 'r4d-sm'), t: 'มัดครบ 10 เป็น 1 สิบ <b>ทด 1</b> ไปหลักทางซ้าย เหลือ <b>5</b>', clear: 1 },
+      { ink: b3dCol(36458, 27389, '+', 0, { hi: false }).s, t: 'ตั้งบวก 36,458 + 27,389 ให้หลักตรงกัน', clear: 1 }, /* v482 (ผู้ใช้ขอ): เขียนโจทย์ให้ดูก่อน แล้วค่อยทด */
       { ink: b3dCol(36458, 27389, '+', 2).s, t: 'ในการตั้งบวก: 8 + 9 = 17 เขียน 7 ทด 1 · 5 + 8 + 1 = 14 เขียน 4 ทด 1'.replace(' · ', ', '), clear: 1 }], 'ครบ 10 เขียนหลักหน่วยของผลบวก ทด 1 ไปหลักทางซ้าย', { W: 360, H: 210 }),
     b3dColChip(36458, 27389, '+'),
     b4dCol(47586, 28637, '+', { fin: 'ครบ 10 <b>ทด 1</b> ไปหลักทางซ้าย แล้วบวกตัวทดด้วย', say: 'ครบสิบทดหนึ่งไปหลักทางซ้าย แล้วบวกตัวทดด้วย' }),
     f6dTry(112, () => { const [a, b] = pick(P3W_A1); return p4colQ(a, b, '+'); }, 'ตั้งบวก (มีทด)')],
   /* 3 ตั้งลบไม่กระจาย */
   113: L => [
-    h6dB('ตั้งลบ: ตัวตั้งอยู่บน', [[b3dCol(86579, 32145, '−', 0, { hi: false }).s, '<b>ตัวตั้ง</b>อยู่บน <b>ตัวลบ</b>อยู่ล่าง หลักตรงกัน'], [b3dCol(86579, 32145, '−', 5, { hi: false }).s, 'ลบจากหลักหน่วย: 9 − 5 = 4, 7 − 4 = 3, 5 − 1 = 4, 6 − 2 = 4, 8 − 3 = 5'],
-      { ink: h6dT(180, 90, '54,434 + 32,145 = 86,579 ✓', H6C.g, 'r4d-tx') + h6dT(180, 130, 'ผลลบ + ตัวลบ = ตัวตั้ง', H6C.b, 'r4d-tx'), t: 'ตรวจด้วยการบวก: ผลลบ + ตัวลบ ต้องได้ตัวตั้ง', clear: 1 }], 'ลบจากหลักหน่วยไปทางซ้าย ตรวจด้วยการบวก', { W: 360, H: 210 }),
     b3dColChip(97586, 45162, '−'),
     b4dCol(68794, 25431, '−', { fin: 'ลบทีละหลักจาก<b>หลักหน่วย</b> แล้วตรวจด้วยการบวก', say: 'ลบทีละหลักจากหลักหน่วย แล้วตรวจด้วยการบวก' }),
     f6dTry(113, () => { const [a, b] = pick(P3W_S0); return p4colQ(a, b, '−'); }, 'ตั้งลบ (ไม่มีกระจาย)')],
   /* 4 ตั้งลบมีกระจาย */
   114: L => [
     h6dB('ลบไม่ได้ ต้องกระจาย', [[b3dCol(45832, 21657, '−', 0, { hi: false }).s + `<rect x="250" y="40" width="42" height="120" rx="8" fill="none" stroke="${H6C.bad}" stroke-width="2.6"/>`, 'หลักหน่วย 2 − 7 ลบไม่ได้'], { ink: b3dCol(45832, 21657, '−', 1).s, t: 'กระจาย 1 สิบจากหลักสิบ: 3 เหลือ 2 หลักหน่วยเป็น 12 → 12 − 7 = <b>5</b>', clear: 1 },
+      { ink: b3dCol(60000, 26399, '−', 0, { hi: false }).s, t: 'โจทย์ใหม่ 60,000 − 26,399: หลักหน่วย 0 − 9 ลบไม่ได้', clear: 1 },
       { ink: b3dCol(60000, 26399, '−', 1).s, t: 'หลักทางซ้ายเป็น 0: กระจายจาก<b>หลักที่ไม่ใช่ 0</b> หลักที่เป็น 0 ระหว่างทางกลายเป็น <b>9</b>', clear: 1 }], 'ลบไม่ได้ กระจาย 1 จากหลักทางซ้าย ได้เพิ่ม 10', { W: 360, H: 210 }),
     b3dColChip(45832, 21657, '−'),
     b4dCol(63415, 28537, '−', { fin: 'ลบไม่ได้ <b>กระจาย</b> 1 จากหลักทางซ้าย เพิ่มเป็น 10 + ตัวเดิม', say: 'ลบไม่ได้ กระจายหนึ่งจากหลักทางซ้าย' }),

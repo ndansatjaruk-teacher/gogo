@@ -834,6 +834,10 @@ function fitBody(body, opts = {}) {
    filling in (step label, answer slots, messages), BOTTOM-RIGHT = the keypad. Done with a CSS grid + display:contents on the
    wrappers, so no element moves in the DOM (components still find their own keypad). Re-runs when a step swaps the answer area. */
 const QL_SIDE = .2; /* v470 (ผู้ใช้ขอ): ข้อที่มีรูป วางรูปซ้าย ตอบขวา (เดิมเฉพาะรูปสูง/กว้าง ≥ .45) — เหลือแค่แถบบางมาก (เส้นจำนวน ไม้บรรทัด) ที่วางบน */
+/* v482 (ผู้ใช้ขอ): ข้อเลือกตอบที่มีรูป (ลูกคิด รูปภาพ) อยู่บน ตัวเลือกอยู่ล่าง → รูปซ้าย ตัวเลือกขวา (รูปกว้างแบบแถบ/เส้นจำนวนคงไว้บน) */
+function qlCside(root) { if (!root || !root.matches || !root.matches('.colstack') || root.classList.contains('ql-cside') || root.closest('.pgq, .pzprac, .prac')) return; const K = [...root.children];
+  if (K.length !== 2 || !K[1].matches('.opts') || !K[1].querySelector('.opt')) return; const f = K[0], g = f.matches('.abacus, svg, img, canvas') ? f : f.querySelector('.abacus, svg:not(.icon):not(.ic), img, canvas'); if (!g) return;
+  const r = g.getBoundingClientRect(); if (!r.width || r.height / r.width < .4) return; root.classList.add('ql-cside'); }
 function qLayout(body) {
   let raf = 0; const CL = ['ql-top', 'ql-left', 'ql-right'];
   const reset = () => { body.querySelectorAll('.ql-flat').forEach(n => n.classList.remove('ql-flat')); body.querySelectorAll('.ql-grid').forEach(n => n.classList.remove('ql-grid', 'ql-side', 'ql-mid')); body.querySelectorAll('.ql-pic').forEach(n => { n.classList.remove('ql-pic'); n.style.removeProperty('max-height'); }); body.querySelectorAll('.ql-picw').forEach(n => n.classList.remove('ql-picw'));
@@ -846,7 +850,7 @@ function qLayout(body) {
     if (body.closest('.pzprac')) { if (body.querySelector('.ql-grid')) reset(); return; }
     if (body.querySelector('.feq-row')) { if (body.querySelector('.ql-grid')) reset(); return; } // ป.5: own row (fraction with the ? box left · keys right) // own fixed grid (pie-chart practice)
     const kp = [...body.querySelectorAll('.keypad, canvas.pad')].find(k => k.offsetParent !== null), root = body.firstElementChild;
-    if (!kp || !root || !root.contains(kp)) { if (body.querySelector('.ql-grid')) reset(); return; }
+    if (!kp || !root || !root.contains(kp)) { if (body.querySelector('.ql-grid')) reset(); qlCside(root); return; }
     const ans = kp.closest('.ans, .mc-ans') || kp.parentElement, P = kp.parentElement;
     const H = P && P !== ans && !P.querySelector('.ans-slot, .mc-row, .mc-slot, .p4steplab') ? P : kp; // answerBox: the div that swaps keypad ↔ writing pad
     const chain = []; for (let n = H.parentElement; n && n !== root; n = n.parentElement) chain.unshift(n);
@@ -1187,11 +1191,17 @@ function startGame(li) {
         h('button', { class: 'btn lg', onclick: () => startGame(li) }, icon('replay'), 'เล่นอีกครั้ง'),
         h('button', { class: 'btn lg info', onclick: () => showMap(L.city) }, icon('map'), 'แผนที่'),
         nextIdx >= 0 ? h('button', { class: 'btn lg primary', onclick: () => { const NC = cityOf(LESSONS[nextIdx]); if (NC.story || NC.final) goCity(NC.id); else if (LESSONS[nextIdx].city !== L.city) { goCity(LESSONS[nextIdx].city); setTimeout(() => showIntro(nextIdx), 2300); } else { showMap(L.city); setTimeout(() => showIntro(nextIdx), 500); } } }, h('span', null, LESSONS[nextIdx].boss ? 'ไปสู้บอส' : 'ด่านต่อไป'), icon('right')) : null)));
-    [0, 1, 2].forEach(k => k < stars && setTimeout(() => sfx.pop(k * 3 + 4), 320 + k * 220));
+    [0, 1, 2].forEach(k => k < stars && setTimeout(() => sfx.pop(k * 3 + 4), 320 + k * 220)); resFit(stage.lastElementChild);
     cnt.textContent = 'จบด่าน'; pbar.firstChild.style.width = '100%';
   }
   show();
 }
+
+/* v482 (ผู้ใช้ขอ): หน้าจบด่าน — ย่อทุกชิ้นให้เห็นครบในจอทุกครั้ง (จอเตี้ย/หมุนจอ/เปลี่ยนขนาด) ไม่ทับแถบล่าง ไม่ต้องเลื่อน */
+function resFit(s) { if (!s || typeof ResizeObserver === 'undefined') return; const K = () => [...s.children];
+  const go = () => { if (!s.isConnected) { ro.disconnect(); return; } K().forEach(c => { c.style.zoom = ''; }); let k = 1;
+    for (let i = 0; i < 12 && s.scrollHeight > s.clientHeight + 1 && k > .45; i++) { k = Math.max(.45, k * Math.min(.96, (s.clientHeight - 6) / s.scrollHeight)); K().forEach(c => { c.style.zoom = k.toFixed(3); }); } };
+  const ro = new ResizeObserver(() => requestAnimationFrame(go)); ro.observe(s); requestAnimationFrame(go); }
 
 /* ---------------- ผลการประเมิน: พลาดเรื่องไหน · ควรกลับไปทวนด่านไหน ---------------- */
 const plainT = t => String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();

@@ -17,7 +17,7 @@ function r4dDo(o) {
   const W = o.W || 360, H = o.H || 240, S = o.steps, n = S.length, rm = r4dRM();
   window.__lastWalk = S.map((s, i) => [`${i + 1}`, r4dTxt(s.n || s.w)]);
   const root = h('div', { class: 'r4d' + (o.dense ? ' dense' : '') }), fw = h('div', { class: 'r4d-fw' }), paper = h('div', { class: 'r4d-pap' }), lines = h('div', { class: 'r4d-lns' });
-  fw.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="r4d-svg" aria-hidden="true">${o.fig}<g class="r4d-lay"></g>${o.top || ''}</svg>`;
+  fw.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="r4d-svg" aria-hidden="true"><g class="r4d-back"></g>${o.fig}<g class="r4d-lay"></g>${o.top || ''}</svg>`;
   if (H / W > .7) fw.style.width = `min(${Math.round(Math.min(560, 400 * W / H))}px, 52%)`; /* v258: รูปสูง (หารยาว) — จำกัดความสูงไม่ให้ล้นจอ */
   const svg = fw.firstChild, lay = svg.querySelector('.r4d-lay'), penF = h('div', { class: 'r4d-pen', html: R4D_PEN }), penP = h('div', { class: 'r4d-pen', html: R4D_PEN }), bub = h('div', { class: 'r4d-bub' });
   fw.append(penF, bub); if (o.q) paper.append(h('div', { class: 'r4d-q', html: o.q })); paper.append(lines, penP);
@@ -25,15 +25,18 @@ function r4dDo(o) {
   let k = 0, live = [], tm = null, queue = [], fast = false, pF = [W * .92, H * .9], line = null;
   const A = (el, kf, op) => { if (!el.animate) return null; const a = el.animate(kf, { fill: 'both', ...op }); if (fast || rm) a.finish(); else live.push(a); return a; };
   const run = () => { tm = null; while (queue.length) { const f = queue.shift(), d = f() || 0; if (!fast && !rm && d > 0) { tm = setTimeout(run, d); return; } } };
-  const ff = () => { fast = true; clearTimeout(tm); tm = null; live.forEach(a => { try { a.finish(); } catch (_) { } }); live = []; run(); fast = false; };
+  const ff = () => { fast = true; clearTimeout(tm); tm = null; live.forEach(a => { try { if (a.playState !== 'idle') a.finish(); } catch (_) { } }); live = []; run(); fast = false; }; /* v482: ไม่เล่นซ้ำแอนิเมชันที่ยกเลิกไปแล้ว (ป้ายของขั้นก่อนเคยโผล่กลับมา) */
   const pct = ([x, y]) => ({ left: `${(x / W * 100).toFixed(2)}%`, top: `${(y / H * 100).toFixed(2)}%` });
   const show = (p, on) => p.classList.toggle('on', on);
   /* draw one step's ink: lines are drawn by the pencil, filled shapes pop in one by one, writing appears where the pencil goes */
   const ink = (s, mode) => { let g = s.__g; if (!g || mode !== 'post') { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'r4d-ink'); g.innerHTML = s.ink; lay.append(g); s.__g = g; }
     let els = [...g.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse, text, [data-grp], svg')].filter(e => !e.closest('defs, pattern') && !(e.parentElement && e.parentElement.closest('[data-grp]')) && e.parentNode.closest('svg') === svg); /* v397: svg ซ้อนขึ้นทั้งชิ้น */
     if (mode !== 'post') { const sigOf = e => e.tagName + '|' + [...e.attributes].filter(x => x.name !== 'class' && x.name !== 'style').map(x => x.name + '=' + x.value).join('|') + '|' + (e.children.length ? '' : e.textContent); const have = new Set(); svg.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse, text').forEach(e => { if (!g.contains(e)) have.add(sigOf(e)); });
-      els = els.filter(e => { if (e.tagName === 'svg' || e.hasAttribute('data-grp') || !have.has(sigOf(e))) return true; e.remove(); return false; }); } /* v466 (ผู้ใช้ขอ): ขั้นที่วาดรูปเดิมซ้ำ (ชื่อแถว ไอคอน) ไม่วาดทับซ้ำ → ไม่ซ้อนกันบน iPad และดินสอไม่วิ่งไปทั่ว */
-    if (mode === 'pre') { els.filter(e => e.tagName === 'text').forEach(e => { e.style.opacity = 0; }); els = els.filter(e => e.tagName !== 'text'); } else if (mode === 'post') { els = els.filter(e => e.tagName === 'text'); els.forEach(e => { e.style.opacity = ''; }); } /* v466 (ผู้ใช้ขอ): คิดในสมุดก่อน แล้วค่อยเขียนคำตอบลงรูป */
+      const cov = [...g.querySelectorAll('rect, circle, ellipse, polygon')].filter(c => { const f = c.getAttribute('fill'); return f && f !== 'none' && !c.classList.contains('r4d-colhl'); }).map(c => d1dBB(svg, c, W, H)).filter(Boolean); /* v482 (ผู้ใช้ขอ): ช่องที่ระบายสีทับตัวเลขเดิม → ตัวเลขซ้ำในขั้นนั้นต้องอยู่บนช่อง (ไม่หายไป) */
+      els = els.filter(e => { if (e.tagName === 'svg' || e.hasAttribute('data-grp') || !have.has(sigOf(e))) return true; const bb = e.tagName === 'text' && cov.length ? d1dBB(svg, e, W, H) : null;
+        if (bb && cov.some(c => bb.x + bb.width / 2 > c.x && bb.x + bb.width / 2 < c.x + c.width && bb.y + bb.height / 2 > c.y && bb.y + bb.height / 2 < c.y + c.height)) { e.__keep = 1; return false; } e.remove(); return false; }); } /* v466 (ผู้ใช้ขอ): ขั้นที่วาดรูปเดิมซ้ำ (ชื่อแถว ไอคอน) ไม่วาดทับซ้ำ → ไม่ซ้อนกันบน iPad และดินสอไม่วิ่งไปทั่ว */
+    if (mode === 'pre') { els.filter(e => e.tagName === 'text').forEach(e => { e.style.opacity = 0; }); els = els.filter(e => e.tagName !== 'text'); } else if (mode === 'post') { els = els.filter(e => e.tagName === 'text' && !e.__keep); els.forEach(e => { e.style.opacity = ''; }); } /* v466 (ผู้ใช้ขอ): คิดในสมุดก่อน แล้วค่อยเขียนคำตอบลงรูป */
+    if (mode !== 'post') { const bk = svg.querySelector('.r4d-back'); if (bk) g.querySelectorAll('.r4d-colhl').forEach(e => bk.append(e)); } /* v482 (ผู้ใช้ขอ): แถบไฮไลต์หลักอยู่ใต้ตัวเลข — ตัวเลขไม่จางลง */
     if (!els.length) return 0; let t = 160; const kf = [{ ...pct(pF), offset: 0, t: 0 }];
     const pops = els.filter(e => e.tagName !== 'text' && (e.hasAttribute('data-pop') || !(e.getAttribute('stroke') && (e.getAttribute('fill') || 'none') === 'none' && !e.getAttribute('stroke-dasharray')))).length, popD = Math.max(45, Math.min(130, 1500 / Math.max(1, pops)));
     els.forEach(e => { const bb = d1dBB(svg, e, W, H); /* v397: พิกัดกระดานจริง (svg ซ้อน) */ const tag = e.tagName.toLowerCase(), st = e.getAttribute('stroke'), fl = e.getAttribute('fill') || (tag === 'text' ? '' : 'none'), dash = e.getAttribute('stroke-dasharray');
