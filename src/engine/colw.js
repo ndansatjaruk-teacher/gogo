@@ -83,7 +83,7 @@ function colWork(bd, ctx, o) {
     else if (!parts.length) { let c = 0; for (let i = 0; i < len(V[0]); i++) { const s = dg(V[0], i) * V[1] + c; c = Math.floor(s / 10); if (c) S.carry[i + 1] = c; } }
     parts.forEach(pt => { const s = String(pt.v) + '0'.repeat(pt.r); range(0, cellsOf('p' + pt.r) - 1).forEach(i => { if (i < s.length) S.res['p' + pt.r][i] = s[s.length - 1 - i]; }); });
     range(0, n - 1).forEach(i => { const w = want(i); if (w === '') delete S.res.r[i]; else S.res.r[i] = w; }); S.bad = new Set(); S.ok = true; undo.style.display = 'none'; info.innerHTML = `${eq} = <b>${ans}</b>`; say1(''); paint(); };
-  paint(); bd.append(g4Side(h('div', { class: 'e4w-fig' }, grid), info, kp, msg, undo)); return grid;
+  paint(); const zf = h('div', { class: 'e4w-zf' }, grid), fig = h('div', { class: 'e4w-fig' }, zf, undo); bd.append(g4Side(fig, info, kp, msg)); cwFitW(fig, zf); return grid; /* v483 (ผู้ใช้ขอ): ย้อนการกระจายอยู่ใต้ตาราง (ฝั่งขวาไม่สูงจนล้นจอ) · ตารางย่อให้พอดีความกว้าง ไม่ถูกตัดซ้ายขวา */
 }
 /* v188: กระดานหน่วยผสมในเกม — keypad ขวา · lab (ถ้ามี) ไว้บนสุดของคอลัมน์ขวา */
 function cwMount(el, ctx, o, lab) { el.classList.add('w2cw'); colWork(el, ctx, o); const R = el.querySelector('.g4sd-r'); if (R && lab) R.prepend(lab); return el; }
@@ -167,3 +167,8 @@ function colWalk(nums0, op, o = {}) {
   paint();
   return h('div', { class: 'cwk-wrap' }, wait, g4Side(h('div', { class: 'e4w-fig' }, grid), now, h('div', { class: 'rowstack' }, bk, nx), log));
 }
+/* v483: ตารางตั้งหลักกว้างกว่ากรอบ (หน้าลองทำ/คอลัมน์แคบ) → ย่อทั้งตารางให้พอดี แทนการตัดหลักหมื่น/เครื่องหมายทิ้ง */
+function cwFitW(fig, zf) { if (typeof ResizeObserver === 'undefined') return; let raf = 0;
+  const go = () => { raf = 0; if (!fig.isConnected) { ro.disconnect(); return; } zf.style.zoom = ''; const have = fig.clientWidth, need = zf.scrollWidth; if (have && need > have + 1) zf.style.zoom = Math.max(.5, (have - 2) / need).toFixed(3); };
+  const ro = new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(go); }); ro.observe(fig); requestAnimationFrame(go); }
+

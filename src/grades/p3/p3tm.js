@@ -27,7 +27,7 @@ function t3mLine(a, step, max, missions, cap) {
       if (mins) g += `<path d="M${X(hrs * 60) + 3} ${Y - 14} Q${X(hrs * 60 + mins / 2)} ${Y - 50} ${X(s.d) - 3} ${Y - 14}" fill="none" stroke="#EC7F1E" stroke-width="2.6"/><text x="${X(hrs * 60 + mins / 2)}" y="${Y - 46}" class="t3m-jl" text-anchor="middle" fill="#C9640E">${mins} นาที</text>`;
       return g + `<circle cx="${X0}" cy="${Y}" r="8" fill="#2FA36B"/>` + tgHandle(X(s.d), Y, '#E5505E'); },
     drag: p => ({ d: Math.max(step, Math.min(max, Math.round((p[0] - X0) / L * max / step) * step)) }),
-    info: s => `เริ่ม <b>${t3dotM(a)}</b> ถึง <b>${t3dotM(a + s.d)}</b> ใช้เวลา <b>${t3d(s.d)}</b>` });
+    info: s => { const hh = Math.floor(s.d / 60), mm = s.d % 60; return `เริ่ม <b>${t3dotM(a)}</b> ถึง <b>${t3dotM(a + s.d)}</b> ใช้เวลา <span class="t3m-dur">${hh ? `<b class="t3m-h"><big>${hh}</big> ชั่วโมง</b>` : ''}${hh && mm ? ' ' : ''}${mm ? `<b class="t3m-m"><big>${mm}</big> นาที</b>` : ''}</span>`; } }); /* v483 (ผู้ใช้ขอ): คำตอบเป็นจุดโฟกัส — ตัวใหญ่ สีเดียวกับโค้ง (ชม. ฟ้า นาที ส้ม) */
 }
 /* ---------- ③ a fixed-length activity block: drag it along the afternoon — start + length = end ---------- */
 function t3mBlock(dur, from, to, missions, what) {
