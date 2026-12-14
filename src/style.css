@@ -6000,3 +6000,9 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .rt-s{display:inline-block;transform:scaleY(1.12);transform-origin:bottom;margin-right:-.04em}
 .rt-r{border-top:max(1.5px,.075em) solid currentColor;padding:.02em .08em 0 .06em;margin-top:.08em;line-height:1.05}
 .exam-card.xside:has(.m3-box){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.exam-card.xside .xchart .m3-box{width:100%!important;max-width:none!important;max-height:none!important} /* v489 ข้อเสนอ: บอส 3619 ข้อแผนภาพกล่อง 2 ห้อง พอดีจอ ไม่ต้องเลื่อน */
+/* v489 ข้อเสนอ: บอสลำน้ำกราฟ (2819) — กราฟใหญ่แบบในเกม */
+.exam-card .xchart svg.k1fig{width:min(560px,48vw);max-width:none;max-height:min(330px,48vh)}
+.exam-card.xpicl .xfigl svg.k1fig{width:100%;max-height:min(360px,52vh)}
+.exam-card.xpicl:has(svg.k1fig){position:relative}.exam-card.xpicl:has(svg.k1fig) > .boss-card.mini{position:absolute;right:14px;bottom:10px;z-index:2} /* v489 ข้อเสนอ: บอสลำน้ำกราฟ — ตัวละครบอสย้ายไปมุมขวาล่าง (ที่ว่าง) กราฟจึงสูงได้มากขึ้น */
+.exam-card.xpicl .xfigl:has(svg.k1fig){width:min(54cqw,620px)}
+.exam-card.xpicl .xfigl svg.k1fig{max-height:min(420px,58vh)}
