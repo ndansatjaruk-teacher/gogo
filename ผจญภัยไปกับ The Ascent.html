@@ -5940,6 +5940,9 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .t3m-dur{display:inline-flex;gap:.3em;align-items:baseline;padding:2px 12px;border-radius:12px;background:#FFF6DC;box-shadow:inset 0 0 0 2px #FFD45C}.t3m-dur big{font-size:1.9em;line-height:1;font-family:var(--font-num)}.t3m-h{color:#2F7BC0}.t3m-m{color:#C9640E}
 .e4w-zf{display:flex;flex-direction:column;align-items:center;max-width:none}
 .k3st2 .e4w-fig .p4col{font-size:clamp(24px,min(4.4cqw,4.6vh),44px)}
+/* v485 (ผู้ใช้ขอ): บอส — ตัวเลือกข้อความเรียงลงมา กว้างเท่าข้อที่ยาวที่สุด ไม่น้อยกว่าครึ่งการ์ด */
+.exam-card:not(.xside) > .xopts.narrow{display:flex;flex-direction:column;width:fit-content;min-width:min(50%,100%);max-width:100%;align-self:flex-start}
+.exam-card:not(.xside) > .xopts.narrow .xopt{width:100%}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -56718,6 +56721,26 @@ const SB_FIN = {
   "672|ปริมาตรแล้วเปลี่ยนหน่วย": ["= 6 × 4 × 1.5 = 36 ลบ.ม.", "= 36 ลบ.ม. = 36,000 ลิตร"]
 };
 
+/* v485 (ผู้ใช้ขอ — ข้อความซ้ำกับรูป): หน้าลงมือเอง (แตะชิป) ที่คำอธิบายพูดซ้ำสมการที่เขียนบนรูปแล้ว
+   CN_FIX[`ด่าน|หัวข้อหน้า`] = '' (ไม่มีคำอธิบาย) หรือ ฟังก์ชันที่เหลือไว้เฉพาะ “ข้อคิด” ที่ไม่มีบนรูป · ใช้ใน h6dChip (p6hd.js) */
+const CN_FIX = {
+  '204|แตะเลือกจำนวน': n => n.replace(/\s*\d+\s*=\s*\d+\s*\+\s*\d+\s*$/, ''),
+  '61|แตะหลัก ดูการรวมทีละหลัก': '', '65|แตะหลัก ดูการเอาออกทีละหลัก': '',
+  '70|แตะเลือกประโยค ดูแถบ': n => n.replace(/^[^:]*:\s*/, '').replace(/\s*ได้\s*(<b>)?[\d,]+(<\/b>)?.*$/, ''),
+  '82|แตะเลือกความยาว': n => (n.match(/ทุก.*$/) || [''])[0],
+  '84|แตะเลือกคู่ความยาว': '', '904|แตะเลือกน้ำหนักเป็นขีด': '', '906|แตะเลือกคู่น้ำหนัก': '',
+  '921|แตะเลือกจำนวนกลุ่ม': '', '922|แตะเลือกแผนภาพ': n => (n.match(/สลับเป็น.*$/) || [''])[0], '923|แตะเลือกจำนวนในแต่ละจาน': n => (n.match(/คูณด้วย.*$/) || [''])[0], '941|แตะเลือกจำนวนต่อถุง': '',
+  '1381|แตะเลือกโจทย์': '', '1385|แตะเลือกโจทย์': '',
+  '591|แตะเลือกจำนวนสมุด': '', '601|แตะเลือกจำนวนช่องที่ระบาย': '',
+  '641|แตะเลือกความเอียง': n => n.replace(/พื้นที่ยังเป็น.*$/, 'พื้นที่ยังเท่าเดิม'), '644|แตะเลือกด้านบน': '',
+  '845|แตะเลือกรัศมี ดูความยาวเส้นรอบวง': n => n.replace(/\s*→.*$/, ''), '847|แตะเลือกรัศมี ดูพื้นที่วงกลม': n => n.replace(/\s*=\s*(<b>)?[\d,.]+.*$/, ''),
+  '8103|เขียนสูตรตามชื่อด้าน': n => n.replace(/:\s*.*$/, ''), '8308|พื้นที่ผิวของลูกบาศก์กับความยาวด้าน': '',
+  '8310|ปริมาตรของปริซึมหลายแบบ': n => n.replace(/\s*=\s*(<b>)?[\d,.]+.*$/, ''), '8311|ปริมาตรลูกบาศก์กับความยาวด้าน': '',
+  '8601|แทนค่าในนิพจน์': n => { const m = n.match(/\(([^)]*[ก-๙][^)]*)\)/); return m ? m[1] : ''; }, '8613|คูณกระจายทีละพจน์': '',
+  '3903|พื้นที่ฐานหลายแบบ': '', '3903|รวมหน้าข้าง': '', '3910|นับฐานด้วยหรือไม่': '' };
+function cnFix(note) { if (!note || typeof TEACH_LID === 'undefined') return note || ''; const t = String(window.__teachT || '').replace(/<[^>]+>/g, '').replace(/^\s*ลงมือเอง\s*[—–-]\s*/, '').trim(), f = CN_FIX[`${TEACH_LID}|${t}`];
+  if (f === undefined) return note; if (typeof f !== 'function') return f; try { return f(String(note).replace(/<[^>]+>/g, '')).trim(); } catch (e) { return note; } }
+
 /* =========================================================
    “รู้จักก่อน” — teach the idea BEFORE asking the student to do anything
    Every lesson follows:  ① รู้จัก (learnCards: what is what, with pictures, shown one card at a time)
@@ -57609,7 +57632,7 @@ function h6dChip(cap, vals, draw, o = {}) {
   const pic = h('div', { class: 'h6d-pic' }), out = fNote(), row = h('div', { class: 'h6d-chips ia' }); let done = false;
   const LF = 'path, line, polyline, polygon, rect, circle, ellipse, text', sg = (e, root) => { let k = '', p = e.parentNode; while (p && p !== root && p.attributes) { k = p.tagName + [...p.attributes].map(a => a.name + a.value).join() + '>' + k; p = p.parentNode; } return k + e.outerHTML; };
   const paint = r => { const before = new Map(); const sv0 = pic.firstChild; if (sv0) sv0.querySelectorAll(LF).forEach(e => { const k = e.__sg; if (k) before.set(k, (before.get(k) || 0) + 1); });
-    pic.innerHTML = `<svg viewBox="0 0 400 ${r.H || 200}" class="r4d-svg" aria-hidden="true">${r.s}</svg>`; out.innerHTML = r.note || ''; const sv = pic.firstChild;
+    pic.innerHTML = `<svg viewBox="0 0 400 ${r.H || 200}" class="r4d-svg" aria-hidden="true">${r.s}</svg>`; out.innerHTML = typeof cnFix === 'function' ? cnFix(r.note || '') : (r.note || ''); /* v485: ตัดข้อความซ้ำกับรูป */ const sv = pic.firstChild;
     sv.querySelectorAll(LF).forEach(e => { e.__sg = sg(e, sv); if (!sv0) return; const n = before.get(e.__sg) || 0; if (n) { before.set(e.__sg, n - 1); return; } if (e.animate) e.animate([{ opacity: 0 }, { opacity: +(e.getAttribute('opacity') || 1) }], { duration: 380, easing: 'ease-out' }); }); }; /* v322 (ผู้ใช้ขอ): แตะชิปแล้วรูปเดิมอยู่กับที่ ขึ้นเฉพาะส่วนที่เปลี่ยน */
   let nx = 0; const lockUp = () => { if (o.order) row.querySelectorAll('.h6-chip').forEach((b, i) => b.classList.toggle('h6-wait', i > nx)); };
   const pick = v => { if (o.order) { const i = vals.indexOf(v); if (i > nx) { sfx.no(); out.innerHTML = `<b style="color:#C43A4F">${o.order}</b>`; return; } if (i === nx) nx++; lockUp(); } /* v466 (ผู้ใช้ขอ): บังคับแตะตามลำดับ เช่น เริ่มที่หลักหน่วย */ row.querySelectorAll('.h6-chip').forEach(b => b.classList.toggle('on', +b.dataset.v === v)); const r = draw(v); paint(r); if (r.ok) sfx.ok(); else sfx.no(); if (r.done && !done) { done = true; teachDone(pic); } };
@@ -83126,7 +83149,7 @@ function startBoss(li, opt = {}) {
       q.vert ? h('div', { class: 'xchart' }, vertLayout(q.vert[0], q.vert[1], {})) : null,
       q.vsub ? h('div', { class: 'xchart' }, vertSubLayout(q.vsub[0], q.vsub[1], {})) : null,
       opts);
-    { const len = o => (typeof o === 'string' ? o : o.html ? (o.html.includes('<svg') ? '' : o.html) : '').replace(/<[^>]+>/g, '').length; if (q.opts.length >= 3 && q.opts.every(o => len(o) <= 16)) opts.classList.add('two'); else if (q.opts.length === 4 && q.opts.every(o => len(o) <= 36)) opts.classList.add('two', 'two2'); } /* v474 (ผู้ใช้ขอ: บอสแทบไม่มีที่ทด) ตัวเลือกยาวไม่เกิน 2 บรรทัด → 2 คอลัมน์ */
+    { const len = o => (typeof o === 'string' ? o : o.html ? (o.html.includes('<svg') ? '' : o.html) : '').replace(/<[^>]+>/g, '').length; const pic = q.opts.some(o => typeof o !== 'string' && o.html && /<svg|<img/.test(o.html)); if (!pic) { opts.classList.add('narrow'); const alt = q.opts.length >= 3 && q.opts.every(o => len(o) <= 16) ? ['two'] : q.opts.length === 4 && q.opts.every(o => len(o) <= 36) ? ['two', 'two2'] : []; requestAnimationFrame(() => requestAnimationFrame(() => { if (alt.length && card.isConnected && card.scrollHeight > card.clientHeight + 4) { opts.classList.remove('narrow'); opts.classList.add(...alt); } })); /* เรียงลงมาแล้วล้นการ์ด → กลับเป็น 2 คอลัมน์ */ } else if (q.opts.length >= 3 && q.opts.every(o => len(o) <= 16)) opts.classList.add('two'); else if (q.opts.length === 4 && q.opts.every(o => len(o) <= 36)) opts.classList.add('two', 'two2'); } /* v485 (ผู้ใช้ขอ): ตัวเลือกข้อความเรียงลงมาเป็นแถวเดียว กว้างเท่าตัวเลือกที่ยาวที่สุด (อย่างน้อยครึ่งการ์ด) — ครึ่งขวาเหลือเป็นที่ทด */ /* v474 (ผู้ใช้ขอ: บอสแทบไม่มีที่ทด) ตัวเลือกยาวไม่เกิน 2 บรรทัด → 2 คอลัมน์ */
     if (q.num != null) { /* v443 (ผู้ใช้ขอ): ข้อเติมคำตอบในบอส — { q, num, unit } ใช้แป้นตัวเลข ม.ต้น (miAns) ตอบได้ครั้งเดียว ผิดแล้วเฉลยทันที */
       opts.classList.add('xnum'); let wrap = null;
       wrap = miAns({ check: ok => { if (opts.dataset.done) return; opts.dataset.done = 1; if (!ok) wrap.reveal(); answer(ok ? q.a : -1, null, null); } }, q.num, { unit: q.unit });
