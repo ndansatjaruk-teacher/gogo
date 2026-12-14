@@ -1648,7 +1648,7 @@ function hundredTap() {
     out.innerHTML = `<b>${n}</b>` + (n % 10 ? ` · ทางขวา ${n + 1} (เพิ่ม 1)` : '') + (n <= 90 ? ` · ข้างล่าง ${n + 10} (เพิ่ม 10)` : ''); sfx.pop(n % 10); say(thaiWords(n), true); });
   const btn = h('button', { class: 'btn info ia', onclick: async e => { e.stopPropagation(); btn.disabled = true; const on = g.querySelector('.hc.on'), n0 = on ? +on.dataset.n : 3; g.querySelectorAll('.hc').forEach(x => x.classList.remove('col'));
     for (let n = (n0 - 1) % 10 + 1; n <= 100; n += 10) { g.querySelector(`[data-n="${n}"]`).classList.add('col'); sfx.pop(n / 10); say(thaiWords(n), true); await sleep(520); } btn.disabled = false; } }, icon('play'), 'ไล่ลงทีละ 10');
-  return h('div', { class: 'colstack' }, g, h('div', { class: 'rowstack' }, btn, out));
+  out.classList.add('h100out'); return h('div', { class: 'rowstack h100row' }, g, h('div', { class: 'colstack h100side' }, btn, out)); /* v489 ข้อเสนอ: ตารางใหญ่ขึ้น ช่องกดง่าย — ตารางซ้าย ปุ่ม/คำอธิบายขวา */
 }
 function expandDemo(n) {
   const t = Math.floor(n / 10), u = n % 10, eq = eqRow([n, '=', '?', '+', '?']), pc = placeChart(n, { places: 2, values: false });

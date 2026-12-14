@@ -6012,3 +6012,10 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .gch-svg .gt{font-size:18px}.gch-svg .gc{font-size:18px}.gch-svg .gyn{font-size:17px}.gch-svg .gv{font-size:17px}.gch-svg .gl{font-size:17px}
 .m3-box .m3-ax,.m3-vbox .m3-ax,.s2-dot .m3-ax,.s2-hist .m3-ax{font-size:18px}.m3-box .m3-lb{font-size:17px}.m3-box .m3-nm,.s2-hist .m3-nm{font-size:17px}
 .s5mini .t9n,.t9fig .t9n{font-size:15px}
+
+/* v489 ข้อเสนอ (ผู้ใช้ขอ: ตารางร้อย ป.1 ช่องเล็ก กดยาก) — ตารางซ้ายเต็มความสูง ช่องใหญ่ขึ้นราว 1.5 เท่า ปุ่มและคำอธิบายย้ายไปขวา */
+.h100row{flex-wrap:nowrap;align-items:center;justify-content:center;gap:clamp(18px,3cqw,36px)}
+.h100row .h100{width:min(430px,48cqw);gap:3px;flex:none;grid-template-columns:repeat(10,minmax(0,1fr))}
+.h100row .h100 .hc{font-size:clamp(15px,1.9cqw,21px);border-radius:8px}
+.h100side{align-items:flex-start;gap:14px;max-width:300px}
+.h100side .h100out{text-align:left;line-height:1.5}
