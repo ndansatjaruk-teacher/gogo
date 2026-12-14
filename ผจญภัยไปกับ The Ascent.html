@@ -4255,10 +4255,8 @@ body:is([data-world=river],[data-world=polar],[data-world=detect]) .stage-card .
 body:is([data-world=river],[data-world=polar],[data-world=detect]) .qbody .fbig{font-size:clamp(40px,6cqw,68px)}
 body:is([data-world=river],[data-world=polar],[data-world=detect]) .qbody .opt{font-size:clamp(24px,3cqw,36px);min-height:clamp(76px,9cqw,96px);padding:10px 26px;white-space:nowrap}
 body:is([data-world=river],[data-world=polar],[data-world=detect]) .qbody .opt.txt{max-width:none;justify-content:center;text-align:center}
-body:is([data-world=river],[data-world=polar],[data-world=detect]) .exam-card .xqt{font-size:clamp(26px,3cqw,34px)}
+/* v486 (ผู้ใช้ขอ): บอส ม.ต้น ขนาดตัวอักษรเท่าประถม */
 body:is([data-world=river],[data-world=polar],[data-world=detect]) .exam-card .xopts{gap:16px}
-body:is([data-world=river],[data-world=polar],[data-world=detect]) .exam-card .xopt{min-height:clamp(80px,9cqw,104px)}
-body:is([data-world=river],[data-world=polar],[data-world=detect]) .exam-card .xopt .xt{font-size:clamp(24px,3cqw,38px)}
 body:is([data-world=river],[data-world=polar],[data-world=detect]) .qbody .storybox{font-size:clamp(20px,2.6cqw,28px)}
 body:is([data-world=river],[data-world=polar],[data-world=detect]) .mi-ans .ans-slot{min-width:clamp(130px,15cqw,180px);height:clamp(100px,11cqw,124px);font-size:clamp(64px,7cqw,84px)}
 body:is([data-world=river],[data-world=polar],[data-world=detect]) .mi-ans .ans-slot.filled{color:var(--ink)}
@@ -5943,6 +5941,47 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 /* v485 (ผู้ใช้ขอ): บอส — ตัวเลือกข้อความเรียงลงมา กว้างเท่าข้อที่ยาวที่สุด ไม่น้อยกว่าครึ่งการ์ด */
 .exam-card:not(.xside) > .xopts.narrow{display:flex;flex-direction:column;width:fit-content;min-width:min(50%,100%);max-width:100%;align-self:flex-start}
 .exam-card:not(.xside) > .xopts.narrow .xopt{width:100%}
+/* v486 (ผู้ใช้ขอ): บอส — ภาพไม่กว้างอยู่ซ้าย ตัวเลือกเรียงลงมาถัดจากภาพ ด้านขวาว่างไว้ทด */
+.exam-card.xpicl{display:grid;grid-template-columns:auto minmax(0,max-content) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;column-gap:clamp(18px,3cqw,44px);row-gap:var(--s4)}
+.exam-card.xpicl > *{grid-column:1 / -1}
+.exam-card.xpicl > .xfigl{grid-column:1;grid-row:2;width:min(40cqw,460px);justify-self:start;align-self:center}
+.exam-card.xpicl > .xfigl :is(svg,img,canvas){max-width:100%;height:auto;max-height:min(52cqh,400px)}
+.exam-card.xpicl > .xopts.narrow{grid-column:2;grid-row:2;min-width:min(280px,30cqw);width:auto;align-self:center}
+.exam-card.xpicl > .boss-card{grid-column:1;grid-row:3;justify-self:start}
+.exam-card .xfigw .xfig{display:flex;justify-content:center}
+.exam-card .xfigw .xfig > svg{width:min(560px,82cqw);height:auto;max-height:230px}
+.exam-card .xfigw .xfig .s2-stem table,.exam-card .xfigw .xfig .s2-ft table{font-size:18px}
+.exam-card.xpicl > .xfigl .xfig > svg{width:100%;max-height:min(52cqh,400px)}
+/* v486: ข้อเลือกตอบ รูปซ้าย ตัวเลือกขวา (qlSide2) */
+.ql-side2{display:grid!important;grid-template-columns:minmax(0,max-content) minmax(0,max-content);justify-content:center;align-items:center;column-gap:clamp(40px,6.5cqw,90px);row-gap:12px}
+.ql-side2 > *{grid-column:1 / -1}
+.ql-side2 > .ql-s2f{grid-column:1;max-width:min(48cqw,560px);justify-self:end}
+.ql-side2 > .ql-s2f :is(svg,img){max-width:100%;height:auto}
+.ql-side2 > .ql-s2o{grid-column:2;justify-self:start;min-width:0}
+.ql-side2 > .ql-s2o.opts,.ql-side2 > .ql-s2o .opts{flex-direction:column;flex-wrap:nowrap;align-items:stretch;width:auto;max-width:min(40cqw,460px)}
+.ql-side2 > .ql-s2o.opts .opt,.ql-side2 > .ql-s2o .opts .opt{width:100%;max-width:none;min-width:min(220px,30cqw)}
+/* v486 (รายงานจุดควรแก้) */
+/* จุดโฟกัสคำตอบ: หน้าลาก/หมุน (tgScene) ผลลัพธ์ตัวสุดท้ายตัวใหญ่ สีฟ้า (ผู้ใช้: ไม่เอากรอบเหลือง) */
+.tg-info:not(:has(.t3m-dur)) > b:last-of-type{font-size:1.3em;line-height:1.35;color:#2F5FA8}
+/* กระดาน: ข้อความชิดขอบบนไม่ถูกตัด */
+.r4d-fw .r4d-svg,.d1b-bd .r4d-svg{overflow:visible}
+/* v486 (รายงาน: ปุ่ม/จุดแตะเล็ก): ขยายพื้นที่แตะรอบปุ่มเล็กแบบมองไม่เห็น (หน้าตาเหมือนเดิม) — ปุ่มที่ถูกย่อให้พอดีจอยังแตะง่าย */
+:is(.btn.sm,.czbar .cz-b,.xq .spk,.pnd-tile,.cy-tabs .cy-tab,.keypad .btn,.h6-chip,.pg-pick){position:relative}
+:is(.btn.sm,.czbar .cz-b,.xq .spk,.pnd-tile,.cy-tabs .cy-tab,.h6-chip,.pg-pick)::after{content:'';position:absolute;inset:-7px;border-radius:inherit}
+.keypad .btn::after{content:'';position:absolute;inset:-3px}
+.xopt{min-height:46px}
+.h100 .hc{position:relative}.h100 .hc::after{content:'';position:absolute;inset:-2px}
+.rl-mid.lo{top:auto;bottom:-58px}
+.r4d-fw{overflow:visible}
+/* v486 (ผู้ใช้ขอ): ภาพในบอสใหญ่ขึ้นนิดหน่อย */
+.exam-card .xfigw .xfig > svg{width:min(640px,86cqw);max-height:270px}
+.exam-card.xpicl > .xfigl{width:min(44cqw,520px)}
+/* v486 (ผู้ใช้ขอ): ภาพในบอส — เส้นหนาปกติ ไม่หนาขึ้นตามการขยายภาพ */
+.exam-card .xchart svg :is(path,line,polyline,polygon,circle,ellipse,rect)[stroke]:not([stroke=none]){vector-effect:non-scaling-stroke}
+/* v486 (ผู้ใช้เลือก): ตัวเลือกด้านขวาเรียงบนลงล่างเสมอ ตัวอ่านง่าย ไม่ทับรูป */
+.ql-side2 > .ql-s2o .opts,.ql-side2 > .ql-s2o.opts{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:10px!important;grid-template-columns:none!important}
+.ql-side2 > .ql-s2o .opts .opt,.ql-side2 > .ql-s2o.opts .opt{font-size:clamp(19px,2.2cqw,25px)!important;min-height:50px;white-space:normal!important;justify-content:flex-start;text-align:left;padding:8px 18px}
+.ql-side2 > .ql-s2f{position:relative;z-index:0}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -12092,7 +12131,7 @@ function roundLine(x0, p, o = {}) {
   const shown = () => { const s = decStr(Rr(u, 1000)); return dPl(s) < p + 1 ? dFix(Rr(u, 1000), p + 1) : s; };
   function draw() {
     lo = Math.floor(u / U) * U; const hi = lo + U, mid = lo + U / 2, up = u >= mid, ans = up ? hi : lo;
-    bar.innerHTML = ''; bar.append(h('div', { class: 'rl-mid', style: { left: '50%' } }, h('span', null, 'ครึ่งทาง')));
+    bar.innerHTML = ''; bar.append(h('div', { class: 'rl-mid' + (Math.abs(u - mid) < U * .08 ? ' lo' : ''), style: { left: '50%' } }, h('span', null, 'ครึ่งทาง'))); /* v486: จุดอยู่ใกล้ครึ่งทาง → ป้ายครึ่งทางลงไปไว้ใต้เส้น (ไม่ทับค่าของจุด) */
     for (let k = 0; k <= 10; k++) bar.append(h('span', { class: 'rl-t' + (k % 10 ? ' m' : '') + (k === 5 ? ' h' : ''), style: { left: k * 10 + '%' } }, h('b', null, k % 10 && o.still ? '' : fx(lo + k * U / 10, k % 10 ? p + 1 : p))));
     bar.append(h('span', { class: 'rl-end' + (ans === lo && !o.still ? ' on' : ''), style: { left: '0%' } }), h('span', { class: 'rl-end' + (ans === hi && !o.still ? ' on' : ''), style: { left: '100%' } }));
     dot.style.left = (u - lo) / U * 100 + '%'; dot.firstChild.textContent = fmtDec(shown()); bar.append(dot);
@@ -18852,7 +18891,7 @@ function p4Round(n0, pow, o = {}) {
   const U = () => 10 ** P, res = () => Math.max(1, U() / 100);
   function draw() {
     const lo = Math.floor(u / U()) * U(), hi = lo + U(), mid = lo + U() / 2, up = u >= mid, ans = up ? hi : lo, nm = P4_RN[P];
-    bar.innerHTML = ''; bar.append(h('div', { class: 'rl-mid', style: { left: '50%' } }, h('span', null, fmt(mid))));
+    bar.innerHTML = ''; bar.append(h('div', { class: 'rl-mid' + (Math.abs(u - mid) < U * .08 ? ' lo' : ''), style: { left: '50%' } }, h('span', null, fmt(mid)))); /* v486: จุดอยู่ใกล้ครึ่งทาง → ป้ายครึ่งทางลงไปไว้ใต้เส้น (ไม่ทับค่าของจุด) */
     for (let k = 0; k <= 10; k++) bar.append(h('span', { class: 'rl-t' + (k % 10 ? ' m' : '') + (k === 5 ? ' h' : ''), style: { left: k * 10 + '%' } }, h('b', null, k % 10 ? '' : fmt(lo + k * U() / 10))));
     bar.append(h('span', { class: 'rl-end' + (ans === lo ? ' on' : ''), style: { left: '0%' } }), h('span', { class: 'rl-end' + (ans === hi ? ' on' : ''), style: { left: '100%' } }));
     dot.style.left = (u - lo) / U() * 100 + '%'; dot.firstChild.textContent = fmt(u); bar.append(dot);
@@ -32941,7 +32980,7 @@ function tgDrag(fig, move) { let id = null, raf = 0, last = null;
   fig.addEventListener('pointermove', e => { if (e.pointerId !== id) return; if (e.pointerType === 'mouse' && !e.buttons) { id = null; return; } e.preventDefault(); last = pt(e); if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (id != null && last) move(last); }); });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => fig.addEventListener(t, e => { if (e.pointerId !== id) return; id = null; if (raf) cancelAnimationFrame(raf); raf = 0; if (t === 'pointerup' && last) move(last); last = null; })); }
 function tgScene(o) {
-  const wrap = tgWrap(), fig = h('div', { class: 'tg-board ia' }), out = fNote2(), mis = tgMission(o.missions, wrap); let st = o.st;
+  const wrap = tgWrap(), fig = h('div', { class: 'tg-board ia' }), out = fNote2(), _o = out.classList.add('tg-info'), mis = tgMission(o.missions, wrap); let st = o.st;
   const draw = () => { fig.innerHTML = `<svg viewBox="0 0 ${o.W} ${o.H}" class="tg-scene" aria-hidden="true">${o.svg(st)}</svg>`; out.innerHTML = o.info(st); };
   tgDrag(fig, p => { const n = o.drag(p, st); if (n != null) { st = n; draw(); mis.check(st); } });
   draw(); wrap.append(h('div', { class: 'cap', html: o.cap }), mis.el, h('div', { class: 'tg-row' }, fig, o.side ? o.side : ''), out); return wrap;
@@ -36178,9 +36217,9 @@ function r4dDo(o) {
     const last = kf[kf.length - 1]; if (kf.length > 1) { pF = [parseFloat(last.left) / 100 * W, parseFloat(last.top) / 100 * H]; show(penF, true); A(penF, kf.map(f => ({ left: f.left, top: f.top, offset: Math.min(1, f.t / (t || 1)) })), { duration: t, easing: 'linear' }); }
     return t + 120; };
   const write = s => { if (!s.wa || !line) { line = h('div', { class: 'r4d-ln' }, h('span', { class: 'r4d-w' }), h('span', { class: 'r4d-nt' })); lines.append(line); }
-    const sp = h('span', { class: 'r4d-wp', html: (s.wa ? ' ' : '') + s.w }); line.firstChild.append(sp); show(penF, false);
+    const sp = h('span', { class: 'r4d-wp', html: (s.wa ? ' ' : '') + s.w }); line.firstChild.append(sp); show(penF, false); const fitLn = (ln => () => { const ww = ln.firstChild; ww.style.zoom = ''; const ps = getComputedStyle(paper), cw = paper.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - 4; if (cw > 0 && ww.scrollWidth > cw) ww.style.zoom = Math.max(.6, cw / ww.scrollWidth).toFixed(3); })(line); fitLn(); /* v486: บรรทัดยาวเกินกระดาษ → ย่อเฉพาะบรรทัดนั้น (ไม่ถูกตัด) */
     const off = el => { let x = 0, y = 0; for (let e = el; e && e !== paper; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y]; }, [x0, y0] = off(sp), d = Math.max(380, Math.min(1500, 260 + 55 * r4dTxt(s.w).length)), y = y0 + sp.offsetHeight * .86;
-    A(sp, [{ clipPath: 'inset(-8px 100% -8px 0)' }, { clipPath: 'inset(-8px 0 -8px 0)' }], { duration: d, easing: 'linear' }); show(penP, true);
+    A(sp, [{ clipPath: 'inset(-8px 100% -8px 0)' }, { clipPath: 'inset(-8px 0 -8px 0)' }], { duration: d, easing: 'linear' }); setTimeout(fitLn, fast || rm ? 30 : d + 60); (document.fonts && document.fonts.ready || Promise.resolve()).then(fitLn); show(penP, true);
     A(penP, [{ left: `${x0}px`, top: `${y}px` }, { left: `${x0 + sp.offsetWidth}px`, top: `${y}px` }], { duration: d, easing: 'linear' }); sfx.tap(); return d + 120; };
   const note = s => { if (s.w) { const nt = line.lastChild; nt.innerHTML = s.n; nt.classList.add('on'); A(nt, [{ opacity: 0, transform: 'translateX(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 320 }); }
     else { const p = s.at || pF, x = Math.max(.2, Math.min(.8, p[0] / W)), lo = p[1] / H < .3; bub.innerHTML = s.n; bub.className = 'r4d-bub on' + (lo ? ' lo' : ''); Object.assign(bub.style, { left: `${x * 100}%`, top: `${p[1] / H * 100}%` }); A(bub, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); }
@@ -62315,8 +62354,8 @@ const d3dDivB = (title, D, k, fin, o = {}) => { const P = (o.short ? m4dSDiv : m
   return h6dB(title, S.slice(0, n).map((s, i) => [(i ? '' : P.fig) + (s.ink || ''), s.w + (s.n ? ` (${s.n})` : '')]), fin, { W: P.W || 360, H: P.H || 240 }); };
 const D3D_TEACH = {
   1301: L => [
-    h6dB('หาร = แบ่งเท่า ๆ กัน', [[s9dG(mtGroupsSVG(4, 6, 'apple', { size: 16 }), 20, 10, 1.1), 'แอปเปิล 24 ผล แบ่ง 4 กลุ่มเท่า ๆ กัน ได้กลุ่มละ 6 ผล'], [h6dT(180, 150, '24 ÷ 4 = 6', H6C.ink, 'r4d-big'), 'เขียน 24 ÷ 4 = 6'],
-      [h6dT(110, 186, 'ตัวตั้ง', H6C.b, 'r4d-sm') + h6dT(170, 186, 'ตัวหาร', H6C.o, 'r4d-sm') + h6dT(240, 186, 'ผลหาร', H6C.g, 'r4d-sm'), '24 = <b>ตัวตั้ง</b> 4 = <b>ตัวหาร</b> 6 = <b>ผลหาร</b>'],
+    h6dB('หาร = แบ่งเท่า ๆ กัน', [[s9dG(mtGroupsSVG(4, 6, 'apple', { size: 16 }), 20, 10, 1.1), 'แอปเปิล 24 ผล แบ่ง 4 กลุ่มเท่า ๆ กัน ได้กลุ่มละ 6 ผล'], [h6dT(180, 150, `<tspan style="fill:${H6C.b}">24</tspan> ÷ <tspan style="fill:${H6C.o}">4</tspan> = <tspan style="fill:${H6C.g}">6</tspan>`, H6C.ink, 'r4d-big'), 'เขียน 24 ÷ 4 = 6'], /* v486 (ผู้ใช้ขอ): สีตัวเลขตรงกับป้าย */
+      [`<path d="M143 158 L132 174 M186 158 L186 174 M224 158 L238 174" stroke="#B9B2D3" stroke-width="1.6" fill="none"/>` + h6dT(126, 190, 'ตัวตั้ง', H6C.b, 'r4d-sm') + h6dT(186, 190, 'ตัวหาร', H6C.o, 'r4d-sm') + h6dT(246, 190, 'ผลหาร', H6C.g, 'r4d-sm'), '24 = <b>ตัวตั้ง</b> 4 = <b>ตัวหาร</b> 6 = <b>ผลหาร</b>'],
       [h6dT(180, 220, 'ตรวจ: 6 × 4 = 24 ✓', H6C.p, 'r4d-tx'), 'ตรวจคำตอบ: ผลหาร × ตัวหาร = ตัวตั้ง']], 'ตัวตั้ง ÷ ตัวหาร = ผลหาร', { W: 360, H: 234 }),
     d3dDivB('การหารยาว 24 ÷ 4', 24, 4, 'ตัวหารอยู่ซ้าย ตัวตั้งอยู่ใต้เส้น ผลหารอยู่บนเส้น'),
     ...s9dKeep(L, [L.__old.length - 2]),
@@ -82561,6 +82600,17 @@ const QL_SIDE = .2; /* v470 (ผู้ใช้ขอ): ข้อที่มี
 function qlCside(root) { if (!root || !root.matches || !root.matches('.colstack') || root.classList.contains('ql-cside') || root.closest('.pgq, .pzprac, .prac')) return; const K = [...root.children];
   if (K.length !== 2 || !K[1].matches('.opts') || !K[1].querySelector('.opt')) return; const f = K[0], g = f.matches('.abacus, svg, img, canvas') ? f : f.querySelector('.abacus, svg:not(.icon):not(.ic), img, canvas'); if (!g) return;
   const r = g.getBoundingClientRect(); if (!r.width || r.height / r.width < .4) return; root.classList.add('ql-cside'); }
+/* v486 (ผู้ใช้ขอ — รายงานจุดควรแก้: จัดวาง): ข้อเลือกตอบที่รูปไม่กว้างอยู่บน ตัวเลือกอยู่ล่าง (โครงสร้างอื่นนอกจาก qlCside) → รูปซ้าย ตัวเลือกขวา
+   หา “ชิ้นที่มีรูป” F กับ “ชิ้นที่มีตัวเลือก” O ใต้พ่อแม่เดียวกัน P → P เป็นกริด 2 คอลัมน์ · ล้นจอ → กลับแบบเดิม */
+const QL_S2_SKIP = new Set([905, 987, 1001, 622]); /* ผู้ใช้เลือก (#5–8, #29): คงแบบเดิม */
+function qlSide2(body) { if (!body || body.__s2 || QL_S2_SKIP.has(typeof GAME_LID !== 'undefined' && GAME_LID || (typeof TEACH_LID !== 'undefined' ? TEACH_LID : 0)) || body.closest('.pzprac') || body.querySelector('.ql-side2, .g4sd, .p4sfin, .xopts, .colstack.prac')) return;
+  const op = [...body.querySelectorAll('.opts')].find(o => o.offsetParent && o.querySelector('.opt')); if (!op) return; const R = op.getBoundingClientRect();
+  const pics = [...body.querySelectorAll('svg:not(.icon):not(.ic), img, canvas, .abacus')].filter(e => e.offsetParent !== null && !op.contains(e) && !e.parentElement.closest('svg')).map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width > 80 && r.height > 60 && r.bottom <= R.top + 4);
+  if (!pics.length) return; const [pic, pr] = pics.sort((a, b) => b[1].width * b[1].height - a[1].width * a[1].height)[0], vb = pic.viewBox && pic.viewBox.baseVal, asp = vb && vb.width ? vb.height / vb.width : pr.height / pr.width;
+  if (asp < .42) return; let P = pic.parentElement; while (P && P !== body && !P.contains(op)) P = P.parentElement; if (!P || P.clientWidth < 640) return;
+  const kid = e => { while (e && e.parentElement !== P) e = e.parentElement; return e; }, F = kid(pic), O = kid(op), K = [...P.children]; if (!F || !O || F === O || K.indexOf(F) > K.indexOf(O)) return;
+  body.__s2 = 1; const mid = K.slice(K.indexOf(F) + 1, K.indexOf(O) + 1); P.classList.add('ql-side2'); F.classList.add('ql-s2f'); F.style.gridRow = `span ${mid.length}`; mid.forEach(e => e.classList.add('ql-s2o'));
+  requestAnimationFrame(() => { if (body.scrollHeight > body.clientHeight + 4 || body.scrollWidth > body.clientWidth + 4) { P.classList.remove('ql-side2'); F.classList.remove('ql-s2f'); F.style.gridRow = ''; mid.forEach(e => e.classList.remove('ql-s2o')); } }); }
 function qLayout(body) {
   let raf = 0; const CL = ['ql-top', 'ql-left', 'ql-right'];
   const reset = () => { body.querySelectorAll('.ql-flat').forEach(n => n.classList.remove('ql-flat')); body.querySelectorAll('.ql-grid').forEach(n => n.classList.remove('ql-grid', 'ql-side', 'ql-mid')); body.querySelectorAll('.ql-pic').forEach(n => { n.classList.remove('ql-pic'); n.style.removeProperty('max-height'); }); body.querySelectorAll('.ql-picw').forEach(n => n.classList.remove('ql-picw'));
@@ -82573,7 +82623,7 @@ function qLayout(body) {
     if (body.closest('.pzprac')) { if (body.querySelector('.ql-grid')) reset(); return; }
     if (body.querySelector('.feq-row')) { if (body.querySelector('.ql-grid')) reset(); return; } // ป.5: own row (fraction with the ? box left · keys right) // own fixed grid (pie-chart practice)
     const kp = [...body.querySelectorAll('.keypad, canvas.pad')].find(k => k.offsetParent !== null), root = body.firstElementChild;
-    if (!kp || !root || !root.contains(kp)) { if (body.querySelector('.ql-grid')) reset(); qlCside(root); return; }
+    if (!kp || !root || !root.contains(kp)) { if (body.querySelector('.ql-grid')) reset(); qlCside(root); if (!root || !root.classList.contains('ql-cside')) qlSide2(body); return; }
     const ans = kp.closest('.ans, .mc-ans') || kp.parentElement, P = kp.parentElement;
     const H = P && P !== ans && !P.querySelector('.ans-slot, .mc-row, .mc-slot, .p4steplab') ? P : kp; // answerBox: the div that swaps keypad ↔ writing pad
     const chain = []; for (let n = H.parentElement; n && n !== root; n = n.parentElement) chain.unshift(n);
@@ -83149,7 +83199,12 @@ function startBoss(li, opt = {}) {
       q.vert ? h('div', { class: 'xchart' }, vertLayout(q.vert[0], q.vert[1], {})) : null,
       q.vsub ? h('div', { class: 'xchart' }, vertSubLayout(q.vsub[0], q.vsub[1], {})) : null,
       opts);
-    { const len = o => (typeof o === 'string' ? o : o.html ? (o.html.includes('<svg') ? '' : o.html) : '').replace(/<[^>]+>/g, '').length; const pic = q.opts.some(o => typeof o !== 'string' && o.html && /<svg|<img/.test(o.html)); if (!pic) { opts.classList.add('narrow'); const alt = q.opts.length >= 3 && q.opts.every(o => len(o) <= 16) ? ['two'] : q.opts.length === 4 && q.opts.every(o => len(o) <= 36) ? ['two', 'two2'] : []; requestAnimationFrame(() => requestAnimationFrame(() => { if (alt.length && card.isConnected && card.scrollHeight > card.clientHeight + 4) { opts.classList.remove('narrow'); opts.classList.add(...alt); } })); /* เรียงลงมาแล้วล้นการ์ด → กลับเป็น 2 คอลัมน์ */ } else if (q.opts.length >= 3 && q.opts.every(o => len(o) <= 16)) opts.classList.add('two'); else if (q.opts.length === 4 && q.opts.every(o => len(o) <= 36)) opts.classList.add('two', 'two2'); } /* v485 (ผู้ใช้ขอ): ตัวเลือกข้อความเรียงลงมาเป็นแถวเดียว กว้างเท่าตัวเลือกที่ยาวที่สุด (อย่างน้อยครึ่งการ์ด) — ครึ่งขวาเหลือเป็นที่ทด */ /* v474 (ผู้ใช้ขอ: บอสแทบไม่มีที่ทด) ตัวเลือกยาวไม่เกิน 2 บรรทัด → 2 คอลัมน์ */
+    { const len = o => (typeof o === 'string' ? o : o.html ? (o.html.includes('<svg') ? '' : o.html) : '').replace(/<[^>]+>/g, '').length; const pic = q.opts.some(o => typeof o !== 'string' && o.html && /<svg|<img/.test(o.html)); if (!pic) { opts.classList.add('narrow'); const alt = q.opts.length >= 3 && q.opts.every(o => len(o) <= 16) ? ['two'] : q.opts.length === 4 && q.opts.every(o => len(o) <= 36) ? ['two', 'two2'] : []; requestAnimationFrame(() => requestAnimationFrame(() => { if (!card.isConnected) return; const bad = () => card.scrollHeight > card.clientHeight + 4 || [...card.children].some(c => c.style.zoom && parseFloat(c.style.zoom) < .8); /* ล้นการ์ด หรือถูกย่อเหลือ < 80% */
+          const fg = [...card.children].filter(c => c.matches('.xchart, .story')); let f = null; /* v486 (ผู้ใช้ขอ): ภาพไม่กว้าง → ภาพซ้าย ตัวเลือกเรียงลงมาถัดไป ด้านขวาว่างไว้ทด · ภาพกว้าง (แถบยาว) → อยู่บนเหมือนเดิม */
+          if (fg.length === 1 && !card.classList.contains('xside')) { const g = [...fg[0].querySelectorAll('svg:not(.icon), img, canvas, table')].filter(e => !e.parentElement.closest('svg')).sort((a, b) => { const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(); return q.width * q.height - p.width * p.height; })[0] || fg[0], r = g.getBoundingClientRect(), vb = g.viewBox && g.viewBox.baseVal, asp = vb && vb.width ? vb.height / vb.width : r.width ? r.height / r.width : 0; /* svg: สัดส่วนจริงจาก viewBox */
+            if (r.width > 40 && asp >= .42) { f = fg[0]; card.classList.add('xpicl'); f.classList.add('xfigl'); const inn = f.firstElementChild, ir = inn && inn.getBoundingClientRect(); if (ir && ir.width && ir.height) { const z = Math.min(1.6, f.clientWidth * .9 / ir.width, 320 / ir.height); if (z > 1.1) inn.style.zoom = z.toFixed(2); } } } /* ภาพเล็ก (ตาชั่ง ลูกคิด) ขยายให้เต็มช่องซ้ายพอดี */
+          const alt2 = () => { if (card.isConnected && bad()) { opts.classList.remove('narrow'); if (alt.length) opts.classList.add(...alt); } }; /* ตัวเลือกยาวมาก (ไม่มีแบบ 2 คอลัมน์) → กลับเต็มกว้างเดิม */
+          setTimeout(() => { if (!card.isConnected) return; if (f && bad()) { card.classList.remove('xpicl'); f.classList.remove('xfigl'); setTimeout(alt2, 700); } else alt2(); }, 700); })); /* รอให้ระบบย่อให้พอดีทำงานก่อน แล้วค่อยตัดสิน */ /* เรียงลงมาแล้วล้นการ์ด → กลับเป็น 2 คอลัมน์ */ } else if (q.opts.length >= 3 && q.opts.every(o => len(o) <= 16)) opts.classList.add('two'); else if (q.opts.length === 4 && q.opts.every(o => len(o) <= 36)) opts.classList.add('two', 'two2'); } /* v485 (ผู้ใช้ขอ): ตัวเลือกข้อความเรียงลงมาเป็นแถวเดียว กว้างเท่าตัวเลือกที่ยาวที่สุด (อย่างน้อยครึ่งการ์ด) — ครึ่งขวาเหลือเป็นที่ทด */ /* v474 (ผู้ใช้ขอ: บอสแทบไม่มีที่ทด) ตัวเลือกยาวไม่เกิน 2 บรรทัด → 2 คอลัมน์ */
     if (q.num != null) { /* v443 (ผู้ใช้ขอ): ข้อเติมคำตอบในบอส — { q, num, unit } ใช้แป้นตัวเลข ม.ต้น (miAns) ตอบได้ครั้งเดียว ผิดแล้วเฉลยทันที */
       opts.classList.add('xnum'); let wrap = null;
       wrap = miAns({ check: ok => { if (opts.dataset.done) return; opts.dataset.done = 1; if (!ok) wrap.reveal(); answer(ok ? q.a : -1, null, null); } }, q.num, { unit: q.unit });
@@ -83159,6 +83214,7 @@ function startBoss(li, opt = {}) {
       b.onclick = e => { e.stopPropagation(); if (opts.dataset.done) return; opts.dataset.done = 1; answer(k, b, opts); };
       opts.append(b);
     });
+    { const xf = card.querySelector('.xqt .xfig'); if (xf && !q.fig && q.num == null) card.querySelector('.xq').after(h('div', { class: 'xchart xfigw' }, xf)); } /* v486 (ผู้ใช้ขอ — บอส ม.ต้น ให้เหมือนประถม): ภาพที่ฝังในโจทย์ ย้ายออกมาเป็นภาพของข้อ (วางซ้ายได้) */
     if (q.fig && (q.side || q.num != null || /class="pp [hv]|class="tkcal/.test(q.fig))) card.classList.add('xside');
     if (!card.classList.contains('xside') && !card.querySelector('.xchart, .story') && q.num == null) card.append(h('div', { class: 'xpad ia', 'aria-hidden': 'true', onclick: e => { e.stopPropagation(); if (!Scratch.on) { sfx.tap(); Scratch.toggle(true); } } })); /* v474 (ผู้ใช้ขอ): ที่ว่างท้ายข้อสอบบอสเป็นพื้นที่ทด แตะแล้วเปิดปากกา */ /* v442: q.side = ภาพซ้าย ตัวเลือกขวา */ /* v181 (ผู้ใช้ขอ): แผนภูมิรูปภาพ → ภาพซ้าย ตัวเลือกขวา */
     bossCard.classList.add('mini'); { const pad = card.querySelector('.xpad'); (pad || card).append(bossCard); } /* v474 บอสย่อ · v476 (ผู้ใช้ขอ: เอาบอสตัวเล็กไว้ซ้ายล่าง) อยู่มุมซ้ายล่างในพื้นที่ทด (ไม่มีที่ทด → แถวล่างสุดชิดซ้าย) */
