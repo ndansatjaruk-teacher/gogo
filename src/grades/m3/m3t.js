@@ -71,7 +71,8 @@ function tgTriSVG(o = {}) {
   { const a = u(S.C, S.A), b = u(S.C, S.B), q = 15; g += `<path d="M${S.C[0] + a[0] * q} ${S.C[1] + a[1] * q} l${b[0] * q} ${b[1] * q} l${-a[0] * q} ${-a[1] * q}" fill="none" stroke="#2B2550" stroke-width="2"/>`; }
   const arc = (V, lab, col, r = 30) => { const others = ['A', 'B', 'C'].filter(k => k !== V), a = u(S[V], S[others[0]]), b = u(S[V], S[others[1]]), cr = a[0] * b[1] - a[1] * b[0], bis = u([0, 0], [a[0] + b[0], a[1] + b[1]]);
     g += `<path d="M${S[V][0] + a[0] * r} ${S[V][1] + a[1] * r} A${r} ${r} 0 0 ${cr > 0 ? 1 : 0} ${S[V][0] + b[0] * r} ${S[V][1] + b[1] * r}" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width="2.6"/>`;
-    if (lab) g += `<text x="${S[V][0] + bis[0] * (r + 17)}" y="${S[V][1] + bis[1] * (r + 17) + 7}" text-anchor="middle" class="tg-ang" style="fill:${col}">${lab}</text>`; };
+    const nar = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1]))) < .62, lr = nar ? -26 : r + 17; /* v489 ข้อเสนอ: มุมแคบ (< ~35°) ป้ายมุมไปอยู่นอกรูปตรงข้ามจุดยอด ไม่ทับด้าน */
+    if (lab) g += `<text x="${S[V][0] + bis[0] * lr}" y="${S[V][1] + bis[1] * lr + 7}" text-anchor="middle" class="tg-ang" style="fill:${col}">${lab}</text>`; };
   if (ref) arc(ref, o.refLab ?? 'θ', '#F08A24');
   Object.entries(o.ang || {}).forEach(([V, t]) => { if (V !== ref) arc(V, t, '#5A6A8A', 24); });
   if (nm) ['A', 'B', 'C'].forEach((k, i) => { const d = u(G, S[k]); g += `<text x="${S[k][0] + d[0] * 20}" y="${S[k][1] + d[1] * 20 + 7}" text-anchor="middle" class="tg-vn">${nm[i]}</text>`; });
