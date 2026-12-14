@@ -101,7 +101,7 @@ function p4Round(n0, pow, o = {}) {
   const U = () => 10 ** P, res = () => Math.max(1, U() / 100);
   function draw() {
     const lo = Math.floor(u / U()) * U(), hi = lo + U(), mid = lo + U() / 2, up = u >= mid, ans = up ? hi : lo, nm = P4_RN[P];
-    bar.innerHTML = ''; bar.append(h('div', { class: 'rl-mid', style: { left: '50%' } }, h('span', null, fmt(mid))));
+    bar.innerHTML = ''; bar.append(h('div', { class: 'rl-mid' + (Math.abs(u - mid) < U * .08 ? ' lo' : ''), style: { left: '50%' } }, h('span', null, fmt(mid)))); /* v486: จุดอยู่ใกล้ครึ่งทาง → ป้ายครึ่งทางลงไปไว้ใต้เส้น (ไม่ทับค่าของจุด) */
     for (let k = 0; k <= 10; k++) bar.append(h('span', { class: 'rl-t' + (k % 10 ? ' m' : '') + (k === 5 ? ' h' : ''), style: { left: k * 10 + '%' } }, h('b', null, k % 10 ? '' : fmt(lo + k * U() / 10))));
     bar.append(h('span', { class: 'rl-end' + (ans === lo ? ' on' : ''), style: { left: '0%' } }), h('span', { class: 'rl-end' + (ans === hi ? ' on' : ''), style: { left: '100%' } }));
     dot.style.left = (u - lo) / U() * 100 + '%'; dot.firstChild.textContent = fmt(u); bar.append(dot);

@@ -199,7 +199,7 @@ function roundLine(x0, p, o = {}) {
   const shown = () => { const s = decStr(Rr(u, 1000)); return dPl(s) < p + 1 ? dFix(Rr(u, 1000), p + 1) : s; };
   function draw() {
     lo = Math.floor(u / U) * U; const hi = lo + U, mid = lo + U / 2, up = u >= mid, ans = up ? hi : lo;
-    bar.innerHTML = ''; bar.append(h('div', { class: 'rl-mid', style: { left: '50%' } }, h('span', null, 'ครึ่งทาง')));
+    bar.innerHTML = ''; bar.append(h('div', { class: 'rl-mid' + (Math.abs(u - mid) < U * .08 ? ' lo' : ''), style: { left: '50%' } }, h('span', null, 'ครึ่งทาง'))); /* v486: จุดอยู่ใกล้ครึ่งทาง → ป้ายครึ่งทางลงไปไว้ใต้เส้น (ไม่ทับค่าของจุด) */
     for (let k = 0; k <= 10; k++) bar.append(h('span', { class: 'rl-t' + (k % 10 ? ' m' : '') + (k === 5 ? ' h' : ''), style: { left: k * 10 + '%' } }, h('b', null, k % 10 && o.still ? '' : fx(lo + k * U / 10, k % 10 ? p + 1 : p))));
     bar.append(h('span', { class: 'rl-end' + (ans === lo && !o.still ? ' on' : ''), style: { left: '0%' } }), h('span', { class: 'rl-end' + (ans === hi && !o.still ? ' on' : ''), style: { left: '100%' } }));
     dot.style.left = (u - lo) / U * 100 + '%'; dot.firstChild.textContent = fmtDec(shown()); bar.append(dot);
