@@ -271,10 +271,10 @@ Object.assign(Q, {
         h('div', { class: 'rowstack' }, answerBox(ctx, String(a), { hint: 'ดูแขนที่ทับเส้นฐาน แล้วใช้สเกลที่เริ่ม 0 จากแขนนั้น' }), h('span', { class: 'cap', style: { fontSize: '22px' } }, 'องศา')))); } };
     return me; },
   /* reflex: ① read the small angle ② 360 − x */
-  a4ReadR({ nm, a }) { const [x, v, y] = [...nm], c = [190, 120], d2 = a, P = { [x]: a4P(c, 140, 0), [v]: c, [y]: a4P(c, 120, d2) }, sm = 360 - a;
+  a4ReadR({ nm, a }) { const [x, v, y] = [...nm], c = [190, 120], d2 = a, P = { [x]: a4P(c, 150, 0), [v]: c, [y]: a4P(c, 140, d2) }, sm = 360 - a; /* v489 ข้อเสนอ: โพรแทรกเตอร์ใหญ่ขึ้น (R 125) ตัวเลขสามหลักไม่ชนกัน */
     const me = { prompt: `หาขนาดของมุมกลับ ${a4Ang(nm)}`, say: `หาขนาดของมุมกลับ ${[...nm].join(' ')}`, __sig: `a4w ${nm} ${a}`, mount(bd, ctx) {
       const lab = h('div', { class: 'p4steplab' }), slot = h('div', { class: 'colstack' }), fig = h('div', { class: 'p4-fig' }); let k = 0;
-      const draw = done => fig.innerHTML = a4SVG({ vb: [380, 250], pts: P, lines: [{ a: v, b: x, k: 'ray', ext: 10 }, { a: v, b: y, k: 'ray', ext: 10 }], arcs: [{ v, a: x, b: y, reflex: true, r: 24, lab: done ? a + '°' : '?' }], prot: { c, rot: 0, flip: true, R: 100 }, lab: { [v]: 90 } });
+      const draw = done => fig.innerHTML = a4SVG({ vb: [380, 250], pts: P, lines: [{ a: v, b: x, k: 'ray', ext: 10 }, { a: v, b: y, k: 'ray', ext: 10 }], arcs: [{ v, a: x, b: y, reflex: true, r: 24, lab: done ? a + '°' : '?' }], prot: { c, rot: 0, flip: true, R: 125 }, lab: { [v]: 90 } });
       const ask = () => { slot.innerHTML = ''; if (k === 0) { lab.innerHTML = '① มุมด้านล่างที่วัดด้วยไม้โพรแทรกเตอร์มีขนาดกี่องศา'; slot.append(h('div', { class: 'rowstack' }, answerBox({ ...ctx, check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(3); k = 1; ask(); } }, String(sm), { hint: 'อ่านสเกลที่เริ่ม 0 จากแขนที่ทับเส้นฐาน' }), h('span', { class: 'cap', style: { fontSize: '22px' } }, 'องศา'))); }
         else { lab.innerHTML = `② มุมกลับ = 360° − ${sm}° = ?`; slot.append(h('div', { class: 'rowstack' }, answerBox({ ...ctx, check: (ok, hn) => { if (ok) draw(true); ctx.check(ok, hn); } }, String(a), { hint: 'มุมกลับกับมุมที่วัดได้ รวมกันเป็น 360°' }), h('span', { class: 'cap', style: { fontSize: '22px' } }, 'องศา'))); } };
       me.reveal = () => { draw(true); lab.innerHTML = `มุมกลับ = 360° − ${sm}° = <b>${a}°</b>`; slot.innerHTML = ''; };

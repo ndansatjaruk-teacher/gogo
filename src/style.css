@@ -6007,3 +6007,4 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .exam-card.xpicl:has(svg.k1fig){position:relative}.exam-card.xpicl:has(svg.k1fig) > .boss-card.mini{position:absolute;right:14px;bottom:10px;z-index:2} /* v489 ข้อเสนอ: บอสลำน้ำกราฟ — ตัวละครบอสย้ายไปมุมขวาล่าง (ที่ว่าง) กราฟจึงสูงได้มากขึ้น */
 .exam-card.xpicl .xfigl:has(svg.k1fig){width:min(54cqw,620px)}
 .exam-card.xpicl .xfigl svg.k1fig{max-height:min(420px,58vh)}
+.gch-svg .gv-in{fill:#2B2550;font-weight:800}
