@@ -86,6 +86,15 @@ const TX_KIND = ['การเลื่อนขนาน', 'การสะท�
    ========================================================= */
 /* ① รู้จักการแปลงทางเรขาคณิต */
 const txKindPic = k => k === 0 ? txPair('tr', { dx: txR(6, 8), dy: txR(-1, 1), la: '', lb: '' }) : k === 1 ? txPair('ref', { m: 6.5, la: '', lb: '' }) : txPair('rot', { dot: false, la: '', lb: '' });
+/* v487 (ผู้ใช้ขอ: ข้อที่พูดถึง "รูปนี้" ต้องมีรูปให้ดู) — สามเหลี่ยม ABC กับภาพ A′B′C′ บนตาราง: หมุน 180° (บอกความยาว AB) · สะท้อน (บอกมุม B) */
+function txTriFig(kind, v) { const G = txGrid(13, 6, { U: 34 }), A = [1, 1], B = [5, 1], C = kind === 'rot' ? [2, 4] : [B[0] + 3 * Math.cos(Math.PI - v * Math.PI / 180), B[1] + 3 * Math.sin(Math.PI - v * Math.PI / 180)], T = [A, B, C];
+  const f = kind === 'rot' ? TX.h([6.5, 3]) : TX.vx(6.5), I = T.map(f), L = ['A', 'B', 'C'], cen = P => [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3];
+  const labs = (P, col, pr) => { const c = cen(P); return P.map((p, i) => { const dx = p[0] - c[0], dy = p[1] - c[1], d = Math.hypot(dx, dy) || 1; return txT(G.X(p[0]) + dx / d * 16, G.Y(p[1]) - dy / d * 16 + 6, L[i] + pr, col, 'tx-lb'); }).join(''); };
+  const mid = (P, i, j, t, col) => { const m = [(P[i][0] + P[j][0]) / 2, (P[i][1] + P[j][1]) / 2], c = cen(P), s = m[1] < c[1] ? 22 : -10; return txT(G.X(m[0]), G.Y(m[1]) + s, t, col, 'tx-lb'); };
+  const arc = (P, col, t) => { const b = P[1], u = [P[0][0] - b[0], P[0][1] - b[1]], w = [P[2][0] - b[0], P[2][1] - b[1]], nu = Math.hypot(...u), nw = Math.hypot(...w), r = .75, p1 = [b[0] + u[0] / nu * r, b[1] + u[1] / nu * r], p2 = [b[0] + w[0] / nw * r, b[1] + w[1] / nw * r], cr = u[0] * w[1] - u[1] * w[0];
+    const bis = [u[0] / nu + w[0] / nw, u[1] / nu + w[1] / nw], nb = Math.hypot(...bis) || 1; return `<path d="M${a4n(G.X(p1[0]))} ${a4n(G.Y(p1[1]))} A${a4n(r * G.U)} ${a4n(r * G.U)} 0 0 ${cr > 0 ? 0 : 1} ${a4n(G.X(p2[0]))} ${a4n(G.Y(p2[1]))}" fill="none" stroke="${col}" stroke-width="2.2"/>` + txT(G.X(b[0] + bis[0] / nb * 1.45), G.Y(b[1] + bis[1] / nb * 1.45) + 6, t, col, 'tx-lb'); };
+  const more = kind === 'rot' ? mid(T, 0, 1, `${v} ซม.`, TXC.a) + mid(I, 0, 1, '?', TXC.b) : arc(T, TXC.a, `${v}°`) + arc(I, TXC.b, '?') + `<path d="M${G.X(6.5)} ${G.Y(0)} V${G.Y(6)}" stroke="${TXC.line}" stroke-width="3" stroke-dasharray="9 6"/>`;
+  return txGSvg(G, txShape(G, T, TXC.a, TXC.af) + txShape(G, I, TXC.b, TXC.bf) + labs(T, TXC.a, '') + labs(I, TXC.b, '′') + more); }
 const txG1 = () => { const k = txR(0, 2), k2 = (k + txR(1, 2)) % 3, len = txR(3, 9), ang = txP([35, 40, 55, 70, 110]);
   const real = txP([['การเคลื่อนที่ของเข็มนาฬิกา', 2], ['เงาของต้นไม้ในน้ำนิ่ง', 1], ['ลิฟต์ที่เลื่อนขึ้นตรง ๆ', 0], ['บานประตูที่เปิดออก', 2], ['ภาพในกระจกเงา', 1], ['ลิ้นชักที่ดึงออกมา', 0]]);
   const T = [[2, 1], [5, 1], [3, 4]], P = txPl({ r: 6, W: 360, H: 360 });
@@ -94,8 +103,8 @@ const txG1 = () => { const k = txR(0, 2), k2 = (k + txR(1, 2)) % 3, len = txR(3,
     txOpt('kind2', { q: 'รูปสีชมพูได้จากการแปลงรูปสีฟ้าแบบใด', fig: txKindPic(k2).svg, opts: TX_KIND, right: TX_KIND[k2], hint: 'ดูว่ารูปหันไปทางเดิม กลับด้าน หรือหมุนไป', sig: 'k2' + k2, diff: 2 }),
     txOpt('real', { q: `"${real[0]}" เป็นการแปลงแบบใด`, opts: TX_KIND, right: TX_KIND[real[1]], hint: 'เลื่อนตรงไปทางเดียว = เลื่อนขนาน · กลับด้านเหมือนกระจก = สะท้อน · วนรอบจุด = หมุน', sig: real[0], diff: 2 }),
     txTF('ภาพที่ได้จากการเลื่อนขนาน การสะท้อน และการหมุน มีขนาดและรูปร่างเท่ากับรูปต้นแบบ', true, 'ทั้งสามแบบเปลี่ยนแค่ตำแหน่งหรือทิศทาง รูปต้นแบบกับภาพจึงเท่ากันทุกประการ', 2),
-    txNum('len', { q: `ด้าน AB ของรูปต้นแบบยาว ${len} ซม. เมื่อหมุนรูปนี้ ด้าน A′B′ ยาวกี่เซนติเมตร`, a: len, unit: 'ซม.', hint: 'การหมุนไม่เปลี่ยนความยาวด้าน', sig: len, diff: 3 }),
-    txNum('ang', { q: `มุม B ของรูปต้นแบบกาง ${ang}° เมื่อสะท้อนรูปนี้ มุม B′ กางกี่องศา`, a: ang, unit: 'องศา', hint: 'การสะท้อนไม่เปลี่ยนขนาดของมุม', sig: ang, diff: 3 }),
+    txNum('len', { q: `หมุนรูปสีฟ้า 180° ได้รูปสีชมพู ด้าน A′B′ ยาวกี่เซนติเมตร`, fig: txTriFig('rot', len), a: len, unit: 'ซม.', hint: 'การหมุนไม่เปลี่ยนความยาวด้าน', sig: len, diff: 3 }),
+    txNum('ang', { q: `สะท้อนรูปสีฟ้าข้ามเส้นประ ได้รูปสีชมพู มุม B′ กางกี่องศา`, fig: txTriFig('ref', ang), a: ang, unit: 'องศา', hint: 'การสะท้อนไม่เปลี่ยนขนาดของมุม', sig: ang, diff: 3 }),
     txOpt('corr', { q: 'สามเหลี่ยม A′B′C′ เป็นภาพของสามเหลี่ยม ABC ด้านใดสมนัยกับด้าน BC', fig: txSvg(P, txPoly(P, T, TXC.a, TXC.af, ['A', 'B', 'C']) + txPoly(P, T.map(TX.ry()), TXC.b, TXC.bf, ['A′', 'B′', 'C′'])), opts: ['B′C′', 'A′B′', 'A′C′'], right: 'B′C′', hint: 'จุด B สมนัยกับ B′ และจุด C สมนัยกับ C′', sig: 'c', diff: 3 }),
     txOpt('flip', { q: 'การแปลงใดทำให้รูป "กลับด้าน" เหมือนมองในกระจกเงา', opts: TX_KIND, right: 'การสะท้อน', hint: 'นึกถึงมือขวาในกระจกที่กลายเป็นมือซ้าย', sig: 'f', diff: 3 }),
     txTF('การหมุนทำให้รูปกลับด้านซ้ายเป็นขวา', false, 'การหมุนแค่หันรูปไปคนละทิศ ไม่กลับด้าน (การสะท้อนจึงกลับด้าน)', 4),

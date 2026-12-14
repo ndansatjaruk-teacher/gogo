@@ -423,9 +423,9 @@ Object.assign(Q, {
     return { prompt: `แตะเลือก<span class="hl">พหุคูณร่วม</span>ของ ${h6and(nums)} ทั้งหมด (ไม่เกิน ${upto})`, say: `แตะเลือกพหุคูณร่วมของ ${nums.join(' และ ')}`,
       mount(bd, ctx) { bd.append(h6multi(ctx, L, C, `พหุคูณร่วมต้องหารด้วย${h6and(nums)}ได้ลงตัวทุกจำนวน`)); } };
   },
-  hTF({ text, ok, why }) {
+  hTF({ text, ok, why, fig }) { /* v487 (ผู้ใช้ขอ): ข้อถูก/ผิดที่ถามจากกราฟหรือรูป ต้องมีรูปให้ดู — fig อยู่ซ้าย ตัวเลือกขวา */
     return { mx: { k: 'tf', text, ok, why }, prompt: `“${String(text).replace(/ ([−+×÷=]) /g, '\u00A0$1\u00A0').replace(/\([^()<>]{1,18}\)/g, m => `<span style="white-space:nowrap">${m}</span>`)}” ข้อความนี้<span class="hl">ถูกต้อง</span>หรือไม่` /* v467 (ผู้ใช้ขอ): ข้อความกับคำถามอยู่ด้วยกันที่หัว */, say: `${speakText(text)} ถูกต้องหรือไม่`,
-      mount(bd, ctx) { bd.append(h('div', { class: 'colstack' }, choices(ctx, [{ value: 'y', label: '✓ ถูกต้อง' }, { value: 'n', label: '✗ ไม่ถูกต้อง' }], ok ? 'y' : 'n', { hint: why })));
+      mount(bd, ctx) { bd.append(h('div', { class: 'colstack' }, fig ? h('div', { class: 'tf-fig', html: fig }) : '', choices(ctx, [{ value: 'y', label: '✓ ถูกต้อง' }, { value: 'n', label: '✗ ไม่ถูกต้อง' }], ok ? 'y' : 'n', { hint: why })));
         bd.querySelectorAll('.opt').forEach(o => o.classList.add('fopt', 'txt')); } };
   },
   hNum({ q, head, a, hint, say: sy }) {

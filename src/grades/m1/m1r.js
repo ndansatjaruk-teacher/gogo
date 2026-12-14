@@ -17,7 +17,7 @@ const rpFracT = (n, d) => { const g = rpGcd(n, d), a = n / g, b = d / g; return 
 const rpSimp = (...a) => { const g = a.reduce((x, y) => rpGcd(x, y)); return a.map(x => x / g); };
 const rpNm = (k = 1) => shuffle(MI_NM).slice(0, k);
 const rpSay = t => miSay(String(t).replace(/<span class="fq"><i>([^<]*)<\/i><i>([^<]*)<\/i><\/span>/g, ' เศษ $1 ส่วน $2 ').replace(/<[^>]+>/g, ' ').replace(/(\d)\s*:\s*(?=\d)/g, '$1 ต่อ ').replace(/%/g, ' เปอร์เซ็นต์ ').replace(/(\d)\/(\d)/g, '$1 ส่วน $2'));
-const rpTF = (text, ok, why) => Q.hTF({ text, ok: !!ok, why });
+const rpTF = (text, ok, why, fig) => Q.hTF({ text, ok: !!ok, why, fig });
 const RP_C = { o: '#F08A24', b: '#2F8FDB', p: '#E5487A', g: '#2FAF7C', v: '#7C5CE0', y: '#F3C548', ink: '#2B2550' };
 
 /* ---------- icons (svg) ---------- */

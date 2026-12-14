@@ -5927,7 +5927,7 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .screen.result:not(.boss-result) .sub{padding:4px 16px;border-radius:999px;background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--ink)}
 
 /* v482 (ผู้ใช้ขอ): คำอธิบายด้านขวาของหน้าลงมือเอง (แตะชิป) ตัวใหญ่ขึ้น อ่านง่าย */
-.sidelay > .sidecol > .fnote.word{font-size:clamp(24px,2.8cqw,32px)!important;line-height:1.45}
+.sidelay > .sidecol > .fnote.word{font-size:clamp(20px,2.3cqw,26px)!important;line-height:1.45} /* v487 (ผู้ใช้ขอ): ใหญ่ไป — ลดลงครึ่งทาง */
 .t3m-dur{display:inline-flex;gap:.3em;align-items:baseline;padding:2px 12px;border-radius:12px;background:#FFF6DC;box-shadow:inset 0 0 0 2px #FFD45C}.t3m-dur big{font-size:1.9em;line-height:1;font-family:var(--font-num)}.t3m-h{color:#2F7BC0}.t3m-m{color:#C9640E}
 .e4w-zf{display:flex;flex-direction:column;align-items:center;max-width:none}
 .k3st2 .e4w-fig .p4col{font-size:clamp(24px,min(4.4cqw,4.6vh),44px)}
@@ -5975,3 +5975,23 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .ql-side2 > .ql-s2o .opts,.ql-side2 > .ql-s2o.opts{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:10px!important;grid-template-columns:none!important}
 .ql-side2 > .ql-s2o .opts .opt,.ql-side2 > .ql-s2o.opts .opt{font-size:clamp(19px,2.2cqw,25px)!important;min-height:50px;white-space:normal!important;justify-content:flex-start;text-align:left;padding:8px 18px}
 .ql-side2 > .ql-s2f{position:relative;z-index:0}
+/* v487 (ผู้ใช้ขอ): ลำน้ำกราฟ (ม.1 บทที่ 8) ในเกม — กราฟใหญ่ เห็นชัด ตาราง/รูปตัวเลือกใหญ่ แตะง่าย */
+.k1g .k1fig,.k1g .tg-fig .k1fig,.k1g .colstack > .tg-fig .k1fig,.k1g .tg-left .tg-fig .k1fig{width:min(600px,48vw);max-width:none;max-height:min(64cqh,400px)}
+.k1g .tf-fig .k1fig{width:min(600px,48vw)}
+.k1g .k1brd{width:auto;display:inline-block}
+.k1g .k1brd svg{height:min(325px,50vh);width:auto;max-width:min(620px,56vw);max-height:none}
+.k1g .k1tab{font-size:clamp(18px,2.3cqw,26px)}
+.k1g .k1tab th,.k1g .k1tab td{padding:8px 14px;min-width:46px}
+.k1g .k1mini{width:min(210px,18vw);height:auto}
+.k1g .k1pk b{font-size:20px}
+.k1g .k1opts{gap:14px}
+.k1g .k1side .k1tab,.k1g .tg-story .k1tab{margin:4px auto}
+.k1g .ql-side .k1fig{width:min(680px,56vw);max-height:none}
+.k1g .k1tab{font-size:26px}
+.k1g .tg-qrow:has(.k1fig) .opt:not(.fopt),.k1g .ql-side2 .opt:not(.fopt){font-size:24px!important;min-height:50px}
+.k1g .ql-side .mi-kp,.k1g .ql-side .mi-ansrow{zoom:.8}
+.k1g .tg-left .tg-fig .k1fig{width:min(520px,44vw);max-height:min(300px,44vh)}
+.k1g .ql-s2f .k1fig{width:min(540px,46vw);max-height:min(380px,56vh)}
+.k1g .tg-qrow > .tg-fig + .opts{display:flex!important;flex-direction:column!important;flex-wrap:nowrap;align-items:stretch;width:auto;min-width:min(240px,26vw);max-width:min(460px,40vw);gap:12px;margin-left:clamp(30px,5vw,70px)}
+.k1g .tg-qrow > .tg-fig + .opts .opt{justify-content:flex-start;text-align:left;white-space:normal;padding:8px 18px}
+.k1g .k1row > .tg-left{max-width:34vw;flex:0 1 auto}

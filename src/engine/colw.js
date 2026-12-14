@@ -1,3 +1,11 @@
+/* v487 (ผู้ใช้ขอ): ตั้งบวกสองจำนวน — จำนวนที่มีหลักมากกว่าอยู่บน (4 + 23 → ตั้ง 23 บน 4 ล่าง) และโจทย์เขียนเรียงตามนั้น (23 + 4) · ข้อ "ตรวจ…" ที่บอกลำดับไว้ไม่สลับ */
+function cwBigTop(nums, op, prompt, say) { const dg = n => String(Math.floor(Math.abs(Number(String(n).replace(/,/g, ''))))).length;
+  if (op !== '+' || !nums || nums.length !== 2 || dg(nums[0]) >= dg(nums[1]) || /ตรวจ/.test(String(prompt || ''))) return { nums, prompt, say };
+  const [a, b] = nums, esc = t => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), forms = n => { const v = Number(String(n).replace(/,/g, '')); return [...new Set([String(n), v.toLocaleString('en-US'), String(v)])]; };
+  const sw = (t, A, B, mid) => { if (!t) return t; for (const fa of A) for (const fb of B) { const re = new RegExp('(?<![\\d.,])' + esc(fa) + mid + esc(fb) + '(?![\\d.,]*\\d)'); if (re.test(t)) return t.replace(re, m => fb + m.slice(fa.length, m.length - fb.length) + fa); } return t; };
+  prompt = sw(prompt, forms(a), forms(b), '(?:\\s|&nbsp;|\u00a0)*\\+(?:\\s|&nbsp;|\u00a0)*');
+  if (typeof say === 'string' && typeof thaiWords === 'function') { const ta = thaiWords(Number(String(a).replace(/,/g, ''))), tb = thaiWords(Number(String(b).replace(/,/g, ''))); say = say.replace(`${ta} บวก ${tb}`, `${tb} บวก ${ta}`).replace(`${ta} บวกกับ ${tb}`, `${tb} บวกกับ ${ta}`); }
+  return { nums: [b, a], prompt, say }; }
 /* =========================================================
    v111 (ผู้ใช้ขอ): ทุกเรื่องที่ "ตั้งบวก ตั้งลบ ตั้งคูณ" ใช้กระดานเดียวกับ ป.4 ทศนิยม ด่าน 7
    Q.colW({ nums, op, prompt, say, sig }) — the child works ON the column like on paper:
@@ -88,7 +96,7 @@ function colWork(bd, ctx, o) {
 /* v188: กระดานหน่วยผสมในเกม — keypad ขวา · lab (ถ้ามี) ไว้บนสุดของคอลัมน์ขวา */
 function cwMount(el, ctx, o, lab) { el.classList.add('w2cw'); colWork(el, ctx, o); const R = el.querySelector('.g4sd-r'); if (R && lab) R.prepend(lab); return el; }
 Object.assign(Q, {
-  colW({ nums, op, prompt, say, sig, plain, ...rest }) { /* plain: ไม่มีช่องทด / ไม่ให้กระจาย (ด่านที่ยังไม่เรียนทด) */ const vb = op === '+' ? 'บวก' : op === '−' ? 'ลบ' : 'คูณ', p = op === '×' ? 0 : Math.max(...nums.map(cwPl)), eq = nums.map(s => cwFmt(cwInt(s, p), p)).join(` ${op} `);
+  colW({ nums, op, prompt, say, sig, plain, ...rest }) { /* plain: ไม่มีช่องทด / ไม่ให้กระจาย (ด่านที่ยังไม่เรียนทด) */ ({ nums, prompt, say } = cwBigTop(nums, op, prompt, say)); const vb = op === '+' ? 'บวก' : op === '−' ? 'ลบ' : 'คูณ', p = op === '×' ? 0 : Math.max(...nums.map(cwPl)), eq = nums.map(s => cwFmt(cwInt(s, p), p)).join(` ${op} `);
     return { prompt: prompt || `ตั้ง${vb} <b class="num">${eq}</b>`, say: say || `ตั้ง${vb} ${eq.replace(/,/g, '')}`, __sig: sig || `cw ${nums.join(op)}`, mount(bd, ctx) { colWork(bd, ctx, { nums, op, plain, ...rest }); } }; }
 });
 

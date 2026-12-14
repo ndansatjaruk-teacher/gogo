@@ -847,6 +847,7 @@ function qlSide2(body) { if (!body || body.__s2 || QL_S2_SKIP.has(typeof GAME_LI
   if (!pics.length) return; const [pic, pr] = pics.sort((a, b) => b[1].width * b[1].height - a[1].width * a[1].height)[0], vb = pic.viewBox && pic.viewBox.baseVal, asp = vb && vb.width ? vb.height / vb.width : pr.height / pr.width;
   if (asp < .42) return; let P = pic.parentElement; while (P && P !== body && !P.contains(op)) P = P.parentElement; if (!P || P.clientWidth < 640) return;
   const kid = e => { while (e && e.parentElement !== P) e = e.parentElement; return e; }, F = kid(pic), O = kid(op), K = [...P.children]; if (!F || !O || F === O || K.indexOf(F) > K.indexOf(O)) return;
+  if (F.matches('.sentence') || F.querySelector('.blank, .ix-dz, .ans-slot')) return; /* v487 (ผู้ใช้ขอ): ประโยคเปรียบเทียบที่มีช่องว่าง (ก ? ข) ต้องอ่านเป็นแถวเดียว — คงแบบเดิม */
   body.__s2 = 1; const mid = K.slice(K.indexOf(F) + 1, K.indexOf(O) + 1); P.classList.add('ql-side2'); F.classList.add('ql-s2f'); F.style.gridRow = `span ${mid.length}`; mid.forEach(e => e.classList.add('ql-s2o'));
   requestAnimationFrame(() => { if (body.scrollHeight > body.clientHeight + 4 || body.scrollWidth > body.clientWidth + 4) { P.classList.remove('ql-side2'); F.classList.remove('ql-s2f'); F.style.gridRow = ''; mid.forEach(e => e.classList.remove('ql-s2o')); } }); }
 function qLayout(body) {

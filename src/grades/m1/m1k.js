@@ -61,7 +61,7 @@ const k1Mini = (shape, o = {}) => { const P = k1Plane({ W: 150, H: 110, xr: o.xr
 /* ---------- question makers ---------- */
 const k1Num = (q, a, sig, diff, hint, o = {}) => Q.rpNum({ story: k1Nb(o.story), fig: o.fig, q: k1Nb(q), a, unit: o.unit, hint: k1Nb(hint), sig, diff });
 const k1Opt = (q, opts, sig, diff, hint, o = {}) => Q.rpOpt({ story: k1Nb(o.story), fig: o.fig, q: k1Nb(q), opts: opts.map(k1Nb), right: k1Nb(opts[0]), hint: k1Nb(hint), sig, diff });
-const k1TF = (text, ok, why, diff) => ({ ...rpTF(k1Nb(text), ok, k1Nb(why)), __diff: diff });
+const k1TF = (text, ok, why, diff, fig) => ({ ...rpTF(k1Nb(text), ok, k1Nb(why), fig), __diff: diff });
 /* pick a graph: options are small svg pictures */
 Q.k1Pick = ({ story, q, figs, right = 0, hint, sig, diff, labs }) => (q = k1Nb(q), story = k1Nb(story), { prompt: q, say: rpSaySt(story, q), ...rpMeta('k1k', { sig, q, diff }),
   mount(bd, ctx) { const L = labs || ['ก', 'ข', 'ค', 'ง', 'จ'], ops = shuffle(figs.map((f, i) => ({ value: String(i), f }))).map((o, k) => ({ value: o.value, node: h('span', { class: 'k1pk', html: o.f + `<b>${L[k]}</b>` }) })); /* ป้าย ก ข ค ง ตามตำแหน่ง — รูปที่มีแต่ X Y จะไม่ถูกมองว่าเป็นตัวเลือกซ้ำ */
@@ -108,7 +108,7 @@ const LESSONS_M1C8 = [
       k1Num(`จาก ${d.t[k]}.00 น. ถึง ${d.t[k + 3]}.00 น. อุณหภูมิเปลี่ยนไปกี่องศา (ลดลงตอบเป็นจำนวนลบ)`, d.v[k + 3] - d.v[k], `chg ${i}${k}`, 5, 'ค่าหลัง − ค่าก่อน', { fig: f, unit: 'องศา' }),
       k1Opt('ข้อมูลใด<b>เหมาะ</b>จะนำเสนอด้วยกราฟเส้นมากที่สุด', ['ความสูงของต้นไม้ที่วัดทุกสัปดาห์', 'ชื่อนักเรียนในห้อง', 'สีที่ชอบของเพื่อนแต่ละคน', 'ที่อยู่ของโรงเรียน'], 'which', 3, 'กราฟเส้นเหมาะกับข้อมูลที่เปลี่ยนไปตามเวลา'),
       k1Opt('ข้อดีของการนำเสนอด้วยกราฟคือข้อใด', ['เห็นการเปลี่ยนแปลงและแนวโน้มได้ทันที', 'ได้ค่าทุกค่าละเอียดกว่าตาราง', 'ไม่ต้องมีชื่อแกน', 'ใช้ได้กับข้อมูลทุกแบบ'], 'why', 3, 'มองภาพรวมได้เร็ว'),
-      k1TF(`ช่วง ${d.t[mx - 1 >= 0 ? mx - 1 : 0]}.00–${d.t[mx]}.00 น. อุณหภูมิเพิ่มขึ้น`, d.v[mx] > d.v[Math.max(0, mx - 1)], 'ดูว่าเส้นกราฟขึ้นหรือลง', 4),
+      k1TF(`ช่วง ${d.t[mx - 1 >= 0 ? mx - 1 : 0]}.00–${d.t[mx]}.00 น. อุณหภูมิเพิ่มขึ้น`, d.v[mx] > d.v[Math.max(0, mx - 1)], 'ดูว่าเส้นกราฟขึ้นหรือลง', 4, f),
       Q.k1Pick({ story: k1Tab([['เวลา (ชม.)', 0, 1, 2, 3], ['น้ำในถัง (ลิตร)', 10, 20, 30, 40]]), q: 'กราฟใดตรงกับตาราง', figs: [k1Mini('up'), k1Mini('down'), k1Mini('flat'), k1Mini('zig')], hint: 'น้ำเพิ่มขึ้นเท่า ๆ กันทุกชั่วโมง', sig: 'tab', diff: 4 }),
       k1Num(`ช่วงเวลาใดอุณหภูมิเพิ่มขึ้นมากที่สุดใน 1 ชั่วโมง ให้ตอบเวลาเริ่มต้น (นาฬิกา)`, d.t[d.v.slice(1).map((v, q) => v - d.v[q]).reduce((b, v, q, A) => v > A[b] ? q : b, 0)], `rise ${i}`, 7, 'เส้นกราฟชันขึ้นมากที่สุดช่วงไหน', { fig: f, unit: 'นาฬิกา' })]; }),
 
@@ -346,6 +346,11 @@ const LESSONS_M1C8 = [
       k1Opt('ค่าโทรศัพท์แบบ ก 100 บาท + นาทีละ 1 บาท แบบ ข นาทีละ 2 บาท ถ้าโทร 150 นาที แบบใดถูกกว่า', ['แบบ ก', 'แบบ ข', 'เท่ากัน', 'บอกไม่ได้'], 'plan', 7, 'ก = 100 + 150 = 250 ข = 2 × 150 = 300'),
       k1Num('ค่าโทรศัพท์แบบ ก 100 บาท + นาทีละ 1 บาท แบบ ข นาทีละ 2 บาท โทรกี่นาทีค่าโทรสองแบบเท่ากัน', 100, 'equal', 8, '100 + x = 2x', { unit: 'นาที' })]; })
 ];
+/* v487: ตัดขอบว่างในรูปกราฟ (viewBox พอดีเนื้อรูป) → กราฟใหญ่ขึ้นในพื้นที่เท่าเดิม · กระดานแตะวางจุดวาดใหม่ทุกครั้งที่แตะ จึงจำ viewBox ไว้ที่กระดาน */
+function k1Tight(bd) { const go = () => bd.querySelectorAll('svg.k1fig').forEach(s => { const host = s.closest('.k1brd') || s; let vb = host.__vb; if (!vb) { try { const b = s.getBBox(); if (!b.width || !b.height) return; vb = host.__vb = [b.x - 8, b.y - 8, b.width + 16, b.height + 16].map(v => Math.round(v * 10) / 10).join(' '); } catch (e) { return; } } if (s.getAttribute('viewBox') !== vb) s.setAttribute('viewBox', vb); });
+  requestAnimationFrame(() => { if (!bd.isConnected) return; go(); new MutationObserver(go).observe(bd, { childList: true, subtree: true }); window.dispatchEvent(new Event('resize')); }); }
+/* v487 (ผู้ใช้ขอ: ลำน้ำกราฟ กราฟใหญ่ เห็นชัด กดง่าย) — ทุกข้อในเกมของบทนี้มี class k1g ให้ CSS ขยายกราฟ ตาราง และรูปตัวเลือก */
+LESSONS_M1C8.forEach(L => { const g = L.game; if (typeof g !== 'function') return; L.game = (...a) => (g(...a) || []).map(q => { if (!q || typeof q.mount !== 'function' || q.__k1g) return q; const m = q.mount; q.__k1g = 1; q.mount = function (bd, ctx) { bd.classList.add('k1g'); const r = m.call(this, bd, ctx); k1Tight(bd); return r; }; return q; }); });
 const k1G = (a, b) => b ? k1G(b, a % b) : a;
 /* ---------- boss 2819: v442 (ผู้ใช้ขอ) 30 ข้อ เรียงปานกลาง → ยาก แนวข้อสอบคู่อันดับและกราฟที่ผู้ใช้แนบ (เลือกตอบเท่านั้น) — เขียนใหม่ เปลี่ยนตัวเลข/สถานการณ์/กราฟทุกข้อ · ตัวเลือกผิด = ความผิดพลาดที่พบบ่อย (สลับสมาชิกตัวที่หนึ่ง–สอง สลับแกน อ่านค่าสะสมแทนผลต่าง นับเวลาจากคนแรก ฯลฯ) ---------- */
 const k1BFig = (o, inner) => { const P = k1Plane(o); return k1Svg(P, inner(P)); };
