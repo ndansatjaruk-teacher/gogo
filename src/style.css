@@ -5995,3 +5995,8 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .k1g .tg-qrow > .tg-fig + .opts{display:flex!important;flex-direction:column!important;flex-wrap:nowrap;align-items:stretch;width:auto;min-width:min(240px,26vw);max-width:min(460px,40vw);gap:12px;margin-left:clamp(30px,5vw,70px)}
 .k1g .tg-qrow > .tg-fig + .opts .opt{justify-content:flex-start;text-align:left;white-space:normal;padding:8px 18px}
 .k1g .k1row > .tg-left{max-width:34vw;flex:0 1 auto}
+/* v489 ข้อเสนอ: รากที่สองแบบเขียนจริง — ขีดคลุมตัวที่อยู่ใต้ราก */
+.rt{white-space:nowrap;display:inline-flex;align-items:flex-start}
+.rt-s{display:inline-block;transform:scaleY(1.12);transform-origin:bottom;margin-right:-.04em}
+.rt-r{border-top:max(1.5px,.075em) solid currentColor;padding:.02em .08em 0 .06em;margin-top:.08em;line-height:1.05}
+.exam-card.xside:has(.m3-box){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.exam-card.xside .xchart .m3-box{width:100%!important;max-width:none!important;max-height:none!important} /* v489 ข้อเสนอ: บอส 3619 ข้อแผนภาพกล่อง 2 ห้อง พอดีจอ ไม่ต้องเลื่อน */
