@@ -81666,6 +81666,10 @@ function cfTable(tb) {
   if (!hasSg) return;
   for (const r of R) { const f = r.cells[0]; r.appendChild(f); if (CF_OP.test((f.textContent || '').trim())) f.classList.add('cf-sg'); }
   tb.classList.add('cf-flip'); tb.__cfHTML = tb.innerHTML; }
+/* v484: เส้นใต้ของการตั้งหลัก — เส้นตรงแนวนอนใต้แถวล่าง (ไม่เกิน ~1.6 แถว) ยาวตั้งแต่ตำแหน่งเครื่องหมายเดิมจนสุดแถว */
+function cfUnder(svg, rL, rR, rowY, H) { const W = rR - rL;
+  return [...svg.querySelectorAll('path, line, rect')].some(e => { if (e.closest('defs')) return false; if (e.tagName === 'path' && /[CcQqAaSsTt]/.test(e.getAttribute('d') || '')) return false; /* เส้นโค้ง (ขีดเส้นใต้แบบโค้ง) ไม่ใช่เส้นใต้คำตอบ */ const r = e.getBoundingClientRect(); if (!r.width || r.height > Math.max(5, H * .18)) return false;
+    if (e.tagName === 'rect' && r.height > 4) return false; const cy = (r.top + r.bottom) / 2; return cy > rowY + H * .25 && cy < rowY + H * 1.7 && r.width >= W * .8 && r.left <= rL + H * .6 && r.right >= rR - H * .4 && r.left >= rL - H * 4.5 && r.right <= rR + H * 4.5; }); } /* เส้นยาวเกินแถวมาก (เส้นจำนวน แกน) ไม่ใช่เส้นใต้คำตอบ */
 function cfSvg(svg) {
   if (svg.querySelector('.cf-no') || svg.closest('.cf-no')) return;
   const all = [...svg.querySelectorAll('text')].filter(t => !t.children.length && !t.closest('defs, .r4d-tmp') && !t.__hid && t.style.visibility !== 'hidden'), /* v482: ข้อความของรูปก่อนหน้าที่กำลังจางหาย ไม่นับ (เคยทำให้ + ไปอยู่กลางแถว) */ ops = all.filter(t => !t.dataset.cf && CF_OP.test((t.textContent || '').trim())); if (!ops.length) return;
@@ -81681,6 +81685,7 @@ function cfSvg(svg) {
     const ups = T.filter(x => x.n && x.cy < rowY - H * 0.55 && x.cy > rowY - H * 2.6 && x.l > rL - H * 4 && x.r < rR + H * 1.2); if (!ups.length) continue;
     const aY = Math.max(...ups.map(x => x.cy)), arow = ups.filter(x => Math.abs(x.cy - aY) < H * 0.42), aR = Math.max(...arow.map(x => x.r));
     if (Math.abs(aR - rR) > H * 0.45) continue; /* หลักหน่วยของสองแถวตรงกัน = ตั้งหลักจริง (ไม่ใช่ประโยคแนวนอน) */
+    if (!cfUnder(svg, Math.min(rL, so.l), rR, rowY, H)) continue; /* v484 (ผู้ใช้ขอ): ต้องมีเส้นใต้คำตอบแบบตั้งหลักจริง — สมการแนวนอนบนกระดาน (2³ × 4² / = 2³ × (2²)²) ไม่ย้ายเครื่องหมาย */
     const nx = Math.max(rR, aR) + H * 0.55 + so.w / 2, ny = (rowY + aY) / 2, k = (() => { try { const b = o.getBBox(); return b.width ? b.width / so.w : 1; } catch (e) { return 1; } })();
     const dx = (nx - (so.l + so.r) / 2) * k, dy = (ny - so.cy) * k;
     o.dataset.ox = o.getAttribute('x') || ''; o.dataset.oy = o.getAttribute('y') || ''; o.setAttribute('x', +(o.getAttribute('x') || 0) + dx); o.setAttribute('y', +(o.getAttribute('y') || 0) + dy); o.classList.add('cf-sg'); o.dataset.cf = 1; }
