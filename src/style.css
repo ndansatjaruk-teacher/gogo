@@ -6007,3 +6007,7 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .exam-card.xpicl .xfigl:has(svg.k1fig){width:min(54cqw,620px)}
 .exam-card.xpicl .xfigl svg.k1fig{max-height:min(420px,58vh)}
 .gch-svg .gv-in{fill:#2B2550;font-weight:800}
+/* v489 ข้อเสนอ (ผู้ใช้ขอ: ตัวหนังสือบนแผนภูมิ/กราฟเล็ก) — แผนภูมิแท่ง/กราฟเส้น ป.4–ป.5 และกราฟสถิติ ม.ต้น ตัวใหญ่ขึ้นราว 25% */
+.gch-svg .gt{font-size:18px}.gch-svg .gc{font-size:18px}.gch-svg .gyn{font-size:17px}.gch-svg .gv{font-size:17px}.gch-svg .gl{font-size:17px}
+.m3-box .m3-ax,.m3-vbox .m3-ax,.s2-dot .m3-ax,.s2-hist .m3-ax{font-size:18px}.m3-box .m3-lb{font-size:17px}.m3-box .m3-nm,.s2-hist .m3-nm{font-size:17px}
+.s5mini .t9n,.t9fig .t9n{font-size:15px}
