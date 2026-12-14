@@ -25,8 +25,9 @@ const LSYD_HC = { v: '#7C5CE0', k: '#EC7F1E', c: '#1B8862', A: '#E5487A', B: '#2
 const lsydEqLay = (P, cx, fs) => { const W = P.map(([t, k]) => k === 'o' ? fs * 1.3 : String(t).length * fs * .62 + ('kvc'.includes(k) && k ? 12 : 2)); let x = cx - W.reduce((a, b) => a + b, 0) / 2; return P.map(([t, k], i) => { const c = x + W[i] / 2; x += W[i]; return { t, k, c, w: W[i] }; }); };
 const lsydEqTx = (it, y, fs, col) => `<text x="${it.c.toFixed(1)}" y="${y}" text-anchor="middle" style="font:900 ${fs}px var(--font-num);fill:${col}">${it.t}</text>`;
 const lsydEqBase = (P, cx, y, fs, cols = {}) => lsydEqLay(P, cx, fs).map(it => lsydEqTx(it, y, fs, cols[it.k] || H6C.ink)).join('');
-const lsydEqHi = (P, cx, y, fs, kind) => lsydEqLay(P, cx, fs).filter(it => it.k === kind).map(it => `<rect x="${(it.c - it.w / 2 + 2).toFixed(1)}" y="${(y - fs * .86).toFixed(1)}" width="${(it.w - 4).toFixed(1)}" height="${(fs * 1.14).toFixed(1)}" rx="9" fill="${LSYD_HC[kind]}" fill-opacity=".16" stroke="${LSYD_HC[kind]}" stroke-width="2.2"/>` + lsydEqTx(it, y, fs, LSYD_HC[kind])).join('');
-const lsydChip = (x, y, t, col, w = 104) => `<rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="15" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="2"/>` + lsydT(x, y + 5, t, col, 'lsyd-s');
+/* v488 (ผู้ใช้ขอ): ไม่ใช้พื้นหลังสี — ระบายด้วยสีตัวอักษรอย่างเดียว */
+const lsydEqHi = (P, cx, y, fs, kind) => lsydEqLay(P, cx, fs).filter(it => it.k === kind).map(it => lsydEqTx(it, y, fs, LSYD_HC[kind])).join('');
+const lsydChip = (x, y, t, col, w = 104) => lsydT(x, y + 5, t, col, 'lsyd-s lsyd-tag').replace('<text', '<text data-cbkeep="1"'); /* สีตามบทบาท (ตัวแปร/สัมประสิทธิ์/ค่าคงตัว) — ไม่ให้ระบบจำกัด 3 สีเปลี่ยน */
 /* ---------- ③ ตาราง → จุด → เส้นตรง ---------- */
 const LSYD_EQ = [{ t: 'x + y = 5', f: x => 5 - x, a: 1, b: 1, c: 5 }, { t: '2x + y = 6', f: x => 6 - 2 * x, a: 2, b: 1, c: 6 }, { t: 'x − y = 1', f: x => x - 1, a: 1, b: -1, c: 1 }];
 function lsydTableLab() { const P = LSYD_P();

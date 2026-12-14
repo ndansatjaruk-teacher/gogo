@@ -5995,3 +5995,4 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .k1g .tg-qrow > .tg-fig + .opts{display:flex!important;flex-direction:column!important;flex-wrap:nowrap;align-items:stretch;width:auto;min-width:min(240px,26vw);max-width:min(460px,40vw);gap:12px;margin-left:clamp(30px,5vw,70px)}
 .k1g .tg-qrow > .tg-fig + .opts .opt{justify-content:flex-start;text-align:left;white-space:normal;padding:8px 18px}
 .k1g .k1row > .tg-left{max-width:34vw;flex:0 1 auto}
+.lsyd-tag{font:800 17px var(--font)} /* v488: ป้ายไม่มีพื้นหลัง — ตัวหนาขึ้นแทน */

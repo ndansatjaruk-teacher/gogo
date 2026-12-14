@@ -16,7 +16,7 @@ function t3dTri(o) { let S = null; const W = o.W || 360, H = o.H || 240, ref = o
   const mid = (r, off = 24) => { const [p, q] = T3K[key(r)], M = [(S[p][0] + S[q][0]) / 2, (S[p][1] + S[q][1]) / 2], L = Math.hypot(M[0] - G[0], M[1] - G[1]) || 1; return [M[0] + (M[0] - G[0]) / L * off, M[1] + (M[1] - G[1]) / L * off]; };
   const hi = (r, col = TG_COL[role(r)], w = 8) => { const [p, q] = T3K[key(r)]; return `<path d="M${a4n(S[p][0])} ${a4n(S[p][1])} L${a4n(S[q][0])} ${a4n(S[q][1])}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity=".85"/>`; };
   const lab = (r, t, col = '#2B2550', off = 24, cls = '') => { const m = mid(r, off); return `<text x="${a4n(m[0])}" y="${a4n(m[1] + 7)}" text-anchor="middle" class="tg-sv ${cls}" style="fill:${col}">${t}</text>`; };
-  const chip = (r, off = 54, t) => { const ro = role(r), m = mid(r, off); return `<g class="tg-chip"><rect x="${a4n(m[0] - 27)}" y="${a4n(m[1] - 15)}" width="54" height="28" rx="14" fill="${TG_COL[ro]}"/><text x="${a4n(m[0])}" y="${a4n(m[1] + 6)}" text-anchor="middle">${t || TG_TH[ro]}</text></g>`; };
+  const chip = (r, off = 54, t) => { const ro = role(r), m = mid(r, off); return tgChipT(m[0], m[1], ro, t); };
   const arc = (V, col = '#F08A24', lb = '', r = 30) => { const oth = ['A', 'B', 'C'].filter(k => k !== V), u = q => { const d = Math.hypot(S[q][0] - S[V][0], S[q][1] - S[V][1]); return [(S[q][0] - S[V][0]) / d, (S[q][1] - S[V][1]) / d]; }, a = u(oth[0]), b = u(oth[1]), cr = a[0] * b[1] - a[1] * b[0], bis = [a[0] + b[0], a[1] + b[1]], bl = Math.hypot(...bis);
     return `<path d="M${a4n(S[V][0] + a[0] * r)} ${a4n(S[V][1] + a[1] * r)} A${r} ${r} 0 0 ${cr > 0 ? 1 : 0} ${a4n(S[V][0] + b[0] * r)} ${a4n(S[V][1] + b[1] * r)}" fill="none" stroke="${col}" stroke-width="3"/>` + (lb ? `<text x="${a4n(S[V][0] + bis[0] / bl * (r + 18))}" y="${a4n(S[V][1] + bis[1] / bl * (r + 18) + 7)}" text-anchor="middle" class="tg-ang" style="fill:${col}">${lb}</text>` : ''); };
   const at = (V, dx, dy, t, col = '#2B2550', cls = 'tg-sv') => `<text x="${a4n(S[V][0] + dx)}" y="${a4n(S[V][1] + dy)}" text-anchor="middle" class="${cls}" style="fill:${col}">${t}</text>`;
@@ -25,7 +25,7 @@ function t3dTri(o) { let S = null; const W = o.W || 360, H = o.H || 240, ref = o
 const t3dScn = (kind, o) => t3dIn(tgScn(kind, o));
 const t3dTx = (x, y, t, col = '#2B2550', cls = 'tg-sv', anc = 'middle') => `<text x="${a4n(x)}" y="${a4n(y)}" text-anchor="${anc}" class="${cls}" style="fill:${col}">${t}</text>`;
 const t3dLine = (a, b, col, w = 7) => `<path d="M${a4n(a[0])} ${a4n(a[1])} L${a4n(b[0])} ${a4n(b[1])}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity=".8"/>`;
-const t3dChipAt = (x, y, role) => `<g class="tg-chip"><rect x="${a4n(x - 27)}" y="${a4n(y - 15)}" width="54" height="28" rx="14" fill="${TG_COL[role]}"/><text x="${a4n(x)}" y="${a4n(y + 6)}" text-anchor="middle">${TG_TH[role]}</text></g>`;
+const t3dChipAt = (x, y, role) => tgChipT(x, y, role); /* v488: ไม่มีพื้นหลังสี */
 /* where things are in a tgScn picture (same numbers as tgScn) */
 const T3G = 230;
 const t3dKite = deg => { const r = deg * TG_RAD, A = [90, T3G - 20], K = [A[0] + 240 * Math.cos(r), A[1] - 240 * Math.sin(r)]; return { A, K, F: [K[0], A[1]] }; };

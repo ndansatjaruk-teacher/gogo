@@ -33,6 +33,8 @@ const TG_INV = { sin: 'cosec', cos: 'sec', tan: 'cot', cosec: 'sin', sec: 'cos',
 const TG_TH = { opp: 'ข้าม', adj: 'ชิด', hyp: 'ฉาก' };
 const TG_LONG = { opp: 'ด้านตรงข้ามมุม', adj: 'ด้านประชิดมุม', hyp: 'ด้านตรงข้ามมุมฉาก' };
 const TG_COL = { opp: '#E5487A', adj: '#2F8FDB', hyp: '#7C5CE0' };
+/* v488 (ผู้ใช้ขอ): ป้าย ข้าม/ชิด/ฉาก ไม่มีพื้นหลังสี — ตัวอักษรสีตามด้าน มีขอบขาวให้อ่านบนรูปได้ */
+const tgChipT = (x, y, role, t) => `<g class="tg-chip"><text x="${typeof a4n === 'function' ? a4n(x) : x}" y="${typeof a4n === 'function' ? a4n(y + 6) : y + 6}" text-anchor="middle" style="fill:${TG_COL[role]};font-size:17px" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" data-cbkeep="1">${t || TG_TH[role]}</text></g>`;
 const TG_SAYFN = { sin: 'ไซน์', cos: 'โคไซน์', tan: 'แทนเจนต์', cosec: 'โคเซแคนต์', sec: 'เซแคนต์', cot: 'โคแทนเจนต์' };
 const tgRole = (key, ref) => key === 'AB' ? 'hyp' : (key === 'BC') === (ref !== 'B') ? 'opp' : 'adj'; /* sides AB (hyp), BC, AC · right angle at C */
 const tgKeyOf = (role, ref) => role === 'hyp' ? 'AB' : (role === 'opp') === (ref !== 'B') ? 'BC' : 'AC';
@@ -78,7 +80,7 @@ function tgTriSVG(o = {}) {
   const sideTxt = {}; Object.entries(o.sides || {}).forEach(([k, t]) => { sideTxt[['AB', 'BC', 'AC'].includes(k) ? k : tgKeyOf(k, ref || 'A')] = t; });
   Object.entries(ends).forEach(([k, [p, q]]) => { const M = [(S[p][0] + S[q][0]) / 2, (S[p][1] + S[q][1]) / 2], d = u(G, M), role = ref ? tgRole(k, ref) : null, t = sideTxt[k];
     if (t != null && t !== '') g += `<text x="${M[0] + d[0] * 24}" y="${M[1] + d[1] * 24 + 7}" text-anchor="middle" class="tg-sv" style="fill:${o.col || hl.has(k) ? roleCol(k) : '#2B2550'}">${t}</text>`;
-    if (o.roles && role && (o.roles === true || o.roles.includes(role))) { const off = t != null && t !== '' ? 50 : 26, x = M[0] + d[0] * off, y = M[1] + d[1] * off; g += `<g class="tg-chip"><rect x="${x - 26}" y="${y - 15}" width="52" height="28" rx="14" fill="${TG_COL[role]}"/><text x="${x}" y="${y + 6}" text-anchor="middle">${TG_TH[role]}</text></g>`; }
+    if (o.roles && role && (o.roles === true || o.roles.includes(role))) { const off = t != null && t !== '' ? 50 : 26, x = M[0] + d[0] * off, y = M[1] + d[1] * off; g += tgChipT(x, y, role); }
     if (o.tap) g += `<path class="tg-hit" data-k="${k}" d="M${S[p]} L${S[q]}" stroke="transparent" stroke-width="34" stroke-linecap="round"/>`; });
   return `<svg class="tg-tri ${o.cls || ''}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}${o.extra ? o.extra(S) : ''}</svg>`;
 }
