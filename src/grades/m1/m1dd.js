@@ -47,7 +47,7 @@ const d1dChips = (y, list, cx = 180) => { const w = list.map(t => Math.max(54, e
 function d1dBB(svg, e, W, H) { const R = svg.getBoundingClientRect(); if (!R.width) { try { return e.getBBox(); } catch (_) { return null; } } const r = e.getBoundingClientRect(); if (!r.width && !r.height) { try { return e.getBBox(); } catch (_) { return null; } }
   const k = W / R.width, kh = H / R.height; return { x: (r.left - R.left) * k, y: (r.top - R.top) * kh, width: r.width * k, height: r.height * kh }; }
 function d1dPt(svg, e, q, W, H) { const R = svg.getBoundingClientRect(), m = e.getScreenCTM && e.getScreenCTM(); if (!R.width || !m) return [q.x, q.y]; const p = new DOMPoint(q.x, q.y).matrixTransform(m); return [(p.x - R.left) * W / R.width, (p.y - R.top) * H / R.height]; }
-const D1B_SIDE_G = new Set([1, 2, 3, 4, 5, 7, 8]); /* v471: ชั้นที่หน้าดูภาพเป็นแบบรูปซ้าย คำอธิบายขวา (ม.1) · v472: + ม.2 · v473: + ป.1 · v474: + ป.2 · v477: + ป.3 · v480: + ป.4 · v481: + ป.5 */
+const D1B_SIDE_G = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9]); /* v488: + ป.6 ม.3 */ /* v471: ชั้นที่หน้าดูภาพเป็นแบบรูปซ้าย คำอธิบายขวา (ม.1) · v472: + ม.2 · v473: + ป.1 · v474: + ป.2 · v477: + ป.3 · v480: + ป.4 · v481: + ป.5 */
 const d1bSideOn = () => { try { const L = typeof TEACH_LID !== 'undefined' && LESSONS.find(x => x.id === TEACH_LID), c = L && CITIES.find(c => c.id === L.city); return !!c && D1B_SIDE_G.has(c.grade); } catch (_) { return false; } };
 /* v471 (ผู้ใช้ขอ): กล่องสรุปท้ายหน้าดูภาพ ออกแบบเฉพาะหน้า (สั้น ๆ) — แถว: "= สมการ" ตัวใหญ่ · "> ข้อความเด่น" · "ซ้าย → ขวา" · "[ชิป] → [ชิป]" · "· หมายเหตุ" · สี {b:} ฟ้า {p:} ชมพู {g:} เขียว {o:} ส้ม {v:} ม่วง */
 const d1bCol = t => String(t).replace(/\{([bpgov]):([^{}]*)\}/g, (_, c, x) => `<span class="sc-${c}">${x}</span>`);
