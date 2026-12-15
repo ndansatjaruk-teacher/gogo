@@ -296,10 +296,39 @@ function miCardsFit(wrap) { let n = 0;
     wrap.style.setProperty('--fch', H + 'px'); if (typeof fitShrink === 'function') fitShrink(vis); /* ยังล้นที่ 120px → ระบบย่อทั้งหน้าเหมือนเดิม */
     if (!wrap.__ro && window.ResizeObserver) { let t = 0, w0 = vis.clientWidth, h0 = vis.clientHeight; wrap.__ro = new ResizeObserver(() => { if (vis.clientWidth === w0 && vis.clientHeight === h0) return; w0 = vis.clientWidth; h0 = vis.clientHeight; clearTimeout(t); t = setTimeout(() => { if (wrap.isConnected) go(); }, 150); }); wrap.__ro.observe(vis); } };
   requestAnimationFrame(() => requestAnimationFrame(go)); return wrap; }
-function miCards(list) {
+function miCardsOld(list) {
   return miCardsFit(h('div', { class: 'mi-cards mx', 'data-n': list.length }, ...list.map(([f, b, q]) => { const c = h('button', { class: 'mi-card fc' }, h('span', { class: 'f', html: f }), h('span', { class: 'b', html: `<i class="fc-q">${q ?? f}</i>${b}` })); /* q = หัวข้อด้านหลัง (ถ้าด้านหน้ามีรูป) */ /* v226 (ผู้ใช้ขอ): ด้านหลังยังมีข้อความด้านหน้า จะได้จำได้ว่าพูดถึงอะไร */
     c.onclick = e => { e.stopPropagation(); c.classList.toggle('flip'); sfx.pop(2); if (c.classList.contains('flip')) say(miSay(c.querySelector('.b').textContent), true); }; return c; })));
 }
+/* v491 ข้อเสนอ (ผู้ใช้ขอ): การ์ดพลิก ม.ต้น หลายแบบ — สลับด้วย MI_FC_V (หรือ window.__MIFC ตอนทดลอง)
+   A = การ์ดเดิมอ่านง่าย (หน้าขาว ขอบสี มีคำใบ้ “แตะเพื่อพลิก” ตัวนับ ✓) · B = สำรับทีละใบ (จำได้แล้ว / ดูอีกรอบ) · C = จับคู่หน้า–หลัง (นึกเองก่อนเห็นเฉลย) */
+let MI_FC_V = 'A';
+const MI_FC_COL = ['#2F7BC0', '#E5487A', '#1F9D6B', '#D9822B', '#7C5CE0', '#0E9AA7'];
+const miFcBack = (f, b, q) => `<i class="fc-q">${q ?? f}</i>${b}`;
+function miCards(list) { const v = (typeof window !== 'undefined' && window.__MIFC) || MI_FC_V;
+  if (v === 'B') return miDeck(list); if (v === 'C') return miMatch(list); if (v !== 'A') return miCardsOld(list);
+  const cnt = h('div', { class: 'fcA-cnt' }); let seen = new Set(); const up = () => { cnt.innerHTML = `พลิกดูแล้ว <b>${seen.size}</b> / ${list.length} ใบ`; };
+  const wrap = miCardsFit(h('div', { class: 'mi-cards mx fcA', 'data-n': list.length }, ...list.map(([f, b, q], k) => { const c = h('button', { class: 'mi-card fc', style: { '--fcc': MI_FC_COL[k % MI_FC_COL.length] } }, h('span', { class: 'f', html: `<span class="fcA-k">${f}</span><i class="fcA-hint">แตะเพื่อพลิก</i>` }), h('span', { class: 'b', html: miFcBack(f, b, q) }), h('i', { class: 'fcA-ok' }, '✓'));
+    c.onclick = e => { e.stopPropagation(); c.classList.toggle('flip'); sfx.pop(2); if (c.classList.contains('flip')) { seen.add(k); c.classList.add('seen'); up(); say(miSay(c.querySelector('.b').textContent), true); if (seen.size === list.length) sfx.ok(); } }; return c; }), cnt)); up(); return wrap; }
+function miDeck(list) { let q = list.map((_, i) => i); const done = new Set();
+  const stage = h('div', { class: 'fcB-stage' }), dots = h('div', { class: 'fcB-dots' }), row = h('div', { class: 'fcB-row' }), sum = h('div', { class: 'fcB-sum' }), tip = h('div', { class: 'fcB-tip' }, 'แตะการ์ดเพื่อพลิก');
+  const again = h('button', { class: 'btn fcB-again ia' }, '↺ ดูอีกรอบ'), ok = h('button', { class: 'btn fcB-yes ia' }, '✓ จำได้แล้ว'); row.append(again, ok);
+  const paint = () => { dots.innerHTML = list.map((_, i) => `<i class="${done.has(i) ? 'd' : ''} ${q[0] === i ? 'on' : ''}"></i>`).join(''); };
+  const show = () => { stage.innerHTML = ''; paint(); if (!q.length) { stage.remove(); row.remove(); tip.remove(); sum.innerHTML = list.map(([f, b, qq], i) => `<div class="fcB-si" style="--fcc:${MI_FC_COL[i % 6]}"><b>${qq ?? f}</b><span>${b}</span></div>`).join(''); sum.classList.add('on'); sfx.ok(); return; }
+    if (q.length > 2) stage.append(h('i', { class: 'fcB-g g2' })); if (q.length > 1) stage.append(h('i', { class: 'fcB-g g1' }));
+    const k = q[0], [f, b, qq] = list[k], c = h('button', { class: 'mi-card fc fcB-card', style: { '--fcc': MI_FC_COL[k % 6] } }, h('span', { class: 'f', html: `<span class="fcA-k">${f}</span><i class="fcA-hint">แตะเพื่อพลิก</i>` }), h('span', { class: 'b', html: miFcBack(f, b, qq) }));
+    c.onclick = e => { e.stopPropagation(); c.classList.toggle('flip'); sfx.pop(2); if (c.classList.contains('flip')) { row.classList.add('on'); tip.textContent = 'จำได้หรือยัง?'; say(miSay(c.querySelector('.b').textContent), true); } };
+    stage.append(c); row.classList.remove('on'); tip.textContent = `ใบที่ ${list.length - q.length + 1} — แตะการ์ดเพื่อพลิก`; };
+  const go = keep => { const k = q.shift(); if (keep) q.push(k); else done.add(k); sfx.pop(keep ? 1 : 4); const c = stage.querySelector('.fcB-card'); if (c) c.classList.add('out'); setTimeout(show, 260); };
+  again.onclick = e => { e.stopPropagation(); go(true); }; ok.onclick = e => { e.stopPropagation(); go(false); };
+  const wrap = h('div', { class: 'fcB' }, stage, tip, row, dots, sum); show(); return wrap; }
+function miMatch(list) { const n = list.length, order = list.map((_, i) => i).sort(() => Math.random() - .5); let pick = null, got = 0;
+  const L = h('div', { class: 'fcC-col' }), R = h('div', { class: 'fcC-col' }), out = h('div', { class: 'fcC-tip' }, 'แตะการ์ดซ้าย แล้วแตะคำอธิบายที่คู่กันทางขวา');
+  const lc = list.map(([f, b, q], i) => { const c = h('button', { class: 'fcC-l ia', style: { '--fcc': MI_FC_COL[i % 6] }, html: q ?? f }); c.onclick = e => { e.stopPropagation(); if (c.classList.contains('ok')) return; lc.forEach(x => x.classList.remove('sel')); c.classList.add('sel'); pick = i; sfx.pop(2); }; L.append(c); return c; });
+  order.forEach(i => { const [, b] = list[i], c = h('button', { class: 'fcC-r ia', html: b }); c.onclick = e => { e.stopPropagation(); if (c.classList.contains('ok') || pick == null) { if (pick == null) { out.textContent = 'แตะการ์ดทางซ้ายก่อน'; } return; }
+      if (pick === i) { c.classList.add('ok'); lc[i].classList.remove('sel'); lc[i].classList.add('ok'); c.style.setProperty('--fcc', MI_FC_COL[i % 6]); got++; sfx.pop(got + 3); say(miSay(`${(list[i][2] ?? list[i][0])} ${b}`), true); pick = null; out.innerHTML = got === n ? '<b>จับคู่ครบแล้ว</b>' : `ถูกต้อง! (${got}/${n})`; if (got === n) sfx.ok(); }
+      else { sfx.no(); c.classList.add('no'); setTimeout(() => c.classList.remove('no'), 450); out.textContent = 'ยังไม่ใช่ ลองอ่านอีกครั้ง'; } }; R.append(c); });
+  return h('div', { class: 'fcC' }, h('div', { class: 'fcC-cols' }, L, R), out); }
 /* sharing: tap each chip to deal it to the next group */
 function miShareSim(a, n) {
   const out = fNote(), pool = h('div', { class: 'mi-chips' }), groups = h('div', { class: 'mi-groups sm' }); let k = 0;
