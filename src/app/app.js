@@ -674,6 +674,10 @@ function teachHelp(vis, s, G) {
     out.push('ทำครบแล้วปุ่ม <b>ถัดไป</b> จะเปลี่ยนเป็นสีเขียว'); return out; };
   qHelp(vis, null, () => false, { teach: 1, guide, onOpen: () => { if (tgt && tgt.isConnected) { tgt.classList.remove('qh-target'); void tgt.offsetWidth; tgt.classList.add('qh-target'); setTimeout(() => tgt && tgt.classList.remove('qh-target'), 2000); } } });
 }
+/* v492 ข้อเสนอ (ผู้ใช้ขอ: หน้าลงมือเอง คำถามตัวเล็ก ยังไม่ทันโฟกัส) — คำสั่ง/โจทย์บรรทัดแรกตัวใหญ่ขึ้น และขึ้นก่อน กิจกรรมค่อยตามมา */
+function teachQFocus(vis, s) { if (!vis || !/ลงมือเอง/.test(String(s && s.t || ''))) return; vis.classList.add('vhands'); const cq = vis.querySelector('.cap'); if (!cq || cq.closest('.d1b, .tg-col')) return; /* หน้าภารกิจ (รูปซ้าย ขั้นตอนขวา) มีคำสั่งด้านขวาอยู่แล้ว */
+  cq.classList.add('cap-q'); const ex = cq.firstElementChild; if (ex && /pn-nw|nw|fx|ex/.test(ex.className || '') && cq.firstChild === ex) ex.classList.add('cap-ex');
+  vis.classList.add('qfocus'); setTimeout(() => vis.classList.remove('qfocus'), 1300); }
 function startTeach(li, at = 0, seen = false) {
   GAME_LID = 0;
   const L = LESSONS[li]; TEACH_LID = L.id; teachPractice(L); let i = at, dir = 1, gate = null; const doneSteps = new Set(seen ? L.teach.map((_, k) => k) : []);
@@ -715,7 +719,7 @@ function startTeach(li, at = 0, seen = false) {
     const card = h('div', { class: 'card stage-card teach-card', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, bub, vis);
     stage.append(h('div', { class: 'screen teach' + (dir < 0 ? ' back' : '') }, card, hint));
     if (i < L.teach.length) {
-      const s = L.teach[i]; window.__teachT = s.t; /* v471: หัวข้อหน้า (ให้ d1dBoardDo หาสรุปเฉพาะหน้า SB_FIN) */ bub.set(s.t, null, i === 0 ? 'wave' : 'happy'); /* v462 Stella โบกมือหน้าแรก */ window.__teachBub = bub; mountStep(s); say(s.s || s.t);
+      const s = L.teach[i]; window.__teachT = s.t; /* v471: หัวข้อหน้า (ให้ d1dBoardDo หาสรุปเฉพาะหน้า SB_FIN) */ bub.set(s.t, null, i === 0 ? 'wave' : 'happy'); /* v462 Stella โบกมือหน้าแรก */ window.__teachBub = bub; mountStep(s); say(s.s || s.t); teachQFocus(vis, s);
       if (vis.querySelector('.ia, button, canvas, .tappable')) bub.querySelector('.speech').insertBefore(h('button', { class: 'btn sm restart ia', 'aria-label': 'เริ่มใหม่', onclick: e => { e.stopPropagation(); sfx.page(); mountStep(s); vis.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 300 }); } }, icon('replay'), 'เริ่มใหม่'), bub.querySelector('.spk'));
       next.firstChild.textContent = 'ถัดไป';
     } else {

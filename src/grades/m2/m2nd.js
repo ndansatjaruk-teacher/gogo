@@ -64,7 +64,7 @@ function pndArea0(missions) { const O = [70, 46], X = 190, U = 30, W = 520, H = 
 function pndBox(rounds) {
   const wrap = pgdWrap(), out = fNote2(), area = h('div', { class: 'pnd-boxw' }); let r = 0;
   const play = () => { const [P, Q] = rounds[r], tbl = h('table', { class: 'pnd-box ia' }), fin = h('div', { class: 'pnd-line pnd-fin' }); let left = P.length * Q.length; const prods = [];
-    tbl.append(h('tr', null, h('th', { html: '×' }), ...Q.map((t, j) => h('th', { html: pnNw(pnTerm(t, true)) }))));
+    tbl.append(h('tr', null, h('th', { class: 'pnd-mul', html: 'คูณ' }), ...Q.map((t, j) => h('th', { html: pnNw(pnTerm(t, true)) }))));
     P.forEach((p, i) => tbl.append(h('tr', null, h('th', { html: pnNw(pnTerm(p, true)) }), ...Q.map((q, j) => h('td', null, h('button', { class: 'btn pnd-cell', onclick: e => { e.stopPropagation(); const b = e.currentTarget; if (b.disabled) return; b.disabled = true; const m = pnMulM(p, q); prods.push(m); b.innerHTML = pnNw(pnTerm(m, true)); b.dataset.k = pnKey(m); left--; sfx.pop(prods.length + 1);
       out.innerHTML = `${pnNw(pnTerm(p, true))} × ${pnNw(pnTerm(q, true))} = ${pnNw(pnTerm(m, true))}`;
       if (!left) { const keys = [...new Set(prods.map(pnKey))]; tbl.querySelectorAll('.pnd-cell').forEach(c => { c.style.background = PND_COL[keys.indexOf(c.dataset.k) % PND_COL.length]; });

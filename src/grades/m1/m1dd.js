@@ -68,6 +68,23 @@ function d1bFmt(t) { t = String(t || ''); if (t.replace(/<[^>]+>/g, '').length <
   const plain = t.replace(/<[^>]+>/g, ''), cl = plain.split(/,\s+(?!\d+(?:\s|$|,))/);
   if (cl.length >= 2 && cl.length <= 4 && cl.every(c => c.trim().length >= 6 && /[฀-๿=]/.test(c))) return out.replace(/,\s+(?!\d+(?:\s|$|,|<))(?![^<]*>)/g, ',<br>');
   return out; }
+/* v492 ข้อเสนอ (ผู้ใช้ขอ: สมการบนกระดานใช้สีด้วย แบบรูปส่วนประกอบของพหุนาม) — ม.ต้น: สมการที่มีตัวแปรบนกระดาน ระบายสีแต่ละพจน์ตามดีกรี
+   x³ ม่วง · x² ฟ้า · x เขียว · ค่าคงตัว ส้ม (พจน์คล้ายกันสีเดียวกันทุกบรรทัด) — ไม่แตะข้อความที่ระบบป้ายระบายไว้แล้ว และข้อความที่มีภาษาไทย */
+const D1B_DEG = ['#D9822B', '#1F9D6B', '#2F7BC0', '#7C5CE0'];
+const d1bDeg = t => { let d = 0; t.replace(/([a-z])([²³⁴]?)/g, (m, v, e) => { d += e === '²' ? 2 : e === '³' ? 3 : e === '⁴' ? 4 : 1; return m; }); return Math.min(d, 3); };
+function d1bTermsHTML(s) { /* แยกพจน์ระดับบนสุดด้วย + − = (นอกวงเล็บ) แล้วระบายตามดีกรี; ในวงเล็บระบายแยกพจน์ */
+  const out = []; let dep = 0, cur = '';
+  const flush = () => { if (!cur) return; const m = cur.match(/^(\s*)(.*?)(\s*)$/); const body = m[2]; if (!body) { out.push(cur); cur = ''; return; }
+    if (/[()]/.test(body)) { const pi = body.indexOf('('), pre = body.slice(0, pi), rest = body.slice(pi); out.push(m[1] + (pre && /[a-z\d]/.test(pre) ? `<tspan fill="${D1B_DEG[d1bDeg(pre)]}">${pre}</tspan>` : pre) + rest.replace(/\(([^()]*)\)/g, (a, inner) => '(' + d1bTermsHTML(inner) + ')') + m[3]); }
+    else out.push(m[1] + `<tspan fill="${D1B_DEG[d1bDeg(body)]}">${body}</tspan>` + m[3]); cur = ''; };
+  for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === '(') dep++; if (c === ')') dep--;
+    if (dep === 0 && /[+−=]/.test(c) && (c !== '−' || /\S/.test(cur))) { flush(); out.push(`<tspan fill="#2B2550">${c}</tspan>`); continue; }
+    if (dep === 0 && c === '−' && !/\S/.test(cur)) { cur += c; continue; } cur += c; }
+  flush(); return out.join(''); }
+function d1bDegCol(g) { if (!g || typeof document === 'undefined' || !['river', 'detect', 'polar'].includes(document.body.dataset.world)) return;
+  g.querySelectorAll('text').forEach(t => { if (t.querySelector('tspan[fill], tspan[style*=fill]') || t.closest('.rt-no')) return; const tx = t.textContent || ''; const fc = (getComputedStyle(t).fill || '').replace(/\s/g, ''); if (fc && !/^rgb\((43,37,80|0,0,0|46,42,82|44,39,82)\)$/.test(fc)) return; /* บรรทัดที่ผู้เขียนให้สีไว้แล้ว (มีความหมายในกระดานนั้น) คงเดิม */
+    if (tx.length > 42 || !/[xyab]/.test(tx) || /[฀-๿]/.test(tx) || !/\S\s*[+−]\s*\S/.test(tx) || /[<>≤≥]/.test(tx) || /(sin|cos|tan|sec|log)/.test(tx) || t.children.length) return;
+    t.innerHTML = d1bTermsHTML(tx.replace(/&/g, '&amp;')); t.setAttribute('data-cbkeep', '1'); }); }
 function d1dBoardDo(o) {
   const W = o.W || 400, H = o.H || 200, S = o.beats, F = () => window.__D1B_FAST || 1;
   const root = h('div', { class: 'd1b ia' }), bd = h('div', { class: 'd1b-bd', style: { maxWidth: `min(1000px, calc((100cqh - 112px) * ${(W / H).toFixed(3)}))` } }), /* v271: รูปทุกขนาด (กระดานของทุกบท) */ cap = h('div', { class: 'd1b-say' }),  dots = h('div', { class: 'd1b-dots' }, ...S.map(() => h('i')));
@@ -81,7 +98,7 @@ function d1dBoardDo(o) {
   /* v322 (ผู้ใช้ขอ): รูปใหม่ทั้งรูป (clear) ไม่วาดใหม่หมด — ชิ้นที่เหมือนเดิมทุกอย่างอยู่กับที่ ขึ้นเฉพาะชิ้นที่เพิ่ม/เปลี่ยน ชิ้นที่ไม่มีแล้วค่อย ๆ หายไป */
   const LEAF = 'path, line, polyline, polygon, rect, circle, ellipse, text, svg', leaf = g => { const big = [...g.querySelectorAll('.s9-svg')].filter(x => x.querySelectorAll('path, line, rect, circle, text').length > 24); return [...g.querySelectorAll(LEAF), ...big].filter(e => e.parentNode.closest('svg') === svg && !e.closest('defs, marker, clipPath, mask, pattern, symbol, linearGradient, radialGradient') /* v459: ลูกศร marker ของรูปเดิมไม่ถูกซ่อน */ && !e.closest('.d1b-live') && !big.some(x => x !== e && x.contains(e))); } /* v413: .d1b-live = ภาพที่เคลื่อนไหวเอง (ล้อกลิ้ง) ไม่ต้องให้ดินสอวาด */ /* v397 (ผู้ใช้ขอ — ดินสอบั๊ก): รูปที่ซ้อนเป็น <svg> (ไอคอน) และรูปละเอียดมาก (หน้าปัดเครื่องชั่ง > 24 ชิ้น) ขึ้นทั้งชิ้นทีเดียว ดินสอไม่ไล่ทีละขีด */, aSig = p => p.tagName + '[' + [...p.attributes].filter(a => a.name !== 'style').map(a => a.name + '=' + a.value).join(',') + ']';
   const sig = (e, root) => { let k = '', p = e.parentNode; while (p && p !== root && p.attributes) { k = aSig(p) + '>' + k; p = p.parentNode; } const c = e.cloneNode(true); c.removeAttribute('style'); return k + c.outerHTML; };
-  const ink = (s, old) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'd1b-ink'); g.innerHTML = s; lay.append(g); cbInk(svg); cbLimit(svg); /* v459 ระบบสี: ทาสีสมการใหม่ทั้งกระดานทุกขั้น (ป้ายที่เพิ่งขึ้นมีผลกับสมการก่อนหน้า) */ unOverlap(g); if (typeof sbKeys === 'function') sbKeys(g).forEach(([e, key]) => { e.__k = key; }); lay.append(g);
+  const ink = (s, old) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'd1b-ink'); g.innerHTML = s; lay.append(g); cbInk(svg); cbLimit(svg); d1bDegCol(g); /* v459 ระบบสี: ทาสีสมการใหม่ทั้งกระดานทุกขั้น (ป้ายที่เพิ่งขึ้นมีผลกับสมการก่อนหน้า) */ unOverlap(g); if (typeof sbKeys === 'function') sbKeys(g).forEach(([e, key]) => { e.__k = key; }); lay.append(g);
     const all = leaf(g); all.forEach(e => { e.__sig = sig(e, g); });
     let els = all; if (old) { const pool = new Map(); old.forEach(e => { if (!pool.has(e.__sig)) pool.set(e.__sig, []); pool.get(e.__sig).push(e); });
       els = all.filter(e => { const L = pool.get(e.__sig); if (!L || !L.length) return true; const o0 = L.pop(); o0.getAnimations && o0.getAnimations().forEach(a => a.cancel()); o0.style.visibility = 'hidden'; o0.__hid = 1; return false; });
