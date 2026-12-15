@@ -60,11 +60,11 @@ const d1bCard = rows => `<div class="sc">${rows.map(r => { r = String(r).replace
   return `<div class="sc-txt">${d1bCol(r)}</div>`; }).join('')}</div>`;
 /* v491 ข้อเสนอ (ผู้ใช้ขอ): คำอธิบายข้างกระดานตัดบรรทัดให้อ่านง่าย — สมการ/ตัวเลขกับหน่วยไม่แยกบรรทัด · ประโยคย่อยที่คั่นด้วย “, ” ขึ้นบรรทัดใหม่ · บรรทัดยาวพอ ๆ กัน (CSS balance) */
 const D1B_UNIT = '(?:ตัว|ผล|ชิ้น|คน|บาท|สตางค์|ซม\\.|มม\\.|กม\\.|ม\\.|เมตร|เซนติเมตร|องศา|ครั้ง|ช่อง|แถว|หลัก|เท่า|ส่วน|ลูก|ใบ|ดอก|เล่ม|วัน|นาที|ชั่วโมง|กก\\.|กรัม|ลิตร|มล\\.|ตร\\.ซม\\.|ตร\\.ม\\.|ลบ\\.ซม\\.|หน่วย|รูป|ด้าน|มุม|ข้อ|แท่ง|กล่อง|ถุง|คัน|ตัวที่|ก้อน)';
-const D1B_RX = new RegExp(`(?:[−-]?\\(?[\\dA-Za-zα-ωπ√][\\d,.²³′/]*%?°?\\)?)(?:\\s*[+−×÷=<>≠≈→:-]\\s*(?:[−-]?\\(?[\\dA-Za-zα-ωπ√?□][\\d,.²³′/]*%?°?\\)?))+(?:\\s*${D1B_UNIT})?|\\d[\\d,.]*%?°?\\s+${D1B_UNIT}|(?:=|→)\\s*[^\\s<,]{1,8}`, 'g');
+const D1B_RX = new RegExp(`(?:[−-]?\\(?[\\dA-Za-zα-ωπ√][\\d,.²³′/]*%?°?\\)?)(?:\\s*[+−×÷=<>≠≈→-]\\s*(?:[−-]?\\(?[\\dA-Za-zα-ωπ√?□][\\d,.²³′/]*%?°?\\)?))+(?:\\s*${D1B_UNIT})?|\\d[\\d,.]*%?°?\\s+${D1B_UNIT}|\\d[\\d,.]*\\s+(?:กับ|และ|ถึง|หรือ)\\s+\\d[\\d,.]*|(?:=|→)\\s*[^\\s<,]{1,8}`, 'g');
 function d1bFmt(t) { t = String(t || ''); if (t.replace(/<[^>]+>/g, '').length < 22) return t;
   const parts = t.split(/(<[^>]+>)/); let depth = 0;
   const out = parts.map(seg => { if (seg.startsWith('<')) { depth += /^<\//.test(seg) ? -1 : (/\/>$/.test(seg) || /^<br/i.test(seg) ? 0 : 1); return seg; } if (depth > 0) return seg;
-    return seg.replace(D1B_RX, m => m.length <= 24 ? `<span class="d1b-nw">${m}</span>` : m); }).join('');
+    return seg.replace(D1B_RX, m => { const nw = x => x.length <= 22 ? `<span class="d1b-nw">${x}</span>` : x; if (m.length <= 16) return nw(m); return m.split(/(?=\s(?:=|→)\s)/).map(x => x.startsWith(' ') ? ' ' + nw(x.slice(1)) : nw(x)).join(''); }); }).join(''); /* สมการยาว: ตัดบรรทัดได้เฉพาะหน้า = หรือ → */
   const plain = t.replace(/<[^>]+>/g, ''), cl = plain.split(/,\s+(?!\d+(?:\s|$|,))/);
   if (cl.length >= 2 && cl.length <= 4 && cl.every(c => c.trim().length >= 6 && /[฀-๿=]/.test(c))) return out.replace(/,\s+(?!\d+(?:\s|$|,|<))(?![^<]*>)/g, ',<br>');
   return out; }
