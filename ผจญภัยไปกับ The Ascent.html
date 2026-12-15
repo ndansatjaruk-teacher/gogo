@@ -5934,7 +5934,7 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .screen.result:not(.boss-result) .sub{padding:4px 16px;border-radius:999px;background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--ink)}
 
 /* v482 (ผู้ใช้ขอ): คำอธิบายด้านขวาของหน้าลงมือเอง (แตะชิป) ตัวใหญ่ขึ้น อ่านง่าย */
-.sidelay > .sidecol > .fnote.word{font-size:clamp(24px,2.8cqw,32px)!important;line-height:1.45}
+.sidelay > .sidecol > .fnote.word{font-size:clamp(20px,2.3cqw,26px)!important;line-height:1.45} /* v487 (ผู้ใช้ขอ): ใหญ่ไป — ลดลงครึ่งทาง */
 .t3m-dur{display:inline-flex;gap:.3em;align-items:baseline;padding:2px 12px;border-radius:12px;background:#FFF6DC;box-shadow:inset 0 0 0 2px #FFD45C}.t3m-dur big{font-size:1.9em;line-height:1;font-family:var(--font-num)}.t3m-h{color:#2F7BC0}.t3m-m{color:#C9640E}
 .e4w-zf{display:flex;flex-direction:column;align-items:center;max-width:none}
 .k3st2 .e4w-fig .p4col{font-size:clamp(24px,min(4.4cqw,4.6vh),44px)}
@@ -5982,6 +5982,50 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .ql-side2 > .ql-s2o .opts,.ql-side2 > .ql-s2o.opts{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:10px!important;grid-template-columns:none!important}
 .ql-side2 > .ql-s2o .opts .opt,.ql-side2 > .ql-s2o.opts .opt{font-size:clamp(19px,2.2cqw,25px)!important;min-height:50px;white-space:normal!important;justify-content:flex-start;text-align:left;padding:8px 18px}
 .ql-side2 > .ql-s2f{position:relative;z-index:0}
+/* v487 (ผู้ใช้ขอ): ลำน้ำกราฟ (ม.1 บทที่ 8) ในเกม — กราฟใหญ่ เห็นชัด ตาราง/รูปตัวเลือกใหญ่ แตะง่าย */
+.k1g .k1fig,.k1g .tg-fig .k1fig,.k1g .colstack > .tg-fig .k1fig,.k1g .tg-left .tg-fig .k1fig{width:min(600px,48vw);max-width:none;max-height:min(64cqh,400px)}
+.k1g .tf-fig .k1fig{width:min(600px,48vw)}
+.k1g .k1brd{width:auto;display:inline-block}
+.k1g .k1brd svg{height:min(325px,50vh);width:auto;max-width:min(620px,56vw);max-height:none}
+.k1g .k1tab{font-size:clamp(18px,2.3cqw,26px)}
+.k1g .k1tab th,.k1g .k1tab td{padding:8px 14px;min-width:46px}
+.k1g .k1mini{width:min(210px,18vw);height:auto}
+.k1g .k1pk b{font-size:20px}
+.k1g .k1opts{gap:14px}
+.k1g .k1side .k1tab,.k1g .tg-story .k1tab{margin:4px auto}
+.k1g .ql-side .k1fig{width:min(680px,56vw);max-height:none}
+.k1g .k1tab{font-size:26px}
+.k1g .tg-qrow:has(.k1fig) .opt:not(.fopt),.k1g .ql-side2 .opt:not(.fopt){font-size:24px!important;min-height:50px}
+.k1g .ql-side .mi-kp,.k1g .ql-side .mi-ansrow{zoom:.8}
+.k1g .tg-left .tg-fig .k1fig{width:min(520px,44vw);max-height:min(300px,44vh)}
+.k1g .ql-s2f .k1fig{width:min(540px,46vw);max-height:min(380px,56vh)}
+.k1g .tg-qrow > .tg-fig + .opts{display:flex!important;flex-direction:column!important;flex-wrap:nowrap;align-items:stretch;width:auto;min-width:min(240px,26vw);max-width:min(460px,40vw);gap:12px;margin-left:clamp(30px,5vw,70px)}
+.k1g .tg-qrow > .tg-fig + .opts .opt{justify-content:flex-start;text-align:left;white-space:normal;padding:8px 18px}
+.k1g .k1row > .tg-left{max-width:34vw;flex:0 1 auto}
+.lsyd-tag{font:800 17px var(--font)} /* v488: ป้ายไม่มีพื้นหลัง — ตัวหนาขึ้นแทน */
+/* v489 ข้อเสนอ: รากที่สองแบบเขียนจริง — ขีดคลุมตัวที่อยู่ใต้ราก */
+.rt{white-space:nowrap;display:inline-flex;align-items:flex-start}
+.rt-s{display:inline-block;transform:scaleY(1.12);transform-origin:bottom;margin-right:-.04em}
+.rt-r{border-top:max(1.5px,.075em) solid currentColor;padding:.02em .08em 0 .06em;margin-top:.08em;line-height:1.05}
+.exam-card.xside:has(.m3-box){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.exam-card.xside .xchart .m3-box{width:100%!important;max-width:none!important;max-height:none!important} /* v489 ข้อเสนอ: บอส 3619 ข้อแผนภาพกล่อง 2 ห้อง พอดีจอ ไม่ต้องเลื่อน */
+/* v489 ข้อเสนอ: บอสลำน้ำกราฟ (2819) — กราฟใหญ่แบบในเกม */
+.exam-card .xchart svg.k1fig{width:min(560px,48vw);max-width:none;max-height:min(330px,48vh)}
+.exam-card.xpicl .xfigl svg.k1fig{width:100%;max-height:min(360px,52vh)}
+.exam-card.xpicl:has(svg.k1fig){position:relative}.exam-card.xpicl:has(svg.k1fig) > .boss-card.mini{position:absolute;right:14px;bottom:10px;z-index:2} /* v489 ข้อเสนอ: บอสลำน้ำกราฟ — ตัวละครบอสย้ายไปมุมขวาล่าง (ที่ว่าง) กราฟจึงสูงได้มากขึ้น */
+.exam-card.xpicl .xfigl:has(svg.k1fig){width:min(54cqw,620px)}
+.exam-card.xpicl .xfigl svg.k1fig{max-height:min(420px,58vh)}
+.gch-svg .gv-in{fill:#2B2550;font-weight:800}
+/* v489 ข้อเสนอ (ผู้ใช้ขอ: ตัวหนังสือบนแผนภูมิ/กราฟเล็ก) — แผนภูมิแท่ง/กราฟเส้น ป.4–ป.5 และกราฟสถิติ ม.ต้น ตัวใหญ่ขึ้นราว 25% */
+.gch-svg .gt{font-size:18px}.gch-svg .gc{font-size:18px}.gch-svg .gyn{font-size:17px}.gch-svg .gv{font-size:17px}.gch-svg .gl{font-size:17px}
+.m3-box .m3-ax,.m3-vbox .m3-ax,.s2-dot .m3-ax,.s2-hist .m3-ax{font-size:18px}.m3-box .m3-lb{font-size:17px}.m3-box .m3-nm,.s2-hist .m3-nm{font-size:17px}
+.s5mini .t9n,.t9fig .t9n{font-size:15px}
+
+/* v489 ข้อเสนอ (ผู้ใช้ขอ: ตารางร้อย ป.1 ช่องเล็ก กดยาก) — ตารางซ้ายเต็มความสูง ช่องใหญ่ขึ้นราว 1.5 เท่า ปุ่มและคำอธิบายย้ายไปขวา */
+.h100row{flex-wrap:nowrap;align-items:center;justify-content:center;gap:clamp(18px,3cqw,36px)}
+.h100row .h100{width:min(430px,48cqw);gap:3px;flex:none;grid-template-columns:repeat(10,minmax(0,1fr))}
+.h100row .h100 .hc{font-size:clamp(15px,1.9cqw,21px);border-radius:8px}
+.h100side{align-items:flex-start;gap:14px;max-width:300px}
+.h100side .h100out{text-align:left;line-height:1.5}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -10926,6 +10970,14 @@ Object.assign(Q, {
   }
 });
 
+/* v487 (ผู้ใช้ขอ): ตั้งบวกสองจำนวน — จำนวนที่มีหลักมากกว่าอยู่บน (4 + 23 → ตั้ง 23 บน 4 ล่าง) และโจทย์เขียนเรียงตามนั้น (23 + 4) · ข้อ "ตรวจ…" ที่บอกลำดับไว้ไม่สลับ */
+function cwBigTop(nums, op, prompt, say) { const dg = n => String(Math.floor(Math.abs(Number(String(n).replace(/,/g, ''))))).length;
+  if (op !== '+' || !nums || nums.length !== 2 || dg(nums[0]) >= dg(nums[1]) || /ตรวจ/.test(String(prompt || ''))) return { nums, prompt, say };
+  const [a, b] = nums, esc = t => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), forms = n => { const v = Number(String(n).replace(/,/g, '')); return [...new Set([String(n), v.toLocaleString('en-US'), String(v)])]; };
+  const sw = (t, A, B, mid) => { if (!t) return t; for (const fa of A) for (const fb of B) { const re = new RegExp('(?<![\\d.,])' + esc(fa) + mid + esc(fb) + '(?![\\d.,]*\\d)'); if (re.test(t)) return t.replace(re, m => fb + m.slice(fa.length, m.length - fb.length) + fa); } return t; };
+  prompt = sw(prompt, forms(a), forms(b), '(?:\\s|&nbsp;|\u00a0)*\\+(?:\\s|&nbsp;|\u00a0)*');
+  if (typeof say === 'string' && typeof thaiWords === 'function') { const ta = thaiWords(Number(String(a).replace(/,/g, ''))), tb = thaiWords(Number(String(b).replace(/,/g, ''))); say = say.replace(`${ta} บวก ${tb}`, `${tb} บวก ${ta}`).replace(`${ta} บวกกับ ${tb}`, `${tb} บวกกับ ${ta}`); }
+  return { nums: [b, a], prompt, say }; }
 /* =========================================================
    v111 (ผู้ใช้ขอ): ทุกเรื่องที่ "ตั้งบวก ตั้งลบ ตั้งคูณ" ใช้กระดานเดียวกับ ป.4 ทศนิยม ด่าน 7
    Q.colW({ nums, op, prompt, say, sig }) — the child works ON the column like on paper:
@@ -11016,7 +11068,7 @@ function colWork(bd, ctx, o) {
 /* v188: กระดานหน่วยผสมในเกม — keypad ขวา · lab (ถ้ามี) ไว้บนสุดของคอลัมน์ขวา */
 function cwMount(el, ctx, o, lab) { el.classList.add('w2cw'); colWork(el, ctx, o); const R = el.querySelector('.g4sd-r'); if (R && lab) R.prepend(lab); return el; }
 Object.assign(Q, {
-  colW({ nums, op, prompt, say, sig, plain, ...rest }) { /* plain: ไม่มีช่องทด / ไม่ให้กระจาย (ด่านที่ยังไม่เรียนทด) */ const vb = op === '+' ? 'บวก' : op === '−' ? 'ลบ' : 'คูณ', p = op === '×' ? 0 : Math.max(...nums.map(cwPl)), eq = nums.map(s => cwFmt(cwInt(s, p), p)).join(` ${op} `);
+  colW({ nums, op, prompt, say, sig, plain, ...rest }) { /* plain: ไม่มีช่องทด / ไม่ให้กระจาย (ด่านที่ยังไม่เรียนทด) */ ({ nums, prompt, say } = cwBigTop(nums, op, prompt, say)); const vb = op === '+' ? 'บวก' : op === '−' ? 'ลบ' : 'คูณ', p = op === '×' ? 0 : Math.max(...nums.map(cwPl)), eq = nums.map(s => cwFmt(cwInt(s, p), p)).join(` ${op} `);
     return { prompt: prompt || `ตั้ง${vb} <b class="num">${eq}</b>`, say: say || `ตั้ง${vb} ${eq.replace(/,/g, '')}`, __sig: sig || `cw ${nums.join(op)}`, mount(bd, ctx) { colWork(bd, ctx, { nums, op, plain, ...rest }); } }; }
 });
 
@@ -12676,7 +12728,7 @@ function chartSVG(spec, st = {}) {
     lines.forEach((ln, k) => s += `<text x="${cx}" y="${base + 22 + k * 17}" text-anchor="middle" class="gc${hl ? ' on' : ''}">${ln}</text>`); });
   // legend
   if (ns > 1) { let lx = W - MR - spec.series.reduce((a, se) => a + 34 + se.name.length * 10.5, 0); spec.series.forEach((se, si) => { const off = st.off && st.off.includes(si); s += `<g class="glg${off ? ' off' : ''}" data-s="${si}"><rect x="${lx - 6}" y="0" width="${34 + se.name.length * 10.5}" height="36" rx="8" fill="transparent"/><rect x="${lx}" y="10" width="16" height="16" rx="4" fill="${col(si)}"/><text x="${lx + 22}" y="23" class="gl">${se.name}</text></g>`; lx += 34 + se.name.length * 10.5; }); }
-  const lab = (x, yy, v, rot, si) => spec.nolab && !(st.show && st.show.includes(si)) ? '' : rot ? `<text transform="translate(${x + 4} ${yy - 6}) rotate(-90)" class="gv">${gNum(v)}</text>` : `<text x="${x}" y="${yy - 7}" text-anchor="middle" class="gv">${gNum(v)}</text>`;
+  const lab = (x, yy, v, rot, si) => spec.nolab && !(st.show && st.show.includes(si)) ? '' : rot ? (yy - 6 - String(gNum(v)).length * 8.4 < top - 14 ? `<text transform="translate(${x + 4} ${yy + 8}) rotate(-90)" text-anchor="end" class="gv gv-in">${gNum(v)}</text>` /* v489 ข้อเสนอ: แท่งสูงจนเลขชนชื่อแกน → เขียนเลขในแท่ง */ : `<text transform="translate(${x + 4} ${yy - 6}) rotate(-90)" class="gv">${gNum(v)}</text>`) : `<text x="${x}" y="${yy - 7}" text-anchor="middle" class="gv">${gNum(v)}</text>`;
   if (!line) {
     const gw = band * (ns > 1 ? .78 : .5), bw = gw / ns, rot = ns > 1 || vals.some(v => v.some(x => gNum(x).length > 5));
     vals.forEach((vs, si) => { if (st.off && st.off.includes(si)) return; vs.forEach((v, ci) => { if (v == null) return; const bx = x0(ci) + (band - gw) / 2 + si * bw, by = y(v), key = ci + ':' + si;
@@ -14366,9 +14418,9 @@ Object.assign(Q, {
     return { prompt: `แตะเลือก<span class="hl">พหุคูณร่วม</span>ของ ${h6and(nums)} ทั้งหมด (ไม่เกิน ${upto})`, say: `แตะเลือกพหุคูณร่วมของ ${nums.join(' และ ')}`,
       mount(bd, ctx) { bd.append(h6multi(ctx, L, C, `พหุคูณร่วมต้องหารด้วย${h6and(nums)}ได้ลงตัวทุกจำนวน`)); } };
   },
-  hTF({ text, ok, why }) {
+  hTF({ text, ok, why, fig }) { /* v487 (ผู้ใช้ขอ): ข้อถูก/ผิดที่ถามจากกราฟหรือรูป ต้องมีรูปให้ดู — fig อยู่ซ้าย ตัวเลือกขวา */
     return { mx: { k: 'tf', text, ok, why }, prompt: `“${String(text).replace(/ ([−+×÷=]) /g, '\u00A0$1\u00A0').replace(/\([^()<>]{1,18}\)/g, m => `<span style="white-space:nowrap">${m}</span>`)}” ข้อความนี้<span class="hl">ถูกต้อง</span>หรือไม่` /* v467 (ผู้ใช้ขอ): ข้อความกับคำถามอยู่ด้วยกันที่หัว */, say: `${speakText(text)} ถูกต้องหรือไม่`,
-      mount(bd, ctx) { bd.append(h('div', { class: 'colstack' }, choices(ctx, [{ value: 'y', label: '✓ ถูกต้อง' }, { value: 'n', label: '✗ ไม่ถูกต้อง' }], ok ? 'y' : 'n', { hint: why })));
+      mount(bd, ctx) { bd.append(h('div', { class: 'colstack' }, fig ? h('div', { class: 'tf-fig', html: fig }) : '', choices(ctx, [{ value: 'y', label: '✓ ถูกต้อง' }, { value: 'n', label: '✗ ไม่ถูกต้อง' }], ok ? 'y' : 'n', { hint: why })));
         bd.querySelectorAll('.opt').forEach(o => o.classList.add('fopt', 'txt')); } };
   },
   hNum({ q, head, a, hint, say: sy }) {
@@ -18232,7 +18284,7 @@ function cnsFree(T, cb = {}) { // v133 (ผู้ใช้ให้ไล่ห�
   const hint = () => { say2('💡 ' + nextSay(), 3000); sfx.pop(2); };
   /* ---------- drawing ---------- */
   const arcP = (c, r, a0, a1, cls = '') => { if (a1 - a0 >= 359.5) return `<circle cx="${X(c)[0]}" cy="${X(c)[1]}" r="${r * K}" fill="none" stroke="#7E6ED6" stroke-width="2.2" class="${cls}"/>`; const A = X(cnsAdd(c, dir(a0), r)), B = X(cnsAdd(c, dir(a1), r)); return `<path d="M${A} A${r * K} ${r * K} 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${B}" fill="none" stroke="#7E6ED6" stroke-width="2.2" class="${cls}"/>`; };
-  const rulKT = () => { const u = dir(RUL.th), n = [-u[1], u[0]]; for (let t = RUL.len + .05; t > 1; t -= .25) { const q = cnsAdd(cnsAdd(RUL.o, u, t), n, -.55); if (inB(q, .35)) return t; } return 1.2; }; // ปุ่มหมุนอยู่ในกระดานเสมอ
+  const rulKT = () => { const u = dir(RUL.th), n = [-u[1], u[0]]; for (let t = RUL.len + .8; t > 1; t -= .25) { const q = cnsAdd(cnsAdd(RUL.o, u, t), n, -.55); if (inB(q, .35)) return t; } return 1.2; }; // ปุ่มหมุนอยู่ในกระดานเสมอ · v489 ข้อเสนอ: เริ่มนอกปลายไม้บรรทัด ไม่ทับเลข 10
   const rulVis = () => { const u = dir(RUL.th), n = [-u[1], u[0]]; let c = 0; for (let t = 0; t <= RUL.len; t += .5) if (inB(cnsAdd(cnsAdd(RUL.o, u, t), n, -.55), .2)) c++; return c >= 4; }; // เห็นบนกระดานอย่างน้อย ~2 ซม.
   const rulerG = on => { const u = dir(RUL.th), n = [-u[1], u[0]], q = (t, o) => X(cnsAdd(cnsAdd(RUL.o, u, t), n, o)); let s = `<g class="cns-ruler ${on ? 'on' : 'off'}"><path d="M${q(-.4, 0)} L${q(RUL.len + .4, 0)} L${q(RUL.len + .4, -1.1)} L${q(-.4, -1.1)} Z" fill="#FFE9A8" fill-opacity=".88" stroke="#C98612" stroke-width="1.5"/>`;
     for (let t = 0; t <= RUL.len + 1e-9; t += .1) { const tt = Math.round(t * 10), L = tt % 10 === 0 ? -.42 : tt % 5 === 0 ? -.3 : -.18; s += `<path d="M${q(t, 0)} L${q(t, L)}" stroke="#8A5A1E" stroke-width="${tt % 10 ? .7 : 1.3}"/>`; if (tt % 10 === 0) s += `<text x="${q(t, -.66)[0]}" y="${q(t, -.66)[1] + 4}" text-anchor="middle" class="cns-rt">${tt / 10}</text>`; }
@@ -28406,10 +28458,10 @@ Object.assign(Q, {
         h('div', { class: 'rowstack' }, answerBox(ctx, String(a), { hint: 'ดูแขนที่ทับเส้นฐาน แล้วใช้สเกลที่เริ่ม 0 จากแขนนั้น' }), h('span', { class: 'cap', style: { fontSize: '22px' } }, 'องศา')))); } };
     return me; },
   /* reflex: ① read the small angle ② 360 − x */
-  a4ReadR({ nm, a }) { const [x, v, y] = [...nm], c = [190, 120], d2 = a, P = { [x]: a4P(c, 140, 0), [v]: c, [y]: a4P(c, 120, d2) }, sm = 360 - a;
+  a4ReadR({ nm, a }) { const [x, v, y] = [...nm], c = [190, 120], d2 = a, P = { [x]: a4P(c, 150, 0), [v]: c, [y]: a4P(c, 140, d2) }, sm = 360 - a; /* v489 ข้อเสนอ: โพรแทรกเตอร์ใหญ่ขึ้น (R 125) ตัวเลขสามหลักไม่ชนกัน */
     const me = { prompt: `หาขนาดของมุมกลับ ${a4Ang(nm)}`, say: `หาขนาดของมุมกลับ ${[...nm].join(' ')}`, __sig: `a4w ${nm} ${a}`, mount(bd, ctx) {
       const lab = h('div', { class: 'p4steplab' }), slot = h('div', { class: 'colstack' }), fig = h('div', { class: 'p4-fig' }); let k = 0;
-      const draw = done => fig.innerHTML = a4SVG({ vb: [380, 250], pts: P, lines: [{ a: v, b: x, k: 'ray', ext: 10 }, { a: v, b: y, k: 'ray', ext: 10 }], arcs: [{ v, a: x, b: y, reflex: true, r: 24, lab: done ? a + '°' : '?' }], prot: { c, rot: 0, flip: true, R: 100 }, lab: { [v]: 90 } });
+      const draw = done => fig.innerHTML = a4SVG({ vb: [380, 250], pts: P, lines: [{ a: v, b: x, k: 'ray', ext: 10 }, { a: v, b: y, k: 'ray', ext: 10 }], arcs: [{ v, a: x, b: y, reflex: true, r: 24, lab: done ? a + '°' : '?' }], prot: { c, rot: 0, flip: true, R: 125 }, lab: { [v]: 90 } });
       const ask = () => { slot.innerHTML = ''; if (k === 0) { lab.innerHTML = '① มุมด้านล่างที่วัดด้วยไม้โพรแทรกเตอร์มีขนาดกี่องศา'; slot.append(h('div', { class: 'rowstack' }, answerBox({ ...ctx, check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(3); k = 1; ask(); } }, String(sm), { hint: 'อ่านสเกลที่เริ่ม 0 จากแขนที่ทับเส้นฐาน' }), h('span', { class: 'cap', style: { fontSize: '22px' } }, 'องศา'))); }
         else { lab.innerHTML = `② มุมกลับ = 360° − ${sm}° = ?`; slot.append(h('div', { class: 'rowstack' }, answerBox({ ...ctx, check: (ok, hn) => { if (ok) draw(true); ctx.check(ok, hn); } }, String(a), { hint: 'มุมกลับกับมุมที่วัดได้ รวมกันเป็น 360°' }), h('span', { class: 'cap', style: { fontSize: '22px' } }, 'องศา'))); } };
       me.reveal = () => { draw(true); lab.innerHTML = `มุมกลับ = 360° − ${sm}° = <b>${a}°</b>`; slot.innerHTML = ''; };
@@ -32311,8 +32363,8 @@ const EXAM_M3C6 = xrot([
   { q: 'จากแผนภาพกล่อง ข้อมูลในช่วงใดกระจายมากที่สุด' + m3BFig(), opts: ['Q₃ ถึงค่าสูงสุด', 'ค่าต่ำสุดถึง Q₁', 'Q₁ ถึง Q₂', 'Q₂ ถึง Q₃'], a: 0 },
   { q: 'จากแผนภาพกล่อง ข้อมูลในช่วงใดกระจุกตัวมากที่สุด' + m3BFig(), opts: ['Q₂ ถึง Q₃', 'Q₃ ถึงค่าสูงสุด', 'ค่าต่ำสุดถึง Q₁', 'Q₁ ถึง Q₂'], a: 0 },
   { q: 'นักเรียน 160 คน สร้างแผนภาพกล่องของคะแนน มีนักเรียนประมาณกี่คนที่ได้คะแนนระหว่าง Q₁ กับ Q₃', opts: ['80 คน', '40 คน', '120 คน', '160 คน'], a: 0 },
-  { q: 'จากรูป ห้องใดมีมัธยฐานของคะแนนสูงกว่า' + m3CmpFig(m3BA, m3BB), opts: ['ห้อง ก', 'ห้อง ข', 'เท่ากัน', 'บอกไม่ได้'], a: 0 },
-  { q: 'จากรูป ห้องใดมีคะแนนกลุ่มกลาง 50% กระจายมากกว่า' + m3CmpFig(m3BA, m3BB), opts: ['ห้อง ข', 'ห้อง ก', 'เท่ากัน', 'บอกไม่ได้'], a: 0 },
+  { q: 'จากรูป ห้องใดมีมัธยฐานของคะแนนสูงกว่า', fig: m3CmpFig(m3BA, m3BB), side: 1, opts: ['ห้อง ก', 'ห้อง ข', 'เท่ากัน', 'บอกไม่ได้'], a: 0 },
+  { q: 'จากรูป ห้องใดมีคะแนนกลุ่มกลาง 50% กระจายมากกว่า', fig: m3CmpFig(m3BA, m3BB), side: 1, opts: ['ห้อง ข', 'ห้อง ก', 'เท่ากัน', 'บอกไม่ได้'], a: 0 },
   { q: `ข้อมูล 8, 13, 14, 15, 16, 18, 19, 20, 22, 41 มี Q₁ = ${m3N(m3BD4.q1)} และ Q₃ = ${m3N(m3BD4.q3)} ขอบเขตบนของค่านอกเกณฑ์เท่าใด`, opts: [m3N(m3BD4.hi), m3N(m3BD4.q3 + m3BD4.iqr), m3N(m3BD4.q3 + 2 * m3BD4.iqr), m3N(m3BD4.lo)], a: 0 },
   { q: 'ข้อมูล 8, 13, 14, 15, 16, 18, 19, 20, 22, 41 ค่าใดเป็นค่านอกเกณฑ์', opts: [m3BD4.outs.map(m3N).join(', '), '8', '8 และ 41', 'ไม่มีค่านอกเกณฑ์'], a: 0 },
   { q: 'ข้อใดกล่าว<b>ไม่ถูกต้อง</b>เกี่ยวกับแผนภาพกล่อง', opts: ['ช่วงที่ยาวกว่ามีจำนวนข้อมูลมากกว่า', 'กล่องแสดงข้อมูลประมาณ 50% ตรงกลาง', 'เส้นในกล่องคือมัธยฐาน', 'ค่านอกเกณฑ์เขียนเป็นจุดแยกจากวิสเกอร์'], a: 0 },
@@ -32912,6 +32964,8 @@ const TG_INV = { sin: 'cosec', cos: 'sec', tan: 'cot', cosec: 'sin', sec: 'cos',
 const TG_TH = { opp: 'ข้าม', adj: 'ชิด', hyp: 'ฉาก' };
 const TG_LONG = { opp: 'ด้านตรงข้ามมุม', adj: 'ด้านประชิดมุม', hyp: 'ด้านตรงข้ามมุมฉาก' };
 const TG_COL = { opp: '#E5487A', adj: '#2F8FDB', hyp: '#7C5CE0' };
+/* v488 (ผู้ใช้ขอ): ป้าย ข้าม/ชิด/ฉาก ไม่มีพื้นหลังสี — ตัวอักษรสีตามด้าน มีขอบขาวให้อ่านบนรูปได้ */
+const tgChipT = (x, y, role, t) => `<g class="tg-chip"><text x="${typeof a4n === 'function' ? a4n(x) : x}" y="${typeof a4n === 'function' ? a4n(y + 6) : y + 6}" text-anchor="middle" style="fill:${TG_COL[role]};font-size:17px" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" data-cbkeep="1">${t || TG_TH[role]}</text></g>`;
 const TG_SAYFN = { sin: 'ไซน์', cos: 'โคไซน์', tan: 'แทนเจนต์', cosec: 'โคเซแคนต์', sec: 'เซแคนต์', cot: 'โคแทนเจนต์' };
 const tgRole = (key, ref) => key === 'AB' ? 'hyp' : (key === 'BC') === (ref !== 'B') ? 'opp' : 'adj'; /* sides AB (hyp), BC, AC · right angle at C */
 const tgKeyOf = (role, ref) => role === 'hyp' ? 'AB' : (role === 'opp') === (ref !== 'B') ? 'BC' : 'AC';
@@ -32950,14 +33004,15 @@ function tgTriSVG(o = {}) {
   { const a = u(S.C, S.A), b = u(S.C, S.B), q = 15; g += `<path d="M${S.C[0] + a[0] * q} ${S.C[1] + a[1] * q} l${b[0] * q} ${b[1] * q} l${-a[0] * q} ${-a[1] * q}" fill="none" stroke="#2B2550" stroke-width="2"/>`; }
   const arc = (V, lab, col, r = 30) => { const others = ['A', 'B', 'C'].filter(k => k !== V), a = u(S[V], S[others[0]]), b = u(S[V], S[others[1]]), cr = a[0] * b[1] - a[1] * b[0], bis = u([0, 0], [a[0] + b[0], a[1] + b[1]]);
     g += `<path d="M${S[V][0] + a[0] * r} ${S[V][1] + a[1] * r} A${r} ${r} 0 0 ${cr > 0 ? 1 : 0} ${S[V][0] + b[0] * r} ${S[V][1] + b[1] * r}" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width="2.6"/>`;
-    if (lab) g += `<text x="${S[V][0] + bis[0] * (r + 17)}" y="${S[V][1] + bis[1] * (r + 17) + 7}" text-anchor="middle" class="tg-ang" style="fill:${col}">${lab}</text>`; };
+    const nar = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1]))) < .62, lr = nar ? -26 : r + 17; /* v489 ข้อเสนอ: มุมแคบ (< ~35°) ป้ายมุมไปอยู่นอกรูปตรงข้ามจุดยอด ไม่ทับด้าน */
+    if (lab) g += `<text x="${S[V][0] + bis[0] * lr}" y="${S[V][1] + bis[1] * lr + 7}" text-anchor="middle" class="tg-ang" style="fill:${col}">${lab}</text>`; };
   if (ref) arc(ref, o.refLab ?? 'θ', '#F08A24');
   Object.entries(o.ang || {}).forEach(([V, t]) => { if (V !== ref) arc(V, t, '#5A6A8A', 24); });
   if (nm) ['A', 'B', 'C'].forEach((k, i) => { const d = u(G, S[k]); g += `<text x="${S[k][0] + d[0] * 20}" y="${S[k][1] + d[1] * 20 + 7}" text-anchor="middle" class="tg-vn">${nm[i]}</text>`; });
   const sideTxt = {}; Object.entries(o.sides || {}).forEach(([k, t]) => { sideTxt[['AB', 'BC', 'AC'].includes(k) ? k : tgKeyOf(k, ref || 'A')] = t; });
   Object.entries(ends).forEach(([k, [p, q]]) => { const M = [(S[p][0] + S[q][0]) / 2, (S[p][1] + S[q][1]) / 2], d = u(G, M), role = ref ? tgRole(k, ref) : null, t = sideTxt[k];
     if (t != null && t !== '') g += `<text x="${M[0] + d[0] * 24}" y="${M[1] + d[1] * 24 + 7}" text-anchor="middle" class="tg-sv" style="fill:${o.col || hl.has(k) ? roleCol(k) : '#2B2550'}">${t}</text>`;
-    if (o.roles && role && (o.roles === true || o.roles.includes(role))) { const off = t != null && t !== '' ? 50 : 26, x = M[0] + d[0] * off, y = M[1] + d[1] * off; g += `<g class="tg-chip"><rect x="${x - 26}" y="${y - 15}" width="52" height="28" rx="14" fill="${TG_COL[role]}"/><text x="${x}" y="${y + 6}" text-anchor="middle">${TG_TH[role]}</text></g>`; }
+    if (o.roles && role && (o.roles === true || o.roles.includes(role))) { const off = t != null && t !== '' ? 50 : 26, x = M[0] + d[0] * off, y = M[1] + d[1] * off; g += tgChipT(x, y, role); }
     if (o.tap) g += `<path class="tg-hit" data-k="${k}" d="M${S[p]} L${S[q]}" stroke="transparent" stroke-width="34" stroke-linecap="round"/>`; });
   return `<svg class="tg-tri ${o.cls || ''}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}${o.extra ? o.extra(S) : ''}</svg>`;
 }
@@ -33594,7 +33649,7 @@ const rpFracT = (n, d) => { const g = rpGcd(n, d), a = n / g, b = d / g; return 
 const rpSimp = (...a) => { const g = a.reduce((x, y) => rpGcd(x, y)); return a.map(x => x / g); };
 const rpNm = (k = 1) => shuffle(MI_NM).slice(0, k);
 const rpSay = t => miSay(String(t).replace(/<span class="fq"><i>([^<]*)<\/i><i>([^<]*)<\/i><\/span>/g, ' เศษ $1 ส่วน $2 ').replace(/<[^>]+>/g, ' ').replace(/(\d)\s*:\s*(?=\d)/g, '$1 ต่อ ').replace(/%/g, ' เปอร์เซ็นต์ ').replace(/(\d)\/(\d)/g, '$1 ส่วน $2'));
-const rpTF = (text, ok, why) => Q.hTF({ text, ok: !!ok, why });
+const rpTF = (text, ok, why, fig) => Q.hTF({ text, ok: !!ok, why, fig });
 const RP_C = { o: '#F08A24', b: '#2F8FDB', p: '#E5487A', g: '#2FAF7C', v: '#7C5CE0', y: '#F3C548', ink: '#2B2550' };
 
 /* ---------- icons (svg) ---------- */
@@ -39715,7 +39770,7 @@ function t3dTri(o) { let S = null; const W = o.W || 360, H = o.H || 240, ref = o
   const mid = (r, off = 24) => { const [p, q] = T3K[key(r)], M = [(S[p][0] + S[q][0]) / 2, (S[p][1] + S[q][1]) / 2], L = Math.hypot(M[0] - G[0], M[1] - G[1]) || 1; return [M[0] + (M[0] - G[0]) / L * off, M[1] + (M[1] - G[1]) / L * off]; };
   const hi = (r, col = TG_COL[role(r)], w = 8) => { const [p, q] = T3K[key(r)]; return `<path d="M${a4n(S[p][0])} ${a4n(S[p][1])} L${a4n(S[q][0])} ${a4n(S[q][1])}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity=".85"/>`; };
   const lab = (r, t, col = '#2B2550', off = 24, cls = '') => { const m = mid(r, off); return `<text x="${a4n(m[0])}" y="${a4n(m[1] + 7)}" text-anchor="middle" class="tg-sv ${cls}" style="fill:${col}">${t}</text>`; };
-  const chip = (r, off = 54, t) => { const ro = role(r), m = mid(r, off); return `<g class="tg-chip"><rect x="${a4n(m[0] - 27)}" y="${a4n(m[1] - 15)}" width="54" height="28" rx="14" fill="${TG_COL[ro]}"/><text x="${a4n(m[0])}" y="${a4n(m[1] + 6)}" text-anchor="middle">${t || TG_TH[ro]}</text></g>`; };
+  const chip = (r, off = 54, t) => { const ro = role(r), m = mid(r, off); return tgChipT(m[0], m[1], ro, t); };
   const arc = (V, col = '#F08A24', lb = '', r = 30) => { const oth = ['A', 'B', 'C'].filter(k => k !== V), u = q => { const d = Math.hypot(S[q][0] - S[V][0], S[q][1] - S[V][1]); return [(S[q][0] - S[V][0]) / d, (S[q][1] - S[V][1]) / d]; }, a = u(oth[0]), b = u(oth[1]), cr = a[0] * b[1] - a[1] * b[0], bis = [a[0] + b[0], a[1] + b[1]], bl = Math.hypot(...bis);
     return `<path d="M${a4n(S[V][0] + a[0] * r)} ${a4n(S[V][1] + a[1] * r)} A${r} ${r} 0 0 ${cr > 0 ? 1 : 0} ${a4n(S[V][0] + b[0] * r)} ${a4n(S[V][1] + b[1] * r)}" fill="none" stroke="${col}" stroke-width="3"/>` + (lb ? `<text x="${a4n(S[V][0] + bis[0] / bl * (r + 18))}" y="${a4n(S[V][1] + bis[1] / bl * (r + 18) + 7)}" text-anchor="middle" class="tg-ang" style="fill:${col}">${lb}</text>` : ''); };
   const at = (V, dx, dy, t, col = '#2B2550', cls = 'tg-sv') => `<text x="${a4n(S[V][0] + dx)}" y="${a4n(S[V][1] + dy)}" text-anchor="middle" class="${cls}" style="fill:${col}">${t}</text>`;
@@ -39724,7 +39779,7 @@ function t3dTri(o) { let S = null; const W = o.W || 360, H = o.H || 240, ref = o
 const t3dScn = (kind, o) => t3dIn(tgScn(kind, o));
 const t3dTx = (x, y, t, col = '#2B2550', cls = 'tg-sv', anc = 'middle') => `<text x="${a4n(x)}" y="${a4n(y)}" text-anchor="${anc}" class="${cls}" style="fill:${col}">${t}</text>`;
 const t3dLine = (a, b, col, w = 7) => `<path d="M${a4n(a[0])} ${a4n(a[1])} L${a4n(b[0])} ${a4n(b[1])}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity=".8"/>`;
-const t3dChipAt = (x, y, role) => `<g class="tg-chip"><rect x="${a4n(x - 27)}" y="${a4n(y - 15)}" width="54" height="28" rx="14" fill="${TG_COL[role]}"/><text x="${a4n(x)}" y="${a4n(y + 6)}" text-anchor="middle">${TG_TH[role]}</text></g>`;
+const t3dChipAt = (x, y, role) => tgChipT(x, y, role); /* v488: ไม่มีพื้นหลังสี */
 /* where things are in a tgScn picture (same numbers as tgScn) */
 const T3G = 230;
 const t3dKite = deg => { const r = deg * TG_RAD, A = [90, T3G - 20], K = [A[0] + 240 * Math.cos(r), A[1] - 240 * Math.sin(r)]; return { A, K, F: [K[0], A[1]] }; };
@@ -40815,7 +40870,7 @@ const d1dChips = (y, list, cx = 180) => { const w = list.map(t => Math.max(54, e
 function d1dBB(svg, e, W, H) { const R = svg.getBoundingClientRect(); if (!R.width) { try { return e.getBBox(); } catch (_) { return null; } } const r = e.getBoundingClientRect(); if (!r.width && !r.height) { try { return e.getBBox(); } catch (_) { return null; } }
   const k = W / R.width, kh = H / R.height; return { x: (r.left - R.left) * k, y: (r.top - R.top) * kh, width: r.width * k, height: r.height * kh }; }
 function d1dPt(svg, e, q, W, H) { const R = svg.getBoundingClientRect(), m = e.getScreenCTM && e.getScreenCTM(); if (!R.width || !m) return [q.x, q.y]; const p = new DOMPoint(q.x, q.y).matrixTransform(m); return [(p.x - R.left) * W / R.width, (p.y - R.top) * H / R.height]; }
-const D1B_SIDE_G = new Set([1, 2, 3, 4, 5, 7, 8]); /* v471: ชั้นที่หน้าดูภาพเป็นแบบรูปซ้าย คำอธิบายขวา (ม.1) · v472: + ม.2 · v473: + ป.1 · v474: + ป.2 · v477: + ป.3 · v480: + ป.4 · v481: + ป.5 */
+const D1B_SIDE_G = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9]); /* v488: + ป.6 ม.3 */ /* v471: ชั้นที่หน้าดูภาพเป็นแบบรูปซ้าย คำอธิบายขวา (ม.1) · v472: + ม.2 · v473: + ป.1 · v474: + ป.2 · v477: + ป.3 · v480: + ป.4 · v481: + ป.5 */
 const d1bSideOn = () => { try { const L = typeof TEACH_LID !== 'undefined' && LESSONS.find(x => x.id === TEACH_LID), c = L && CITIES.find(c => c.id === L.city); return !!c && D1B_SIDE_G.has(c.grade); } catch (_) { return false; } };
 /* v471 (ผู้ใช้ขอ): กล่องสรุปท้ายหน้าดูภาพ ออกแบบเฉพาะหน้า (สั้น ๆ) — แถว: "= สมการ" ตัวใหญ่ · "> ข้อความเด่น" · "ซ้าย → ขวา" · "[ชิป] → [ชิป]" · "· หมายเหตุ" · สี {b:} ฟ้า {p:} ชมพู {g:} เขียว {o:} ส้ม {v:} ม่วง */
 const d1bCol = t => String(t).replace(/\{([bpgov]):([^{}]*)\}/g, (_, c, x) => `<span class="sc-${c}">${x}</span>`);
@@ -41352,7 +41407,7 @@ const k1Mini = (shape, o = {}) => { const P = k1Plane({ W: 150, H: 110, xr: o.xr
 /* ---------- question makers ---------- */
 const k1Num = (q, a, sig, diff, hint, o = {}) => Q.rpNum({ story: k1Nb(o.story), fig: o.fig, q: k1Nb(q), a, unit: o.unit, hint: k1Nb(hint), sig, diff });
 const k1Opt = (q, opts, sig, diff, hint, o = {}) => Q.rpOpt({ story: k1Nb(o.story), fig: o.fig, q: k1Nb(q), opts: opts.map(k1Nb), right: k1Nb(opts[0]), hint: k1Nb(hint), sig, diff });
-const k1TF = (text, ok, why, diff) => ({ ...rpTF(k1Nb(text), ok, k1Nb(why)), __diff: diff });
+const k1TF = (text, ok, why, diff, fig) => ({ ...rpTF(k1Nb(text), ok, k1Nb(why), fig), __diff: diff });
 /* pick a graph: options are small svg pictures */
 Q.k1Pick = ({ story, q, figs, right = 0, hint, sig, diff, labs }) => (q = k1Nb(q), story = k1Nb(story), { prompt: q, say: rpSaySt(story, q), ...rpMeta('k1k', { sig, q, diff }),
   mount(bd, ctx) { const L = labs || ['ก', 'ข', 'ค', 'ง', 'จ'], ops = shuffle(figs.map((f, i) => ({ value: String(i), f }))).map((o, k) => ({ value: o.value, node: h('span', { class: 'k1pk', html: o.f + `<b>${L[k]}</b>` }) })); /* ป้าย ก ข ค ง ตามตำแหน่ง — รูปที่มีแต่ X Y จะไม่ถูกมองว่าเป็นตัวเลือกซ้ำ */
@@ -41399,7 +41454,7 @@ const LESSONS_M1C8 = [
       k1Num(`จาก ${d.t[k]}.00 น. ถึง ${d.t[k + 3]}.00 น. อุณหภูมิเปลี่ยนไปกี่องศา (ลดลงตอบเป็นจำนวนลบ)`, d.v[k + 3] - d.v[k], `chg ${i}${k}`, 5, 'ค่าหลัง − ค่าก่อน', { fig: f, unit: 'องศา' }),
       k1Opt('ข้อมูลใด<b>เหมาะ</b>จะนำเสนอด้วยกราฟเส้นมากที่สุด', ['ความสูงของต้นไม้ที่วัดทุกสัปดาห์', 'ชื่อนักเรียนในห้อง', 'สีที่ชอบของเพื่อนแต่ละคน', 'ที่อยู่ของโรงเรียน'], 'which', 3, 'กราฟเส้นเหมาะกับข้อมูลที่เปลี่ยนไปตามเวลา'),
       k1Opt('ข้อดีของการนำเสนอด้วยกราฟคือข้อใด', ['เห็นการเปลี่ยนแปลงและแนวโน้มได้ทันที', 'ได้ค่าทุกค่าละเอียดกว่าตาราง', 'ไม่ต้องมีชื่อแกน', 'ใช้ได้กับข้อมูลทุกแบบ'], 'why', 3, 'มองภาพรวมได้เร็ว'),
-      k1TF(`ช่วง ${d.t[mx - 1 >= 0 ? mx - 1 : 0]}.00–${d.t[mx]}.00 น. อุณหภูมิเพิ่มขึ้น`, d.v[mx] > d.v[Math.max(0, mx - 1)], 'ดูว่าเส้นกราฟขึ้นหรือลง', 4),
+      k1TF(`ช่วง ${d.t[mx - 1 >= 0 ? mx - 1 : 0]}.00–${d.t[mx]}.00 น. อุณหภูมิเพิ่มขึ้น`, d.v[mx] > d.v[Math.max(0, mx - 1)], 'ดูว่าเส้นกราฟขึ้นหรือลง', 4, f),
       Q.k1Pick({ story: k1Tab([['เวลา (ชม.)', 0, 1, 2, 3], ['น้ำในถัง (ลิตร)', 10, 20, 30, 40]]), q: 'กราฟใดตรงกับตาราง', figs: [k1Mini('up'), k1Mini('down'), k1Mini('flat'), k1Mini('zig')], hint: 'น้ำเพิ่มขึ้นเท่า ๆ กันทุกชั่วโมง', sig: 'tab', diff: 4 }),
       k1Num(`ช่วงเวลาใดอุณหภูมิเพิ่มขึ้นมากที่สุดใน 1 ชั่วโมง ให้ตอบเวลาเริ่มต้น (นาฬิกา)`, d.t[d.v.slice(1).map((v, q) => v - d.v[q]).reduce((b, v, q, A) => v > A[b] ? q : b, 0)], `rise ${i}`, 7, 'เส้นกราฟชันขึ้นมากที่สุดช่วงไหน', { fig: f, unit: 'นาฬิกา' })]; }),
 
@@ -41637,6 +41692,11 @@ const LESSONS_M1C8 = [
       k1Opt('ค่าโทรศัพท์แบบ ก 100 บาท + นาทีละ 1 บาท แบบ ข นาทีละ 2 บาท ถ้าโทร 150 นาที แบบใดถูกกว่า', ['แบบ ก', 'แบบ ข', 'เท่ากัน', 'บอกไม่ได้'], 'plan', 7, 'ก = 100 + 150 = 250 ข = 2 × 150 = 300'),
       k1Num('ค่าโทรศัพท์แบบ ก 100 บาท + นาทีละ 1 บาท แบบ ข นาทีละ 2 บาท โทรกี่นาทีค่าโทรสองแบบเท่ากัน', 100, 'equal', 8, '100 + x = 2x', { unit: 'นาที' })]; })
 ];
+/* v487: ตัดขอบว่างในรูปกราฟ (viewBox พอดีเนื้อรูป) → กราฟใหญ่ขึ้นในพื้นที่เท่าเดิม · กระดานแตะวางจุดวาดใหม่ทุกครั้งที่แตะ จึงจำ viewBox ไว้ที่กระดาน */
+function k1Tight(bd) { const go = () => bd.querySelectorAll('svg.k1fig').forEach(s => { const host = s.closest('.k1brd') || s; let vb = host.__vb; if (!vb) { try { const b = s.getBBox(); if (!b.width || !b.height) return; vb = host.__vb = [b.x - 8, b.y - 8, b.width + 16, b.height + 16].map(v => Math.round(v * 10) / 10).join(' '); } catch (e) { return; } } if (s.getAttribute('viewBox') !== vb) s.setAttribute('viewBox', vb); });
+  requestAnimationFrame(() => { if (!bd.isConnected) return; go(); new MutationObserver(go).observe(bd, { childList: true, subtree: true }); window.dispatchEvent(new Event('resize')); }); }
+/* v487 (ผู้ใช้ขอ: ลำน้ำกราฟ กราฟใหญ่ เห็นชัด กดง่าย) — ทุกข้อในเกมของบทนี้มี class k1g ให้ CSS ขยายกราฟ ตาราง และรูปตัวเลือก */
+LESSONS_M1C8.forEach(L => { const g = L.game; if (typeof g !== 'function') return; L.game = (...a) => (g(...a) || []).map(q => { if (!q || typeof q.mount !== 'function' || q.__k1g) return q; const m = q.mount; q.__k1g = 1; q.mount = function (bd, ctx) { bd.classList.add('k1g'); const r = m.call(this, bd, ctx); k1Tight(bd); return r; }; return q; }); });
 const k1G = (a, b) => b ? k1G(b, a % b) : a;
 /* ---------- boss 2819: v442 (ผู้ใช้ขอ) 30 ข้อ เรียงปานกลาง → ยาก แนวข้อสอบคู่อันดับและกราฟที่ผู้ใช้แนบ (เลือกตอบเท่านั้น) — เขียนใหม่ เปลี่ยนตัวเลข/สถานการณ์/กราฟทุกข้อ · ตัวเลือกผิด = ความผิดพลาดที่พบบ่อย (สลับสมาชิกตัวที่หนึ่ง–สอง สลับแกน อ่านค่าสะสมแทนผลต่าง นับเวลาจากคนแรก ฯลฯ) ---------- */
 const k1BFig = (o, inner) => { const P = k1Plane(o); return k1Svg(P, inner(P)); };
@@ -44458,6 +44518,15 @@ const TX_KIND = ['การเลื่อนขนาน', 'การสะท�
    ========================================================= */
 /* ① รู้จักการแปลงทางเรขาคณิต */
 const txKindPic = k => k === 0 ? txPair('tr', { dx: txR(6, 8), dy: txR(-1, 1), la: '', lb: '' }) : k === 1 ? txPair('ref', { m: 6.5, la: '', lb: '' }) : txPair('rot', { dot: false, la: '', lb: '' });
+/* v487 (ผู้ใช้ขอ: ข้อที่พูดถึง "รูปนี้" ต้องมีรูปให้ดู) — สามเหลี่ยม ABC กับภาพ A′B′C′ บนตาราง: หมุน 180° (บอกความยาว AB) · สะท้อน (บอกมุม B) */
+function txTriFig(kind, v) { const G = txGrid(13, 6, { U: 34 }), A = [1, 1], B = [5, 1], C = kind === 'rot' ? [2, 4] : [B[0] + 3 * Math.cos(Math.PI - v * Math.PI / 180), B[1] + 3 * Math.sin(Math.PI - v * Math.PI / 180)], T = [A, B, C];
+  const f = kind === 'rot' ? TX.h([6.5, 3]) : TX.vx(6.5), I = T.map(f), L = ['A', 'B', 'C'], cen = P => [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3];
+  const labs = (P, col, pr) => { const c = cen(P); return P.map((p, i) => { const dx = p[0] - c[0], dy = p[1] - c[1], d = Math.hypot(dx, dy) || 1; return txT(G.X(p[0]) + dx / d * 16, G.Y(p[1]) - dy / d * 16 + 6, L[i] + pr, col, 'tx-lb'); }).join(''); };
+  const mid = (P, i, j, t, col) => { const m = [(P[i][0] + P[j][0]) / 2, (P[i][1] + P[j][1]) / 2], c = cen(P), s = m[1] < c[1] ? 22 : -10; return txT(G.X(m[0]), G.Y(m[1]) + s, t, col, 'tx-lb'); };
+  const arc = (P, col, t) => { const b = P[1], u = [P[0][0] - b[0], P[0][1] - b[1]], w = [P[2][0] - b[0], P[2][1] - b[1]], nu = Math.hypot(...u), nw = Math.hypot(...w), r = .75, p1 = [b[0] + u[0] / nu * r, b[1] + u[1] / nu * r], p2 = [b[0] + w[0] / nw * r, b[1] + w[1] / nw * r], cr = u[0] * w[1] - u[1] * w[0];
+    const bis = [u[0] / nu + w[0] / nw, u[1] / nu + w[1] / nw], nb = Math.hypot(...bis) || 1; return `<path d="M${a4n(G.X(p1[0]))} ${a4n(G.Y(p1[1]))} A${a4n(r * G.U)} ${a4n(r * G.U)} 0 0 ${cr > 0 ? 0 : 1} ${a4n(G.X(p2[0]))} ${a4n(G.Y(p2[1]))}" fill="none" stroke="${col}" stroke-width="2.2"/>` + txT(G.X(b[0] + bis[0] / nb * 1.45), G.Y(b[1] + bis[1] / nb * 1.45) + 6, t, col, 'tx-lb'); };
+  const more = kind === 'rot' ? mid(T, 0, 1, `${v} ซม.`, TXC.a) + mid(I, 0, 1, '?', TXC.b) : arc(T, TXC.a, `${v}°`) + arc(I, TXC.b, '?') + `<path d="M${G.X(6.5)} ${G.Y(0)} V${G.Y(6)}" stroke="${TXC.line}" stroke-width="3" stroke-dasharray="9 6"/>`;
+  return txGSvg(G, txShape(G, T, TXC.a, TXC.af) + txShape(G, I, TXC.b, TXC.bf) + labs(T, TXC.a, '') + labs(I, TXC.b, '′') + more); }
 const txG1 = () => { const k = txR(0, 2), k2 = (k + txR(1, 2)) % 3, len = txR(3, 9), ang = txP([35, 40, 55, 70, 110]);
   const real = txP([['การเคลื่อนที่ของเข็มนาฬิกา', 2], ['เงาของต้นไม้ในน้ำนิ่ง', 1], ['ลิฟต์ที่เลื่อนขึ้นตรง ๆ', 0], ['บานประตูที่เปิดออก', 2], ['ภาพในกระจกเงา', 1], ['ลิ้นชักที่ดึงออกมา', 0]]);
   const T = [[2, 1], [5, 1], [3, 4]], P = txPl({ r: 6, W: 360, H: 360 });
@@ -44466,8 +44535,8 @@ const txG1 = () => { const k = txR(0, 2), k2 = (k + txR(1, 2)) % 3, len = txR(3,
     txOpt('kind2', { q: 'รูปสีชมพูได้จากการแปลงรูปสีฟ้าแบบใด', fig: txKindPic(k2).svg, opts: TX_KIND, right: TX_KIND[k2], hint: 'ดูว่ารูปหันไปทางเดิม กลับด้าน หรือหมุนไป', sig: 'k2' + k2, diff: 2 }),
     txOpt('real', { q: `"${real[0]}" เป็นการแปลงแบบใด`, opts: TX_KIND, right: TX_KIND[real[1]], hint: 'เลื่อนตรงไปทางเดียว = เลื่อนขนาน · กลับด้านเหมือนกระจก = สะท้อน · วนรอบจุด = หมุน', sig: real[0], diff: 2 }),
     txTF('ภาพที่ได้จากการเลื่อนขนาน การสะท้อน และการหมุน มีขนาดและรูปร่างเท่ากับรูปต้นแบบ', true, 'ทั้งสามแบบเปลี่ยนแค่ตำแหน่งหรือทิศทาง รูปต้นแบบกับภาพจึงเท่ากันทุกประการ', 2),
-    txNum('len', { q: `ด้าน AB ของรูปต้นแบบยาว ${len} ซม. เมื่อหมุนรูปนี้ ด้าน A′B′ ยาวกี่เซนติเมตร`, a: len, unit: 'ซม.', hint: 'การหมุนไม่เปลี่ยนความยาวด้าน', sig: len, diff: 3 }),
-    txNum('ang', { q: `มุม B ของรูปต้นแบบกาง ${ang}° เมื่อสะท้อนรูปนี้ มุม B′ กางกี่องศา`, a: ang, unit: 'องศา', hint: 'การสะท้อนไม่เปลี่ยนขนาดของมุม', sig: ang, diff: 3 }),
+    txNum('len', { q: `หมุนรูปสีฟ้า 180° ได้รูปสีชมพู ด้าน A′B′ ยาวกี่เซนติเมตร`, fig: txTriFig('rot', len), a: len, unit: 'ซม.', hint: 'การหมุนไม่เปลี่ยนความยาวด้าน', sig: len, diff: 3 }),
+    txNum('ang', { q: `สะท้อนรูปสีฟ้าข้ามเส้นประ ได้รูปสีชมพู มุม B′ กางกี่องศา`, fig: txTriFig('ref', ang), a: ang, unit: 'องศา', hint: 'การสะท้อนไม่เปลี่ยนขนาดของมุม', sig: ang, diff: 3 }),
     txOpt('corr', { q: 'สามเหลี่ยม A′B′C′ เป็นภาพของสามเหลี่ยม ABC ด้านใดสมนัยกับด้าน BC', fig: txSvg(P, txPoly(P, T, TXC.a, TXC.af, ['A', 'B', 'C']) + txPoly(P, T.map(TX.ry()), TXC.b, TXC.bf, ['A′', 'B′', 'C′'])), opts: ['B′C′', 'A′B′', 'A′C′'], right: 'B′C′', hint: 'จุด B สมนัยกับ B′ และจุด C สมนัยกับ C′', sig: 'c', diff: 3 }),
     txOpt('flip', { q: 'การแปลงใดทำให้รูป "กลับด้าน" เหมือนมองในกระจกเงา', opts: TX_KIND, right: 'การสะท้อน', hint: 'นึกถึงมือขวาในกระจกที่กลายเป็นมือซ้าย', sig: 'f', diff: 3 }),
     txTF('การหมุนทำให้รูปกลับด้านซ้ายเป็นขวา', false, 'การหมุนแค่หันรูปไปคนละทิศ ไม่กลับด้าน (การสะท้อนจึงกลับด้าน)', 4),
@@ -48200,7 +48269,7 @@ function crbChordGame() { const out = [], Q = (k, o) => out.push(crcNum('Bc' + k
     Q(8, { q: `เส้นผ่านศูนย์กลาง CD ตั้งฉากกับคอร์ด AB ที่จุด E ถ้า AB = ${L} ซม. และ DE = ${s} ซม. เส้นผ่านศูนย์กลาง CD ยาวกี่เซนติเมตร`, fig: crcF({ pts: { A, B, C: 90, D: 270, E: { x: 0, y: -(r - s) / r } }, O: true, segs: [['C', 'D', CRC.d, 3], ['A', 'B', CRC.ch, 3], ['O', 'A', '#B9B3D3', 2.2, '4 4']], rights: [['B', 'E', 'C']], texts: [crbL('A-B', `AB = ${L} ซม.`, CRC.ch, -70, -10), crbL('E-D', crbCm(s), CRC.r, 30, 6)] }), a: D, hint: `E แบ่งครึ่ง AB → AE = ${L / 2} ให้รัศมี r: (r − ${s})² + ${L / 2}² = r² แล้ว CD = 2r`, sig: L + '-' + s }); }
   /* 9 คอร์ดขนานอยู่ข้างเดียวกันของจุดศูนย์กลาง */
   { const [r, L1, L2, d1, d2] = P([[25, 48, 14, 7, 24], [13, 24, 10, 5, 12], [17, 30, 16, 8, 15]]), t1 = crbAs(d1, r), t2 = crbAs(d2, r);
-    Q(9, { q: `วงกลมรัศมี ${r} ซม. มีคอร์ด AB ยาว ${L1} ซม. ขนานกับคอร์ด CD ยาว ${L2} ซม. และอยู่ข้างเดียวกันของจุดศูนย์กลาง คอร์ดทั้งสองอยู่ห่างกันกี่เซนติเมตร`, fig: crcF({ pts: { A: 90 + t1, B: 90 - t1, C: 90 + t2, D: 90 - t2, M: { x: 0, y: d1 / r }, N: { x: 0, y: d2 / r } }, hide: ['M', 'N'], O: true, segs: [['A', 'B', CRC.ch, 3], ['C', 'D', '#2F7BC0', 3], ['O', 'N', CRC.r, 2.4, '6 5'], ['O', 'B', '#B9B3D3', 2.2, '4 4']], texts: [crbL('A-M', crbCm(L1), CRC.ch, 0, 22), crbL('C-D', crbCm(L2), '#2F7BC0', 0, -12), crbL('O-B', crbCm(r), CRC.ink, 26, 14)] }), a: d2 - d1, hint: `ระยะจาก O ถึง AB = √(${r}² − ${L1 / 2}²) = ${d1} · ถึง CD = √(${r}² − ${L2 / 2}²) = ${d2} แล้วนำมาลบกัน`, sig: r + '-' + L1 + '-' + L2 }); }
+    Q(9, { q: `วงกลมรัศมี ${r} ซม. มีคอร์ด AB ยาว ${L1} ซม. ขนานกับคอร์ด CD ยาว ${L2} ซม. และอยู่ข้างเดียวกันของจุดศูนย์กลาง คอร์ดทั้งสองอยู่ห่างกันกี่เซนติเมตร`, fig: crcF({ pts: { A: 90 + t1, B: 90 - t1, C: 90 + t2, D: 90 - t2, M: { x: 0, y: d1 / r }, N: { x: 0, y: d2 / r } }, hide: ['M', 'N'], O: true, segs: [['A', 'B', CRC.ch, 3], ['C', 'D', '#2F7BC0', 3], ['O', 'N', CRC.r, 2.4, '6 5'], ['O', 'B', '#B9B3D3', 2.2, '4 4']], texts: [crbL('A-M', crbCm(L1), CRC.ch, 0, 22), crbL('C-D', crbCm(L2), '#2F7BC0', 0, 22), crbL('O-B', crbCm(r), CRC.ink, 26, 14)] }), a: d2 - d1, hint: `ระยะจาก O ถึง AB = √(${r}² − ${L1 / 2}²) = ${d1} · ถึง CD = √(${r}² − ${L2 / 2}²) = ${d2} แล้วนำมาลบกัน`, sig: r + '-' + L1 + '-' + L2 }); }
   /* 10 จุดบนคอร์ด */
   { const [r, L, a, op] = P([[17, 30, 9, 10], [20, 32, 11, 13], [25, 40, 12, 17], [20, 32, 7, 15]]);
     const d = Math.sqrt(r * r - L * L / 4), t = crbAs(d, r), A = 270 - t, B = 270 + t, UA = crcU(A), UB = crcU(B), f = a / L;
@@ -54043,7 +54112,7 @@ function hundredTap() {
     out.innerHTML = `<b>${n}</b>` + (n % 10 ? ` · ทางขวา ${n + 1} (เพิ่ม 1)` : '') + (n <= 90 ? ` · ข้างล่าง ${n + 10} (เพิ่ม 10)` : ''); sfx.pop(n % 10); say(thaiWords(n), true); });
   const btn = h('button', { class: 'btn info ia', onclick: async e => { e.stopPropagation(); btn.disabled = true; const on = g.querySelector('.hc.on'), n0 = on ? +on.dataset.n : 3; g.querySelectorAll('.hc').forEach(x => x.classList.remove('col'));
     for (let n = (n0 - 1) % 10 + 1; n <= 100; n += 10) { g.querySelector(`[data-n="${n}"]`).classList.add('col'); sfx.pop(n / 10); say(thaiWords(n), true); await sleep(520); } btn.disabled = false; } }, icon('play'), 'ไล่ลงทีละ 10');
-  return h('div', { class: 'colstack' }, g, h('div', { class: 'rowstack' }, btn, out));
+  out.classList.add('h100out'); return h('div', { class: 'rowstack h100row' }, g, h('div', { class: 'colstack h100side' }, btn, out)); /* v489 ข้อเสนอ: ตารางใหญ่ขึ้น ช่องกดง่าย — ตารางซ้าย ปุ่ม/คำอธิบายขวา */
 }
 function expandDemo(n) {
   const t = Math.floor(n / 10), u = n % 10, eq = eqRow([n, '=', '?', '+', '?']), pc = placeChart(n, { places: 2, values: false });
@@ -55610,7 +55679,7 @@ function sbPages(sp) { const list = sp.list(), n = list.length, strip = t => Str
       el.append(d1dBoardDo({ W, H, fig: '', beats: beats.filter(b => b.ink || b.t), fin: lines.join(' ') })); }); }); }
 LESSONS.forEach(L => { if (Array.isArray(L.teach) && L.teach.some(p => p && p.__see)) L.teach = L.teach.flatMap(p => p && p.__see ? sbPages(p.__see) : [p]); });
 
-/* v471 (ผู้ใช้ขอ): สรุปท้ายหน้าดูภาพ ม.1 (v471) ม.2 (v472) ป.1 (v473) ป.2 (v474) ป.3 (v477) ป.4 (v480) และ ป.5 (v481) แบบสั้น ออกแบบเฉพาะหน้า — คีย์ `รหัสด่าน|หัวข้อหน้า` · รูปแบบแถวดู d1bCard (m1dd.js)
+/* v471 (ผู้ใช้ขอ): สรุปท้ายหน้าดูภาพ ม.1 (v471) ม.2 (v472) ป.1 (v473) ป.2 (v474) ป.3 (v477) ป.4 (v480) ป.5 (v481) ป.6 และ ม.3 (v488) แบบสั้น ออกแบบเฉพาะหน้า — คีย์ `รหัสด่าน|หัวข้อหน้า` · รูปแบบแถวดู d1bCard (m1dd.js)
    "= สมการ" ตัวใหญ่ (หลัง = ตัวสุดท้ายสีเขียว) · "> ข้อความเด่น" · "ซ้าย → ขวา" · "[ชิป] → [ชิป]" · "· หมายเหตุ" · สี {b:} ฟ้า {p:} ชมพู {g:} เขียว {o:} ส้ม {v:} ม่วง
    หน้าดูภาพ ม.1 ใหม่: เพิ่มสรุปที่นี่ (ไม่มี = ใช้ข้อความ ★ เดิม) */
 const SB_FIN = {
@@ -56757,7 +56826,249 @@ const SB_FIN = {
   "669|1 ลิตรใหญ่แค่ไหน": ["= 1 ลิตร = 1,000 มล. = 1,000 ลบ.ซม.", "= 1 ลบ.ม. = 1,000 ลิตร"],
   "670|ปริมาตรรวม": ["[หา 1 ก้อน] → [× จำนวนก้อน]", "= 700 × 50 = 35,000"],
   "671|เติมน้ำให้เต็ม": ["[ความสูงที่ว่าง] → [× พื้นที่ฐาน]", "= 30 × 60 × 15 = 27,000"],
-  "672|ปริมาตรแล้วเปลี่ยนหน่วย": ["= 6 × 4 × 1.5 = 36 ลบ.ม.", "= 36 ลบ.ม. = 36,000 ลิตร"]
+  "672|ปริมาตรแล้วเปลี่ยนหน่วย": ["= 6 × 4 × 1.5 = 36 ลบ.ม.", "= 36 ลบ.ม. = 36,000 ลิตร"],
+  /* v488 (ผู้ใช้ขอ): ป.6 (10 บท) และ ม.3 (5 บทที่มีหน้าดูภาพ) — 241 หน้า */
+  "701|จัด 12 จุดเป็นแถวเท่า ๆ กัน": ["> ตัวประกอบ = จัดเป็นแถว{g:เท่า ๆ กัน}ได้พอดี", "= 1 × 12 = 2 × 6 = 3 × 4", "· ตัวประกอบของ 12: 1, 2, 3, 4, 6, 12"],
+  "701|หารไม่ลงตัว ไม่ใช่ตัวประกอบ": ["> หาร{p:ไม่ลงตัว} → ไม่ใช่ตัวประกอบ", "= 12 ÷ 5 = 2 เศษ 2", "· 5 ไม่ใช่ตัวประกอบของ 12"],
+  "702|จำนวนเฉพาะ มีตัวประกอบ 2 ตัว": ["> จำนวนเฉพาะ → มีตัวประกอบ{g:2 ตัว}พอดี", "7 → 1, 7 → {g:จำนวนเฉพาะ}", "8 → 1, 2, 4, 8 → {p:ไม่ใช่}"],
+  "702|ทำไม 1 ไม่ใช่จำนวนเฉพาะ": ["> ตัวประกอบ{g:2 ตัวพอดี} = จำนวนเฉพาะ", "1 → มีตัวเดียว → {p:ไม่ใช่}", "5 → 1, 5 → {g:ใช่}"],
+  "702|ตะแกรงหาจำนวนเฉพาะ 1 ถึง 30": ["[ขีด 1 ออก] → [วง 2 ขีดพหุคูณ] → [วง 3, 5 ขีดต่อ]", "· เหลือ 2, 3, 5, 7, 11, 13, 17, 19, 23, 29", "> ไม่เกิน 30 มี{g:10 จำนวน}"],
+  "702|ตัวประกอบเฉพาะของ 30": ["> ตัวประกอบเฉพาะ = ตัวประกอบที่เป็น{g:จำนวนเฉพาะ}", "· ตัวประกอบของ 30: 1, 2, 3, 5, 6, 10, 15, 30", "= ตัวประกอบเฉพาะของ 30: 2, 3, 5"],
+  "703|แผนภาพต้นไม้ของ 60": ["[60] → [6 × 10] → [2 × 3 × 2 × 5]", "= 60 = 2 × 2 × 3 × 5", "· ปลายกิ่งทุกกิ่งเป็นจำนวนเฉพาะ"],
+  "703|แยกแบบอื่น ได้ผลเหมือนเดิม": ["60 = 6 × 10 → 2 × 2 × 3 × 5", "60 = 4 × 15 → 2 × 2 × 3 × 5", "> แยกแบบไหนก็ได้{g:ผลเหมือนกัน}"],
+  "703|แยกตัวประกอบโดยการตั้งหารสั้น": ["> หารด้วย{g:จำนวนเฉพาะ}ไปเรื่อย ๆ", "60 → 30 → 15 → 5", "= 60 = 2 × 2 × 3 × 5"],
+  "704|ตัวหารร่วมของ 12 และ 18": ["ตัวประกอบของ 12 → 1, 2, 3, 4, 6, 12", "ตัวประกอบของ 18 → 1, 2, 3, 6, 9, 18", "> ตัวหารร่วม{g:มากที่สุด} = ห.ร.ม. = 6"],
+  "705|ห.ร.ม. ของ 42 และ 56": ["42 → 2 × 3 × 7", "56 → 2 × 2 × 2 × 7", "= ห.ร.ม. = 2 × 7 = 14"],
+  "706|ห.ร.ม. ของ 28, 42, 70 โดยการตั้งหาร": ["> หารด้วยจำนวนที่หาร{g:ทุกจำนวน}ลงตัว", "28, 42, 70 → 14, 21, 35 → 2, 3, 5", "= ห.ร.ม. = 2 × 7 = 14"],
+  "707|กบ 2 ตัว กระโดดทีละ 3 และทีละ 5": ["ทีละ 3 → 3, 6, 9, 12, {g:15}, …", "ทีละ 5 → 5, 10, {g:15}, 20, …", "> ตรงกัน{g:ครั้งแรก} = ค.ร.น. = 15"],
+  "708|ค.ร.น. ของ 15, 20 และ 30": ["15 → 3 × 5", "20 → 2 × 2 × 5", "30 → 2 × 3 × 5", "= ค.ร.น. = 2 × 2 × 3 × 5 = 60"],
+  "709|ค.ร.น. ของ 8, 12, 18 โดยการตั้งหาร": ["> หารลงตัว{g:อย่างน้อย 2 จำนวน} ก็หารได้", "· หารไม่ลงตัว → ดึงลงมา", "= ค.ร.น. = 2 × 2 × 3 × 2 × 1 × 3 = 72"],
+  "710|ห.ร.ม. × ค.ร.น. ของ 12 และ 18": ["ตรงกลางคูณกัน → ห.ร.ม. = 6", "ทุกตัวคูณกัน → ค.ร.น. = 36", "= 6 × 36 = 12 × 18 = 216"],
+  "711|ตัดริบบิ้นให้ยาวเท่ากัน ยาวที่สุด": ["> ยาวที่สุดที่ตัดได้{g:พอดี} → ห.ร.ม.", "= ห.ร.ม. ของ 18, 24, 30 = 6", "· ได้ 3 + 4 + 5 = 12 ชิ้น"],
+  "712|รถกระเช้า 2 สาย ออกพร้อมกันอีกครั้งเมื่อใด": ["ทุก 10 นาที → 10, 20, {g:30}", "ทุก 15 นาที → 15, {g:30}", "> พร้อมกันอีกครั้ง → ค.ร.น. = 30 นาที → 08.30 น."],
+  "713|ห.ร.ม. หรือ ค.ร.น.": ["แบ่ง ตัด จัด · มากที่สุด → {b:ห.ร.ม.}", "พร้อมกันอีกครั้ง · น้อยที่สุด → {o:ค.ร.น.}", "· ห.ร.ม. ≤ จำนวนน้อยสุด · ค.ร.น. ≥ จำนวนมากสุด"],
+  "714|ปูกระเบื้อง 2 ขั้นตอน": ["[① ด้าน = ห.ร.ม. = 12 ซม.] → [② 5 แผ่น × 4 แผ่น]", "= 5 × 4 = 20 แผ่น"],
+  "731|เทียบ 3/4 กับ 5/6 ด้วย ค.ร.น.": ["> ทำตัวส่วนเท่ากันด้วย{g:ค.ร.น.}", "= 3/4 = 9/12 · 5/6 = 10/12", "= 3/4 < 5/6"],
+  "732|จำนวนคละ ดูจำนวนนับก่อน": ["> ดู{g:จำนวนนับ}ก่อน", "2 > 1 → ตอบได้เลย", "= 2 1/3 > 1 5/6"],
+  "733|เศษเกิน 11/4 เป็นจำนวนคละ": ["> ตัวเศษ ÷ ตัวส่วน", "= 11 ÷ 4 = 2 เศษ 3", "= 11/4 = 2 3/4"],
+  "734|เรียงบนเส้นจำนวน": ["> ทาง{g:ขวา}มีค่ามากกว่า", "· น้อย → มาก: 2/3, 5/6, 1 1/4, 7/4"],
+  "735|2/3 + 1/4 ด้วยแถบเศษส่วน": ["> ตัวส่วนเท่ากันด้วย{g:ค.ร.น.}ก่อนบวก", "= 8/12 + 3/12 = 11/12"],
+  "736|2 3/4 + 1 2/3 แยกจำนวนนับกับเศษส่วน": ["จำนวนนับ → 2 + 1 = 3", "เศษส่วน → 9/12 + 8/12 = 1 5/12 {o:ทด 1}", "= 2 3/4 + 1 2/3 = 4 5/12"],
+  "737|ทำในวงเล็บก่อน": ["> ทำใน{g:วงเล็บ}ก่อน", "= (1 1/2 + 3/4) × 2/3 = 2 1/4 × 2/3", "= 1 1/2"],
+  "738|ไม่มีวงเล็บ คูณ หาร ก่อน": ["> ไม่มีวงเล็บ → {g:คูณ หาร}ก่อน", "= 1/2 + 1/2 − 1/3", "= 2/3"],
+  "739|วงเล็บเปลี่ยนคำตอบ": ["ไม่มีวงเล็บ → 1/2 + 1/6 = 2/3", "มีวงเล็บ → 3/4 × 2/3 = 1/2", "> วงเล็บ{p:เปลี่ยน}คำตอบ"],
+  "740|แผนภาพบาร์ เงิน 600 บาท": ["อาหาร → 600 × 2/5 = 240", "หนังสือ → 600 × 1/4 = 150", "= 600 − 240 − 150 = 210 บาท"],
+  "741|ของที่เหลือ คิดจากส่วนที่เหลือ": ["[ขาย 1/3 ของ 120 = 40] → [เหลือ 80] → [แจก 1/4 ของ 80 = 20]", "= 80 − 20 = 60 ผล", "> “ของที่เหลือ” คิดจาก{g:ส่วนที่เหลือ}"],
+  "742|แผนภาพบาร์ 3 ส่วน": ["มะม่วง → 800 × 3/8 = 300", "กล้วย → 500 × 2/5 = 200", "= ผัก = 500 − 200 = 300 ตร.ม."],
+  "751|3/4 ทำตัวส่วนเป็น 100": ["> ทำตัวส่วนเป็น{g:100}", "= 3/4 = 75/100 = 0.75"],
+  "752|3.6 ÷ 0.4 มี 0.4 อยู่กี่ชุด": ["> 3.6 มี 0.4 อยู่กี่ชุด", "= 3.6 ÷ 0.4 = 36 ÷ 4 = 9", "· คูณ 10 ทั้งตัวตั้งและตัวหาร"],
+  "753|0.84 ÷ 0.12 คูณ 100 ทั้งคู่": ["> ตัวหารทศนิยม 2 ตำแหน่ง → คูณ{g:100}ทั้งคู่", "= 0.84 ÷ 0.12 = 84 ÷ 12 = 7"],
+  "754|9.45 ÷ 0.7 เลื่อนจุดก่อนตั้งหาร": ["> เลื่อนจุด{g:ทั้งคู่} 1 ตำแหน่ง", "0.7 → 7 · 9.45 → 94.5", "= 9.45 ÷ 0.7 = 94.5 ÷ 7"],
+  "755|4.2 ÷ 0.06 จุดไม่พอ เติม 0": ["> เลื่อนจุดทั้งคู่ 2 ตำแหน่ง ไม่พอ{g:เติม 0}", "= 4.2 ÷ 0.06 = 420 ÷ 6 = 70"],
+  "756|3.6 ÷ 0.009 เลื่อนจุด 3 ตำแหน่ง": ["> เลื่อนจุดทั้งคู่ 3 ตำแหน่ง", "= 3.6 ÷ 0.009 = 3,600 ÷ 9 = 400"],
+  "757|อัตราแลกเปลี่ยน คูณหรือหาร": ["ดอลลาร์ → บาท → {b:คูณ}อัตรา", "บาท → ดอลลาร์ → {p:หาร}อัตรา", "= 20 × 35.50 = 710 บาท"],
+  "758|โจทย์ 2 ขั้นตอน เงินทอน": ["[① ราคา 3 ขวด] → [② เงินทอน]", "= 200 − 3 × 52.75 = 41.75 บาท"],
+  "759|โจทย์ 3 ขั้นตอน": ["[① ค่าผ้า 211] → [② ค่ากระดุม 22.50] → [③ เงินทอน]", "= 500 − 233.50 = 266.50 บาท"],
+  "760|แสดงวิธีทำ 5 ส่วน": ["[โจทย์ถาม] → [โจทย์บอก] → [ประโยคสัญลักษณ์] → [วิธีทำ] → [คำตอบ]", "= 1,000 − (364.50 + 37.50) = 598", "· ตอบพร้อม{g:หน่วย}"],
+  "771|ร้อยละ คือ ส่วนร้อย": ["> ร้อยละ = ส่วน{g:ร้อย}", "= 35 ใน 100 = 35/100 = 35%"],
+  "771|25% ของ 1,240": ["> ร้อยละ a ของ n = {g:a/100 × n}", "= 25/100 × 1,240 = 310"],
+  "771|18 เป็นร้อยละเท่าใดของ 72": ["> ส่วน/ทั้งหมด แล้วทำตัวส่วนเป็น{g:100}", "= 18/72 = 1/4 = 25/100", "= ร้อยละ 25"],
+  "772|ร้อยละ 15 ของ 640 ด้วยบัญญัติไตรยางศ์": ["[ทั้งหมด 100 → 15] → [ทั้งหมด 1 → 15/100] → [ทั้งหมด 640]", "= 15/100 × 640 = 96 บาท"],
+  "773|ราคาเพิ่มขึ้นร้อยละเท่าใด": ["[① ส่วนที่เพิ่ม 30] → [② เทียบกับ{g:ราคาเดิม}]", "= 30/250 × 100 = ร้อยละ 12"],
+  "774|แสดงวิธีทำ ไข่แตก 5%": ["[โจทย์ถาม] → [ประโยคสัญลักษณ์] → [วิธีทำ] → [คำตอบ]", "= 480 − 5/100 × 480 = 456 ฟอง"],
+  "775|กำไรร้อยละเท่าใด เทียบกับทุน": ["> เทียบกับ{g:ทุน}เสมอ (ทุน = 100%)", "= กำไร 1,840 − 1,600 = 240", "= 240 ÷ 1,600 × 100 = 15%"],
+  "775|ส่วนลด เทียบกับราคาป้าย": ["> ส่วนลดเทียบกับ{g:ราคาป้าย}", "= 15/100 × 800 = 120", "= 800 − 120 = 680 บาท"],
+  "776|ขาย 690 บาท กำไร 15% ทุนเท่าไร": ["> เริ่มจาก{g:ทุน 100} → ขาย 115", "= 100/115 × 690 = 600", "· ตรวจ 600 + 90 = 690 ✓"],
+  "777|ต้องการกำไร 40% ขายกี่บาท": ["> ราคาขาย = ทุน + {g:กำไร}", "= 850 + 340 = 1,190 บาท", "· กำไรคิดจากทุน"],
+  "778|ลดราคา 2 ครั้ง ไม่เท่ากับลด 30%": ["ลด 20% → 1,000 − 200 = 800", "ลดอีก 10% ของ {o:800} → 800 − 80 = 720", "> {p:ไม่ใช่}ลด 30%"],
+  "779|รายได้ ใช้ แล้วออมจากที่เหลือ": ["[ใช้ 60% → เหลือ 10,000] → [ออม 75% ของที่เหลือ]", "= 75/100 × 10,000 = 7,500 บาท"],
+  "780|อัตราส่วน a : b": ["> a : b ลำดับ{g:สำคัญ}", "ชมพู : ฟ้า → 3 : 5", "ฟ้า : ชมพู → 5 : 3"],
+  "781|2 : 3 = 4 : 6 = 6 : 9": ["> คูณทั้งสองจำนวนด้วย{g:จำนวนเดียวกัน}", "= 2 : 3 = 4 : 6 = 6 : 9"],
+  "782|แผนภาพส่วน แดง : ฟ้า = 2 : 5": ["[รวม 7 ส่วน = 210] → [1 ส่วน = 30] → [ฟ้า 5 ส่วน]", "= 5 × 30 = 150 ลูก"],
+  "783|ทิศ 8 ทิศ": ["บน → เหนือ · ล่าง → ใต้", "ขวา → ตะวันออก · ซ้าย → ตะวันตก", "· ระหว่างทิศหลัก → เฉียงเหนือ เฉียงใต้"],
+  "784|มาตราส่วน 1 : 20,000": ["> 1 ซม. บนแผนที่ = {g:20,000 ซม.} = 200 ม.", "= 4 × 200 = 800 เมตร"],
+  "785|เวลาเดินทางจากแผนที่": ["[รวม 6 ซม.] → [ระยะจริง 30 กม.] → [เวลา]", "= 30 ÷ 60 = 1/2 ชั่วโมง = 30 นาที"],
+  "791|7, 11, 15, 19, … เพิ่มทีละ 4": ["> เพิ่มทีละ{g:4} เท่ากันทุกคู่", "= จำนวนที่ n = 7 + (n − 1) × 4", "= จำนวนที่ 15 = 7 + 14 × 4 = 63"],
+  "791|แบบรูปของรูปภาพ สามเหลี่ยมจากไม้": ["> ไม้ 3, 5, 7 → เพิ่มทีละ{g:2}", "= รูปที่ n = 2 × n + 1", "= รูปที่ 10 = 21 ก้าน"],
+  "792|3, 4, 7, 12, 19, ? ผลต่างของผลต่าง": ["ผลต่าง → +1, +3, +5, +7", "> ผลต่างของผลต่าง เพิ่มทีละ{g:2}", "= 19 + 9 = 28"],
+  "793|3, 6, 12, 24, 48 คูณด้วย 2": ["> หารกัน → {g:× 2} ทุกครั้ง", "= 48 × 2 = 96"],
+  "794|ดูก่อนว่าเป็นแบบไหน แล้วค่อยเติม": ["[ผลต่างเท่ากัน?] → [ผลต่างเปลี่ยนเป็นระบบ?] → [ผลหารเท่ากัน?]", "= 4, 9, 14, 19, 24", "= 5, 10, 20, 40, 80"],
+  "794|เลือกวิธีให้ตรงกับแบบรูป": ["ผลต่างเท่ากัน → {b:บวก/ลบ}ทีละเท่ากัน", "ผลต่างเปลี่ยนเป็นระบบ → {v:ผลต่างของผลต่าง}", "ผลหารเท่ากัน → {o:คูณ/หาร}"],
+  "7951|5, 8, 11, 14, … ผลต่างร่วม 3": ["> ผลต่างร่วม = {g:3}", "= พจน์ที่ n = 5 + (n − 1) × 3", "= พจน์ที่ 20 = 5 + 19 × 3 = 62"],
+  "7952|3, 6, 9, …, 30 มีกี่พจน์": ["> จำนวนพจน์ = (ปลาย − ต้น) ÷ ระยะห่าง {g:+ 1}", "= (30 − 3) ÷ 3 + 1 = 10"],
+  "7952|จำนวนพจน์ · พจน์สุดท้าย · ผลรวม ต่างกัน": ["จำนวนพจน์ → มีกี่ตัว → 5", "พจน์สุดท้าย → ตัวสุดท้าย → 10", "ผลรวม → บวกทุกตัว → 30"],
+  "7953|1 + 2 + … + 10 จับคู่หัวท้าย": ["> จับคู่{g:หัวท้าย} คู่ละ 11", "= 5 × 11 = 55"],
+  "7953|4 + 7 + 10 + 13 + 16 จำนวนพจน์เป็นคี่": ["> พจน์เป็น{o:คี่} → บวกตัวกลางเพิ่ม", "= 2 × 20 + 10 = 50"],
+  "7954|1 + 2 + 3 + 4 เป็นบันได ต่อสองชุดเป็นสี่เหลี่ยม": ["> บันได 2 ชุด = สี่เหลี่ยม 4 × 5", "= 1 + 2 + 3 + 4 = 20 ÷ 2 = 10", "= 1 + 2 + … + n = n × (n + 1) ÷ 2"],
+  "7955|5 + 8 + 11 + … + 29": ["[① จำนวนพจน์ = 9] → [② คู่ละ 34] → [③ ผลรวม]", "= 9 × 34 ÷ 2 = 153"],
+  "795|ถามพจน์สุดท้าย จำนวนพจน์ หรือผลรวม": ["“วันที่ …” → {b:พจน์}", "“กี่วัน · กี่ต้น” → {v:จำนวนพจน์}", "“ทั้งหมด · รวม” → {g:ผลรวม}", "= 30 × 31 ÷ 2 = 465 บาท"],
+  "795|โต๊ะต่อกัน ใช้ตาราง": ["> 4, 6, 8 → เพิ่มทีละ{g:2}", "= โต๊ะ n ตัว = 2 × n + 2", "= โต๊ะ 15 ตัว = 32 คน"],
+  "795|ไม้ขีดต่อสี่เหลี่ยม รูปที่ 8 และ 12": ["> 4, 7, 10 → เพิ่มทีละ{g:3}", "= รูปที่ n = 3 × n + 1", "= 25 + 37 = 62 ก้าน"],
+  "801|3 ชนิด ตามขนาดของมุม": ["ทุกมุมเล็กกว่า 90° → {b:มุมแหลม}", "มีมุม 90° → {g:มุมฉาก}", "มีมุมเกิน 90° → {p:มุมป้าน}"],
+  "802|3 ชนิด ตามความยาวของด้าน": ["ยาวเท่ากัน 3 ด้าน → {b:ด้านเท่า}", "ยาวเท่ากัน 2 ด้าน → {g:หน้าจั่ว}", "ไม่เท่ากันเลย → {p:ด้านไม่เท่า}"],
+  "803|ชนิดที่เป็นไปได้": ["> บอกได้ 2 แบบ: ตาม{b:มุม} · ตาม{g:ด้าน}", "· ด้านเท่ามีมุม 60° ทุกมุม → มุมแหลมเสมอ", "= มุมฉากหน้าจั่ว → 90°, 45°, 45°"],
+  "804|△PQR มี QR เป็นฐาน": ["ฐาน → QR", "มุมที่ฐาน → ∠Q, ∠R", "มุมยอด → ∠P"],
+  "805|ส่วนสูง อยู่ในรูป บนด้าน หรือนอกรูป": ["มุมแหลม → ส่วนสูง{b:ในรูป}", "มุมฉาก → ส่วนสูง{g:บนด้าน}", "มุมป้าน → ส่วนสูง{p:นอกรูป}"],
+  "806|ฉีกมุม 3 มุมมาเรียงกัน": ["> ฉีกมาเรียงกันได้{g:มุมตรง}", "= 91° + 50° + 39° = 180°"],
+  "807|ด้าน 3 ด้าน สร้างได้เมื่อไร": ["> สองด้านรวมกันต้อง{g:ยาวกว่า}ด้านที่สาม", "· 2 + 2 < 6 → {p:สร้างไม่ได้}"],
+  "808|ด้าน มุม ด้าน กำหนดรูปได้รูปเดียว": ["[ด้าน BC] → [มุม B] → [ด้าน AB]", "> ด้าน มุม ด้าน → ได้{g:รูปเดียว}"],
+  "809|มุม ด้าน มุม รังสีพบกันที่ A": ["[ด้าน BC] → [∠B = 40°] → [∠C = 65°]", "= ∠A = 180° − 40° − 65° = 75°"],
+  "810|คลี่รอบรูปเป็นเส้นตรง": ["> คลี่ด้านต่อกันเป็นเส้นตรง", "= 9 + 6 + 9 = 24 ซม."],
+  "811|สามเหลี่ยมเป็นครึ่งหนึ่งของสี่เหลี่ยม": ["> สามเหลี่ยม = {g:ครึ่งหนึ่ง}ของสี่เหลี่ยม", "= ½ × 8 × 5 = 20 ตร.ซม."],
+  "812|เลือกคู่ฐานกับส่วนสูงให้ถูก": ["> ฐานคู่กับส่วนสูงที่{g:ตั้งฉาก}กับฐานนั้น", "= ½ × 14 × 12 = 84 ตร.ซม.", "· ไม่ใช้ 13 และ 15"],
+  "813|หาด้านที่หายไปจากรอบรูป": ["> ด้านที่หายไป = รอบรูป − ด้านที่รู้", "= 36 − 10 − 15 = 11 ซม."],
+  "814|หาความสูงจากพื้นที่": ["> สูง = พื้นที่ × 2 ÷ ฐาน", "= 120 × 2 ÷ 16 = 15 ซม."],
+  "815|แปลงหญ้า รอบรูปกับพื้นที่": ["ล้อมรั้ว → {b:รอบรูป} = 6 + 8 + 10 = 24 ม.", "ปูหญ้า → {g:พื้นที่} = ½ × 6 × 8 = 24 ตร.ม."],
+  "821|รูปหลายเหลี่ยมคืออะไร": ["> รูป{g:ปิด} ทุกด้านเป็น{g:เส้นตรง}", "· ไม่ปิด หรือมีเส้นโค้ง → {p:ไม่ใช่}", "· ด้าน = มุม = จุดยอด"],
+  "822|วัดมุมภายในแล้วรวม": ["> มุมภายในสี่เหลี่ยมรวมกัน", "= 360°"],
+  "823|ลากเส้นทแยงจากจุดยอดเดียว": ["> ห้าเหลี่ยม → {g:3} สามเหลี่ยม", "= 3 × 180° = 540°", "= n เหลี่ยม → (n − 2) × 180°"],
+  "824|คลี่รอบรูปห้าเหลี่ยม": ["> ด้านเท่ากัน → {g:คูณ}ได้", "= 5 × 6 = 30 ซม."],
+  "825|คางหมู 2 รูปต่อเป็นสี่เหลี่ยมด้านขนาน": ["> คางหมู 2 รูป = สี่เหลี่ยมด้านขนาน ฐาน{g:a + b}", "= พื้นที่ = ½ × (a + b) × h"],
+  "826|ว่าวเป็นครึ่งหนึ่งของสี่เหลี่ยมผืนผ้า": ["> ว่าว = {g:ครึ่งหนึ่ง}ของสี่เหลี่ยมผืนผ้าที่ล้อม", "= พื้นที่ = ½ × d1 × d2"],
+  "827|จัตุรัส ขนมเปียกปูน ว่าว ใช้สูตรเดียวกัน": ["จัตุรัส · ขนมเปียกปูน · ว่าว → เส้นทแยงมุม{g:ตั้งฉาก}", "= พื้นที่ = ½ × d1 × d2"],
+  "828|ลากเส้นทแยงมุม แบ่งเป็น 2 สามเหลี่ยม": ["> ลากเส้นทแยงมุม → สามเหลี่ยม {g:2} รูป", "= ½ × d × h1 + ½ × d × h2"],
+  "829|บ้าน = สี่เหลี่ยม + สามเหลี่ยม": ["สี่เหลี่ยม → 6 × 4 = 24", "สามเหลี่ยม → ½ × 6 × 2.5 = 7.5", "= 24 + 7.5 = 31.5 ตร.ม."],
+  "830|เดินรอบลาน 4 รอบ": ["[① รอบรูป 60 ม.] → [② 4 รอบ]", "= 60 × 4 = 240 ม."],
+  "831|บ่อปลารูปคางหมู": ["[① พื้นที่ 120 ตร.ม.] → [② ตารางเมตรละ 3 ตัว]", "= ½ × (12 + 18) × 8 = 120", "= 120 × 3 = 360 ตัว"],
+  "832|ตัดมุมทั้งสี่ เติมแล้วลบ": ["> พื้นที่{g:เต็ม} − ส่วนที่{p:ตัด}", "= 81 − 4 × 2 = 73 ตร.ม."],
+  "841|ส่วนต่าง ๆ ของวงกลม": ["รัศมี → O ถึงขอบ ยาวเท่ากันทุกเส้น", "เส้นผ่านศูนย์กลาง → ผ่าน O", "= เส้นผ่านศูนย์กลาง = 2 × รัศมี"],
+  "842|เรียกชื่อวงกลมและส่วนต่าง ๆ": ["ชื่อวงกลม → ตาม{g:จุดศูนย์กลาง} → วงกลม M", "ชื่อเส้น → ตามจุดปลาย → MA, PQ", "· XY ไม่ผ่าน M → {p:ไม่ใช่}เส้นผ่านศูนย์กลาง"],
+  "843|สร้างวงกลมรัศมี 2.5 ซม.": ["[จุด O] → [กางวงเวียน 2.5 ซม.] → [หมุน 1 รอบ]", "> กางเท่า{g:รัศมี}", "· รู้เส้นผ่านศูนย์กลาง → หาร 2 ก่อน"],
+  "844|ล้อกลิ้ง 1 รอบ": ["> ล้อกลิ้ง 1 รอบ = {g:เส้นรอบวง}", "= เส้นรอบวง ÷ เส้นผ่านศูนย์กลาง ≈ 3.14 = π"],
+  "845|คลี่เส้นรอบวงออก": ["> คลี่ขอบวงกลม = เส้นรอบวง", "= เส้นรอบวง = 2 × π × r", "· r หาร 7 ลงตัว → π = 22/7"],
+  "846|ตัดวงกลม เรียงเป็นสี่เหลี่ยม": ["> ตัดเรียงเป็นสี่เหลี่ยม ยาว{g:πr} กว้าง{g:r}", "= พื้นที่วงกลม = π × r × r"],
+  "847|วงกลมเทียบกับสี่เหลี่ยม r × r": ["> 4 ช่อง r × r {p:ใหญ่กว่า}วงกลม", "· วงกลม ≈ 3.14 ช่อง", "= พื้นที่ = π × r × r"],
+  "848|วงแหวน = วงใหญ่ − วงเล็ก": ["วงใหญ่ → 3.14 × 8 × 8 = 200.96", "วงเล็ก → 3.14 × 3 × 3 = 28.26", "= 200.96 − 28.26 = 172.7 ตร.ซม."],
+  "849|ล้อรถหมุน 100 รอบ": ["> หมุน 1 รอบ = {g:เส้นรอบวง}", "= 3.14 × 60 = 188.4 ซม.", "= 188.4 × 100 = 18,840 ซม."],
+  "850|ปูหญ้าลานวงกลม": ["[① r = 7] → [② พื้นที่ 154] → [③ ค่าหญ้า]", "= 154 × 60 = 9,240 บาท"],
+  "851|รู้เส้นรอบวง → หาพื้นที่": ["[① หารัศมี 28] → [② พื้นที่]", "= 22/7 × 28 × 28 = 2,464 ตร.ซม."],
+  "852|ล้อมรั้วสนามครึ่งวงกลม": ["ส่วนโค้ง → π × r = 66 ม.", "ขอบตรง → 42 ม.", "= 66 + 42 = 108 ม."],
+  "861|ปริซึม": ["> หน้าตัด{g:2 หน้า} เท่ากัน ขนานกัน", "· หน้าข้าง → สี่เหลี่ยมมุมฉาก", "· ชื่อตามรูปหน้าตัด"],
+  "861|พีระมิด": ["> ฐาน{g:1 หน้า}", "· หน้าข้าง → สามเหลี่ยมพบกันที่ยอด", "· ชื่อตามรูปฐาน"],
+  "861|นับหน้า สัน จุดยอด ของปริซึมห้าเหลี่ยม": ["หน้า → 5 + 2 = 7", "สัน → 5 + 5 + 5 = 15", "จุดยอด → 5 + 5 = 10"],
+  "862|ทรงกระบอก กรวย ทรงกลม": ["ทรงกระบอก → ฐาน {g:2}", "กรวย → ฐาน {g:1} มียอด", "ทรงกลม → {p:ไม่มี}ฐาน"],
+  "863|คลี่ปริซึมและพีระมิด": ["ปริซึม → ฐาน 2 + สี่เหลี่ยม 4", "พีระมิด → ฐาน 1 + สามเหลี่ยม 4"],
+  "863|คลี่ทรงกระบอกและกรวย": ["ทรงกระบอก → วงกลม 2 + {b:สี่เหลี่ยมผืนผ้า}", "กรวย → วงกลม 1 + {o:รูปพัด}"],
+  "864|รูปคลี่ของลูกบาศก์": ["> พับแล้ว{p:ไม่ซ้อนกัน} → ลูกบาศก์", "· แถวเดียวกัน เว้น 1 ช่อง = หน้าตรงข้าม", "· หน้าตรงข้าม 3 คู่"],
+  "865|แบ่งเป็นทรงสี่เหลี่ยมมุมฉาก": ["> แบ่งเป็นทรงสี่เหลี่ยมมุมฉาก", "= 135 + 80 = 215 ลบ.ซม."],
+  "866|ความจุใช้ขนาดภายใน": ["> ใช้ขนาด{g:ภายใน}", "· ยาว กว้าง หัก 2 ข้าง · สูง หักก้นชั้นเดียว", "= 50 × 30 × 30 = 45,000 ลบ.ซม. = 45 ลิตร"],
+  "867|ใส่กล่องสบู่ลงลัง": ["[ปริมาตรลัง 72,000] → [1 กล่อง 400]", "= 72,000 ÷ 400 = 180 กล่อง"],
+  "868|น้ำในตู้ปลาสูงเท่าใด": ["> ความสูงน้ำ = ปริมาตร ÷ {g:พื้นที่ฐาน}", "= 36,000 ÷ 2,000 = 18 ซม."],
+  "871|ส่วนต่าง ๆ ของแผนภูมิรูปวงกลม": ["> วงกลมทั้งวง = {g:100%}", "· แต่ละส่วน → ข้อมูล 1 รายการ", "· ทุกส่วนรวมกัน = 100"],
+  "872|อ่านและเปรียบเทียบร้อยละ": ["มากกว่า → {p:ลบกัน} → 20 − 15 = 5%", "เป็นกี่เท่า → {g:หารกัน} → 40 ÷ 10 = 4 เท่า"],
+  "873|จำนวน ↔ ร้อยละ": ["จำนวน → ร้อยละ → ÷ ทั้งหมด × 100", "ร้อยละ → จำนวน → ร้อยละ/100 × ทั้งหมด", "· ทั้งหมด 80 คน = 100%"],
+  "874|หาจำนวนเงินจากร้อยละ": ["> จำนวน = ร้อยละ/100 × {g:ทั้งหมด}", "= 40/100 × 20,000 = 8,000 บาท", "· รวม/ต่างกัน → บวก/ลบร้อยละก่อน"],
+  "875|หาร้อยละที่หายไป": ["[① หมู = 100 − ส่วนที่รู้ = 20%] → [② เป็นจำนวน]", "= 20/100 × 600 = 120 ตัว"],
+  "876|เปรียบเทียบ 2 แผนภูมิ": ["> ทั้งหมดไม่เท่ากัน → เปลี่ยนเป็น{g:จำนวน}ก่อนเทียบ", "= 4,500 − 3,200 = 1,300 คน"],
+  "3101|เปรียบเทียบบนเส้นจำนวน": ["> ทาง{g:ขวา}มากกว่าเสมอ", "= −1 > −4", "· จำนวนลบ < 0 < จำนวนบวก"],
+  "3102|สัญลักษณ์การไม่เท่ากัน": ["[<] [>] [≤] [≥] [≠]", "> ปากเปิดหาจำนวนที่{g:มากกว่า}", "· มีขีดล่าง = “หรือเท่ากับ”"],
+  "3103|สมการกับอสมการ": ["สมการ → {b:=} → คำตอบเดียว", "อสมการ → {o:< > ≤ ≥ ≠} → คำตอบมากมาย", "= x + 2 > 5"],
+  "3104|อสมการเชิงเส้นตัวแปรเดียว": ["> ตัวแปร{g:ตัวเดียว} · {g:กำลังหนึ่ง}", "= 3x − 5 > 7", "· ไม่ใช่: x² < 9 · x + y > 2 · 5/x > 1"],
+  "3105|คำตอบของอสมการ": ["> แทนค่าแล้ว{g:จริง} = คำตอบ", "x = 5 → 5 > 2 → {g:ใช่}", "x = 2 → 2 > 2 → {p:ไม่ใช่}"],
+  "3107|ลองแทนค่าอย่างเป็นระบบ": ["x = 3, 4 → {p:เท็จ}", "x = 5, 6 → {g:จริง}", "> จุดเปลี่ยนที่ 4 → x > 4"],
+  "3108|จุดโปร่ง จุดทึบ และทิศทาง": ["จุดโปร่ง → {p:ไม่รวม} (< >)", "จุดทึบ → {g:รวม} (≤ ≥)", "· มากกว่า → ขวา · น้อยกว่า → ซ้าย"],
+  "3109|อ่าน 2 ขั้น": ["[① ดูจุด] → [② ดูทิศ]", "= x < 3"],
+  "3110|จำนวนเต็มกับจำนวนจริง": ["จำนวนเต็มบวก → 1, 2, 3", "จำนวนจริง → {g:ทุกจำนวน}ที่น้อยกว่า 4", "· โจทย์ไม่บอก → จำนวนจริง"],
+  "3111|บวกลบทั้งสองข้าง": ["> บวก/ลบทั้งสองข้าง เครื่องหมาย{g:ไม่เปลี่ยน}", "= x + 4 < 9 → x < 5"],
+  "3112|คูณด้วยจำนวนบวก": ["> คูณ/หารจำนวน{g:บวก} ไม่ต้องกลับ", "= 3x ≤ 12 → x ≤ 4"],
+  "3113|ทำไมต้องกลับเครื่องหมาย": ["> คูณ/หารจำนวน{p:ลบ} → {p:กลับ}เครื่องหมาย", "= −2x < 6 → x > −3", "· ตรวจ x = 0 ✓"],
+  "3116|กรณีพิเศษ": ["x หายแล้ว{g:จริง} → ทุกจำนวนเป็นคำตอบ", "x หายแล้ว{p:เท็จ} → ไม่มีคำตอบ", "= 5 > 2 · 1 < −3"],
+  "3701|สมการเชิงเส้นสองตัวแปร": ["> สองตัวแปร · {g:กำลังหนึ่ง} · ไม่คูณกัน", "= 2x + 3y = 12", "· ไม่ใช่: xy = 6 · x² + y = 3 · 2x + 1 = 5"],
+  "3702|ตรวจคำตอบของสมการ": ["> แทนค่าแล้ว{g:จริง} = คำตอบ", "(3, 2) → 6 + 6 = 12 → {g:ใช่}", "(2, 3) → 13 ≠ 12 → {p:ไม่ใช่}"],
+  "3703|คำตอบหลายคู่เรียงเป็นเส้นตรง": ["> คำตอบทั้งหมด = จุดบน{g:เส้นตรง}", "· (0, 5), (1, 4), (2, 3), (1.5, 3.5) …", "· คำตอบมากมาย"],
+  "3703|จุดตัดแกน X และจุดตัดแกน Y": ["จุดตัดแกน X → แทน{b:y = 0} → (6, 0)", "จุดตัดแกน Y → แทน{o:x = 0} → (0, 4)", "= 2x + 3y = 12"],
+  "3704|ทำไมต้องมีสองสมการ": ["x + y = 12 → หลายคู่", "+ x − y = 2 → {g:(7, 5)} คู่เดียว", "> ระบบสมการ = จริง{g:พร้อมกัน}"],
+  "3704|ส่วนประกอบของระบบสมการ": ["= ax + by = c ①", "= dx + ey = f ②", "> คำตอบ = (x, y) ที่จริง{g:ทั้ง ① และ ②}"],
+  "3705|หาคำตอบร่วมจากตาราง": ["① → y = 8 − x", "② → y = x + 2", "> y ตรงกันที่ x = 3 → {g:(3, 5)}"],
+  "3706|ระบบสมการมีคำตอบกี่คำตอบ": ["ตัดกัน → {g:1} คำตอบ", "ขนาน → {p:ไม่มี}คำตอบ", "ทับกัน → {b:มากมาย}"],
+  "3706|สรุป: คำตอบของระบบมี 3 แบบ": ["ตัด → {g:1}", "ขนาน → {p:0}", "ทับ → {b:มากมาย}", "· ไม่มีระบบที่มี 2 คำตอบพอดี"],
+  "3706|รู้จำนวนคำตอบโดยไม่ต้องวาดกราฟ": ["สัมประสิทธิ์ของ x ต่าง → {g:ตัด}", "x เท่า ค่าคงตัวต่าง → {p:ขนาน}", "เท่ากันทั้งหมด → {b:ทับ}"],
+  "3707|แก้ระบบสมการด้วยกราฟ": ["> คำตอบ = {g:จุดตัด}", "= x + y = 5 · x − y = 1 → (3, 2)", "· ตรวจ 3 + 2 = 5 ✓ · 3 − 2 = 1 ✓"],
+  "3708|เขียน y ในรูปของ x": ["> ย้ายข้าง ให้ y อยู่{g:ตามลำพัง}", "= 2x + y = 7 → y = 7 − 2x", "· สัมประสิทธิ์ 1 → ไม่มีเศษส่วน"],
+  "3709|วิธีแทนค่า: เปลี่ยน y เป็นก้อนเดียวกัน": ["[แทน y ด้วย (2x + 1)] → [แก้ x] → [แทนกลับ]", "= 3x + 2(2x + 1) = 16 → x = 2", "= (2, 5)"],
+  "3711|ทำไมบวกสมการได้": ["> ซ้าย + ซ้าย = ขวา + ขวา", "= (x + y) + (x − y) = 10 + 2", "= 2x = 12 → x = 6 · y = 4"],
+  "3712|ทำสัมประสิทธิ์ให้เท่ากันก่อน": ["[เลือกตัวแปร] → [ค.ร.น.] → [คูณ{g:ทุกพจน์}] → [บวก/ลบ]", "= 19x = 57 → x = 3", "= (3, 2)"],
+  "3713|เลือกวิธีให้เหมาะ": ["มี y = … อยู่แล้ว → {b:แทนค่า}", "สัมประสิทธิ์เท่ากัน/ตรงข้าม → {o:กำจัด}", "ไม่พร้อม → คูณก่อนแล้วกำจัด", "· วิธีไหนก็ได้คำตอบเดียวกัน"],
+  "3714|ตรวจคำตอบในทั้งสองสมการ": ["(3, 4) → ① {g:✓} · ② {p:✗} → {p:ไม่ใช่}คำตอบ", "(4, 3) → ① ✓ · ② ✓", "> ต้องจริง{g:ทั้งสองสมการ}"],
+  "3714|จุดผิดที่พบบ่อย": ["[ลืมคูณค่าคงตัว] [ลบจำนวนลบ] [ลืมวงเล็บ] [สลับ x กับ y]", "= y − (−y) = 2y", "= 2(x + 1) = 2x + 2"],
+  "3715|ตั้งระบบสมการจากโจทย์ 6 ขั้น": ["[อ่าน] → [ตัวแปร] → [สมการ ①] → [สมการ ②] → [แก้] → [ตรวจ]", "= x + y = 20 · 2x + 4y = 56", "= ไก่ 12 · กระต่าย 8"],
+  "3715|แปลงคำในโจทย์เป็นสมการ": ["มากกว่า 7 → {b:x − y = 7}", "3 เท่า → {o:x = 3y}", "จำนวนสองหลัก → {v:10x + y}", "· ราคา × จำนวน = เงินรวม"],
+  "3801|ส่วนประกอบของวงกลม": ["รัศมี → O ถึงขอบ", "เส้นผ่านศูนย์กลาง → ผ่าน O", "= d = 2r"],
+  "3801|ส่วนโค้งน้อย ส่วนโค้งใหญ่": ["ส่วนโค้งน้อย → {b:สั้นกว่า}ครึ่งวงกลม", "ส่วนโค้งใหญ่ → {o:ยาวกว่า} → เขียน 3 ตัวอักษร ADB", "· ปลายเป็นเส้นผ่านศูนย์กลาง → ครึ่งวงกลม"],
+  "3802|คอร์ดของวงกลม": ["> คอร์ด = ปลาย{g:ทั้งสอง}อยู่บนวงกลม", "· ผ่าน O → เส้นผ่านศูนย์กลาง", "> เส้นผ่านศูนย์กลาง{g:ยาวที่สุด} = 2r"],
+  "3802|รัศมีไม่ใช่คอร์ด": ["OA → ปลายหนึ่งที่ O → {p:ไม่ใช่}คอร์ด", "AB → ปลายทั้งสองบนวงกลม → {g:คอร์ด}"],
+  "3803|แยกส่วนจากรูปที่มีหลายเส้น": ["O กับขอบ → {b:รัศมี} OC, OD", "ขอบกับขอบ ไม่ผ่าน O → {o:คอร์ด} CD, BC, CE", "ผ่าน O → {g:เส้นผ่านศูนย์กลาง} AB"],
+  "3804|มุมที่จุดศูนย์กลาง": ["> จุดยอดที่{g:จุดศูนย์กลาง} → ∠AOB", "· รองรับด้วยส่วนโค้ง AB", "= มุมกลับ = 360° − ∠AOB"],
+  "3804|มุมที่จุดศูนย์กลางกับสามเหลี่ยมหน้าจั่ว": ["> OA = OB (รัศมี) → {g:หน้าจั่ว}", "= ∠OAB = ∠OBA", "= ∠OAB = (180° − ∠AOB) ÷ 2"],
+  "3805|มุมในส่วนโค้งของวงกลม": ["> จุดยอด{g:บนวงกลม} แขนเป็นคอร์ด", "= ∠ACB", "· ∠AOB → จุดยอดที่ O"],
+  "3806|ทำไมมุมที่จุดศูนย์กลางเป็น 2 เท่า": ["= ∠AOE = 2x · ∠EOB = 2y", "= ∠AOB = 2(x + y) = 2∠ACB", "> มุมที่จุดศูนย์กลาง = {g:2 เท่า}"],
+  "3806|เมื่อจุด C อยู่บนส่วนโค้งน้อย": ["> C บนส่วนโค้งน้อย → ใช้{o:มุมกลับ} AOB", "= ∠ACB = ½ × มุมกลับ AOB"],
+  "3807|มุมในส่วนโค้งเดียวกัน": ["> ส่วนโค้ง{g:เดียวกัน} → มุมเท่ากัน", "= ∠ACB = ∠ADB = ∠AEB = x", "· อีกฝั่ง → ∠AFB = 180° − x"],
+  "3807|คอร์ดตัดกัน: มุมคู่ที่เท่ากัน": ["ส่วนโค้ง BC → ∠BAC = ∠BDC", "ส่วนโค้ง AD → ∠ABD = ∠ACD", "ตรงข้ามจุดยอด → ∠AEB = ∠DEC"],
+  "3808|มุมในครึ่งวงกลม": ["> ∠AOB = 180° → ∠ACB = {g:90°}", "· ย้าย C ไปที่ไหนก็ได้มุมฉาก", "· AB = ด้านตรงข้ามมุมฉาก"],
+  "3809|รูปสี่เหลี่ยมแนบในวงกลม": ["> มุม{g:ตรงข้าม}รวมกัน 180°", "= ∠A + ∠C = ½ × 360° = 180°", "= ∠B + ∠D = 180°"],
+  "3810|เขียนบทพิสูจน์ทีละบรรทัด": ["[กำหนดให้] → [ต้องการพิสูจน์] → [ข้อความ + เหตุผล] → [ข้อสรุป]", "· ห้ามใช้ “ดูจากรูป”"],
+  "3811|เส้นตั้งฉากจากจุดศูนย์กลางถึงคอร์ด": ["> OM ⟂ AB → {g:แบ่งครึ่ง}คอร์ด", "= △OAM ≅ △OBM (ฉ.ด.ด.)", "= AM = MB"],
+  "3812|คอร์ดที่ยาวเท่ากัน": ["> คอร์ดยาวเท่ากัน ⇔ ห่าง O {g:เท่ากัน}", "= AB = CD ⇔ OM = ON"],
+  "3813|ใกล้จุดศูนย์กลางกว่า ยาวกว่า": ["> ใกล้ O {g:กว่า} → ยาวกว่า", "= ครึ่งคอร์ด² = r² − d²", "· d = 0 → เส้นผ่านศูนย์กลาง ยาวที่สุด"],
+  "3814|สามเหลี่ยมมุมฉากในวงกลม": ["= r² = d² + (c/2)²", "· รู้ 2 อย่าง หาอย่างที่ 3", "> ถามความยาวคอร์ด → {o:× 2}"],
+  "3815|พิสูจน์เรื่องคอร์ดด้วยรูปที่เท่ากันทุกประการ": ["[OA = OB รัศมี] + [OM ร่วม] + [มุมฉากที่ M]", "= △OAM ≅ △OBM", "· แล้วสรุปส่วนที่สมนัยกัน"],
+  "3816|เส้นตรงกับวงกลม": ["d < r → {b:ตัด} 2 จุด", "d = r → {g:สัมผัส} 1 จุด", "d > r → {p:ไม่ตัด}"],
+  "3817|รัศมีตั้งฉากกับเส้นสัมผัส": ["> OP สั้นที่สุด → {g:ตั้งฉาก}", "= OP ⟂ เส้นสัมผัส", "· OQ > r"],
+  "3818|เส้นสัมผัสจากจุดภายนอก": ["> เส้นสัมผัสจากจุดภายนอก{g:ยาวเท่ากัน}", "= PA = PB", "= ∠APB + ∠AOB = 180°"],
+  "3819|วงกลมแนบในสามเหลี่ยม": ["AD = AE = x · BE = BF = y · CF = CD = z", "= รอบรูป = 2(x + y + z)"],
+  "3819|มุมระหว่างเส้นสัมผัสกับคอร์ด": ["> มุมเส้นสัมผัสกับคอร์ด = มุมในส่วนโค้ง{g:ตรงข้าม}", "= ∠TAB = ∠ACB = x"],
+  "3820|สมบัติของวงกลมทั้งบท": ["มุม → {b:2 เท่า · ส่วนโค้งเดียวกัน · ครึ่งวงกลม 90° · แนบใน 180°}", "คอร์ด → {o:ตั้งฉากแบ่งครึ่ง · ใกล้กว่ายาวกว่า}", "เส้นสัมผัส → {g:ตั้งฉากกับรัศมี · จากจุดภายนอกยาวเท่ากัน}"],
+  "3901|พีระมิดคืออะไร": ["[ฐาน 1 รูป] → [จุดยอด 1 จุด] → [หน้าข้างสามเหลี่ยม]", "> ชื่อตาม{g:รูปฐาน}", "· พีระมิดฐานสี่เหลี่ยม"],
+  "3901|หน้า สัน จุดยอด": ["หน้า → 5 + 1 = 6", "สัน → 5 + 5 = 10", "จุดยอด → 5 + 1 = 6", "= ฐาน n เหลี่ยม → หน้า n + 1 · สัน 2n · จุดยอด n + 1"],
+  "3902|ความสูง 2 แบบของพีระมิด": ["h → ตั้งฉากกับ{b:ฐาน} → ใช้หาปริมาตร", "l → บน{o:หน้าข้าง} → ใช้หาพื้นที่หน้าข้าง"],
+  "3902|สามเส้นที่ออกจากจุดยอด": ["h → กลางฐาน → {b:สั้นที่สุด}", "l → กึ่งกลางสันฐาน", "สันข้าง → มุมฐาน → {p:ยาวที่สุด}"],
+  "3903|หน้าข้างคือรูปสามเหลี่ยม": ["> หน้าข้าง = สามเหลี่ยม ฐาน a สูง{o:l}", "= หน้าข้าง 1 หน้า = ½ × a × l", "· ใช้ l {p:ไม่ใช่} h"],
+  "3904|รูปคลี่ของพีระมิด": ["> ผิวทั้งหมด = ฐาน + {g:ผิวข้าง}", "= ผิวข้าง = ½ × รอบฐาน × l"],
+  "3905|เททรายจากพีระมิดลงปริซึม": ["> เทพีระมิด {g:3 ครั้ง} เต็มปริซึม", "= V = ⅓Bh"],
+  "3907|จากพีระมิดสู่กรวย": ["> ฐานด้านมากขึ้น → {g:วงกลม} → กรวย", "· ฐานวงกลม 1 · จุดยอด 1 · {p:ไม่มี}สัน"],
+  "3907|รัศมี ความสูง ความสูงเอียง": ["r → ที่ฐาน", "h → ข้างใน ตั้งฉากกับฐาน", "l → บนผิวข้าง ยาวเท่ากันทุกเส้น"],
+  "3908|สามเหลี่ยมมุมฉากในกรวย": ["> ตัดผ่านยอด → สามเหลี่ยม{g:มุมฉาก}", "= l² = r² + h²"],
+  "3909|คลี่ผิวข้างของกรวย": ["> คลี่ผิวข้าง → {o:ภาค}รัศมี l", "= ส่วนโค้ง = 2πr"],
+  "3909|ทำไมผิวข้าง = πrl": ["> ภาค = r/l ของวงกลมรัศมี l", "= r/l × πl² = πrl"],
+  "3910|รูปคลี่ของกรวยทั้งหมด": ["ภาค → ผิวข้าง → πrl", "วงกลม → ฐาน → πr²", "= ผิวทั้งหมด = πr² + πrl = πr(r + l)"],
+  "3911|เทน้ำจากกรวยลงทรงกระบอก": ["> เทกรวย{g:3 ครั้ง} เต็มทรงกระบอก", "= V = ⅓πr²h"],
+  "3913|ทรงกลมคืออะไร": ["> ทุกจุดบนผิวห่าง O {g:เท่ากัน} = r", "· {p:ไม่มี}ฐาน สัน จุดยอด"],
+  "3913|ตัดทรงกลม": ["> ตัดผ่าน O → {g:วงกลมใหญ่}", "= d = 2r", "· แต่ละส่วน → ครึ่งทรงกลม"],
+  "3914|ปอกเปลือกส้ม": ["> เปลือกส้มเต็ม{g:4 วง}พอดี", "= พื้นที่ผิว = 4πr²"],
+  "3916|ทรงกลมในทรงกระบอกที่ครอบพอดี": ["ทรงกระบอก → πr² × 2r = 2πr³", "ทรงกลม → {g:⅔} ของทรงกระบอก", "= V = ⅔ × 2πr³ = ⁴⁄₃πr³"],
+  "3918|สูตรของบทนี้": ["พีระมิด → ผิว ฐาน + ½ × รอบฐาน × l · V = ⅓Bh", "กรวย → ผิว πr² + πrl · V = ⅓πr²h", "ทรงกลม → ผิว 4πr² · V = ⁴⁄₃πr³"],
+  "3919|จัดรูปสูตรก่อนแทนค่า": ["> แยกตัวที่ต้องการหาไว้{g:ข้างเดียว}ก่อน", "= h = 3V ÷ B", "= r³ = 3V ÷ 4π"],
+  "3920|แยกรูปประกอบเป็นชิ้น": ["[แยกชิ้น] → [เลือกสูตร] → [รวม]", "= ผ้า = 2πrh + πrl", "· ไม่นับรอยต่อ"],
+  "4101|สามเหลี่ยมมุมฉาก — มุมฉาก และ ด้านที่ยาวที่สุด": ["> มุม C = {g:90°}", "· AB ตรงข้ามมุมฉาก → {o:ยาวที่สุด}"],
+  "4101|สามเหลี่ยมมุมฉาก — มุมแหลมสองมุม": ["> มุมแหลมสองมุมรวมกัน = {g:90°}", "= 35° + 55° = 90°"],
+  "4102|ชื่อของด้าน เทียบกับมุม θ — θ อยู่ที่ A": ["ข้าม → {b:ไม่แตะ} θ", "ชิด → แตะ θ {o:ไม่ใช่ฉาก}", "ฉาก → {g:ยาวที่สุด}"],
+  "4102|ชื่อของด้าน เทียบกับมุม θ — θ ย้ายไปที่ B": ["> ย้าย θ → ข้ามกับชิด{p:สลับกัน}", "· ฉากเป็นด้านเดิมเสมอ"],
+  "4103|ทฤษฎีบทพีทาโกรัส": ["> สี่เหลี่ยมบนด้าน 3 กับ 4 รวมกัน = บนด้าน{g:ตรงข้ามมุมฉาก}", "= 9 + 16 = 25", "= a² + b² = c²"],
+  "4104|มุมเท่ากัน อัตราส่วนเท่ากัน — สามเหลี่ยมคล้าย": ["> มุม θ เท่ากัน → อัตราส่วน{g:เท่าเดิม}", "= 3/5 = 6/10 = 0.6"],
+  "4104|มุมเท่ากัน อัตราส่วนเท่ากัน — มุมต่างกัน": ["> มุม{p:ต่างกัน} → อัตราส่วนต่างกัน", "20° → 0.34 · 50° → 0.77", "· อัตราส่วนบอกขนาดมุมได้"],
+  "4105|sin θ": ["> sin θ = {b:ข้าม} ÷ {g:ฉาก}"],
+  "4105|cos θ": ["> cos θ = {o:ชิด} ÷ {g:ฉาก}"],
+  "4106|tan θ": ["> tan θ = {b:ข้าม} ÷ {o:ชิด}", "· ไม่ใช้ฉาก"],
+  "4106|tan θ กับทางลาดชัน": ["> tan θ = {b:สูง} ÷ {o:ระยะแนวราบ}", "· ชันกว่า → tan {g:มากกว่า}", "= tan = 0.5 · tan = 1"],
+  "4107|tan θ = sin θ ÷ cos θ": ["> ฉากตัดกันหมด", "= (ข้าม/ฉาก) ÷ (ชิด/ฉาก) = ข้าม/ชิด", "= sin θ ÷ cos θ = tan θ"],
+  "4107|sin²θ + cos²θ = 1": ["= (8/17)² + (15/17)² = 289/289 = 1", "· มาจากพีทาโกรัส 8² + 15² = 17²", "= sin²θ + cos²θ = 1"],
+  "4107|sin θ = cos (90° − θ)": ["> ข้ามของ A = ชิดของ B", "= sin A = cos B", "= sin θ = cos (90° − θ)"],
+  "4108|cosec คือส่วนกลับของ sin": ["> กลับเศษเป็นส่วน", "= cosec θ = 1 ÷ sin θ = ฉาก/ข้าม", "· เนื้อหาเสริม"],
+  "4109|sec คือส่วนกลับของ cos": ["> กลับเศษเป็นส่วน", "= sec θ = 1 ÷ cos θ = ฉาก/ชิด", "· เนื้อหาเสริม"],
+  "4110|cot คือส่วนกลับของ tan": ["> กลับเศษเป็นส่วน", "= cot θ = 1 ÷ tan θ = ชิด/ข้าม", "· เนื้อหาเสริม"],
+  "4111|คู่ส่วนกลับ": ["sin ↔ {b:cosec}", "cos ↔ {o:sec}", "tan ↔ {g:cot}", "· คู่กันคูณได้ 1"],
+  "4112|ด้านไม่ครบ หาด้านที่สามก่อน": ["> ไม่รู้ฉาก → ใช้{g:พีทาโกรัส}ก่อน", "= ฉาก = √(9² + 40²) = 41"],
+  "4113|สามเหลี่ยมมุมพิเศษ — 45°": ["> มุมฉากหน้าจั่ว → ด้าน 1, 1, {g:√2}", "= sin 45° = cos 45° = 1/√2"],
+  "4113|สามเหลี่ยมมุมพิเศษ — 30° และ 60°": ["> ครึ่งสามเหลี่ยมด้านเท่า → 1, {g:√3}, 2", "= sin 30° = 1/2", "= cos 30° = √3/2"],
+  "4114|เลือก sin cos หรือ tan — รู้ฉาก หาข้าม": ["> ข้าม + ฉาก → {b:sin}"],
+  "4114|เลือก sin cos หรือ tan — รู้ชิด หาข้าม": ["> ข้าม + ชิด → {g:tan}"],
+  "4114|เลือก sin cos หรือ tan — รู้ฉาก หาชิด": ["> ชิด + ฉาก → {o:cos}"],
+  "4115|จากเรื่องเป็นรูป — ว่าว": ["สายว่าว → {g:ฉาก}", "ความสูงว่าว → {b:ข้าม}"],
+  "4115|จากเรื่องเป็นรูป — บันได": ["บันได → {g:ฉาก}", "เชิงบันไดถึงกำแพง → {o:ชิด}"],
+  "4115|จากเรื่องเป็นรูป — หอ": ["ระยะบนพื้น → {o:ชิด}", "ความสูงหอ → {b:ข้าม}"],
+  "4116|มุมเงย": ["> มองขึ้น → {g:มุมเงย}", "· วัดจาก{b:แนวระดับ}เสมอ"],
+  "4116|มุมก้ม": ["> มองลง → {p:มุมก้ม}", "· วัดจาก{b:แนวระดับ}เสมอ"],
 };
 
 /* v485 (ผู้ใช้ขอ — ข้อความซ้ำกับรูป): หน้าลงมือเอง (แตะชิป) ที่คำอธิบายพูดซ้ำสมการที่เขียนบนรูปแล้ว
@@ -78499,6 +78810,8 @@ const pcsdIn = s => String(s).replace(/^<svg[^>]*>|<\/svg>$/g, '');
 const pcsdAt = (x, y, svg, k = 1) => pgdAt(x, y, pcsdIn(svg), k);
 const pcsdT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => h6dT(x, y, t, col, cls, anc);
 const pcsdCard = (x, y, w, hh, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="14" fill="${fill}"/>`;
+/* v488 (ผู้ใช้ขอ): หน้าดูภาพไม่ใช้พื้นหลังสีหลังสูตร — เหลือสีตัวอักษร · ตารางสรุปคั่นแถวด้วยเส้นบาง ๆ แทนแถบสี */
+const pcsdRow = (x, y, w = 428) => `<path d="M${x + 8} ${y} H${x + w - 8}" stroke="#E9E2D3" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;
 const pcsdN = x => (Math.round(x * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
 
 /* ---------- ซิมทั่วไป: รูป + แถวปุ่มเลือกค่า (+ ปุ่มทำ) + หมุนรูปได้ ---------- */
@@ -78780,7 +79093,7 @@ const PCSD_TEACH = {
   3905: L => [
     (() => { const O = { box: 'prism', src: 'pyr' }, a = [0, 1 / 3], b = [1 / 3, 2 / 3], c = [2 / 3, 1]; return h6dB('เททรายจากพีระมิดลงปริซึม', [pcsdB(pcsdPourStill(O, []), 'พีระมิด (หงายขึ้น ใส่ทรายเต็ม) กับปริซึม มี<b>ฐานเท่ากัน</b>และ<b>สูงเท่ากัน</b>'),
       pcsdPourBeat(O, [], a, 'เททรายเต็มพีระมิดลงไป 1 ครั้ง ได้ ⅓ ของปริซึม'), pcsdPourBeat(O, [a], b, 'เทครั้งที่ 2 ได้ ⅔'), pcsdPourBeat(O, [a, b], c, 'เทครั้งที่ 3 เต็มพอดี'),
-      pcsdB(pcsdPourStill(O, [a, b, c]) + pcsdCard(110, 8, 300, 42, '#FFF6E3') + pcsdT(260, 37, 'V = ⅓ × พื้นที่ฐาน × สูง = ⅓Bh', H6C.p), 'ปริมาตรพีระมิด = ⅓ ของปริซึมที่ฐานและสูงเท่ากัน', 1)], 'V = ⅓Bh', { W: 520, H: 310 }); })(),
+      pcsdB(pcsdPourStill(O, [a, b, c]) + '' + pcsdT(260, 37, 'V = ⅓ × พื้นที่ฐาน × สูง = ⅓Bh', H6C.p), 'ปริมาตรพีระมิด = ⅓ ของปริซึมที่ฐานและสูงเท่ากัน', 1)], 'V = ⅓Bh', { W: 520, H: 310 }); })(),
     h6dOld('เททรายพีระมิด → ปริซึม', el => el.append(pcsdPour({ box: 'prism', srcs: [['เททรายจากพีระมิด', 'pyr', 1 / 3]], hk: [['สูง', 1], ['เตี้ย', .66]],
       cap: 'แตะ<b>เททรายจากพีระมิด</b> ลงปริซึมที่ฐานเท่ากันและสูงเท่ากัน นับว่าเทกี่ครั้งจึงเต็ม แล้วเปลี่ยนความสูงลองใหม่',
       info: st => st.over ? 'เต็มแล้ว เทต่อจะล้น — แตะ “เทออกให้ว่าง” เพื่อลองใหม่' : st.lv >= 1 - 1e-6 ? `เต็มพอดีเมื่อเท <b>${st.log.length} ครั้ง</b> → พีระมิดจุได้ ⅓ ของปริซึม` : `เทแล้ว ${st.log.length} ครั้ง ทรายสูง ${pcsdN(st.lv * 3)}/3 ของปริซึม`,
@@ -78845,7 +79158,7 @@ const PCSD_TEACH = {
   3911: L => [
     (() => { const O = { box: 'cyl', src: 'cone' }, a = [0, 1 / 3], b = [1 / 3, 2 / 3], c = [2 / 3, 1]; return h6dB('เทน้ำจากกรวยลงทรงกระบอก', [pcsdB(pcsdPourStill(O, []), 'กรวย (หงายขึ้น ใส่น้ำเต็ม) กับทรงกระบอก มี<b>รัศมีเท่ากัน</b>และ<b>สูงเท่ากัน</b>'),
       pcsdPourBeat(O, [], a, 'เทน้ำเต็มกรวย 1 ครั้ง ได้ ⅓ ของทรงกระบอก'), pcsdPourBeat(O, [a], b, 'เทครั้งที่ 2 ได้ ⅔'), pcsdPourBeat(O, [a, b], c, 'เทครั้งที่ 3 เต็มพอดี'),
-      pcsdB(pcsdPourStill(O, [a, b, c]) + pcsdCard(110, 8, 300, 42, '#EEF7FD') + pcsdT(260, 37, 'V = ⅓ × πr² × h = ⅓πr²h', H6C.p), 'ปริมาตรกรวย = ⅓ ของทรงกระบอกที่ฐานและสูงเท่ากัน', 1)], 'V = ⅓πr²h', { W: 520, H: 310 }); })(),
+      pcsdB(pcsdPourStill(O, [a, b, c]) + '' + pcsdT(260, 37, 'V = ⅓ × πr² × h = ⅓πr²h', H6C.p), 'ปริมาตรกรวย = ⅓ ของทรงกระบอกที่ฐานและสูงเท่ากัน', 1)], 'V = ⅓πr²h', { W: 520, H: 310 }); })(),
     h6dOld('เทน้ำกรวย → ทรงกระบอก', el => el.append(pcsdPour({ box: 'cyl', srcs: [['เทน้ำจากกรวย', 'cone', 1 / 3]], hk: [['สูง', 1], ['เตี้ย', .66]],
       cap: 'แตะ<b>เทน้ำจากกรวย</b> ลงทรงกระบอกที่รัศมีเท่ากันและสูงเท่ากัน นับว่าเทกี่ครั้งจึงเต็ม',
       info: st => st.over ? 'เต็มแล้ว เทต่อจะล้น — แตะ “เทออกให้ว่าง” เพื่อลองใหม่' : st.lv >= 1 - 1e-6 ? `เต็มพอดีเมื่อเท <b>${st.log.length} ครั้ง</b> → กรวยจุได้ ⅓ ของทรงกระบอก` : `เทแล้ว ${st.log.length} ครั้ง น้ำสูง ${pcsdN(st.lv * 3)}/3 ของทรงกระบอก`,
@@ -78877,7 +79190,7 @@ const PCSD_TEACH = {
 
   3914: L => [
     h6dB('ปอกเปลือกส้ม', [pcsdB(pcsdIn(pcsdPeelSvg(0, 1, false)), 'ส้มรัศมี r กับวงกลมรัศมี r จำนวน 4 วง'), pcsdB(pcsdIn(pcsdPeelSvg(8, 1, false)), 'ปอกเปลือกวางลงในวงกลมทีละชิ้น', 1), pcsdB(pcsdIn(pcsdPeelSvg(16, 1, false)), 'เปลือกทั้งลูกเต็มพอดี <b>4 วง</b>', 1),
-      pcsdB(pcsdIn(pcsdPeelSvg(16, 1, false)) + pcsdCard(150, 2, 220, 38, '#FFF3E0') + pcsdT(260, 29, 'พื้นที่ผิว = 4πr²', H6C.p), 'พื้นที่ผิวทรงกลม = 4 เท่าของวงกลมรัศมีเท่ากัน', 1)], 'พื้นที่ผิวทรงกลม = 4πr²', { W: 520, H: 290 }),
+      pcsdB(pcsdIn(pcsdPeelSvg(16, 1, false)) + '' + pcsdT(260, 29, 'พื้นที่ผิว = 4πr²', H6C.p), 'พื้นที่ผิวทรงกลม = 4 เท่าของวงกลมรัศมีเท่ากัน', 1)], 'พื้นที่ผิวทรงกลม = 4πr²', { W: 520, H: 290 }),
     h6dOld('ปอกเปลือกส้ม', el => el.append(pcsdPeel())),
     q5dChip('รัศมีเพิ่ม พื้นที่ผิวเพิ่มเท่าใด', 'แตะเลือกรัศมี ดูพื้นที่ผิวเทียบกับรัศมี 1 (ลองให้ครบ 3 ค่า)', [1, 2, 3], r => `r = ${r}`, r => r == null ? { s: pcsdT(200, 100, 'แตะรัศมีด้านล่าง', '#8E86B0'), H: 200 }
       : { s: pcsdAt(110 - 30 * r - 30, 100 - 30 * r - 30, pcsSph({ W: 60 * r + 60, H: 60 * r + 60 }), 1) + pcsdT(300, 70, `4π × ${r}² = ${4 * r * r}π`, H6C.b) + pcsdT(300, 125, `× ${r * r}`, H6C.p, 'r4d-big'), H: 200, note: `รัศมี ${r} เท่า → พื้นที่ผิว <b>${r * r} เท่า</b> (${r} × ${r})` }),
@@ -78895,7 +79208,7 @@ const PCSD_TEACH = {
     pgdTry(L, 'หาผิวทรงกลม', 6)],
 
   3916: L => [
-    (() => { const O = { box: 'cyl', src: 'sph' }, c1 = pcsdCard(8, 6, 250, 40, '#EEF7FD') + pcsdT(133, 33, 'ทรงกระบอก = πr² × 2r = 2πr³', H6C.b, 'r4d-sm'), c2 = pcsdCard(266, 6, 246, 40, '#FDE2EA') + pcsdT(389, 33, 'ทรงกลม = ⅔ × 2πr³ = ⁴⁄₃πr³', H6C.p, 'r4d-sm');
+    (() => { const O = { box: 'cyl', src: 'sph' }, c1 = '' + pcsdT(133, 33, 'ทรงกระบอก = πr² × 2r = 2πr³', H6C.b, 'r4d-sm'), c2 = '' + pcsdT(389, 33, 'ทรงกลม = ⅔ × 2πr³ = ⁴⁄₃πr³', H6C.p, 'r4d-sm');
       return h6dB('ทรงกลมในทรงกระบอกที่ครอบพอดี', [pcsdB(pcsdPourStill(O, []), 'ทรงกระบอกรัศมี r สูง 2r ครอบทรงกลมรัศมี r ได้พอดี (เส้นประสีชมพู)'), pcsdB(c1, 'ปริมาตรทรงกระบอก = πr² × 2r = 2πr³'),
         { ...pcsdPourBeat(O, [], [0, 2 / 3], 'เทน้ำเต็มทรงกลมลงไป ได้ <b>⅔</b> ของทรงกระบอก'), ink: c1 + pcsdPourScene({ ...O, slabs: [], grow: [0, 2 / 3], css: true }) },
         pcsdB(c2, 'ปริมาตรทรงกลม = ⅔ × 2πr³ = ⁴⁄₃πr³')], 'ปริมาตรทรงกลม = ⁴⁄₃πr³', { W: 520, H: 310 }); })(),
@@ -78918,9 +79231,9 @@ const PCSD_TEACH = {
     pgdTry(L, 'หาปริมาตรทรงกลม', 6)],
 
   3918: L => [
-    h6dB('สูตรของบทนี้', [[pcsdCard(6, 6, 428, 62, '#FFF6E3') + pcsdT(20, 32, 'พีระมิด', '#B07A00', 'r4d-sm', 'start') + pcsdT(250, 32, 'ผิว = ฐาน + ½ × รอบฐาน × l', H6C.ink, 'r4d-sm') + pcsdT(250, 58, 'V = ⅓Bh', H6C.p, 'r4d-sm'), 'พีระมิด: ผิวใช้ l ปริมาตรใช้ h'],
-      [pcsdCard(6, 76, 428, 62, '#EEF7FD') + pcsdT(20, 102, 'กรวย', H6C.b, 'r4d-sm', 'start') + pcsdT(250, 102, 'ผิว = πr² + πrl', H6C.ink, 'r4d-sm') + pcsdT(250, 128, 'V = ⅓πr²h', H6C.p, 'r4d-sm'), 'กรวย: ผิวใช้ l ปริมาตรใช้ h'],
-      [pcsdCard(6, 146, 428, 62, '#FDE2EA') + pcsdT(20, 172, 'ทรงกลม', '#C2185B', 'r4d-sm', 'start') + pcsdT(250, 172, 'ผิว = 4πr²', H6C.ink, 'r4d-sm') + pcsdT(250, 198, 'V = ⁴⁄₃πr³', H6C.p, 'r4d-sm'), 'ทรงกลม: ใช้รัศมีอย่างเดียว'],
+    h6dB('สูตรของบทนี้', [[pcsdRow(6, 68) + pcsdT(20, 32, 'พีระมิด', '#B07A00', 'r4d-sm', 'start') + pcsdT(250, 32, 'ผิว = ฐาน + ½ × รอบฐาน × l', H6C.ink, 'r4d-sm') + pcsdT(250, 58, 'V = ⅓Bh', H6C.p, 'r4d-sm'), 'พีระมิด: ผิวใช้ l ปริมาตรใช้ h'],
+      [pcsdRow(6, 138) + pcsdT(20, 102, 'กรวย', H6C.b, 'r4d-sm', 'start') + pcsdT(250, 102, 'ผิว = πr² + πrl', H6C.ink, 'r4d-sm') + pcsdT(250, 128, 'V = ⅓πr²h', H6C.p, 'r4d-sm'), 'กรวย: ผิวใช้ l ปริมาตรใช้ h'],
+      [pcsdRow(6, 208) + pcsdT(20, 172, 'ทรงกลม', '#C2185B', 'r4d-sm', 'start') + pcsdT(250, 172, 'ผิว = 4πr²', H6C.ink, 'r4d-sm') + pcsdT(250, 198, 'V = ⁴⁄₃πr³', H6C.p, 'r4d-sm'), 'ทรงกลม: ใช้รัศมีอย่างเดียว'],
       [pcsdT(220, 236, 'ผิว: ตร.หน่วย   ปริมาตร: ลบ.หน่วย', H6C.g), 'พื้นที่ใช้หน่วยตาราง ปริมาตรใช้หน่วยลูกบาศก์']], 'เลือกสูตรจากรูปทรงและสิ่งที่ถาม', { W: 440, H: 250 }),
     h6dOld('ข้อมูลนี้คือ h r หรือ l', el => el.append(rjdPick('แต่ละข้อมูลคือความยาวชนิดใด', [['ระยะจากยอดกรวยถึงขอบฐานตามผิวข้าง', 2], ['ระยะจากยอดพีระมิดตั้งฉากลงที่ฐาน', 0], ['ระยะจากจุดศูนย์กลางทรงกลมถึงผิว', 1], ['ความสูงของหน้าข้างรูปสามเหลี่ยม', 2], ['ครึ่งหนึ่งของเส้นผ่านศูนย์กลางฐานกรวย', 1], ['ระยะจากยอดกรวยถึงจุดศูนย์กลางฐาน', 0]], ['ความสูง h', 'รัศมี r', 'ความสูงเอียง l'],
       i => ['ตามผิวข้าง = ความสูงเอียง', 'ตั้งฉากกับฐาน = ความสูง', 'จากจุดศูนย์กลางถึงผิว = รัศมี', 'ความสูงของหน้าข้าง = ความสูงเอียง', 'ครึ่งของเส้นผ่านศูนย์กลาง = รัศมี', 'จากยอดตรงลงกลางฐาน = ความสูง'][i]))),
@@ -79519,8 +79832,9 @@ const LSYD_HC = { v: '#7C5CE0', k: '#EC7F1E', c: '#1B8862', A: '#E5487A', B: '#2
 const lsydEqLay = (P, cx, fs) => { const W = P.map(([t, k]) => k === 'o' ? fs * 1.3 : String(t).length * fs * .62 + ('kvc'.includes(k) && k ? 12 : 2)); let x = cx - W.reduce((a, b) => a + b, 0) / 2; return P.map(([t, k], i) => { const c = x + W[i] / 2; x += W[i]; return { t, k, c, w: W[i] }; }); };
 const lsydEqTx = (it, y, fs, col) => `<text x="${it.c.toFixed(1)}" y="${y}" text-anchor="middle" style="font:900 ${fs}px var(--font-num);fill:${col}">${it.t}</text>`;
 const lsydEqBase = (P, cx, y, fs, cols = {}) => lsydEqLay(P, cx, fs).map(it => lsydEqTx(it, y, fs, cols[it.k] || H6C.ink)).join('');
-const lsydEqHi = (P, cx, y, fs, kind) => lsydEqLay(P, cx, fs).filter(it => it.k === kind).map(it => `<rect x="${(it.c - it.w / 2 + 2).toFixed(1)}" y="${(y - fs * .86).toFixed(1)}" width="${(it.w - 4).toFixed(1)}" height="${(fs * 1.14).toFixed(1)}" rx="9" fill="${LSYD_HC[kind]}" fill-opacity=".16" stroke="${LSYD_HC[kind]}" stroke-width="2.2"/>` + lsydEqTx(it, y, fs, LSYD_HC[kind])).join('');
-const lsydChip = (x, y, t, col, w = 104) => `<rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="15" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="2"/>` + lsydT(x, y + 5, t, col, 'lsyd-s');
+/* v488 (ผู้ใช้ขอ): ไม่ใช้พื้นหลังสี — ระบายด้วยสีตัวอักษรอย่างเดียว */
+const lsydEqHi = (P, cx, y, fs, kind) => lsydEqLay(P, cx, fs).filter(it => it.k === kind).map(it => lsydEqTx(it, y, fs, LSYD_HC[kind])).join('');
+const lsydChip = (x, y, t, col, w = 104) => lsydT(x, y + 5, t, col, 'lsyd-s lsyd-tag').replace('<text', '<text data-cbkeep="1"'); /* สีตามบทบาท (ตัวแปร/สัมประสิทธิ์/ค่าคงตัว) — ไม่ให้ระบบจำกัด 3 สีเปลี่ยน */
 /* ---------- ③ ตาราง → จุด → เส้นตรง ---------- */
 const LSYD_EQ = [{ t: 'x + y = 5', f: x => 5 - x, a: 1, b: 1, c: 5 }, { t: '2x + y = 6', f: x => 6 - 2 * x, a: 2, b: 1, c: 6 }, { t: 'x − y = 1', f: x => x - 1, a: 1, b: -1, c: 1 }];
 function lsydTableLab() { const P = LSYD_P();
@@ -81760,6 +82074,38 @@ const cfHtml = () => { const st = cfSt(); if (!st) return; st.querySelectorAll('
 const cfKick = () => { cfHtml(); if (cfQ) return; cfQ = true; requestAnimationFrame(cfRun); };
 if (typeof MutationObserver !== 'undefined') { const cfStart = () => { new MutationObserver(cfKick).observe(document.body, { childList: true, subtree: true }); cfKick(); }; if (document.body) cfStart(); else addEventListener('DOMContentLoaded', cfStart); }
 
+/* v489 ข้อเสนอ (ผู้ใช้ขอ: "แก้เรื่อง square root ทำให้มันเหมือนจริง") — เครื่องหมายกรณฑ์มีขีดคลุมตัวที่อยู่ใต้ราก ทั้งเกม ไม่ต้องแก้ทีละหน้า
+   √41 → √‾41‾ · √(9² + 40²) → √‾9² + 40²‾ (ขีดคลุมแทนวงเล็บ) · ∛ ก็เหมือนกัน
+   · HTML (โจทย์ ตัวเลือก คำอธิบาย การ์ด): แยกเป็น <span class="rt"><span class="rt-s">√</span><span class="rt-r">…</span></span> ขีดบนเป็นเส้นขอบบน
+   · SVG (กระดานดูภาพ รูป): ไม่แตะตัวข้อความ — วัดตำแหน่งตัวอักษร (getExtentOfChar) แล้ววาดเส้นขีด .rt-bar ต่อจากหัวของ √ ไปจนสุดตัวที่อยู่ใต้ราก
+   ไม่แตะ: ช่องกรอก (input/textarea) · ส่วนที่ใส่ class rt-no */
+const RT_RX = /([√∛])(\((?:[^()]|\([^()]*\))*\)|[0-9]+(?:[.,][0-9]+)*[²³]?|[A-Za-zθπ][²³]?(?![A-Za-z])|[฀-๿]+)/g;
+const rtRad = m => m[2][0] === '(' && m[2].endsWith(')') ? m[2].slice(1, -1) : m[2];
+function rtHTMLNode(tn) {
+  const s = tn.nodeValue; if (!s || !/[√∛]/.test(s)) return; const p = tn.parentNode; if (!p || p.closest && p.closest('.rt, .rt-no, input, textarea, script, style, svg, [contenteditable]')) return;
+  RT_RX.lastIndex = 0; let m, last = 0, any = false; const fr = document.createDocumentFragment();
+  while ((m = RT_RX.exec(s))) { any = true; if (m.index > last) fr.append(s.slice(last, m.index));
+    const w = document.createElement('span'); w.className = 'rt'; const sg = document.createElement('span'); sg.className = 'rt-s'; sg.textContent = m[1]; const r = document.createElement('span'); r.className = 'rt-r'; r.textContent = rtRad(m); w.append(sg, r); fr.append(w); last = m.index + m[0].length; }
+  if (!any) return; if (last < s.length) fr.append(s.slice(last)); p.replaceChild(fr, tn); }
+function rtSVGText(t) {
+  const tx = t.textContent || ''; if (t.__rt === tx && t.__rtBars && t.__rtBars.every(b => b.isConnected)) return; (t.__rtBars || []).forEach(b => b.remove()); t.__rtBars = []; t.__rt = tx;
+  if (!/[√∛]/.test(tx) || t.closest('.rt-no, defs, marker')) return; let ext; try { ext = i => t.getExtentOfChar(i); ext(0); } catch (e) { return; }
+  const cs = getComputedStyle(t), col = cs.fill && cs.fill !== 'none' ? cs.fill : '#2B2550', fs = parseFloat(cs.fontSize) || 16;
+  RT_RX.lastIndex = 0; let m; const hide = []; while ((m = RT_RX.exec(tx))) { const iS = m.index, paren = m[2][0] === '(', i0 = iS + 1 + (paren ? 1 : 0), i1 = iS + m[0].length - 1 - (paren ? 1 : 0); if (i1 < i0) continue;
+    let a, b, sg; try { sg = ext(iS); a = ext(i0); b = ext(i1); } catch (e) { continue; }
+    const y = sg.y + sg.height * .17, x0 = sg.x + sg.width * .86, x1 = b.x + b.width + fs * .04, sw = Math.max(1.2, fs * .065);
+    const bar = document.createElementNS('http://www.w3.org/2000/svg', 'path'); bar.setAttribute('class', 'rt-bar'); bar.setAttribute('d', `M${x0.toFixed(1)} ${y.toFixed(1)} H${x1.toFixed(1)}`); bar.setAttribute('stroke', col); bar.setAttribute('stroke-width', sw.toFixed(2)); bar.setAttribute('fill', 'none'); bar.setAttribute('stroke-linecap', 'round');
+    if (t.getAttribute('transform')) bar.setAttribute('transform', t.getAttribute('transform')); t.after(bar); t.__rtBars.push(bar);
+    if (paren) hide.push(iS + 1, iS + m[0].length - 1); }
+  if (hide.length && !t.children.length) { /* วงเล็บรอบตัวใต้รากไม่ต้องเขียน ขีดคลุมแทนแล้ว — ทำให้โปร่งใส (ตำแหน่งตัวอักษรเดิม) */ const e = c => c.replace(/&/g, '&amp;').replace(/</g, '&lt;'); let h = '', k = 0; hide.sort((x, y) => x - y).forEach(i => { h += e(tx.slice(k, i)) + `<tspan fill-opacity="0">${e(tx[i])}</tspan>`; k = i + 1; }); h += e(tx.slice(k)); t.innerHTML = h; t.__rt = t.textContent; } }
+let rtQ = false;
+function rtRun() { rtQ = false; const st = document.getElementById('stage') || document.body; if (!st) return;
+  const tw = document.createTreeWalker(st, NodeFilter.SHOW_TEXT, { acceptNode: n => /[√∛]/.test(n.nodeValue || '') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP }), L = []; let n; while ((n = tw.nextNode())) L.push(n);
+  L.forEach(tn => { try { if (tn.parentNode && tn.parentNode.closest && tn.parentNode.closest('svg')) return; rtHTMLNode(tn); } catch (e) {} });
+  st.querySelectorAll('svg text').forEach(t => { if ((t.textContent || '').match(/[√∛]/) || t.__rtBars) { try { rtSVGText(t); } catch (e) {} } }); }
+const rtKick = () => { if (rtQ) return; rtQ = true; requestAnimationFrame(rtRun); };
+if (typeof MutationObserver !== 'undefined') { const rtStart = () => { new MutationObserver(rtKick).observe(document.body, { childList: true, subtree: true, characterData: true }); rtKick(); }; if (document.body) rtStart(); else addEventListener('DOMContentLoaded', rtStart); }
+
 'use strict';
 /* =========================================================
    APP: map, lesson intro, teach runner, game runner, results
@@ -82609,6 +82955,7 @@ function qlSide2(body) { if (!body || body.__s2 || QL_S2_SKIP.has(typeof GAME_LI
   if (!pics.length) return; const [pic, pr] = pics.sort((a, b) => b[1].width * b[1].height - a[1].width * a[1].height)[0], vb = pic.viewBox && pic.viewBox.baseVal, asp = vb && vb.width ? vb.height / vb.width : pr.height / pr.width;
   if (asp < .42) return; let P = pic.parentElement; while (P && P !== body && !P.contains(op)) P = P.parentElement; if (!P || P.clientWidth < 640) return;
   const kid = e => { while (e && e.parentElement !== P) e = e.parentElement; return e; }, F = kid(pic), O = kid(op), K = [...P.children]; if (!F || !O || F === O || K.indexOf(F) > K.indexOf(O)) return;
+  if (F.matches('.sentence') || F.querySelector('.blank, .ix-dz, .ans-slot')) return; /* v487 (ผู้ใช้ขอ): ประโยคเปรียบเทียบที่มีช่องว่าง (ก ? ข) ต้องอ่านเป็นแถวเดียว — คงแบบเดิม */
   body.__s2 = 1; const mid = K.slice(K.indexOf(F) + 1, K.indexOf(O) + 1); P.classList.add('ql-side2'); F.classList.add('ql-s2f'); F.style.gridRow = `span ${mid.length}`; mid.forEach(e => e.classList.add('ql-s2o'));
   requestAnimationFrame(() => { if (body.scrollHeight > body.clientHeight + 4 || body.scrollWidth > body.clientWidth + 4) { P.classList.remove('ql-side2'); F.classList.remove('ql-s2f'); F.style.gridRow = ''; mid.forEach(e => e.classList.remove('ql-s2o')); } }); }
 function qLayout(body) {
@@ -83200,6 +83547,7 @@ function startBoss(li, opt = {}) {
       q.vsub ? h('div', { class: 'xchart' }, vertSubLayout(q.vsub[0], q.vsub[1], {})) : null,
       opts);
     { const len = o => (typeof o === 'string' ? o : o.html ? (o.html.includes('<svg') ? '' : o.html) : '').replace(/<[^>]+>/g, '').length; const pic = q.opts.some(o => typeof o !== 'string' && o.html && /<svg|<img/.test(o.html)); if (!pic) { opts.classList.add('narrow'); const alt = q.opts.length >= 3 && q.opts.every(o => len(o) <= 16) ? ['two'] : q.opts.length === 4 && q.opts.every(o => len(o) <= 36) ? ['two', 'two2'] : []; requestAnimationFrame(() => requestAnimationFrame(() => { if (!card.isConnected) return; const bad = () => card.scrollHeight > card.clientHeight + 4 || [...card.children].some(c => c.style.zoom && parseFloat(c.style.zoom) < .8); /* ล้นการ์ด หรือถูกย่อเหลือ < 80% */
+          if (typeof k1Tight === 'function' && card.querySelector('.xchart svg.k1fig')) k1Tight(card); /* v489 ข้อเสนอ: บอสลำน้ำกราฟ — ตัดขอบว่างของกราฟ กราฟใหญ่ขึ้น */
           const fg = [...card.children].filter(c => c.matches('.xchart, .story')); let f = null; /* v486 (ผู้ใช้ขอ): ภาพไม่กว้าง → ภาพซ้าย ตัวเลือกเรียงลงมาถัดไป ด้านขวาว่างไว้ทด · ภาพกว้าง (แถบยาว) → อยู่บนเหมือนเดิม */
           if (fg.length === 1 && !card.classList.contains('xside')) { const g = [...fg[0].querySelectorAll('svg:not(.icon), img, canvas, table')].filter(e => !e.parentElement.closest('svg')).sort((a, b) => { const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(); return q.width * q.height - p.width * p.height; })[0] || fg[0], r = g.getBoundingClientRect(), vb = g.viewBox && g.viewBox.baseVal, asp = vb && vb.width ? vb.height / vb.width : r.width ? r.height / r.width : 0; /* svg: สัดส่วนจริงจาก viewBox */
             if (r.width > 40 && asp >= .42) { f = fg[0]; card.classList.add('xpicl'); f.classList.add('xfigl'); const inn = f.firstElementChild, ir = inn && inn.getBoundingClientRect(); if (ir && ir.width && ir.height) { const z = Math.min(1.6, f.clientWidth * .9 / ir.width, 320 / ir.height); if (z > 1.1) inn.style.zoom = z.toFixed(2); } } } /* ภาพเล็ก (ตาชั่ง ลูกคิด) ขยายให้เต็มช่องซ้ายพอดี */
