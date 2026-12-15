@@ -238,6 +238,8 @@ function dcWalk(headHTML, rows, finalHTML, sayEnd) {
   const list = h('div', { class: 'colstack fstory' }), out = fNote(); let k = 0;
   const btn = h('button', { class: 'btn info ia', onclick: e => { e.stopPropagation(); const [lab, body] = rows[k]; list.append(h('div', { class: 'fst-row' }, h('b', null, lab), h('span', { html: FX(body) }))); sfx.pop(k); k++;
     if (k >= rows.length) { btn.remove(); out.innerHTML = finalHTML || ''; sfx.ok(); if (sayEnd) say(sayEnd, true); } } }, icon('right'), 'ขั้นต่อไป');
+  const side = /<(table|svg)\b/i.test(String(headHTML || '')) && rows.length >= 3; /* v491 ข้อเสนอ (ผู้ใช้ขอ): ตาราง/รูปอยู่ซ้าย ขั้นตอนขวา — ไม่ล้นจอ ไม่ต้องย่อ */
+  if (side) return h('div', { class: 'colstack dcw-side' }, h('div', { class: 'fbig dcw-head', html: headHTML }), h('div', { class: 'dcw-steps' }, list, btn, out));
   return h('div', { class: 'colstack' }, headHTML ? h('div', { class: 'fbig', html: headHTML }) : null, list, btn, out);
 }
 const dcStory = (text, rows, expr) => { const el = dcWalk('', rows, expr ? `${exprHTML(expr)} <b class="fop">=</b> ${dH(exprEval(expr))}` : ''); el.prepend(h('div', { class: 'storybox', html: FX(text) })); return el; };

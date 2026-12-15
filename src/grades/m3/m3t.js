@@ -93,9 +93,15 @@ const tgEq = (...parts) => `<span class="tg-eq">${parts.join(' <b class="fop">=<
 /* =========================================================
    missions + drag scene (one draggable thing; drag anywhere on the picture moves it)
    ========================================================= */
-function tgMission(list, wrap) {
-  const done = new Set(), el = h('div', { class: 'tg-mis' }, ...list.map(([t]) => h('span', { class: 'tg-mi', html: t })));
-  return { el, check(st) { list.forEach(([, test], i) => { if (!done.has(i) && test(st)) { done.add(i); el.children[i].classList.add('ok'); if (done.size === list.length) { sfx.ok(); teachDone(wrap); } else sfx.pop(done.size + 3); } }); } };
+/* v491 ข้อเสนอ (ผู้ใช้ขอ): ภารกิจทำทีละข้อ — ข้อแรกถูกก่อน ข้อต่อไปจึงเปิด · ข้อถัดไปต้องขยับรูปใหม่ (สถานะเดิมไม่นับ) */
+const TG_SEQ = true;
+const tgSig = st => { try { return JSON.stringify(st, (k, v) => (k === 't' || k === 'h') ? undefined : v); } catch (_) { return String(Math.random()); } };
+function tgMission(list, wrap, seq = TG_SEQ) {
+  const done = new Set(), el = h('div', { class: 'tg-mis' + (seq ? ' seq' : '') }, ...list.map(([t], i) => h('span', { class: 'tg-mi', html: (seq ? `<i class="tg-mn">${i + 1}</i>` : '') + t })));
+  let cur = 0, sig = null; const mark = () => [...el.children].forEach((c, i) => { c.classList.toggle('cur', i === cur); c.classList.toggle('lock', i > cur); }); if (seq) mark();
+  return { el, check(st) { if (!seq) { list.forEach(([, test], i) => { if (!done.has(i) && test(st)) { done.add(i); el.children[i].classList.add('ok'); if (done.size === list.length) { sfx.ok(); teachDone(wrap); } else sfx.pop(done.size + 3); } }); return; }
+    if (cur >= list.length) return; const s = tgSig(st); if (sig !== null && s === sig) return; if (!list[cur][1](st)) return;
+    done.add(cur); el.children[cur].classList.add('ok'); cur++; sig = s; mark(); if (cur === list.length) { sfx.ok(); teachDone(wrap); } else sfx.pop(cur + 3); } };
 }
 /* drag anywhere on the picture: pointer → svg coordinates with getScreenCTM (zoomfix handles Safari zoom) · a tap also moves */
 function tgDrag(fig, move) { let id = null, raf = 0, last = null;
@@ -107,9 +113,10 @@ function tgScene(o) {
   const wrap = tgWrap(), fig = h('div', { class: 'tg-board ia' }), out = fNote2(), _o = out.classList.add('tg-info'), mis = tgMission(o.missions, wrap); let st = o.st;
   const draw = () => { fig.innerHTML = `<svg viewBox="0 0 ${o.W} ${o.H}" class="tg-scene" aria-hidden="true">${o.svg(st)}</svg>`; out.innerHTML = o.info(st); };
   tgDrag(fig, p => { const n = o.drag(p, st); if (n != null) { st = n; draw(); mis.check(st); } });
-  draw(); wrap.append(h('div', { class: 'cap', html: o.cap }), mis.el, h('div', { class: 'tg-row' }, fig, o.side ? o.side : ''), out); return wrap;
+  draw(); if (TG_SEQ && !o.side) { wrap.classList.add('tg-sc2'); wrap.append(h('div', { class: 'tg-row' }, fig), h('div', { class: 'tg-col' }, h('div', { class: 'cap', html: o.cap }), mis.el, out)); return wrap; } /* v491 ข้อเสนอ: รูปซ้ายใหญ่ ขั้นตอนขวา */
+  wrap.append(h('div', { class: 'cap', html: o.cap }), mis.el, h('div', { class: 'tg-row' }, fig, o.side ? o.side : ''), out); return wrap;
 }
-const tgHandle = (x, y, c = '#F08A24') => `<circle cx="${x}" cy="${y}" r="14" fill="${c}" fill-opacity=".18"/><circle class="tg-h" cx="${x}" cy="${y}" r="8" fill="${c}" stroke="#fff" stroke-width="2.4"/>`; /* v455: จุดลากเล็กลง */
+const tgHandle = (x, y, c = '#F08A24') => `<circle cx="${x}" cy="${y}" r="19" fill="${c}" fill-opacity=".18"/><circle class="tg-h" cx="${x}" cy="${y}" r="10" fill="${c}" stroke="#fff" stroke-width="2.6"/>`; /* v491 ข้อเสนอ: จุดลากใหญ่ขึ้น จับง่าย */ /* v455: จุดลากเล็กลง */
 const tgArc = (V, a1, a2, r, col) => { const p = a => [V[0] + r * Math.cos(a), V[1] - r * Math.sin(a)], s = p(a1), e = p(a2); return `<path d="M${V[0]} ${V[1]} L${s[0]} ${s[1]} A${r} ${r} 0 0 ${a2 > a1 ? 0 : 1} ${e[0]} ${e[1]} Z" fill="${col}" fill-opacity=".2" stroke="${col}" stroke-width="2.4"/>`; };
 const tgTx = (x, y, t, cls = 'tg-sv', col = '#2B2550', anc = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anc}" class="${cls}" style="fill:${col}">${t}</text>`;
 const tgRA = (x, y, dx, dy, q = 14) => `<path d="M${x + dx * q} ${y} v${dy * q} h${-dx * q}" fill="none" stroke="#2B2550" stroke-width="2"/>`;

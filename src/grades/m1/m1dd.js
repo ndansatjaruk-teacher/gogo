@@ -58,6 +58,16 @@ const d1bCard = rows => `<div class="sc">${rows.map(r => { r = String(r).replace
   if (r.startsWith('[')) { const tk = r.match(/\[[^\]]*\]|→/g) || [], v = tk.includes('→') && tk.join('').replace(/\{[bpgov]:|[{}\[\]→]/g, '').length > 26; /* ลำดับยาว → เรียงลงทีละบรรทัด */ return `<div class="sc-chips${v ? ' v' : ''}">${tk.map(c => c === '→' ? `<span class="sc-ar">${v ? '↓' : '→'}</span>` : `<span class="sc-chip">${d1bCol(c.slice(1, -1))}</span>`).join('')}</div>`; }
   const m = r.split(' → '); if (m.length === 2) return `<div class="sc-kv"><span class="k">${d1bCol(m[0])}</span><span class="sc-ar">→</span><span class="v">${d1bCol(m[1])}</span></div>`;
   return `<div class="sc-txt">${d1bCol(r)}</div>`; }).join('')}</div>`;
+/* v491 ข้อเสนอ (ผู้ใช้ขอ): คำอธิบายข้างกระดานตัดบรรทัดให้อ่านง่าย — สมการ/ตัวเลขกับหน่วยไม่แยกบรรทัด · ประโยคย่อยที่คั่นด้วย “, ” ขึ้นบรรทัดใหม่ · บรรทัดยาวพอ ๆ กัน (CSS balance) */
+const D1B_UNIT = '(?:ตัว|ผล|ชิ้น|คน|บาท|สตางค์|ซม\\.|มม\\.|กม\\.|ม\\.|เมตร|เซนติเมตร|องศา|ครั้ง|ช่อง|แถว|หลัก|เท่า|ส่วน|ลูก|ใบ|ดอก|เล่ม|วัน|นาที|ชั่วโมง|กก\\.|กรัม|ลิตร|มล\\.|ตร\\.ซม\\.|ตร\\.ม\\.|ลบ\\.ซม\\.|หน่วย|รูป|ด้าน|มุม|ข้อ|แท่ง|กล่อง|ถุง|คัน|ตัวที่|ก้อน)';
+const D1B_RX = new RegExp(`(?:[−-]?\\(?[\\dA-Za-zα-ωπ√][\\d,.²³′/]*%?°?\\)?)(?:\\s*[+−×÷=<>≠≈→:-]\\s*(?:[−-]?\\(?[\\dA-Za-zα-ωπ√?□][\\d,.²³′/]*%?°?\\)?))+(?:\\s*${D1B_UNIT})?|\\d[\\d,.]*%?°?\\s+${D1B_UNIT}|(?:=|→)\\s*[^\\s<,]{1,8}`, 'g');
+function d1bFmt(t) { t = String(t || ''); if (t.replace(/<[^>]+>/g, '').length < 22) return t;
+  const parts = t.split(/(<[^>]+>)/); let depth = 0;
+  const out = parts.map(seg => { if (seg.startsWith('<')) { depth += /^<\//.test(seg) ? -1 : (/\/>$/.test(seg) || /^<br/i.test(seg) ? 0 : 1); return seg; } if (depth > 0) return seg;
+    return seg.replace(D1B_RX, m => m.length <= 24 ? `<span class="d1b-nw">${m}</span>` : m); }).join('');
+  const plain = t.replace(/<[^>]+>/g, ''), cl = plain.split(/,\s+(?!\d+(?:\s|$|,))/);
+  if (cl.length >= 2 && cl.length <= 4 && cl.every(c => c.trim().length >= 6 && /[฀-๿=]/.test(c))) return out.replace(/,\s+(?!\d+(?:\s|$|,|<))(?![^<]*>)/g, ',<br>');
+  return out; }
 function d1dBoardDo(o) {
   const W = o.W || 400, H = o.H || 200, S = o.beats, F = () => window.__D1B_FAST || 1;
   const root = h('div', { class: 'd1b ia' }), bd = h('div', { class: 'd1b-bd', style: { maxWidth: `min(1000px, calc((100cqh - 112px) * ${(W / H).toFixed(3)}))` } }), /* v271: รูปทุกขนาด (กระดานของทุกบท) */ cap = h('div', { class: 'd1b-say' }),  dots = h('div', { class: 'd1b-dots' }, ...S.map(() => h('i')));
@@ -93,7 +103,7 @@ function d1dBoardDo(o) {
   const unOverlap = g => { const nw = [...g.querySelectorAll('text')]; if (!nw.length) return; const ov = (a, b) => { const x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)), y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return x * y / Math.max(1, Math.min(a.width * a.height, b.width * b.height)); };
     const R = nw.map(t => t.getBoundingClientRect()); lay.querySelectorAll('text').forEach(t => { if (g.contains(t) || t.__hid || t.style.visibility === 'hidden') return; const r = t.getBoundingClientRect(); if (!r.width) return;
       if (R.some((q, i) => q.width && ov(q, r) > .35 && nw[i].textContent !== t.textContent)) { t.__hid = 1; A(t, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); } }); };
-  const speak = t => { const tx = r4dTxt(t); cap.innerHTML = `<span>${t}</span>`; cbCap(svg, cap); cap.classList.add('on'); A(cap, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: Math.min(1500, 300 + 24 * tx.length), easing: 'linear' }); say(t, true); /* v279: ส่ง HTML ให้ speakText อ่านเศษส่วน (.fq) และ &lt; ได้ถูก */ return Math.max(2400, 700 + 88 * tx.length); };
+  const speak = t => { const tx = r4dTxt(t); cap.innerHTML = `<span>${d1bFmt(t)}</span>`; cbCap(svg, cap); cap.classList.add('on'); A(cap, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: Math.min(1500, 300 + 24 * tx.length), easing: 'linear' }); say(t, true); /* v279: ส่ง HTML ให้ speakText อ่านเศษส่วน (.fq) และ &lt; ได้ถูก */ return Math.max(2400, 700 + 88 * tx.length); };
   const step = () => { tm = null; if (!root.isConnected) return; if (k >= S.length) { end(); return; } const b = S[k]; dots.children[k].className = 'on'; k++; phase = 'ink'; cur = b; tip.classList.remove('wait');
     if (b.hide && b.hide.length) { const c = {}; b.hide.forEach(x => { c[x] = (c[x] || 0) + 1; }); lay.querySelectorAll('*').forEach(e => { if (e.__k && c[e.__k] > 0) { c[e.__k]--; e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 }); } }); } /* v272: ส่วนที่รูปถัดไปไม่มีแล้ว ค่อย ๆ หายไป (รูปเดิมอยู่ต่อ ไม่วาดใหม่) */
     if (b.off) b.off.forEach(sel => svg.querySelectorAll(sel).forEach(e => A(e, [{ opacity: 1 }, { opacity: .12 }], { duration: 300 })));
