@@ -65,7 +65,7 @@ function d1dBoardDo(o) {
   if (!o.sum && typeof SB_FIN !== 'undefined') { const tt = String(window.__teachT || '').replace(/<[^>]+>/g, '').replace(/^\s*ดูภาพ\s*[—–-]\s*/, '').trim(); o.sum = SB_FIN[`${typeof TEACH_LID !== 'undefined' ? TEACH_LID : ''}|${tt}`]; } /* v471: สรุปเฉพาะหน้า */
   const side = o.side !== 0 && H / W >= .25 && d1bSideOn(); if (side) { root.classList.add('side'); root.style.setProperty('--asp', (H / W).toFixed(3)); } /* v471: ม.1 รูปซ้าย คำอธิบายขวา · v472: รูปกว้าง (สูง/กว้าง ≥ .25) ก็วางซ้าย — ม.2 มีรูปเส้นจำนวน/สูตรที่กว้าง */
   const svg = bd.firstChild, lay = svg.querySelector('.d1b-lay'), pen = h('div', { class: 'r4d-pen', html: R4D_PEN }); bd.append(pen);
-  let k = 0, tm = null, pF = [W * .92, H * .9], started = false, phase = 'wait', cur = null;
+  let k = 0, tm = null, pF = [W * .92, H * .9], started = false, phase = 'wait', cur = null, pend = null;
   const A = (el, kf, op) => el.animate ? el.animate(kf, { fill: 'both', ...op, duration: op.duration * F(), delay: (op.delay || 0) * F() }) : null;
   const pct = ([x, y]) => ({ left: `${(x / W * 100).toFixed(2)}%`, top: `${(y / H * 100).toFixed(2)}%` });
   /* v322 (ผู้ใช้ขอ): รูปใหม่ทั้งรูป (clear) ไม่วาดใหม่หมด — ชิ้นที่เหมือนเดิมทุกอย่างอยู่กับที่ ขึ้นเฉพาะชิ้นที่เพิ่ม/เปลี่ยน ชิ้นที่ไม่มีแล้วค่อย ๆ หายไป */
@@ -98,8 +98,10 @@ function d1dBoardDo(o) {
     if (b.hide && b.hide.length) { const c = {}; b.hide.forEach(x => { c[x] = (c[x] || 0) + 1; }); lay.querySelectorAll('*').forEach(e => { if (e.__k && c[e.__k] > 0) { c[e.__k]--; e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 }); } }); } /* v272: ส่วนที่รูปถัดไปไม่มีแล้ว ค่อย ๆ หายไป (รูปเดิมอยู่ต่อ ไม่วาดใหม่) */
     if (b.off) b.off.forEach(sel => svg.querySelectorAll(sel).forEach(e => A(e, [{ opacity: 1 }, { opacity: .12 }], { duration: 300 })));
     let old = null; if (b.clear || (b.ink && b.clear !== 0 && dupBeat(b.ink))) { /* v459: รูปใหม่ที่ซ้ำรูปเดิมเกินครึ่ง = เปลี่ยนรูป (ไม่วาดซ้ำ ไม่ซ้อน) */ old = [...lay.querySelectorAll('.d1b-ink')].filter(g => !g.__gone).flatMap(g => { g.__gone = 1; g.querySelectorAll('.d1b-live').forEach(x => A(x, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 })); /* v414: ภาพเคลื่อนไหวของรูปเดิมจางออกเมื่อเปลี่ยนรูป */ return leaf(g); }).filter(e => !e.__hid && e.__sig); if (!b.ink) old.forEach(e => { e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); }); } /* v271: รูปใหม่ทั้งรูป → รูปเดิมหายไป · v322: ยกเว้นชิ้นที่เหมือนเดิม */
-    const d1 = b.ink ? ink(b.ink, b.ink ? old : null) : 0; if (d1 > 0) { cap.getAnimations && cap.getAnimations().forEach(a => a.cancel()); cap.innerHTML = ''; cap.classList.remove('on'); } else speak(b.t); /* v396: ข้อความไม่ค้างของขั้นก่อน · v482 (ผู้ใช้ขอ): วาดรูปด้านซ้ายเสร็จก่อน แล้วค่อยเขียนคำอธิบายด้านขวา */
-    tm = setTimeout(talk, d1 * F()); };
+    /* v490 (ผู้ใช้ขอ): ทุกกระดาน — คำอธิบายด้านขวาขึ้นก่อน แล้วจึงวาดรูปด้านซ้าย (กลับลำดับของ v482) */
+    speak(b.t); phase = 'cap'; const tx0 = r4dTxt(b.t || ''), dc = b.ink ? Math.min(1500, 300 + 24 * tx0.length) + 200 : 0;
+    pend = () => { pend = null; if (!root.isConnected) return; phase = 'ink'; const d1 = b.ink ? ink(b.ink, old) : 0; tm = setTimeout(talk, d1 * F()); };
+    tm = setTimeout(pend, dc * F()); };
   const talk = () => { tm = null; if (!root.isConnected || phase !== 'ink') return; pen.classList.remove('on'); if (cur && !cap.classList.contains('on')) speak(cur.t); phase = 'talk'; tip.classList.add('wait'); }; /* v272 (ผู้ใช้ขอ): ไม่ไปขั้นถัดไปเอง — รอแตะ / Space / ถัดไป */
   const again = h('button', { class: 'btn sm ia d1b-again', style: { display: 'none' }, onclick: e => { e.stopPropagation(); clearTimeout(tm); svg.querySelectorAll('*').forEach(x => x.getAnimations && x.getAnimations().forEach(a => a.cancel())); lay.innerHTML = ''; k = 0; pF = [W * .92, H * .9];
     [...dots.children].forEach(i => { i.className = ''; }); cap.innerHTML = ''; cap.classList.remove('on', 'fin', 'card'); again.style.display = 'none'; root.classList.add('ia'); phase = 'wait'; sfx.tap(); tm = setTimeout(step, 400 * F()); } }, icon('replay'), h('span', null, 'ดูอีกครั้ง'));
@@ -109,6 +111,7 @@ function d1dBoardDo(o) {
   const tip = h('span', { class: 'd1b-tip' }, 'แตะหน้าจอ หรือกด Space ไปขั้นต่อไป');
   const fast = () => { (root.getAnimations ? root.getAnimations({ subtree: true }) : []).forEach(a => { try { a.finish(); } catch (_) { } }); pen.classList.remove('on'); };
   const skip = () => { if (phase === 'end' || phase === 'busy') return false; clearTimeout(tm); started = true;
+    if (phase === 'cap' && pend) { fast(); pend(); clearTimeout(tm); } /* v490: แตะระหว่างขึ้นคำอธิบาย → วาดรูปให้เสร็จทันที */
     if (phase === 'ink') { fast(); talk(); fast(); } else { fast(); step(); } return true; };
   const off = () => { removeEventListener('click', onTap, true); removeEventListener('keydown', onKey, true); };
   const onTap = e => { if (!root.isConnected) return off(); if (phase === 'end' || (typeof Scratch !== 'undefined' && Scratch.on)) return; const t = e.target;

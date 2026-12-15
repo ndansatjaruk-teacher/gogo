@@ -645,7 +645,7 @@ function teachPractice(L) {
   /* ONE practice question before the game (ผู้ใช้ขอ: เหลือข้อเดียว; เดิม 2 ข้อ) */
   [1].forEach(n => L.teach.push({ t: `<b>ลองทำเอง 1 ข้อ</b> — อ่านโจทย์ แล้วตอบ`, s: `ลองทำเองหนึ่งข้อ อ่านโจทย์แล้วตอบ`, prac: n,
     v(el) { const q = pickQ(); if (!q) { el.append(fNote('ทบทวนตัวอย่างอีกครั้ง แล้วไปเล่นเกมกันเลย')); return; } L.__prac.add(qSig(q)); if (q.__dup) L.__prac.add(q.__dup); qAtoms(q).forEach(a => L.__prac.add(a)); { const tx = `${q.prompt || ''} ${q.story || ''} ${q.__txt || ''}`; (L.__pracK = L.__pracK || []).push({ norm: TNORM(tx), nums: TNUMS(tx), ops: TOPS(tx) }); } /* v456 */
-      promptOnce(q); qLiftFig(q); this.t = q.prompt; this.s = q.say || q.prompt; // v109: the chick asks the question, like in the game
+      promptOnce(q); qLiftFig(q); qSplitLong(q); this.t = q.prompt; this.s = q.say || q.prompt; // v109: the chick asks the question, like in the game
       const sim = qSim(q, 'เก่งมาก!', { bub: window.__teachBub }) /* v200: the last page says “ไปเล่นเกม” — say it once only */, tg = null /* ตัวช่วยคิด removed (ผู้ใช้ขอ) — thinkGuide kept for later */, pr = h('div', { class: 'colstack prac' }, tg, sim);
       /* picture LEFT · question top-right · thinking helper under it · answer bottom-right (qsArrange), fixed places so nothing moves after answering */
       const R = sim.querySelector(':scope > .qs-r') || (sim.classList.contains('qs-stack') ? sim : null); if (R && tg) R.insertBefore(tg, R.querySelector(':scope > .qsim-body')); pr.classList.toggle('qs-figp', !!R);
@@ -758,7 +758,7 @@ const FIT_MIN = .45;
 function fitShrink(body) {
   if (typeof DK_T !== 'undefined' && DK_T && body.contains(DK_T)) { if (!body.__fsq) { body.__fsq = 1; addEventListener('pointerup', () => { body.__fsq = 0; if (body.isConnected) fitShrink(body); }, { once: true }); } return; } /* v242: ระหว่างลาก ห้ามย่อ/จัดหน้าใหม่ — รูปจะเลื่อนหนีนิ้ว */
   const over = () => body.scrollHeight > body.clientHeight + 2 || body.scrollWidth > body.clientWidth + 2;
-  const top = [...body.children].filter(c => c.nodeType === 1 && !c.classList.contains('czbar-float'));
+  const top = [...body.children].filter(c => c.nodeType === 1 && !c.classList.contains('czbar-float') && !c.classList.contains('qsl')); /* v490: กล่องโจทย์ยาวไม่ย่อ — ตัวหนังสือต้องอ่านได้ */
   const zset = (kids, z) => kids.forEach(c => { c.style.zoom = z === 1 ? (c.dataset.gz || '') : String(+(z * (+c.dataset.gz || 1)).toFixed(3)); });
   const reset = () => body.querySelectorAll('[data-gz]').forEach(c => { c.style.zoom = c.dataset.gz || ''; });
   if (!body.classList.contains('shrunk')) top.forEach(c => { c.dataset.gz = c.style.zoom || ''; });
@@ -937,6 +937,23 @@ function qLiftFig(q) { if (!q || q.__lf) return q; q.__lf = 1; const p = String(
     [...d.children].forEach(c => { const sv = c.matches('svg,img') ? c : c.querySelector('svg,img'); if (!sv || c.tagName === 'SPAN' || c.matches('.fq,.dnum,.fbig,b,i,small')) return; const w = parseFloat(sv.getAttribute('width') || ''); if (w && w < 60) return; figs.push(c.outerHTML); c.remove(); });
     if (!figs.length || !d.textContent.trim()) return q; q.prompt = d.innerHTML.trim(); const m0 = q.mount;
     q.mount = function (bd, ctx) { bd.append(h('div', { class: 'qlift', html: figs.join('') })); return m0.call(this, bd, ctx); }; } catch (_) { } return q; }
+/* v490 (ผู้ใช้ขอ): โจทย์ยาว/มีหลายข้อย่อย ไม่อัดในหัวคำถาม — หัวเหลือเฉพาะคำถาม ส่วนเรื่องราว/รายการย้ายลงกล่องโจทย์ใต้หัว (เสียงอ่านยังอ่านครบ) */
+const QSL_W = /(กี่|เท่าใด|เท่าไร|อะไร|หรือไม่|ไหม|ข้อใด|แบบใด|ใดบ้าง|ใด)/g;
+function qSplitLong(q) { if (!q || q.__sl) return q; q.__sl = 1; try { const p = String(q.prompt || ''); if (/<(?!\/?(b|i|strong|small)\b)[a-z\/]/i.test(p) || q.story) return q; /* มีแท็กอื่น (เศษส่วน รูป ตาราง) → ไม่แตะ */
+    const T = p.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); if (T.length < 60 || /[<>]/.test(T.replace(/&[lg]t;/g, ''))) return q;
+    const said = q.say || p; let ask = '', body = '';
+    const qi = T.match(/^(.*?):\s*((?:["“][^"”]+["”]\s*){3,})$/); /* รายการในเครื่องหมายคำพูด 3 รายการขึ้นไป */
+    if (qi) { const it = qi[2].match(/["“][^"”]+["”]/g).map(x => x.slice(1, -1)); ask = qi[1].trim(); body = `<ol class="qsl-ol">${it.map(x => `<li>${x}</li>`).join('')}</ol>`; }
+    else if (T.length < 130) return q; /* ข้อยาวไม่ถึง 3 บรรทัด → คงเดิม */
+    else { let qpos = -1; T.replace(QSL_W, (m, _, i) => { qpos = i; return m; }); if (qpos < 40) return q;
+      const sp = []; for (let i = 0; i < T.length; i++) if (T[i] === ' ') sp.push(i); let st = sp.filter(i => i < qpos).pop(); if (st == null) return q;
+      const core = i => T.slice(i + 1, qpos + 6).replace(/\([^)]*\)/g, '').trim();
+      const bad = i => { const a = T.slice(i + 1), pre = T.slice(0, i).trim(), last = pre.slice(pre.lastIndexOf(' ') + 1), first = a.slice(0, a.indexOf(' ') < 0 ? a.length : a.indexOf(' '));
+        return core(i).length < 10 || /^[(\d.,×÷+−\-=□°)]/.test(a) || (a.split(')').length > a.split('(').length) || /^(ของ|และ|หรือ|ถึง|กับ|ซม\.|ม\.|มม\.|กม\.|น\.|หน่วย|เมตร|องศา|เท่ากับ|ยาว|มีขนาด|มีค่า|เป็น)/.test(a) || /^[A-Za-zα-ωℓ′]{1,2}[²³]?$|^[A-Z]{3,5}$/.test(first) || /^[\d.,°%²³]+$|^[A-Za-z][²³′]?$/.test(last) || /[(\[]$/.test(pre); };
+      while (bad(st) && sp.indexOf(st) > 0) st = sp[sp.indexOf(st) - 1];
+      ask = T.slice(st + 1).trim(); const story = T.slice(0, st).trim(); if (story.length < 40 || ask.length > 90) return q; body = story; }
+    if (!ask || !body) return q; const esc = x => x; q.say = said; q.prompt = esc(ask); const m0 = q.mount;
+    q.mount = function (bd, ctx) { bd.append(h('div', { class: 'qsl' + (qi ? ' qsl-l' : ''), html: body })); return m0.call(this, bd, ctx); }; } catch (_) { } return q; }
 function promptOnce(q) { if (!q || q.__p1) return q; q.__p1 = 1; try { qSig(q); const p = String(q.prompt || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); if (p.length <= 25) return q;
     const tx = String(q.__txt || '').slice(String(q.prompt || '').length + String(q.say || '').length + 2).replace(/\s+/g, ' ');
     if (tx.includes(p.slice(0, 25)) && tx.includes(p.slice(-12))) { q.say = q.say || p; q.prompt = 'อ่านโจทย์ แล้วตอบ'; } } catch (_) { } return q; } /* v155: ต้องเจอทั้งต้นและท้ายโจทย์ในการ์ด (เดิมดูแค่ 25 ตัวแรก — ชื่อแผนภูมิตรงกับต้นโจทย์ ทำให้โจทย์หาย) */
@@ -1133,7 +1150,7 @@ function startGame(li) {
     $('.sheet')?.remove(); awaiting = false;
     const q = qs[i]; pbar.firstChild.style.width = (i / qs.length * 100) + '%'; cnt.textContent = `ข้อ ${i + 1} จาก ${qs.length}`;
     stage.innerHTML = '';
-    promptOnce(q); qLiftFig(q);
+    promptOnce(q); qLiftFig(q); qSplitLong(q);
     const bub = bubbleRow(q.prompt + '<div class="bsub ph">&nbsp;</div>', { speak: q.say || q.prompt }), body = h('div', { class: 'qbody' });
     bub.classList.add('in-card');
     const card = h('div', { class: 'card stage-card', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, bub, body);
