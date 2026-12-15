@@ -130,9 +130,9 @@ def run():
         drag((250, 100), (168, 128))
     check('zig13', 8913, 'ลากจุด E', zig)
     def tri():
-        drag((200, 70), (195, 150))
+        drag((200, 70), (195, 75))  # v491: missions in order — ∠C = 90° first, then obtuse (+ ∠A = ∠B at x = 195)
         if not locked(): raise Exception('unlocked after one mission')
-        drag((195, 150), (195, 75))
+        drag((195, 75), (195, 150))
     check('tri16', 8916, 'ลากจุดยอด', tri)
     def proof(keys):
         for i, key in enumerate(keys):

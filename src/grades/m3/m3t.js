@@ -95,13 +95,12 @@ const tgEq = (...parts) => `<span class="tg-eq">${parts.join(' <b class="fop">=<
    ========================================================= */
 /* v491 ข้อเสนอ (ผู้ใช้ขอ): ภารกิจทำทีละข้อ — ข้อแรกถูกก่อน ข้อต่อไปจึงเปิด · ข้อถัดไปต้องขยับรูปใหม่ (สถานะเดิมไม่นับ) */
 const TG_SEQ = true;
-const tgSig = st => { try { return JSON.stringify(st, (k, v) => (k === 't' || k === 'h') ? undefined : v); } catch (_) { return String(Math.random()); } };
 function tgMission(list, wrap, seq = TG_SEQ) {
   const done = new Set(), el = h('div', { class: 'tg-mis' + (seq ? ' seq' : '') }, ...list.map(([t], i) => h('span', { class: 'tg-mi', html: (seq ? `<i class="tg-mn">${i + 1}</i>` : '') + t })));
-  let cur = 0, sig = null; const mark = () => [...el.children].forEach((c, i) => { c.classList.toggle('cur', i === cur); c.classList.toggle('lock', i > cur); }); if (seq) mark();
+  let cur = 0; const mark = () => [...el.children].forEach((c, i) => { c.classList.toggle('cur', i === cur); c.classList.toggle('lock', i > cur); }); if (seq) mark();
   return { el, check(st) { if (!seq) { list.forEach(([, test], i) => { if (!done.has(i) && test(st)) { done.add(i); el.children[i].classList.add('ok'); if (done.size === list.length) { sfx.ok(); teachDone(wrap); } else sfx.pop(done.size + 3); } }); return; }
-    if (cur >= list.length) return; const s = tgSig(st); if (sig !== null && s === sig) return; if (!list[cur][1](st)) return;
-    done.add(cur); el.children[cur].classList.add('ok'); cur++; sig = s; mark(); if (cur === list.length) { sfx.ok(); teachDone(wrap); } else sfx.pop(cur + 3); } };
+    if (cur >= list.length) return; /* ทำตามลำดับ · ถ้าครั้งเดียวทำได้หลายข้อ → ผ่านต่อกันตามลำดับ */ let n = 0;
+    while (cur < list.length && list[cur][1](st)) { done.add(cur); el.children[cur].classList.add('ok'); cur++; n++; } if (!n) return; mark(); if (cur === list.length) { sfx.ok(); teachDone(wrap); } else sfx.pop(cur + 3); } };
 }
 /* drag anywhere on the picture: pointer → svg coordinates with getScreenCTM (zoomfix handles Safari zoom) · a tap also moves */
 function tgDrag(fig, move) { let id = null, raf = 0, last = null;

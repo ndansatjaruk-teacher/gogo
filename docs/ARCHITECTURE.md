@@ -3359,3 +3359,10 @@ Design System: token สี `--bg --ink --gold --sky --mint --coral --lilac` · 
 - `qSplitLong` (app.js, เรียกต่อจาก `qLiftFig`): prompt ที่ลงท้ายด้วยรายการ "…" 3 รายการขึ้นไป → หัวเหลือคำถาม รายการเป็น `<ol class="qsl-ol">` ใน `.qsl` (fitShrink ไม่ย่อ `.qsl`) · ข้อที่ตอบด้วยแป้นและไม่มีรูป: รายการซ้าย แป้นขวา
 - `d1dBoardDo`: แต่ละขั้น `speak` ก่อน แล้ว `pend()` วาดรูปหลังคำอธิบายเขียนเสร็จ (phase `cap` → `ink` → `talk`) · แตะระหว่าง `cap` = วาดเสร็จทันที
 - style.css: ตัด override ม.ต้น (`data-world` river/polar/detect) ของ `.tutor .speech`, `.qbody .fbig`, `.qbody .storybox` — ใช้ขนาดเดียวกับประถม (ปุ่ม `.opt` คงเดิม)
+
+## v491 — คำอธิบายกระดานตัดบรรทัดถูกที่ · การ์ดพลิกสีอ่อนตามระดับชั้น · ตัวอย่างทีละขั้นมีตาราง/รูปอยู่ซ้าย · ภารกิจลงมือเองทำทีละข้อ (ผู้ใช้ตกลง)
+- `d1dBoardDo` (m1dd.js) `d1bFmt`: ห่อสมการ, ตัวเลข+หน่วย, “n กับ m”, “= x” ด้วย `.d1b-nw` (ไม่ตัดกลาง) · สมการยาวแบ่งที่ = / → · ประโยค 2–4 ท่อนขึ้นบรรทัดที่ “,” · `.d1b-say > span{text-wrap:balance}`
+- `miCards` แบบเดิม แต่หน้าการ์ดสีอ่อนตามโลก: `body[data-world=river|detect|polar] .mi-card.fc .f`
+- `dcWalk` (p5d.js): หัวโจทย์มี table/svg และ ≥ 3 ขั้น → `.dcw-side` รูป/ตารางซ้าย ขั้นตอนขวา
+- `tgMission` (m3t.js) `TG_SEQ = true`: ภารกิจทำตามลำดับ (`.tg-mis.seq` เลขข้อ, cur/lock/ok) · ขยับครั้งเดียวทำได้หลายข้อ → ผ่านต่อกันตามลำดับ · `tgScene` วางรูปซ้าย ภารกิจ/ผลขวา (`.tg-sc2`) · จุดลาก `tgHandle`/`pgdHandle` ใหญ่ขึ้น (r 19)
+- tests/parallel_m2.py tri16 ลากตามลำดับภารกิจ
