@@ -6047,12 +6047,12 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .tg-pg.tg-sc2 > .tg-col > .tg-info{text-align:left}
 .tg-mis.seq{flex-direction:column;align-items:stretch;gap:8px}
 .tg-mis.seq .tg-mi{display:flex;align-items:center;gap:10px;border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink-2);box-shadow:inset 0 0 0 2px #E4DDEF;font-size:clamp(16px,1.8cqw,20px);text-align:left;transition:opacity .25s,box-shadow .25s}
-.tg-mis.seq .tg-mi .tg-mn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--font-num);font-style:normal;color:#fff;background:#B9B2D6}
+.tg-mis.seq .tg-mi .tg-mn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--font-num);font-style:normal;color:#5E5883;background:#ECE8F6}
 .tg-mis.seq .tg-mi.cur{color:var(--ink);box-shadow:inset 0 0 0 3px #F2C45A,0 6px 16px -8px rgba(43,37,80,.35)}
-.tg-mis.seq .tg-mi.cur .tg-mn{background:#E8A21B}
+.tg-mis.seq .tg-mi.cur .tg-mn{background:#F5B52E;color:#2B2550}
 .tg-mis.seq .tg-mi.lock{opacity:.45}
 .tg-mis.seq .tg-mi.ok{color:#1B8862;box-shadow:inset 0 0 0 2px #4FC79A}.tg-mis.seq .tg-mi.ok::before{content:none}
-.tg-mis.seq .tg-mi.ok .tg-mn{background:#2FBF8C;font-size:0}.tg-mis.seq .tg-mi.ok .tg-mn::after{content:'✓';font-size:17px}
+.tg-mis.seq .tg-mi.ok .tg-mn{background:#1F9D6B;color:#fff;font-size:0}.tg-mis.seq .tg-mi.ok .tg-mn::after{content:'✓';font-size:17px}
 
 /* v491 ข้อเสนอ: คำอธิบายข้างกระดาน บรรทัดยาวพอ ๆ กัน ไม่ตัดกลางสมการ */
 .d1b-say > span{text-wrap:balance}
@@ -6071,6 +6071,36 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .colstack.dcw-side .fstory{width:100%;max-width:none}
 .colstack.dcw-side > .dcw-head{width:100%}
 .colstack.dcw-side > .dcw-head svg{width:100%!important;max-width:none!important;height:auto;max-height:min(60cqh,380px)}
+
+/* v492 ข้อเสนอ: หน้าลงมือเอง — คำสั่ง/โจทย์ตัวใหญ่ ขึ้นก่อน (กิจกรรมจางไว้ 1 วินาทีแรก) */
+.visual.vhands .cap.cap-q{font-size:clamp(19px,2.15cqw,24px)!important;font-weight:600;color:var(--ink);line-height:1.45;text-align:center;transform-origin:50% 50%}
+.visual.vhands .cap.cap-q b{color:var(--ink)}
+.visual.vhands .cap.cap-q .cap-ex{display:block;font-size:1.45em;font-weight:800;margin:0 auto 2px}
+.visual.vhands.qfocus .cap.cap-q{animation:capQ 1.2s cubic-bezier(.2,.8,.2,1)}
+@keyframes capQ{0%{transform:scale(1.1)}40%{transform:scale(1.07)}100%{transform:none}}
+.visual.vhands .cap.cap-q ~ *{transition:opacity .45s}
+.visual.vhands.qfocus .cap.cap-q ~ *{opacity:.12}
+
+/* v492 ข้อเสนอ: หน้าชนิดของมุม 3 แบบ */
+@keyframes fcNo{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* v492 ข้อเสนอ: ม.2 กิจกรรม 3 มิติ (m2c3d.js) */
+.c3d-wrap{width:100%}
+.c3d-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(14px,2.6cqw,32px);width:min(1080px,96cqw)}
+.c3d-view{touch-action:none}
+.c3d-col{display:flex;flex-direction:column;gap:12px}
+.c3d-mis .tg-mi b{color:var(--ink)}.c3d-c{margin-left:auto;font:800 16px var(--font-num);color:var(--ink-2)}
+.c3d-hint{font-size:15px;color:var(--ink-2)}
+.c3d-name{font-size:clamp(20px,2.3cqw,26px);font-weight:800;text-align:center}
+.c3d-tb{border-collapse:collapse;width:100%;font-size:clamp(16px,1.8cqw,20px);background:#fff;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 2px #E4DDEF}
+.c3d-tb th,.c3d-tb td{padding:6px 10px;text-align:center;border-bottom:1px solid #EEE8F7}.c3d-tb th{color:var(--ink-2);font-weight:700}
+.c3d-tb td{font-family:var(--font-num);font-weight:800}.c3d-tb tr.now td{color:#E5487A}.c3d-tb tr.pat td{color:#1F9D6B;font-size:1.1em}
+.c3d-ctl{gap:12px;align-items:center}.c3d-pm{min-height:48px;font-size:18px}.c3d-n{font-size:18px}
+.c3d-host{width:100%;display:flex;justify-content:center}.c3d-view{width:100%!important;max-width:560px}.c3d-view svg{width:100%;height:auto;max-height:min(60cqh,400px);display:block;pointer-events:auto!important}
+.c3d-big{width:100%;display:flex;justify-content:center}.c3d-big .pzs-l > .colstack{width:100%;align-items:center}.c3d-big .s9-view{width:100%;max-width:520px}.c3d-big .s9-view svg{width:100%;height:auto;max-height:min(58cqh,400px)}
+.c3d-col .fn2,.c3d-col .fnote{font-size:clamp(17px,1.9cqw,21px);line-height:1.5}
+.c3d-out{font-size:clamp(17px,1.9cqw,21px);line-height:1.5;color:var(--ink);background:#FFF9E8;border:2px dashed #F1DDA6;border-radius:14px;padding:10px 14px;min-height:3.2em}
+.c3d-sum{display:flex;flex-direction:column;gap:4px}.c3d-sum span{font-size:1.08em}.c3d-sum i{font-style:normal;font-weight:800;color:#E5487A;font-family:var(--font-num)}
+.c3d-dots{display:flex;gap:8px;justify-content:center}.c3d-dots i{width:13px;height:13px;border-radius:50%;background:#E7E0D1}.c3d-dots i.d{background:#2FBF8C}.c3d-dots i.on{outline:3px solid #F5B52E;outline-offset:1px}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -17010,7 +17040,7 @@ function s9render(meshes, o = {}) {
     const edgeOK = (a, b, f) => { const key = a < b ? a + '-' + b : b + '-' + a, fs = (E[key] || []).map(i => m.F[i]); return fs.some(g => g.hard) || fs.some(g => !g._front) || fs.length < 2; };
     if (o.hidden) Object.entries(E).forEach(([key, fs]) => { if (fs.every(i => !m.F[i]._front) && fs.some(i => m.F[i].hard)) { const [a, b] = key.split('-').map(Number); back += `<path d="M${P[a][0]} ${P[a][1]} L${P[b][0]} ${P[b][1]}" stroke="#7E78A0" stroke-width="1.4" stroke-dasharray="5 4"/>`; } });
     m.F.forEach(f => { if (!f._front) return; let edges = ''; f.v.forEach((a, i) => { const b = f.v[(i + 1) % f.v.length]; if (edgeOK(a, b, f)) edges += `<path d="M${P[a][0]} ${P[a][1]} L${P[b][0]} ${P[b][1]}" stroke="#2B2550" stroke-width="2" stroke-linecap="round"/>`; });
-      const col = f.hl || f.col; polys.push({ z: f._z, mz: m._mz, s: `<path d="M${f.v.map(i => P[i][0] + ' ' + P[i][1]).join(' L')} Z" fill="${s9shade(col, f._lum)}" fill-opacity="${f.op ?? 1}" stroke="${f.op ? 'none' : s9shade(col, f._lum)}" stroke-width=".8" stroke-linejoin="round"/>${edges}` }); });
+      const col = f.hl || f.col; polys.push({ z: f._z, mz: m._mz, s: `<path data-f="${mi}:${m.F.indexOf(f)}" d="M${f.v.map(i => P[i][0] + ' ' + P[i][1]).join(' L')} Z" fill="${s9shade(col, f._lum)}" fill-opacity="${f.op ?? 1}" stroke="${f.op ? 'none' : s9shade(col, f._lum)}" stroke-width=".8" stroke-linejoin="round"/>${edges}` }); });
     /* o.markEdges / o.markVerts: every edge / vertex in colour (hidden ones dashed / hollow) — for counting สัน and จุดยอด */
     if (o.markEdges || o.markVerts) { const vis = new Set(), used = new Set();
       Object.entries(E).forEach(([key, fs]) => { if (!fs.some(i => m.F[i].hard)) return; const [a, b] = key.split('-').map(Number), front = fs.some(i => m.F[i]._front); used.add(a); used.add(b); if (front) { vis.add(a); vis.add(b); }
@@ -40944,6 +40974,23 @@ function d1bFmt(t) { t = String(t || ''); if (t.replace(/<[^>]+>/g, '').length <
   const plain = t.replace(/<[^>]+>/g, ''), cl = plain.split(/,\s+(?!\d+(?:\s|$|,))/);
   if (cl.length >= 2 && cl.length <= 4 && cl.every(c => c.trim().length >= 6 && /[฀-๿=]/.test(c))) return out.replace(/,\s+(?!\d+(?:\s|$|,|<))(?![^<]*>)/g, ',<br>');
   return out; }
+/* v492 ข้อเสนอ (ผู้ใช้ขอ: สมการบนกระดานใช้สีด้วย แบบรูปส่วนประกอบของพหุนาม) — ม.ต้น: สมการที่มีตัวแปรบนกระดาน ระบายสีแต่ละพจน์ตามดีกรี
+   x³ ม่วง · x² ฟ้า · x เขียว · ค่าคงตัว ส้ม (พจน์คล้ายกันสีเดียวกันทุกบรรทัด) — ไม่แตะข้อความที่ระบบป้ายระบายไว้แล้ว และข้อความที่มีภาษาไทย */
+const D1B_DEG = ['#D9822B', '#1F9D6B', '#2F7BC0', '#7C5CE0'];
+const d1bDeg = t => { let d = 0; t.replace(/([a-z])([²³⁴]?)/g, (m, v, e) => { d += e === '²' ? 2 : e === '³' ? 3 : e === '⁴' ? 4 : 1; return m; }); return Math.min(d, 3); };
+function d1bTermsHTML(s) { /* แยกพจน์ระดับบนสุดด้วย + − = (นอกวงเล็บ) แล้วระบายตามดีกรี; ในวงเล็บระบายแยกพจน์ */
+  const out = []; let dep = 0, cur = '';
+  const flush = () => { if (!cur) return; const m = cur.match(/^(\s*)(.*?)(\s*)$/); const body = m[2]; if (!body) { out.push(cur); cur = ''; return; }
+    if (/[()]/.test(body)) { const pi = body.indexOf('('), pre = body.slice(0, pi), rest = body.slice(pi); out.push(m[1] + (pre && /[a-z\d]/.test(pre) ? `<tspan fill="${D1B_DEG[d1bDeg(pre)]}">${pre}</tspan>` : pre) + rest.replace(/\(([^()]*)\)/g, (a, inner) => '(' + d1bTermsHTML(inner) + ')') + m[3]); }
+    else out.push(m[1] + `<tspan fill="${D1B_DEG[d1bDeg(body)]}">${body}</tspan>` + m[3]); cur = ''; };
+  for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === '(') dep++; if (c === ')') dep--;
+    if (dep === 0 && /[+−=]/.test(c) && (c !== '−' || /\S/.test(cur))) { flush(); out.push(`<tspan fill="#2B2550">${c}</tspan>`); continue; }
+    if (dep === 0 && c === '−' && !/\S/.test(cur)) { cur += c; continue; } cur += c; }
+  flush(); return out.join(''); }
+function d1bDegCol(g) { if (!g || typeof document === 'undefined' || !['river', 'detect', 'polar'].includes(document.body.dataset.world)) return;
+  g.querySelectorAll('text').forEach(t => { if (t.querySelector('tspan[fill], tspan[style*=fill]') || t.closest('.rt-no')) return; const tx = t.textContent || ''; const fc = (getComputedStyle(t).fill || '').replace(/\s/g, ''); if (fc && !/^rgb\((43,37,80|0,0,0|46,42,82|44,39,82)\)$/.test(fc)) return; /* บรรทัดที่ผู้เขียนให้สีไว้แล้ว (มีความหมายในกระดานนั้น) คงเดิม */
+    if (tx.length > 42 || !/[xyab]/.test(tx) || /[฀-๿]/.test(tx) || !/\S\s*[+−]\s*\S/.test(tx) || /[<>≤≥]/.test(tx) || /(sin|cos|tan|sec|log)/.test(tx) || t.children.length) return;
+    t.innerHTML = d1bTermsHTML(tx.replace(/&/g, '&amp;')); t.setAttribute('data-cbkeep', '1'); }); }
 function d1dBoardDo(o) {
   const W = o.W || 400, H = o.H || 200, S = o.beats, F = () => window.__D1B_FAST || 1;
   const root = h('div', { class: 'd1b ia' }), bd = h('div', { class: 'd1b-bd', style: { maxWidth: `min(1000px, calc((100cqh - 112px) * ${(W / H).toFixed(3)}))` } }), /* v271: รูปทุกขนาด (กระดานของทุกบท) */ cap = h('div', { class: 'd1b-say' }),  dots = h('div', { class: 'd1b-dots' }, ...S.map(() => h('i')));
@@ -40957,7 +41004,7 @@ function d1dBoardDo(o) {
   /* v322 (ผู้ใช้ขอ): รูปใหม่ทั้งรูป (clear) ไม่วาดใหม่หมด — ชิ้นที่เหมือนเดิมทุกอย่างอยู่กับที่ ขึ้นเฉพาะชิ้นที่เพิ่ม/เปลี่ยน ชิ้นที่ไม่มีแล้วค่อย ๆ หายไป */
   const LEAF = 'path, line, polyline, polygon, rect, circle, ellipse, text, svg', leaf = g => { const big = [...g.querySelectorAll('.s9-svg')].filter(x => x.querySelectorAll('path, line, rect, circle, text').length > 24); return [...g.querySelectorAll(LEAF), ...big].filter(e => e.parentNode.closest('svg') === svg && !e.closest('defs, marker, clipPath, mask, pattern, symbol, linearGradient, radialGradient') /* v459: ลูกศร marker ของรูปเดิมไม่ถูกซ่อน */ && !e.closest('.d1b-live') && !big.some(x => x !== e && x.contains(e))); } /* v413: .d1b-live = ภาพที่เคลื่อนไหวเอง (ล้อกลิ้ง) ไม่ต้องให้ดินสอวาด */ /* v397 (ผู้ใช้ขอ — ดินสอบั๊ก): รูปที่ซ้อนเป็น <svg> (ไอคอน) และรูปละเอียดมาก (หน้าปัดเครื่องชั่ง > 24 ชิ้น) ขึ้นทั้งชิ้นทีเดียว ดินสอไม่ไล่ทีละขีด */, aSig = p => p.tagName + '[' + [...p.attributes].filter(a => a.name !== 'style').map(a => a.name + '=' + a.value).join(',') + ']';
   const sig = (e, root) => { let k = '', p = e.parentNode; while (p && p !== root && p.attributes) { k = aSig(p) + '>' + k; p = p.parentNode; } const c = e.cloneNode(true); c.removeAttribute('style'); return k + c.outerHTML; };
-  const ink = (s, old) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'd1b-ink'); g.innerHTML = s; lay.append(g); cbInk(svg); cbLimit(svg); /* v459 ระบบสี: ทาสีสมการใหม่ทั้งกระดานทุกขั้น (ป้ายที่เพิ่งขึ้นมีผลกับสมการก่อนหน้า) */ unOverlap(g); if (typeof sbKeys === 'function') sbKeys(g).forEach(([e, key]) => { e.__k = key; }); lay.append(g);
+  const ink = (s, old) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'd1b-ink'); g.innerHTML = s; lay.append(g); cbInk(svg); cbLimit(svg); d1bDegCol(g); /* v459 ระบบสี: ทาสีสมการใหม่ทั้งกระดานทุกขั้น (ป้ายที่เพิ่งขึ้นมีผลกับสมการก่อนหน้า) */ unOverlap(g); if (typeof sbKeys === 'function') sbKeys(g).forEach(([e, key]) => { e.__k = key; }); lay.append(g);
     const all = leaf(g); all.forEach(e => { e.__sig = sig(e, g); });
     let els = all; if (old) { const pool = new Map(); old.forEach(e => { if (!pool.has(e.__sig)) pool.set(e.__sig, []); pool.get(e.__sig).push(e); });
       els = all.filter(e => { const L = pool.get(e.__sig); if (!L || !L.length) return true; const o0 = L.pop(); o0.getAnimations && o0.getAnimations().forEach(a => a.cancel()); o0.style.visibility = 'hidden'; o0.__hid = 1; return false; });
@@ -77345,6 +77392,79 @@ const CYD_TEACH = {
 LESSONS_M2C3.forEach(L => { const f = CYD_TEACH[L.id]; if (!f || L.boss) return; L.teach = f(L).filter(Boolean); L.__pracDone = 1; L.learned = true; });
 
 /* =========================================================
+   v492 (ผู้ใช้ขอ: ม.2 เมืองนักสืบรูปทรง ให้มีกิจกรรมแบบ ป.6 ภูเขาสามมิติ — ระบายสี ชี้ฐาน คลี่ ประกอบ หมุนรูป)
+   prefix c3d · ใช้เครื่องยนต์ 3 มิติของ ป.6 (s9render / S9_SOL / simNetOne / simNetRound / simCubeNet / simSolidOne)
+   ① c3dPaint  แตะระบาย หน้า → สัน → จุดยอด ของปริซึม (หมุนรูปหาส่วนที่ซ่อนอยู่) ทำทีละขั้น
+   ② c3dBase   ปริซึมวางนอน/ตั้ง — แตะหน้าที่เป็น “ฐาน” (หน้าตัดที่เท่ากันและขนานกัน ไม่จำเป็นต้องอยู่ข้างล่าง)
+   ③ c3dGrow   เปลี่ยนรูปฐาน 3–9 เหลี่ยม ดูจำนวนหน้า สัน จุดยอด เติมตาราง แล้วเห็นแบบรูป n + 2 · 3n · 2n
+   ========================================================= */
+const C3D_PAL = ['#8EC5FA', '#FFB38A', '#7EDDB8', '#C4B5FD', '#FFD27A', '#F9A8D4', '#9BE3E0', '#FCA5A5', '#A5B4FC', '#BEF264', '#FDBA74', '#93C5FD'];
+function c3dView(mesh, o = {}) { /* ตัวหมุนรูปที่แตะส่วนต่าง ๆ ได้: o.layer() → 'f' | 'e' | 'v' | 'none' · o.onTap({f|e|v}) · o.paintE Set · o.paintV Set */
+  let yaw = o.yaw ?? .62, pitch = o.pitch ?? .42, drag = null, moved = 0; const box = h('div', { class: 't6-board ia drag s9-view c3d-view' }), W = o.W || 500, H = o.H || 360, cen = s9mean(mesh.V), K = Math.min(W, H) / 2.05 / Math.max(...mesh.V.map(p => Math.hypot(...s9sub(p, cen))));
+  const draw = () => { let s = s9render([mesh], { W, H, yaw, pitch, hidden: true, fit: false, k: o.k || K, center: cen });
+    const P = mesh._P, E = mesh._E || {}, L = o.layer ? o.layer() : 'none'; let ov = '';
+    const hard = Object.entries(E).filter(([, fs]) => fs.some(i => mesh.F[i].hard)), vs = new Set();
+    hard.forEach(([key, fs]) => { const [a, b] = key.split('-').map(Number); vs.add(a); vs.add(b); const front = fs.some(i => mesh.F[i]._front), on = o.paintE && o.paintE.has(key);
+      if (on) ov += `<path d="M${P[a][0]} ${P[a][1]} L${P[b][0]} ${P[b][1]}" stroke="#E5487A" stroke-width="${front ? 6 : 4}" stroke-linecap="round" ${front ? '' : 'stroke-dasharray="8 6"'}/>`;
+      if (L === 'e') ov += `<path data-e="${key}" d="M${P[a][0]} ${P[a][1]} L${P[b][0]} ${P[b][1]}" stroke="#000" stroke-opacity=".001" stroke-width="24" stroke-linecap="round"/>`; });
+    vs.forEach(i => { const on = o.paintV && o.paintV.has(i), front = mesh.F.some(f => f._front && f.v.includes(i));
+      if (on || L === 'v') ov += `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="${on ? 9 : 6}" fill="${on ? '#7C3AED' : '#fff'}" stroke="${on ? '#fff' : '#7C3AED'}" stroke-width="${on ? 3 : 2.4}" ${front || on ? '' : 'stroke-dasharray="3 3"'}/>`;
+      if (L === 'v') ov += `<circle data-v="${i}" cx="${P[i][0]}" cy="${P[i][1]}" r="20" fill="#000" fill-opacity=".001"/>`; });
+    box.innerHTML = s.replace(/<\/svg>$/, ov + '</svg>'); };
+  box.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); drag = [e.clientX, e.clientY, yaw, pitch]; moved = 0; try { box.setPointerCapture(e.pointerId); } catch (_) { } });
+  box.addEventListener('pointermove', e => { if (!drag) return; moved = Math.max(moved, Math.hypot(e.clientX - drag[0], e.clientY - drag[1])); if (moved < 8) return; yaw = drag[2] + (e.clientX - drag[0]) * .012; pitch = Math.max(-.6, Math.min(1.45, drag[3] + (e.clientY - drag[1]) * .01)); draw(); });
+  box.addEventListener('pointerup', e => { if (!drag) return; const tap = moved < 8; drag = null; if (!tap) { sfx.tap(); box.classList.add('spun'); return; } try { box.releasePointerCapture(e.pointerId); } catch (_) { }
+    const el = document.elementFromPoint(e.clientX, e.clientY), d = el && el.closest ? el.closest('[data-e],[data-v],[data-f]') : null; if (!d || !box.contains(d) || !o.onTap) return;
+    if (d.dataset.e) o.onTap({ e: d.dataset.e }); else if (d.dataset.v) o.onTap({ v: +d.dataset.v }); else if (d.dataset.f) o.onTap({ f: +d.dataset.f.split(':')[1] }); });
+  box.addEventListener('click', e => e.stopPropagation());
+  box.redraw = draw; draw(); return box; }
+const c3dHardE = m => { const E = {}; m.F.forEach((f, fi) => f.v.forEach((a, i) => { const b = f.v[(i + 1) % f.v.length], k = a < b ? a + '-' + b : b + '-' + a; (E[k] = E[k] || []).push(fi); })); return Object.keys(E).filter(k => E[k].some(i => m.F[i].hard)); };
+/* ① ระบายหน้า สัน จุดยอด */
+function c3dPaint(n = 5) { const S = S9_SOL.prism(n), m = S.m[0], wait = h6wait(), out = h('div', { class: 'c3d-out' }), pE = new Set(), pV = new Set(), pF = new Set();
+  m.F.forEach(f => { f.hl = null; }); const NE = c3dHardE(m).length, NV = m.V.length, NF = m.F.length;
+  const steps = [['f', 'หน้า', NF], ['e', 'สัน', NE], ['v', 'จุดยอด', NV]]; let cur = 0;
+  const chips = h('div', { class: 'tg-mis seq c3d-mis' }, ...steps.map(([, w, t], i) => h('span', { class: 'tg-mi', html: `<i class="tg-mn">${i + 1}</i>แตะระบาย<b>${w}</b>ให้ครบ <span class="c3d-c">0/${t}</span>` })));
+  const mark = () => [...chips.children].forEach((c, i) => { c.classList.toggle('cur', i === cur); c.classList.toggle('lock', i > cur); c.querySelector('.c3d-c').textContent = `${[pF, pE, pV][i].size}/${steps[i][2]}`; });
+  const tip = () => { const back = cur === 0 && m.F.every((f, i) => pF.has(i) || !f._front); out.innerHTML = back ? 'หน้าที่เหลือซ่อนอยู่<b>ด้านหลัง</b>หรือ<b>ด้านล่าง</b> — ลากหมุนรูป (ลากขึ้น-ลงเพื่อพลิกดูด้านล่าง)' : cur >= 3 ? `<div class="c3d-sum"><b>ปริซึม${S9_TH[n]}</b> (ฐานมี ${n} ด้าน)<span>หน้า <i>${NF}</i> = ${n} + 2</span><span>สัน <i>${NE}</i> = 3 × ${n}</span><span>จุดยอด <i>${NV}</i> = 2 × ${n}</span></div>` : ['แตะหน้าทีละหน้า — ลากหมุนรูปเพื่อหาหน้าที่ซ่อนอยู่ด้านหลัง', 'แตะเส้นสันทีละเส้น — สันที่อยู่ด้านหลังเป็นเส้นประ แตะได้เหมือนกัน', 'แตะจุดยอดทีละจุด — จุดยอดด้านหลังเป็นวงประ'][cur]; };
+  const v = c3dView(m, { pitch: .36, layer: () => cur >= 3 ? 'none' : steps[cur][0], paintE: pE, paintV: pV, onTap: t => {
+    if (cur === 0 && t.f != null) { if (pF.has(t.f)) return; pF.add(t.f); m.F[t.f].hl = C3D_PAL[pF.size % C3D_PAL.length]; sfx.pop(Math.min(pF.size, 8)); }
+    else if (cur === 1 && t.e) { if (pE.has(t.e)) return; pE.add(t.e); sfx.pop(Math.min(pE.size % 8 + 1, 8)); }
+    else if (cur === 2 && t.v != null) { if (pV.has(t.v)) return; pV.add(t.v); sfx.pop(Math.min(pV.size % 8 + 1, 8)); } else return;
+    if ([pF, pE, pV][cur].size === steps[cur][2]) { chips.children[cur].classList.add('ok'); cur++; if (cur >= 3) { sfx.ok(); teachDone(wait); } else sfx.pop(5); }
+    v.redraw(); mark(); tip(); } });
+  mark(); tip(); return h('div', { class: 'colstack c3d-wrap' }, wait, h('div', { class: 'c3d-row' }, h('div', { class: 'colstack' }, v, h('div', { class: 'cap c3d-hint' }, 'แตะ = ระบาย · ลาก = หมุนรูป')), h('div', { class: 'c3d-col' }, chips, out))); }
+/* ② ชี้ฐาน — ฐานคือหน้าตัดคู่ที่เท่ากันและขนานกัน วางนอนก็ยังเป็นฐาน */
+const c3dLay = (m, axis) => { if (axis === 'z') m.V = m.V.map(([x, y, z]) => [y, -x, z]); else if (axis === 'x') m.V = m.V.map(([x, y, z]) => [x, z, -y]); return m; };
+function c3dBase() { const R = [[3, 'z', 'ปริซึมสามเหลี่ยม (วางนอน)'], [6, 'z', 'ปริซึมหกเหลี่ยม (วางนอน)'], [5, '', 'ปริซึมห้าเหลี่ยม (ตั้ง)'], [4, 'x', 'ปริซึมสี่เหลี่ยม (วางนอน)']]; let r = 0, got = new Set(), m; const wait = h6wait(), out = h('div', { class: 'c3d-out' }), host = h('div', { class: 'c3d-host' }), name = h('div', { class: 'c3d-name' }), dots = h('div', { class: 'c3d-dots' });
+  const play = () => { const [n, ax, nm] = R[r]; m = c3dLay(S9_SOL.prism(n).m[0], ax); m.F.forEach(f => { f.hl = null; }); got = new Set(); name.innerHTML = nm; dots.innerHTML = R.map((_, j) => `<i class="${j < r ? 'd' : j === r ? 'on' : ''}"></i>`).join('');
+    out.innerHTML = 'แตะหน้าที่เป็น <b>ฐาน</b> ให้ครบ 2 หน้า (ลากหมุนดูได้)';
+    host.replaceChildren(c3dView(m, { yaw: ax ? .95 : .62, pitch: .45, layer: () => 'f', onTap: t => { if (t.f == null) return; const f = m.F[t.f];
+      if (f.kind !== 'base') { sfx.no(); f.hl = '#E7E0D1'; host.firstChild.redraw(); setTimeout(() => { if (f.hl === '#E7E0D1') { f.hl = null; host.firstChild && host.firstChild.redraw(); } }, 700); out.innerHTML = 'หน้านี้เป็น<b>หน้าข้าง</b> (สี่เหลี่ยมมุมฉาก) — ฐานคือหน้าตัดที่เป็นรูปเดียวกันอยู่สองข้าง ขนานกัน'; return; }
+      if (got.has(t.f)) return; got.add(t.f); f.hl = '#E5487A'; sfx.pop(got.size + 2); host.firstChild.redraw();
+      if (got.size === 2) { out.innerHTML = `ถูกต้อง! ฐานเป็นรูป<b>${S9_TH[n]}</b> 2 หน้า เท่ากันและขนานกัน${ax ? ' — แม้วางนอน ก็ยังเป็นฐาน' : ''}`; sfx.ok(); setTimeout(() => { if (++r < R.length) play(); else { dots.innerHTML = R.map(() => '<i class="d"></i>').join(''); out.innerHTML = 'ฐานของปริซึม = หน้าตัดคู่ที่เท่ากันและขนานกัน ไม่จำเป็นต้องอยู่ข้างล่าง ✓'; teachDone(wait); } }, 1500); }
+      else out.innerHTML = 'อีก 1 หน้า — หมุนรูปหาฐานอีกด้าน'; } })); };
+  play(); return h('div', { class: 'colstack c3d-wrap' }, wait, h('div', { class: 'c3d-row' }, h('div', { class: 'colstack' }, host, h('div', { class: 'cap c3d-hint' }, 'แตะ = เลือกหน้า · ลาก = หมุนรูป')), h('div', { class: 'c3d-col' }, name, dots, out))); }
+/* ③ เปลี่ยนรูปฐาน ดูแบบรูป */
+function c3dGrow() { let n = 3; const seen = new Map(), wait = h6wait(), out = h('div', { class: 'c3d-out' }), host = h('div', { class: 'c3d-host' }), tb = h('table', { class: 'c3d-tb' }), lab = h('div', { class: 'c3d-n' });
+  const mk = () => { const m = S9_SOL.prism(n).m[0]; m.F.forEach((f, i) => { f.hl = f.kind === 'base' ? '#FFB38A' : null; }); return m; };
+  const row = (k, [F, E, V], hl) => `<tr class="${hl ? 'now' : ''}"><td>${S9_TH[k] || k + ' เหลี่ยม'}</td><td>${F}</td><td>${E}</td><td>${V}</td></tr>`;
+  const draw = () => { const m = mk(); host.replaceChildren(c3dView(m, { layer: () => 'none' })); lab.innerHTML = `ฐานเป็นรูป <b>${S9_TH[n] || n + ' เหลี่ยม'}</b> (${n} ด้าน)`;
+    seen.set(n, [n + 2, 3 * n, 2 * n]); const ks = [...seen.keys()].sort((a, b) => a - b);
+    tb.innerHTML = `<tr><th>ปริซึม</th><th>หน้า</th><th>สัน</th><th>จุดยอด</th></tr>${ks.map(k => row(k, seen.get(k), k === n)).join('')}${seen.size >= 4 ? `<tr class="pat"><td>n เหลี่ยม</td><td>n + 2</td><td>3n</td><td>2n</td></tr>` : ''}`;
+    if (seen.size >= 4) { out.innerHTML = 'เห็นแบบรูปแล้ว ✓ ฐานมี n ด้าน → หน้า <b>n + 2</b>, สัน <b>3n</b>, จุดยอด <b>2n</b>'; teachDone(wait); } else out.innerHTML = `ลองอีก ${4 - seen.size} แบบ แล้วดูว่าตัวเลขเพิ่มขึ้นอย่างไร`; };
+  const b = (t, d) => h('button', { class: 'btn c3d-pm ia', onclick: e => { e.stopPropagation(); const nn = Math.max(3, Math.min(9, n + d)); if (nn === n) return; n = nn; sfx.pop(n - 2); draw(); } }, t);
+  draw(); return h('div', { class: 'colstack c3d-wrap' }, wait, h('div', { class: 'c3d-row' }, h('div', { class: 'colstack' }, host, h('div', { class: 'rowstack c3d-ctl' }, b('− ด้าน', -1), lab, b('+ ด้าน', 1))), h('div', { class: 'c3d-col' }, tb, out))); }
+/* แทรกหน้าใหม่ลงในบทเรียน ม.2 บทที่ 3 (id เดิม) */
+const c3dPg = (title, say, f) => h6dHands({ __old: [T(title, say, f)] }, /[\s\S]/)[0];
+function c3dInject() { const at = (id, after, pages) => { const L = LESSONS_M2C3.find(x => x.id === id); if (!L || !L.teach) return; let i = L.teach.findIndex(s => after.test(String(s.t || ''))); if (i < 0) i = 0; L.teach.splice(i + 1, 0, ...pages); };
+  at(8301, /หน้า สัน จุดยอด/, [c3dPg('แตะระบาย หน้า สัน จุดยอด ของปริซึม', 'แตะระบายหน้า สัน และจุดยอดของปริซึมให้ครบ หมุนรูปหาส่วนที่ซ่อนอยู่', el => el.append(c3dPaint(5))), c3dPg('เปลี่ยนรูปฐาน ดูแบบรูป', 'กดเพิ่มหรือลดจำนวนด้านของฐาน แล้วดูจำนวนหน้า สัน จุดยอด', el => el.append(c3dGrow()))]);
+  at(8302, /ส่วนประกอบของปริซึม/, [c3dPg('ชี้ฐานของปริซึม', 'แตะหน้าที่เป็นฐานของปริซึม ฐานไม่จำเป็นต้องอยู่ข้างล่าง', el => el.append(c3dBase()))]);
+  at(8303, /ส่วนประกอบของทรงกระบอก/, [c3dPg('หมุนดูทรงกระบอก แล้วระบายฐานกับผิวโค้ง', 'หมุนดูทรงกระบอก แล้วกดระบายฐานและผิวโค้ง', el => el.append(h('div', { class: 'c3d-big' }, simSolidOne('cyl', 36))))]);
+  at(8305, /ดูภาพ — รูปคลี่ของปริซึม/, [c3dPg('คลี่และพับปริซึมหกเหลี่ยม', 'กดคลี่ออกและพับกลับ ดูว่าหน้าแต่ละหน้าไปอยู่ตรงไหน', el => el.append(h('div', { class: 'c3d-big' }, simNetOne('prism', 6)))), c3dPg('ประกอบลูกบาศก์จากรูปคลี่', 'เลือกรูปคลี่แล้วกดพับ ดูว่าประกอบเป็นลูกบาศก์ได้หรือไม่', el => el.append(h('div', { class: 'c3d-big' }, simCubeNet())))]);
+  at(8312, /คลี่ผิวข้างทรงกระบอก/, [c3dPg('คลี่และพับทรงกระบอก', 'กดคลี่ออก ผิวข้างกลายเป็นสี่เหลี่ยมมุมฉาก', el => el.append(h('div', { class: 'c3d-big' }, simNetRound('cyl'))))]); }
+c3dInject();
+
+/* =========================================================
    ม.2 บทที่ 4 การแปลงทางเรขาคณิต — หน้าสอน (v336 · ผู้ใช้ขอ) · prefix txd · วางท้าย order.txt
    ลำดับตามที่ผู้ใช้ขอ: เห็นภาพ → ลงมือลาก/หมุน/สะท้อนเอง → สังเกตความสัมพันธ์ของจุด → สรุปเป็นกฎ → ฝึกหาพิกัด → โจทย์ผสม
    ลงมือเองที่ผู้ใช้ขอ: txdSlide (Translation Playground ลากรูป เห็นพิกัดทุกจุดทันที) · txdMirror (ลากเส้นกระจก เห็นระยะจากเส้น) ·
@@ -77635,7 +77755,7 @@ function pndArea0(missions) { const O = [70, 46], X = 190, U = 30, W = 520, H = 
 function pndBox(rounds) {
   const wrap = pgdWrap(), out = fNote2(), area = h('div', { class: 'pnd-boxw' }); let r = 0;
   const play = () => { const [P, Q] = rounds[r], tbl = h('table', { class: 'pnd-box ia' }), fin = h('div', { class: 'pnd-line pnd-fin' }); let left = P.length * Q.length; const prods = [];
-    tbl.append(h('tr', null, h('th', { html: '×' }), ...Q.map((t, j) => h('th', { html: pnNw(pnTerm(t, true)) }))));
+    tbl.append(h('tr', null, h('th', { class: 'pnd-mul', html: 'คูณ' }), ...Q.map((t, j) => h('th', { html: pnNw(pnTerm(t, true)) }))));
     P.forEach((p, i) => tbl.append(h('tr', null, h('th', { html: pnNw(pnTerm(p, true)) }), ...Q.map((q, j) => h('td', null, h('button', { class: 'btn pnd-cell', onclick: e => { e.stopPropagation(); const b = e.currentTarget; if (b.disabled) return; b.disabled = true; const m = pnMulM(p, q); prods.push(m); b.innerHTML = pnNw(pnTerm(m, true)); b.dataset.k = pnKey(m); left--; sfx.pop(prods.length + 1);
       out.innerHTML = `${pnNw(pnTerm(p, true))} × ${pnNw(pnTerm(q, true))} = ${pnNw(pnTerm(m, true))}`;
       if (!left) { const keys = [...new Set(prods.map(pnKey))]; tbl.querySelectorAll('.pnd-cell').forEach(c => { c.style.background = PND_COL[keys.indexOf(c.dataset.k) % PND_COL.length]; });
@@ -82172,6 +82292,27 @@ function rtRun() { rtQ = false; const st = document.getElementById('stage') || d
 const rtKick = () => { if (rtQ) return; rtQ = true; requestAnimationFrame(rtRun); };
 if (typeof MutationObserver !== 'undefined') { const rtStart = () => { new MutationObserver(rtKick).observe(document.body, { childList: true, subtree: true, characterData: true }); rtKick(); }; if (document.body) rtStart(); else addEventListener('DOMContentLoaded', rtStart); }
 
+/* v492 ข้อเสนอ (ผู้ใช้ขอ: เครื่องหมายคูณ × หน้าตาคล้ายตัวแปร x ทำให้สับสน) — ม.ต้น (ลำน้ำ/นักสืบ/ขั้วโลก)
+   เมื่อข้าง ๆ × มีตัวแปร (ตัวอักษรอังกฤษ) เช่น 3x × 2x, x × x, 3x × (2x + 5) → ใช้จุดคูณ ⋅ (U+22C5 — ไม่ใช่ · ที่ใช้คั่นประโยค) · เลขล้วน 3 × 5 คงเดิม
+   ไม่แตะ: ปุ่ม/แป้นตัวเลข ช่องกรอก และส่วนที่ใส่ class mul-no */
+const MF_W = new Set(['river', 'detect', 'polar']);
+const mfTok = (s, left) => { const m = left ? s.match(/(\S{1,14})\s*$/) : s.match(/^\s*(\S{1,14})/); return m ? m[1] : ''; };
+const mfVar = t => /[A-Za-z]/.test(t.replace(/^(cm|mm|km|m)$/, ''));
+function mfNode(tn) {
+  const s = tn.nodeValue; if (!s || s.indexOf('×') < 0) return; const p = tn.parentNode; if (!p || !p.closest || p.closest('button, .keypad, input, textarea, .mul-no, script, style')) return;
+  const blk = p.closest('text, td, th, li, p, .cap, .opt, div, span') || p, all = []; const tw = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) all.push(n);
+  const k = all.indexOf(tn), before = all.slice(Math.max(0, k - 3), k).map(x => x.nodeValue).join(''), after = all.slice(k + 1, k + 4).map(x => x.nodeValue).join('');
+  let out = '', ch = false; for (let i = 0; i < s.length; i++) { if (s[i] !== '×') { out += s[i]; continue; }
+    const L = mfTok(before + s.slice(0, i), true), R = mfTok(s.slice(i + 1) + after, false);
+    if ((mfVar(L) || mfVar(R)) && !/^10(?![\d.,])/.test(R)) { out += '⋅'; ch = true; } else out += '×'; } /* a × 10ⁿ (สัญกรณ์วิทยาศาสตร์) คง × */
+  if (ch) tn.nodeValue = out; }
+let mfQ = false;
+function mfRun() { mfQ = false; if (!MF_W.has(document.body && document.body.dataset.world)) return; const st = document.getElementById('stage'); if (!st) return;
+  const tw = document.createTreeWalker(st, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeValue || '').indexOf('×') >= 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP }), L = []; let n; while ((n = tw.nextNode())) L.push(n);
+  L.forEach(tn => { try { mfNode(tn); } catch (e) {} }); }
+const mfKick = () => { if (mfQ) return; mfQ = true; requestAnimationFrame(mfRun); };
+if (typeof MutationObserver !== 'undefined') { const mfStart = () => { new MutationObserver(mfKick).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-world'] }); mfKick(); }; if (document.body) mfStart(); else addEventListener('DOMContentLoaded', mfStart); }
+
 'use strict';
 /* =========================================================
    APP: map, lesson intro, teach runner, game runner, results
@@ -82848,6 +82989,10 @@ function teachHelp(vis, s, G) {
     out.push('ทำครบแล้วปุ่ม <b>ถัดไป</b> จะเปลี่ยนเป็นสีเขียว'); return out; };
   qHelp(vis, null, () => false, { teach: 1, guide, onOpen: () => { if (tgt && tgt.isConnected) { tgt.classList.remove('qh-target'); void tgt.offsetWidth; tgt.classList.add('qh-target'); setTimeout(() => tgt && tgt.classList.remove('qh-target'), 2000); } } });
 }
+/* v492 ข้อเสนอ (ผู้ใช้ขอ: หน้าลงมือเอง คำถามตัวเล็ก ยังไม่ทันโฟกัส) — คำสั่ง/โจทย์บรรทัดแรกตัวใหญ่ขึ้น และขึ้นก่อน กิจกรรมค่อยตามมา */
+function teachQFocus(vis, s) { if (!vis || !/ลงมือเอง/.test(String(s && s.t || ''))) return; vis.classList.add('vhands'); const cq = vis.querySelector('.cap'); if (!cq || cq.closest('.d1b, .tg-col')) return; /* หน้าภารกิจ (รูปซ้าย ขั้นตอนขวา) มีคำสั่งด้านขวาอยู่แล้ว */
+  cq.classList.add('cap-q'); const ex = cq.firstElementChild; if (ex && /pn-nw|nw|fx|ex/.test(ex.className || '') && cq.firstChild === ex) ex.classList.add('cap-ex');
+  vis.classList.add('qfocus'); setTimeout(() => vis.classList.remove('qfocus'), 1300); }
 function startTeach(li, at = 0, seen = false) {
   GAME_LID = 0;
   const L = LESSONS[li]; TEACH_LID = L.id; teachPractice(L); let i = at, dir = 1, gate = null; const doneSteps = new Set(seen ? L.teach.map((_, k) => k) : []);
@@ -82889,7 +83034,7 @@ function startTeach(li, at = 0, seen = false) {
     const card = h('div', { class: 'card stage-card teach-card', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, bub, vis);
     stage.append(h('div', { class: 'screen teach' + (dir < 0 ? ' back' : '') }, card, hint));
     if (i < L.teach.length) {
-      const s = L.teach[i]; window.__teachT = s.t; /* v471: หัวข้อหน้า (ให้ d1dBoardDo หาสรุปเฉพาะหน้า SB_FIN) */ bub.set(s.t, null, i === 0 ? 'wave' : 'happy'); /* v462 Stella โบกมือหน้าแรก */ window.__teachBub = bub; mountStep(s); say(s.s || s.t);
+      const s = L.teach[i]; window.__teachT = s.t; /* v471: หัวข้อหน้า (ให้ d1dBoardDo หาสรุปเฉพาะหน้า SB_FIN) */ bub.set(s.t, null, i === 0 ? 'wave' : 'happy'); /* v462 Stella โบกมือหน้าแรก */ window.__teachBub = bub; mountStep(s); say(s.s || s.t); teachQFocus(vis, s);
       if (vis.querySelector('.ia, button, canvas, .tappable')) bub.querySelector('.speech').insertBefore(h('button', { class: 'btn sm restart ia', 'aria-label': 'เริ่มใหม่', onclick: e => { e.stopPropagation(); sfx.page(); mountStep(s); vis.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 300 }); } }, icon('replay'), 'เริ่มใหม่'), bub.querySelector('.spk'));
       next.firstChild.textContent = 'ถัดไป';
     } else {
