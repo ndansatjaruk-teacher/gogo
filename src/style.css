@@ -6051,44 +6051,10 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .d1b-say > span{text-wrap:balance}
 .d1b-say .d1b-nw{white-space:nowrap}
 
-/* v491 ข้อเสนอ: การ์ดพลิก A/B/C */
-.mi-cards.fcA .mi-card.fc .f{background:#fff;box-shadow:inset 0 0 0 3px var(--fcc,#2F7BC0),var(--e2);color:var(--fcc,#2F7BC0)}
-.mi-cards.fcA .mi-card.fc .b{box-shadow:inset 0 0 0 2px #E4DDEF,var(--e2)}
-.mi-cards.fcA .fcA-k{display:block;font-weight:900}
-.fcA-hint,.fcB-card .fcA-hint{display:block;margin-top:.35em;font-style:normal;font-weight:600;font-size:max(13px,.5em);color:#9A93B8}
-.fcA-hint::before{content:'↻ '}
-.mi-card.fc .fcA-ok{position:absolute;top:8px;right:10px;width:24px;height:24px;border-radius:50%;background:#2FBF8C;color:#fff;font:800 15px/24px var(--font);font-style:normal;text-align:center;display:none;z-index:2}
-.mi-card.fc.seen .fcA-ok{display:block}
-.mi-cards.fcA .mi-card.fc .b{font-size:clamp(18px,min(13cqh,9.4cqw),30px)}
-.fcA-cnt{flex:1 0 100%;text-align:center;font-size:clamp(16px,1.8cqw,20px);color:var(--ink-2)}
-.fcA-cnt b{color:var(--ink)}
-.fcB{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
-.fcB-stage{position:relative;width:min(600px,64cqw);height:min(200px,30cqh)}
-.fcB-g{position:absolute;inset:0;border-radius:var(--r-md);background:#fff;box-shadow:inset 0 0 0 2px #E5DECF}
-.fcB-g.g1{transform:translate(9px,9px) rotate(1.4deg)}.fcB-g.g2{transform:translate(18px,16px) rotate(2.8deg)}
-.fcB-card.mi-card.fc{position:absolute;inset:0;width:auto;height:auto;transition:transform .3s,opacity .3s;container-type:size}
-.fcB-card.out{transform:translateX(-110%) rotate(-7deg);opacity:0}
-.fcB .fcB-card.mi-card.fc > .f{background:#fff;box-shadow:inset 0 0 0 3px var(--fcc),var(--e2);color:var(--fcc);font-size:clamp(28px,20cqh,48px)}
-.fcB .fcB-card.mi-card.fc > .b{font-size:clamp(20px,13cqh,30px);padding:3% 6%}
-.fcB-tip{font-size:clamp(16px,1.8cqw,20px);color:var(--ink-2)}
-.fcB-row{display:flex;gap:14px;visibility:hidden}.fcB-row.on{visibility:visible}
-.fcB-row .btn{font-size:19px;min-height:50px;padding:8px 20px;background:#fff;border-radius:14px}
-.fcB-yes{color:#1F9D6B;box-shadow:inset 0 0 0 2.5px #1F9D6B}.fcB-again{color:#D9822B;box-shadow:inset 0 0 0 2.5px #D9822B}
-.fcB-dots{display:flex;gap:8px}.fcB-dots i{width:13px;height:13px;border-radius:50%;background:#E7E0D1}.fcB-dots i.d{background:#2FBF8C}.fcB-dots i.on{outline:3px solid #F5B52E;outline-offset:1px}
-.fcB-sum{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;width:min(980px,94cqw)}.fcB-sum.on{display:grid}
-.fcB-si{background:#fff;border-radius:14px;box-shadow:inset 0 0 0 2px var(--fcc);padding:10px 14px;display:flex;flex-direction:column;gap:2px;font-size:clamp(16px,1.8cqw,20px)}
-.fcB-si b{color:var(--fcc)}.fcB-si small{display:block;color:var(--ink-2);font-size:.85em}
-.fcC{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(1020px,94cqw)}
-.fcC-cols{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:12px 28px;width:100%}
-.fcC-col{display:flex;flex-direction:column;gap:7px}
-.fcC-l,.fcC-r{font:700 clamp(17px,1.9cqw,21px)/1.3 var(--font);text-align:left;background:#fff;border-radius:12px;padding:6px 14px;min-height:46px;box-shadow:inset 0 0 0 2px #DCD4EA;color:var(--ink);cursor:pointer}
-.fcC-l{color:var(--fcc);box-shadow:inset 0 0 0 2.5px var(--fcc)}
-.fcC-l.sel{box-shadow:inset 0 0 0 4px var(--fcc),0 6px 16px -6px rgba(43,37,80,.35)}
-.fcC-l.ok,.fcC-r.ok{opacity:.55;box-shadow:inset 0 0 0 2.5px var(--fcc,#2FBF8C)}
-.fcC-r small{display:block;font-weight:500;color:var(--ink-2);font-size:.85em}
-.fcC-r.no{animation:fcNo .4s}@keyframes fcNo{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.fcC-tip{font-size:clamp(16px,1.8cqw,20px);color:var(--ink-2)}.fcC-tip b{color:#1F9D6B}
-
+/* v491 (ผู้ใช้เลือก): การ์ดพลิกแบบเดิม แต่หน้าการ์ดสีอ่อนตามระดับชั้น — ม.1 ลำน้ำ เขียวมิ้นต์ · ม.2 นักสืบ ม่วงลาเวนเดอร์ · ม.3 ขั้วโลก ฟ้าน้ำแข็ง */
+body[data-world=river] .mi-card.fc .f{background:linear-gradient(180deg,#E3F6EE,#C9EBDC)}
+body[data-world=detect] .mi-card.fc .f{background:linear-gradient(180deg,#F0ECFD,#DCD3F7)}
+body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,#CDE2F8)}
 /* v491 ข้อเสนอ: ตัวอย่างทีละขั้นที่มีตาราง/รูป — ตารางซ้าย ขั้นตอนขวา */
 .colstack.dcw-side{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;column-gap:clamp(16px,2.6cqw,32px);width:min(1080px,96cqw)}
 .colstack.dcw-side > .storybox{grid-column:1/-1;justify-self:center}
