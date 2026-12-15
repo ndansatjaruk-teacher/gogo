@@ -6035,6 +6035,42 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .qbody:has(> .qsl):has(.keypad):not(:has(svg:not(.ic),img,table)){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;align-content:center;column-gap:clamp(16px,3cqw,36px)}
 .qbody:has(> .qsl):has(.keypad):not(:has(svg:not(.ic),img,table)) > .qsl{width:auto;margin:0;justify-self:stretch}
 .qbody:has(> .qsl):has(.keypad):not(:has(svg:not(.ic),img,table)) .qsl-ol{grid-template-columns:minmax(0,1fr);gap:8px}
+
+/* v491 ข้อเสนอ (ผู้ใช้ขอ): หน้าลงมือเอง — รูปซ้ายใหญ่ ขั้นตอนขวา ทำทีละข้อ */
+.tg-pg.tg-sc2{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;column-gap:clamp(14px,2.6cqw,32px);row-gap:6px}
+.tg-pg.tg-sc2 > :not(.tg-row):not(.tg-col){grid-column:1/-1}
+.tg-pg.tg-sc2 > .tg-row{grid-column:1;justify-content:center}
+.tg-pg.tg-sc2 > .tg-row > .tg-board{flex:1 1 auto;width:100%}
+.tg-pg.tg-sc2 .tg-board .tg-scene,.tg-pg.tg-sc2 .tg-board .tg-pyth,.tg-pg.tg-sc2 .tg-board .tg-tri{width:100%;max-width:none;max-height:min(70cqh,480px)}
+.tg-pg.tg-sc2 > .tg-col{grid-column:2;display:flex;flex-direction:column;gap:14px;align-items:stretch;text-align:left}
+.tg-pg.tg-sc2 > .tg-col > .cap{text-align:left;font-size:clamp(17px,1.9cqw,21px);line-height:1.5}
+.tg-pg.tg-sc2 > .tg-col > .tg-info{text-align:left}
+.tg-mis.seq{flex-direction:column;align-items:stretch;gap:8px}
+.tg-mis.seq .tg-mi{display:flex;align-items:center;gap:10px;border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink-2);box-shadow:inset 0 0 0 2px #E4DDEF;font-size:clamp(16px,1.8cqw,20px);text-align:left;transition:opacity .25s,box-shadow .25s}
+.tg-mis.seq .tg-mi .tg-mn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--font-num);font-style:normal;color:#fff;background:#B9B2D6}
+.tg-mis.seq .tg-mi.cur{color:var(--ink);box-shadow:inset 0 0 0 3px #F2C45A,0 6px 16px -8px rgba(43,37,80,.35)}
+.tg-mis.seq .tg-mi.cur .tg-mn{background:#E8A21B}
+.tg-mis.seq .tg-mi.lock{opacity:.45}
+.tg-mis.seq .tg-mi.ok{color:#1B8862;box-shadow:inset 0 0 0 2px #4FC79A}.tg-mis.seq .tg-mi.ok::before{content:none}
+.tg-mis.seq .tg-mi.ok .tg-mn{background:#2FBF8C;font-size:0}.tg-mis.seq .tg-mi.ok .tg-mn::after{content:'✓';font-size:17px}
+
+/* v491 ข้อเสนอ: คำอธิบายข้างกระดาน บรรทัดยาวพอ ๆ กัน ไม่ตัดกลางสมการ */
+.d1b-say > span{text-wrap:balance}
+.d1b-say .d1b-nw{white-space:nowrap}
+
+/* v491 (ผู้ใช้เลือก): การ์ดพลิกแบบเดิม แต่หน้าการ์ดสีอ่อนตามระดับชั้น — ม.1 ลำน้ำ เขียวมิ้นต์ · ม.2 นักสืบ ม่วงลาเวนเดอร์ · ม.3 ขั้วโลก ฟ้าน้ำแข็ง */
+body[data-world=river] .mi-card.fc .f{background:linear-gradient(180deg,#E3F6EE,#C9EBDC)}
+body[data-world=detect] .mi-card.fc .f{background:linear-gradient(180deg,#F0ECFD,#DCD3F7)}
+body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,#CDE2F8)}
+/* v491 ข้อเสนอ: ตัวอย่างทีละขั้นที่มีตาราง/รูป — ตารางซ้าย ขั้นตอนขวา */
+.colstack.dcw-side{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;column-gap:clamp(16px,2.6cqw,32px);width:min(1080px,96cqw)}
+.colstack.dcw-side > .storybox{grid-column:1/-1;justify-self:center}
+.colstack.dcw-side > .dcw-head{grid-column:1;justify-self:center;max-width:100%}
+.colstack.dcw-side > .dcw-steps{grid-column:2;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-height:min(330px,60cqh);justify-content:center}
+.colstack.dcw-side > .dcw-steps > .btn{align-self:center}
+.colstack.dcw-side .fstory{width:100%;max-width:none}
+.colstack.dcw-side > .dcw-head{width:100%}
+.colstack.dcw-side > .dcw-head svg{width:100%!important;max-width:none!important;height:auto;max-height:min(60cqh,380px)}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -12231,6 +12267,8 @@ function dcWalk(headHTML, rows, finalHTML, sayEnd) {
   const list = h('div', { class: 'colstack fstory' }), out = fNote(); let k = 0;
   const btn = h('button', { class: 'btn info ia', onclick: e => { e.stopPropagation(); const [lab, body] = rows[k]; list.append(h('div', { class: 'fst-row' }, h('b', null, lab), h('span', { html: FX(body) }))); sfx.pop(k); k++;
     if (k >= rows.length) { btn.remove(); out.innerHTML = finalHTML || ''; sfx.ok(); if (sayEnd) say(sayEnd, true); } } }, icon('right'), 'ขั้นต่อไป');
+  const side = /<(table|svg)\b/i.test(String(headHTML || '')) && rows.length >= 3; /* v491 ข้อเสนอ (ผู้ใช้ขอ): ตาราง/รูปอยู่ซ้าย ขั้นตอนขวา — ไม่ล้นจอ ไม่ต้องย่อ */
+  if (side) return h('div', { class: 'colstack dcw-side' }, h('div', { class: 'fbig dcw-head', html: headHTML }), h('div', { class: 'dcw-steps' }, list, btn, out));
   return h('div', { class: 'colstack' }, headHTML ? h('div', { class: 'fbig', html: headHTML }) : null, list, btn, out);
 }
 const dcStory = (text, rows, expr) => { const el = dcWalk('', rows, expr ? `${exprHTML(expr)} <b class="fop">=</b> ${dH(exprEval(expr))}` : ''); el.prepend(h('div', { class: 'storybox', html: FX(text) })); return el; };
@@ -33033,9 +33071,14 @@ const tgEq = (...parts) => `<span class="tg-eq">${parts.join(' <b class="fop">=<
 /* =========================================================
    missions + drag scene (one draggable thing; drag anywhere on the picture moves it)
    ========================================================= */
-function tgMission(list, wrap) {
-  const done = new Set(), el = h('div', { class: 'tg-mis' }, ...list.map(([t]) => h('span', { class: 'tg-mi', html: t })));
-  return { el, check(st) { list.forEach(([, test], i) => { if (!done.has(i) && test(st)) { done.add(i); el.children[i].classList.add('ok'); if (done.size === list.length) { sfx.ok(); teachDone(wrap); } else sfx.pop(done.size + 3); } }); } };
+/* v491 ข้อเสนอ (ผู้ใช้ขอ): ภารกิจทำทีละข้อ — ข้อแรกถูกก่อน ข้อต่อไปจึงเปิด · ข้อถัดไปต้องขยับรูปใหม่ (สถานะเดิมไม่นับ) */
+const TG_SEQ = true;
+function tgMission(list, wrap, seq = TG_SEQ) {
+  const done = new Set(), el = h('div', { class: 'tg-mis' + (seq ? ' seq' : '') }, ...list.map(([t], i) => h('span', { class: 'tg-mi', html: (seq ? `<i class="tg-mn">${i + 1}</i>` : '') + t })));
+  let cur = 0; const mark = () => [...el.children].forEach((c, i) => { c.classList.toggle('cur', i === cur); c.classList.toggle('lock', i > cur); }); if (seq) mark();
+  return { el, check(st) { if (!seq) { list.forEach(([, test], i) => { if (!done.has(i) && test(st)) { done.add(i); el.children[i].classList.add('ok'); if (done.size === list.length) { sfx.ok(); teachDone(wrap); } else sfx.pop(done.size + 3); } }); return; }
+    if (cur >= list.length) return; /* ทำตามลำดับ · ถ้าครั้งเดียวทำได้หลายข้อ → ผ่านต่อกันตามลำดับ */ let n = 0;
+    while (cur < list.length && list[cur][1](st)) { done.add(cur); el.children[cur].classList.add('ok'); cur++; n++; } if (!n) return; mark(); if (cur === list.length) { sfx.ok(); teachDone(wrap); } else sfx.pop(cur + 3); } };
 }
 /* drag anywhere on the picture: pointer → svg coordinates with getScreenCTM (zoomfix handles Safari zoom) · a tap also moves */
 function tgDrag(fig, move) { let id = null, raf = 0, last = null;
@@ -33047,9 +33090,10 @@ function tgScene(o) {
   const wrap = tgWrap(), fig = h('div', { class: 'tg-board ia' }), out = fNote2(), _o = out.classList.add('tg-info'), mis = tgMission(o.missions, wrap); let st = o.st;
   const draw = () => { fig.innerHTML = `<svg viewBox="0 0 ${o.W} ${o.H}" class="tg-scene" aria-hidden="true">${o.svg(st)}</svg>`; out.innerHTML = o.info(st); };
   tgDrag(fig, p => { const n = o.drag(p, st); if (n != null) { st = n; draw(); mis.check(st); } });
-  draw(); wrap.append(h('div', { class: 'cap', html: o.cap }), mis.el, h('div', { class: 'tg-row' }, fig, o.side ? o.side : ''), out); return wrap;
+  draw(); if (TG_SEQ && !o.side) { wrap.classList.add('tg-sc2'); wrap.append(h('div', { class: 'tg-row' }, fig), h('div', { class: 'tg-col' }, h('div', { class: 'cap', html: o.cap }), mis.el, out)); return wrap; } /* v491 ข้อเสนอ: รูปซ้ายใหญ่ ขั้นตอนขวา */
+  wrap.append(h('div', { class: 'cap', html: o.cap }), mis.el, h('div', { class: 'tg-row' }, fig, o.side ? o.side : ''), out); return wrap;
 }
-const tgHandle = (x, y, c = '#F08A24') => `<circle cx="${x}" cy="${y}" r="14" fill="${c}" fill-opacity=".18"/><circle class="tg-h" cx="${x}" cy="${y}" r="8" fill="${c}" stroke="#fff" stroke-width="2.4"/>`; /* v455: จุดลากเล็กลง */
+const tgHandle = (x, y, c = '#F08A24') => `<circle cx="${x}" cy="${y}" r="19" fill="${c}" fill-opacity=".18"/><circle class="tg-h" cx="${x}" cy="${y}" r="10" fill="${c}" stroke="#fff" stroke-width="2.6"/>`; /* v491 ข้อเสนอ: จุดลากใหญ่ขึ้น จับง่าย */ /* v455: จุดลากเล็กลง */
 const tgArc = (V, a1, a2, r, col) => { const p = a => [V[0] + r * Math.cos(a), V[1] - r * Math.sin(a)], s = p(a1), e = p(a2); return `<path d="M${V[0]} ${V[1]} L${s[0]} ${s[1]} A${r} ${r} 0 0 ${a2 > a1 ? 0 : 1} ${e[0]} ${e[1]} Z" fill="${col}" fill-opacity=".2" stroke="${col}" stroke-width="2.4"/>`; };
 const tgTx = (x, y, t, cls = 'tg-sv', col = '#2B2550', anc = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anc}" class="${cls}" style="fill:${col}">${t}</text>`;
 const tgRA = (x, y, dx, dy, q = 14) => `<path d="M${x + dx * q} ${y} v${dy * q} h${-dx * q}" fill="none" stroke="#2B2550" stroke-width="2"/>`;
@@ -40890,6 +40934,16 @@ const d1bCard = rows => `<div class="sc">${rows.map(r => { r = String(r).replace
   if (r.startsWith('[')) { const tk = r.match(/\[[^\]]*\]|→/g) || [], v = tk.includes('→') && tk.join('').replace(/\{[bpgov]:|[{}\[\]→]/g, '').length > 26; /* ลำดับยาว → เรียงลงทีละบรรทัด */ return `<div class="sc-chips${v ? ' v' : ''}">${tk.map(c => c === '→' ? `<span class="sc-ar">${v ? '↓' : '→'}</span>` : `<span class="sc-chip">${d1bCol(c.slice(1, -1))}</span>`).join('')}</div>`; }
   const m = r.split(' → '); if (m.length === 2) return `<div class="sc-kv"><span class="k">${d1bCol(m[0])}</span><span class="sc-ar">→</span><span class="v">${d1bCol(m[1])}</span></div>`;
   return `<div class="sc-txt">${d1bCol(r)}</div>`; }).join('')}</div>`;
+/* v491 ข้อเสนอ (ผู้ใช้ขอ): คำอธิบายข้างกระดานตัดบรรทัดให้อ่านง่าย — สมการ/ตัวเลขกับหน่วยไม่แยกบรรทัด · ประโยคย่อยที่คั่นด้วย “, ” ขึ้นบรรทัดใหม่ · บรรทัดยาวพอ ๆ กัน (CSS balance) */
+const D1B_UNIT = '(?:ตัว|ผล|ชิ้น|คน|บาท|สตางค์|ซม\\.|มม\\.|กม\\.|ม\\.|เมตร|เซนติเมตร|องศา|ครั้ง|ช่อง|แถว|หลัก|เท่า|ส่วน|ลูก|ใบ|ดอก|เล่ม|วัน|นาที|ชั่วโมง|กก\\.|กรัม|ลิตร|มล\\.|ตร\\.ซม\\.|ตร\\.ม\\.|ลบ\\.ซม\\.|หน่วย|รูป|ด้าน|มุม|ข้อ|แท่ง|กล่อง|ถุง|คัน|ตัวที่|ก้อน)';
+const D1B_RX = new RegExp(`(?:[−-]?\\(?[\\dA-Za-zα-ωπ√][\\d,.²³′/]*%?°?\\)?)(?:\\s*[+−×÷=<>≠≈→-]\\s*(?:[−-]?\\(?[\\dA-Za-zα-ωπ√?□][\\d,.²³′/]*%?°?\\)?))+(?:\\s*${D1B_UNIT})?|\\d[\\d,.]*%?°?\\s+${D1B_UNIT}|\\d[\\d,.]*\\s+(?:กับ|และ|ถึง|หรือ)\\s+\\d[\\d,.]*|(?:=|→)\\s*[^\\s<,]{1,8}`, 'g');
+function d1bFmt(t) { t = String(t || ''); if (t.replace(/<[^>]+>/g, '').length < 22) return t;
+  const parts = t.split(/(<[^>]+>)/); let depth = 0;
+  const out = parts.map(seg => { if (seg.startsWith('<')) { depth += /^<\//.test(seg) ? -1 : (/\/>$/.test(seg) || /^<br/i.test(seg) ? 0 : 1); return seg; } if (depth > 0) return seg;
+    return seg.replace(D1B_RX, m => { const nw = x => x.length <= 22 ? `<span class="d1b-nw">${x}</span>` : x; if (m.length <= 16) return nw(m); return m.split(/(?=\s(?:=|→)\s)/).map(x => x.startsWith(' ') ? ' ' + nw(x.slice(1)) : nw(x)).join(''); }); }).join(''); /* สมการยาว: ตัดบรรทัดได้เฉพาะหน้า = หรือ → */
+  const plain = t.replace(/<[^>]+>/g, ''), cl = plain.split(/,\s+(?!\d+(?:\s|$|,))/);
+  if (cl.length >= 2 && cl.length <= 4 && cl.every(c => c.trim().length >= 6 && /[฀-๿=]/.test(c))) return out.replace(/,\s+(?!\d+(?:\s|$|,|<))(?![^<]*>)/g, ',<br>');
+  return out; }
 function d1dBoardDo(o) {
   const W = o.W || 400, H = o.H || 200, S = o.beats, F = () => window.__D1B_FAST || 1;
   const root = h('div', { class: 'd1b ia' }), bd = h('div', { class: 'd1b-bd', style: { maxWidth: `min(1000px, calc((100cqh - 112px) * ${(W / H).toFixed(3)}))` } }), /* v271: รูปทุกขนาด (กระดานของทุกบท) */ cap = h('div', { class: 'd1b-say' }),  dots = h('div', { class: 'd1b-dots' }, ...S.map(() => h('i')));
@@ -40925,7 +40979,7 @@ function d1dBoardDo(o) {
   const unOverlap = g => { const nw = [...g.querySelectorAll('text')]; if (!nw.length) return; const ov = (a, b) => { const x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)), y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return x * y / Math.max(1, Math.min(a.width * a.height, b.width * b.height)); };
     const R = nw.map(t => t.getBoundingClientRect()); lay.querySelectorAll('text').forEach(t => { if (g.contains(t) || t.__hid || t.style.visibility === 'hidden') return; const r = t.getBoundingClientRect(); if (!r.width) return;
       if (R.some((q, i) => q.width && ov(q, r) > .35 && nw[i].textContent !== t.textContent)) { t.__hid = 1; A(t, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); } }); };
-  const speak = t => { const tx = r4dTxt(t); cap.innerHTML = `<span>${t}</span>`; cbCap(svg, cap); cap.classList.add('on'); A(cap, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: Math.min(1500, 300 + 24 * tx.length), easing: 'linear' }); say(t, true); /* v279: ส่ง HTML ให้ speakText อ่านเศษส่วน (.fq) และ &lt; ได้ถูก */ return Math.max(2400, 700 + 88 * tx.length); };
+  const speak = t => { const tx = r4dTxt(t); cap.innerHTML = `<span>${d1bFmt(t)}</span>`; cbCap(svg, cap); cap.classList.add('on'); A(cap, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { duration: Math.min(1500, 300 + 24 * tx.length), easing: 'linear' }); say(t, true); /* v279: ส่ง HTML ให้ speakText อ่านเศษส่วน (.fq) และ &lt; ได้ถูก */ return Math.max(2400, 700 + 88 * tx.length); };
   const step = () => { tm = null; if (!root.isConnected) return; if (k >= S.length) { end(); return; } const b = S[k]; dots.children[k].className = 'on'; k++; phase = 'ink'; cur = b; tip.classList.remove('wait');
     if (b.hide && b.hide.length) { const c = {}; b.hide.forEach(x => { c[x] = (c[x] || 0) + 1; }); lay.querySelectorAll('*').forEach(e => { if (e.__k && c[e.__k] > 0) { c[e.__k]--; e.__hid = 1; A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 }); } }); } /* v272: ส่วนที่รูปถัดไปไม่มีแล้ว ค่อย ๆ หายไป (รูปเดิมอยู่ต่อ ไม่วาดใหม่) */
     if (b.off) b.off.forEach(sel => svg.querySelectorAll(sel).forEach(e => A(e, [{ opacity: 1 }, { opacity: .12 }], { duration: 300 })));
@@ -76533,7 +76587,7 @@ const pgdWrap = () => h('div', { class: 'colstack no-side tg-pg' }, h6wait());
 const pgdC2 = n => { const r = pgRootV(n); return r != null ? pgN(r) : `√${pgN(n)} ≈ ${pgN(Math.round(Math.sqrt(n) * 100) / 100)}`; };
 /* which handle the finger took: the nearest one when a new drag starts (no move for 300 ms), then keep it */
 const pgdGrab = (st, p, hs) => { const now = performance.now(); if (st.h && now - (st.t || 0) < 300) return { h: st.h, t: now }; let best = null, bd = 1e9; Object.entries(hs).forEach(([k, q]) => { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < bd) { bd = d; best = k; } }); return { h: best, t: now }; };
-const pgdHandle = (x, y, c = H6C.o) => `<circle cx="${a4n(x)}" cy="${a4n(y)}" r="14" fill="${c}" fill-opacity=".16"/><circle cx="${a4n(x)}" cy="${a4n(y)}" r="8" fill="${c}" stroke="#fff" stroke-width="2.4"/>`; /* v455: จุดลากเล็กลง (ลากตรงไหนของรูปก็ได้อยู่แล้ว) */
+const pgdHandle = (x, y, c = H6C.o) => `<circle cx="${a4n(x)}" cy="${a4n(y)}" r="19" fill="${c}" fill-opacity=".16"/><circle cx="${a4n(x)}" cy="${a4n(y)}" r="10" fill="${c}" stroke="#fff" stroke-width="2.6"/>`; /* v455: จุดลากเล็กลง (ลากตรงไหนของรูปก็ได้อยู่แล้ว) */
 const pgdGridBg = (x0, y0, x1, y1, U) => { let s = ''; for (let x = x0; x <= x1 + .1; x += U) s += `<path d="M${a4n(x)} ${y0} V${y1}" stroke="#E3E8F2" stroke-width="1"/>`; for (let y = y0; y <= y1 + .1; y += U) s += `<path d="M${x0} ${a4n(y)} H${x1}" stroke="#E3E8F2" stroke-width="1"/>`; return s; };
 
 /* ---------- ลงมือเอง: แตะด้านตรงข้ามมุมฉาก หลายรูปต่อกัน ---------- */
