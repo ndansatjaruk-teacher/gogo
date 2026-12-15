@@ -6040,12 +6040,12 @@ html.demo .topbar > .ibtn[aria-label="กลับแผนที่"], html.dem
 .tg-pg.tg-sc2 > .tg-col > .tg-info{text-align:left}
 .tg-mis.seq{flex-direction:column;align-items:stretch;gap:8px}
 .tg-mis.seq .tg-mi{display:flex;align-items:center;gap:10px;border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink-2);box-shadow:inset 0 0 0 2px #E4DDEF;font-size:clamp(16px,1.8cqw,20px);text-align:left;transition:opacity .25s,box-shadow .25s}
-.tg-mis.seq .tg-mi .tg-mn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--font-num);font-style:normal;color:#fff;background:#B9B2D6}
+.tg-mis.seq .tg-mi .tg-mn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--font-num);font-style:normal;color:#5E5883;background:#ECE8F6}
 .tg-mis.seq .tg-mi.cur{color:var(--ink);box-shadow:inset 0 0 0 3px #F2C45A,0 6px 16px -8px rgba(43,37,80,.35)}
-.tg-mis.seq .tg-mi.cur .tg-mn{background:#E8A21B}
+.tg-mis.seq .tg-mi.cur .tg-mn{background:#F5B52E;color:#2B2550}
 .tg-mis.seq .tg-mi.lock{opacity:.45}
 .tg-mis.seq .tg-mi.ok{color:#1B8862;box-shadow:inset 0 0 0 2px #4FC79A}.tg-mis.seq .tg-mi.ok::before{content:none}
-.tg-mis.seq .tg-mi.ok .tg-mn{background:#2FBF8C;font-size:0}.tg-mis.seq .tg-mi.ok .tg-mn::after{content:'✓';font-size:17px}
+.tg-mis.seq .tg-mi.ok .tg-mn{background:#1F9D6B;color:#fff;font-size:0}.tg-mis.seq .tg-mi.ok .tg-mn::after{content:'✓';font-size:17px}
 
 /* v491 ข้อเสนอ: คำอธิบายข้างกระดาน บรรทัดยาวพอ ๆ กัน ไม่ตัดกลางสมการ */
 .d1b-say > span{text-wrap:balance}
@@ -6075,29 +6075,7 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .visual.vhands.qfocus .cap.cap-q ~ *{opacity:.12}
 
 /* v492 ข้อเสนอ: หน้าชนิดของมุม 3 แบบ */
-.kda-one{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(14px,3cqw,40px);width:min(1040px,96cqw)}
-.kda-fig{display:flex;justify-content:center}.kda-fig svg{width:min(400px,40cqw)!important}
-.kda-side{display:flex;flex-direction:column;gap:14px;align-items:stretch}
-.kda-q{font-size:clamp(22px,2.6cqw,30px);font-weight:700;text-align:center}.kda-q b{font-family:var(--font-num);font-size:1.25em}
-.kda-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.kda-b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:72px;font-size:clamp(19px,2.1cqw,24px);font-weight:800;background:#fff;color:var(--kc);box-shadow:inset 0 0 0 2.5px var(--kc),0 4px 0 color-mix(in srgb,var(--kc) 35%,#fff);border-radius:16px}
-.kda-b svg{flex:none}.kda-b.on{background:var(--kc);color:#fff}.kda-b.on svg *{stroke:#fff}.kda-b.no{animation:fcNo .4s;opacity:.5}
-.kda-dots{display:flex;gap:8px;justify-content:center}.kda-dots i{width:13px;height:13px;border-radius:50%;background:#E7E0D1}.kda-dots i.d{background:#2FBF8C}.kda-dots i.on{outline:3px solid #F5B52E;outline-offset:1px}
-.kda-sum{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:36px}
-.kda-chip{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:15px;color:var(--kc);background:#fff;border-radius:12px;padding:2px 10px 2px 4px;box-shadow:inset 0 0 0 2px var(--kc)}
 @keyframes fcNo{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.kda-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:min(1040px,96cqw)}
-.kda-tile{background:#fff;border-radius:16px;padding:6px 8px;box-shadow:inset 0 0 0 2px #E4DDEF,0 4px 0 #E4DDEF}.kda-tile.sel{box-shadow:inset 0 0 0 3.5px #F2C45A,0 6px 16px -6px rgba(43,37,80,.35);transform:translateY(-3px)}
-.kda-tile.ok{opacity:.25;pointer-events:none}
-.kda-bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(1040px,96cqw)}
-.kda-bin{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:150px;background:#fff;border-radius:18px;padding:10px;box-shadow:inset 0 0 0 2.5px var(--kc);color:var(--kc)}
-.kda-bh{display:flex;align-items:center;gap:6px;font-size:clamp(18px,2cqw,22px);font-weight:800}.kda-bin small{font-size:13.5px;color:var(--ink-2);font-weight:600;line-height:1.3}
-.kda-in{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:auto}.kda-in i{font-style:normal;font:800 18px var(--font-num);color:#fff;background:var(--kc);border-radius:10px;padding:2px 10px}
-.kda-bin.no{animation:fcNo .4s}
-.kda-trow{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:clamp(14px,2.6cqw,32px);width:min(1080px,96cqw)}
-.kda-turn{touch-action:none;cursor:grab}.kda-tsvg{width:100%;max-height:min(62cqh,420px)}
-.kda-tcol{display:flex;flex-direction:column;gap:14px}
-.kda-tw .fnote{font-size:clamp(17px,1.9cqw,21px)}
 /* v492 ข้อเสนอ: ม.2 กิจกรรม 3 มิติ (m2c3d.js) */
 .c3d-wrap{width:100%}
 .c3d-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(14px,2.6cqw,32px);width:min(1080px,96cqw)}
@@ -6115,3 +6093,4 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .c3d-col .fn2,.c3d-col .fnote{font-size:clamp(17px,1.9cqw,21px);line-height:1.5}
 .c3d-out{font-size:clamp(17px,1.9cqw,21px);line-height:1.5;color:var(--ink);background:#FFF9E8;border:2px dashed #F1DDA6;border-radius:14px;padding:10px 14px;min-height:3.2em}
 .c3d-sum{display:flex;flex-direction:column;gap:4px}.c3d-sum span{font-size:1.08em}.c3d-sum i{font-style:normal;font-weight:800;color:#E5487A;font-family:var(--font-num)}
+.c3d-dots{display:flex;gap:8px;justify-content:center}.c3d-dots i{width:13px;height:13px;border-radius:50%;background:#E7E0D1}.c3d-dots i.d{background:#2FBF8C}.c3d-dots i.on{outline:3px solid #F5B52E;outline-offset:1px}

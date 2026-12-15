@@ -3366,3 +3366,9 @@ Design System: token สี `--bg --ink --gold --sky --mint --coral --lilac` · 
 - `dcWalk` (p5d.js): หัวโจทย์มี table/svg และ ≥ 3 ขั้น → `.dcw-side` รูป/ตารางซ้าย ขั้นตอนขวา
 - `tgMission` (m3t.js) `TG_SEQ = true`: ภารกิจทำตามลำดับ (`.tg-mis.seq` เลขข้อ, cur/lock/ok) · ขยับครั้งเดียวทำได้หลายข้อ → ผ่านต่อกันตามลำดับ · `tgScene` วางรูปซ้าย ภารกิจ/ผลขวา (`.tg-sc2`) · จุดลาก `tgHandle`/`pgdHandle` ใหญ่ขึ้น (r 19)
 - tests/parallel_m2.py tri16 ลากตามลำดับภารกิจ
+
+## v492 — ม.2 กิจกรรมสามมิติแบบ ป.6 · คูณกับตัวแปรใช้ ⋅ · เน้นคำถามหน้าลงมือเอง · สีพจน์ตามดีกรี (ผู้ใช้ตกลง)
+- `src/grades/m2/m2c3d.js` (prefix `c3d`, หลัง m2cd.js): `c3dView` หมุนรูป + แตะหน้า (`data-f` จาก `s9render`) / สัน (`data-e`) / จุดยอด (`data-v`) · `c3dPaint` ระบายหน้า→สัน→จุดยอดทีละขั้น · `c3dGrow` เปลี่ยนจำนวนด้านของฐาน เติมตาราง n + 2 / 3n / 2n · `c3dBase` ชี้ฐาน (วางนอน/ตั้ง) · `c3dInject` แทรกหน้าลงมือเองใน 8301 8302 8303 8305 8312 (รวม simSolidOne/simNetOne/simCubeNet/simNetRound ของ ป.6 ห่อด้วย `.c3d-big`)
+- `src/app/mulfix.js` (หลัง rootfix.js): MutationObserver ใน #stage เปลี่ยน × ที่อยู่ข้างตัวแปร (ตัวอักษรละติน ไม่นับหน่วย cm/mm/km/m) เป็น ⋅ (U+22C5 — ห้ามใช้ · U+00B7 ซึ่งเป็นตัวแบ่งบรรทัด fnote) · ไม่แตะปุ่ม/แป้น/input/`.mul-no` · a × 10ⁿ คง × · m2nd.js มุมตารางคูณเขียน “คูณ”
+- app.js `teachQFocus`: หน้า “ลงมือเอง” → `.visual.vhands`, คำถามใต้รูป `.cap-q` ตัวใหญ่ · นิพจน์นำ `.cap-ex` · 1.3 วินาทีแรก `.qfocus` ส่วนอื่นจาง (ไม่ใช้ชื่อ `.hands` — ชนกับ CSS เดิม)
+- m1dd.js `d1bDegCol`: กระดานดูภาพ ม.ต้น บรรทัดพหุนามสีหมึกปกติ → tspan สีตามดีกรี (`D1B_DEG` ค่าคงตัว ส้ม · x เขียว · x² ฟ้า · x³ ม่วง) เครื่องหมายสีหมึก · บรรทัดที่ผู้เขียนระบายสีไว้แล้วไม่แตะ · `data-cbkeep`
