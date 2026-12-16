@@ -8,7 +8,7 @@
 const p1dOnBox = (n, x, y) => `<rect x="${x}" y="${y}" width="58" height="58" rx="12" fill="${H6C.y}" stroke="${H6C.o}" stroke-width="2.4"/>` + h6dT(x + 29, y + 40, String(n), H6C.ink, 'r4d-big') + h6dT(x + 29, y + 82, 'เริ่ม', H6C.o, 'r4d-sm');
 const p1dOnRun = (n, k, x, y) => Array.from({ length: k }, (_, i) => { const cx = x + 96 + i * 62, cy = y + 29, px = i ? cx - 62 : x + 58;
   return `<path d="M${px + (i ? 18 : 0)} ${cy - 22} Q${(px + cx) / 2 + (i ? 9 : 0)} ${cy - 48} ${cx - 6} ${cy - 24}" fill="none" stroke="${H6C.v}" stroke-width="2.2" stroke-linecap="round"/><path d="M${cx - 6} ${cy - 24} l-9 -3 l4 -7 z" fill="${H6C.v}"/>`
-    + `<circle cx="${cx}" cy="${cy}" r="21" fill="#4A90E2" stroke="${H6C.ink}" stroke-width="1.6"/><ellipse cx="${cx - 7}" cy="${cy - 8}" rx="6" ry="4" fill="#fff" opacity=".55"/>` + h6dT(cx, cy + 50, String(n + i + 1), H6C.b, 'r4d-big'); }).join('');
+    + `<circle cx="${cx}" cy="${cy}" r="25" fill="#3F86D6" stroke="#1F5E9E" stroke-width="2"/><ellipse cx="${cx - 9}" cy="${cy - 12}" rx="6" ry="3.5" fill="#fff" opacity=".45"/>` + h6dT(cx, cy + 9, String(n + i + 1), '#fff', 'r4d-big a1d-pwn'); }).join('');
 const v1dSeq = (a, b, st = 1) => Array.from({ length: b + 1 }, (_, i) => a + i * st);
 /* make ten: big (red) + small (blue) → first frame full, the rest in the second frame */
 const v1dMk = (big, small, moved, x = 20, y = 10, c = 30) => moved ? a1dTF(10, x, y, c, { a: big }) + a1dTF(small - (10 - big), x + c * 5 + 24, y, c, { a: 0 }) : a1dTF(big, x, y, c) + a1dTF(small, x + c * 5 + 24, y, c, { a: 0 });

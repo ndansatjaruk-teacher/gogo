@@ -11,9 +11,16 @@ const mtIco = (e, x, y, s) => e === 'bottle' ? `<svg x="${x}" y="${y}" width="${
 /* v191: สีประจำกลุ่ม (ไม่ซ้ำกัน) และแผนภาพจัดแถวที่จุดขนาดเท่ากันทุกภาพ — ใช้ทั้งบทการคูณและบทการหาร */
 const DV_COL = ['#4A90E2', '#E0533D', '#4FA34F', '#F0962F', '#8E3FAE', '#2F8F83', '#D4589A', '#8A6D3B', '#3E5BA9', '#C9A227', '#5F7383', '#B5543A', '#1FA0C8', '#9C6ADE', '#7FA33A'];
 /* array with rows (÷ จำนวนแถว) or columns (÷ จำนวนต่อแถว) in different colours — the same dot size in every state */
+/* v496 (ผู้ใช้ขอ): จุดในแผนภาพจัดแถว = ลูกบอลสีสดมีแสงแบบกรอบสิบ ป.1 (ไม่ใช้ gradient id) · สีพาสเทลเดิม → สีสด · สีเทา = ยังไม่แตะ */
+const MT_VIVID = { '#7fc8f0': '#4A90E2', '#ffb74d': '#F59E2B', '#81c784': '#3FAE5A', '#f48fb1': '#E5505E' };
+const mtMix = (h, t, k) => '#' + [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16); return Math.round(v + (t - v) * k).toString(16).padStart(2, '0'); }).join('');
+const mtBall = (cx, cy, r, col) => { const c = MT_VIVID[String(col).toLowerCase()] || col, f = n => +n.toFixed(1);
+  if (/^#(dcd6ea|e7e2f2)$/i.test(c)) return `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="#E4E0EE" stroke="#C9C2DC" stroke-width="1.4"/>`;
+  const ok = /^#[0-9a-f]{6}$/i.test(c), d = ok ? mtMix(c, 0, .32) : '#2B2550', l = ok ? mtMix(c, 255, .22) : c;
+  return `<circle cx="${f(cx)}" cy="${f(cy + r * .1)}" r="${f(r)}" fill="${d}" opacity=".25"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${d}"/><circle cx="${f(cx - r * .08)}" cy="${f(cy - r * .1)}" r="${f(r * .86)}" fill="${c}"/><circle cx="${f(cx - r * .2)}" cy="${f(cy - r * .24)}" r="${f(r * .5)}" fill="${l}" opacity=".7"/><ellipse cx="${f(cx - r * .34)}" cy="${f(cy - r * .42)}" rx="${f(r * .26)}" ry="${f(r * .16)}" fill="#fff" opacity=".75"/>`; };
 function dvArrSVG(r, c, o = {}) { const s = 34, W = c * s + 16 + (o.run ? 52 : 0), H = r * s + 16 + (o.cols ? 26 : 0), lit = o.lit ?? r, k = o.k || 1.9;
   let out = ''; for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) { const col = i >= lit ? '#DCD6EA' : o.mode === 'rows' || o.lit !== undefined ? DV_COL[i % DV_COL.length] : o.mode === 'cols' ? DV_COL[j % DV_COL.length] : (o.col || '#7FC8F0');
-    out += `<circle cx="${8 + j * s + s / 2}" cy="${8 + i * s + s / 2}" r="${s * .38}" fill="${col}" stroke="#0002" stroke-width="1.5"/>`; }
+    out += mtBall(8 + j * s + s / 2, 8 + i * s + s / 2, s * .4, col); }
   if (o.mode === 'rows') for (let i = 0; i < r; i++) out += `<rect x="4" y="${6 + i * s}" width="${c * s + 8}" height="${s - 2}" rx="${s / 2}" fill="none" stroke="${DV_COL[i % DV_COL.length]}" stroke-width="2.5"/>`;
   if (o.mode === 'cols') for (let j = 0; j < c; j++) out += `<rect x="${6 + j * s}" y="4" width="${s - 2}" height="${r * s + 8}" rx="${s / 2}" fill="none" stroke="${DV_COL[j % DV_COL.length]}" stroke-width="2.5"/>`;
   if (o.run) for (let i = 0; i < Math.min(r, lit); i++) out += `<text x="${c * s + 22}" y="${8 + i * s + s / 2 + 7}" class="dva-n">${(i + 1) * c}</text>`;
@@ -32,7 +39,7 @@ function mtGroupsSVG(g, s, e = 'orange', o = {}) {
 /* r rows × c columns of dots · o.hl rows lit · o.run running totals */
 function mtArraySVG(r, c, o = {}) {
   const D = 22, W = c * D + (o.run ? 46 : 10), H = r * D + 10; let s = '';
-  for (let i = 0; i < r; i++) { const lit = o.hl == null || i < o.hl; for (let j = 0; j < c; j++) s += `<circle cx="${12 + j * D}" cy="${12 + i * D}" r="8" fill="${lit ? (o.col || '#7FC8F0') : '#E7E2F2'}" stroke="#2B2550" stroke-width="1.2"/>`;
+  for (let i = 0; i < r; i++) { const lit = o.hl == null || i < o.hl; for (let j = 0; j < c; j++) s += mtBall(12 + j * D, 12 + i * D, 9, lit ? (o.col || '#7FC8F0') : '#E7E2F2');
     if (o.run && lit) s += `<text x="${c * D + 10}" y="${17 + i * D}" class="mt-run">${(i + 1) * c}</text>`; }
   return `<svg viewBox="0 0 ${W} ${H}" class="mtpic" style="max-width:${Math.min(W * 1.7, 520)}px" aria-hidden="true">${s}</svg>`;
 }

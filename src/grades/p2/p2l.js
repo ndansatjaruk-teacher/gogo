@@ -451,7 +451,7 @@ const LESSONS_P2C3 = [
      T('ตัวอย่างทีละขั้น: เส้นทางไหนใกล้กว่า', 'ตัวอย่างทีละขั้น', p4ex([['① ผ่านร้านไอศกรีม', '315 + 480 = 795 เมตร'], ['② ผ่านสวนมะพร้าว', '260 + 590 = 850 เมตร'], ['③ เทียบ', '795 < 850 → ต่างกัน 850 − 795 = 55 เมตร']], 'ทางผ่าน<b>ร้านไอศกรีม</b>ใกล้กว่า <b>55 เมตร</b>'))],
     () => { const T_ = P2W_TRIP, far = Math.random() < .5; return [...pkF(P2W_MAPQ, 3).map(([q, a, w]) => Q.p2mapQ({ M: P2W_MAP, q, a, opts: [a, ...w] })),
       Q.p4Pick({ fig: p2cards(T_.map(x => ['ไป' + x[0], x[1]])), q: `จากโรงเรียนไปที่ใด<span class="hl">${far ? 'ไกลที่สุด' : 'ใกล้ที่สุด'}</span>`, opts: T_.map(x => x[0]), right: far ? 'สนามกีฬา' : 'โรงพยาบาล', hint: 'เปลี่ยนเป็นเซนติเมตรทั้งหมดก่อน แล้วเปรียบเทียบ' }),
-      Q.p2conv({ cm: 1008, to: 'mc' }), Q.p2cmpWord({ a: T_[3], b: T_[2], words: P2W_CMPD, pre: 'ระยะทางไป' })]; }),
+      Q.p2conv({ cm: 1008, to: 'mc' }), Q.p2cmpWord({ a: T_[3], b: T_[2], words: P2W_CMPD, pre: 'ไป' })]; }),
   L2L(6, 'หาดตั้งเมตร', 'การบวกและการลบเกี่ยวกับความยาว', 'บวก ลบ ความยาว', 'หาผลบวกและผลลบของความยาวที่เป็นเมตรและเซนติเมตร โดยตั้งหลักเมตรและเซนติเมตร',
     [learnStep('บวก ลบ ความยาวเป็น<b>เมตรและเซนติเมตร</b>', 'บวก ลบ ความยาวเป็นเมตรและเซนติเมตร', [
       { fig: `<div class="p4colwrap w2solo">${p2mcColHTML(245, 368, '+', {})}</div>`, name: 'ตั้งให้ตรงหลัก', text: 'เมตรตรงเมตร · เซนติเมตรตรงเซนติเมตร แล้วทำ<b>จากขวาไปซ้าย</b>' },
@@ -493,7 +493,7 @@ LESSONS_P2C3[3].game = () => { const A = P2W_ANI, L = P2W_LONG, T_ = P2W_TALL, p
     Q.ixSort({ side: 'v', q: 'เรียงความยาวจาก<span class="hl">ยาวที่สุดไปสั้นที่สุด</span>', fig: `<div class="w2srt">${[L[1], L[2], L[5]].map(([n, t, v, k]) => `<div class="w2sc">${p2ico(k, 96)}<b>${n}</b><span>${t}</span></div>`).join('')}</div>`, items: [L[1], L[2], L[5]].map(x => ({ label: x[0], v: x[2] })), dir: 'desc', slotLabels: ['ยาวที่สุด', '', 'สั้นที่สุด'] }),
     Q.ixSort({ side: 'v', q: 'เรียงสถานที่ตามความสูงจาก<span class="hl">สูงที่สุดไปเตี้ยที่สุด</span>', fig: p2cards(T_), items: T_.filter(x => x[0] !== 'บ้าน').map(x => ({ label: x[0], v: x[2] })), dir: 'desc', slotLabels: ['สูงที่สุด', '', '', '', 'เตี้ยที่สุด'] })]; };
 LESSONS_P2C3[4].game = () => { const T_ = P2W_TRIP, far = Math.random() < .5;
-  return [Q.p2conv({ cm: 1008, to: 'mc' }), Q.p2conv({ cm: 1150, to: 'mc' }), Q.p2cmpWord({ a: T_[3], b: T_[2], words: P2W_CMPD, pre: 'ระยะทางไป' }), Q.p2cmpWord({ a: T_[1], b: T_[2], words: P2W_CMPD, pre: 'ระยะทางไป' }),
+  return [Q.p2conv({ cm: 1008, to: 'mc' }), Q.p2conv({ cm: 1150, to: 'mc' }), Q.p2cmpWord({ a: T_[3], b: T_[2], words: P2W_CMPD, pre: 'ไป' }), Q.p2cmpWord({ a: T_[1], b: T_[2], words: P2W_CMPD, pre: 'ไป' }),
     Q.p4Pick({ fig: p2cards(T_.map(x => ['ไป' + x[0], x[1]])), q: `จากโรงเรียนไปที่ใด<span class="hl">${far ? 'ไกลที่สุด' : 'ใกล้ที่สุด'}</span>`, opts: T_.map(x => x[0]), right: far ? 'สนามกีฬา' : 'โรงพยาบาล', hint: 'เปลี่ยนเป็นเซนติเมตรทั้งหมดก่อน แล้วเปรียบเทียบ' }),
     ...shuffle(P2W_MAPQ).map(([q, a, w]) => Q.p2mapQ({ M: P2W_MAP, q, a, opts: [a, ...w] }))]; };
 LESSONS_P2C3[5].game = () => [...pkF(P2W_COL.filter(x => x[2] === '+'), 5), ...pkF(P2W_COL.filter(x => x[2] === '−'), 5)].sort((x, y) => mcCalcLv(x) - mcCalcLv(y)).map(([a, b, op, text]) => Q.p2mcCol({ a, b, op, text }));
