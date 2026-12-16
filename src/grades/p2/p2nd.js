@@ -11,9 +11,9 @@ const n2dB = (n, x = 0, y = 0, k = 1) => { const H = Math.floor(n / 100), T = Ma
   const cube = (x, y, w, hh, d, c1, c2) => `<path d="M${x} ${y} L${x + d} ${y - d} H${x + w + d} L${x + w} ${y} Z" fill="${c1}" stroke="#2B2550" stroke-width=".8"/><path d="M${x + w} ${y} L${x + w + d} ${y - d} V${y + hh - d} L${x + w} ${y + hh} Z" fill="${c2}" stroke="#2B2550" stroke-width=".8"/>`;
   for (let i = 0; i < H; i++) { const fx = (i % 5) * 52, fy = Math.floor(i / 5) * 52; s += cube(fx, fy, 46, 46, 4, '#C4E1FC', '#5E9FD8') + `<rect x="${fx}" y="${fy}" width="46" height="46" rx="2" fill="#8EC5FA" stroke="#2B2550" stroke-width="1.2"/>` + grid(fx, fy, 46, 46, 1, 1); }
   const hx = H ? Math.min(H, 5) * 52 : 0;
-  for (let j = 0; j < T; j++) { const rx = hx + j * 11; s += cube(rx, 0, 8, 46, 3, '#FFE19C', '#D99A1E') + `<rect x="${rx}" y="0" width="8" height="46" rx="1.5" fill="#FFC24C" stroke="#2B2550" stroke-width="1.1"/>` + grid(rx, 0, 8, 46, 0, 1); }
+  for (let j = 0; j < T; j++) { const rx = hx + j * 11; s += cube(rx, 0, 8, 46, 3, '#CFE6FB', '#3F7FC2') + `<rect x="${rx}" y="0" width="8" height="46" rx="1.5" fill="#5FA3E8" stroke="#1F5E9E" stroke-width="1.1"/>` /* v496 แท่งสิบสีฟ้า ก้อนหน่วยสีแดง เหมือนในเกม */ + grid(rx, 0, 8, 46, 0, 1); }
   const tx = hx + (T ? T * 11 + 6 : 0);
-  for (let j = 0; j < U; j++) s += cube(tx + Math.floor(j / 5) * 11, 37 - (j % 5) * 10, 8, 8, 2.5, '#FBC4D6', '#C9577D') + `<rect x="${tx + Math.floor(j / 5) * 11}" y="${37 - (j % 5) * 10}" width="8" height="8" rx="1.5" fill="#F48FB1" stroke="#2B2550" stroke-width=".9"/>`;
+  for (let j = 0; j < U; j++) s += cube(tx + Math.floor(j / 5) * 11, 37 - (j % 5) * 10, 8, 8, 2.5, '#FFC9C9', '#B83A42') + `<rect x="${tx + Math.floor(j / 5) * 11}" y="${37 - (j % 5) * 10}" width="8" height="8" rx="1.5" fill="#EE5E66" stroke="#8E2A31" stroke-width=".9"/>`;
   const w = tx + (U ? Math.ceil(U / 5) * 11 : 0);
   return { s: `<g class="dp3-off" transform="translate(${a4n(x)} ${a4n(y)}) scale(${k})">${s}</g>`, c: [x + hx / 2 * k, x + (hx + T * 5.5) * k, x + (tx + Math.ceil(U / 5) * 5.5) * k], w: w * k, h: (Math.ceil(H / 5) || 1) * 52 * k }; };
 const n2dCh = (n, y0 = 44) => n4dChart(String(n), { groups: false, places: 3, y0 });
