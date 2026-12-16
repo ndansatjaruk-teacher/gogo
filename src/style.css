@@ -6120,7 +6120,7 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 /* v496 (ผู้ใช้ขอ): ปฏิทินสีสด — หัวเดือนและหัวช่องวัน (อา. จ. …) ตัวหนังสือสีขาว */
 .tkcal{border-color:var(--mc)}
 .tkc-h{background:var(--mc);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.28)}
-.tkc-g i{background:var(--wc);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.4);box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
+.tkc-g i{background:var(--wc);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
 .tkc-g span{background:#FFFBF2;box-shadow:inset 0 0 0 1px #F1E6CF}
 .tkc-g span.e{box-shadow:none}
 /* v496 (ผู้ใช้ขอ): รูปบน–ตัวเลือกล่าง แยกห่างกันอีกหน่อย */

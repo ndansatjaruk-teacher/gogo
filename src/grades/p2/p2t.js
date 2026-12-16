@@ -7,7 +7,7 @@
 const TK_MON = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
 const TK_AB = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 const TK_DAY = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'], TK_WD = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
-const TK_WC = ['#E8394A', '#EDB000', '#EC4F9A', '#1FA557', '#F47414', '#1E90E0', '#8452EE']; /* v496: สีวันสดขึ้น */
+const TK_WC = ['#D7263D', '#D99A00', '#C8338A', '#138A47', '#D9600A', '#1478C8', '#7442E0']; /* v496: สีวันสดขึ้น */
 const tkDays = (m, y) => new Date(y - 543, m + 1, 0).getDate(), tkFirst = (m, y) => new Date(y - 543, m, 1).getDay(), tkWday = (d, m, y) => new Date(y - 543, m, d).getDay();
 const tkDayTime = h => h >= 6 && h <= 17;
 const tkTxt = (h, m) => m ? `${h} นาฬิกา ${m} นาที` : `${h} นาฬิกา`;
@@ -43,7 +43,7 @@ const tkDigSVG = (h, m, col = '#9BE3B5', w = 170) => `<svg viewBox="0 0 170 92" 
   <text x="85" y="61" text-anchor="middle" font-size="34" font-weight="800" font-family="Nunito,var(--font-num),sans-serif" fill="#2B2550">${h === null ? '__' : String(h).padStart(2, '0')} : ${m === null ? '__' : String(m).padStart(2, '0')}</text></svg>`;
 /* calendar (HTML grid so dates can be tapped) · o: hl [days], wd (highlight a weekday column), marks {day: label}, ia, col */
 function tkCal(m, y, o = {}) { const n = tkDays(m, y), f = tkFirst(m, y), hl = new Set(o.hl || []);
-  let s = `<div class="tkcal${o.ia ? ' ia' : ''}" style="--mc:${o.col || '#FF7B86'}"><div class="tkc-h"><b>${TK_MON[m]}</b><span>พ.ศ. ${y}</span></div><div class="tkc-g">`;
+  let s = `<div class="tkcal${o.ia ? ' ia' : ''}" style="--mc:${o.col || '#D94456'}"><div class="tkc-h"><b>${TK_MON[m]}</b><span>พ.ศ. ${y}</span></div><div class="tkc-g">`;
   s += TK_WD.map((w, i) => `<i class="wd${o.wd === i ? ' on' : ''}" data-w="${i}" style="--wc:${TK_WC[i]}">${w}</i>`).join('');
   for (let k = 0; k < f; k++) s += '<span class="e"></span>';
   for (let d = 1; d <= n; d++) { const w = (f + d - 1) % 7, mk = o.marks && o.marks[d];
