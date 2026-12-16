@@ -6096,3 +6096,4 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .c3d-dots{display:flex;gap:8px;justify-content:center}.c3d-dots i{width:13px;height:13px;border-radius:50%;background:#E7E0D1}.c3d-dots i.d{background:#2FBF8C}.c3d-dots i.on{outline:3px solid #F5B52E;outline-offset:1px}
 /* v496 ป.1 เลข · เลขไทย · ตัวหนังสือ บรรทัดเดียวกัน ตัวใหญ่ (ตัวพิมพ์ ไม่ใช่ลายมือ) */
 .r4d-svg .r4d-big.a1d-3w,.r4d-ink .r4d-big.a1d-3w,.d1b-svg .r4d-big.a1d-3w,.d1b-svg .r4d-ink .r4d-big.a1d-3w{font:800 46px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.r4d-svg .r4d-big.a1d-pwn,.r4d-ink .r4d-big.a1d-pwn,.d1b-svg .r4d-big.a1d-pwn{font:800 24px var(--font-num);stroke:none}

@@ -1256,7 +1256,7 @@ const CVN_TH = {
   jungle: { who: 'กบ', go: 'กระโดด', by: 'ใบบัว', to: 'ดอกไม้', walker: () => SCENERY.frog, goal: () => SCENERY.heliconia, hop: 30 },
   mountain: { who: 'แพะภูเขา', go: 'ปีน', by: 'ก้อน', to: 'ยอดเขา', walker: () => SCENERY.goat, goal: () => SCENERY.sumflag, hop: 18 },
   cave: { who: 'ค้างคาว', go: 'บิน', by: 'ก้อน', to: 'คริสตัล', walker: () => SCENERY.bat, goal: () => SCENERY.crystal, hop: 26 },
-  city: { who: 'ลูกเจี๊ยบ', go: 'เดิน', by: 'ก้อน', to: 'บ้าน', walker: () => ART.chick, goal: () => SCENERY.house, hop: 10 },
+  city: { who: 'รถ', go: 'ขับ', by: 'ช่อง', to: 'บ้าน', walker: () => ART.car, goal: () => SCENERY.house, hop: 2 }, /* v496: เมือง ป.1 ใช้รถตามธีม (เดิมลูกเจี๊ยบ) */
   river: { who: 'เรือ', go: 'พาย', by: 'ทุ่น', to: 'ท่าน้ำ', walker: () => SCENERY.kayak, goal: () => SCENERY.pier, hop: 6 },
   detect: { who: 'สุนัขนักสืบ', go: 'เดิน', by: 'รอยเท้า', to: 'สำนักงานนักสืบ', walker: () => SCENERY.dtdog, goal: () => SCENERY.dtoffice, hop: 10 },
   polar: { who: 'เพนกวิน', go: 'ไถล', by: 'ก้อน', to: 'อิกลู', walker: () => SCENERY.plpeng, goal: () => SCENERY.igloo, hop: 12 }
