@@ -6102,6 +6102,7 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .ql-cside .story .gbox{min-width:0;padding-inline:10px}
 .ql-cside .story .gbox .objs{max-width:min(190px,17cqw)!important;--os:clamp(34px,4cqw,50px)!important}
 /* v496 (ผู้ใช้ขอ) รูป + แป้นตอบ: รูปอยู่ซ้าย แป้นชิดขวา ไม่ติดกันกลางจอ */
-.qbody:has(> :first-child:not(.ans) + .ans:last-child .keypad):not(:has(> .qsl)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;column-gap:clamp(20px,4cqw,56px);padding-inline:clamp(16px,3cqw,40px)}
-.qbody:has(> :first-child:not(.ans) + .ans:last-child .keypad):not(:has(> .qsl)) > :first-child{justify-self:center;max-width:100%}
-.qbody:has(> :first-child:not(.ans) + .ans:last-child .keypad):not(:has(> .qsl)) > .ans{justify-self:end;margin-right:clamp(0px,3cqw,44px)}
+.qbody:has(> :first-child:not(.ans) + :is(.ans, .rowstack):last-child .keypad):not(:has(> .qsl)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;column-gap:clamp(20px,4cqw,56px);padding-inline:clamp(16px,3cqw,40px)}
+.qbody:has(> :first-child:not(.ans) + :is(.ans, .rowstack):last-child .keypad):not(:has(> .qsl)) > :first-child{justify-self:center;max-width:100%}
+.qbody:has(> :first-child:not(.ans) + :is(.ans, .rowstack):last-child .keypad):not(:has(> .qsl)) > :last-child{justify-self:end;margin-right:clamp(0px,3cqw,44px)}
+.lencard{min-width:120px;padding:12px 16px;gap:4px}.lencard svg{width:clamp(64px,7.5cqw,92px);height:clamp(64px,7.5cqw,92px)}.lencard b{font-size:17px}.lencard .num{font-size:17px}
