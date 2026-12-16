@@ -4,13 +4,19 @@
    → ลงมือเอง (คง popDemo · ชิปแทน doublesDemo countOn countBack makeTenSim subCountOnDemo (ปุ่มกดทีละขั้น) · countOnTap threeDemo vertSteps เป็นกระดาน/ดินสอ)
    → ② ทำให้ดู (ดินสอนับต่อ/ถอยหลัง ตั้งบวก/ลบ b4dCol) → ③ ลองทำ · วางต่อจาก p1td.js · ใช้ a1d* b1d* c1d* u1d* และ w3dSet/w3dTry
    ========================================================= */
+/* v496 นับต่อ: กล่องจำนวนเริ่ม + ตัวนับมีเส้นขอบ เลขกำกับใต้ตัวนับ ลูกศรกระโดดทีละ 1 (แบบเดียวกับภาพอื่นบนกระดาน) */
+const p1dOnBox = (n, x, y) => `<rect x="${x}" y="${y}" width="58" height="58" rx="12" fill="${H6C.y}" stroke="${H6C.o}" stroke-width="2.4"/>` + h6dT(x + 29, y + 40, String(n), H6C.ink, 'r4d-big') + h6dT(x + 29, y + 82, 'เริ่ม', H6C.o, 'r4d-sm');
+const p1dOnRun = (n, k, x, y) => Array.from({ length: k }, (_, i) => { const cx = x + 96 + i * 62, cy = y + 29, px = i ? cx - 62 : x + 58;
+  return `<path d="M${px + (i ? 18 : 0)} ${cy - 22} Q${(px + cx) / 2 + (i ? 9 : 0)} ${cy - 48} ${cx - 6} ${cy - 24}" fill="none" stroke="${H6C.v}" stroke-width="2.2" stroke-linecap="round"/><path d="M${cx - 6} ${cy - 24} l-9 -3 l4 -7 z" fill="${H6C.v}"/>`
+    + `<circle cx="${cx}" cy="${cy}" r="21" fill="#4A90E2" stroke="${H6C.ink}" stroke-width="1.6"/><ellipse cx="${cx - 7}" cy="${cy - 8}" rx="6" ry="4" fill="#fff" opacity=".55"/>` + h6dT(cx, cy + 50, String(n + i + 1), H6C.b, 'r4d-big'); }).join('');
 const v1dSeq = (a, b, st = 1) => Array.from({ length: b + 1 }, (_, i) => a + i * st);
 /* make ten: big (red) + small (blue) → first frame full, the rest in the second frame */
 const v1dMk = (big, small, moved, x = 20, y = 10, c = 30) => moved ? a1dTF(10, x, y, c, { a: big }) + a1dTF(small - (10 - big), x + c * 5 + 24, y, c, { a: 0 }) : a1dTF(big, x, y, c) + a1dTF(small, x + c * 5 + 24, y, c, { a: 0 });
 const V1D_TEACH = {
   211: L => [
-    h6dB('นับต่อ', [[`<rect x="20" y="20" width="56" height="56" rx="12" fill="${H6C.y}" stroke="${H6C.o}" stroke-width="2"/>` + h6dT(48, 58, '9', H6C.ink, 'r4d-big'), '9 + 4: เริ่มที่ <b>9</b> ไม่ต้องนับใหม่'], [[10, 11, 12, 13].map((n, i) => `<circle cx="${116 + i * 60}" cy="48" r="22" fill="#9CCBF5"/>` + h6dT(116 + i * 60, 56, String(n), H6C.ink, 'r4d-tx')).join(''), 'นับต่ออีก 4: 10, 11, 12, 13'],
-      [b1dSent(180, 130, [9, '+', 4, '=', 13], 'r4d-big', 40), '9 + 4 = <b>13</b>'], [h6dT(180, 176, '2 + 9 → เริ่มที่ 9 นับต่อ 2', H6C.b, 'r4d-tx'), 'เริ่มจากจำนวนที่<b>มากกว่า</b> จะนับน้อยกว่า']], 'เริ่มที่จำนวนมาก แล้วนับต่อ', { W: 360, H: 192 }),
+    h6dB('นับต่อ', [[p1dOnBox(9, 26, 34), '9 + 4: เริ่มที่ <b>9</b> ไม่ต้องนับใหม่'], [p1dOnRun(9, 4, 26, 34), 'นับต่ออีก <b>4</b>: 10, 11, 12, 13'],
+      [b1dSent(180, 168, [9, '+', 4, '=', 13], 'r4d-big', 40), '9 + 4 = <b>13</b>'],
+      { ink: p1dOnBox(9, 26, 34) + p1dOnRun(9, 2, 26, 34) + b1dSent(180, 168, [2, '+', 9, '=', 11], 'r4d-big', 40), t: '2 + 9 → เริ่มที่ <b>9</b> (ตัวที่มากกว่า) นับต่ออีก 2 → <b>11</b>', clear: 1 }], 'เริ่มที่จำนวนมาก แล้วนับต่อ', { W: 360, H: 200 }),
     q5dChip('แตะเลือกจำนวน', 'บวกจำนวนเดียวกัน แตะเลือก<b>จำนวน</b>', [3, 6, 8], n => `${n} + ${n}`, n => n == null ? { s: h6dT(180, 60, '? + ? = ?', '#8E86B0', 'r4d-big'), H: 140 } : { s: a1dRow('orange', n, 20, 6, 30, 38) + a1dRow('orange', n, 20, 46, 30, 38) + h6dT(180, 124, `${n} + ${n} = ${n + n}`, H6C.g, 'r4d-big'), H: 140, note: `สองแถวเท่ากัน แถวละ ${n} รวมเป็น <b>${n + n}</b>` }),
     h6dB('บวกสามจำนวน', [[h6dT(180, 44, '4 + 5 + 5 = ?', H6C.ink, 'r4d-big'), 'บวกสามจำนวน ทำทีละขั้น'], [b1dSent(180, 96, [4, '+', 5, '=', 9], 'r4d-tx', 20), 'บวกสองจำนวนแรกก่อน 4 + 5 = 9'], [b1dSent(180, 140, [9, '+', 5, '=', 14], 'r4d-big', 40), 'นำผลบวกไปบวกจำนวนที่สาม 9 + 5 = <b>14</b>']], 'บวกทีละสองจำนวน', { W: 360, H: 160 }),
     b1dOnShow('นับต่อ', 8, 5, '8 + 5 เท่ากับเท่าใด'),
