@@ -6097,3 +6097,7 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 /* v496 ป.1 เลข · เลขไทย · ตัวหนังสือ บรรทัดเดียวกัน ตัวใหญ่ (ตัวพิมพ์ ไม่ใช่ลายมือ) */
 .r4d-svg .r4d-big.a1d-3w,.r4d-ink .r4d-big.a1d-3w,.d1b-svg .r4d-big.a1d-3w,.d1b-svg .r4d-ink .r4d-big.a1d-3w{font:800 46px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .r4d-svg .r4d-big.a1d-pwn,.r4d-ink .r4d-big.a1d-pwn,.d1b-svg .r4d-big.a1d-pwn{font:800 24px var(--font-num);stroke:none}
+/* v496 รูปสองกลุ่ม + อยู่บรรทัดเดียวกันเมื่อมีตัวเลือกด้านขวา (เดิมกลุ่มที่สองตกลงบรรทัดล่าง) */
+.ql-cside .story{flex-wrap:nowrap;gap:clamp(8px,1.4cqw,16px)}
+.ql-cside .story .gbox{min-width:0;padding-inline:10px}
+.ql-cside .story .gbox .objs{max-width:min(190px,17cqw)!important;--os:clamp(34px,4cqw,50px)!important}
