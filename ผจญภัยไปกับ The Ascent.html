@@ -6101,6 +6101,46 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .c3d-out{font-size:clamp(17px,1.9cqw,21px);line-height:1.5;color:var(--ink);background:#FFF9E8;border:2px dashed #F1DDA6;border-radius:14px;padding:10px 14px;min-height:3.2em}
 .c3d-sum{display:flex;flex-direction:column;gap:4px}.c3d-sum span{font-size:1.08em}.c3d-sum i{font-style:normal;font-weight:800;color:#E5487A;font-family:var(--font-num)}
 .c3d-dots{display:flex;gap:8px;justify-content:center}.c3d-dots i{width:13px;height:13px;border-radius:50%;background:#E7E0D1}.c3d-dots i.d{background:#2FBF8C}.c3d-dots i.on{outline:3px solid #F5B52E;outline-offset:1px}
+/* v496 ป.1 เลข · เลขไทย · ตัวหนังสือ บรรทัดเดียวกัน ตัวใหญ่ (ตัวพิมพ์ ไม่ใช่ลายมือ) */
+.r4d-svg .r4d-big.a1d-3w,.r4d-ink .r4d-big.a1d-3w,.d1b-svg .r4d-big.a1d-3w,.d1b-svg .r4d-ink .r4d-big.a1d-3w{font:800 46px var(--font-num);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.r4d-svg .r4d-big.a1d-pwn,.r4d-ink .r4d-big.a1d-pwn,.d1b-svg .r4d-big.a1d-pwn{font:800 24px var(--font-num);stroke:none}
+/* v496 รูปสองกลุ่ม + อยู่บรรทัดเดียวกันเมื่อมีตัวเลือกด้านขวา (เดิมกลุ่มที่สองตกลงบรรทัดล่าง) */
+.ql-cside .story{flex-wrap:nowrap;gap:clamp(8px,1.4cqw,16px)}
+.ql-cside .story .gbox{min-width:0;padding-inline:10px}
+.ql-cside .story .gbox .objs{max-width:min(190px,17cqw)!important;--os:clamp(34px,4cqw,50px)!important}
+/* v496 (ผู้ใช้ขอ) รูป + แป้นตอบ: รูปอยู่ซ้าย แป้นชิดขวา ไม่ติดกันกลางจอ */
+.qbody:has(> :first-child:not(.ans) + :is(.ans, .rowstack):last-child .keypad):not(:has(> .qsl)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;column-gap:clamp(20px,4cqw,56px);padding-inline:clamp(16px,3cqw,40px)}
+.qbody:has(> :first-child:not(.ans) + :is(.ans, .rowstack):last-child .keypad):not(:has(> .qsl)) > :first-child{justify-self:center;max-width:100%}
+.qbody:has(> :first-child:not(.ans) + :is(.ans, .rowstack):last-child .keypad):not(:has(> .qsl)) > :last-child{justify-self:end;margin-right:clamp(0px,3cqw,44px)}
+.lencard{min-width:150px;padding:14px 18px;gap:6px}.lencard svg{width:clamp(96px,12cqw,140px);height:clamp(96px,12cqw,140px)}.lencard b{font-size:20px}.lencard .num{font-size:20px}
+/* v496: เปรียบเทียบสองฝั่งมีรูป — รูปอยู่ระดับเดียวกัน ไม่ตกบรรทัด */
+.cmp2:has(.cmp-l){flex-wrap:nowrap;align-items:flex-end}
+.cmp2 .lab.cmp-l .cmp-pic{height:clamp(80px,10cqw,112px);display:flex;align-items:flex-end;justify-content:center}
+.cmp2 .lab.cmp-l .cmp-pic svg{max-height:100%}
+.cmp2 .lab.cmp-l>span:last-child{white-space:nowrap}
+/* v496 (ผู้ใช้ขอ): การ์ดสูตรคูณ/การหาร ป.2 ชายหาด — ด้านคำตอบฟ้าอ่อน · ด้านคำถามเหลืองทราย (แทนม่วง) */
+.mtcard:not(.flip),.mtc-f{border-color:#C4E3FA;background:radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#F2F9FF 50%,#DCEFFF 100%);box-shadow:0 6px 0 #AFD4F2,0 12px 18px rgba(47,123,192,.14);color:#2A6496}
+.mtcard:not(.flip):active{box-shadow:0 1px 0 #AFD4F2,0 4px 8px rgba(47,123,192,.14)}
+.mtcard b{color:#1C78C9;box-shadow:inset 0 -3px 0 #DDEEFB,0 2px 4px rgba(47,123,192,.15)}
+.mtc-q{border-color:#F3D27A;background:radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#FFF8DC 50%,#FFE9A6 100%);box-shadow:0 6px 0 #E8C25A,0 12px 18px rgba(224,170,40,.18);color:#7A5200}
+.mtc-q .mtq{color:#B7791F;box-shadow:inset 0 -3px 0 #FBEBC0,0 2px 4px rgba(224,170,40,.2)}
+/* v496 (ผู้ใช้ขอ): ปฏิทินสีสด — หัวเดือนและหัวช่องวัน (อา. จ. …) ตัวหนังสือสีขาว */
+.tkcal{border-color:var(--mc)}
+.tkc-h{background:var(--mc);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.28)}
+.tkc-g i{background:var(--wc);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
+.tkc-g span{background:#FFFBF2;box-shadow:inset 0 0 0 1px #F1E6CF}
+.tkc-g span.e{box-shadow:none}
+/* v496 (ผู้ใช้ขอ): รูปบน–ตัวเลือกล่าง แยกห่างกันอีกหน่อย */
+.t6-q.p4-q:not(.ql-grid) > .p4-fig + .opts{margin-top:clamp(10px,2.4cqh,26px)}
+/* v496: นาฬิกาสองเรือน (เริ่ม–สิ้นสุด) อยู่ระดับเดียวกันเสมอ */
+.p4-fig > .tk-pair{flex-wrap:nowrap!important;gap:clamp(12px,2cqw,24px);padding:6px 4px 0}
+.p4-fig > .tk-pair .tk-c svg.tkclk{width:100%;max-width:210px}
+/* v496 (ผู้ใช้ขอ): รูปบล็อกสิบซ้ายแป้นตอบ ใหญ่ขึ้น */
+.qbody:has(> .ans .keypad) > .blocks.p1{--bs:clamp(120px,15cqw,176px)}
+.qbody:has(> .ans .keypad) > .blocks.p1 .bi{gap:6px}
+.p4-fig > .tk-pair .tk-c small{white-space:nowrap;font-size:15px}
+.p4-fig:has(> .tk-pair){width:100%;max-width:100%!important}
+.p4-fig > .tk-pair{width:100%}.p4-fig > .tk-pair > .tk-c{flex:1 1 0;min-width:0}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -9464,7 +9504,7 @@ const CVN_TH = {
   jungle: { who: 'กบ', go: 'กระโดด', by: 'ใบบัว', to: 'ดอกไม้', walker: () => SCENERY.frog, goal: () => SCENERY.heliconia, hop: 30 },
   mountain: { who: 'แพะภูเขา', go: 'ปีน', by: 'ก้อน', to: 'ยอดเขา', walker: () => SCENERY.goat, goal: () => SCENERY.sumflag, hop: 18 },
   cave: { who: 'ค้างคาว', go: 'บิน', by: 'ก้อน', to: 'คริสตัล', walker: () => SCENERY.bat, goal: () => SCENERY.crystal, hop: 26 },
-  city: { who: 'ลูกเจี๊ยบ', go: 'เดิน', by: 'ก้อน', to: 'บ้าน', walker: () => ART.chick, goal: () => SCENERY.house, hop: 10 },
+  city: { who: 'รถ', go: 'ขับ', by: 'ช่อง', to: 'บ้าน', walker: () => ART.car, goal: () => SCENERY.house, hop: 2 }, /* v496: เมือง ป.1 ใช้รถตามธีม (เดิมลูกเจี๊ยบ) */
   river: { who: 'เรือ', go: 'พาย', by: 'ทุ่น', to: 'ท่าน้ำ', walker: () => SCENERY.kayak, goal: () => SCENERY.pier, hop: 6 },
   detect: { who: 'สุนัขนักสืบ', go: 'เดิน', by: 'รอยเท้า', to: 'สำนักงานนักสืบ', walker: () => SCENERY.dtdog, goal: () => SCENERY.dtoffice, hop: 10 },
   polar: { who: 'เพนกวิน', go: 'ไถล', by: 'ก้อน', to: 'อิกลู', walker: () => SCENERY.plpeng, goal: () => SCENERY.igloo, hop: 12 }
@@ -21113,7 +21153,7 @@ const LESSONS_P2C3 = [
      T('ตัวอย่างทีละขั้น: เส้นทางไหนใกล้กว่า', 'ตัวอย่างทีละขั้น', p4ex([['① ผ่านร้านไอศกรีม', '315 + 480 = 795 เมตร'], ['② ผ่านสวนมะพร้าว', '260 + 590 = 850 เมตร'], ['③ เทียบ', '795 < 850 → ต่างกัน 850 − 795 = 55 เมตร']], 'ทางผ่าน<b>ร้านไอศกรีม</b>ใกล้กว่า <b>55 เมตร</b>'))],
     () => { const T_ = P2W_TRIP, far = Math.random() < .5; return [...pkF(P2W_MAPQ, 3).map(([q, a, w]) => Q.p2mapQ({ M: P2W_MAP, q, a, opts: [a, ...w] })),
       Q.p4Pick({ fig: p2cards(T_.map(x => ['ไป' + x[0], x[1]])), q: `จากโรงเรียนไปที่ใด<span class="hl">${far ? 'ไกลที่สุด' : 'ใกล้ที่สุด'}</span>`, opts: T_.map(x => x[0]), right: far ? 'สนามกีฬา' : 'โรงพยาบาล', hint: 'เปลี่ยนเป็นเซนติเมตรทั้งหมดก่อน แล้วเปรียบเทียบ' }),
-      Q.p2conv({ cm: 1008, to: 'mc' }), Q.p2cmpWord({ a: T_[3], b: T_[2], words: P2W_CMPD, pre: 'ระยะทางไป' })]; }),
+      Q.p2conv({ cm: 1008, to: 'mc' }), Q.p2cmpWord({ a: T_[3], b: T_[2], words: P2W_CMPD, pre: 'ไป' })]; }),
   L2L(6, 'หาดตั้งเมตร', 'การบวกและการลบเกี่ยวกับความยาว', 'บวก ลบ ความยาว', 'หาผลบวกและผลลบของความยาวที่เป็นเมตรและเซนติเมตร โดยตั้งหลักเมตรและเซนติเมตร',
     [learnStep('บวก ลบ ความยาวเป็น<b>เมตรและเซนติเมตร</b>', 'บวก ลบ ความยาวเป็นเมตรและเซนติเมตร', [
       { fig: `<div class="p4colwrap w2solo">${p2mcColHTML(245, 368, '+', {})}</div>`, name: 'ตั้งให้ตรงหลัก', text: 'เมตรตรงเมตร · เซนติเมตรตรงเซนติเมตร แล้วทำ<b>จากขวาไปซ้าย</b>' },
@@ -21155,7 +21195,7 @@ LESSONS_P2C3[3].game = () => { const A = P2W_ANI, L = P2W_LONG, T_ = P2W_TALL, p
     Q.ixSort({ side: 'v', q: 'เรียงความยาวจาก<span class="hl">ยาวที่สุดไปสั้นที่สุด</span>', fig: `<div class="w2srt">${[L[1], L[2], L[5]].map(([n, t, v, k]) => `<div class="w2sc">${p2ico(k, 96)}<b>${n}</b><span>${t}</span></div>`).join('')}</div>`, items: [L[1], L[2], L[5]].map(x => ({ label: x[0], v: x[2] })), dir: 'desc', slotLabels: ['ยาวที่สุด', '', 'สั้นที่สุด'] }),
     Q.ixSort({ side: 'v', q: 'เรียงสถานที่ตามความสูงจาก<span class="hl">สูงที่สุดไปเตี้ยที่สุด</span>', fig: p2cards(T_), items: T_.filter(x => x[0] !== 'บ้าน').map(x => ({ label: x[0], v: x[2] })), dir: 'desc', slotLabels: ['สูงที่สุด', '', '', '', 'เตี้ยที่สุด'] })]; };
 LESSONS_P2C3[4].game = () => { const T_ = P2W_TRIP, far = Math.random() < .5;
-  return [Q.p2conv({ cm: 1008, to: 'mc' }), Q.p2conv({ cm: 1150, to: 'mc' }), Q.p2cmpWord({ a: T_[3], b: T_[2], words: P2W_CMPD, pre: 'ระยะทางไป' }), Q.p2cmpWord({ a: T_[1], b: T_[2], words: P2W_CMPD, pre: 'ระยะทางไป' }),
+  return [Q.p2conv({ cm: 1008, to: 'mc' }), Q.p2conv({ cm: 1150, to: 'mc' }), Q.p2cmpWord({ a: T_[3], b: T_[2], words: P2W_CMPD, pre: 'ไป' }), Q.p2cmpWord({ a: T_[1], b: T_[2], words: P2W_CMPD, pre: 'ไป' }),
     Q.p4Pick({ fig: p2cards(T_.map(x => ['ไป' + x[0], x[1]])), q: `จากโรงเรียนไปที่ใด<span class="hl">${far ? 'ไกลที่สุด' : 'ใกล้ที่สุด'}</span>`, opts: T_.map(x => x[0]), right: far ? 'สนามกีฬา' : 'โรงพยาบาล', hint: 'เปลี่ยนเป็นเซนติเมตรทั้งหมดก่อน แล้วเปรียบเทียบ' }),
     ...shuffle(P2W_MAPQ).map(([q, a, w]) => Q.p2mapQ({ M: P2W_MAP, q, a, opts: [a, ...w] }))]; };
 LESSONS_P2C3[5].game = () => [...pkF(P2W_COL.filter(x => x[2] === '+'), 5), ...pkF(P2W_COL.filter(x => x[2] === '−'), 5)].sort((x, y) => mcCalcLv(x) - mcCalcLv(y)).map(([a, b, op, text]) => Q.p2mcCol({ a, b, op, text }));
@@ -21969,7 +22009,7 @@ const LESSONS_P2C8 = [
     [T('ยินดีต้อนรับสู่ <b>ชายหาดตวงน้ำ</b>! ขวดสูงกับกะละมังกว้าง ใบไหนมีน้ำ<b>มากกว่า</b>? ทายก่อน แล้วตวงพิสูจน์', 'ยินดีต้อนรับสู่ชายหาดตวงน้ำ ขวดสูงกับกะละมังกว้าง ใบไหนมีน้ำมากกว่า ทายก่อน แล้วตวงพิสูจน์', el => el.append(simWhy({ cup: 'glass', cupName: 'แก้ว', items: [{ kind: 'bottle', name: 'ขวดสูง', lvl: .92, n: 4, col: '#CBE8E0' }, { kind: 'basin', name: 'กะละมัง', lvl: .8, n: 6, col: '#CBE8E0' }] }))),
      T('ตวงน้ำมะพร้าวเหยือกเดียวกัน ด้วย<b>ภาชนะต่างขนาด</b> — จำนวนที่นับได้เท่ากันไหม?', 'ตวงน้ำมะพร้าวเหยือกเดียวกัน ด้วยภาชนะต่างขนาด จำนวนที่นับได้เท่ากันไหม', el => el.append(simPour(VT_POUR))),
      ...VT_TOOL_PAGES, /* v183: สอนเลือกเครื่องมือตวงทีละชนิดก่อนลองจับคู่ */
-     T('ลองทำเอง: <b>จับคู่</b>ของที่จะตวงกับเครื่องมือ', 'เครื่องมือตวง จับคู่ของที่จะตวงกับเครื่องมือ', el => el.append(qSim(Q.ixMatch({ q: 'จับคู่ของที่จะตวงกับเครื่องมือ', pairs: [['ตวงน้ำตาลใส่ขนม 1 ช้อน', vToolLab('spoon')], ['ตวงน้ำ 1 ถ้วยทำแกง', vToolLab('cup')], ['ตวงน้ำยาทดลองเล็กน้อย', vToolLab('cyl')], ['ตวงน้ำมันเติมเครื่องตัดหญ้า', vToolLab('oil')]] }), 'จับคู่ครบแล้ว!'))),
+     T('ลองทำเอง: <b>จับคู่</b>ของที่จะตวงกับเครื่องมือ', 'เครื่องมือตวง จับคู่ของที่จะตวงกับเครื่องมือ', el => el.append(qSim(Q.ixMatch({ q: 'จับคู่ของที่จะตวงกับเครื่องมือ', pairs: [['ตวงน้ำตาลใส่ขนม 1 ช้อน', vToolLab('spoon')], ['ตวงน้ำ 1 ถ้วยทำแกง', vToolLab('cup')], ['ตวงน้ำยาทดลองเล็กน้อย', vToolLab('cyl')], ['ตวงน้ำมันเติมเครื่องตัดหญ้า', vToolLab('oil')]] }), 'จับคู่ครบแล้ว!', { bub: window.__teachBub }))),
      T('ตัวอย่างทีละขั้น: ตวงด้วยแก้ว', 'ตัวอย่างทีละขั้น', p4ex([['① ตวง', 'เทน้ำมะพร้าวจากเหยือกใส่แก้วจนเต็มทีละใบ'], ['② นับ', 'ได้ 8 แก้ว'], ['③ สรุป', 'น้ำมะพร้าวมีปริมาตร 8 แก้ว'], ['④ ถ้าใช้เหยือกเล็ก', 'ได้ 4 เหยือกเล็ก — ภาชนะใหญ่กว่า นับได้น้อยกว่า']], 'ปริมาตร = <b>จำนวนภาชนะที่ตวงได้</b>', '', () => h('div', { class: 'vwrap', html: vPourFig('jug', 8, 'glass', { srcName: 'น้ำมะพร้าว', col: '#CBE8E0' }) })))],
     () => [Q.ixMatch({ q: 'จับคู่สิ่งที่จะตวงกับเครื่องมือที่เหมาะสม', pairs: VW_TOOL.map(([t, k]) => [t, vToolLab(k)]) }), ...pkF([...VW_POUR, ['jug', 'นมในเหยือก', 5, 'glass', 'แก้ว', vLiq.milk]], 5).map(([src, srcName, n, cup, cupName, col]) => Q.vPour({ src, srcName, n, cup, cupName, col })), /* v134: ≥ 8 ข้อ */
       Q.p4Pick({ fig: vPourFig('jar', 4, 'cup', { srcName: 'กาแฟ', col: vLiq.coffee }) + vPourFig('bottle', 2, 'cup', { srcName: 'นมสด', col: vLiq.milk }), q: 'ของเหลวใดมีปริมาตรน้อยกว่า (ตวงด้วยถ้วยขนาดเดียวกัน)', opts: ['นมสด', 'กาแฟ'], right: 'นมสด', hint: 'ตวงได้น้อยถ้วยกว่า → ปริมาตรน้อยกว่า' }),
@@ -22512,9 +22552,16 @@ const mtIco = (e, x, y, s) => e === 'bottle' ? `<svg x="${x}" y="${y}" width="${
 /* v191: สีประจำกลุ่ม (ไม่ซ้ำกัน) และแผนภาพจัดแถวที่จุดขนาดเท่ากันทุกภาพ — ใช้ทั้งบทการคูณและบทการหาร */
 const DV_COL = ['#4A90E2', '#E0533D', '#4FA34F', '#F0962F', '#8E3FAE', '#2F8F83', '#D4589A', '#8A6D3B', '#3E5BA9', '#C9A227', '#5F7383', '#B5543A', '#1FA0C8', '#9C6ADE', '#7FA33A'];
 /* array with rows (÷ จำนวนแถว) or columns (÷ จำนวนต่อแถว) in different colours — the same dot size in every state */
+/* v496 (ผู้ใช้ขอ): จุดในแผนภาพจัดแถว = ลูกบอลสีสดมีแสงแบบกรอบสิบ ป.1 (ไม่ใช้ gradient id) · สีพาสเทลเดิม → สีสด · สีเทา = ยังไม่แตะ */
+const MT_VIVID = { '#7fc8f0': '#4A90E2', '#ffb74d': '#F59E2B', '#81c784': '#3FAE5A', '#f48fb1': '#E5505E' };
+const mtMix = (h, t, k) => '#' + [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16); return Math.round(v + (t - v) * k).toString(16).padStart(2, '0'); }).join('');
+const mtBall = (cx, cy, r, col) => { const c = MT_VIVID[String(col).toLowerCase()] || col, f = n => +n.toFixed(1);
+  if (/^#(dcd6ea|e7e2f2)$/i.test(c)) return `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="#E4E0EE" stroke="#C9C2DC" stroke-width="1.4"/>`;
+  const ok = /^#[0-9a-f]{6}$/i.test(c), d = ok ? mtMix(c, 0, .32) : '#2B2550', l = ok ? mtMix(c, 255, .22) : c;
+  return `<circle cx="${f(cx)}" cy="${f(cy + r * .1)}" r="${f(r)}" fill="${d}" opacity=".25"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${d}"/><circle cx="${f(cx - r * .08)}" cy="${f(cy - r * .1)}" r="${f(r * .86)}" fill="${c}"/><circle cx="${f(cx - r * .2)}" cy="${f(cy - r * .24)}" r="${f(r * .5)}" fill="${l}" opacity=".7"/><ellipse cx="${f(cx - r * .34)}" cy="${f(cy - r * .42)}" rx="${f(r * .26)}" ry="${f(r * .16)}" fill="#fff" opacity=".75"/>`; };
 function dvArrSVG(r, c, o = {}) { const s = 34, W = c * s + 16 + (o.run ? 52 : 0), H = r * s + 16 + (o.cols ? 26 : 0), lit = o.lit ?? r, k = o.k || 1.9;
   let out = ''; for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) { const col = i >= lit ? '#DCD6EA' : o.mode === 'rows' || o.lit !== undefined ? DV_COL[i % DV_COL.length] : o.mode === 'cols' ? DV_COL[j % DV_COL.length] : (o.col || '#7FC8F0');
-    out += `<circle cx="${8 + j * s + s / 2}" cy="${8 + i * s + s / 2}" r="${s * .38}" fill="${col}" stroke="#0002" stroke-width="1.5"/>`; }
+    out += mtBall(8 + j * s + s / 2, 8 + i * s + s / 2, s * .4, col); }
   if (o.mode === 'rows') for (let i = 0; i < r; i++) out += `<rect x="4" y="${6 + i * s}" width="${c * s + 8}" height="${s - 2}" rx="${s / 2}" fill="none" stroke="${DV_COL[i % DV_COL.length]}" stroke-width="2.5"/>`;
   if (o.mode === 'cols') for (let j = 0; j < c; j++) out += `<rect x="${6 + j * s}" y="4" width="${s - 2}" height="${r * s + 8}" rx="${s / 2}" fill="none" stroke="${DV_COL[j % DV_COL.length]}" stroke-width="2.5"/>`;
   if (o.run) for (let i = 0; i < Math.min(r, lit); i++) out += `<text x="${c * s + 22}" y="${8 + i * s + s / 2 + 7}" class="dva-n">${(i + 1) * c}</text>`;
@@ -22533,7 +22580,7 @@ function mtGroupsSVG(g, s, e = 'orange', o = {}) {
 /* r rows × c columns of dots · o.hl rows lit · o.run running totals */
 function mtArraySVG(r, c, o = {}) {
   const D = 22, W = c * D + (o.run ? 46 : 10), H = r * D + 10; let s = '';
-  for (let i = 0; i < r; i++) { const lit = o.hl == null || i < o.hl; for (let j = 0; j < c; j++) s += `<circle cx="${12 + j * D}" cy="${12 + i * D}" r="8" fill="${lit ? (o.col || '#7FC8F0') : '#E7E2F2'}" stroke="#2B2550" stroke-width="1.2"/>`;
+  for (let i = 0; i < r; i++) { const lit = o.hl == null || i < o.hl; for (let j = 0; j < c; j++) s += mtBall(12 + j * D, 12 + i * D, 9, lit ? (o.col || '#7FC8F0') : '#E7E2F2');
     if (o.run && lit) s += `<text x="${c * D + 10}" y="${17 + i * D}" class="mt-run">${(i + 1) * c}</text>`; }
   return `<svg viewBox="0 0 ${W} ${H}" class="mtpic" style="max-width:${Math.min(W * 1.7, 520)}px" aria-hidden="true">${s}</svg>`;
 }
@@ -23387,7 +23434,7 @@ LESSONS_P2C6.push({ id: 959, boss: true, place: 'อ่าวแบ่งเท�
 const TK_MON = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
 const TK_AB = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 const TK_DAY = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'], TK_WD = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
-const TK_WC = ['#E5505E', '#E8B20C', '#E86FA6', '#3FAE5E', '#F28C28', '#4AA3DF', '#8C6BE0'];
+const TK_WC = ['#D7263D', '#D99A00', '#C8338A', '#138A47', '#D9600A', '#1478C8', '#7442E0']; /* v496: สีวันสดขึ้น */
 const tkDays = (m, y) => new Date(y - 543, m + 1, 0).getDate(), tkFirst = (m, y) => new Date(y - 543, m, 1).getDay(), tkWday = (d, m, y) => new Date(y - 543, m, d).getDay();
 const tkDayTime = h => h >= 6 && h <= 17;
 const tkTxt = (h, m) => m ? `${h} นาฬิกา ${m} นาที` : `${h} นาฬิกา`;
@@ -23423,7 +23470,7 @@ const tkDigSVG = (h, m, col = '#9BE3B5', w = 170) => `<svg viewBox="0 0 170 92" 
   <text x="85" y="61" text-anchor="middle" font-size="34" font-weight="800" font-family="Nunito,var(--font-num),sans-serif" fill="#2B2550">${h === null ? '__' : String(h).padStart(2, '0')} : ${m === null ? '__' : String(m).padStart(2, '0')}</text></svg>`;
 /* calendar (HTML grid so dates can be tapped) · o: hl [days], wd (highlight a weekday column), marks {day: label}, ia, col */
 function tkCal(m, y, o = {}) { const n = tkDays(m, y), f = tkFirst(m, y), hl = new Set(o.hl || []);
-  let s = `<div class="tkcal${o.ia ? ' ia' : ''}" style="--mc:${o.col || '#FF7B86'}"><div class="tkc-h"><b>${TK_MON[m]}</b><span>พ.ศ. ${y}</span></div><div class="tkc-g">`;
+  let s = `<div class="tkcal${o.ia ? ' ia' : ''}" style="--mc:${o.col || '#D94456'}"><div class="tkc-h"><b>${TK_MON[m]}</b><span>พ.ศ. ${y}</span></div><div class="tkc-g">`;
   s += TK_WD.map((w, i) => `<i class="wd${o.wd === i ? ' on' : ''}" data-w="${i}" style="--wc:${TK_WC[i]}">${w}</i>`).join('');
   for (let k = 0; k < f; k++) s += '<span class="e"></span>';
   for (let d = 1; d <= n; d++) { const w = (f + d - 1) % 7, mk = o.marks && o.marks[d];
@@ -23716,7 +23763,7 @@ const LESSONS_P2C7 = [
       { fig: tkClk(9, 20, { hl: 'h' }), name: 'เข็มสั้นเลยเลข 9 มานิดหน่อย', text: 'ยังไม่ถึง 10 → อ่าน <b>9 นาฬิกา 20 นาที</b>' }], 'อ่านนาฬิกาจากเข็มสั้น (เลขที่ผ่านมาแล้ว) · นาทีจากเข็มยาวนับทีละ 5'),
      pexStep('ตัวอย่างทีละขั้น: ตอนกลางคืน', 'ตัวอย่างทีละขั้น', [['① เข็มยาว', 'ชี้เลข 7 → 7 × 5 = 35 นาที', tkClk(20, 35, { mins: true, hl: 'm' })], ['② เข็มสั้น', 'อยู่ระหว่าง 8 กับ 9 → ผ่าน 8 มาแล้ว', tkClk(20, 35, { hl: 'h' })], ['③ กลางคืน', '8 + 12 = 20', tkClk(20, 35, { sky: true })]], '<b>20 นาฬิกา 35 นาที</b>'),
      T('ลองลากเข็มยาวเอง', 'ลองลากเข็มยาวเอง', el => el.append(simTkMin()))],
-    () => [...pkF(TKW_HM, 3).map(([H, M]) => Q.tkRead({ h: H, m: M })), Q.tkSet(pick(TKW_SETHM.map(([H, M]) => ({ h: H, m: M })))), Q.ixMatch({ q: 'จับคู่นาฬิกากับเวลา', pairs: pkF(TKW_MATCH, 3).map(([H, M]) => [tkClockSVG(H, M, { size: 96 }) + tkSkyIcon(H, 26), tkTxt(H, M)]) })]),
+    () => [...pkF(TKW_HM, 3).map(([H, M]) => Q.tkRead({ h: H, m: M })), Q.tkSet(pick(TKW_SETHM.map(([H, M]) => ({ h: H, m: M })))), Q.ixMatch({ q: 'จับคู่นาฬิกากับเวลา', rows: true, pairs: pkF(TKW_MATCH, 3).map(([H, M]) => [tkClockSVG(H, M, { size: 150 }) + tkSkyIcon(H, 30), tkTxt(H, M)]) }) /* v496: เรียงแนวนอน นาฬิกาใหญ่ขึ้น */]),
   L2T(6, 18, 'หาดชั่วโมง', 'การบอกระยะเวลาเป็นชั่วโมง และการหาเวลาสิ้นสุดกิจกรรม', 'ระยะเวลาเป็นชั่วโมง', 'บอกระยะเวลาเป็นชั่วโมง และหาเวลาสิ้นสุดของกิจกรรม',
     [...learnStep('<b>ระยะเวลา</b>เป็นชั่วโมง', 'ระยะเวลาเป็นชั่วโมง', [
       { fig: tkClk(8, 0, { mins: true }), name: '1 ชั่วโมง = 60 นาที', text: 'เข็มยาวเดินครบ 1 รอบ<br>เข็มสั้นเดินไป 1 ช่อง' },
@@ -23740,7 +23787,7 @@ const LESSONS_P2C7 = [
       { fig: `<div class="tk-pair">${tkClk(21, 40, { sky: true })}${tkDigSVG(21, 40, '#9DB7F5', 170)}</div>`, name: 'ใช้ 0–23 นาฬิกา', text: 'นาฬิกาตัวเลขบอกกลางวัน/กลางคืนชัดเจน<br>21 : 40 = กลางคืน' }], 'นาฬิกา : นาที · หลักเดียวเติม 0'),
      pexStep('ตัวอย่างทีละขั้น: เขียน 6 นาฬิกา 45 นาที แบบตัวเลข', 'ตัวอย่างทีละขั้น', [['① นาฬิกา', '6 → เติม 0 เป็น 06', tkDigSVG(6, null, '#FFE27A', 200)], ['② นาที', '45', tkDigSVG(6, 45, '#FFE27A', 200)]], 'เขียนได้ <b>06 : 45</b>'),
      T('ลองหมุนเข็ม ดูนาฬิกาตัวเลข', 'ลองหมุนเข็ม ดูนาฬิกาตัวเลข', el => el.append(simTkDigital()))],
-    () => [...pkF(TKW_DIG, 2).map(([H, M]) => Q.tkDigRead({ h: H, m: M })), ...pkF(TKW_TODIG, 2).map(([H, M]) => Q.tkDigPick({ h: H, m: M })), Q.ixMatch({ q: 'จับคู่นาฬิกาเข็มกับนาฬิกาตัวเลข', pairs: pkF([[7, 30], [19, 30], [10, 5], [22, 5]], 3).map(([H, M]) => [tkClockSVG(H, M, { size: 96 }) + tkSkyIcon(H, 26), tkDig(H, M)]) })]),
+    () => [...pkF(TKW_DIG, 2).map(([H, M]) => Q.tkDigRead({ h: H, m: M })), ...pkF(TKW_TODIG, 2).map(([H, M]) => Q.tkDigPick({ h: H, m: M })), Q.ixMatch({ q: 'จับคู่นาฬิกาเข็มกับนาฬิกาตัวเลข', rows: true, pairs: pkF([[7, 30], [19, 30], [10, 5], [22, 5]], 3).map(([H, M]) => [tkClockSVG(H, M, { size: 150 }) + tkSkyIcon(H, 30), tkDig(H, M)]) }) /* v496: เรียงแนวนอน นาฬิกาใหญ่ขึ้น */]),
   L2T(9, 30, 'หาดโจทย์เวลา', 'โจทย์ปัญหาเกี่ยวกับเวลา', 'โจทย์ปัญหาเวลา', 'วิเคราะห์และแสดงวิธีหาคำตอบของโจทย์ปัญหาเกี่ยวกับเวลา',
     [...learnStep('ขั้นตอน<b>แก้โจทย์ปัญหาเวลา</b>', 'ขั้นตอนแก้โจทย์ปัญหาเวลา', [
       { fig: lbig('โจทย์ถามอะไร?'), name: '① โจทย์ถามอะไร', text: 'เวลาสิ้นสุด · ระยะเวลา · มากกว่า/น้อยกว่า · รวม' },
@@ -52640,8 +52687,8 @@ function writingTeach(nums) {
     const item = n === 0 ? { e: 'cookie', n: 'คุกกี้', c: 'ชิ้น' } : pick(ALL_ITEMS);
     steps.push({ t: n === 0 ? 'จานว่าง ไม่มีคุกกี้เลย จำนวนคือ <span class="hl">ศูนย์</span>' : `มี${item.n} ${n} ${item.c} — จำนวน <span class="hl">${WORD[n]}</span>`, v: el => el.append(n ? objRow(item.e, n, { pop: true, max: '420px' }) : plate('cookie', 0), triple(n)) });
     steps.push({ t: `ดูวิธีเขียนเลข <span class="hl">${n}</span> ให้ถูกลำดับ`, s: `ดูวิธีเขียนเลข ${WORD[n]} ให้ถูกลำดับ`, v: el => el.append(writeDemo(String(n), Math.min(300, innerHeight * .42)), h('div', { class: 'bignum' }, String(n))) });
-    steps.push({ t: `ฝึกเขียนเลข <span class="hl">${n}</span> 4 ครั้ง — เส้นประจะจางลงทุกครั้ง ครั้งสุดท้ายเขียนเองเลย!`, s: `ฝึกเขียนเลข ${WORD[n]} สี่ครั้ง เส้นประจะจางลงทุกครั้ง ครั้งสุดท้ายเขียนเองเลย`, v: el => el.append(practicePad({ kind: 'digit', d: String(n) })) });
-    steps.push({ t: `เลขไทย <span class="hl2">${thai(n)}</span> อ่านว่า “${WORD[n]}” — เริ่มเขียนที่<b>หัวกลม</b>ก่อน ฝึก 4 ครั้งนะ`, s: `เลขไทย ${WORD[n]} เริ่มเขียนที่หัวกลมก่อน ฝึกสี่ครั้งนะ`, v: el => el.append(h('div', { class: 'bignum th' }, thai(n)), practicePad({ kind: 'text', text: thai(n) }, { free: 'thai' })) });
+    steps.push({ t: `ฝึกเขียนเลข <span class="hl">${n}</span> 4 ครั้ง เส้นประค่อย ๆ จางลง`, s: `ฝึกเขียนเลข ${WORD[n]} สี่ครั้ง เส้นประจะจางลงทุกครั้ง ครั้งสุดท้ายเขียนเองเลย`, v: el => el.append(practicePad({ kind: 'digit', d: String(n) })) });
+    steps.push({ t: `เลขไทย <span class="hl2">${thai(n)}</span> “${WORD[n]}” — เริ่มที่<b>หัวกลม</b> ฝึก 4 ครั้ง`, s: `เลขไทย ${WORD[n]} เริ่มเขียนที่หัวกลมก่อน ฝึกสี่ครั้งนะ`, v: el => el.append(h('div', { class: 'bignum th' }, thai(n)), practicePad({ kind: 'text', text: thai(n) }, { free: 'thai' })) });
     steps.push({ t: `ตัวหนังสือ <span class="hl3">“${WORD[n]}”</span> ฝึกเขียน 4 ครั้ง`, s: `ตัวหนังสือ ${WORD[n]} ฝึกเขียนสี่ครั้ง`, v: el => el.append(practicePad({ kind: 'text', text: WORD[n] }, { free: 'word', h: 220 })) });
   }
   steps.push({ t: 'สรุป: จำนวนเดียวกัน เขียนได้ 3 แบบ', v: el => el.append(numTable(nums)) });
@@ -52663,7 +52710,7 @@ function partWholeTeach(lo, hi) {
   return [
     { t: `มีตัวนับ ${n} ตัว เป็นสีแดง ${a} ตัว และสีฟ้า 2 ตัว`, v: el => { const c = h('div', { class: 'counters' + (n > 7 ? ' five' : '') }); for (let i = 0; i < n; i++) c.append(h('span', { class: 'counter pop' + (i < a ? '' : ' b'), style: { animation: `popIn .4s var(--spring) ${i * .1}s both` } })); el.append(c); } },
     { t: `${a} กับ 2 เรียกว่า <span class="hl">ส่วนย่อย</span> รวมกันได้ ${n} เรียกว่า <span class="hl">ส่วนรวม</span>`, v: el => el.append(partWhole(n, a, 2)) },
-    { t: `ลอง<b>แตะตัวนับ</b>เพื่อย้ายไปอีกส่วน ดูสิว่าส่วนย่อยเปลี่ยนไปอย่างไร แต่ส่วนรวมยังเป็น ${n} เสมอ`, s: `ลองแตะตัวนับเพื่อย้ายไปอีกส่วน ส่วนรวมยังเป็น ${WORD[n]} เสมอ`, v: el => el.append(liveSplit(n)) },
+    { t: `<b>แตะตัวนับ</b>ย้ายไปอีกส่วน ส่วนรวมยังเป็น ${n}`, s: `ลองแตะตัวนับเพื่อย้ายไปอีกส่วน ส่วนรวมยังเป็น ${WORD[n]} เสมอ`, v: el => el.append(liveSplit(n)) },
     { t: `${n} แบ่งเป็นส่วนย่อยได้หลายแบบ`, v: el => el.append(waysToMake(n)) },
     { t: lo === 0 ? 'ถ้าแบ่ง 4 เป็น 1 กับ 3 แล้ว 0 ล่ะ? 4 แบ่งเป็น 4 กับ 0 ได้ด้วยนะ' : `ลองดู ${lo + 1} แบ่งได้แบบไหนบ้าง`, v: el => el.append(waysToMake(lo === 0 ? 4 : lo + 1)) },
     { t: 'ถ้ารู้ส่วนรวมและส่วนย่อย 1 ส่วน ก็หาอีกส่วนได้ — ลองนับตัวนับสีฟ้าดูนะ', v: el => { const w = rnd(Math.max(3, lo + 2), hi), a2 = rnd(1, w - 1); el.append(revealPart(w, a2)); } }
@@ -52693,7 +52740,7 @@ const LESSONS_CH1 = [
       { t: 'เพิ่มอีก 1 ผล นับ หนึ่ง <span class="hl">สอง</span> — มี 2 ผล', v: el => el.append(objRow('apple', 2, { pop: true, size: 'clamp(60px,10vw,110px)' }), bigNum(2)) },
       { t: 'นับต่อ หนึ่ง สอง <span class="hl">สาม</span> — มี 3 ผล', v: el => el.append(objRow('apple', 3, { pop: true, size: 'clamp(56px,9vw,100px)' }), bigNum(3)) },
       { t: 'หนึ่ง สอง สาม <span class="hl">สี่</span> … <span class="hl">ห้า</span>!', v: el => el.append(col(objRow('apple', 4, { pop: true }), h('b', { class: 'word' }, '4')), col(objRow('apple', 5, { pop: true, delay0: .6 }), h('b', { class: 'word' }, '5'))) },
-      { t: '<b>ลองแตะนับลูกบอลทีละลูก</b> ลูกที่นับแล้วจะมีตัวเลขติดไว้ จะได้ไม่นับซ้ำ', s: 'ลองแตะนับลูกบอลทีละลูกนะ', v: el => { const o = objRow('ball', 5, { pop: true, size: 'clamp(56px,9vw,96px)' }); const n = bigNum('?', 'sm'); makeCountable(o, c => { n.textContent = c; say('มีลูกบอล ห้า ลูก', true); }); el.append(o, n); } },
+      { t: '<b>แตะนับลูกบอลทีละลูก</b> นับแล้วมีเลขติด ไม่นับซ้ำ', s: 'ลองแตะนับลูกบอลทีละลูกนะ', v: el => { const o = objRow('ball', 5, { pop: true, size: 'clamp(56px,9vw,96px)' }); const n = bigNum('?', 'sm'); makeCountable(o, c => { n.textContent = c; say('มีลูกบอล ห้า ลูก', true); }); el.append(o, n); } },
       { t: 'ยิ่งนับเพิ่ม จำนวนก็ยิ่ง<span class="hl">มากขึ้นทีละ 1</span>', v: el => el.append(stairs(1, 5)) },
       { t: 'มีคุกกี้ 3 ชิ้น… <b>ลองแตะกินคุกกี้</b>ให้หมดจานสิ', s: 'มีคุกกี้สามชิ้น ลองแตะกินคุกกี้ให้หมดจานสิ', v: el => el.append(zeroPlate('cookie', 3)) },
       { t: 'ไม่มีเลยสักชิ้น เราเรียกว่า <span class="hl">“ศูนย์”</span> เขียนว่า <span class="hl">0</span>', v: el => el.append(plate('cookie', 0), bigNum(0)) },
@@ -52728,7 +52775,7 @@ const LESSONS_CH1 = [
       { t: 'จับคู่ <span class="hl">ทีละ 1 ตัว กับ 1 ตัว</span>', v: el => { const p = pairRows('pig', 6, 'dog', 4); el.append(p); p.autoPair(); } },
       { t: 'หมูเหลือ 2 ตัวที่ไม่มีคู่ จึงพูดว่า <span class="hl">จำนวนหมู มากกว่า จำนวนสุนัข</span>', v: el => { const p = pairRows('pig', 6, 'dog', 4); el.append(p); p.autoPair(60); } },
       { t: 'กลับกัน <span class="hl2">จำนวนสุนัข น้อยกว่า จำนวนหมู</span>', v: el => { const p = pairRows('dog', 4, 'pig', 6); el.append(p); p.autoPair(60); } },
-      { t: '<b>ลองจับคู่เองนะ</b> แตะมะม่วง แล้วแตะสตรอว์เบอร์รี (หรือลากเส้น)', s: 'ลองจับคู่เองนะ แตะมะม่วง แล้วแตะสตรอว์เบอร์รี', v: el => { const p = pairRows('mango', 5, 'strawberry', 7, { interactive: true, onDone: () => { sfx.ok(); say('จำนวนมะม่วง น้อยกว่า จำนวนสตรอว์เบอร์รี', true); } }); el.append(p); } },
+      { t: '<b>จับคู่เอง</b>: แตะมะม่วง แล้วแตะสตรอว์เบอร์รี', s: 'ลองจับคู่เองนะ แตะมะม่วง แล้วแตะสตรอว์เบอร์รี', v: el => { const p = pairRows('mango', 5, 'strawberry', 7, { interactive: true, onDone: () => { sfx.ok(); say('จำนวนมะม่วง น้อยกว่า จำนวนสตรอว์เบอร์รี', true); } }); el.append(p); } },
       { t: 'ถ้าจับคู่ได้พอดี ไม่เหลือเลย แปลว่า <span class="hl3">เท่ากับ</span>', v: el => { const p = pairRows('cat', 5, 'fish', 5); el.append(p); p.autoPair(250); } }
     ],
     game: () => [Q.pairCompare({ a: rnd(5, 7), b: rnd(2, 4) }), Q.pairCompare({ a: rnd(2, 4), b: rnd(5, 7) }), Q.pairCompare((n => ({ a: n, b: n }))(rnd(3, 6))), Q.compareWord({ a: rnd(1, 4), b: rnd(6, 9), show: 'group' }), Q.pairCompare({ a: rnd(6, 8), b: rnd(3, 5) }), Q.compareWord((n => ({ a: n, b: n, show: 'group' }))(rnd(3, 7)))]
@@ -53086,7 +53133,7 @@ const LESSONS_CH3 = [
     teach: [
       { t: 'บนเส้นจำนวน <b>การลบ = กระโดดไปทางซ้าย</b> ลองกดดู 8 − 3', s: 'บนเส้นจำนวน การลบ คือ กระโดดไปทางซ้าย ลองกดดู แปดลบสาม', v: el => el.append(eqRow([8, '−', 3, '=', 5], { sm: true }), countBack(8, 3)) },
       { t: 'เริ่มที่ 10 ถอยหลัง 4 ช่อง → <span class="hl2">10 − 4 = 6</span>', v: el => el.append(countBack(10, 4)) },
-      { t: 'ใช้<b>กรอบสิบ</b>ก็ได้ — <b>แตะขีดทิ้ง</b>ตามจำนวนตัวลบ แล้วนับที่เหลือ', s: 'ใช้กรอบสิบก็ได้ แตะขีดทิ้งตามจำนวนตัวลบ แล้วนับที่เหลือ', v: el => el.append(tenSubDemo(9, 6)) }
+      { t: '<b>กรอบสิบ</b>: แตะขีดทิ้งตามตัวลบ แล้วนับที่เหลือ', s: 'ใช้กรอบสิบก็ได้ แตะขีดทิ้งตามจำนวนตัวลบ แล้วนับที่เหลือ', v: el => el.append(tenSubDemo(9, 6)) }
     ],
     game: () => [Q.lineSub({ a: rnd(5, 8), b: rnd(1, 3) }), Q.tenSub((a => ({ a, b: rnd(1, a - 1) }))(rnd(5, 10))), Q.lineSub({ a: 10, b: rnd(2, 6) }), Q.findDiff({ n: 2 }), Q.lineSub((a => ({ a, b: rnd(1, a) }))(rnd(4, 9))), Q.tenSub((a => ({ a, b: rnd(2, a) }))(rnd(6, 10)))]
   },
@@ -53218,7 +53265,7 @@ const LESSONS_CH4 = [
       { t: 'จำนวนเดียวกันเขียนได้ <span class="hl">3 แบบ</span> เช่น 14', v: el => el.append(twoFrames(14), triple(14)) },
       { t: 'ตัวหนังสือ: <b>สิบ</b> + จำนวนที่เหลือ — แต่ 11 อ่านว่า <span class="hl">สิบเอ็ด</span> และ 20 อ่านว่า <span class="hl">ยี่สิบ</span>', v: el => el.append(table20()) },
       { t: 'ดูวิธีเขียนเลข <span class="hl">14</span>: เขียน 1 ก่อน แล้วตามด้วย 4', s: 'ดูวิธีเขียนเลขสิบสี่ เขียนหนึ่งก่อน แล้วตามด้วยสี่', v: el => el.append(writeDemo('14', Math.min(280, innerHeight * .4))) },
-      { t: 'ฝึกเขียนเลข <span class="hl">17</span> 4 ครั้ง เส้นประจะจางลง ครั้งสุดท้ายเขียนเอง', s: 'ฝึกเขียนเลขสิบเจ็ด สี่ครั้ง', v: el => el.append(practicePad({ kind: 'digit', d: '17' })) },
+      { t: 'ฝึกเขียนเลข <span class="hl">17</span> 4 ครั้ง เส้นประค่อย ๆ จางลง', s: 'ฝึกเขียนเลขสิบเจ็ด สี่ครั้ง', v: el => el.append(practicePad({ kind: 'digit', d: '17' })) },
       { t: 'เลขไทย <span class="hl2">๑๕</span> (สิบห้า) ฝึกเขียน 4 ครั้ง เริ่มที่หัวกลมก่อน', s: 'เลขไทย สิบห้า ฝึกเขียนสี่ครั้ง', v: el => el.append(practicePad({ kind: 'text', text: '๑๕' }, { free: 'thai' })) },
       { t: 'ตัวหนังสือ <span class="hl3">“สิบสอง”</span> ฝึกเขียน 4 ครั้ง', s: 'ตัวหนังสือ สิบสอง ฝึกเขียนสี่ครั้ง', v: el => el.append(practicePad({ kind: 'text', text: 'สิบสอง' }, { free: 'word', h: 220 })) },
       { t: 'ตัวหนังสือ <span class="hl3">“ยี่สิบ”</span> ฝึกเขียน 4 ครั้ง', s: 'ตัวหนังสือ ยี่สิบ ฝึกเขียนสี่ครั้ง', v: el => el.append(practicePad({ kind: 'text', text: 'ยี่สิบ' }, { free: 'word', h: 220 })) }
@@ -53262,7 +53309,7 @@ const LESSONS_CH4 = [
     goal: 'บอกความสัมพันธ์ของจำนวนแบบส่วนย่อย-ส่วนรวม ของจำนวน 11 ถึง 20 ได้',
     teach: [
       { t: '14 แบ่งเป็น <b>10 กับ 4</b> — 10 และ 4 คือ<span class="hl">ส่วนย่อย</span> 14 คือ<span class="hl">ส่วนรวม</span>', v: el => el.append(twoFrames(14), partWhole(14, 10, 4)) },
-      { t: '<b>แตะตัวนับ</b>เพื่อย้ายไปอีกส่วน ส่วนย่อยเปลี่ยน แต่ส่วนรวมยังเป็น 15 เสมอ', s: 'แตะตัวนับเพื่อย้ายไปอีกส่วน ส่วนรวมยังเป็นสิบห้าเสมอ', v: el => el.append(liveSplit(15)) },
+      { t: '<b>แตะตัวนับ</b>ย้ายไปอีกส่วน ส่วนรวมยังเป็น 15', s: 'แตะตัวนับเพื่อย้ายไปอีกส่วน ส่วนรวมยังเป็นสิบห้าเสมอ', v: el => el.append(liveSplit(15)) },
       { t: '12 แบ่งเป็นส่วนย่อยได้หลายแบบ เช่น', v: el => el.append(waysToMake(12, [10, 9, 8, 7, 6, 5, 4, 3])) },
       { t: 'รู้ส่วนรวมและส่วนย่อย 1 ส่วน ก็หาอีกส่วนได้: 18 แบ่งเป็น 10 กับเท่าไร?', v: el => { const pw = partWhole(18, 10, 8, { q: 'b' }); const btn = h('button', { class: 'btn accent ia', onclick: e => { e.stopPropagation(); pw.fill(8); btn.remove(); sfx.ok(); say('สิบแปด แบ่งเป็น สิบ กับ แปด', true); } }, icon('eye'), 'แตะเพื่อดูคำตอบ'); el.append(h('div', { class: 'rowstack' }, pw, h('div', { class: 'colstack' }, twoFrames(18), btn))); } }
     ],
@@ -53559,7 +53606,7 @@ const LESSONS_CH6 = [
       { t: '<b>มากกว่ากี่ชิ้น</b>ใช้การลบ: วันจันทร์มากกว่าวันศุกร์กี่ชิ้น?', s: 'มากกว่ากี่ชิ้น ใช้การลบ', v: el => el.append(compareRows(C_LOLLI, 0, 4)) },
 
       { t: 'แผนภูมิรูปภาพ<b>แนวตั้ง</b> รูปเรียงจากล่างขึ้นบน คอลัมน์ที่<b>สูงที่สุด</b>มากที่สุด', v: el => el.append(chartNode(C_FRUIT)) },
-      { t: '<b>แตะแต่ละคอลัมน์</b>นับจำนวนนักเรียนที่ชอบผลไม้แต่ละชนิด', s: 'แตะแต่ละคอลัมน์ นับจำนวนนักเรียนที่ชอบผลไม้แต่ละชนิด', v: el => el.append(rowCounter(C_FRUIT)) },
+      { t: '<b>แตะแต่ละคอลัมน์</b> นับคนที่ชอบผลไม้แต่ละชนิด', s: 'แตะแต่ละคอลัมน์ นับจำนวนนักเรียนที่ชอบผลไม้แต่ละชนิด', v: el => el.append(rowCounter(C_FRUIT)) },
       { t: 'เปรียบเทียบ: นักเรียนชอบองุ่นมากกว่าแอปเปิลกี่คน?', v: el => el.append(compareRows(C_FRUIT, 2, 4)) },
       { t: 'เรียงจาก<b>มากไปน้อย</b>: หาแถวที่ยาวที่สุดก่อน แล้วไล่ลงไป', v: el => el.append(chartNode(C_SHOP, { sm: true }), h('div', { class: 'word', style: { fontSize: 'clamp(18px,2.2vw,24px)' } }, 'คุกกี้ · เค้ก · ครัวซองต์ · โดนัท · แซนด์วิช')) }
     ],
@@ -53696,7 +53743,7 @@ const LESSONS_CH7 = [
     goal: 'เปรียบเทียบน้ำหนักโดยใช้เครื่องชั่งสองแขน ใช้คำว่า หนักกว่า เบากว่า หนักเท่ากับ และวัดน้ำหนักด้วยหน่วยที่ไม่ใช่หน่วยมาตรฐาน',
     teach: [
       { t: 'ยินดีต้อนรับสู่ <b>เมืองตาชั่ง</b>! วันนี้เราจะมาชั่งน้ำหนักของสิ่งต่าง ๆ กัน', s: 'ยินดีต้อนรับสู่เมืองตาชั่ง วันนี้เราจะมาชั่งน้ำหนักของสิ่งต่าง ๆ กัน', v: el => el.append(mascot('wave', 'big')) },
-      { t: '<b>เครื่องชั่งสองแขน</b>: ข้างที่<b>ต่ำลง</b>หนักกว่า ข้างที่<b>ยกขึ้น</b>เบากว่า — กดเปลี่ยนของแต่ละข้างดูนะ', s: 'เครื่องชั่งสองแขน ข้างที่ต่ำลงหนักกว่า ข้างที่ยกขึ้นเบากว่า กดเปลี่ยนของดูนะ', v: el => el.append(balanceLab([{ ...W.durian, w: 5 }, { ...W.banana, w: 2 }, { ...W.apple, w: 1 }, { ...W.orange, w: 1 }, { ...W.pineapple, w: 3 }])) },
+      { t: '<b>ตาชั่งสองแขน</b>: ข้างที่<b>ต่ำลง</b>หนักกว่า — กดเปลี่ยนของดู', s: 'เครื่องชั่งสองแขน ข้างที่ต่ำลงหนักกว่า ข้างที่ยกขึ้นเบากว่า กดเปลี่ยนของดูนะ', v: el => el.append(balanceLab([{ ...W.durian, w: 5 }, { ...W.banana, w: 2 }, { ...W.apple, w: 1 }, { ...W.orange, w: 1 }, { ...W.pineapple, w: 3 }])) },
       { t: 'ถ้าเครื่องชั่ง<b>อยู่ในแนวระดับ</b> แปลว่าสองข้าง<span class="hl">หนักเท่ากัน</span>', v: el => el.append(balance({ e: 'tomato', n: 3 }, { e: 'chompoo', n: 3 }, { wl: 1, wr: 1, labels: ['มะเขือเทศ', 'ชมพู่'] }), h('div', { class: 'word', style: { fontSize: 'clamp(18px,2.3vw,26px)' } }, 'มะเขือเทศ หนักเท่ากับ ชมพู่')) },
       { t: 'ใช้<b>ลูกแก้ว</b>ชั่งได้ด้วย: ใส่ลูกแก้วจนเครื่องชั่งสมดุล แล้วนับว่ากี่ลูก', s: 'ใช้ลูกแก้วชั่งได้ด้วย ใส่ลูกแก้วจนเครื่องชั่งสมดุล แล้วนับว่ากี่ลูก', v: el => el.append(marbleLab(W.orange, 6)) }
     ],
@@ -53705,7 +53752,7 @@ const LESSONS_CH7 = [
     goal: 'วัดน้ำหนักเป็นกิโลกรัมโดยใช้เครื่องชั่งสปริง อ่านน้ำหนักจากหน้าปัด และคาดคะเนน้ำหนักเทียบกับ 1 กิโลกรัม',
     teach: [
       { t: '<b>กิโลกรัม</b> เป็นหน่วยวัดน้ำหนัก เขียนย่อว่า <span class="hl">กก.</span> นี่คือลูกตุ้มหนัก 1 กิโลกรัม', v: el => el.append(h('span', { class: 'est-it big' }, art('kg1'), h('b', null, '1 กิโลกรัม'))) },
-      { t: '<b>เครื่องชั่งสปริง</b>: วางของบนจาน แล้วอ่านตัวเลขที่<b>เข็มชี้</b> — แตะของเพื่อวางบนเครื่องชั่งดูนะ', s: 'เครื่องชั่งสปริง วางของบนจาน แล้วอ่านตัวเลขที่เข็มชี้ แตะของเพื่อวางบนเครื่องชั่ง', v: el => el.append(scaleLab([{ ...W.watermelon, w: 3 }, { ...W.pumpkin, w: 2 }, { ...W.pineapple, w: 1 }, { ...W.coconut, w: 1 }])) },
+      { t: '<b>เครื่องชั่งสปริง</b>: แตะของวางบนจาน อ่านเลขที่<b>เข็มชี้</b>', s: 'เครื่องชั่งสปริง วางของบนจาน แล้วอ่านตัวเลขที่เข็มชี้ แตะของเพื่อวางบนเครื่องชั่ง', v: el => el.append(scaleLab([{ ...W.watermelon, w: 3 }, { ...W.pumpkin, w: 2 }, { ...W.pineapple, w: 1 }, { ...W.coconut, w: 1 }])) },
       { t: '<b>คาดคะเน</b>: ลองนึกว่าของนั้นหนักกว่าหรือเบากว่า 1 กิโลกรัม แล้วชั่งจริงเพื่อตรวจ', v: el => el.append(h('div', { class: 'rowstack' }, h('span', { class: 'est-it' }, art('pencil'), h('b', null, 'ดินสอ: เบากว่า 1 กก.')), h('span', { class: 'est-it' }, art('watermelon'), h('b', null, 'แตงโม: หนักกว่า 1 กก.')))) }
     ],
     game: () => { const k = shuffle(WS7_KG), st = shuffle(WS7_SET), es = shuffle(WS7_EST); return [Q.readScale({ a: k[0][0], v: k[0][1] }), Q.readScale({ a: k[1][0], v: k[1][1] }), Q.setScale({ a: st[0][0], v: st[0][1] }), Q.estimate1kg({ a: es[0][0], heavy: es[0][1] }), Q.readScale({ a: k[2][0], v: k[2][1] }), Q.setScale({ a: st[1][0], v: st[1][1] }), Q.estimate1kg({ a: es[1][0], heavy: es[1][1] })]; } },
@@ -53878,8 +53925,8 @@ const LESSONS_CH8 = [
     goal: 'บอกตำแหน่งของสิ่งต่าง ๆ โดยใช้คำว่า ข้างซ้าย ข้างขวา ตรงกลาง ระหว่าง ข้างหน้า ข้างหลัง',
     teach: [
       { t: 'ยินดีต้อนรับสู่ <b>ภาคเรียนที่ 2</b> และ <b>เมืองตำแหน่ง</b>! มาบอกว่าใครอยู่ตรงไหนกัน', s: 'ยินดีต้อนรับสู่ภาคเรียนที่สอง และเมืองตำแหน่ง มาบอกว่าใครอยู่ตรงไหนกัน', v: el => el.append(mascot('wave', 'big')) },
-      { t: '<b>ข้างซ้าย</b> = ทางมือซ้ายของเรา · <b>ข้างขวา</b> = ทางมือขวาของเรา — <b>แตะเด็กแต่ละคน</b>ดูนะ', s: 'ข้างซ้ายคือทางมือซ้ายของเรา ข้างขวาคือทางมือขวาของเรา แตะเด็กแต่ละคนดูนะ', v: el => el.append(lineTap(WS8_LINE)) },
-      { t: '<b>ข้างหน้า</b> = แถวที่อยู่ใกล้เรา · <b>ข้างหลัง</b> = แถวที่อยู่ไกลออกไป — แตะดูได้เลย', s: 'ข้างหน้าคือแถวที่อยู่ใกล้เรา ข้างหลังคือแถวที่อยู่ไกลออกไป แตะดูได้เลย', v: el => el.append(gridTap(WS8_GRID)) }
+      { t: '<b>ซ้าย</b> = มือซ้าย · <b>ขวา</b> = มือขวา — แตะเด็กแต่ละคน', s: 'ข้างซ้ายคือทางมือซ้ายของเรา ข้างขวาคือทางมือขวาของเรา แตะเด็กแต่ละคนดูนะ', v: el => el.append(lineTap(WS8_LINE)) },
+      { t: '<b>ข้างหน้า</b> = ใกล้เรา · <b>ข้างหลัง</b> = ไกลออกไป — แตะดู', s: 'ข้างหน้าคือแถวที่อยู่ใกล้เรา ข้างหลังคือแถวที่อยู่ไกลออกไป แตะดูได้เลย', v: el => el.append(gridTap(WS8_GRID)) }
     ],
     game: () => { const N = reshuffle(WS8_LINE), G0 = reshuffle(WS8_GRID.flat()), G = [G0.slice(0, 3), G0.slice(3, 6), G0.slice(6)], bi = rnd(0, 2), gr = rnd(0, 1), gc = rnd(0, 1);
       return [Q.lineAsk({ names: N, ask: 'right', of: N[rnd(0, 3)] }), Q.lineAsk({ names: N, ask: 'left', of: N[rnd(1, 4)] }), Q.lineAsk({ names: N, ask: 'middle' }), Q.lineAsk({ names: N, ask: 'between', of: N[bi], of2: N[bi + 2] }), Q.gridAsk({ rows: G, ask: 'front', of: G[gr][rnd(0, 2)] }), Q.gridAsk({ rows: G, ask: pick(['right', 'back']), of: G[gr + 1][gc] }),
@@ -53900,7 +53947,7 @@ const LESSONS_CH8 = [
   { id: 253, title: 'การแสดงสิ่งต่าง ๆ ตามตำแหน่งและอันดับที่', short: 'ตำแหน่งและอันดับ', tone: 'mint',
     goal: 'บอกตำแหน่งของสิ่งต่าง ๆ บนชั้นวางของ (ชั้นที่ … ข้างซ้าย ตรงกลาง ข้างขวา) และบอกอันดับที่ในการแข่งขัน',
     teach: [
-      { t: 'ชั้นวางของ: <b>ชั้นที่ 1 อยู่ล่างสุด</b> นับขึ้นไป แล้วบอกว่าอยู่ข้างซ้าย ตรงกลาง หรือข้างขวา — แตะดูนะ', s: 'ชั้นวางของ ชั้นที่หนึ่งอยู่ล่างสุด นับขึ้นไป แตะดูนะ', v: el => el.append(shelfTap(WS8_SHELF)) },
+      { t: 'ชั้นวางของ: <b>ชั้นที่ 1 อยู่ล่างสุด</b> — แตะผลไม้ดู', s: 'ชั้นวางของ ชั้นที่หนึ่งอยู่ล่างสุด นับขึ้นไป แตะดูนะ', v: el => el.append(shelfTap(WS8_SHELF)) },
       { t: 'ปั่นจักรยานแข่ง: ดูว่าใครอยู่<b>ลู่ไหน</b> และใครถึงเส้นชัยเป็น<b>อันดับที่เท่าไร</b>', s: 'ปั่นจักรยานแข่ง ดูว่าใครอยู่ลู่ไหน และใครถึงเส้นชัยเป็นอันดับที่เท่าไร', v: el => el.append(raceSim(WS8_BIKE)) }
     ],
     game: () => { const F = reshuffle(WS8_SHELF.flat()), SH = [0, 1, 2, 3].map(r => F.slice(r * 3, r * 3 + 3)), BK = mixVals(WS8_BIKE, 'pos'); return [Q.shelfAsk({ rows: SH, names: FRUIT_TH, ask: 'where', r: 2, c: 0 }), Q.shelfAsk({ rows: SH, names: FRUIT_TH, ask: 'where', r: 1, c: 1 }), Q.shelfAsk({ rows: SH, names: FRUIT_TH, ask: 'what', r: 0, c: 1 }), Q.shelfAsk({ rows: SH, names: FRUIT_TH, ask: 'what', r: 3, c: 0 }),
@@ -54089,29 +54136,29 @@ const LESSONS_CH9 = [
     goal: 'จำแนกและบอกชื่อทรงสี่เหลี่ยมมุมฉาก ทรงกลม ทรงกระบอก และกรวย',
     teach: [
       { t: 'ยินดีต้อนรับสู่ <b>เมืองรูปทรง</b>! ที่นี่ทุกอย่างสร้างจากรูปเรขาคณิต', s: 'ยินดีต้อนรับสู่เมืองรูปทรง ที่นี่ทุกอย่างสร้างจากรูปเรขาคณิต', v: el => el.append(h('div', { class: 'solidbar' }, ...['box', 'sphere', 'cyl', 'cone'].map(v => h('span', { class: 'solidbtn static' }, solidEl(v), h('b', null, SOLID_NAME[SOLID_KIND(v)]))))) },
-      { t: 'ทดลอง: <b>แตะรูปทรง</b>วางบนทางลาด รูปไหนกลิ้งได้ รูปไหนกลิ้งไม่ได้?', s: 'ทดลอง แตะรูปทรงวางบนทางลาด รูปไหนกลิ้งได้ รูปไหนกลิ้งไม่ได้', v: el => el.append(rollRamp()) },
-      { t: 'รูปทรงเดียวกันอาจ<b>ใหญ่ เล็ก สูง เตี้ย หรือวางคนละแบบ</b> แต่ยังชื่อเดิม — <b>แตะรูปทรง</b>ดูว่ามีแบบเดียวกันกี่รูป', s: 'รูปทรงเดียวกันอาจใหญ่ เล็ก สูง เตี้ย หรือวางคนละแบบ แต่ยังชื่อเดิม แตะรูปทรงดูว่ามีแบบเดียวกันกี่รูป', v: el => el.append(kindTap(WS9_SOLIDS)) }
+      { t: '<b>แตะรูปทรง</b>วางบนทางลาด รูปไหนกลิ้งได้?', s: 'ทดลอง แตะรูปทรงวางบนทางลาด รูปไหนกลิ้งได้ รูปไหนกลิ้งไม่ได้', v: el => el.append(rollRamp()) },
+      { t: 'ขนาดหรือท่าวางต่าง <b>ชื่อยังเหมือนเดิม</b> — แตะดู', s: 'รูปทรงเดียวกันอาจใหญ่ เล็ก สูง เตี้ย หรือวางคนละแบบ แต่ยังชื่อเดิม แตะรูปทรงดูว่ามีแบบเดียวกันกี่รูป', v: el => el.append(kindTap(WS9_SOLIDS)) }
     ],
     game: () => [Q.solidName({ v: 'cone' }), Q.solidName({ v: 'sphere' }), Q.solidName({ v: 'cyl' }), Q.solidName({ v: 'tower' }), Q.tapKind({ items: mixScene(WS9_SOLIDS), kind: 'ball' }), Q.countKind({ items: mixScene(WS9_SOLIDS), kind: 'box' }), Q.countKind({ items: mixScene(WS9_SOLIDS), kind: pick(['cyl', 'cone']) })] },
   { id: 262, title: 'สิ่งรอบตัวกับทรงสี่เหลี่ยมมุมฉาก ทรงกลม ทรงกระบอก และกรวย', short: 'สิ่งรอบตัวกับรูปทรง', tone: 'coral',
     goal: 'บอกได้ว่าสิ่งของรอบตัวมีลักษณะคล้ายทรงสี่เหลี่ยมมุมฉาก ทรงกลม ทรงกระบอก หรือกรวย',
     teach: [
-      { t: 'ของรอบตัวเรามีรูปร่าง<b>คล้าย</b>รูปเรขาคณิต — <b>แตะสิ่งของ</b>ดูนะ', s: 'ของรอบตัวเรามีรูปร่างคล้ายรูปเรขาคณิต แตะสิ่งของดูนะ', v: el => el.append(objToSolid(WS9_OBJ.slice(0, 6))) },
-      { t: 'ในห้องจัดงานวันเกิดนี้ มีของที่คล้ายรูปเรขาคณิตอะไรบ้าง? <b>แตะทำเครื่องหมาย</b>ขณะนับ', s: 'ในห้องจัดงานวันเกิดนี้ มีของที่คล้ายรูปเรขาคณิตอะไรบ้าง แตะทำเครื่องหมายขณะนับ', v: el => { const sc = scatterScene(WS9_ROOM, { kind: 'art', cls: 'room' }); makeTapMark(sc); el.append(sc); } }
+      { t: 'ของรอบตัว<b>คล้าย</b>รูปเรขาคณิต — แตะสิ่งของดู', s: 'ของรอบตัวเรามีรูปร่างคล้ายรูปเรขาคณิต แตะสิ่งของดูนะ', v: el => el.append(objToSolid(WS9_OBJ.slice(0, 6))) },
+      { t: 'ห้องงานวันเกิดมีรูปทรงอะไร? <b>แตะทำเครื่องหมาย</b>', s: 'ในห้องจัดงานวันเกิดนี้ มีของที่คล้ายรูปเรขาคณิตอะไรบ้าง แตะทำเครื่องหมายขณะนับ', v: el => { const sc = scatterScene(WS9_ROOM, { kind: 'art', cls: 'room' }); makeTapMark(sc); el.append(sc); } }
     ],
     game: () => [...shuffle(WS9_OBJ.slice(6)).slice(0, 3).map(([o, k, n]) => Q.objSolid({ obj: o, kind: k, name: n })), ...shuffle(WS9_OBJ.slice(0, 6)).slice(0, 2).map(([o, k, n]) => Q.objSolid({ obj: o, kind: k, name: n })), Q.countKind({ items: mixScene(WS9_ROOM), kind: 'box', art: true }), Q.countKind({ items: mixScene(WS9_ROOM), kind: 'cyl', art: true })] },
   { id: 263, title: 'รูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม และวงรี', short: 'รูปเรขาคณิตสองมิติ', tone: 'mint',
     goal: 'จำแนกและบอกชื่อรูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม และวงรี',
     teach: [
-      { t: 'กด<b>หน้าเรียบ</b>ของรูปทรงลงบนกระดาษ จะได้รูปแบน ๆ — <b>แตะรูปทรง</b>ทดลองเลย', s: 'กดหน้าเรียบของรูปทรงลงบนกระดาษ จะได้รูปแบน ๆ แตะรูปทรงทดลองเลย', v: el => el.append(stampSim()) },
-      { t: 'รูปแบนมี 4 ชนิด: <b>รูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม วงรี</b> — แตะแต่ละรูป', s: 'รูปแบนมีสี่ชนิด รูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม วงรี แตะแต่ละรูป', v: el => el.append(shapeGallery()) },
+      { t: 'กด<b>หน้าเรียบ</b>ลงกระดาษ ได้รูปแบน — แตะรูปทรงดู', s: 'กดหน้าเรียบของรูปทรงลงบนกระดาษ จะได้รูปแบน ๆ แตะรูปทรงทดลองเลย', v: el => el.append(stampSim()) },
+      { t: 'รูปแบน: <b>สามเหลี่ยม สี่เหลี่ยม วงกลม วงรี</b> — แตะดู', s: 'รูปแบนมีสี่ชนิด รูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม วงรี แตะแต่ละรูป', v: el => el.append(shapeGallery()) },
       { t: 'หมุนหรือเปลี่ยนขนาด ก็ยังเป็นรูปเดิม เช่น รูปเหล่านี้เป็น<b>รูปสามเหลี่ยม</b>ทั้งหมด', s: 'หมุนหรือเปลี่ยนขนาด ก็ยังเป็นรูปเดิม', v: el => el.append(h('div', { class: 'solidbar' }, ...[['tri', 0], ['rtri', 0], ['stri', 0], ['tri', 180], ['tri', 30]].map(([v, r]) => shapeEl(v, { rot: r })))) }
     ],
     game: () => [Q.shapeName({ v: 'tri', rot: rnd(0, 3) * 30 }), Q.shapeName({ v: pick(['rect', 'square', 'tallrect']), rot: pick([0, 20, 45]) }), Q.shapeName({ v: pick(['ellipse', 'wellipse']) }), Q.shapeName({ v: 'circle' }), Q.tapKind({ items: mixScene(WS9_SHAPES), kind: 'tri', mode: 'shape' }), Q.countKind({ items: mixScene(WS9_SHAPES), kind: 'quad', mode: 'shape' }), Q.countKind({ items: mixScene(WS9_SHAPES), kind: pick(['ellipse', 'circle']), mode: 'shape' })] },
   { id: 264, title: 'ลักษณะของรูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม และวงรี', short: 'ลักษณะของรูป', tone: 'sky',
     goal: 'บอกลักษณะของรูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม และวงรี จากจำนวนด้านและมุม',
     teach: [
-      { t: '<b>ด้าน</b> คือเส้นตรงรอบรูป · <b>มุม</b> คือจุดที่ด้านสองด้านมาชนกัน — <b>แตะด้านและมุม</b>ของรูปสามเหลี่ยมเพื่อนับ', s: 'ด้าน คือเส้นตรงรอบรูป มุม คือจุดที่ด้านสองด้านมาชนกัน แตะด้านและมุมของรูปสามเหลี่ยมเพื่อนับ', v: el => el.append(sideCounter('tri')) },
+      { t: '<b>ด้าน</b> = เส้นรอบรูป · <b>มุม</b> = ที่ด้านชนกัน — แตะนับ', s: 'ด้าน คือเส้นตรงรอบรูป มุม คือจุดที่ด้านสองด้านมาชนกัน แตะด้านและมุมของรูปสามเหลี่ยมเพื่อนับ', v: el => el.append(sideCounter('tri')) },
       { t: 'ลองนับ<b>รูปสี่เหลี่ยม</b>บ้าง มีกี่ด้าน กี่มุม?', s: 'ลองนับรูปสี่เหลี่ยมบ้าง มีกี่ด้าน กี่มุม', v: el => el.append(sideCounter('rect')) },
       { t: '<b>วงกลม</b>กับ<b>วงรี</b> มีขอบโค้ง <b>ไม่มีด้าน ไม่มีมุม</b> · วงกลมกลมเท่ากันทุกทาง วงรียืดยาวออก', s: 'วงกลมกับวงรี มีขอบโค้ง ไม่มีด้าน ไม่มีมุม', v: el => el.append(h('div', { class: 'rowstack' }, h('div', { class: 'colstack' }, shapeEl('circle', { face: true, cls: 'big' }), h('b', null, 'วงกลม')), h('div', { class: 'colstack' }, shapeEl('ellipse', { face: true, cls: 'big' }), h('b', null, 'วงรี')))) },
       { t: 'หุ่นยนต์ตัวนี้ประกอบด้วยรูปอะไรบ้าง? <b>แตะชื่อรูป</b>เพื่อนับ', s: 'หุ่นยนต์ตัวนี้ประกอบด้วยรูปอะไรบ้าง แตะชื่อรูปเพื่อนับ', v: el => el.append(robotSim()) }
@@ -54121,8 +54168,8 @@ const LESSONS_CH9 = [
   { id: 265, title: 'การเขียนรูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม และวงรีโดยใช้แบบของรูป', short: 'เขียนรูปจากแบบ', tone: 'lilac',
     goal: 'เขียนรูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม และวงรี โดยลากเส้นตามแบบของรูป',
     teach: [
-      { t: 'ใช้<b>แบบของรูป</b>: ลากดินสอไปตามขอบให้รอบรูป ไม่ยกดินสอ — กด<b>ดูวิธีวาด</b>', s: 'ใช้แบบของรูป ลากดินสอไปตามขอบให้รอบรูป กดดูวิธีวาด', v: el => el.append(traceDemo('tri')) },
-      { t: 'วงกลมก็ทำแบบเดียวกัน ค่อย ๆ ลากเส้นโค้งไปจนบรรจบจุดเริ่มต้น', s: 'วงกลมก็ทำแบบเดียวกัน ค่อย ๆ ลากเส้นโค้งไปจนบรรจบจุดเริ่มต้น', v: el => el.append(traceDemo('circle')) }
+      { t: 'ลากดินสอรอบ<b>แบบของรูป</b> ไม่ยกดินสอ — กด<b>ดูวิธีวาด</b>', s: 'ใช้แบบของรูป ลากดินสอไปตามขอบให้รอบรูป กดดูวิธีวาด', v: el => el.append(traceDemo('tri')) },
+      { t: 'วงกลม: ลากเส้นโค้งจนบรรจบจุดเริ่มต้น', s: 'วงกลม: ลากเส้นโค้งจนบรรจบจุดเริ่มต้น', v: el => el.append(traceDemo('circle')) }
     ],
     game: () => [Q.traceShape({ v: 'tri' }), Q.traceShape({ v: 'rect' }), Q.traceShape({ v: 'circle' }), Q.traceShape({ v: 'ellipse' }), Q.robotCount({ kind: 'circle' }), Q.robotCount({ kind: 'quad' })] },
   { id: 266, title: 'การเขียนรูปสามเหลี่ยม รูปสี่เหลี่ยม วงกลม และวงรีโดยใช้สิ่งของเป็นแบบ', short: 'เขียนรูปจากสิ่งของ', tone: 'orange',
@@ -54130,7 +54177,7 @@ const LESSONS_CH9 = [
     teach: [
       { t: 'วาง<b>เหรียญ</b>บนกระดาษ ลากเส้นรอบเหรียญ แล้วยกออก จะได้<b>วงกลม</b>', s: 'วางเหรียญบนกระดาษ ลากเส้นรอบเหรียญ แล้วยกออก จะได้วงกลม', v: el => el.append(traceDemo('circle', 'coin')) },
       { t: 'วาง<b>สมุด</b>แล้วลากเส้นรอบ จะได้<b>รูปสี่เหลี่ยม</b>', s: 'วางสมุดแล้วลากเส้นรอบ จะได้รูปสี่เหลี่ยม', v: el => el.append(traceDemo('book', 'cardbook')) },
-      { t: 'ลอง<b>สร้างภาพตามจินตนาการ</b> แตะรูปเพื่อเพิ่ม ลากเพื่อย้าย กดหมุนได้', s: 'ลองสร้างภาพตามจินตนาการ แตะรูปเพื่อเพิ่ม ลากเพื่อย้าย', v: el => el.append(shapeCanvas()) }
+      { t: '<b>สร้างภาพเอง</b>: แตะเพิ่ม ลากย้าย กดหมุน', s: 'ลองสร้างภาพตามจินตนาการ แตะรูปเพื่อเพิ่ม ลากเพื่อย้าย', v: el => el.append(shapeCanvas()) }
     ],
     game: () => [Q.traceWhat({ obj: 'coin', name: 'เหรียญ', kind: 'circle' }), Q.traceWhat({ obj: 'setsquare', name: 'ไม้ฉาก', kind: 'tri' }), Q.traceWhat({ obj: 'plate', name: 'จานรูปไข่', kind: 'ellipse' }), Q.traceWhat({ obj: 'cardbook', name: 'สมุด', kind: 'quad' }),
       Q.traceShape({ v: 'circle', obj: 'coin', name: 'เหรียญ' }), Q.traceShape({ v: 'book', obj: 'cardbook', name: 'สมุด' }),
@@ -54139,7 +54186,7 @@ const LESSONS_CH9 = [
   { id: 267, title: 'แบบรูปซ้ำของรูปเรขาคณิตและรูปอื่น ๆ', short: 'แบบรูปซ้ำ', tone: 'sky',
     goal: 'บอกชุดที่ซ้ำในแบบรูปซ้ำของรูปเรขาคณิตและรูปอื่น ๆ',
     teach: [
-      { t: '<b>แบบรูปซ้ำ</b> คือรูปที่เรียงเป็นชุดเดิมซ้ำไปเรื่อย ๆ — กด<b>หาชุดที่ซ้ำ</b>', s: 'แบบรูปซ้ำ คือรูปที่เรียงเป็นชุดเดิมซ้ำไปเรื่อย ๆ กดหาชุดที่ซ้ำ', v: el => el.append(patternSim(rep(['ci.sky', 'ci.sky.s'], 4))) },
+      { t: '<b>แบบรูปซ้ำ</b> = ชุดเดิมเรียงซ้ำ — กด<b>หาชุดที่ซ้ำ</b>', s: 'แบบรูปซ้ำ คือรูปที่เรียงเป็นชุดเดิมซ้ำไปเรื่อย ๆ กดหาชุดที่ซ้ำ', v: el => el.append(patternSim(rep(['ci.sky', 'ci.sky.s'], 4))) },
       { t: 'ชุดที่ซ้ำอาจมี 3 รูป ซ้ำกันเรื่อง<b>รูปร่าง สี หรือขนาด</b>', s: 'ชุดที่ซ้ำอาจมีสามรูป ซ้ำกันเรื่องรูปร่าง สี หรือขนาด', v: el => el.append(patternSim(rep(['tri.coral', 'ci.mint', 'sq.yellow'], 3))) },
       { t: 'แบบรูปซ้ำเรื่อง<b>ขนาด</b>: ใหญ่ ใหญ่ เล็ก …', s: 'แบบรูปซ้ำเรื่องขนาด ใหญ่ ใหญ่ เล็ก', v: el => el.append(patternSim(rep(['strawberry', 'strawberry', 'strawberry.s'], 3))) }
     ],
@@ -54245,7 +54292,7 @@ const LESSONS_CH10 = [
     goal: 'นับเพิ่มทีละ 10 จาก 10 ถึง 100 และบอกจำนวนจากกลุ่มละ 10',
     teach: [
       { t: 'ยินดีต้อนรับสู่ <b>เมืองร้อย</b>! จัดของเป็นกลุ่มละ 10 แล้ว<b>นับทีละ 10</b> — แตะปุ่มนับดูนะ', s: 'ยินดีต้อนรับสู่เมืองร้อย จัดของเป็นกลุ่มละสิบ แล้วนับทีละสิบ แตะปุ่มนับดูนะ', v: el => el.append(skipDemo('pig', 30, 10)) },
-      { t: '1 แท่ง = <b>1 สิบ</b> · เพิ่มทีละแท่ง: สิบ ยี่สิบ สามสิบ … จนถึง<b>หนึ่งร้อย</b>', s: 'หนึ่งแท่งเท่ากับหนึ่งสิบ เพิ่มทีละแท่ง สิบ ยี่สิบ สามสิบ จนถึงหนึ่งร้อย', v: el => el.append(tensCount()) },
+      { t: '1 แท่ง = <b>1 สิบ</b> — เพิ่มทีละแท่งจนถึง<b>หนึ่งร้อย</b>', s: 'หนึ่งแท่งเท่ากับหนึ่งสิบ เพิ่มทีละแท่ง สิบ ยี่สิบ สามสิบ จนถึงหนึ่งร้อย', v: el => el.append(tensCount()) },
       { t: '<b>10 สิบ = 100</b> อ่านว่า <b>หนึ่งร้อย</b>', s: 'สิบ สิบ เท่ากับ หนึ่งร้อย', v: el => el.append(numStrip(range(1, 10).map(k => k * 10), [], { step: 10 })) }
     ],
     game: () => [Q.skipCount({ step: 10, n: 30, item: { e: 'pig', n: 'หมู', c: 'ตัว' } }), Q.skipCount({ step: 10, n: 20, item: { e: 'car', n: 'รถ', c: 'คัน' } }), Q.skipCount({ step: 10, n: 60, item: { e: 'pineapple', n: 'สับปะรด', c: 'ผล' } }),
@@ -54253,22 +54300,22 @@ const LESSONS_CH10 = [
   { id: 272, title: 'จำนวนนับ 21 ถึง 30', short: '21 ถึง 30', tone: 'coral',
     goal: 'อ่าน เขียนตัวเลขฮินดูอารบิก ตัวเลขไทย และตัวหนังสือแสดงจำนวน 21 ถึง 30',
     teach: [
-      { t: '2 สิบ กับ 1 หน่วย = <b>21</b> อ่านว่า <b>ยี่สิบเอ็ด</b> — กด<b>+ 1 หน่วย</b> นับต่อไปจนถึง 30', s: 'สองสิบกับหนึ่งหน่วย เท่ากับ ยี่สิบเอ็ด กดเพิ่มหนึ่งหน่วย นับต่อไปจนถึงสามสิบ', v: el => el.append(tensMachine(21, 20, 30)) },
-      { t: 'ผลไม้ตะกร้าละ 10 ผล: นับตะกร้าเต็มทีละ 10 แล้ว<b>นับต่อ</b>ที่เหลือทีละ 1', s: 'ผลไม้ตะกร้าละสิบผล นับตะกร้าเต็มทีละสิบ แล้วนับต่อที่เหลือทีละหนึ่ง', v: el => el.append(basketDemo('orange', 24)) }
+      { t: '<b>21</b> ยี่สิบเอ็ด — กด<b>+ 1 หน่วย</b> นับต่อถึง 30', s: 'สองสิบกับหนึ่งหน่วย เท่ากับ ยี่สิบเอ็ด กดเพิ่มหนึ่งหน่วย นับต่อไปจนถึงสามสิบ', v: el => el.append(tensMachine(21, 20, 30)) },
+      { t: 'นับตะกร้าเต็มทีละ 10 แล้ว<b>นับต่อ</b>ทีละ 1', s: 'ผลไม้ตะกร้าละสิบผล นับตะกร้าเต็มทีละสิบ แล้วนับต่อที่เหลือทีละหนึ่ง', v: el => el.append(basketDemo('orange', 24)) }
     ],
     game: () => [Q.basketCount({ e: 'apple', name: 'แอปเปิล', n: 30 }), Q.basketCount({ e: 'guava', name: 'ฝรั่ง', n: 27 }), Q.basketCount({ e: 'chompoo', name: 'ชมพู่', n: 28 }), Q.tensRead({ n: pick(WS10_21) }), Q.tensRead({ n: pick(WS10_21), ask: 'thai' }), Q.tensRead({ n: pick(WS10_21), ask: 'word' }), Q.wordToNum({ n: rnd(21, 30) })] },
   { id: 273, title: 'จำนวนนับ 31 ถึง 50', short: '31 ถึง 50', tone: 'mint',
     goal: 'อ่าน เขียนตัวเลขฮินดูอารบิก ตัวเลขไทย และตัวหนังสือแสดงจำนวน 31 ถึง 50',
     teach: [
-      { t: 'ลองสร้างจำนวน 31 ถึง 50 ด้วย<b>แท่งสิบ</b>และ<b>ก้อนหน่วย</b> — ครบ 10 หน่วยจะรวมเป็น 1 สิบ', s: 'ลองสร้างจำนวนสามสิบเอ็ดถึงห้าสิบ ด้วยแท่งสิบและก้อนหน่วย ครบสิบหน่วยจะรวมเป็นหนึ่งสิบ', v: el => el.append(tensMachine(38, 30, 50)) },
+      { t: 'สร้าง 31–50 ด้วย<b>แท่งสิบ</b> <b>ก้อนหน่วย</b> · 10 หน่วย = 1 สิบ', s: 'ลองสร้างจำนวนสามสิบเอ็ดถึงห้าสิบ ด้วยแท่งสิบและก้อนหน่วย ครบสิบหน่วยจะรวมเป็นหนึ่งสิบ', v: el => el.append(tensMachine(38, 30, 50)) },
       { t: 'แอปเปิล 3 ตะกร้าเต็ม กับอีก 6 ผล มีทั้งหมดกี่ผล?', s: 'แอปเปิลสามตะกร้าเต็ม กับอีกหกผล มีทั้งหมดกี่ผล', v: el => el.append(basketDemo('apple', 36)) }
     ],
     game: () => [Q.basketCount({ e: 'mango', name: 'มะม่วง', n: 50 }), Q.basketCount({ e: 'pineapple', name: 'สับปะรด', n: 33 }), Q.basketCount({ e: 'mangosteen', name: 'มังคุด', n: 44 }), Q.tensRead({ n: pick(WS10_31) }), Q.tensRead({ n: pick(WS10_31), ask: 'thai' }), Q.tensRead({ n: pick(WS10_31), ask: 'word' }), Q.wordToNum({ n: rnd(31, 50) })] },
   { id: 274, title: 'จำนวนนับ 51 ถึง 100', short: '51 ถึง 100', tone: 'orange',
     goal: 'อ่าน เขียนตัวเลขฮินดูอารบิก ตัวเลขไทย และตัวหนังสือแสดงจำนวน 51 ถึง 100',
     teach: [
-      { t: 'จำนวน 51 ถึง 100: กดเพิ่ม/ลดทีละ 1 สิบ หรือ 1 หน่วย แล้วอ่านออกเสียง', s: 'จำนวนห้าสิบเอ็ดถึงหนึ่งร้อย กดเพิ่มหรือลดทีละหนึ่งสิบ หรือหนึ่งหน่วย แล้วอ่านออกเสียง', v: el => el.append(tensMachine(67, 50, 100)) },
-      { t: '<b>ตารางร้อย</b> มีจำนวน 1 ถึง 100 แถวละ 10 จำนวน — แตะดูจำนวนใดก็ได้', s: 'ตารางร้อย มีจำนวนหนึ่งถึงหนึ่งร้อย แถวละสิบจำนวน แตะดูจำนวนใดก็ได้', v: el => el.append(hundredTap()) }
+      { t: '51–100: กดเพิ่ม/ลดทีละสิบหรือหน่วย แล้วอ่านออกเสียง', s: 'จำนวนห้าสิบเอ็ดถึงหนึ่งร้อย กดเพิ่มหรือลดทีละหนึ่งสิบ หรือหนึ่งหน่วย แล้วอ่านออกเสียง', v: el => el.append(tensMachine(67, 50, 100)) },
+      { t: '<b>ตารางร้อย</b> 1–100 แถวละ 10 — แตะดูจำนวนใดก็ได้', s: 'ตารางร้อย มีจำนวนหนึ่งถึงหนึ่งร้อย แถวละสิบจำนวน แตะดูจำนวนใดก็ได้', v: el => el.append(hundredTap()) }
     ],
     game: () => { const ns = shuffle(WS10_51); return [Q.tensRead({ n: ns[0] }), Q.tensRead({ n: ns[1] }), Q.tensRead({ n: ns[2], ask: 'thai' }), Q.tensRead({ n: ns[3], ask: 'word' }), Q.wordToNum({ n: rnd(51, 99) }), Q.numToWord({ n: rnd(51, 99) }), Q.tensRead({ n: 100, ask: 'word' })]; } },
   { id: 275, title: 'หลัก ค่าของเลขโดดในแต่ละหลัก ของจำนวนนับไม่เกิน 100', short: 'หลักและค่าของเลขโดด', tone: 'lilac',
@@ -54282,14 +54329,14 @@ const LESSONS_CH10 = [
   { id: 276, title: 'การเขียนแสดงจำนวนในรูปกระจาย', short: 'รูปกระจาย', tone: 'yellow',
     goal: 'เขียนแสดงจำนวนนับไม่เกิน 100 ในรูปกระจาย',
     teach: [
-      { t: '<b>รูปกระจาย</b> = ค่าของหลักสิบ + ค่าของหลักหน่วย · แตะปุ่มเพื่อแยก 53', s: 'รูปกระจาย เท่ากับ ค่าของหลักสิบ บวก ค่าของหลักหน่วย แตะปุ่มเพื่อแยกห้าสิบสาม', v: el => el.append(expandDemo(53)) },
+      { t: '<b>รูปกระจาย</b> = ค่าหลักสิบ + หลักหน่วย — แตะแยก 53', s: 'รูปกระจาย เท่ากับ ค่าของหลักสิบ บวก ค่าของหลักหน่วย แตะปุ่มเพื่อแยกห้าสิบสาม', v: el => el.append(expandDemo(53)) },
       { t: 'ลองอีกจำนวน: 84', s: 'ลองอีกจำนวน แปดสิบสี่', v: el => el.append(expandDemo(84)) }
     ],
     game: () => { const ns = shuffle(WS10_EXP.filter(n => n !== 53 && n !== 84)); return [...ns.slice(0, 5).map(n => Q.expand2({ n })), Q.pickExpand2({ n: ns[5] }), Q.pickExpand2({ n: ns[6] })]; } },
   { id: 277, title: 'การเปรียบเทียบจำนวน', short: 'เปรียบเทียบจำนวน', tone: 'sky',
     goal: 'เปรียบเทียบจำนวนนับไม่เกิน 100 โดยใช้เครื่องหมาย > < =',
     teach: [
-      { t: 'เปรียบเทียบ: ดู<b>หลักสิบ</b>ก่อน หลักสิบมากกว่า จำนวนนั้นมากกว่า', s: 'เปรียบเทียบ ดูหลักสิบก่อน หลักสิบมากกว่า จำนวนนั้นมากกว่า', v: el => el.append(compareBlocks(34, 40)) },
+      { t: 'ดู<b>หลักสิบ</b>ก่อน หลักสิบมากกว่า จำนวนนั้นมากกว่า', s: 'เปรียบเทียบ ดูหลักสิบก่อน หลักสิบมากกว่า จำนวนนั้นมากกว่า', v: el => el.append(compareBlocks(34, 40)) },
       { t: 'ถ้าหลักสิบ<b>เท่ากัน</b> ให้ดู<b>หลักหน่วย</b>', s: 'ถ้าหลักสิบเท่ากัน ให้ดูหลักหน่วย', v: el => el.append(compareBlocks(79, 78)) }
     ],
     game: () => { const a = shuffle(omit(WS10_CMP, [[34, 40], [79, 78]])), b = shuffle(WS10_CMPE.filter(([x, y]) => x === y)), c = shuffle(omit(WS10_CMPE.filter(([x, y]) => x !== y), [[79, 78]]));
@@ -54298,7 +54345,7 @@ const LESSONS_CH10 = [
     goal: 'เรียงลำดับจำนวนนับไม่เกิน 100 จากน้อยไปมาก และจากมากไปน้อย',
     teach: [
       { t: 'วางจำนวนบน<b>เส้นจำนวน</b>: ยิ่งอยู่ทางขวา ยิ่งมาก', s: 'วางจำนวนบนเส้นจำนวน ยิ่งอยู่ทางขวา ยิ่งมาก', v: el => el.append(orderLine([12, 67, 89, 53], 100, 0)) },
-      { t: 'เรียงจาก<b>น้อยไปมาก</b>: 12, 53, 67, 89 · จาก<b>มากไปน้อย</b>: 89, 67, 53, 12', s: 'เรียงจากน้อยไปมาก สิบสอง ห้าสิบสาม หกสิบเจ็ด แปดสิบเก้า', v: el => el.append(numStrip([12, 53, 67, 89]), numStrip([89, 67, 53, 12])) }
+      { t: '<b>น้อยไปมาก</b> 12, 53, 67, 89 · <b>มากไปน้อย</b> 89, 67, 53, 12', s: 'เรียงจากน้อยไปมาก สิบสอง ห้าสิบสาม หกสิบเจ็ด แปดสิบเก้า', v: el => el.append(numStrip([12, 53, 67, 89]), numStrip([89, 67, 53, 12])) }
     ],
     game: () => { const a = shuffle(WS10_ASC.filter(x => x[0] !== 12)), d = shuffle(WS10_DESC); return [Q.order({ nums: a[0] }), Q.order({ nums: a[1] }), Q.order({ nums: a[2] }), Q.order({ nums: d[0], dir: 'desc' }), Q.order({ nums: d[1], dir: 'desc' }), Q.order({ nums: d[2], dir: 'desc' })]; } },
   { id: 279, title: 'แบบรูปของจำนวนที่เพิ่มขึ้นทีละ 1 และแบบรูปของจำนวนที่ลดลงทีละ 1', short: 'แบบรูปทีละ 1', tone: 'coral',
@@ -54313,7 +54360,7 @@ const LESSONS_CH10 = [
     teach: [
       { t: '<b>เพิ่มขึ้นทีละ 10</b>: เลขในหลักสิบเพิ่มขึ้นทีละ 1 หลักหน่วยเท่าเดิม', s: 'เพิ่มขึ้นทีละสิบ เลขในหลักสิบเพิ่มขึ้นทีละหนึ่ง หลักหน่วยเท่าเดิม', v: el => el.append(hopStrip(45, 10)) },
       { t: '<b>ลดลงทีละ 10</b>: 92, 82, 72, …', s: 'ลดลงทีละสิบ เก้าสิบสอง แปดสิบสอง เจ็ดสิบสอง', v: el => el.append(hopStrip(92, -10)) },
-      { t: 'บน<b>ตารางร้อย</b>: ไปทางขวาเพิ่ม 1 · ลงข้างล่างเพิ่ม 10 — แตะจำนวน แล้วกดไล่ลงทีละ 10', s: 'บนตารางร้อย ไปทางขวาเพิ่มหนึ่ง ลงข้างล่างเพิ่มสิบ', v: el => el.append(hundredTap()) }
+      { t: '<b>ตารางร้อย</b>: ขวา +1 · ลง +10 — แตะจำนวนแล้วไล่ลง', s: 'บนตารางร้อย ไปทางขวาเพิ่มหนึ่ง ลงข้างล่างเพิ่มสิบ', v: el => el.append(hundredTap()) }
     ],
     game: () => { const p = shuffle(WS10_P10.filter(([v]) => v[0] !== 45 && v[0] !== 92)), pc = shuffle(WS10_PIECE); return [...p.slice(0, 4).map(([vals, b]) => Q.seqBlank({ vals, blank: b })), Q.patRule2({ vals: p[4][0].slice(0, 5) }), Q.hundredFill({ cells: pc[0][0], show: pc[0][1], q: pc[0][2] }), Q.hundredFill({ cells: pc[1][0], show: pc[1][1], q: pc[1][2] })]; } }
 ];
@@ -54502,8 +54549,8 @@ const LESSONS_CH11 = [
   { id: 291, title: 'การเปรียบเทียบความยาวของสิ่งต่าง ๆ', short: 'เปรียบเทียบความยาว', tone: 'sky',
     goal: 'เปรียบเทียบความยาวและความสูงโดยตรง ใช้คำว่า ยาวกว่า สั้นกว่า สูงกว่า เตี้ยกว่า ยาวที่สุด สูงที่สุด',
     teach: [
-      { t: 'ยินดีต้อนรับสู่ <b>เมืองไม้บรรทัด</b>! จะเปรียบเทียบความยาว ต้อง<b>ให้ปลายข้างหนึ่งเริ่มที่เส้นเดียวกัน</b>', s: 'ยินดีต้อนรับสู่เมืองไม้บรรทัด จะเปรียบเทียบความยาว ต้องให้ปลายข้างหนึ่งเริ่มที่เส้นเดียวกัน', v: el => el.append(alignSim(WS11_PEN)) },
-      { t: 'เปรียบเทียบความสูง: ยืนบนพื้นเดียวกันแล้วดูยอดศีรษะ — <b>แตะทีละคนให้ครบทุกคน</b>', s: 'เปรียบเทียบความสูง ยืนบนพื้นเดียวกันแล้วดูยอดศีรษะ แตะทีละคนให้ครบทุกคน', v: el => el.append(tallTap(WS11_KIDS)) }
+      { t: 'เทียบความยาว: <b>ปลายข้างหนึ่งเริ่มที่เส้นเดียวกัน</b>', s: 'ยินดีต้อนรับสู่เมืองไม้บรรทัด จะเปรียบเทียบความยาว ต้องให้ปลายข้างหนึ่งเริ่มที่เส้นเดียวกัน', v: el => el.append(alignSim(WS11_PEN)) },
+      { t: 'เทียบความสูง: ยืนพื้นเดียวกัน — <b>แตะให้ครบทุกคน</b>', s: 'เปรียบเทียบความสูง ยืนบนพื้นเดียวกันแล้วดูยอดศีรษะ แตะทีละคนให้ครบทุกคน', v: el => el.append(tallTap(WS11_KIDS)) }
     ],
     game: () => [Q.lenExtreme({ items: reshuffle(WS11_PEN), ask: 'long' }), Q.lenExtreme({ items: reshuffle(WS11_BENPON), ask: 'tall', vis: 'h' }), Q.lenExtreme({ items: reshuffle(WS11_KIDS), ask: 'tall', vis: 'h' }), Q.lenExtreme({ items: reshuffle(WS11_KIDS), ask: 'low', vis: 'h' }),
       Q.tallerWord({ a: WS11_KIDS[0], b: WS11_KIDS[1] }), Q.tallerWord({ a: WS11_KIDS[3], b: WS11_KIDS[2] }), Q.tallerWord({ a: WS11_KIDS[1], b: WS11_KIDS[3] }),
@@ -54511,7 +54558,7 @@ const LESSONS_CH11 = [
   { id: 292, title: 'การวัดความยาวโดยใช้หน่วยที่ไม่ใช่หน่วยมาตรฐาน', short: 'วัดด้วยหน่วยไม่มาตรฐาน', tone: 'coral',
     goal: 'วัดความยาวและความสูงโดยใช้สิ่งของ เช่น คลิปหนีบกระดาษ หรือกล่อง เป็นหน่วยวัด',
     teach: [
-      { t: 'ใช้<b>คลิปหนีบกระดาษ</b>วัดความยาว: วางต่อกันตั้งแต่ปลายหนึ่งถึงอีกปลาย แล้วนับ — กดวางทีละอัน', s: 'ใช้คลิปหนีบกระดาษวัดความยาว วางต่อกันตั้งแต่ปลายหนึ่งถึงอีกปลาย แล้วนับ', v: el => el.append(clipLay({ kind: 'pencil', len: 5, col: 'sky', name: 'ดินสอสีฟ้า' })) },
+      { t: 'วัดด้วย<b>คลิปหนีบกระดาษ</b>: วางต่อกันจนสุดปลาย แล้วนับ', s: 'ใช้คลิปหนีบกระดาษวัดความยาว วางต่อกันตั้งแต่ปลายหนึ่งถึงอีกปลาย แล้วนับ', v: el => el.append(clipLay({ kind: 'pencil', len: 5, col: 'sky', name: 'ดินสอสีฟ้า' })) },
       { t: 'วางหน่วยให้<b>ชิดกัน ไม่เว้นช่อง ไม่ซ้อนกัน</b> จึงจะวัดได้ถูกต้อง', s: 'วางหน่วยให้ชิดกัน ไม่เว้นช่อง ไม่ซ้อนกัน จึงจะวัดได้ถูกต้อง', v: el => el.append(unitRules()) },
       { t: 'วัด<b>ความสูง</b>ด้วยกล่องเรียงซ้อนกัน 1 กล่อง = 1 หน่วย', s: 'วัดความสูงด้วยกล่องเรียงซ้อนกัน หนึ่งกล่องเท่ากับหนึ่งหน่วย', v: el => el.append(tallTap(WS11_ANIMALS, { unit: 'box', guides: true })) }
     ],
@@ -54522,7 +54569,7 @@ const LESSONS_CH11 = [
     goal: 'เปรียบเทียบความยาวและความสูงจากจำนวนหน่วยที่วัดได้ และบอกว่ายาวกว่าหรือสั้นกว่ากันอยู่กี่หน่วย',
     teach: [
       { t: 'นับหน่วยของแต่ละสิ่ง: <b>จำนวนหน่วยมากกว่า = ยาวกว่า</b>', s: 'นับหน่วยของแต่ละสิ่ง จำนวนหน่วยมากกว่า ยาวกว่า', v: el => el.append(h('div', { class: 'colstack' }, lenBoard(WS11_KITCHEN, { unit: 'cube', guides: true }), h('div', { html: bul('<b>ตะหลิว</b> 13 หน่วย → <b class="hl">ยาวที่สุด</b>', '<b>กระทะ</b> 6 หน่วย → <b class="hl2">สั้นที่สุด</b>', '<b>มีด</b> กับ <b>ช้อน</b> 7 หน่วยเท่ากัน → <b>ยาวเท่ากัน</b>') }))) },
-      { t: 'ความสูงก็เหมือนกัน — แตะทีละอย่างให้ครบทุกอย่าง เพื่อเปรียบเทียบ', s: 'ความสูงก็เหมือนกัน แตะทีละอย่างให้ครบทุกอย่าง เพื่อเปรียบเทียบ', v: el => el.append(tallTap(WS11_TALL, { unit: 'cube', guides: true })) }
+      { t: 'เทียบความสูง — แตะให้ครบทุกอย่าง', s: 'ความสูงก็เหมือนกัน แตะทีละอย่างให้ครบทุกอย่าง เพื่อเปรียบเทียบ', v: el => el.append(tallTap(WS11_TALL, { unit: 'cube', guides: true })) }
     ],
     game: () => [Q.unitCount({ item: WS11_TALL[0], unit: 'cube', vis: 'h', max: 9 }), Q.unitCount({ item: WS11_TALL[3], unit: 'cube', vis: 'h', max: 9 }), Q.lenExtreme({ items: reshuffle(WS11_TALL), ask: 'tall', vis: 'h', unit: 'cube' }), Q.lenExtreme({ items: reshuffle(WS11_KITCHEN), ask: 'long', unit: 'cube' }), Q.lenExtreme({ items: reshuffle(WS11_KITCHEN), ask: 'short', unit: 'cube' }),
       Q.lenDiff({ a: WS11_KITCHEN[2], b: WS11_KITCHEN[0], unit: 'cube', vis: 'len' }), Q.lenDiff({ a: WS11_KITCHEN[3], b: WS11_KITCHEN[1], unit: 'cube', vis: 'len' }),
@@ -54531,16 +54578,16 @@ const LESSONS_CH11 = [
   { id: 294, title: 'การวัดความยาวเป็นเซนติเมตร', short: 'วัดเป็นเซนติเมตร', tone: 'orange',
     goal: 'วัดความยาวและความสูงเป็นเซนติเมตรโดยใช้ไม้บรรทัด และคาดคะเนความยาว',
     teach: [ /* v203 (ผู้ใช้ขอ): ไม้บรรทัดแบบเดียวกับชั้นอื่น — ตัวเลขตรงขีด มีเส้นประจากปลายลงมาที่สเกล */
-      { t: '<b>เซนติเมตร</b> วัดด้วย<b>ไม้บรรทัด</b> — ลากดินสอไปวางตรงไหนก็ได้ แล้วดูเส้นประที่ปลายทั้งสองข้าง', s: 'เซนติเมตร วัดด้วยไม้บรรทัด ลากดินสอไปวางตรงไหนก็ได้ แล้วดูเส้นประที่ปลายทั้งสองข้าง', v: el => el.append(simRulerDrag({ k: 'pencil', name: 'ดินสอ', a: 0, b: 6, col: 'coral' }, { max: 12 })) },
+      { t: 'วัดเป็น<b>เซนติเมตร</b> — ลากดินสอบนไม้บรรทัด', s: 'เซนติเมตร วัดด้วยไม้บรรทัด ลากดินสอไปวางตรงไหนก็ได้ แล้วดูเส้นประที่ปลายทั้งสองข้าง', v: el => el.append(simRulerDrag({ k: 'pencil', name: 'ดินสอ', a: 0, b: 6, col: 'coral' }, { max: 12 })) },
       { t: 'วัดหลายอย่างพร้อมกัน: <b>ทุกอย่างเริ่มที่ 0</b> แล้วอ่านเลขที่<b>เส้นประ</b>ตรงปลาย', s: 'วัดหลายอย่างพร้อมกัน ทุกอย่างเริ่มที่ศูนย์ แล้วอ่านเลขที่เส้นประตรงปลาย', v: el => el.append(h('div', { class: 'p2rwrap', html: p2rulerSVG(CH11_RUL.slice(0, 3), { names: true, max: 12 }) }), h('div', { html: bul(...CH11_RUL.slice(0, 3).map(x => `<b>${x.name}</b> ยาว <b class="hl">${x.b} เซนติเมตร</b>`)) })) },
-      { t: 'วัด<b>ความสูง</b>: เลื่อน<b>แถบสีแดง</b>ลงมาแตะยอดของแต่ละอย่าง แล้วอ่านตัวเลข', s: 'วัดความสูง เลื่อนแถบสีแดงลงมาแตะยอดของแต่ละอย่าง แล้วอ่านตัวเลข', v: el => el.append(simWall(CH11_WALL.items, { ...CH11_WALL.o, snap: 1 })) }
+      { t: 'วัด<b>ความสูง</b>: เลื่อน<b>แถบแดง</b>แตะยอด แล้วอ่านตัวเลข', s: 'วัดความสูง เลื่อนแถบสีแดงลงมาแตะยอดของแต่ละอย่าง แล้วอ่านตัวเลข', v: el => el.append(simWall(CH11_WALL.items, { ...CH11_WALL.o, snap: 1 })) }
     ],
     game: () => { const r = shuffle(CH11_RUL), g = shuffle(CH11_GUESS); return [...r.slice(0, 3).map(it => Q.p2rulLen({ it, max: 12 })), Q.p2rulCmp({ a: r[3], b: r[4], max: 12 }), Q.p2rulCmp({ a: r[0], b: r[5], max: 12 }),
       p2wq(CH11_WALL, { i: rnd(0, 1) }), p2wq(CH11_WALL, { i: rnd(2, 3) }), Q.rulDraw({ len: rnd(3, 10) }), Q.lenGuess(g[0])]; } },
   { id: 295, title: 'การวัดความยาวเป็นเมตร', short: 'วัดเป็นเมตร', tone: 'lilac',
     goal: 'รู้จักหน่วยเมตร (1 เมตร = 100 เซนติเมตร) บอกได้ว่าสิ่งใดยาวกว่าหรือสั้นกว่า 1 เมตร และเลือกหน่วยที่เหมาะสม',
     teach: [ /* v203 (ผู้ใช้ขอ): เทียบของจริงกับไม้เมตรตามสเกล · ต้องแตะครบทุกอย่างจึงไปต่อได้ */
-      { t: '<b>1 เมตร = 100 เซนติเมตร</b> — <b>แตะของทุกอย่าง</b> เพื่อเทียบกับไม้เมตร (ขนาดตามจริง)', s: 'หนึ่งเมตร เท่ากับ หนึ่งร้อยเซนติเมตร แตะของทุกอย่าง เพื่อเทียบกับไม้เมตร', v: el => el.append(meterSim2()) },
+      { t: '<b>1 เมตร = 100 เซนติเมตร</b> — แตะของเทียบกับไม้เมตร', s: 'หนึ่งเมตร เท่ากับ หนึ่งร้อยเซนติเมตร แตะของทุกอย่าง เพื่อเทียบกับไม้เมตร', v: el => el.append(meterSim2()) },
       { t: 'เลือกหน่วยให้เหมาะ', s: 'ของชิ้นเล็กวัดเป็นเซนติเมตร ของยาวมาก ความสูงของตึก ระยะทาง วัดเป็นเมตร', v: el => el.append(h('div', { class: 'rowstack m-units' }, h('div', { class: 'colstack' }, h('div', { class: 'rowstack' }, ...['eraser', 'pencil', 'book'].map(e => h('span', { class: 'est-it' }, art(e)))), h('div', { html: bul('ของ<b>ชิ้นเล็ก</b> สั้นกว่า 1 เมตร', 'วัดเป็น <b class="hl">เซนติเมตร</b>') })),
         h('div', { class: 'colstack' }, h('div', { class: 'rowstack' }, ...['door', 'school', 'car'].map(e => h('span', { class: 'est-it' }, art(e)))), h('div', { html: bul('ของ<b>ยาวมาก</b> ตึก ระยะทาง', 'วัดเป็น <b class="hl2">เมตร</b>') })))) }
     ],
@@ -54555,7 +54602,7 @@ const LESSONS_CH11 = [
   { id: 297, title: 'โจทย์ปัญหาการบวก และโจทย์ปัญหาการลบ (1)', short: 'โจทย์ปัญหา (1)', tone: 'sky',
     goal: 'เขียนประโยคสัญลักษณ์และหาคำตอบของโจทย์ปัญหาการบวกและการลบเกี่ยวกับความยาว',
     teach: [ /* v203 (ผู้ใช้ขอ): แผนภาพรูปภาพแบบเมืองโจทย์ เลือกประโยคสัญลักษณ์ แล้วหาคำตอบ */
-      { t: '<b>ต่อกัน / รวมกัน</b> → ใช้การบวก — กด “เขียนประโยคสัญลักษณ์”', s: 'ต่อกัน หรือรวมกัน ใช้การบวก', v: el => el.append(storySim(ST('มีเชือกยาว 8 เมตร ซื้อมาต่ออีก 5 เมตร รวมแล้วเชือกยาวกี่เมตร', 8, 5, '+', 'เมตร'))) },
+      { t: '<b>ต่อกัน / รวมกัน</b> → บวก — กด “เขียนประโยคสัญลักษณ์”', s: 'ต่อกัน หรือรวมกัน ใช้การบวก', v: el => el.append(storySim(ST('มีเชือกยาว 8 เมตร ซื้อมาต่ออีก 5 เมตร รวมแล้วเชือกยาวกี่เมตร', 8, 5, '+', 'เมตร'))) },
       { t: '<b>ตัดไป / เหลือ</b> → ใช้การลบ', s: 'ตัดไป หรือเหลือ ใช้การลบ', v: el => el.append(storySim(ST('มีผ้ายาว 16 เมตร ตัดไปใช้ 7 เมตร เหลือผ้ากี่เมตร', 16, 7, '-', 'เมตร'))) },
       { t: '<b>ยาวกว่า … อยู่</b> → นำความยาวที่รู้ มาบวกส่วนที่ยาวกว่า', s: 'ยาวกว่าอยู่ นำความยาวที่รู้ มาบวกส่วนที่ยาวกว่า', v: el => el.append(storySim(ST('ดินสอยาว 12 เซนติเมตร ปากกายาวกว่าดินสอ 3 เซนติเมตร ปากกายาวกี่เซนติเมตร', 12, 3, '+', 'เซนติเมตร', ['ดินสอ', 'ปากกา']))) }
     ],
@@ -54644,21 +54691,21 @@ const LESSONS_CH12 = [
     goal: 'หาผลบวกของจำนวนสองหลักกับจำนวนหนึ่งหลักที่ไม่มีการทด โดยบวกหลักหน่วยกับหลักหน่วย',
     teach: [
       { t: 'ยินดีต้อนรับสู่ <b>เมืองบวกร้อย</b>! คิด <b>65 + 2</b> ทีละขั้น: แยก 65 เป็น 60 + 5 → <b>บวกหน่วย</b> → รวมกับสิบ — กด “ทีละขั้น”', s: 'ยินดีต้อนรับสู่เมืองบวกร้อย คิดหกสิบห้าบวกสองทีละขั้น', v: el => el.append(addStepsSim(65, 2)) },
-      { t: '<b>ลองรวมเอง</b>: 35 + 4 — นับบล็อก <b>หน่วยรวมกับหน่วย</b> สิบยังเท่าเดิม', s: 'ลองรวมเอง สามสิบห้าบวกสี่ นับบล็อก หน่วยรวมกับหน่วย สิบยังเท่าเดิม', v: el => el.append(addBlocksSim(35, 4)) }
+      { t: '<b>รวมเอง</b>: 35 + 4 — <b>หน่วยรวมหน่วย</b> สิบเท่าเดิม', s: 'ลองรวมเอง สามสิบห้าบวกสี่ นับบล็อก หน่วยรวมกับหน่วย สิบยังเท่าเดิม', v: el => el.append(addBlocksSim(35, 4)) }
     ],
     game: () => { const p = shuffle(omit(WS12_A1, T12)), q = shuffle(omit(WS12_A1Q, T12)); return [Q.add100({ a: p[0][0], b: p[0][1], blocks: true }), Q.add100({ a: p[1][0], b: p[1][1], blocks: true }), Q.addSteps({ a: p[2][0], b: p[2][1] }), Q.addSteps({ a: p[3][0], b: p[3][1] }), ...q.slice(0, 3).map(([a, b]) => Q.add100({ a, b }))]; } },
   { id: 302, title: 'การบวกจำนวนสองหลักกับสองหลักที่ผลบวกไม่เกิน 100 ที่ไม่มีการทด', short: 'สองหลัก + สองหลัก', tone: 'coral',
     goal: 'หาผลบวกของจำนวนสองหลักกับจำนวนสองหลักที่ไม่มีการทด โดยบวกสิบกับสิบ และหน่วยกับหน่วย',
     teach: [
       { t: 'คิด <b>48 + 31</b> ทีละขั้น: <b>สิบบวกสิบ</b> หน่วยบวกหน่วย แล้วรวมกัน — กด “ทีละขั้น”', s: 'คิดสี่สิบแปดบวกสามสิบเอ็ดทีละขั้น', v: el => el.append(addStepsSim(48, 31)) },
-      { t: '<b>ลองรวมเอง</b>: 22 + 12 — นับ<b>สิบรวมกับสิบ</b> หน่วยรวมกับหน่วย', s: 'ลองรวมเอง ยี่สิบสองบวกสิบสอง', v: el => el.append(addBlocksSim(22, 12)) }
+      { t: '<b>รวมเอง</b>: 22 + 12 — <b>สิบรวมสิบ</b> หน่วยรวมหน่วย', s: 'ลองรวมเอง ยี่สิบสองบวกสิบสอง', v: el => el.append(addBlocksSim(22, 12)) }
     ],
     game: () => { const p = shuffle(omit(WS12_A2, T12)), q = shuffle(omit(WS12_A2Q, T12)); return [Q.add100({ a: p[0][0], b: p[0][1], blocks: true }), Q.addSteps({ a: p[1][0], b: p[1][1] }), Q.addSteps({ a: p[2][0], b: p[2][1] }), Q.addSteps({ a: p[3][0], b: p[3][1] }), ...q.slice(0, 3).map(([a, b]) => Q.add100({ a, b }))]; } },
   { id: 303, title: 'การบวกจำนวนสองหลักกับหนึ่งหลักที่ผลบวกไม่เกิน 100 มีการทด', short: 'บวกมีการทด', tone: 'mint',
     goal: 'หาผลบวกที่หน่วยรวมกันได้ 10 หรือมากกว่า โดยรวม 10 หน่วยเป็น 1 สิบ (การทด)',
     teach: [
       { t: 'คิด <b>87 + 5</b> ทีละขั้น: 7 + 5 = 12 → 80 + 12 = 92 — กด “ทีละขั้น”', s: 'คิดแปดสิบเจ็ดบวกห้าทีละขั้น', v: el => el.append(addStepsSim(87, 5)) },
-      { t: '<b>ลองเอง</b>: 77 + 6 — หน่วยรวมกันได้ 13 <b>ครบ 10</b> กด <b>รวม 10 หน่วย → 1 สิบ</b> เรียกว่า <b>การทด</b>', s: 'ลองเอง เจ็ดสิบเจ็ดบวกหก หน่วยรวมกันได้สิบสาม ครบสิบ กดรวมสิบหน่วยเป็นหนึ่งสิบ เรียกว่าการทด', v: el => el.append(addBlocksSim(77, 6)) }
+      { t: '<b>ลองเอง</b>: 77 + 6 — ครบ 10 หน่วย <b>รวมเป็น 1 สิบ</b>', s: 'ลองเอง เจ็ดสิบเจ็ดบวกหก หน่วยรวมกันได้สิบสาม ครบสิบ กดรวมสิบหน่วยเป็นหนึ่งสิบ เรียกว่าการทด', v: el => el.append(addBlocksSim(77, 6)) }
     ],
     game: () => { const p = shuffle(omit(WS12_C1, T12)), q = shuffle(WS12_VC.slice(0, 24)); return [Q.add100({ a: p[0][0], b: p[0][1], blocks: true }), Q.addSteps({ a: p[1][0], b: p[1][1] }), Q.addSteps({ a: p[2][0], b: p[2][1] }), Q.addSteps({ a: p[3][0], b: p[3][1] }), ...q.slice(0, 3).map(([a, b]) => Q.add100({ a, b }))]; } },
   { id: 304, title: 'การหาผลบวกโดยการตั้งบวกไม่มีการทด', short: 'ตั้งบวกไม่มีทด', tone: 'orange',
@@ -54802,28 +54849,28 @@ const LESSONS_CH13 = [
     goal: 'หาผลลบของจำนวนสองหลักกับจำนวนหนึ่งหลักที่ไม่มีการกระจาย',
     teach: [
       { t: 'ยินดีต้อนรับสู่ <b>เมืองลบร้อย</b>! คิด <b>86 − 4</b> ทีละขั้น: <b>ลบหน่วยก่อน</b> แล้วรวมกับสิบ — กด “ทีละขั้น”', s: 'ยินดีต้อนรับสู่เมืองลบร้อย คิดแปดสิบหกลบสี่ทีละขั้น ลบหน่วยก่อน แล้วรวมกับสิบ', v: el => el.append(stepsSim(86, 4)) },
-      { t: '<b>ลองเอาออกเอง</b>: 47 − 3 — แตะลูกบาศก์ <b>3 ลูก</b> เพื่อเอาออก สิบยังเท่าเดิม', s: 'ลองเอาออกเอง สี่สิบเจ็ดลบสาม แตะลูกบาศก์สามลูกเพื่อเอาออก', v: el => el.append(subBlocksSim(47, 3)) }
+      { t: '<b>เอาออกเอง</b>: 47 − 3 — แตะลูกบาศก์ <b>3 ลูก</b>', s: 'ลองเอาออกเอง สี่สิบเจ็ดลบสาม แตะลูกบาศก์สามลูกเพื่อเอาออก', v: el => el.append(subBlocksSim(47, 3)) }
     ],
     game: () => { const p = pk(WS13_1, 7); return [...p.slice(0, 3).map(([a, b]) => Q.subSteps({ a, b })), ...p.slice(3, 5).map(([a, b]) => Q.sub100({ a, b, blocks: true })), ...p.slice(5).map(([a, b]) => Q.sub100({ a, b }))]; } /* v202: ทีละขั้น → บล็อก → ตอบเลย */ },
   { id: 312, title: 'การลบจำนวนสองหลักกับสองหลักที่ไม่มีการกระจาย', short: 'สองหลัก − สองหลัก', tone: 'coral',
     goal: 'หาผลลบของจำนวนสองหลักกับจำนวนสองหลักที่ไม่มีการกระจาย โดยลบสิบกับสิบ หน่วยกับหน่วย',
     teach: [
       { t: 'คิด <b>79 − 52</b> ทีละขั้น: <b>สิบลบสิบ</b> หน่วยลบหน่วย แล้วรวมกัน — กด “ทีละขั้น”', s: 'คิดเจ็ดสิบเก้าลบห้าสิบสองทีละขั้น สิบลบสิบ หน่วยลบหน่วย แล้วรวมกัน', v: el => el.append(stepsSim(79, 52)) },
-      { t: '<b>ลองเอาออกเอง</b>: 87 − 43 — แตะแท่งสิบ <b>4 แท่ง</b> และลูกบาศก์ <b>3 ลูก</b>', s: 'ลองเอาออกเอง แปดสิบเจ็ดลบสี่สิบสาม แตะแท่งสิบสี่แท่ง และลูกบาศก์สามลูก', v: el => el.append(subBlocksSim(87, 43)) }
+      { t: '<b>เอาออกเอง</b>: 87 − 43 — แท่งสิบ <b>4</b> ลูกบาศก์ <b>3</b>', s: 'ลองเอาออกเอง แปดสิบเจ็ดลบสี่สิบสาม แตะแท่งสิบสี่แท่ง และลูกบาศก์สามลูก', v: el => el.append(subBlocksSim(87, 43)) }
     ],
     game: () => { const p = pk(WS13_2, 7); return [...p.slice(0, 3).map(([a, b]) => Q.subSteps({ a, b })), ...p.slice(3, 5).map(([a, b]) => Q.sub100({ a, b, blocks: true })), ...p.slice(5).map(([a, b]) => Q.sub100({ a, b }))]; } /* v202: ทีละขั้น → บล็อก → ตอบเลย */ },
   { id: 313, title: 'การลบจำนวนสองหลักกับหนึ่งหลักมีการกระจาย', short: 'ลบมีการกระจาย', tone: 'mint',
     goal: 'หาผลลบที่หน่วยของตัวตั้งน้อยกว่าตัวลบ โดยกระจาย 1 สิบ เป็น 10 หน่วย',
     teach: [
       { t: 'คิด <b>63 − 5</b> ทีละขั้น: 3 หน่วยลบ 5 ไม่ได้ → <b>กระจาย 1 สิบ</b>: 63 = 50 + 13 → 13 − 5 → รวมกับ 50', s: 'คิดหกสิบสามลบห้าทีละขั้น สามหน่วยลบห้าไม่ได้ กระจายหนึ่งสิบ หกสิบสามเท่ากับห้าสิบบวกสิบสาม', v: el => el.append(stepsSim(63, 5)) },
-      { t: '<b>ลองเอง</b>: 52 − 7 — 2 หน่วยไม่พอ กด <b>กระจาย 1 สิบ</b> ก่อน แล้วแตะเอาออก 7 หน่วย', s: 'ลองเอง ห้าสิบสองลบเจ็ด สองหน่วยไม่พอ กดกระจายหนึ่งสิบก่อน แล้วแตะเอาออกเจ็ดหน่วย', v: el => el.append(subBlocksSim(52, 7)) }
+      { t: '<b>ลองเอง</b>: 52 − 7 — หน่วยไม่พอ กด <b>กระจาย 1 สิบ</b> ก่อน', s: 'ลองเอง ห้าสิบสองลบเจ็ด สองหน่วยไม่พอ กดกระจายหนึ่งสิบก่อน แล้วแตะเอาออกเจ็ดหน่วย', v: el => el.append(subBlocksSim(52, 7)) }
     ],
     game: () => { const p = pk(WS13_B1, 7); return [...p.slice(0, 3).map(([a, b]) => Q.subSteps({ a, b })), ...p.slice(3, 5).map(([a, b]) => Q.sub100({ a, b, blocks: true })), ...p.slice(5).map(([a, b]) => Q.sub100({ a, b }))]; } /* v202: ทีละขั้น → บล็อก → ตอบเลย */ },
   { id: 314, title: 'การลบจำนวนสองหลักกับสองหลักมีการกระจาย', short: 'สองหลักมีการกระจาย', tone: 'orange',
     goal: 'หาผลลบของจำนวนสองหลักกับสองหลักที่มีการกระจาย',
     teach: [
       { t: 'คิด <b>71 − 36</b> ทีละขั้น: <b>กระจาย</b> → ลบหน่วย → ลบสิบ → รวม — กด “ทีละขั้น”', s: 'คิดเจ็ดสิบเอ็ดลบสามสิบหกทีละขั้น กระจาย ลบหน่วย ลบสิบ รวม', v: el => el.append(stepsSim(71, 36)) },
-      { t: '<b>ลองเอง</b>: 62 − 27 — กด <b>กระจาย 1 สิบ</b> แล้วเอาออก 2 สิบ 7 หน่วย', s: 'ลองเอง หกสิบสองลบยี่สิบเจ็ด กดกระจายหนึ่งสิบ แล้วเอาออกสองสิบ เจ็ดหน่วย', v: el => el.append(subBlocksSim(62, 27)) }
+      { t: '<b>ลองเอง</b>: 62 − 27 — <b>กระจาย 1 สิบ</b> แล้วเอาออก', s: 'ลองเอง หกสิบสองลบยี่สิบเจ็ด กดกระจายหนึ่งสิบ แล้วเอาออกสองสิบ เจ็ดหน่วย', v: el => el.append(subBlocksSim(62, 27)) }
     ],
     game: () => { const p = pk(WS13_B2, 7); return [...p.slice(0, 3).map(([a, b]) => Q.subSteps({ a, b })), ...p.slice(3, 5).map(([a, b]) => Q.sub100({ a, b, blocks: true })), ...p.slice(5).map(([a, b]) => Q.sub100({ a, b }))]; } /* v202: ทีละขั้น → บล็อก → ตอบเลย */ },
   { id: 315, title: 'การหาผลลบโดยการตั้งลบไม่มีการกระจาย', short: 'ตั้งลบไม่มีกระจาย', tone: 'lilac',
@@ -54843,14 +54890,14 @@ const LESSONS_CH13 = [
   { id: 317, title: 'ความสัมพันธ์ของการบวกและการลบ', short: 'บวกกับลบสัมพันธ์กัน', tone: 'sky',
     goal: 'ใช้ความสัมพันธ์ของการบวกและการลบ เขียนประโยคการลบจากประโยคการบวก',
     teach: [
-      { t: 'ส่วนย่อย 2 ส่วน <b>รวมกัน</b>เป็นส่วนรวม — ถ้า<b>เอาส่วนย่อยหนึ่งออก</b> ก็เหลืออีกส่วน: 30 + 25 = 55 — กด “ทีละขั้น”', s: 'ส่วนย่อยสองส่วนรวมกันเป็นส่วนรวม ถ้าเอาส่วนย่อยหนึ่งออก ก็เหลืออีกส่วน กดทีละขั้น', v: el => el.append(famSim2(30, 25)) },
-      { t: 'ตัวอย่างที่ 2 (มีทด): จาก <b>45 + 28 = 73</b> เขียนการลบได้ 2 ประโยค', s: 'ตัวอย่างที่สอง จากสี่สิบห้าบวกยี่สิบแปดเท่ากับเจ็ดสิบสาม เขียนการลบได้สองประโยค', v: el => el.append(famSim2(45, 28)) }
+      { t: '30 + 25 = 55 — <b>เอาส่วนย่อยออก</b> เหลืออีกส่วน', s: 'ส่วนย่อยสองส่วนรวมกันเป็นส่วนรวม ถ้าเอาส่วนย่อยหนึ่งออก ก็เหลืออีกส่วน กดทีละขั้น', v: el => el.append(famSim2(30, 25)) },
+      { t: 'ตัวอย่างที่ 2: <b>45 + 28 = 73</b> เขียนการลบได้ 2 ประโยค', s: 'ตัวอย่างที่สอง จากสี่สิบห้าบวกยี่สิบแปดเท่ากับเจ็ดสิบสาม เขียนการลบได้สองประโยค', v: el => el.append(famSim2(45, 28)) }
     ],
     game: () => [...pk(WS13_FAM, 4).map(([a, b]) => Q.factFam({ a, b })), Q.factFam({ a: rnd(21, 49), b: rnd(11, 39) }), Q.factFam({ a: rnd(21, 49), b: rnd(11, 39) })] },
   { id: 318, title: 'การหาค่าของตัวไม่ทราบค่า (1)', short: 'ตัวไม่ทราบค่า (1)', tone: 'coral',
     goal: 'หาค่าของตัวไม่ทราบค่าในประโยคสัญลักษณ์การบวกและการลบ',
     teach: [
-      { t: '<b>□</b> คือจำนวนที่ยังไม่รู้ — หาว่า<b>ส่วนรวม</b>คือจำนวนไหนก่อน: 25 + □ = 60', s: 'ช่องสี่เหลี่ยม คือจำนวนที่ยังไม่รู้ หาว่าส่วนรวมคือจำนวนไหนก่อน ยี่สิบห้าบวกช่องว่างเท่ากับหกสิบ', v: el => el.append(unkSim('25 + □ = 60')) },
+      { t: '25 + □ = 60 — หา<b>ส่วนรวม</b>ก่อน แล้วหา □', s: 'ช่องสี่เหลี่ยม คือจำนวนที่ยังไม่รู้ หาว่าส่วนรวมคือจำนวนไหนก่อน ยี่สิบห้าบวกช่องว่างเท่ากับหกสิบ', v: el => el.append(unkSim('25 + □ = 60')) },
       { t: 'ตัวอย่างที่ 2: □ − 12 = 30 — ในประโยคการลบ <b>ตัวตั้งคือส่วนรวม</b>', s: 'ตัวอย่างที่สอง ช่องว่างลบสิบสองเท่ากับสามสิบ ในประโยคการลบ ตัวตั้งคือส่วนรวม', v: el => el.append(unkSim('□ − 12 = 30')) },
       { t: 'ตัวอย่างที่ 3: 50 − □ = 33 — □ เป็นส่วนย่อย', s: 'ตัวอย่างที่สาม ห้าสิบลบช่องว่างเท่ากับสามสิบสาม ช่องว่างเป็นส่วนย่อย', v: el => el.append(unkSim('50 − □ = 33')) }
     ],
@@ -54858,8 +54905,8 @@ const LESSONS_CH13 = [
   { id: 319, title: 'การหาค่าของตัวไม่ทราบค่า (2)', short: 'ตัวไม่ทราบค่า (2)', tone: 'mint',
     goal: 'หาค่าของตัวไม่ทราบค่าในประโยคสัญลักษณ์ที่มีการทดหรือการกระจาย',
     teach: [
-      { t: 'ทำเหมือนด่านที่แล้ว แต่ต้อง<b>ทด</b>หรือ<b>กระจาย</b>: □ + 18 = 53', s: 'ทำเหมือนด่านที่แล้ว แต่ต้องทดหรือกระจาย ช่องว่างบวกสิบแปดเท่ากับห้าสิบสาม', v: el => el.append(unkSim('□ + 18 = 53')) },
-      { t: 'ตัวอย่างที่ 2: 70 − □ = 26 — 0 ลบ 6 ไม่ได้ ต้องกระจาย 1 สิบ', s: 'ตัวอย่างที่สอง เจ็ดสิบลบช่องว่างเท่ากับยี่สิบหก', v: el => el.append(unkSim('70 − □ = 26')) },
+      { t: '□ + 18 = 53 — คราวนี้ต้อง<b>ทด</b>หรือ<b>กระจาย</b>', s: 'ทำเหมือนด่านที่แล้ว แต่ต้องทดหรือกระจาย ช่องว่างบวกสิบแปดเท่ากับห้าสิบสาม', v: el => el.append(unkSim('□ + 18 = 53')) },
+      { t: '70 − □ = 26 — 0 ลบ 6 ไม่ได้ ต้องกระจาย', s: 'ตัวอย่างที่สอง เจ็ดสิบลบช่องว่างเท่ากับยี่สิบหก', v: el => el.append(unkSim('70 − □ = 26')) },
       { t: 'ตั้งลบ 53 − 18 แบบทีละขั้น (กระจาย 1 สิบ)', s: 'ตั้งลบห้าสิบสามลบสิบแปด แบบทีละขั้น', v: el => el.append(colWalk([53, 18], '−')) }
     ],
     game: () => pk(WS13_X2, 12).map(toks => Q.unk1(toks.join(' ').replace('?', '□'))) /* v169: เลือกวิธีหา □ แล้วตั้งบวก/ลบ (เดิม findX ตอบอย่างเดียว) */ }
@@ -54960,7 +55007,7 @@ const LESSONS_CH14 = [
     goal: 'เขียนประโยคสัญลักษณ์การบวกจากสถานการณ์ รวมกัน เพิ่มขึ้น และมากกว่า',
     teach: [
       { t: 'ยินดีต้อนรับสู่ <b>เมืองโจทย์</b>! <b>รวมกัน</b> ใช้การบวก — ส่วนย่อย 2 ส่วนรวมเป็นส่วนรวม', s: 'ยินดีต้อนรับสู่เมืองโจทย์ รวมกัน ใช้การบวก ส่วนย่อยสองส่วนรวมเป็นส่วนรวม', v: el => el.append(storySim(ST('มีดินสอสีแดง 24 แท่ง สีฟ้า 31 แท่ง มีดินสอรวมกันกี่แท่ง', 24, 31, '+', 'แท่ง'))) },
-      { t: '<b>มากกว่า</b> ก็ใช้การบวก: นำจำนวนที่น้อยกว่ามาบวกส่วนที่มากกว่า', s: 'มากกว่า ก็ใช้การบวก นำจำนวนที่น้อยกว่ามาบวกส่วนที่มากกว่า', v: el => el.append(storySim(ST('น้องมีสติกเกอร์ 15 ดวง พี่มีมากกว่าน้อง 20 ดวง พี่มีสติกเกอร์กี่ดวง', 15, 20, '+', 'ดวง', ['น้อง', 'พี่']))) }
+      { t: '<b>มากกว่า</b> → บวก: จำนวนน้อย + ส่วนที่มากกว่า', s: 'มากกว่า ก็ใช้การบวก นำจำนวนที่น้อยกว่ามาบวกส่วนที่มากกว่า', v: el => el.append(storySim(ST('น้องมีสติกเกอร์ 15 ดวง พี่มีมากกว่าน้อง 20 ดวง พี่มีสติกเกอร์กี่ดวง', 15, 20, '+', 'ดวง', ['น้อง', 'พี่']))) }
     ],
     game: () => SQ14('add1') },
   { id: 332, title: 'สถานการณ์การบวก (2)', short: 'สถานการณ์การบวก (2)', tone: 'coral',
@@ -54991,25 +55038,25 @@ const LESSONS_CH14 = [
   { id: 336, title: 'โจทย์ปัญหาการบวก และโจทย์ปัญหาการลบ (2)', short: 'โจทย์ปัญหา (2)', tone: 'yellow',
     goal: 'แก้โจทย์ปัญหาการบวกและการลบเกี่ยวกับความยาว ความสูง และเงิน',
     teach: [{ t: 'โจทย์เปรียบเทียบความยาว: <b>ยาวน้อยกว่ากี่</b> → ยาวมาก − ยาวน้อย', s: 'โจทย์เปรียบเทียบความยาว ยาวน้อยกว่ากี่ ยาวมากลบยาวน้อย', v: el => el.append(storySim(ST('ริบบิ้นสีชมพูยาว 65 เซนติเมตร สีฟ้ายาว 38 เซนติเมตร สีฟ้ายาวน้อยกว่าสีชมพูกี่เซนติเมตร', 65, 38, '-', 'เซนติเมตร', ['สีชมพู', 'สีฟ้า']))) },
-      { t: 'ตัวอย่างที่ 2 (เงิน): <b>แพงกว่ากี่บาท</b> → ราคามาก − ราคาน้อย', s: 'ตัวอย่างที่สอง แพงกว่ากี่บาท ราคามากลบราคาน้อย', v: el => el.append(storySim(ST('กระเป๋าราคา 85 บาท ปากการาคา 27 บาท กระเป๋าแพงกว่าปากกากี่บาท', 85, 27, '-', 'บาท', ['กระเป๋า', 'ปากกา']))) }
+      { t: '<b>แพงกว่ากี่บาท</b> → ราคามาก − ราคาน้อย', s: 'ตัวอย่างที่สอง แพงกว่ากี่บาท ราคามากลบราคาน้อย', v: el => el.append(storySim(ST('กระเป๋าราคา 85 บาท ปากการาคา 27 บาท กระเป๋าแพงกว่าปากกากี่บาท', 85, 27, '-', 'บาท', ['กระเป๋า', 'ปากกา']))) }
     ],
     game: () => SQ14('p2') },
   { id: 337, title: 'โจทย์ปัญหาการบวก และโจทย์ปัญหาการลบ (3)', short: 'โจทย์ปัญหา (3)', tone: 'sky',
     goal: 'แก้โจทย์ปัญหาที่ต้องหาส่วนที่ยังขาด และส่วนที่หายไป',
     teach: [{ t: '<b>ต้องการ … มีอยู่แล้ว … ต้องเพิ่มอีกกี่</b> → ต้องการ − มีอยู่แล้ว', s: 'ต้องการ มีอยู่แล้ว ต้องเพิ่มอีกกี่ ใช้ต้องการลบมีอยู่แล้ว', v: el => el.append(storySim(ST('ครูต้องการลูกบอล 40 ลูก มีอยู่แล้ว 28 ลูก ต้องซื้อเพิ่มอีกกี่ลูก', 40, 28, '-', 'ลูก'))) },
-      { t: 'ตัวอย่างที่ 2: <b>มีอยู่ … หายไปบางส่วน … เหลือ … หายไปกี่</b> → มีอยู่ − เหลือ', s: 'ตัวอย่างที่สอง มีอยู่ หายไปบางส่วน เหลือเท่านี้ หายไปกี่ ใช้มีอยู่ลบเหลือ', v: el => el.append(storySim(ST('แม่มีไข่ 60 ฟอง ไข่แตกไปบางฟอง เหลือ 45 ฟอง ไข่แตกไปกี่ฟอง', 60, 45, '-', 'ฟอง'))) } /* v201: บทนี้สอนทั้ง “ส่วนที่ยังขาด” และ “ส่วนที่หายไป” — เดิมตัวอย่างทั้งสองเป็นแบบขาด */
+      { t: '<b>หายไปกี่</b> → มีอยู่ − เหลือ', s: 'ตัวอย่างที่สอง มีอยู่ หายไปบางส่วน เหลือเท่านี้ หายไปกี่ ใช้มีอยู่ลบเหลือ', v: el => el.append(storySim(ST('แม่มีไข่ 60 ฟอง ไข่แตกไปบางฟอง เหลือ 45 ฟอง ไข่แตกไปกี่ฟอง', 60, 45, '-', 'ฟอง'))) } /* v201: บทนี้สอนทั้ง “ส่วนที่ยังขาด” และ “ส่วนที่หายไป” — เดิมตัวอย่างทั้งสองเป็นแบบขาด */
     ],
     game: () => SQ14('p3') },
   { id: 338, title: 'โจทย์ปัญหาการบวก และโจทย์ปัญหาการลบ (4)', short: 'โจทย์ปัญหา (4)', tone: 'coral',
     goal: 'แก้โจทย์ปัญหาที่รู้ส่วนรวมและส่วนย่อย หาอีกส่วนหนึ่ง',
     teach: [{ t: 'รู้<b>ส่วนรวม</b>และ<b>ส่วนหนึ่ง</b> หาอีกส่วน → ส่วนรวม − ส่วนที่รู้', s: 'รู้ส่วนรวมและส่วนหนึ่ง หาอีกส่วน ส่วนรวมลบส่วนที่รู้', v: el => el.append(storySim(ST('มีผลไม้ 64 ผล เป็นมะม่วง 29 ผล ที่เหลือเป็นส้ม มีส้มกี่ผล', 64, 29, '-', 'ผล'))) },
-      { t: 'ตัวอย่างที่ 2: นักเรียนทั้งห้อง (ส่วนรวม) − นักเรียนชาย (ส่วนที่รู้) = นักเรียนหญิง', s: 'ตัวอย่างที่สอง ส่วนรวมลบส่วนที่รู้ ได้อีกส่วน', v: el => el.append(storySim(ST('ห้องเรียนมีนักเรียน 42 คน เป็นนักเรียนชาย 19 คน มีนักเรียนหญิงกี่คน', 42, 19, '-', 'คน'))) }
+      { t: 'ทั้งห้อง (ส่วนรวม) − ชาย = <b>หญิง</b>', s: 'ตัวอย่างที่สอง ส่วนรวมลบส่วนที่รู้ ได้อีกส่วน', v: el => el.append(storySim(ST('ห้องเรียนมีนักเรียน 42 คน เป็นนักเรียนชาย 19 คน มีนักเรียนหญิงกี่คน', 42, 19, '-', 'คน'))) }
     ],
     game: () => SQ14('p4') },
   { id: 339, title: 'โจทย์ปัญหาการบวก และโจทย์ปัญหาการลบ (5)', short: 'โจทย์ปัญหา (5)', tone: 'mint',
     goal: 'สร้างโจทย์ปัญหาจากประโยคสัญลักษณ์ และแก้โจทย์ปัญหาระคน',
     teach: [{ t: '<b>สร้างโจทย์</b>จาก 85 + 13: เลือกเรื่อง (ปลา) จำนวน (85, 13) และคำที่บอกการบวก (ซื้อเพิ่ม)', s: 'สร้างโจทย์จาก แปดสิบห้าบวกสิบสาม เลือกเรื่อง จำนวน และคำที่บอกการบวก', v: el => el.append(h('div', { class: 'colstack' }, eqRow([85, '+', 13, '=', 98], { sm: true }), h('div', { class: 'storybox' }, 'มีปลา 85 ตัว ซื้อมาเพิ่ม 13 ตัว มีปลาทั้งหมดกี่ตัว'), eqRow([57, '−', 29, '=', 28], { sm: true }), h('div', { class: 'storybox' }, 'มีลูกอม 57 เม็ด กินไป 29 เม็ด เหลือลูกอมกี่เม็ด'))) },
-      { t: 'ลองแก้โจทย์ที่สร้างขึ้น: กดดูประโยคสัญลักษณ์และคำตอบ', s: 'ลองแก้โจทย์ที่สร้างขึ้น', v: el => el.append(storySim(ST('มีลูกอม 57 เม็ด กินไป 29 เม็ด เหลือลูกอมกี่เม็ด', 57, 29, '-', 'เม็ด'))) }
+      { t: 'แก้โจทย์ที่สร้าง: กดดูประโยคสัญลักษณ์และคำตอบ', s: 'ลองแก้โจทย์ที่สร้างขึ้น', v: el => el.append(storySim(ST('มีลูกอม 57 เม็ด กินไป 29 เม็ด เหลือลูกอมกี่เม็ด', 57, 29, '-', 'เม็ด'))) }
     ],
     game: () => [...shuffle(WS14_MAKE).map(m => Q.storyFor(m)), ...SQ(pk([...WS14P.p1, ...WS14P.p3, ...WS14P.p4], 3))] }
 ];
@@ -56223,8 +56270,8 @@ const SB_FIN = {
   "9|เส้นจำนวน": ["> ไปทาง{g:ขวา} ยิ่งมาก", "· 0 น้อยที่สุด"],
   "9|เครื่องหมาย > < =": ["7 > 5 → {g:มากกว่า}", "5 < 7 → {p:น้อยกว่า}", "4 = 4 → {b:เท่ากับ}", "· ปากอ้าไปทางตัวมาก"],
   "10|เรียงลำดับจำนวน": ["น้อยไปมาก → 5 6 8", "มากไปน้อย → 8 6 5"],
-  "11|ส่วนย่อย ส่วนรวม": ["ส่วนย่อย → 3 กับ 2", "ส่วนรวม → {g:5}", "· 5 แบ่งได้หลายแบบ: 4 กับ 1 · 5 กับ 0"],
-  "12|ส่วนย่อย ส่วนรวม": ["ส่วนย่อย → 8 กับ 2", "ส่วนรวม → {g:10}", "· 6 แบ่งได้: 1 กับ 5 · 2 กับ 4 · 3 กับ 3"],
+  "11|ส่วนย่อย ส่วนรวม": ["ส่วนรวม → {g:5}", "ส่วนย่อย → 3 กับ 2 · 4 กับ 1 · 5 กับ 0", "· ย้ายลูกบอล ส่วนรวมยังเป็น 5"],
+  "12|ส่วนย่อย ส่วนรวม": ["ส่วนรวม → {g:10}", "ส่วนย่อย → 8 กับ 2 · 6 กับ 4 · 5 กับ 5", "· ย้ายลูกบอล ส่วนรวมยังเป็น 10"],
   "13|บอกจำนวนไม่ต้องนับ": ["> แถวบนเต็ม = {g:5}", "· 5 กับอีก 2 คือ 7", "· ว่าง 1 ช่อง คือ 9"],
   "21|นำของมารวมกัน": ["> 3 รวมกับ 2 เป็น {g:5}", "· นำมารวมกัน แล้วนับทั้งหมด"],
   "21|รวมของต่างชนิด": ["> 4 รวมกับ 3 เป็น {g:7}", "· ต่างชนิดก็นับรวมได้"],
@@ -72401,9 +72448,9 @@ const n2dB = (n, x = 0, y = 0, k = 1) => { const H = Math.floor(n / 100), T = Ma
   const cube = (x, y, w, hh, d, c1, c2) => `<path d="M${x} ${y} L${x + d} ${y - d} H${x + w + d} L${x + w} ${y} Z" fill="${c1}" stroke="#2B2550" stroke-width=".8"/><path d="M${x + w} ${y} L${x + w + d} ${y - d} V${y + hh - d} L${x + w} ${y + hh} Z" fill="${c2}" stroke="#2B2550" stroke-width=".8"/>`;
   for (let i = 0; i < H; i++) { const fx = (i % 5) * 52, fy = Math.floor(i / 5) * 52; s += cube(fx, fy, 46, 46, 4, '#C4E1FC', '#5E9FD8') + `<rect x="${fx}" y="${fy}" width="46" height="46" rx="2" fill="#8EC5FA" stroke="#2B2550" stroke-width="1.2"/>` + grid(fx, fy, 46, 46, 1, 1); }
   const hx = H ? Math.min(H, 5) * 52 : 0;
-  for (let j = 0; j < T; j++) { const rx = hx + j * 11; s += cube(rx, 0, 8, 46, 3, '#FFE19C', '#D99A1E') + `<rect x="${rx}" y="0" width="8" height="46" rx="1.5" fill="#FFC24C" stroke="#2B2550" stroke-width="1.1"/>` + grid(rx, 0, 8, 46, 0, 1); }
+  for (let j = 0; j < T; j++) { const rx = hx + j * 11; s += cube(rx, 0, 8, 46, 3, '#CFE6FB', '#3F7FC2') + `<rect x="${rx}" y="0" width="8" height="46" rx="1.5" fill="#5FA3E8" stroke="#1F5E9E" stroke-width="1.1"/>` /* v496 แท่งสิบสีฟ้า ก้อนหน่วยสีแดง เหมือนในเกม */ + grid(rx, 0, 8, 46, 0, 1); }
   const tx = hx + (T ? T * 11 + 6 : 0);
-  for (let j = 0; j < U; j++) s += cube(tx + Math.floor(j / 5) * 11, 37 - (j % 5) * 10, 8, 8, 2.5, '#FBC4D6', '#C9577D') + `<rect x="${tx + Math.floor(j / 5) * 11}" y="${37 - (j % 5) * 10}" width="8" height="8" rx="1.5" fill="#F48FB1" stroke="#2B2550" stroke-width=".9"/>`;
+  for (let j = 0; j < U; j++) s += cube(tx + Math.floor(j / 5) * 11, 37 - (j % 5) * 10, 8, 8, 2.5, '#FFC9C9', '#B83A42') + `<rect x="${tx + Math.floor(j / 5) * 11}" y="${37 - (j % 5) * 10}" width="8" height="8" rx="1.5" fill="#EE5E66" stroke="#8E2A31" stroke-width=".9"/>`;
   const w = tx + (U ? Math.ceil(U / 5) * 11 : 0);
   return { s: `<g class="dp3-off" transform="translate(${a4n(x)} ${a4n(y)}) scale(${k})">${s}</g>`, c: [x + hx / 2 * k, x + (hx + T * 5.5) * k, x + (tx + Math.ceil(U / 5) * 5.5) * k], w: w * k, h: (Math.ceil(H / 5) || 1) * 52 * k }; };
 const n2dCh = (n, y0 = 44) => n4dChart(String(n), { groups: false, places: 3, y0 });
@@ -75559,16 +75606,19 @@ const a1dPair = (eA, nA, eB, nB, k, x = 20, y = 10, gap = 44, s = 34) => { let g
   for (let i = Math.min(nA, nB); i < Math.max(nA, nB) && k >= Math.min(nA, nB); i++) g += `<circle cx="${x + i * gap + s / 2}" cy="${y + (nA > nB ? s / 2 : 76 + s / 2)}" r="${s * .66}" fill="none" stroke="${H6C.p}" stroke-width="2.4"/>`;
   return g; };
 /* counters: a red then b blue */
-const a1dCtr = (a, b, x, y, r = 16) => Array.from({ length: a + b }, (_, i) => `<circle cx="${x + i * (r * 2 + 8) + r}" cy="${y + r}" r="${r}" fill="${i < a ? '#E5505E' : '#4A90E2'}" stroke="${H6C.ink}" stroke-width="1.4"/>`).join('');
-/* part–whole: whole on top, parts below */
-const a1dPW = (w, a, b, x = 120, y = 10) => { const box = (bx, by, v, col) => `<rect x="${bx}" y="${by}" width="64" height="48" rx="10" fill="#fff" stroke="${col}" stroke-width="2.4"/>` + h6dT(bx + 32, by + 34, String(v), col, 'r4d-tx');
-  return `<path d="M${x + 32} ${y + 48} L${x - 38} ${y + 84} M${x + 32} ${y + 48} L${x + 102} ${y + 84}" stroke="${H6C.fade}" stroke-width="2.2"/>` + box(x, y, w, H6C.p) + box(x - 70, y + 84, a, H6C.b) + box(x + 70, y + 84, b, H6C.b); };
+const a1dCtr = (a, b, x, y, r = 16, grey = false) => Array.from({ length: a + b }, (_, i) => { const cx = x + i * (r * 2 + 8) + r, cy = y + r, f = grey ? '#D9D4E8' : i < a ? '#E5505E' : '#4A90E2'; return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="${H6C.ink}" stroke-width="1.4"/><ellipse cx="${cx - r * .32}" cy="${cy - r * .36}" rx="${r * .28}" ry="${r * .18}" fill="#fff" opacity=".55"/>`; }).join('');
+/* part–whole: whole on top, parts below — v496 วงกลมแบบหน้าลงมือเอง (ส่วนรวมเหลือง · ส่วนย่อยแดง/ฟ้า) */
+const A1D_PWC = { w: ['#FFF4CC', '#E0A82E', '#8A5A00'], a: ['#FDE6E9', '#E5505E', '#C93545'], b: ['#E4EFFD', '#4A90E2', '#2F6DB5'] };
+const a1dPW = (w, a, b, x = 120, y = 10, o = {}) => { const c = (cx, cy, r, v, k) => { const [f, st, tx] = A1D_PWC[k]; return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="${st}" stroke-width="2.6"/>` + h6dT(cx, cy + (String(v).length > 1 ? 7 : 8), String(v), tx, 'r4d-big a1d-pwn'); };
+  const W = [x + 32, y + 26], A = [x - 38, y + 106], B = [x + 102, y + 106];
+  return `<path d="M${W[0] - 12} ${W[1] + 22} L${A[0] + 10} ${A[1] - 22} M${W[0] + 12} ${W[1] + 22} L${B[0] - 10} ${B[1] - 22}" stroke="#B9B2D6" stroke-width="2.4" stroke-linecap="round"/>` + c(W[0], W[1], 27, w, 'w') + c(A[0], A[1], 25, a, 'a') + c(B[0], B[1], 25, b, 'b')
+    + (o.lab === false ? '' : h6dT(W[0] + 58, W[1] + 5, 'ส่วนรวม', '#8A7FB0', 'r4d-sm') + h6dT(A[0], A[1] + 41, 'ส่วนย่อย', '#8A7FB0', 'r4d-sm') + h6dT(B[0], B[1] + 41, 'ส่วนย่อย', '#8A7FB0', 'r4d-sm')); };
 /* counting pencil: icons in a row, numbers written under them one by one */
 const a1dCountShow = (title, e, n, q, o = {}) => { const gap = Math.min(44, 300 / Math.max(n, 1)), x0 = 180 - (n * gap) / 2;
   return r4dShow(title, { W: 360, H: 120, fig: a1dRow(e, n, x0, 10, Math.min(36, gap - 4), gap), q, steps: Array.from({ length: n }, (_, i) => ({ ink: h6dT(x0 + i * gap + gap / 2 - 2, 82, String(i + 1), H6C.p, 'r4d-tx'), w: WORD[i + 1], n: '', ans: i === n - 1 ? 1 : 0 })), fin: o.fin || `นับทีละ 1 คำสุดท้ายคือจำนวนทั้งหมด`, say: o.fin || 'นับทีละหนึ่ง คำสุดท้ายคือจำนวนทั้งหมด' }); };
 /* ---------- ป.1 บทที่ 1 ---------- */
 const A1D_WR = n => h6dB(`${WORD[n]} เขียนได้ 3 แบบ`, [[n ? a1dRow(['chick', 'star', 'fish', 'orange', 'dog', 'ladybug', 'ball', 'rabbit', 'fish', 'cookie', 'cat'][n] || 'apple', n, 180 - ((n - 1) * (n > 7 ? 33 : 42) + (n > 7 ? 30 : 36)) / 2, 10, n > 7 ? 30 : 36, n > 7 ? 33 : 42) : /* v396 (ผู้ใช้ขอ): ของอยู่กลางกระดาน */ `<ellipse cx="180" cy="40" rx="70" ry="22" fill="#fff" stroke="${H6C.fade}" stroke-width="2.4"/>`, n ? `มี ${n} จำนวน${WORD[n]}` : 'จานว่าง ไม่มีเลย จำนวนศูนย์'],
-  [a1dN(n, 70, 130, H6C.b), `ตัวเลขฮินดูอารบิก <b>${n}</b>`], [a1dN(thai(n), 180, 130, H6C.o), `ตัวเลขไทย <b>${thai(n)}</b>`], [h6dT(290, 124, WORD[n], H6C.g, 'r4d-big'), `ตัวหนังสือ <b>${WORD[n]}</b>`]], 'จำนวนเดียวกัน เขียนได้ 3 แบบ', { W: 360, H: 150 });
+  [a1dN(n, 70, 126, H6C.b, 'r4d-big a1d-3w'), `ตัวเลขฮินดูอารบิก <b>${n}</b>`], [a1dN(thai(n), 180, 126, H6C.o, 'r4d-big a1d-3w'), `ตัวเลขไทย <b>${thai(n)}</b>`], [h6dT(290, 126, WORD[n], H6C.g, 'r4d-big a1d-3w'), `ตัวหนังสือ <b>${WORD[n]}</b>`]] /* v496 (ผู้ใช้ขอ): 3 แบบอยู่บรรทัดเดียวกัน ตัวใหญ่ขึ้น เลข 1 แบบตัวพิมพ์ */, 'จำนวนเดียวกัน เขียนได้ 3 แบบ', { W: 360, H: 150 });
 const a1dWrite = (L, nums) => [A1D_WR(nums[0]), ...s9dKeep(L, [2, 3, 4, 5]), ...nums.slice(1).flatMap((n, j) => [A1D_WR(n), ...s9dKeep(L, [7 + 5 * j, 8 + 5 * j, 9 + 5 * j, 10 + 5 * j])]), w3dTry(L, `เขียน ${nums.join(' ')}`)];
 const A1D_TEACH = {
   1: L => [
@@ -75608,12 +75658,18 @@ const A1D_TEACH = {
       f6dEq('เรียงจากน้อยไปมาก', [{ e: '7  2  9' }, { e: '2', w: 'น้อยที่สุด วางก่อน', n: '' }, { e: '*2  7  9', w: 'น้อยไปมาก', n: '', ans: 1 }], { q: 'เรียง 7 2 9 จากน้อยไปมาก', fin: 'หาตัวที่น้อยที่สุดวางก่อน', say: 'หาตัวที่น้อยที่สุดวางก่อน' }),
       w3dTry(L, 'เรียงลำดับจำนวน')]; },
   11: L => [
-    h6dB('ส่วนย่อย ส่วนรวม', [[a1dCtr(3, 2, 90, 10), 'ตัวนับ 5 ตัว สีแดง 3 สีฟ้า 2'], [a1dPW(5, 3, 2, 148, 60), '3 กับ 2 คือ<b>ส่วนย่อย</b> รวมกันได้ 5 คือ<b>ส่วนรวม</b>'], { ink: h6dT(180, 40, '5 = 1 + 4 = 2 + 3 = 0 + 5', H6C.g, 'r4d-tx') + a1dPW(5, 1, 4, 148, 60), t: '5 แบ่งเป็นส่วนย่อยได้หลายแบบ 4 กับ 1 หรือ 5 กับ 0 ก็ได้', clear: 1 }], 'ส่วนย่อยรวมกันเป็นส่วนรวม', { W: 360, H: 210 }),
+    h6dB('ส่วนย่อย ส่วนรวม', [[a1dCtr(0, 5, 90, 14, 16, true) + a1dPW(5, '', '', 148, 64, { lab: false }), 'มีลูกบอล <b>5</b> ลูก ทั้งหมดคือ<b>ส่วนรวม</b>'],
+      { ink: a1dCtr(3, 2, 90, 14) + a1dPW(5, 3, 2, 148, 64), t: 'แบ่งเป็นสีแดง <b>3</b> กับสีฟ้า <b>2</b> แต่ละกองคือ<b>ส่วนย่อย</b>', clear: 1 },
+      { ink: a1dCtr(4, 1, 90, 14) + a1dPW(5, 4, 1, 148, 64), t: 'ย้ายมา 1 ลูก → <b>4</b> กับ <b>1</b> ส่วนรวมยังเป็น <b>5</b>', clear: 1 },
+      { ink: a1dCtr(5, 0, 90, 14) + a1dPW(5, 5, 0, 148, 64), t: 'ย้ายหมด → <b>5</b> กับ <b>0</b> ส่วนรวมก็ยังเป็น <b>5</b>', clear: 1 }], '5 แบ่งได้หลายแบบ: 3 กับ 2 · 4 กับ 1 · 5 กับ 0 — ส่วนรวมยังเป็น 5', { W: 360, H: 230 }),
     ...s9dKeep(L, [2]),
     f6dEq('หาส่วนย่อย', [{ e: 'ส่วนรวม 5 ส่วนย่อย 3' }, { e: '3 กับ □ เป็น 5', w: 'นับต่อจาก 3 ถึง 5', n: '4, 5' }, { e: '□ = *2', w: 'อีกส่วนคือ 2', n: '', ans: 1 }], { q: 'ส่วนรวมคือ 5 ส่วนย่อยหนึ่งคือ 3 อีกส่วนย่อยคือเท่าใด', fin: 'รู้ส่วนรวมกับส่วนย่อย หาอีกส่วนได้', say: 'รู้ส่วนรวมกับส่วนย่อย หาอีกส่วนได้' }),
     w3dTry(L, 'ส่วนย่อย ส่วนรวม 0–5')],
   12: L => [
-    h6dB('ส่วนย่อย ส่วนรวม', [[a1dCtr(8, 2, 10, 10, 15), 'ตัวนับ 10 ตัว สีแดง 8 สีฟ้า 2'], [a1dPW(10, 8, 2, 148, 60), '8 กับ 2 คือส่วนย่อย รวมกันได้ 10 คือส่วนรวม'], { ink: h6dT(180, 40, '6 = 1 + 5 = 2 + 4 = 3 + 3', H6C.g, 'r4d-tx') + a1dPW(6, 2, 4, 148, 60), t: '6 แบ่งได้หลายแบบ 1 กับ 5, 2 กับ 4, 3 กับ 3', clear: 1 }], 'ส่วนย่อยรวมกันเป็นส่วนรวม', { W: 360, H: 210 }),
+    h6dB('ส่วนย่อย ส่วนรวม', [[a1dCtr(0, 10, 22, 16, 12, true) + a1dPW(10, '', '', 148, 64, { lab: false }), 'มีลูกบอล <b>10</b> ลูก คือ<b>ส่วนรวม</b>'],
+      { ink: a1dCtr(8, 2, 22, 16, 12) + a1dPW(10, 8, 2, 148, 64), t: 'สีแดง <b>8</b> กับสีฟ้า <b>2</b> คือ<b>ส่วนย่อย</b>', clear: 1 },
+      { ink: a1dCtr(6, 4, 22, 16, 12) + a1dPW(10, 6, 4, 148, 64), t: 'ย้ายมา 2 ลูก → <b>6</b> กับ <b>4</b> ส่วนรวมยังเป็น <b>10</b>', clear: 1 },
+      { ink: a1dCtr(5, 5, 22, 16, 12) + a1dPW(10, 5, 5, 148, 64), t: '<b>5</b> กับ <b>5</b> ก็ได้ ส่วนรวมยังเป็น <b>10</b>', clear: 1 }], '10 แบ่งได้หลายแบบ: 8 กับ 2 · 6 กับ 4 · 5 กับ 5', { W: 360, H: 230 }),
     ...s9dKeep(L, [2]),
     f6dEq('หาส่วนย่อย', [{ e: 'ส่วนรวม 9 ส่วนย่อย 6' }, { e: '6 กับ □ เป็น 9', w: 'นับต่อจาก 6 ถึง 9', n: '7, 8, 9' }, { e: '□ = *3', w: 'อีกส่วนคือ 3', n: '', ans: 1 }], { q: 'ส่วนรวมคือ 9 ส่วนย่อยหนึ่งคือ 6 อีกส่วนย่อยคือเท่าใด', fin: 'นับต่อจากส่วนย่อยที่รู้ จนถึงส่วนรวม', say: 'นับต่อจากส่วนย่อยที่รู้ จนถึงส่วนรวม' }),
     w3dTry(L, 'ส่วนย่อย ส่วนรวม 6–10')],
@@ -75718,8 +75774,10 @@ const C1D_TEACH = {
     r4dShow('ปลากับปู', { W: 360, H: 140, fig: a1dPair('fish', 6, 'crab', 4, 0, 30, 10, 46, 34), q: 'ปลามากกว่าปูกี่ตัว', steps: [{ ink: a1dPair('fish', 6, 'crab', 4, 4, 30, 10, 46, 34), w: 'จับคู่ทีละ 1', n: '' }, { ink: '', w: 'ปลาเหลือ 2 ตัว', n: '' }, { ink: '', w: '6 − 4 = 2', n: 'มากกว่า 2 ตัว', ans: 1 }], fin: 'มากกว่ากี่ตัว ใช้ลบ', say: 'มากกว่ากี่ตัว ใช้ลบ' }),
     w3dTry(L, 'ลบโดยการเปรียบเทียบ')],
   33: L => [
-    h6dB('บวกกับลบเป็นครอบครัวเดียวกัน', [[a1dCtr(3, 4, 60, 10), 'จำนวน 3 4 และ 7 เป็นครอบครัวเดียวกัน'], [b1dSent(100, 80, [3, '+', 4, '=', 7], 'r4d-tx', 20) + b1dSent(260, 80, [4, '+', 3, '=', 7], 'r4d-tx', 20), 'ประโยคการบวก 2 ประโยค'],
-      [b1dSent(100, 126, [7, '−', 4, '=', 3], 'r4d-tx', 20) + b1dSent(260, 126, [7, '−', 3, '=', 4], 'r4d-tx', 20), 'รู้ว่า 3 + 4 = 7 ก็รู้ว่า 7 − 4 = 3 และ 7 − 3 = 4'], [h6dT(120, 172, '9 − 6 = ?', H6C.g, 'r4d-sm') + h6dT(250, 172, 'คิดว่า 6 + ? = 9', H6C.g, 'r4d-sm'), 'ลองใช้: 9 − 6 คิดว่า 6 บวกอะไรได้ 9 → 3']], 'ใช้การบวกช่วยหาผลลบ', { W: 360, H: 188 }),
+    h6dB('บวกกับลบเป็นครอบครัวเดียวกัน', [[a1dCtr(3, 4, 49, 14, 17) + h6dT(98, 70, '3', '#C93545', 'r4d-big') + h6dT(232, 70, '4', '#2F6DB5', 'r4d-big') + h6dT(300, 46, 'รวม 7', H6C.g, 'r4d-tx'), 'ลูกบอลแดง <b>3</b> ฟ้า <b>4</b> รวม <b>7</b> — สามจำนวนนี้เป็นครอบครัวเดียวกัน'],
+      [b1dSent(100, 112, [3, '+', 4, '=', 7], 'r4d-tx', 22) + b1dSent(260, 112, [4, '+', 3, '=', 7], 'r4d-tx', 22), 'ประโยคการบวก 2 ประโยค'],
+      [b1dSent(100, 152, [7, '−', 4, '=', 3], 'r4d-tx', 22) + b1dSent(260, 152, [7, '−', 3, '=', 4], 'r4d-tx', 22), 'รู้ว่า 3 + 4 = 7 ก็รู้ว่า 7 − 4 = 3 และ 7 − 3 = 4'],
+      { ink: h6dT(180, 40, '9 − 6 = ?', H6C.ink, 'r4d-big') + a1dCtr(0, 6, 18, 62, 15) + Array.from({ length: 3 }, (_, i) => `<circle cx="${18 + (6 + i) * 38 + 15}" cy="77" r="15" fill="none" stroke="${H6C.g}" stroke-width="2.2" stroke-dasharray="4 3"/>`).join('') + h6dT(180, 136, 'คิดว่า 6 + □ = 9 → □ = 3', H6C.g, 'r4d-tx') + b1dSent(180, 172, [9, '−', 6, '=', 3], 'r4d-big', 40), t: 'ลองใช้: 9 − 6 คิดว่า 6 บวกอะไรได้ 9 → <b>3</b>', clear: 1 }], 'ใช้การบวกช่วยหาผลลบ', { W: 360, H: 196 }),
     f6dEq('9 − 6', [{ e: '9 − 6 = □' }, { e: '6 + □ = 9', w: 'คิดเป็นการบวก', n: '' }, { e: '6 + 3 = 9', w: 'นับต่อ 7, 8, 9', n: '' }, { e: '□ = *3', w: '9 − 6 = 3', n: '', ans: 1 }], { q: '9 − 6 เท่ากับเท่าใด', fin: 'ใช้การบวกช่วยหาผลลบ', say: 'ใช้การบวกช่วยหาผลลบ' }),
     w3dTry(L, 'ความสัมพันธ์ของการบวกและการลบ')],
   34: L => [
@@ -75778,7 +75836,7 @@ const U1D_TEACH = {
     r4dShow('อ่านจากกรอบสิบ', { W: 360, H: 130, fig: u1dTF2(18, 20, 20, 30), q: 'กรอบสิบแสดงจำนวนเท่าใด', steps: [{ ink: '', w: 'กรอบแรกเต็ม 10', n: '' }, { ink: '', w: 'กรอบที่สอง 8', n: 'แถวบน 5 แถวล่าง 3' }, { ink: u1dN(18, 180, 120), w: '10 กับ 8 เป็น 18', n: '', ans: 1 }], fin: 'เต็มกรอบแรก 10 แล้วดูกรอบที่สอง', say: 'เต็มกรอบแรกสิบ แล้วดูกรอบที่สอง' }),
     w3dTry(L, 'กรอบสิบสองกรอบ')],
   203: L => [
-    h6dB('14 เขียนได้ 3 แบบ', [[u1dTF2(14, 20, 6, 30), 'สิบสี่ = เต็มกรอบ 10 กับอีก 4'], [a1dN(14, 70, 130, H6C.b), 'ตัวเลขฮินดูอารบิก <b>14</b>'], [a1dN('๑๔', 180, 130, H6C.o), 'ตัวเลขไทย <b>๑๔</b>'], [h6dT(290, 124, 'สิบสี่', H6C.g, 'r4d-big'), 'ตัวหนังสือ <b>สิบสี่</b>'],
+    h6dB('14 เขียนได้ 3 แบบ', [[u1dTF2(14, 20, 6, 30), 'สิบสี่ = เต็มกรอบ 10 กับอีก 4'], [a1dN(14, 70, 126, H6C.b, 'r4d-big a1d-3w'), 'ตัวเลขฮินดูอารบิก <b>14</b>'], [a1dN('๑๔', 180, 126, H6C.o, 'r4d-big a1d-3w'), 'ตัวเลขไทย <b>๑๔</b>'], [h6dT(290, 126, 'สิบสี่', H6C.g, 'r4d-big a1d-3w'), 'ตัวหนังสือ <b>สิบสี่</b>'],
       { ink: h6dT(100, 60, '11 = สิบเอ็ด', H6C.p, 'r4d-tx') + h6dT(260, 60, '20 = ยี่สิบ', H6C.p, 'r4d-tx'), t: 'ระวัง: 11 อ่านว่า สิบ<b>เอ็ด</b> 20 อ่านว่า <b>ยี่</b>สิบ', clear: 1 }], 'จำนวนเดียวกัน เขียนได้ 3 แบบ', { W: 360, H: 150 }),
     ...s9dKeep(L, [2, 3, 4, 5, 6]),
     w3dTry(L, 'เขียนตัวเลข 11 ถึง 20')],
@@ -75820,13 +75878,19 @@ w3dSet(LESSONS_CH4, U1D_TEACH);
    → ลงมือเอง (คง popDemo · ชิปแทน doublesDemo countOn countBack makeTenSim subCountOnDemo (ปุ่มกดทีละขั้น) · countOnTap threeDemo vertSteps เป็นกระดาน/ดินสอ)
    → ② ทำให้ดู (ดินสอนับต่อ/ถอยหลัง ตั้งบวก/ลบ b4dCol) → ③ ลองทำ · วางต่อจาก p1td.js · ใช้ a1d* b1d* c1d* u1d* และ w3dSet/w3dTry
    ========================================================= */
+/* v496 นับต่อ: กล่องจำนวนเริ่ม + ตัวนับมีเส้นขอบ เลขกำกับใต้ตัวนับ ลูกศรกระโดดทีละ 1 (แบบเดียวกับภาพอื่นบนกระดาน) */
+const p1dOnBox = (n, x, y) => `<rect x="${x}" y="${y}" width="58" height="58" rx="12" fill="${H6C.y}" stroke="${H6C.o}" stroke-width="2.4"/>` + h6dT(x + 29, y + 40, String(n), H6C.ink, 'r4d-big') + h6dT(x + 29, y + 82, 'เริ่ม', H6C.o, 'r4d-sm');
+const p1dOnRun = (n, k, x, y) => Array.from({ length: k }, (_, i) => { const cx = x + 96 + i * 62, cy = y + 29, px = i ? cx - 62 : x + 58;
+  return `<path d="M${px + (i ? 18 : 0)} ${cy - 22} Q${(px + cx) / 2 + (i ? 9 : 0)} ${cy - 48} ${cx - 6} ${cy - 24}" fill="none" stroke="${H6C.v}" stroke-width="2.2" stroke-linecap="round"/><path d="M${cx - 6} ${cy - 24} l-9 -3 l4 -7 z" fill="${H6C.v}"/>`
+    + `<circle cx="${cx}" cy="${cy}" r="25" fill="#3F86D6" stroke="#1F5E9E" stroke-width="2"/><ellipse cx="${cx - 9}" cy="${cy - 12}" rx="6" ry="3.5" fill="#fff" opacity=".45"/>` + h6dT(cx, cy + 9, String(n + i + 1), '#fff', 'r4d-big a1d-pwn'); }).join('');
 const v1dSeq = (a, b, st = 1) => Array.from({ length: b + 1 }, (_, i) => a + i * st);
 /* make ten: big (red) + small (blue) → first frame full, the rest in the second frame */
 const v1dMk = (big, small, moved, x = 20, y = 10, c = 30) => moved ? a1dTF(10, x, y, c, { a: big }) + a1dTF(small - (10 - big), x + c * 5 + 24, y, c, { a: 0 }) : a1dTF(big, x, y, c) + a1dTF(small, x + c * 5 + 24, y, c, { a: 0 });
 const V1D_TEACH = {
   211: L => [
-    h6dB('นับต่อ', [[`<rect x="20" y="20" width="56" height="56" rx="12" fill="${H6C.y}" stroke="${H6C.o}" stroke-width="2"/>` + h6dT(48, 58, '9', H6C.ink, 'r4d-big'), '9 + 4: เริ่มที่ <b>9</b> ไม่ต้องนับใหม่'], [[10, 11, 12, 13].map((n, i) => `<circle cx="${116 + i * 60}" cy="48" r="22" fill="#9CCBF5"/>` + h6dT(116 + i * 60, 56, String(n), H6C.ink, 'r4d-tx')).join(''), 'นับต่ออีก 4: 10, 11, 12, 13'],
-      [b1dSent(180, 130, [9, '+', 4, '=', 13], 'r4d-big', 40), '9 + 4 = <b>13</b>'], [h6dT(180, 176, '2 + 9 → เริ่มที่ 9 นับต่อ 2', H6C.b, 'r4d-tx'), 'เริ่มจากจำนวนที่<b>มากกว่า</b> จะนับน้อยกว่า']], 'เริ่มที่จำนวนมาก แล้วนับต่อ', { W: 360, H: 192 }),
+    h6dB('นับต่อ', [[p1dOnBox(9, 26, 34), '9 + 4: เริ่มที่ <b>9</b> ไม่ต้องนับใหม่'], [p1dOnRun(9, 4, 26, 34), 'นับต่ออีก <b>4</b>: 10, 11, 12, 13'],
+      [b1dSent(180, 168, [9, '+', 4, '=', 13], 'r4d-big', 40), '9 + 4 = <b>13</b>'],
+      { ink: p1dOnBox(9, 26, 34) + p1dOnRun(9, 2, 26, 34) + b1dSent(180, 168, [2, '+', 9, '=', 11], 'r4d-big', 40), t: '2 + 9 → เริ่มที่ <b>9</b> (ตัวที่มากกว่า) นับต่ออีก 2 → <b>11</b>', clear: 1 }], 'เริ่มที่จำนวนมาก แล้วนับต่อ', { W: 360, H: 200 }),
     q5dChip('แตะเลือกจำนวน', 'บวกจำนวนเดียวกัน แตะเลือก<b>จำนวน</b>', [3, 6, 8], n => `${n} + ${n}`, n => n == null ? { s: h6dT(180, 60, '? + ? = ?', '#8E86B0', 'r4d-big'), H: 140 } : { s: a1dRow('orange', n, 20, 6, 30, 38) + a1dRow('orange', n, 20, 46, 30, 38) + h6dT(180, 124, `${n} + ${n} = ${n + n}`, H6C.g, 'r4d-big'), H: 140, note: `สองแถวเท่ากัน แถวละ ${n} รวมเป็น <b>${n + n}</b>` }),
     h6dB('บวกสามจำนวน', [[h6dT(180, 44, '4 + 5 + 5 = ?', H6C.ink, 'r4d-big'), 'บวกสามจำนวน ทำทีละขั้น'], [b1dSent(180, 96, [4, '+', 5, '=', 9], 'r4d-tx', 20), 'บวกสองจำนวนแรกก่อน 4 + 5 = 9'], [b1dSent(180, 140, [9, '+', 5, '=', 14], 'r4d-big', 40), 'นำผลบวกไปบวกจำนวนที่สาม 9 + 5 = <b>14</b>']], 'บวกทีละสองจำนวน', { W: 360, H: 160 }),
     b1dOnShow('นับต่อ', 8, 5, '8 + 5 เท่ากับเท่าใด'),
@@ -75994,8 +76058,8 @@ const o1dTrack = (R, y0 = 34, lh = 54, s = 40, o = {}) => { const x0 = o.x0 || 7
 const o1dRk = (i, t, col = H6C.p, y0 = 34, lh = 54, s = 40, x0 = 70, len = 250) => o1dBadge(x0 + len + s + 38, y0 + i * lh + s * .55, t, col);
 const o1dBus = (x, y) => `<rect x="${x}" y="${y}" width="96" height="62" rx="14" fill="#F4B63A"/><rect x="${x + 10}" y="${y + 10}" width="22" height="20" rx="4" fill="#DDF1FF"/><rect x="${x + 38}" y="${y + 10}" width="22" height="20" rx="4" fill="#DDF1FF"/><rect x="${x + 66}" y="${y + 10}" width="20" height="36" rx="4" fill="#DDF1FF"/><circle cx="${x + 22}" cy="${y + 62}" r="9" fill="#3B3355"/><circle cx="${x + 74}" cy="${y + 62}" r="9" fill="#3B3355"/>`;
 /* shelf: rows[r] (r = 0 bottom) of fruit icons */
-const o1dShelf = (rows, x = 70, y = 10, cw = 70, rh = 52) => { const n = rows.length; let out = `<rect x="${x - 8}" y="${y - 4}" width="${cw * 3 + 16}" height="${n * rh + 12}" rx="10" fill="#E9D9BC"/>`;
-  rows.forEach((r, ri) => { const yy = y + (n - 1 - ri) * rh; out += `<rect x="${x - 8}" y="${yy + rh - 4}" width="${cw * 3 + 16}" height="8" rx="3" fill="#B98C5A"/>` + h6dT(x - 18, yy + rh * .62, `ชั้นที่ ${ri + 1}`, H6C.ink, 'r4d-sm', 'end') + r.map((e, ci) => mtIco(e, x + ci * cw + (cw - 38) / 2, yy + 6, 38)).join(''); });
+const o1dShelf = (rows, x = 70, y = 10, cw = 70, rh = 52) => { const n = rows.length; let out = `<rect x="${x - 8}" y="${y - 4}" width="${cw * 3 + 16}" height="${n * rh + 12}" rx="10" fill="#93582F" stroke="#6B3D1E" stroke-width="1.5"/>`; /* v496 ชั้นวางไม้สีเดียวกับในเกม */
+  rows.forEach((r, ri) => { const yy = y + (n - 1 - ri) * rh; out += [0, 1, 2].map(ci => `<rect x="${x + ci * cw + 3}" y="${yy + 2}" width="${cw - 6}" height="${rh - 6}" rx="7" fill="#6E3D1F"/>`).join('') + h6dT(x - 18, yy + rh * .62, `ชั้นที่ ${ri + 1}`, H6C.ink, 'r4d-sm', 'end') + r.map((e, ci) => mtIco(e, x + ci * cw + (cw - 38) / 2, yy + 6, 38)).join(''); });
   return out + ['ข้างซ้าย', 'ตรงกลาง', 'ข้างขวา'].map((t, ci) => h6dT(x + ci * cw + cw / 2, y + n * rh + 30, t, H6C.fade, 'r4d-sm')).join(''); };
 const o1dShelfMk = (rows, r, c, col, x = 70, y = 10, cw = 70, rh = 52) => o1dRing(x + c * cw + 4, y + (rows.length - 1 - r) * rh + 2, cw - 8, rh - 6, col);
 const O1D_TEAMS = WS8_TARGET, O1D_SUM = O1D_TEAMS.map(t => t.hits.reduce((a, b) => a + b, 0));
