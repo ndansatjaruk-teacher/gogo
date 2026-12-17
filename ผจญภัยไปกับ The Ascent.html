@@ -6131,7 +6131,9 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .tkc-g span{background:#FFFBF2;box-shadow:inset 0 0 0 1px #F1E6CF}
 .tkc-g span.e{box-shadow:none}
 /* v496 (ผู้ใช้ขอ): รูปบน–ตัวเลือกล่าง แยกห่างกันอีกหน่อย */
-.t6-q.p4-q:not(.ql-grid) > .p4-fig + .opts{margin-top:clamp(10px,2.4cqh,26px)}
+.t6-q.p4-q:not(.ql-grid) > .p4-fig + .opts{margin-top:clamp(14px,3.4cqh,34px)}
+/* v497 (ผู้ใช้ขอ): โจทย์ตัวเลขบน–ตัวเลือกล่าง แยกห่างขึ้น */
+.t6-q.p4-q:not(.ql-grid) > .p4-fig:has(> .fbig) + .opts{margin-top:clamp(30px,8cqh,70px)}
 /* v496: นาฬิกาสองเรือน (เริ่ม–สิ้นสุด) อยู่ระดับเดียวกันเสมอ */
 .p4-fig > .tk-pair{flex-wrap:nowrap!important;gap:clamp(12px,2cqw,24px);padding:6px 4px 0}
 .p4-fig > .tk-pair .tk-c svg.tkclk{width:100%;max-width:210px}
@@ -6141,6 +6143,13 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .p4-fig > .tk-pair .tk-c small{white-space:nowrap;font-size:15px}
 .p4-fig:has(> .tk-pair){width:100%;max-width:100%!important}
 .p4-fig > .tk-pair{width:100%}.p4-fig > .tk-pair > .tk-c{flex:1 1 0;min-width:0}
+/* v497 (ผู้ใช้ขอ): รูปซ้าย–แป้นขวา ใช้กับรูปแถบบาง (เส้นเวลา) ด้วย — รูปเต็มคอลัมน์ซ้าย */
+.ql-side > .p4-fig.ql-top{max-width:100%!important}
+.ql-side > .ql-top.ql-thin{width:100%;justify-self:stretch}
+.ql-side > .ql-top.ql-thin svg:not(.icon):not(.ic){width:min(600px,100%)!important}
+/* v497 (ผู้ใช้ขอ): คำบอกวิธีใช้เหนือแป้นตัวเลข ตัวเล็กลง */
+.pc3-ans > .cap{font-size:14px!important;font-weight:600;color:var(--ink-2);opacity:.85;max-width:320px;text-align:center}
+.r4d-svg .t2d-wd,.d1b-svg .t2d-wd{stroke:none!important;font-weight:800}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -11278,7 +11287,7 @@ function cwFitW(fig, zf) { if (typeof ResizeObserver === 'undefined') return; le
    ========================================================= */
 Object.assign(Q, {
   /* pairs: [[leftHTML, rightHTML]] — identical right labels share one key, so any of them is accepted */
-  ixMatch({ q, say: sy, pairs, hint, wide, rows }) {
+  ixMatch({ q, say: sy, pairs, hint, wide, rows }) { if (rows == null && pairs.length <= 4 && pairs.every(([l, r]) => /<svg|<img/.test(String(l)) && !/<svg|<img/.test(String(r)))) rows = true; /* v497 (ผู้ใช้ขอ): จับคู่รูปกับคำ → รูปเรียงแนวนอนด้านบน */
     return { __ix: 'match', __pairs: pairs, prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
       const key = r => String(r).replace(/<[^>]+>/g, '');
       const m = matchBoard(ctx, shuffle(pairs.map(([l, r]) => ({ key: key(r), label: l }))), shuffle(pairs.map(([, r]) => ({ key: key(r), label: r }))), { hint: hint || (rows ? 'ลากเส้นหรือแตะการ์ดบนแล้วแตะการ์ดล่างที่เป็นคู่กัน' : 'ลากเส้นหรือแตะการ์ดซ้ายแล้วแตะการ์ดขวาที่เป็นคู่กัน'), rows });
@@ -26484,7 +26493,7 @@ function pc3Cells(ctx, want, o = {}) { const val = want.map(() => ''); let cur =
     if (!good) { msg.textContent = `ยังผิด ${bad.filter(Boolean).length} ช่อง (สีแดง) ลองใหม่`; cur = bad.indexOf(true); paint(); } };
   const kp = h('div', { class: 'keypad' }); [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(d => kp.append(h('button', { class: 'btn', onclick: () => type(d) }, d)));
   kp.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: () => { sfx.tap(); val[cur] = val[cur].slice(0, -1); paint(); } }, icon('left')), h('button', { class: 'btn', onclick: () => type(0) }, '0'), h('button', { class: 'btn primary', 'aria-label': 'ตกลง', onclick: ok }, icon('check')));
-  const wrap = h('div', { class: 'ans mc-ans ia pc3-ans' }, h('div', { class: 'cap' }, 'แตะช่อง ? แล้วกดตัวเลข · ✓ ไปช่องถัดไป/ตรวจ'), kp, msg);
+  const wrap = h('div', { class: 'ans mc-ans ia pc3-ans' }, h('div', { class: 'cap' }, 'แตะ ? แล้วกดตัวเลข'), kp, msg);
   wrap.reveal = () => { want.forEach((w, i) => { val[i] = String(w); }); done = true; slots.forEach(s => s.classList.remove('bad')); paint(); wrap.classList.add('done', 'revealed'); }; wrap.ansText = want.map(String);
   paint(); return { wrap, slots }; }
 /* ---------- survey sheet: responses as word chips ---------- */
@@ -26527,7 +26536,7 @@ Object.assign(Q, {
       ixTapFig(tb, '[data-r]', ctx, i => T.rows[i][1] === t, 'เทียบตัวเลขทีละหลัก เริ่มจากหลักที่มีค่ามากที่สุด'); tb.querySelectorAll('[data-r]').forEach(r => { r.dataset.i = r.dataset.r; });
       bd.append(h('div', { class: 'colstack' }, f, h('div', { class: 'cap ixcap' }, 'แตะที่แถวในตารางได้เลย'))); } }; },
   pc3TFill({ T, src, give = [] }) { const blanks = T.rows.map((_, i) => i).filter(i => !give.includes(i)), q = 'เขียนตารางทางเดียวจากข้อมูลให้ครบ';
-    return { prompt: q + ' <small>(แตะช่อง ? แล้วกดตัวเลข)</small>', say: q, __sig: `pc3f ${T.title} ${src.kind}`, mount(bd, ctx) { const C = pc3Cells(ctx, blanks.map(i => T.rows[i][1]), { hint: src.kind === 'pp' ? `นับรูปแล้วคูณด้วยค่าของ 1 รูป (${src.D.k})` : src.kind === 'tally' ? 'นับรอยขีดกลุ่มละ 5' : src.kind === 'clue' ? 'เริ่มจากข้อมูลที่รู้แน่นอนก่อน แล้วบวกหรือลบตามเงื่อนไข' : 'อ่านข้อมูลทีละรายการ แล้วเติมให้ตรงแถว' });
+    return { prompt: q, say: q, __sig: `pc3f ${T.title} ${src.kind}`, mount(bd, ctx) { const C = pc3Cells(ctx, blanks.map(i => T.rows[i][1]), { hint: src.kind === 'pp' ? `นับรูปแล้วคูณด้วยค่าของ 1 รูป (${src.D.k})` : src.kind === 'tally' ? 'นับรอยขีดกลุ่มละ 5' : src.kind === 'clue' ? 'เริ่มจากข้อมูลที่รู้แน่นอนก่อน แล้วบวกหรือลบตามเงื่อนไข' : 'อ่านข้อมูลทีละรายการ แล้วเติมให้ตรงแถว' });
       const top = src.kind === 'pp' ? ppHTML(src.D) : src.kind === 'tally' ? `<div class="pc3-tab"><div class="pc3-tt">${src.title || T.title}</div><table>${T.rows.map(([n, v]) => `<tr><td>${n}</td><td class="tl">${tallySVG(v, { scale: .9 })}</td></tr>`).join('')}</table></div>`
         : `<div class="pc3-src">${(src.lines || T.rows.map(([n, v]) => `${n} ${fmt(v)} ${T.unit}`)).map(l => `<div>• ${l}</div>`).join('')}</div>`;
       const tb = h('div', { html: pc3TabHTML(T, { blank: blanks }) }); tb.querySelectorAll('.pc3-b').forEach(td => td.append(C.slots[blanks.indexOf(+td.dataset.i)]));
@@ -33852,7 +33861,7 @@ const rpNumOpts = (a, cands, unit = '') => [a, ...rpWrong(a, cands)].map(v => rp
 function rpSimCmp(a = 4) {
   const W = 560, H = 330, B = 300, U = 22;
   const stack = (x, n, c, lab) => { let s = ''; for (let i = 0; i < n; i++) s += rpIcon('box', x, B - U / 2 - i * U, 24, c); return s + `<text x="${x}" y="${B + 22}" class="rp-sv" text-anchor="middle">${lab}</text>`; };
-  return tgScene({ W, H, st: { b: 6 }, cap: '<b>ลากกองลังสีส้มขึ้น–ลง</b> แล้วเทียบกับกองสีฟ้า 2 แบบ: <b>ลบ</b> (มากกว่ากี่ลัง) กับ <b>หาร</b> (เป็นกี่เท่า)',
+  return tgScene({ W, H, st: { b: 6 }, cap: '<b>ลากกองลังสีส้ม</b> — เทียบด้วย<b>ลบ</b>และ<b>หาร</b>',
     missions: [['ส้มมากกว่าฟ้า 4 ลัง', s => s.b === a + 4], ['ส้มเป็น 3 เท่าของฟ้า', s => s.b === a * 3], ['ส้มเป็นครึ่งหนึ่งของฟ้า', s => s.b * 2 === a]],
     svg: s => `<rect x="20" y="${B}" width="${W - 40}" height="4" rx="2" fill="#CFC7E6"/>${stack(170, a, RP_C.b, `ฟ้า ${a} ลัง`)}${stack(390, s.b, RP_C.o, `ส้ม ${s.b} ลัง`)}${tgHandle(390, B - s.b * U - 6, RP_C.o)}`,
     drag: p => ({ b: Math.max(1, Math.min(12, Math.round((B - p[1]) / U))) }),
@@ -33886,11 +33895,11 @@ function rpSimMix(a = 2, b = 3) {
   const W = 600, H = 360, B = 330, U = 25, mix = (s, w) => { const f = s / (s + w), c1 = [229, 72, 122], c0 = [207, 239, 255]; return `rgb(${c0.map((v, i) => Math.round(v + (c1[i] - v) * Math.min(1, f * 1.6))).join(',')})`; };
   const col = (x, n, c, lab) => { let s = ''; for (let i = 0; i < n; i++) s += rpIcon('cup', x, B - U / 2 - i * U, 30, c); return s + `<text x="${x}" y="${B + 24}" class="rp-sv" text-anchor="middle">${lab}</text>`; };
   const jug = (x, c, lab) => `<path d="M${x - 46} 150 h92 l-8 150 h-76 z" fill="${c}" stroke="#2B2550" stroke-width="3"/><path d="M${x + 46} 170 q22 0 22 30 q0 30 -26 32" fill="none" stroke="#2B2550" stroke-width="3"/><text x="${x}" y="${B + 24}" class="rp-sv" text-anchor="middle">${lab}</text>`;
-  return tgScene({ W, H, st: { s: a, w: b }, cap: `สูตรน้ำหวาน <b>น้ำหวาน : น้ำ = ${a} : ${b}</b> — <b>ลากกองแก้วสีชมพู</b> (น้ำหวาน) และ <b>กองแก้วสีฟ้า</b> (น้ำ) ขึ้น–ลง แล้วดูสีในเหยือก`,
+  return tgScene({ W, H, st: { s: a, w: b }, cap: `สูตร <b>น้ำหวาน : น้ำ = ${a} : ${b}</b> — <b>ลากกองแก้ว</b>`,
     missions: [[`ผสม ${2 * a} : ${2 * b}`, s => s.s === 2 * a && s.w === 2 * b], [`ผสม ${3 * a} : ${3 * b}`, s => s.s === 3 * a && s.w === 3 * b], [`ผสม ${4 * a} : ${4 * b}`, s => s.s === 4 * a && s.w === 4 * b]],
     svg: s => `<rect x="10" y="${B}" width="${W - 20}" height="4" rx="2" fill="#CFC7E6"/>${col(70, s.s, RP_C.p, 'น้ำหวาน')}${col(170, s.w, '#7FC4F5', 'น้ำ')}${tgHandle(70, B - s.s * U - 8, RP_C.p)}${tgHandle(170, B - s.w * U - 8, RP_C.b)}${jug(330, mix(a, b), `สูตร ${a} : ${b}`)}${jug(500, mix(s.s, s.w), 'ของเรา')}`,
     drag: (p, s) => { const n = Math.max(1, Math.min(12, Math.round((B - p[1]) / U))); return p[0] < 120 ? { ...s, s: Math.min(n, 8) } : p[0] < 240 ? { ...s, w: n } : null; },
-    info: s => { const eq = s.s * b === s.w * a; return `น้ำหวาน : น้ำ = ${rpRat(s.s, s.w)} ${eq ? `= ${rpRat(a, b)} ✓ <b>สีเท่าสูตรเดิม</b> (คูณ/หารทั้งสองจำนวนด้วย ${rpFrac(s.s, a)} เท่ากัน)` : `≠ ${rpRat(a, b)} → สี<b>${s.s * b > s.w * a ? 'เข้มกว่า' : 'อ่อนกว่า'}</b>สูตรเดิม`}`; } });
+    info: s => { const eq = s.s * b === s.w * a; return `น้ำหวาน : น้ำ = ${rpRat(s.s, s.w)} ${eq ? `= ${rpRat(a, b)} ✓ <b>สีเท่าสูตรเดิม</b>` : `≠ ${rpRat(a, b)} → สี<b>${s.s * b > s.w * a ? 'เข้มกว่า' : 'อ่อนกว่า'}</b>สูตรเดิม`}`; } });
 }
 /* 5 · lowest terms: tap how many equal groups — the most groups gives the lowest terms */
 function rpSimGroup(a = 12, b = 18) {
@@ -33909,7 +33918,7 @@ function rpSimGroup(a = 12, b = 18) {
 function rpSimChain(r1 = [2, 3], r2 = [4, 5]) {
   const W = 600, H = 290, X0 = 40, U = 17, Y1 = 66, Y2 = 196, M = 8, M2 = Math.floor((W - X0 - 40) / (Math.max(...r2) * U));
   const bar = (y, n, c, lab, hd) => `<text x="${X0 - 12}" y="${y + 15}" class="rp-sv" text-anchor="end">${lab}</text><rect x="${X0}" y="${y}" width="${n * U}" height="22" rx="5" fill="${c}"/>${Array.from({ length: n - 1 }, (_, i) => `<path d="M${X0 + (i + 1) * U} ${y} v22" stroke="#fff" stroke-opacity=".55"/>`).join('')}<text x="${X0 + n * U + 10}" y="${y + 16}" class="rp-sv">${n}</text>${hd ? tgHandle(X0 + n * U, y + 11, c) : ''}`;
-  return tgScene({ W, H, st: { k1: 1, k2: 1 }, cap: `${rpRat('a', 'b')} = ${rpRat(...r1)} และ ${rpRat('b', 'c')} = ${rpRat(...r2)} — <b>ลากปลายแถบ b ของแต่ละแถว</b> (คูณทั้งคู่ด้วยจำนวนเดียวกัน) ให้ b ยาวเท่ากัน`,
+  return tgScene({ W, H, st: { k1: 1, k2: 1 }, cap: `${rpRat('a', 'b')} = ${rpRat(...r1)} และ ${rpRat('b', 'c')} = ${rpRat(...r2)} — <b>ลากปลายแถบ</b> ให้ b ยาวเท่ากัน`,
     missions: [[`b เท่ากันเป็น ${rpLcm(r1[1], r2[0])}`, s => s.k1 * r1[1] === rpLcm(r1[1], r2[0]) && s.k2 * r2[0] === rpLcm(r1[1], r2[0])], [`b เท่ากันเป็น ${2 * rpLcm(r1[1], r2[0])}`, s => s.k1 * r1[1] === 2 * rpLcm(r1[1], r2[0]) && s.k2 * r2[0] === 2 * rpLcm(r1[1], r2[0])]],
     svg: s => `${bar(Y1 - 30, s.k1 * r1[0], RP_C.p, 'a')}${bar(Y1, s.k1 * r1[1], RP_C.b, 'b', 1)}${bar(Y2, s.k2 * r2[0], RP_C.b, 'b', 1)}${bar(Y2 + 30, s.k2 * r2[1], RP_C.g, 'c')}<text x="${X0}" y="${Y1 + 52}" class="rp-sm">แถวที่ 1 คูณด้วย ${s.k1}</text><text x="${X0}" y="${Y2 - 12}" class="rp-sm">แถวที่ 2 คูณด้วย ${s.k2}</text>${s.k1 * r1[1] === s.k2 * r2[0] ? `<path d="M${X0 + s.k1 * r1[1] * U} ${Y1 + 26} V${Y2 - 4}" stroke="${RP_C.g}" stroke-width="3" stroke-dasharray="6 5"/>` : ''}`,
     drag: (p, s) => p[1] < (Y1 + Y2) / 2 + 10 ? { ...s, k1: Math.max(1, Math.min(M, Math.round((p[0] - X0) / (r1[1] * U)))) } : { ...s, k2: Math.max(1, Math.min(M2, Math.round((p[0] - X0) / (r2[0] * U)))) },
@@ -33957,7 +33966,7 @@ function rpSimCross(a = 'x', b = 12, c = 5, d = 4) {
 /* 10 · direct proportion: drag the number of pens — table and straight-line graph build together */
 function rpSimDirect(k = 12) {
   const W = 620, H = 330, X0 = 60, Y0 = 290, SX = 27, SY = 2.1;
-  return tgScene({ W, H, st: { n: 1, seen: [1] }, cap: `ปากกาด้ามละ ${k} บาท — <b>ลากจุดบนกราฟ</b> ไปทางซ้าย–ขวา เพื่อเปลี่ยนจำนวนปากกา`,
+  return tgScene({ W, H, st: { n: 1, seen: [1] }, cap: `ปากกาด้ามละ ${k} บาท — <b>ลากจุดบนกราฟ</b>`,
     missions: [['ซื้อ 3 ด้าม', s => s.seen.includes(3)], ['ซื้อเพิ่มเป็น 2 เท่า (6 ด้าม)', s => s.seen.includes(3) && s.seen.includes(6)], ['ซื้อ 10 ด้าม', s => s.seen.includes(10)]],
     svg: s => { let g = `<path d="M${X0} ${Y0} h${SX * 10 + 20} M${X0} ${Y0} v-${k * 10 * SY + 20}" stroke="#2B2550" stroke-width="2"/>`;
       for (let i = 1; i <= 10; i++) g += `<text x="${X0 + i * SX}" y="${Y0 + 20}" class="rp-sm" text-anchor="middle">${i}</text>`; for (let v = 20; v <= k * 10; v += 20) g += `<text x="${X0 - 8}" y="${Y0 - v * SY + 5}" class="rp-sm" text-anchor="end">${v}</text><path d="M${X0} ${Y0 - v * SY} h${SX * 10}" stroke="#E8E2F3"/>`;
@@ -33965,12 +33974,12 @@ function rpSimDirect(k = 12) {
       s.seen.forEach(n => { g += `<circle cx="${X0 + n * SX}" cy="${Y0 - n * k * SY}" r="5" fill="${RP_C.b}"/>`; }); g += tgHandle(X0 + s.n * SX, Y0 - s.n * k * SY, RP_C.o);
       const rows = [...s.seen].sort((a, b) => a - b).slice(-6); g += `<g transform="translate(400 30)"><rect width="200" height="${28 + rows.length * 26}" rx="10" fill="#fff" stroke="#E2DCF0"/><text x="50" y="20" class="rp-sm" text-anchor="middle">ด้าม</text><text x="140" y="20" class="rp-sm" text-anchor="middle">บาท</text>${rows.map((n, i) => `<text x="50" y="${46 + i * 26}" class="rp-sv" text-anchor="middle">${n}</text><text x="140" y="${46 + i * 26}" class="rp-sv" text-anchor="middle">${n * k}</text>`).join('')}</g>`; return g; },
     drag: (p, s) => { const n = Math.max(1, Math.min(10, Math.round((p[0] - X0) / SX))); return { n, seen: s.seen.includes(n) ? s.seen : [...s.seen, n] }; },
-    info: s => `${s.n} ด้าม ราคา ${s.n * k} บาท<span class="rp-sep"></span><b>ราคา ÷ จำนวน = ${s.n * k} ÷ ${s.n} = ${k}</b> เท่าเดิมเสมอ → เป็น<b>สัดส่วนตรง</b> กราฟเป็นเส้นตรงผ่านจุด (0, 0)` });
+    info: s => `${s.n} ด้าม ราคา ${s.n * k} บาท<span class="rp-sep"></span><b>ราคา ÷ จำนวน = ${s.n * k} ÷ ${s.n} = ${k}</b> เท่าเดิมเสมอ → เป็น<b>สัดส่วนตรง</b>` });
 }
 /* 11 · inverse proportion: drag the corner of the work rectangle (คน × วัน = คงที่) */
 function rpSimInverse(P = 24) {
   const W = 620, H = 330, X0 = 60, Y0 = 290, SX = 24, SY = 10.5, ok = [1, 2, 3, 4, 6, 8, 12].filter(x => P % x === 0);
-  return tgScene({ W, H, st: { n: 2, seen: [2] }, cap: `งานหนึ่งใช้แรงงานทั้งหมด ${P} คน·วัน — <b>ลากมุมของสี่เหลี่ยม</b> เพื่อเปลี่ยนจำนวนคน แล้วดูจำนวนวัน`,
+  return tgScene({ W, H, st: { n: 2, seen: [2] }, cap: `งานใช้ ${P} คน·วัน — <b>ลากมุม</b>เปลี่ยนจำนวนคน`,
     missions: [['ใช้ 3 คน', s => s.seen.includes(3)], ['เพิ่มคนเป็น 2 เท่า (6 คน)', s => s.seen.includes(3) && s.seen.includes(6)], ['ใช้ 12 คน', s => s.seen.includes(12)]],
     svg: s => { const d = P / s.n; let g = `<rect x="${X0}" y="${Y0 - d * SY}" width="${s.n * SX}" height="${d * SY}" fill="${RP_C.b}" fill-opacity=".18" stroke="${RP_C.b}" stroke-width="2"/>`;
       g += `<path d="M${X0} ${Y0} h${SX * 12 + 16} M${X0} ${Y0} v-${P * SY + 10}" stroke="#2B2550" stroke-width="2"/>`; for (let i = 2; i <= 12; i += 2) g += `<text x="${X0 + i * SX}" y="${Y0 + 20}" class="rp-sm" text-anchor="middle">${i}</text>`; for (let v = 4; v <= P; v += 4) g += `<text x="${X0 - 8}" y="${Y0 - v * SY + 5}" class="rp-sm" text-anchor="end">${v}</text>`;
@@ -33978,7 +33987,7 @@ function rpSimInverse(P = 24) {
       s.seen.forEach(n => { g += `<circle cx="${X0 + n * SX}" cy="${Y0 - P / n * SY}" r="5" fill="${RP_C.b}"/>`; }); g += tgHandle(X0 + s.n * SX, Y0 - d * SY, RP_C.o) + `<text x="${X0 + SX * 12 + 20}" y="${Y0 + 6}" class="rp-sm">คน</text><text x="${X0}" y="${Y0 - P * SY - 18}" class="rp-sm" text-anchor="middle">วัน</text>`;
       const rows = [...s.seen].sort((a, b) => a - b).slice(-6); g += `<g transform="translate(400 30)"><rect width="200" height="${28 + rows.length * 26}" rx="10" fill="#fff" stroke="#E2DCF0"/><text x="50" y="20" class="rp-sm" text-anchor="middle">คน</text><text x="140" y="20" class="rp-sm" text-anchor="middle">วัน</text>${rows.map((n, i) => `<text x="50" y="${46 + i * 26}" class="rp-sv" text-anchor="middle">${n}</text><text x="140" y="${46 + i * 26}" class="rp-sv" text-anchor="middle">${P / n}</text>`).join('')}</g>`; return g; },
     drag: (p, s) => { const x = (p[0] - X0) / SX, n = ok.reduce((m, v) => Math.abs(v - x) < Math.abs(m - x) ? v : m, ok[0]); return { n, seen: s.seen.includes(n) ? s.seen : [...s.seen, n] }; },
-    info: s => `${s.n} คน ใช้ ${P / s.n} วัน<span class="rp-sep"></span><b>คน × วัน = ${s.n} × ${P / s.n} = ${P}</b> เท่าเดิมเสมอ → เป็น<b>สัดส่วนผกผัน</b> (คนเพิ่มกี่เท่า วันลดลงเท่านั้น)` });
+    info: s => `${s.n} คน ใช้ ${P / s.n} วัน<span class="rp-sep"></span><b>คน × วัน = ${s.n} × ${P / s.n} = ${P}</b> เท่าเดิมเสมอ → เป็น<b>สัดส่วนผกผัน</b>` });
 }
 /* 12 · sort cards into bins (tap a card, then tap a bin) */
 function rpSort(cards, bins, cap, fin) { /* fin = ข้อความสรุปเมื่อจัดครบ (v245) */
@@ -33993,7 +34002,7 @@ function rpSort(cards, bins, cap, fin) { /* fin = ข้อความสรุ
 /* 13 · percent grid: drag across the 10×10 grid to shade squares */
 function rpSimGrid() {
   const C = 26, X0 = 20, Y0 = 20;
-  return tgScene({ W: 300, H: 300, st: { n: 12 }, cap: '<b>ลากบนตาราง 100 ช่อง</b> เพื่อระบายสี — 1 ช่อง = 1 ใน 100 = 1%',
+  return tgScene({ W: 300, H: 300, st: { n: 12 }, cap: '<b>ลากระบาย</b> — 1 ช่อง = 1%',
     missions: [['ระบาย 30%', s => s.n === 30], ['ระบาย 75%', s => s.n === 75], ['ระบาย 5%', s => s.n === 5]],
     svg: s => { let g = ''; for (let i = 0; i < 100; i++) g += `<rect x="${X0 + (i % 10) * C + 1}" y="${Y0 + Math.floor(i / 10) * C + 1}" width="${C - 2}" height="${C - 2}" rx="3" fill="${i < s.n ? RP_C.b : '#F1EEF8'}"/>`; return g; },
     drag: p => { const c = Math.max(0, Math.min(9, Math.floor((p[0] - X0) / C))), r = Math.max(0, Math.min(9, Math.floor((p[1] - Y0) / C))); return { n: r * 10 + c + 1 }; },
@@ -34002,7 +34011,7 @@ function rpSimGrid() {
 /* 14 · one point, three names: fraction · decimal · percent on a 0–1 line */
 function rpSimConv() {
   const W = 620, H = 220, X0 = 50, L = 520, Y = 120;
-  return tgScene({ W, H, st: { v: 10 }, cap: '<b>ลากจุดบนเส้น 0 ถึง 1</b> — ตำแหน่งเดียวกันเขียนได้ทั้ง<b>เศษส่วน ทศนิยม และร้อยละ</b>',
+  return tgScene({ W, H, st: { v: 10 }, cap: '<b>ลากจุดบนเส้น 0 ถึง 1</b>',
     missions: [[`ไปที่ ${'1/4'}`, s => s.v === 5], ['ไปที่ 0.6', s => s.v === 12], ['ไปที่ 90%', s => s.v === 18]],
     svg: s => { let g = `<rect x="${X0}" y="${Y - 30}" width="${L}" height="26" rx="6" fill="#F1EEF8"/><rect x="${X0}" y="${Y - 30}" width="${s.v / 20 * L}" height="26" rx="6" fill="${RP_C.b}" fill-opacity=".75"/><path d="M${X0} ${Y} h${L}" stroke="#2B2550" stroke-width="2"/>`;
       for (let i = 0; i <= 20; i++) g += `<path d="M${X0 + i * L / 20} ${Y - (i % 2 ? 5 : 9)} v${i % 2 ? 10 : 18}" stroke="#2B2550" stroke-width="1.5"/>`; g += `<text x="${X0}" y="${Y + 30}" class="rp-sm" text-anchor="middle">0</text><text x="${X0 + L}" y="${Y + 30}" class="rp-sm" text-anchor="middle">1</text>`;
@@ -34013,7 +34022,7 @@ function rpSimConv() {
 /* 15 · double number line: percent on top, amount below */
 function rpSimDNL(N = 80, unit = 'บาท') {
   const W = 620, H = 220, X0 = 40, L = 540, Y1 = 70, Y2 = 150;
-  return tgScene({ W, H, st: { p: 50 }, cap: `เงินทั้งหมด ${N} ${unit} = 100% — <b>ลากเส้นสีส้ม</b> แล้วอ่านค่าบนเส้นล่าง`,
+  return tgScene({ W, H, st: { p: 50 }, cap: `${N} ${unit} = 100% — <b>ลากเส้นสีส้ม</b>`,
     missions: [['10%', s => s.p === 10], ['25%', s => s.p === 25], ['75%', s => s.p === 75]],
     svg: s => { const x = X0 + s.p / 100 * L; let g = `<path d="M${X0} ${Y1} h${L} M${X0} ${Y2} h${L}" stroke="#2B2550" stroke-width="2"/>`;
       for (let p = 0; p <= 100; p += 10) g += `<path d="M${X0 + p / 100 * L} ${Y1 - 6} v12 M${X0 + p / 100 * L} ${Y2 - 6} v12" stroke="#2B2550" stroke-width="1.5"/>`;
@@ -34026,7 +34035,7 @@ function rpSimDNL(N = 80, unit = 'บาท') {
 /* 16 · percent change: drag the new bar against the old one (old = 100%) */
 function rpSimChange(old = 80) {
   const W = 620, H = 230, X0 = 70, U = 3.2, Y1 = 50, Y2 = 130;
-  return tgScene({ W, H, st: { p: 100 }, cap: `ราคาเดิม ${old} บาท = 100% — <b>ลากปลายแถบราคาใหม่</b> (สีส้ม) ให้ยาวขึ้นหรือสั้นลง`,
+  return tgScene({ W, H, st: { p: 100 }, cap: `ราคาเดิม ${old} บาท = 100% — <b>ลากแถบสีส้ม</b>`,
     missions: [['เพิ่มขึ้น 25%', s => s.p === 125], ['ลดลง 20%', s => s.p === 80], ['เพิ่มขึ้น 50%', s => s.p === 150]],
     svg: s => { let g = `<text x="${X0 - 10}" y="${Y1 + 24}" class="rp-sv" text-anchor="end">เดิม</text><rect x="${X0}" y="${Y1}" width="${100 * U}" height="36" rx="6" fill="${RP_C.b}" fill-opacity=".8"/><text x="${X0 + 100 * U - 8}" y="${Y1 + 24}" class="rp-sv" text-anchor="end" style="fill:#fff">${old}</text>`;
       g += `<text x="${X0 - 10}" y="${Y2 + 24}" class="rp-sv" text-anchor="end">ใหม่</text><rect x="${X0}" y="${Y2}" width="${s.p * U}" height="36" rx="6" fill="${RP_C.o}" fill-opacity=".85"/><path d="M${X0 + 100 * U} ${Y1 - 8} V${Y2 + 50}" stroke="#2B2550" stroke-dasharray="5 5"/>`;
@@ -34037,7 +34046,7 @@ function rpSimChange(old = 80) {
 /* 17 · profit / loss: drag the selling price against the cost (cost = 100%) */
 function rpSimProfit(cost = 300) {
   const W = 620, H = 230, X0 = 80, U = 1.1, Y1 = 50, Y2 = 130;
-  return tgScene({ W, H, st: { s: cost }, cap: `ราคาทุน ${cost} บาท — <b>ลากปลายแถบราคาขาย</b> แล้วดูว่ากำไรหรือขาดทุนกี่เปอร์เซ็นต์<b>ของทุน</b>`,
+  return tgScene({ W, H, st: { s: cost }, cap: `ราคาทุน ${cost} บาท — <b>ลากแถบราคาขาย</b>`,
     missions: [['กำไร 20%', s => s.s === cost * 1.2], ['ขาดทุน 10%', s => s.s === cost * .9], ['กำไร 50%', s => s.s === cost * 1.5]],
     svg: s => { let g = `<text x="${X0 - 10}" y="${Y1 + 24}" class="rp-sv" text-anchor="end">ทุน</text><rect x="${X0}" y="${Y1}" width="${cost * U}" height="36" rx="6" fill="${RP_C.b}" fill-opacity=".8"/><text x="${X0 + cost * U - 8}" y="${Y1 + 24}" class="rp-sv" text-anchor="end" style="fill:#fff">${cost}</text>`;
       g += `<text x="${X0 - 10}" y="${Y2 + 24}" class="rp-sv" text-anchor="end">ขาย</text><rect x="${X0}" y="${Y2}" width="${s.s * U}" height="36" rx="6" fill="${s.s >= cost ? RP_C.g : RP_C.p}" fill-opacity=".85"/><text x="${X0 + s.s * U - 8}" y="${Y2 + 24}" class="rp-sv" text-anchor="end" style="fill:#fff">${s.s}</text><path d="M${X0 + cost * U} ${Y1 - 8} V${Y2 + 48}" stroke="#2B2550" stroke-dasharray="5 5"/>`;
@@ -34623,7 +34632,7 @@ function lqBalance(rounds, cap) {
 /* substitute and check: drag x on the number line, the scale tips until both sides are equal */
 function lqSimTry(a, b, c, lo = -2, hi = 10) {
   const W = 620, H = 270, X0 = 40, SX = (W - 80) / (hi - lo), Y = 220, sol = (c - b) / a, ex = x => `${a === 1 ? '' : a === -1 ? '−' : lqN(a)}${a === 1 || a === -1 ? lqP(x) : `(${lqN(x)})`}${b ? (b > 0 ? ' + ' + b : ' − ' + -b) : ''}`;
-  return tgScene({ W, H, st: { x: lo + 1, lo: false, hi: false }, cap: `สมการ ${lqE(`${lqLin(a, b)} = ${lqN(c)}`)} — <b>ลากจุดบนเส้นจำนวน</b> เพื่อลองแทนค่า x`,
+  return tgScene({ W, H, st: { x: lo + 1, lo: false, hi: false }, cap: `สมการ ${lqE(`${lqLin(a, b)} = ${lqN(c)}`)} — <b>ลากจุด</b> ลองแทนค่า x`,
     missions: [['ลองค่าที่ทำให้ข้างซ้ายน้อยไป', s => s.lo], ['ลองค่าที่ทำให้ข้างซ้ายมากไป', s => s.hi], ['หาคำตอบของสมการ', s => s.x === sol]],
     svg: s => { const v = a * s.x + b, t = Math.max(-10, Math.min(10, (c - v) * 1.5)) * Math.PI / 180, cx = 310, cy = 80, A = 170;
       let g = `<path d="M${cx} ${cy} L${cx - 20} ${cy + 60} h40 z" fill="#CFC7E6"/><path d="M${cx - A * Math.cos(t)} ${cy - A * Math.sin(t)} L${cx + A * Math.cos(t)} ${cy + A * Math.sin(t)}" stroke="#2B2550" stroke-width="6" stroke-linecap="round"/>`;
@@ -34636,7 +34645,7 @@ function lqSimTry(a, b, c, lo = -2, hi = 10) {
 /* value of an expression: drag x on the number line */
 function lqSimSub(a, b, xs = [4, -2, 0], lo = -5, hi = 8) {
   const W = 620, H = 200, X0 = 40, SX = (W - 80) / (hi - lo), Y = 120, ex = x => `${a === 1 ? '' : lqN(a) + ' × '}${lqP(x)}${b > 0 ? ' + ' + b : b < 0 ? ' − ' + -b : ''}`;
-  return tgScene({ W, H, st: { x: 1 }, cap: `นิพจน์ ${lqE(lqLin(a, b))} — <b>ลากจุดบนเส้นจำนวน</b> เพื่อเปลี่ยนค่าของ x`,
+  return tgScene({ W, H, st: { x: 1 }, cap: `นิพจน์ ${lqE(lqLin(a, b))} — <b>ลากจุด</b> เปลี่ยนค่า x`,
     missions: xs.map(x => [`ทำให้ค่าเป็น ${lqN(a * x + b)}`, s => s.x === x]),
     svg: s => { let g = `<path d="M${X0} ${Y} h${SX * (hi - lo)}" stroke="#2B2550" stroke-width="2"/>`; for (let i = lo; i <= hi; i++) g += `<path d="M${X0 + (i - lo) * SX} ${Y - 6} v12" stroke="#2B2550" stroke-width="1.5"/><text x="${X0 + (i - lo) * SX}" y="${Y + 26}" class="rp-sm" text-anchor="middle">${lqN(i)}</text>`;
       return g + `<text x="${X0 + (s.x - lo) * SX}" y="${Y - 30}" class="rp-sv" text-anchor="middle" style="fill:${LQ_C.x}">x = ${lqN(s.x)}</text>` + tgHandle(X0 + (s.x - lo) * SX, Y, RP_C.o); },
@@ -34646,7 +34655,7 @@ function lqSimSub(a, b, xs = [4, -2, 0], lo = -5, hi = 8) {
 /* distributive property: drag the divider of a rows × cols rectangle */
 function lqSimDist(rows = 3, cols = 8, picks = [5, 2, 6]) {
   const C = 40, X0 = 30, Y0 = 30, W = X0 * 2 + cols * C, H = Y0 + rows * C + 40;
-  return tgScene({ W, H, st: { b: 4 }, cap: `สี่เหลี่ยม ${rows} แถว แถวละ ${cols} ช่อง — <b>ลากเส้นแบ่งสีส้ม</b> แบ่งเป็นสองส่วน แล้วนับทีละส่วน`,
+  return tgScene({ W, H, st: { b: 4 }, cap: `<b>ลากเส้นแบ่งสีส้ม</b> แบ่งเป็นสองส่วน`,
     missions: picks.map(b => [`${cols} = ${b} + ${cols - b}`, s => s.b === b]),
     svg: s => { let g = ''; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) g += `<rect x="${X0 + c * C + 2}" y="${Y0 + r * C + 2}" width="${C - 4}" height="${C - 4}" rx="5" fill="${c < s.b ? '#BFE0FF' : '#FFE1C2'}"/>`;
       const x = X0 + s.b * C; return g + `<path d="M${x} ${Y0 - 14} V${Y0 + rows * C + 14}" stroke="${RP_C.o}" stroke-width="4"/>` + tgHandle(x, Y0 + rows * C + 22, RP_C.o) + `<text x="${X0 + s.b * C / 2}" y="${Y0 - 10}" class="rp-sv" text-anchor="middle">${s.b}</text><text x="${x + (cols - s.b) * C / 2}" y="${Y0 - 10}" class="rp-sv" text-anchor="middle">${cols - s.b}</text>`; },
@@ -34682,7 +34691,7 @@ function lqSimClear(d1 = 2, d2 = 3, rhs = 5, cands = [2, 3, 5, 6]) {
 /* consecutive numbers: drag n, see n, n + 1, n + 2 and their sum */
 function lqSimConsec(targets = [48, 66, 33]) {
   const W = 620, H = 190, X0 = 30, SX = 19, Y = 110;
-  return tgScene({ W, H, st: { n: 5 }, cap: '<b>ลากจุด</b> เลือกจำนวนแรก n — จำนวนเรียงกันสามจำนวนคือ n, n + 1, n + 2',
+  return tgScene({ W, H, st: { n: 5 }, cap: '<b>ลากจุด</b> เลือกจำนวนแรก n',
     missions: targets.map(t => [`ผลบวกเป็น ${t}`, s => 3 * s.n + 3 === t]),
     svg: s => { let g = `<path d="M${X0} ${Y} h${SX * 29}" stroke="#2B2550" stroke-width="2"/>`; for (let i = 1; i <= 30; i++) g += `<path d="M${X0 + (i - 1) * SX} ${Y - 5} v10" stroke="#2B2550" stroke-width="1.3"/>${i % 5 === 0 || i === 1 ? `<text x="${X0 + (i - 1) * SX}" y="${Y + 26}" class="rp-sm" text-anchor="middle">${i}</text>` : ''}`;
       [0, 1, 2].forEach(k => { if (s.n + k <= 30) g += `<circle cx="${X0 + (s.n + k - 1) * SX}" cy="${Y}" r="9" fill="${[RP_C.o, RP_C.b, RP_C.g][k]}"/><text x="${X0 + (s.n + k - 1) * SX}" y="${Y - 20 - k * 18}" class="rp-sv" text-anchor="middle">${s.n + k}</text>`; }); return g + tgHandle(X0 + (s.n - 1) * SX, Y, RP_C.o); },
@@ -34692,7 +34701,7 @@ function lqSimConsec(targets = [48, 66, 33]) {
 /* ages over time: drag the year — the difference never changes, the "times" does */
 function lqSimAge(f0 = 40, c0 = 10, missions) {
   const W = 620, H = 250, X0 = 60, SX = 21, Y = 210, lo = -10, hi = 15, U = 2.6;
-  return tgScene({ W, H, st: { t: 0 }, cap: `ตอนนี้พ่ออายุ ${f0} ปี ลูกอายุ ${c0} ปี — <b>ลากจุดบนเส้นเวลา</b> ไปอดีต (ซ้าย) หรืออนาคต (ขวา)`,
+  return tgScene({ W, H, st: { t: 0 }, cap: `พ่อ ${f0} ปี ลูก ${c0} ปี — <b>ลากจุด</b>ไปอดีตหรืออนาคต`,
     missions: missions || [['พ่ออายุเป็น 3 เท่าของลูก', s => f0 + s.t === 3 * (c0 + s.t)], ['อายุรวมกัน 70 ปี', s => f0 + c0 + 2 * s.t === 70], ['พ่ออายุเป็น 6 เท่าของลูก', s => f0 + s.t === 6 * (c0 + s.t)]],
     svg: s => { const fa = f0 + s.t, ca = c0 + s.t; let g = `<rect x="${X0}" y="30" width="${fa * U * 2}" height="34" rx="6" fill="${RP_C.b}" fill-opacity=".8"/><text x="${X0 - 8}" y="53" class="rp-sv" text-anchor="end">พ่อ</text><text x="${X0 + fa * U * 2 + 8}" y="53" class="rp-sv">${fa} ปี</text>`;
       g += `<rect x="${X0}" y="80" width="${Math.max(0, ca) * U * 2}" height="34" rx="6" fill="${RP_C.o}" fill-opacity=".85"/><text x="${X0 - 8}" y="103" class="rp-sv" text-anchor="end">ลูก</text><text x="${X0 + Math.max(0, ca) * U * 2 + 8}" y="103" class="rp-sv">${ca} ปี</text>`;
@@ -34704,11 +34713,11 @@ function lqSimAge(f0 = 40, c0 = 10, missions) {
 /* rectangle: drag the width, length = width + d, see the perimeter */
 function lqSimRect(d = 4, targets = [20, 28, 40]) {
   const W = 620, H = 360, X0 = 30, Y0 = 40, U = 29;
-  return tgScene({ W, H, st: { w: 4 }, cap: `สี่เหลี่ยมผืนผ้ามีความยาว<b>มากกว่า</b>ความกว้าง ${d} หน่วย — <b>ลากมุมขวาล่าง</b>เพื่อเปลี่ยนความกว้าง`,
+  return tgScene({ W, H, st: { w: 4 }, cap: `ยาว<b>มากกว่า</b>กว้าง ${d} หน่วย — <b>ลากมุมขวาล่าง</b>`,
     missions: targets.map(t => [`ความยาวรอบรูป ${t} หน่วย`, s => 2 * (2 * s.w + d) === t]),
     svg: s => { const L = s.w + d; return `<rect x="${X0}" y="${Y0}" width="${L * U}" height="${s.w * U}" fill="${RP_C.g}" fill-opacity=".18" stroke="${RP_C.g}" stroke-width="3"/><text x="${X0 + L * U / 2}" y="${Y0 - 10}" class="rp-sv" text-anchor="middle">ยาว x + ${d} = ${L}</text><text x="${X0 + L * U + 10}" y="${Y0 + s.w * U / 2 + 6}" class="rp-sv">กว้าง x = ${s.w}</text>` + tgHandle(X0 + L * U, Y0 + s.w * U, RP_C.o); },
     drag: p => ({ w: Math.max(1, Math.min(10, Math.round((p[1] - Y0) / U))) }),
-    info: s => `ความยาวรอบรูป = 2 × (กว้าง + ยาว) = 2 × (${s.w} + ${s.w + d}) = <b>${2 * (2 * s.w + d)}</b><span class="rp-sep"></span>เป็นนิพจน์: 2(x + x + ${d}) = <b>4x + ${2 * d}</b>` });
+    info: s => `รอบรูป = 2 × (${s.w} + ${s.w + d}) = <b>${2 * (2 * s.w + d)}</b><span class="rp-sep"></span>นิพจน์: <b>4x + ${2 * d}</b>` });
 }
 
 /* =========================================================
@@ -35238,7 +35247,7 @@ function epSimLadder(b = 2) {
 /* การเติบโตเป็นเท่า: ลากเวลา จำนวนเพิ่มเป็น 2 เท่าทุกช่วง */
 function epSimGrow(s0 = 3, step = 20) {
   const W = 640, H = 260, X0 = 50, SX = 85, Y = 220;
-  return tgScene({ W, H, st: { t: 0 }, cap: `แบคทีเรีย (สถานการณ์สมมติ) ${s0} ตัว แบ่งตัวเพิ่มเป็น 2 เท่าทุก ${step} นาที — <b>ลากจุดบนเส้นเวลา</b>`,
+  return tgScene({ W, H, st: { t: 0 }, cap: `แบคทีเรีย ${s0} ตัว เพิ่ม 2 เท่าทุก ${step} นาที — <b>ลากจุด</b>`,
     missions: [['ผ่านไป 1 ชั่วโมง', s => s.t === 3], ['ผ่านไป 2 ชั่วโมง', s => s.t === 6]],
     svg: s => { let g = `<path d="M${X0} ${Y} h${SX * 6}" stroke="#2B2550" stroke-width="2"/>`; for (let i = 0; i <= 6; i++) g += `<path d="M${X0 + i * SX} ${Y - 6} v12" stroke="#2B2550" stroke-width="1.5"/><text x="${X0 + i * SX}" y="${Y + 24}" class="rp-sm" text-anchor="middle">${i * step} น.</text>`;
       for (let i = 0; i <= s.t; i++) { const hgt = Math.max(4, Math.log2(s0 * 2 ** i) * 20); g += `<rect x="${X0 + i * SX - 16}" y="${Y - 14 - hgt}" width="32" height="${hgt}" rx="5" fill="${i === s.t ? RP_C.o : RP_C.b}" fill-opacity=".75"/><text x="${X0 + i * SX}" y="${Y - 20 - hgt}" class="rp-sm" text-anchor="middle">${s0 * 2 ** i}</text>`; }
@@ -35672,7 +35681,7 @@ function t3mClock(t0, missions, cap, form) {
         `<rect x="320" y="70" width="210" height="84" rx="16" fill="#2B2550"/><text x="425" y="128" text-anchor="middle" class="t3m-dig">${form === ':' ? t3dot(H, M, ':').replace(' น.', '') : t3mDot(s.t)}</text>` +
         `<text x="425" y="190" text-anchor="middle" class="rp-sv">${day ? 'กลางวัน' : 'กลางคืน'} · ${H} นาฬิกา</text>`; },
     drag: (p, s) => { const a = Math.atan2(p[0] - C[0], -(p[1] - C[1])) * 180 / Math.PI, nm = ((Math.round(a / 6) % 60) + 60) % 60, [, M] = t3clock(s.t); let d = nm - M; if (d > 30) d -= 60; if (d < -30) d += 60; return d ? { t: ((s.t + d) % 1440 + 1440) % 1440 } : null; },
-    info: s => { const [H, M] = t3clock(s.t); return `เข็มสั้นเลยเลข ${H % 12 || 12}<span class="rp-sep"></span>เข็มยาวชี้ขีดเล็กที่ ${M} → <b>${tkTxt(H, M)}</b> = <b>${t3dot(H, M)}</b> หรือ <b>${t3dot(H, M, ':')}</b>`; } });
+    info: s => { const [H, M] = t3clock(s.t); return `${tkTxt(H, M)} = <b>${t3dot(H, M)}</b> หรือ <b>${t3dot(H, M, ':')}</b>`; } }); /* v497 (ผู้ใช้ขอ): คำอธิบายสั้น */
 }
 /* ---------- ② time line: start is fixed, drag the end (snaps to `step` minutes) ---------- */
 function t3mLine(a, step, max, missions, cap) {
@@ -35689,18 +35698,18 @@ function t3mLine(a, step, max, missions, cap) {
 /* ---------- ③ a fixed-length activity block: drag it along the afternoon — start + length = end ---------- */
 function t3mBlock(dur, from, to, missions, what) {
   const X0 = 30, L = 540, Y = 130, X = t => X0 + (t - from) / (to - from) * L;
-  return tgScene({ W: 600, H: 220, st: { s: from + 15 }, cap: `${what}นาน <b>${t3d(dur)}</b> — <b>ลากแถบกิจกรรม</b>ไปบนเส้นเวลา แล้วอ่านเวลาเริ่มและเวลาจบ`,
+  return tgScene({ W: 600, H: 220, st: { s: from + 15 }, cap: `<b>ลากแถบ</b> <span style="white-space:nowrap">${what}นาน <b>${t3d(dur)}</b></span>`,
     missions: missions.map(([k, t, lab]) => [lab, s => (k === 'end' ? s.s + dur : s.s) === t]),
     svg: s => { let g = `<path d="M${X0} ${Y + 30} h${L}" stroke="#2B2550" stroke-width="2.5"/>`; for (let t = from; t <= to; t += 30) g += `<path d="M${X(t)} ${Y + 24} v12" stroke="#2B2550" stroke-width="${t % 60 ? 1.2 : 2}"/>${t % 60 ? '' : `<text x="${X(t)}" y="${Y + 58}" class="rp-sm" text-anchor="middle">${t3mDot(t)}</text>`}`;
       return g + `<rect x="${X(s.s)}" y="${Y - 30}" width="${X(s.s + dur) - X(s.s)}" height="44" rx="10" fill="#7C5CE0" fill-opacity=".85"/><text x="${(X(s.s) + X(s.s + dur)) / 2}" y="${Y - 2}" text-anchor="middle" class="t3m-blk">${t3d(dur)}</text>` +
         `<text x="${X(s.s)}" y="${Y - 42}" class="rp-sv" text-anchor="middle" style="fill:#2FA36B">${t3mDot(s.s)}</text><text x="${X(s.s + dur)}" y="${Y - 42}" class="rp-sv" text-anchor="middle" style="fill:#E5505E">${t3mDot(s.s + dur)}</text>`; },
     drag: (p, s) => { const c = from + (p[0] - X0) / L * (to - from), st = Math.max(from, Math.min(to - dur, Math.round((c - dur / 2) / 5) * 5)); return st === s.s ? null : { s: st }; },
-    info: s => `เริ่ม <b>${t3dotM(s.s)}</b> + ${t3d(dur)} = จบ <b>${t3dotM(s.s + dur)}</b><span class="rp-sep"></span>รู้เวลาจบ ย้อนกลับ: ${t3dotM(s.s + dur)} − ${t3d(dur)} = ${t3dotM(s.s)}` });
+    info: s => `เริ่ม <b>${t3dotM(s.s)}</b> + ${t3d(dur)} = จบ <b>${t3dotM(s.s + dur)}</b>` }); /* v497: สั้นลง */
 }
 /* ---------- ④ minutes into hours: drag the minute bar, every 60 minutes makes one hour block ---------- */
 function t3mUnit(max, missions) {
   const X0 = 30, L = 540, Y = 60, U = L / max;
-  return tgScene({ W: 600, H: 180, st: { n: 50 }, cap: '<b>ลากปลายแถบนาที</b> — ครบ 60 นาทีเมื่อไร รวมเป็น 1 ชั่วโมง',
+  return tgScene({ W: 600, H: 180, st: { n: 50 }, cap: '<b>ลากปลายแถบ</b> · 60 นาที = 1 ชั่วโมง',
     missions: missions.map(([n, lab]) => [lab, s => s.n === n]),
     svg: s => { let g = ''; const hrs = Math.floor(s.n / 60); for (let i = 0; i < hrs; i++) g += `<rect x="${X0 + i * 60 * U}" y="${Y}" width="${60 * U - 3}" height="44" rx="8" fill="#5B9BD5"/><text x="${X0 + i * 60 * U + 30 * U}" y="${Y + 29}" text-anchor="middle" class="t3m-blk">1 ชม.</text>`;
       if (s.n % 60) g += `<rect x="${X0 + hrs * 60 * U}" y="${Y}" width="${s.n % 60 * U}" height="44" rx="8" fill="#EC7F1E"/>${s.n % 60 >= 15 ? `<text x="${X0 + (hrs * 60 + s.n % 60 / 2) * U}" y="${Y + 29}" text-anchor="middle" class="t3m-blk">${s.n % 60}</text>` : ''}`;
@@ -35712,7 +35721,7 @@ function t3mUnit(max, missions) {
 /* ---------- ⑤ compare two lengths of time: drag bar B against bar A ---------- */
 function t3mCmp(a, max, missions) {
   const X0 = 120, L = 440, U = L / max;
-  return tgScene({ W: 600, H: 200, st: { b: 40 }, cap: `แถบ A ยาว <b>${t3d(a)}</b> — <b>ลากแถบ B</b> แล้วเทียบ (เปลี่ยนเป็นนาทีทั้งคู่)`,
+  return tgScene({ W: 600, H: 200, st: { b: 40 }, cap: `A ยาว <b>${t3d(a)}</b> · <b>ลากแถบ B</b> มาเทียบ`,
     missions: missions.map(([b, lab]) => [lab, s => s.b === b]),
     svg: s => `<text x="${X0 - 12}" y="62" class="rp-sv" text-anchor="end">A</text><rect x="${X0}" y="36" width="${a * U}" height="38" rx="8" fill="#5B9BD5"/><text x="${X0 + a * U + 8}" y="62" class="rp-sm">${a} นาที</text>` +
       `<text x="${X0 - 12}" y="132" class="rp-sv" text-anchor="end">B</text><rect x="${X0}" y="106" width="${s.b * U}" height="38" rx="8" fill="#EC7F1E"/><text x="${X0 + s.b * U + 26}" y="132" class="rp-sm">${s.b} นาที</text>` +
@@ -35733,14 +35742,14 @@ function t3mRec(title, rows) {
 /* ---------- ⑦ adding times: drag the second activity onto the first — 60 minutes carry into 1 hour ---------- */
 function t3mAdd(a, b) {
   const X0 = 30, L = 540, max = Math.ceil((a + b) / 60) * 60 + 30, U = L / max;
-  return tgScene({ W: 600, H: 200, st: { x: 0 }, cap: `ทำการบ้าน <b>${t3d(a)}</b> แล้วอ่านหนังสือ <b>${t3d(b)}</b> — <b>ลากแถบสีส้ม</b>ไปต่อท้ายแถบสีฟ้า`,
+  return tgScene({ W: 600, H: 200, st: { x: 0 }, cap: `<b>ลากแถบสีส้ม</b>ไปต่อท้ายแถบสีฟ้า`,
     missions: [['ต่อแถบให้ชิดกัน', s => s.x === 1]],
     svg: s => { const bx = s.x ? X0 + a * U : s.px != null ? s.px - b * U / 2 : X0 + 40, by = s.x ? 40 : s.py != null ? s.py - 20 : 110; let g = `<rect x="${X0}" y="40" width="${a * U}" height="40" rx="8" fill="#5B9BD5"/><text x="${X0 + a * U / 2}" y="66" text-anchor="middle" class="t3m-blk">${t3d(a)}</text>`;
       g += `<rect x="${bx}" y="${by}" width="${b * U}" height="40" rx="8" fill="#EC7F1E"/><text x="${bx + b * U / 2}" y="${by + 26}" text-anchor="middle" class="t3m-blk">${t3d(b)}</text>`;
       for (let m = 0; m <= max; m += 60) g += `<path d="M${X0 + m * U} 160 v12" stroke="#2B2550" stroke-width="2"/><text x="${X0 + m * U}" y="192" class="rp-sm" text-anchor="middle">${m / 60} ชม.</text>`;
       return g + `<path d="M${X0} 166 h${L}" stroke="#2B2550" stroke-width="2"/>` + (s.x ? '' : tgHandle(bx + b * U - 6, by + 20, '#E5505E')); },
     drag: (p, s) => s.x ? null : Math.abs(p[0] - (X0 + a * U + b * U / 2)) < 50 && Math.abs(p[1] - 60) < 40 ? { x: 1 } : { x: 0, px: p[0], py: Math.max(20, Math.min(150, p[1])) }, /* แถบตามนิ้ว · วางใกล้ปลายแถบฟ้าแล้วติดเอง */
-    info: s => s.x ? `รวม ${a % 60} + ${b % 60} = ${a % 60 + b % 60} นาที${a % 60 + b % 60 >= 60 ? ` = 1 ชั่วโมง ${a % 60 + b % 60 - 60} นาที (ทด 1 ชั่วโมง)` : ''} → ทั้งหมด <b>${t3d(a + b)}</b>` : 'ลากแถบสีส้มขึ้นไปต่อท้ายแถบสีฟ้า' });
+    info: s => s.x ? `รวม ${a % 60} + ${b % 60} = ${a % 60 + b % 60} นาที${a % 60 + b % 60 >= 60 ? ` = 1 ชั่วโมง ${a % 60 + b % 60 - 60} นาที (ทด 1 ชั่วโมง)` : ''} → ทั้งหมด <b>${t3d(a + b)}</b>` : '' });
 }
 
 /* =========================================================
@@ -35757,7 +35766,7 @@ const T3M_TEACH = {
       [['① เข็มสั้น', 'เลยเลข 3 แต่ยังไม่ถึง 4 → 3'], ['② เข็มยาว', 'นับขีดเล็กจากเลข 12 ได้ 27 ขีด → 27 นาที'], ['③ กลางวันหรือกลางคืน', 'มีดวงอาทิตย์ เป็นเวลาบ่าย → 3 + 12 = <b>15 นาฬิกา 27 นาที</b>']],
       'อ่านเข็มสั้น → นับขีดเข็มยาว → ดูว่าเป็นเวลากลางวันหรือกลางคืน', 'อ่านเข็มสั้น นับขีดเข็มยาว แล้วดูกลางวันกลางคืน')))],
   1202: [
-    T('<b>หมุนเข็ม</b> — ดูการเขียนแบบ . และ :', 'หมุนเข็ม ดูการเขียนแบบมหัพภาคและทวิภาค', el => el.append(t3mClock(T3(8, 50), [[9, 4, '09.04 น.'], [9, 30, '09:30 น.'], [10, 0, '10.00 น.']], '<b>ลากเข็มยาว</b> ให้ตรงกับเวลาที่เขียน — ดูนาฬิกาตัวเลขด้านขวาไปพร้อมกัน', ':'))),
+    T('<b>หมุนเข็ม</b> เขียนเวลา', 'หมุนเข็ม ดูการเขียนแบบมหัพภาคและทวิภาค', el => el.append(t3mClock(T3(8, 50), [[9, 4, '09.04 น.'], [9, 30, '09:30 น.'], [10, 0, '10.00 น.']], '<b>ลากเข็มยาว</b> ให้ตรงกับเวลา', ':'))),
     T('<b>เขียนเวลา</b> — แตะการ์ดทีละใบ', 'เขียนเวลา แตะการ์ดทีละใบ', el => el.append(miCards([
       ['08.30 น.', '<b>มหัพภาค (.) หรือ ทวิภาค (:)</b><small>08.30 น. = 08:30 น. · หน้าเครื่องหมาย = นาฬิกา · หลัง = นาที</small>', 'สองแบบ'],
       ['นาที 2 หลัก', '<b>นาทีเขียน 2 หลักเสมอ</b><small>9 นาฬิกา 5 นาที = 09.05 น. (ไม่ใช่ 09.5)</small>'],
@@ -35767,7 +35776,7 @@ const T3M_TEACH = {
       [['① นาฬิกา', '19 → เขียน 19 หน้าเครื่องหมาย'], ['② นาที 2 หลัก', '4 → 04'], ['③ มหัพภาค', '<b>19.04 น.</b>'], ['④ ทวิภาค', '<b>19:04 น.</b>']],
       'นาฬิกา . นาที (2 หลัก) น.', 'นาฬิกา จุด นาทีสองหลัก น.')))],
   1203: [
-    T('<b>ลากเส้นเวลา</b> — นับทีละ 1 ชั่วโมง', 'ลากเส้นเวลา นับทีละหนึ่งชั่วโมง', el => el.append(t3mLine(T3(7, 20), 60, 480, [[T3(10, 20)], [T3(12, 20)], [T3(14, 20)]], 'เริ่มเวลา <b>07.20 น.</b> — <b>ลากจุดสีแดง</b> (เวลาสิ้นสุด) แล้วนับว่าผ่านไปกี่ชั่วโมง'))),
+    T('<b>ลากเส้นเวลา</b> — นับทีละ 1 ชั่วโมง', 'ลากเส้นเวลา นับทีละหนึ่งชั่วโมง', el => el.append(t3mLine(T3(7, 20), 60, 480, [[T3(10, 20)], [T3(12, 20)], [T3(14, 20)]], 'เริ่ม <b>07.20 น.</b> · <b>ลากจุดสีแดง</b>'))),
     T('<b>ระยะเวลาเป็นชั่วโมง</b> — แตะการ์ดทีละใบ', 'ระยะเวลาเป็นชั่วโมง แตะการ์ดทีละใบ', el => el.append(miCards([
       ['นับทีละชั่วโมง', '<b>นับจากเวลาเริ่มถึงเวลาสิ้นสุด</b><small>09.00 → 10.00 → 11.00 → 12.00 = 3 ชั่วโมง</small>'],
       ['นาทีเท่ากัน', '<b>นับแค่ชั่วโมง</b><small>07.45 ถึง 11.45 = 4 ชั่วโมง</small>'],
@@ -35776,7 +35785,7 @@ const T3M_TEACH = {
       [['โจทย์', 'เรือออก 08.10 น. แล่นนาน 5 ชั่วโมง ถึงเกาะเวลาใด'], ['① นับต่อทีละชั่วโมง', '09.10 → 10.10 → 11.10 → 12.10 → 13.10'], ['② ตอบ', 'ถึงเกาะเวลา <b>13.10 น.</b>']],
       'เพิ่มเป็นชั่วโมงเต็ม นาทีไม่เปลี่ยน', 'เพิ่มเป็นชั่วโมงเต็ม นาทีไม่เปลี่ยน')))],
   1204: [
-    T('<b>ลากเส้นเวลา</b> — นับเป็นนาที', 'ลากเส้นเวลา นับเป็นนาที', el => el.append(t3mLine(T3(13, 25), 1, 60, [[T3(13, 48)], [T3(14, 0)], [T3(14, 7)]], 'เริ่มเวลา <b>13.25 น.</b> — <b>ลากจุดสีแดง</b> ทีละนาที แล้วดูว่าผ่านไปกี่นาที'))),
+    T('<b>ลากเส้นเวลา</b> — นับเป็นนาที', 'ลากเส้นเวลา นับเป็นนาที', el => el.append(t3mLine(T3(13, 25), 1, 60, [[T3(13, 48)], [T3(14, 0)], [T3(14, 7)]], 'เริ่ม <b>13.25 น.</b> · <b>ลากจุดสีแดง</b>'))),
     T('<b>ระยะเวลาเป็นนาที</b> — แตะการ์ดทีละใบ', 'ระยะเวลาเป็นนาที แตะการ์ดทีละใบ', el => el.append(miCards([
       ['ชั่วโมงเท่ากัน', '<b>ลบนาที</b><small>08.22 ถึง 08.40 → 40 − 22 = 18 นาที</small>'],
       ['ถึงชั่วโมงถัดไป', '<b>60 − นาทีเริ่ม</b><small>14.13 ถึง 15.00 → 60 − 13 = 47 นาที</small>'],
@@ -35785,7 +35794,7 @@ const T3M_TEACH = {
       [['① ถึงชั่วโมงเต็ม', '09.10 → 10.00 = 60 − 10 = 50 นาที'], ['② ช่วงที่เหลือ', '10.00 → 10.05 = 5 นาที'], ['③ รวม', '50 + 5 = <b>55 นาที</b>']],
       'ข้ามชั่วโมง: แบ่งที่ชั่วโมงเต็ม แล้วรวมสองช่วง', 'แบ่งที่ชั่วโมงเต็ม แล้วรวมสองช่วง')))],
   1205: [
-    T('<b>ลากเส้นเวลา</b> — ชั่วโมงก่อน แล้วนาที', 'ลากเส้นเวลา นับชั่วโมงก่อน แล้วนับนาที', el => el.append(t3mLine(T3(9, 40), 5, 240, [[T3(12, 15)], [T3(11, 0)], [T3(13, 25)]], 'เริ่มเวลา <b>09.40 น.</b> — <b>ลากจุดสีแดง</b> (ทีละ 5 นาที) ดูส่วนที่เป็นชั่วโมงเต็มกับส่วนที่เป็นนาที'))),
+    T('<b>ลากเส้นเวลา</b> — ชั่วโมงก่อน แล้วนาที', 'ลากเส้นเวลา นับชั่วโมงก่อน แล้วนับนาที', el => el.append(t3mLine(T3(9, 40), 5, 240, [[T3(12, 15)], [T3(11, 0)], [T3(13, 25)]], 'เริ่ม <b>09.40 น.</b> · <b>ลากจุดสีแดง</b>'))),
     T('<b>ชั่วโมงและนาที</b> — แตะการ์ดทีละใบ', 'ชั่วโมงและนาที แตะการ์ดทีละใบ', el => el.append(miCards([
       ['นับชั่วโมงก่อน', '<b>แล้วนับนาทีที่เหลือ</b><small>08.00 → 11.00 = 3 ชั่วโมง · 11.00 → 11.20 = 20 นาที</small>'],
       ['นาทีน้อยลง', '<b>นับชั่วโมงเต็มจากนาทีเดิม</b><small>16.34 → 17.34 = 1 ชั่วโมง · 17.34 → 18.04 = 30 นาที</small>'],
@@ -35838,7 +35847,7 @@ const T3M_TEACH = {
       { t: 'ฝึกวันละ 40 นาที 6 วัน รวมเท่าไร', bin: 0 }, { t: 'แบ่ง 2 ชั่วโมงเป็น 4 ช่วงเท่ากัน ช่วงละเท่าไร', bin: 1 }, { t: 'คาบละ 50 นาที 3 คาบ รวมเท่าไร', bin: 0 }, { t: 'อ่านหนังสือ 1 สัปดาห์รวม 280 นาที วันละเท่ากัน วันละกี่นาที', bin: 1 }].map(c => ({ ...c, why: c.bin ? 'แบ่งเท่า ๆ กัน → หาร' : 'ทำซ้ำเท่ากันหลายครั้ง → คูณ' })),
       ['คูณ', 'หาร'], '<b>แตะการ์ด แล้วแตะกล่อง</b> — ทำซ้ำเท่ากันหลายครั้งใช้<b>คูณ</b> แบ่งเท่า ๆ กันใช้<b>หาร</b>')))],
   1211: [
-    T('<b>ลากแถบกิจกรรม</b> — เวลาเริ่ม + ระยะเวลา = เวลาจบ', 'ลากแถบกิจกรรม เวลาเริ่มบวกระยะเวลาเท่ากับเวลาจบ', el => el.append(t3mBlock(T3(1, 40), T3(12), T3(19), [['end', T3(15, 10), 'จบเวลา 15.10 น.'], ['start', T3(16, 0), 'เริ่มเวลา 16.00 น.'], ['end', T3(14, 25), 'จบเวลา 14.25 น.']], 'ภาพยนตร์ฉาย'))),
+    T('<b>ลากแถบกิจกรรม</b>', 'ลากแถบกิจกรรม เวลาเริ่มบวกระยะเวลาเท่ากับเวลาจบ', el => el.append(t3mBlock(T3(1, 40), T3(12), T3(19), [['end', T3(15, 10), 'จบเวลา 15.10 น.'], ['start', T3(16, 0), 'เริ่มเวลา 16.00 น.'], ['end', T3(14, 25), 'จบเวลา 14.25 น.']], 'ภาพยนตร์ฉาย'))),
     T('<b>โจทย์เวลาเริ่ม–จบ</b> — แตะการ์ดทีละใบ', 'โจทย์เวลาเริ่มจบ แตะการ์ดทีละใบ', el => el.append(miCards([
       ['หาเวลาจบ', '<b>เวลาเริ่ม + ระยะเวลา</b><small>20.15 + 1 ชม. 20 นาที = 21.35 น.</small>'], ['หาเวลาเริ่ม', '<b>เวลาจบ − ระยะเวลา</b><small>15.25 − 2 ชม. 30 นาที = 12.55 น.</small>'],
       ['หาระยะเวลา', '<b>นับจากเวลาเริ่มถึงเวลาจบ</b><small>11.20 → 11.45 = 25 นาที</small>']]))),
@@ -35903,7 +35912,7 @@ function r4vWalk(U, unit, missions, cap) {
 function r4vStair() {
   const U0 = t => [[0, 0], [3 + 4 * t, 0], [3 + 4 * t, 1 - t], [5 + 2 * t, 1 - t], [5 + 2 * t, 3 - 3 * t], [7, 3 - 3 * t], [7, 5], [0, 5]], F = r4Fit([[0, 0], [7, 0], [7, 5], [0, 5]], 560, 320, 58), k = F.k, mp = ([x, y]) => [F.ox + x * k, F.oy + y * k];
   const H0 = mp([5, 1]), H1 = mp([7, 0]);
-  return tgScene({ W: 560, H: 320, st: { t: 0, b: 0 }, cap: '<b>ลากจุดสีชมพู</b> ดันขั้นบันไดออกไปที่มุมขวาบน — ความยาวรอบรูปเปลี่ยนไหม?',
+  return tgScene({ W: 560, H: 320, st: { t: 0, b: 0 }, cap: '<b>ลากจุดสีชมพู</b> ดันขั้นบันได — รอบรูปเปลี่ยนไหม?',
     missions: [['ดันขั้นบันไดออกจนเป็นรูปสี่เหลี่ยมผืนผ้า', s => s.t === 1], ['ดึงกลับเป็นขั้นบันไดเหมือนเดิม', s => s.t === 0 && s.b]],
     svg: s => { const Q = U0(s.t).map(mp), seg = (i, col) => `<path d="M${Q[i].map(a4n).join(' ')} L${Q[(i + 1) % 8].map(a4n).join(' ')}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`;
       const lab = (i, txt, dx, dy, col = '#2B2550') => { const m = r4mid(Q[i], Q[(i + 1) % 8]); return `<text x="${a4n(m[0] + dx)}" y="${a4n(m[1] + dy)}" class="r4-lab" text-anchor="middle" style="fill:${col}">${txt}</text>`; };
@@ -35918,7 +35927,7 @@ function r4vStair() {
 /* ⑤ paint every piece of the pond: full cell 1 · half cell ½ */
 function r4vPond(S) {
   const g = 50, x0 = 24, y0 = 20, W = x0 * 2 + S.W * g, H = y0 * 2 + S.H * g, all = r4estVal(S), cnt = (s, k) => S.cells.filter((c, i) => s.m[i] && c[2] === k).length;
-  return tgScene({ W, H, st: { m: S.cells.map(() => 0) }, cap: '<b>ลากระบาย</b>ทุกชิ้นของสระน้ำ — ช่องเต็มนับ 1 · ครึ่งช่อง 2 ชิ้นนับเป็น 1',
+  return tgScene({ W, H, st: { m: S.cells.map(() => 0) }, cap: '<b>ลากระบาย</b>สระน้ำ — ครึ่งช่อง 2 ชิ้น นับเป็น 1',
     missions: [[`ระบายช่องเต็มครบ ${all.f} ช่อง`, s => cnt(s, 'f') === all.f], [`ระบายครึ่งช่องครบ ${all.hf} ชิ้น`, s => cnt(s, 'h') === all.hf]],
     svg: s => { let t = r4gridS(x0, y0, S.W, S.H, g); S.cells.forEach(([x, y, k, d], i) => { const X = x0 + x * g, Y = y0 + y * g, col = s.m[i] ? (k === 'f' ? '#7FCF9E' : '#FFD27A') : '#9FD0F0';
         t += k === 'f' ? `<rect x="${X}" y="${Y}" width="${g}" height="${g}" fill="${col}" stroke="#4C83B8" stroke-width="1"/>` : `<path d="M${r4triPts(X, Y, g, d).map(p => p.join(' ')).join(' L')}Z" fill="${col}" stroke="#4C83B8" stroke-width="1"/>`;
@@ -35933,7 +35942,7 @@ function r4vCut() {
   const txt = (x, y, t) => { const q = mp([x, y]); return `<text x="${a4n(q[0])}" y="${a4n(q[1]) + 6}" class="r4-lab" text-anchor="middle">${t}</text>`; };
   const rect = (x1, y1, x2, y2, col) => r4PolyS([[x1, y1], [x2, y1], [x2, y2], [x1, y2]].map(mp), { fill: col, rm: false, sw: 2 }) + (x2 - x1 >= 3 ? txt((x1 + x2) / 2, (y1 + y2) / 2, `${x2 - x1} × ${y2 - y1} = ${(x2 - x1) * (y2 - y1)}`) : '');
   const poly = Pu => r4PolyS(Pu.map(mp), { fill: '#E9E4F5', rm: false, sw: 2 });
-  return tgScene({ W: 560, H: 330, st: { x: 2 }, cap: '<b>ลากเส้นตัด</b> (จุดสีชมพู) ไปทางซ้าย–ขวา — ตัดตรงไหนจึงได้<b>รูปสี่เหลี่ยมมุมฉาก</b>ทั้ง 2 ชิ้น',
+  return tgScene({ W: 560, H: 330, st: { x: 2 }, cap: '<b>ลากเส้นตัด</b> ให้ได้<b>รูปสี่เหลี่ยมมุมฉาก</b> 2 ชิ้น',
     missions: [['ตัดแล้วได้รูปสี่เหลี่ยมมุมฉาก 2 ชิ้น', s => s.x === 5], ['ลากไปขวาสุด: เติมเป็นสี่เหลี่ยมใหญ่', s => s.x === 8]],
     svg: s => { const x = s.x; let t = '';
       if (x === 8) { const a = mp([5, 0]), b = mp([8, 2]); t += rect(0, 0, 8, 6, '#FFD27A') + `<rect x="${a[0]}" y="${a[1]}" width="${b[0] - a[0]}" height="${b[1] - a[1]}" fill="#fff" stroke="#E5487A" stroke-width="2.5" stroke-dasharray="7 5"/>` + txt(6.5, 1, '3 × 2 = 6'); }
@@ -35948,7 +35957,7 @@ function r4vCut() {
 /* ⑦ the same fence (20 m), another shape: drag the corner along the dashed line */
 function r4vFence() {
   const g = 26, x0 = 46, y0 = 34, N = 10, M = 9, W = x0 + N * g + 74, H = y0 + M * g + 30;
-  return tgScene({ W, H, st: { w: 2 }, cap: 'รั้วยาว <b>20 ม.</b> เท่าเดิม — <b>ลากมุมสีชมพู</b>เปลี่ยนรูปแปลง (1 ช่อง = 1 ม.)',
+  return tgScene({ W, H, st: { w: 2 }, cap: 'รั้วยาว <b>20 ม.</b> — <b>ลากมุมสีชมพู</b>เปลี่ยนรูปแปลง',
     missions: [['แปลงกว้าง 1 ม.', s => s.w === 1], ['แปลงมีพื้นที่ 24 ตร.ม.', s => s.w * (10 - s.w) === 24], ['แปลงที่มีพื้นที่มากที่สุด', s => s.w === 5]],
     svg: s => { const l = 10 - s.w, X = x0 + l * g, Y = y0 + s.w * g;
       return r4gridS(x0, y0, N, M, g, '#EAE4F4') + `<path d="M${x0 + 9 * g} ${y0 + g} L${x0 + g} ${y0 + 9 * g}" stroke="#E5487A" stroke-width="2" stroke-dasharray="5 6" opacity=".5"/>` + r4grass(x0, y0, l * g, s.w * g, 'r4vfg') + `<rect x="${x0}" y="${y0}" width="${l * g}" height="${s.w * g}" fill="none" stroke="#8A5A1E" stroke-width="5" stroke-dasharray="3 5"/>` +
@@ -35960,7 +35969,7 @@ function r4vFence() {
 /* ⑧ a garden 10 m long: drag the bottom edge — how much fence? (and back: fence → width) */
 function r4vGarden() {
   const g = 23, x0 = 50, y0 = 36, L = 10, N = 12, M = 10, W = x0 + N * g + 40, H = y0 + M * g + 40;
-  return tgScene({ W, H, st: { w: 1 }, cap: 'สวนยาว <b>10 ม.</b> — <b>ลากขอบล่าง</b> (จุดสีชมพู) เปลี่ยนความกว้าง แล้วดูว่าต้องใช้รั้วกี่เมตร',
+  return tgScene({ W, H, st: { w: 1 }, cap: 'สวนยาว <b>10 ม.</b> — <b>ลากขอบล่าง</b> เปลี่ยนความกว้าง',
     missions: [['ใช้รั้วพอดี 30 ม.', s => s.w === 5], ['ใช้รั้วพอดี 40 ม.', s => s.w === 10], ['ใช้รั้วพอดี 26 ม.', s => s.w === 3]],
     svg: s => { const Y = y0 + s.w * g; return r4gridS(x0, y0, N, M, g, '#EAE4F4') + r4grass(x0, y0, L * g, s.w * g, 'r4vgg') + `<rect x="${x0}" y="${y0}" width="${L * g}" height="${s.w * g}" fill="none" stroke="#8A5A1E" stroke-width="5" stroke-dasharray="3 5"/>` +
       `<text x="${x0 + L * g / 2}" y="${y0 - 10}" class="r4-lab" text-anchor="middle">10 ม.</text><text x="${x0 + L * g + 10}" y="${y0 + s.w * g / 2 + 6}" class="r4-lab">${s.w} ม.</text>` + tgHandle(x0 + L * g / 2, Y, '#E5487A'); },
@@ -35971,7 +35980,7 @@ function r4vGarden() {
 /* ⑨ lay the carpet row by row: area so far and the price */
 function r4vCarpet() {
   const g = 44, x0 = 56, y0 = 40, Wd = 8, Hd = 5, W = x0 + Wd * g + 40, H = y0 + Hd * g + 46;
-  return tgScene({ W, H, st: { r: 0 }, cap: 'ห้องยาว <b>8 ม.</b> กว้าง <b>5 ม.</b> พรม<b>ตารางเมตรละ 150 บาท</b> — <b>ลากม้วนพรม</b>ลงมาปูทีละแถว',
+  return tgScene({ W, H, st: { r: 0 }, cap: 'พรม<b>ตารางเมตรละ 150 บาท</b> — <b>ลากม้วนพรม</b>ลงมาปู',
     missions: [['ค่าพรม 1,200 บาท', s => s.r === 1], ['ปูพรม 24 ตร.ม.', s => s.r === 3], ['ปูพรมเต็มห้อง', s => s.r === 5]],
     svg: s => { let t = `<rect x="${x0}" y="${y0}" width="${Wd * g}" height="${Hd * g}" fill="#F3E3C3"/>`; for (let j = 0; j < s.r; j++) for (let i = 0; i < Wd; i++) t += `<rect x="${x0 + i * g + 1.5}" y="${y0 + j * g + 1.5}" width="${g - 3}" height="${g - 3}" rx="3" fill="${(i + j) % 2 ? '#E77FA2' : '#D9668D'}"/>`;
       t += r4gridS(x0, y0, Wd, Hd, g, 'rgba(43,37,80,.25)') + `<rect x="${x0}" y="${y0}" width="${Wd * g}" height="${Hd * g}" fill="none" stroke="#2B2550" stroke-width="3"/>`;
@@ -36476,7 +36485,7 @@ const R4D_TEACH = {
       r4dTry(1481, ['1f'], 'ด้านที่ไม่ได้บอก'),
       r4dSee(1481, [1, 2], 'รูปสี่เหลี่ยมจัตุรัส', '<b>แตะรูป</b> — จัตุรัสวางตรงหรือวางเอียงก็ได้'),
       r4dPlay('ลากมุม C', 'ลากมุมซี เปลี่ยนขนาดรูปสี่เหลี่ยม แล้วดูชนิดของรูป', () => r4vBox({ w0: 3, h0: 2,
-        cap: '<b>ลากจุดสีชมพู</b>ที่มุม C — รูปมีมุมฉากครบ 4 มุมเสมอ ดูว่าด้านยาวเท่าไร', missions: [['ผืนผ้า ยาว 6 กว้าง 2', s => s.w === 6 && s.h === 2], ['จัตุรัส ด้านละ 4', s => s.w === 4 && s.h === 4], ['ผืนผ้าที่ด้านตั้งยาวกว่าด้านนอน', s => s.h > s.w]],
+        cap: '<b>ลากจุดสีชมพู</b>ที่มุม C — ดูความยาวด้าน', missions: [['ผืนผ้า ยาว 6 กว้าง 2', s => s.w === 6 && s.h === 2], ['จัตุรัส ด้านละ 4', s => s.w === 4 && s.h === 4], ['ผืนผ้าที่ด้านตั้งยาวกว่าด้านนอน', s => s.h > s.w]],
         body: (s, G) => r4PolyS(G.P, { fill: s.w === s.h ? '#BFE3F7' : '#FFE7A8', names: 'ABCD', labs: [s.w, s.h, s.w, s.h].map(String) }),
         info: s => `มุมฉาก <b>4 มุม</b>${r4vSep}` + (s.w === s.h ? `ด้านยาว ${s.w} เท่ากันทั้ง 4 ด้าน → <b>รูปสี่เหลี่ยมจัตุรัส</b>` : `ด้านตรงข้ามยาวเท่ากัน → <b>รูปสี่เหลี่ยมผืนผ้า</b>`) })),
       r4dShow('รูปที่วางเอียงเป็นรูปชนิดใด', { fig: r4PolyS(Kq, { fill: R4VC.sky, names: 'KLMN' }) + Kq.map((_, i) => r4dLab(Kq, i, '5 ซม.', R4VC.ink, 22)).join(''),
@@ -36502,8 +36511,8 @@ const R4D_TEACH = {
       r4dTry(1482, ['2b', '2c'], 'เส้นทแยงมุม'),
       r4dSee(1482, [2, 3], 'สมบัติของเส้นทแยงมุม', '<b>แตะรูป</b> — เส้นทแยงมุมของผืนผ้าและจัตุรัส'),
       r4dPlay('ลากมุม C ดูเส้นทแยงมุม', 'ลากมุมซี ดูเส้นทแยงมุมเมื่อรูปเปลี่ยนขนาด', () => r4vBox({ w0: 6, h0: 3,
-        cap: '<b>ลากจุดสีชมพู</b>ที่มุม C — ขีดสีชมพูบอกว่าครึ่งเส้นทแยงมุมทั้ง 4 ท่อนยาวเท่ากัน', missions: [['ทำรูปจัตุรัส ให้เส้นทแยงมุมตั้งฉากกัน', s => s.w === s.h], ['ทำผืนผ้ายาว 8 กว้าง 2', s => s.w === 8 && s.h === 2], ['ทำผืนผ้ายาว 3 กว้าง 5', s => s.w === 3 && s.h === 5]],
-        body: r4vDiagBody, info: s => `AC (สีฟ้า) ยาวเท่ากับ BD (สีเขียว)${r4vSep}จุด O แบ่งครึ่ง: AO = OC = BO = OD` + (s.w === s.h ? `${r4vSep}จัตุรัส: เส้นทแยงมุม<b>ตั้งฉากกัน</b>` : `${r4vSep}ผืนผ้า: ตัดกันแต่<b>ไม่ตั้งฉาก</b>`) })),
+        cap: '<b>ลากจุดสีชมพู</b>ที่มุม C — ดูเส้นทแยงมุม', missions: [['ทำรูปจัตุรัส ให้เส้นทแยงมุมตั้งฉากกัน', s => s.w === s.h], ['ทำผืนผ้ายาว 8 กว้าง 2', s => s.w === 8 && s.h === 2], ['ทำผืนผ้ายาว 3 กว้าง 5', s => s.w === 3 && s.h === 5]],
+        body: r4vDiagBody, info: s => `AC = BD · AO = OC = BO = OD` + (s.w === s.h ? `${r4vSep}จัตุรัส: เส้นทแยงมุม<b>ตั้งฉากกัน</b>` : `${r4vSep}ผืนผ้า: ตัดกันแต่<b>ไม่ตั้งฉาก</b>`) })),
       r4dShow('เส้นทแยงมุมยาวเท่าไร', { fig: r4PolyS(Q, { fill: R4VC.sand, names: 'PQRS' }) + r4vLn(P1, R1, '#B7AED3', 2, '5 5') + r4vLn(Q1, S1, '#B7AED3', 2, '5 5') + r4vDot(O, R4VC.p, 5) + r4dTx(180, 146, 'O', '#3A2F6B'),
         q: 'PQRS เป็นรูปสี่เหลี่ยมผืนผ้า PR ยาว 18 ซม. QS และ PO ยาวเท่าไร',
         steps: [{ ink: r4vLn(P1, R1, R4VC.b, 5) + r4dTx(180, 80, '18 ซม.', R4VC.b), w: 'PR = 18 ซม.', n: 'โจทย์บอก' },
@@ -36619,7 +36628,7 @@ const R4D_TEACH = {
       r4dTry(1487, ['7a', '7e'], 'ใช้หน่วยใดวัด'),
       r4dSee(1487, [2, 3], 'ตารางวา', '<b>แตะรูป</b> — ที่ดินวัดด้วยตารางวา'),
       r4dPlay('ลากมุมที่ดิน', 'ลากมุมที่ดิน หนึ่งช่องเท่ากับหนึ่งตารางวา', () => r4vBox({ w0: 2, h0: 2,
-        cap: '<b>ลากจุดสีชมพู</b> — ที่ดิน 1 ช่อง ยาวด้านละ 1 วา (2 ม.) = <b>1 ตารางวา</b> = 4 ตร.ม.', missions: [['ที่ดิน 6 ตารางวา', s => s.w * s.h === 6], ['ที่ดิน 40 ตร.ม.', s => s.w * s.h === 10], ['ที่ดินจัตุรัส 9 ตารางวา', s => s.w === 3 && s.h === 3]],
+        cap: '<b>ลากจุดสีชมพู</b> — 1 ช่อง = <b>1 ตารางวา</b> = 4 ตร.ม.', missions: [['ที่ดิน 6 ตารางวา', s => s.w * s.h === 6], ['ที่ดิน 40 ตร.ม.', s => s.w * s.h === 10], ['ที่ดินจัตุรัส 9 ตารางวา', s => s.w === 3 && s.h === 3]],
         body: (s, G) => r4grass(G.x0, G.y0, s.w * G.g, s.h * G.g, 'r4vland') + r4gridS(G.x0, G.y0, s.w, s.h, G.g, 'rgba(78,138,58,.55)') + r4PolyS(G.P, { fill: 'none', rm: false, labs: [s.w + ' วา', '', '', s.h + ' วา'] }),
         info: s => `นับได้ ${s.w * s.h} ช่อง = <b>${s.w * s.h} ตารางวา</b>${r4vSep}1 ตารางวา = 4 ตร.ม. → ${s.w * s.h} × 4 = <b>${4 * s.w * s.h} ตร.ม.</b>` })),
       r4dShow('ที่ดินกี่ตารางวา กี่ตารางเมตร', { fig: r4grass(x0, y0, 5 * g, 3 * g, 'r4dld') + r4gridS(x0, y0, 5, 3, g, 'rgba(78,138,58,.6)') + r4vRect(x0, y0, 5 * g, 3 * g) + r4dTx(x0 + 2.5 * g, y0 - 12, '5 วา') + r4dTx(x0 - 26, y0 + 1.5 * g + 6, '3 วา'),
@@ -36654,7 +36663,7 @@ const R4D_TEACH = {
       r4dPlay('นับแถว × ช่องในแถว', 'ลากมุม นับแถวคูณช่องในแถว', () => r4vBox({ w0: 4, h0: 2, x0: 62,
         cap: '<b>ลากจุดสีชมพู</b> — นับเป็นแถว ไม่ต้องนับทีละช่อง', missions: [['กว้าง 3 ยาว 7', s => s.w === 7 && s.h === 3], ['พื้นที่ 20 ตารางหน่วย แถวละ 5 ช่อง', s => s.w === 5 && s.h === 4], ['พื้นที่ 18 ตารางหน่วย', s => s.w * s.h === 18]],
         body: (s, G) => r4vTiles(s, G) + r4PolyS(G.P, { fill: 'none', rm: false }) + Array.from({ length: s.h }, (_, j) => `<text x="${G.x0 - 12}" y="${G.y0 + j * G.g + G.g / 2 + 6}" class="r4-lab" text-anchor="end">${j + 1}</text>`).join('') + `<text x="${(G.x0 + G.X) / 2}" y="${G.y0 - 10}" class="r4-lab" text-anchor="middle">ยาว ${s.w}</text>`,
-        info: s => `${s.h} แถว แถวละ ${s.w} ช่อง → ${s.h} × ${s.w} = <b>${s.w * s.h} ตารางหน่วย</b>${r4vSep}พื้นที่ = ความกว้าง × ความยาว` })),
+        info: s => `${s.h} แถว แถวละ ${s.w} ช่อง → ${s.h} × ${s.w} = <b>${s.w * s.h} ตารางหน่วย</b>` })),
       r4dShow('นับเป็นแถว', { fig: r4gridS(x0, y0, 7, 3, g) + r4vRect(x0, y0, 7 * g, 3 * g), q: 'รูปนี้มีพื้นที่กี่ตารางหน่วย',
         steps: [{ ink: tiles(rowC(0), '#FFC24C') + r4dNums(rowC(0), x0, y0, g), w: 'แถวละ 7 ช่อง', n: 'นับแถวแรก' },
           { ink: tiles([...rowC(1), ...rowC(2)], '#FFD27A') + [0, 1, 2].map(j => r4dTx(x0 - 16, y0 + j * g + g / 2 + 6, String(j + 1), R4VC.p)).join(''), w: 'มี 3 แถว', n: 'ทุกแถวมี 7 ช่องเท่ากัน' },
@@ -37264,7 +37273,7 @@ function e4dPaint(unit, missions, n0 = 0) { const D = e4dSq(0, unit, { min: unit
     info: s => { const v = val(s.n), w = Math.floor(s.n / unit), r = s.n % unit; return `ระบาย ${w ? `${w} รูปเต็ม + ` : ''}${unit === 10 ? `${r} แถบ` : `${Math.floor(r / 10)} แถบ ${r % 10} ช่อง`} = <b>${v}</b>${r4vSep}อ่านว่า ${e4Words(v)}`; } }); }
 function e4dPv(missions) { const S0 = { 1: 1, 0: 2, '-1': 3, '-2': 4, '-3': 5 }, E = [1, 0, -1, -2, -3], str = d => `${d[1] ? d[1] : ''}${d[0]}.${d[-1]}${d[-2]}${d[-3]}`, cw = 84, x0 = 40, top = 30, bot = 230;
   const cx = e => x0 + (1 - e) * cw + (e < 0 ? 24 : 0) + cw / 2, yOf = v => bot - 16 - v * ((bot - top - 40) / 9);
-  return tgScene({ W: 560, H: 250, st: { ...S0 }, cap: '<b>ลากเลขโดด</b>ขึ้นหรือลงในแต่ละหลัก — ดูว่าค่าและรูปกระจายเปลี่ยนอย่างไร', missions: missions.map(([t, v]) => [t, s => str(s) === v]),
+  return tgScene({ W: 560, H: 250, st: { ...S0 }, cap: '<b>ลากเลขโดด</b>ขึ้นหรือลงในแต่ละหลัก', missions: missions.map(([t, v]) => [t, s => str(s) === v]),
     svg: s => E.map(e => `<rect x="${cx(e) - cw / 2 + 4}" y="${top}" width="${cw - 8}" height="${bot - top}" rx="10" fill="${e < 0 ? '#E6F1FD' : '#FFF1D6'}" stroke="#B9AFD6"/><text x="${cx(e)}" y="${top + 20}" class="g5d-h" text-anchor="middle">${PV_NAME[e]}</text>` + Array.from({ length: 10 }, (_, v) => `<circle cx="${cx(e)}" cy="${a4n(yOf(v))}" r="2.2" fill="#C9C2DD"/>`).join('') + `<circle cx="${cx(e)}" cy="${a4n(yOf(s[e]))}" r="21" fill="#fff" stroke="${E4DC.p}" stroke-width="2.6"/><text x="${cx(e)}" y="${a4n(yOf(s[e]) + 9)}" class="e4d-dg" text-anchor="middle">${s[e]}</text>`).join('') + `<text x="${cx(0) + cw / 2 + 12}" y="${bot - 30}" class="e4d-dg" text-anchor="middle">.</text>`,
     drag: (pt, s) => { const e = E.find(k => Math.abs(pt[0] - cx(k)) < cw / 2); if (e == null) return null; const v = Math.max(0, Math.min(9, Math.round((bot - 16 - pt[1]) / ((bot - top - 40) / 9)))); if (v === s[e]) return null; sfx.tap(); return { ...s, [e]: v }; },
     info: s => { const v = str(s), parts = E.filter(e => +s[e]).map(e => e4val(s[e], e)); return `<b>${fmtDec(v)}</b> อ่านว่า ${e4Words(v)}${r4vSep}รูปกระจาย ${parts.join(' + ') || '0'}`; } }); }
@@ -37512,7 +37521,7 @@ function f4dPaint(d, wholes, missions, cap) { const o = { min: wholes, bw: 420, 
     svg: s => f4dBars(s.n, d, o).s, drag: (pt, s) => { for (let i = 0; i < tot; i++) { const [x, y, w, hh] = B0.piece(i); if (pt[0] >= x && pt[0] <= x + w + .5 && pt[1] >= y && pt[1] <= y + hh) { if (i + 1 === s.n) return null; sfx.tap(); return { n: i + 1 }; } } return null; },
     info: s => { const w = Math.floor(s.n / d), r = s.n % d; return `ระบาย ${s.n} ส่วน จากแถบละ ${d} ส่วน = <b>${f4dW(s.n, d)}</b>` + (s.n >= d ? `${r4vSep}= ${r ? `<b>${f4dW(r, d, w)}</b> (จำนวนคละ)` : `<b>${w}</b> รูปเต็ม`}` : `${r4vSep}${s.n === d ? '' : 'เศษส่วนแท้ (น้อยกว่า 1)'}`); } }); }
 function f4dGroups(G, per, missions) { const gw = 104, gh = 84, gap = 18, x0 = (560 - (G * gw + (G - 1) * gap)) / 2, y0 = 70, gx = i => x0 + i * (gw + gap);
-  return tgScene({ W: 560, H: 250, st: { n: 0 }, cap: `<b>แตะกลุ่ม</b>เพื่อระบาย — ของ ${G * per} ชิ้น แบ่งเป็น ${G} กลุ่มเท่า ๆ กัน`, missions: missions.map(([t, n]) => [t, s => s.n === n]),
+  return tgScene({ W: 560, H: 250, st: { n: 0 }, cap: `<b>แตะกลุ่ม</b>เพื่อระบาย — ${G * per} ชิ้น แบ่ง ${G} กลุ่ม`, missions: missions.map(([t, n]) => [t, s => s.n === n]),
     svg: s => Array.from({ length: G }, (_, i) => `<rect x="${gx(i)}" y="${y0}" width="${gw}" height="${gh}" rx="14" fill="${i < s.n ? '#FFE2B0' : '#fff'}" stroke="${i < s.n ? F4DC.o : '#B9AFD6'}" stroke-width="2.4"/>` + Array.from({ length: per }, (_, k) => `<circle cx="${a4n(gx(i) + gw / (per + 1) * (k + 1))}" cy="${y0 + gh / 2}" r="13" fill="${i < s.n ? '#E5505E' : '#F3C4C9'}" stroke="#8A2F3A" stroke-width="1.4"/>`).join('')).join(''),
     drag: (pt, s) => { const i = Array.from({ length: G }, (_, k) => k).find(k => pt[0] >= gx(k) && pt[0] <= gx(k) + gw && pt[1] >= y0 - 10 && pt[1] <= y0 + gh + 10); if (i == null || i + 1 === s.n) return null; sfx.tap(); return { n: i + 1 }; },
     info: s => `ระบาย ${s.n} กลุ่ม จาก ${G} กลุ่ม = <b>${f4dW(s.n, G)}</b> ของทั้งหมด${r4vSep}(${s.n * per} ชิ้น จาก ${G * per} ชิ้น)` }); }
@@ -37799,7 +37808,7 @@ const t4dSee = (title, cap, list) => a4dSee(title, cap, list);
 
 /* hands-on (no steppers) */
 function t4dLadder() { const L = [['สัปดาห์', 1], ['วัน', 7], ['ชั่วโมง', 168], ['นาที', 10080], ['วินาที', 604800]], bx = i => 40 + i * 102;
-  return tgScene({ W: 560, H: 250, st: { i: 0, seen: [0] }, cap: '<b>ลากจุดสีชมพู</b>ไปตามบันไดหน่วย — 1 สัปดาห์ เท่ากับกี่วัน กี่ชั่วโมง …', missions: [['ไปที่ "ชั่วโมง"', s => s.i === 2], ['ไปที่ "นาที"', s => s.i === 3], ['ไปที่ "วินาที"', s => s.i === 4]],
+  return tgScene({ W: 560, H: 250, st: { i: 0, seen: [0] }, cap: '<b>ลากจุดสีชมพู</b>ไปตามบันไดหน่วย', missions: [['ไปที่ "ชั่วโมง"', s => s.i === 2], ['ไปที่ "นาที"', s => s.i === 3], ['ไปที่ "วินาที"', s => s.i === 4]],
     svg: s => L.map(([u, v], i) => `<rect x="${bx(i)}" y="${150 - i * 22}" width="88" height="44" rx="10" fill="${i === s.i ? '#FFD45C' : '#F4F0FF'}" stroke="#7E6ED6" stroke-width="2"/><text x="${bx(i) + 44}" y="${178 - i * 22}" class="g5d-h" text-anchor="middle">${u}</text>` + (i ? `<text x="${bx(i) - 7}" y="${140 - i * 22}" class="g5d-s" text-anchor="middle" style="fill:${T4DC.p}">× ${L[i][1] / L[i - 1][1]}</text>` : '')).join('') + tgHandle(bx(s.i) + 44, 216, T4DC.p) + `<path d="M${bx(0) + 44} 216 H${bx(4) + 44}" stroke="#E6E0F2" stroke-width="4"/>`,
     drag: (pt, s) => { const i = Math.max(0, Math.min(4, Math.round((pt[0] - 84) / 102))); if (i === s.i) return null; sfx.tap(); return { i, seen: s.seen.includes(i) ? s.seen : [...s.seen, i] }; },
     info: s => `1 สัปดาห์ = <b>${fmt(L[s.i][1])} ${L[s.i][0]}</b>${r4vSep}${s.i ? `${fmt(L[s.i - 1][1])} × ${L[s.i][1] / L[s.i - 1][1]} = ${fmt(L[s.i][1])}` : 'หน่วยใหญ่ → หน่วยเล็ก: คูณ'}` }); }
@@ -37809,7 +37818,7 @@ function t4dMonths(missions) { const bw = 36, bh = 34, x0 = 64, y0 = 50, box = i
     drag: (pt, s) => { for (let i = 0; i < 36; i++) { const [x, y] = box(i); if (pt[0] >= x && pt[0] <= x + bw && pt[1] >= y && pt[1] <= y + bh) { if (i + 1 === s.n) return null; sfx.tap(); return { n: i + 1 }; } } return null; },
     info: s => `${s.n} เดือน = <b>${Math.floor(s.n / 12)} ปี ${s.n % 12} เดือน</b>${r4vSep}${s.n} ÷ 12 = ${Math.floor(s.n / 12)} เศษ ${s.n % 12}` }); }
 function t4dCmpPlay() { const A = 205, x0 = 60, k = 470 / 300, X = v => x0 + v * k;
-  return tgScene({ W: 560, H: 250, st: { b: 120, seen: [] }, cap: '<b>ลากปลายแถบสีส้ม</b> — เทียบกับ 3 ชั่วโมง 25 นาที (= 205 นาที)', missions: [['ทำให้นานกว่า', s => s.b > A], ['ทำให้เท่ากันพอดี', s => s.b === A], ['ทำให้น้อยกว่า', s => s.b < A && s.seen.length > 1]],
+  return tgScene({ W: 560, H: 250, st: { b: 120, seen: [] }, cap: '<b>ลากปลายแถบสีส้ม</b> เทียบกับ 3 ชั่วโมง 25 นาที', missions: [['ทำให้นานกว่า', s => s.b > A], ['ทำให้เท่ากันพอดี', s => s.b === A], ['ทำให้น้อยกว่า', s => s.b < A && s.seen.length > 1]],
     svg: s => `<rect x="${x0}" y="60" width="${a4n(A * k)}" height="44" rx="6" fill="${T4DC.bar}" stroke="${T4DC.ink}" stroke-width="2"/><text x="${x0 + 8}" y="88" class="g5d-h">3 ชั่วโมง 25 นาที</text><rect x="${x0}" y="140" width="${a4n(s.b * k)}" height="44" rx="6" fill="${T4DC.bar2}" stroke="${T4DC.ink}" stroke-width="2"/><text x="${x0 + 8}" y="168" class="g5d-h">${s.b} นาที</text><path d="M${a4n(X(A))} 50 V196" stroke="${T4DC.p}" stroke-width="2" stroke-dasharray="5 4"/>` + tgHandle(X(s.b), 162, T4DC.p),
     drag: (pt, s) => { const b = Math.max(60, Math.min(300, Math.round((pt[0] - x0) / k / 5) * 5)); if (b === s.b) return null; sfx.tap(); return { b, seen: s.seen.includes(b > A ? 1 : b === A ? 0 : -1) ? s.seen : [...s.seen, b > A ? 1 : b === A ? 0 : -1] }; },
     info: s => `3 ชั่วโมง 25 นาที = 3 × 60 + 25 = <b>205 นาที</b>${r4vSep}${s.b} นาที ${s.b > A ? '<b>มากกว่า</b>' : s.b === A ? '<b>เท่ากับ</b>' : '<b>น้อยกว่า</b>'} 205 นาที` }); }
@@ -38014,16 +38023,16 @@ const o4dTry = (id, mk, title) => g5dTry(id, mk, title);
 /* shop: tap / drag along a row of items to choose how many — the story, the sentence and the change follow */
 function o4dShopPlay() { const IT = [['สมุด', 'เล่ม', 35, o4dBook, 11, 14], ['นม', 'กล่อง', 15, o4dMilk, 9, 15]], M = 200, gx = i => 150 + i * 58, gy = j => 34 + j * 104;
   const total = s => IT[0][2] * s.a + IT[1][2] * s.b;
-  return tgScene({ W: 560, H: 250, st: { a: 1, b: 0 }, cap: `มีเงิน <b>${M} บาท</b> — <b>แตะหรือลากนิ้ว</b>ไปตามแถว เพื่อเลือกจำนวนของที่ซื้อ (ลากไปซ้ายสุด = ไม่ซื้อ)`,
+  return tgScene({ W: 560, H: 250, st: { a: 1, b: 0 }, cap: `มีเงิน <b>${M} บาท</b> — <b>ลากนิ้ว</b>เลือกจำนวนของที่ซื้อ`,
     missions: [['ซื้อสมุด 3 เล่ม และนม 2 กล่อง', s => s.a === 3 && s.b === 2], ['ซื้อจนเงินทอนเป็น 0 บาทพอดี', s => total(s) === M], ['ลองซื้อจนเงินไม่พอ', s => total(s) > M]],
     svg: s => IT.map(([nm, u, p, art, ox, oy], j) => `<text x="16" y="${gy(j) + 34}" class="g5d-h" style="font-size:18px">${nm}</text><text x="16" y="${gy(j) + 58}" class="g5d-s" style="font-size:14px">${u}ละ ${p} บาท</text>` + Array.from({ length: 6 }, (_, i) => { const on = i < (j ? s.b : s.a);
       return `<rect x="${gx(i)}" y="${gy(j)}" width="52" height="78" rx="10" fill="${on ? '#FFF1C9' : '#fff'}" stroke="${on ? O4DC.o : '#E1DAF2'}" stroke-width="2.4"/>` + `<g opacity="${on ? 1 : .25}" transform="translate(${gx(i) + 26} ${gy(j) + 39}) scale(1.6) translate(${-ox} ${-oy})">${art(0, 0)}</g>`; }).join('') + `<text x="${gx(6) + 6}" y="${gy(j) + 46}" class="g5d-h" style="fill:${O4DC.o};font-size:20px">× ${j ? s.b : s.a}</text>`).join(''),
     drag: (pt, s) => { const j = pt[1] < 125 ? 0 : 1, i = Math.max(0, Math.min(6, Math.floor((pt[0] - gx(0) + 3) / 58) + 1)); if (pt[0] < 100) return null; const k = j ? 'b' : 'a'; if (s[k] === i) return null; sfx.tap(); return { ...s, [k]: i }; },
-    info: s => { const t = total(s), A = IT[0][2] * s.a, B = IT[1][2] * s.b; return `${exprHTML(`${M} − ((${s.a} × ${IT[0][2]}) + (${s.b} × ${IT[1][2]}))`)} = □${r4vSep}ราคารวม ${fmt(A)} + ${fmt(B)} = <b>${fmt(t)}</b> บาท${r4vSep}${t > M ? '<b>เงินไม่พอ!</b>' : `เงินทอน ${M} − ${fmt(t)} = <b>${fmt(M - t)}</b> บาท`}`; } }); }
+    info: s => { const t = total(s), A = IT[0][2] * s.a, B = IT[1][2] * s.b; return `${exprHTML(`${M} − ((${s.a} × ${IT[0][2]}) + (${s.b} × ${IT[1][2]}))`)} = □${r4vSep}${t > M ? '<b>เงินไม่พอ!</b>' : `เงินทอน <b>${fmt(M - t)}</b> บาท`}`; } /* v497: สั้นลง */ }); }
 /* mean: drag the level line — the parts above it (too much) must fill the gaps below it (too little) */
 function o4dLevelPlay() { const V = [6, 2, 5, 3, 4], m = 4, g = 25, base = 204, bx = i => 130 + i * 72, Y = v => base - v * g;
   const over = lv => V.reduce((a, v) => a + Math.max(0, v - lv), 0), under = lv => V.reduce((a, v) => a + Math.max(0, lv - v), 0);
-  return tgScene({ W: 560, H: 250, st: { lv: 1, seen: [] }, cap: 'ส้มของเด็ก 5 คน — <b>ลากจุดสีชมพู</b>ขึ้นลง หาระดับที่ส่วนเกิน (ชมพู) เท่ากับส่วนที่ขาด (ฟ้า)',
+  return tgScene({ W: 560, H: 250, st: { lv: 1, seen: [] }, cap: 'ส้มของเด็ก 5 คน — <b>ลากจุดสีชมพู</b> ให้ส่วนเกินเท่ากับส่วนที่ขาด',
     missions: [['ลองระดับที่สูงเกินไป', s => s.seen.includes(-1)], ['ลองระดับที่ต่ำเกินไป', s => s.seen.includes(1)], ['หาระดับที่เกินเท่ากับขาด', s => s.lv === m]],
     svg: s => V.map((v, i) => Array.from({ length: Math.max(v, s.lv) }, (_, j) => { const has = j < v, ab = j >= s.lv; return `<rect x="${bx(i)}" y="${Y(j + 1) + 1}" width="52" height="${g - 2}" rx="4" fill="${has ? (ab ? '#F9B8CC' : '#FFC24C') : '#D6ECFA'}" stroke="${has ? O4DC.ink : '#7FB8E0'}" stroke-width="1.3" ${has ? '' : 'stroke-dasharray="4 3"'}/>`; }).join('') + `<text x="${bx(i) + 26}" y="${base + 18}" class="g5d-s" text-anchor="middle" style="font-size:14px">คนที่ ${i + 1}</text><text x="${bx(i) + 26}" y="${base + 36}" class="g5d-h" text-anchor="middle" style="font-size:15px">${v} ผล</text>`).join('')
       + `<path d="M110 ${Y(s.lv)} H496" stroke="${O4DC.p}" stroke-width="2.6" stroke-dasharray="7 5"/>` + tgHandle(522, Y(s.lv), O4DC.p) + `<text x="30" y="${Y(s.lv) + 6}" class="g5d-h" style="fill:${O4DC.p};font-size:18px">${s.lv} ผล</text>`,
@@ -38300,6 +38309,8 @@ function m4dMul(a, b, o = {}) {
   return { W, H, fig, steps, q: o.q || `หาผลคูณ ${fmt(a)} × ${fmt(b)}`, fin: o.fin, say: o.say, dense: steps.length > 4 }; }
 
 /* ---------- long division (ตั้งหารยาว): quotient above the bar · each step = write the quotient digit, multiply, subtract, bring the next digit down ---------- */
+/* v497 (ผู้ใช้ขอ): เลขที่ดึงลงมา (สีส้ม) มีเส้นประลากลงจากตัวตั้ง ให้เห็นว่ามาจากไหน */
+const m4dDown = (x, y1, y2) => `<path d="M${a4n(x)} ${a4n(y1)} V${a4n(y2)}" fill="none" stroke="${M4C.o}" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/><path d="M${a4n(x - 5)} ${a4n(y2 - 7)} L${a4n(x)} ${a4n(y2)} L${a4n(x + 5)} ${a4n(y2 - 7)}" fill="none" stroke="${M4C.o}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 function m4dDiv(D, k, o = {}) {
   const P = p4ldivPlan(D, k), nd = P.digs.length, first = Math.max(0, P.steps.findIndex(s => !s.quiet)), cw = 26, rh = 31, NQ = P.steps.filter((s, i) => i >= first && !s.quiet).length;
   const W = 360, kw = String(k).length * 16 + 4, blk = kw + 16 + nd * cw, L = (W - blk) / 2, xd = i => L + kw + 16 + i * cw + cw / 2, yQ = 38, yD = 74, Y = r => yD + (r + 1) * rh + (r % 2 ? 6 : 0), H = Math.max(240, Y(2 * NQ - 1) + 16);
@@ -38307,13 +38318,13 @@ function m4dDiv(D, k, o = {}) {
   const fig = m4dT(L + kw, yD, String(k), M4C.b, 'e4d-dg', 'end') + `<path d="M${a4n(L + kw + 5)} ${yD - 25} Q${a4n(L + kw + 15)} ${yD - 8} ${a4n(L + kw + 5)} ${yD + 8}" fill="none" stroke="${M4C.ink}" stroke-width="2.4"/>` + m4dLn(L + kw + 7, xd(nd - 1) + cw / 2 + 4, yD - 27) + P.digs.map((d, i) => m4dT(xd(i), yD, String(d))).join('');
   const steps = []; let r = 0;
   for (let i = first; i < nd; i++) { const s = P.steps[i], nxt = i + 1 < nd;
-    if (s.quiet) { if (i === first) continue; steps.push({ ink: m4dT(xd(i), yQ, '0', M4C.p) + (nxt ? m4dT(xd(i + 1), Y(r - 1), String(P.digs[i + 1]), M4C.o) : ''), w: `${fmt(s.cur)} ÷ ${fmt(k)} ไม่ได้`, n: nxt ? `ใส่ 0 แล้วดึง ${P.digs[i + 1]} ลงมา` : 'ใส่ 0 ที่เหลือเป็นเศษ' }); continue; }
+    if (s.quiet) { if (i === first) continue; steps.push({ ink: m4dT(xd(i), yQ, '0', M4C.p) + (nxt ? m4dDown(xd(i + 1), yD + 10, Y(r - 1) - 24) + m4dT(xd(i + 1), Y(r - 1), String(P.digs[i + 1]), M4C.o) : ''), w: `${fmt(s.cur)} ÷ ${fmt(k)} ไม่ได้`, n: nxt ? `ใส่ 0 แล้วดึง ${P.digs[i + 1]} ลงมาต่อท้าย หารต่อ` : 'ใส่ 0 ที่เหลือเป็นเศษ' }); continue; }
     const yP = Y(r), yR = Y(r + 1), lo = i - String(s.prod).length + 1;
     if (o.trial && k >= 10) { const g = Math.min(9, Math.floor(s.cur / p4lead(k))); if (g >= 1 && g !== s.q) steps.push({ ink: m4dT(xd(i), yQ, String(g), M4C.o) + dg(g * k, i, yP, M4C.o) + (g > s.q ? o4dCross(xd(i) + cw * .9, yP - 9, 9) : ''),
       w: `ลอง ${g}: ${g} × ${fmt(k)} = ${fmt(g * k)}`, n: g > s.q ? `เกิน ${fmt(s.cur)} → ลดเป็น ${s.q}` : `เหลือ ${fmt(s.cur - g * k)} ไม่น้อยกว่า ${fmt(k)} → เพิ่มเป็น ${s.q}`, tmp: 1 }); }
     steps.push({ ink: (i === first && first > 0 ? `<path d="M${a4n(xd(0) - cw / 2 + 3)} ${yD + 8} Q${a4n((xd(0) + xd(first)) / 2)} ${yD + 15} ${a4n(xd(first) + cw / 2 - 3)} ${yD + 8}" fill="none" stroke="${M4C.p}" stroke-width="2.2"/>` : '')
-        + m4dT(xd(i), yQ, String(s.q), M4C.p) + dg(s.prod, i, yP, M4C.ink) + m4dLn(xd(lo) - cw / 2, xd(i) + cw / 2, yP + 9) + (s.rem || !nxt ? dg(s.rem, i, yR, M4C.ink) : '') + (nxt ? m4dT(xd(i + 1), yR, String(P.digs[i + 1]), M4C.o) : ''),
-      w: `${fmt(s.cur)} ÷ ${fmt(k)} ได้ ${s.q}`, n: (o.ten && k % 10 === 0 ? `คิด ${fmt(Math.floor(s.cur / 10))} ÷ ${k / 10}: ` : '') + `${s.q} × ${fmt(k)} = ${fmt(s.prod)} เหลือ ${fmt(s.rem)}` });
+        + m4dT(xd(i), yQ, String(s.q), M4C.p) + dg(s.prod, i, yP, M4C.ink) + m4dLn(xd(lo) - cw / 2, xd(i) + cw / 2, yP + 9) + (s.rem || !nxt ? dg(s.rem, i, yR, M4C.ink) : '') + (nxt ? m4dDown(xd(i + 1), yD + 10, yR - 24) + m4dT(xd(i + 1), yR, String(P.digs[i + 1]), M4C.o) : ''),
+      w: `${fmt(s.cur)} ÷ ${fmt(k)} ได้ ${s.q}`, n: (o.ten && k % 10 === 0 ? `คิด ${fmt(Math.floor(s.cur / 10))} ÷ ${k / 10}: ` : '') + `${s.q} × ${fmt(k)} = ${fmt(s.prod)} เหลือ ${fmt(s.rem)}` + (nxt ? ` · ดึง ${P.digs[i + 1]} ลงมาต่อท้าย เพื่อหารหลักถัดไป` : '') });
     r += 2; }
   steps.push({ w: `${fmt(D)} ÷ ${fmt(k)} = ${fmt(P.q)}${P.rem ? ` เศษ ${fmt(P.rem)}` : ''}`, n: P.rem ? `เศษ ${fmt(P.rem)} น้อยกว่า ${fmt(k)}` : 'หารลงตัว', ans: 1 });
   return { W, H, fig, steps, q: o.q || `หาผลหาร${P.rem ? 'และเศษ' : ''} ${fmt(D)} ÷ ${fmt(k)}`, fin: o.fin, say: o.say, dense: true }; }
@@ -38361,7 +38372,7 @@ const m4dBar = (n, lab, tot, x0 = 30, y = 120, w = 300, col = '#C9F0D9') => `<re
 /* ---------- hands-on (no steppers) ---------- */
 /* an array of marbles: drag the corner — one picture gives 2 multiplication and 2 division sentences */
 function m4dArrayPlay() { const g = 30, x0 = 60, y0 = 26;
-  return tgScene({ W: 560, H: 250, st: { r: 3, c: 4, seen: [] }, cap: '<b>ลากจุดสีชมพู</b> (มุมขวาล่าง) เพื่อเปลี่ยนจำนวนแถวและจำนวนต่อแถว',
+  return tgScene({ W: 560, H: 250, st: { r: 3, c: 4, seen: [] }, cap: '<b>ลากจุดสีชมพู</b> เปลี่ยนจำนวนแถว',
     missions: [['ทำ 4 แถว แถวละ 6', s => s.r === 4 && s.c === 6], ['ทำ 6 แถว แถวละ 4', s => s.r === 6 && s.c === 4], ['ทำให้มี 12 ลูก แบบอื่น', s => s.r * s.c === 12 && s.seen.some(x => x === `${s.r}x${s.c}`) && !(s.r === 3 && s.c === 4)]],
     svg: s => Array.from({ length: s.r * s.c }, (_, i) => m4dDot(x0 + (i % s.c) * g + g / 2, y0 + Math.floor(i / s.c) * g + g / 2, 9, i < s.c ? '#FFC24C' : '#9FD0F0')).join('') + `<rect x="${x0}" y="${y0}" width="${s.c * g}" height="${s.r * g}" rx="8" fill="none" stroke="#C9C1E4" stroke-width="2" stroke-dasharray="5 4"/>` + tgHandle(x0 + s.c * g, y0 + s.r * g, M4C.p)
       + `<text x="${x0 + 8 * g + 40}" y="70" class="g5d-h" style="font-size:20px">${s.r} × ${s.c} = ${s.r * s.c}</text><text x="${x0 + 8 * g + 40}" y="102" class="g5d-h" style="font-size:20px">${s.c} × ${s.r} = ${s.r * s.c}</text><text x="${x0 + 8 * g + 40}" y="146" class="g5d-h" style="font-size:20px;fill:${M4C.b}">${s.r * s.c} ÷ ${s.r} = ${s.c}</text><text x="${x0 + 8 * g + 40}" y="178" class="g5d-h" style="font-size:20px;fill:${M4C.b}">${s.r * s.c} ÷ ${s.c} = ${s.r}</text>`,
@@ -38369,7 +38380,7 @@ function m4dArrayPlay() { const g = 30, x0 = 60, y0 = 26;
     info: s => `${s.r} แถว แถวละ ${s.c} ลูก = <b>${s.r * s.c}</b> ลูก${r4vSep}ภาพเดียวกัน: คูณ 2 ประโยค หาร 2 ประโยค` }); }
 /* near: slide along the multiples of 54 and watch how far each one is from 4,000 */
 function m4dNearPlay() { const d = 54, T = 4000, n0 = 70, n1 = 79, X = n => 50 + (n - n0) * 50;
-  return tgScene({ W: 560, H: 250, st: { n: 71, seen: [] }, cap: `<b>ลากจุดสีชมพู</b>ไปตามจำนวนที่คูณกับ ${d} — ผลคูณใดใกล้ ${fmt(T)} ที่สุด`,
+  return tgScene({ W: 560, H: 250, st: { n: 71, seen: [] }, cap: `<b>ลากจุดสีชมพู</b> — ผลคูณใดใกล้ ${fmt(T)} ที่สุด`,
     missions: [['ลองผลคูณที่น้อยกว่า 4,000', s => s.seen.some(n => n * d < T)], ['ลองผลคูณที่มากกว่า 4,000', s => s.seen.some(n => n * d > T)], ['หาผลคูณที่ใกล้ที่สุด', s => s.n === p4bestN(d, T)]],
     svg: s => `<path d="M30 150 H530" stroke="${M4C.ink}" stroke-width="2.4"/>` + Array.from({ length: n1 - n0 + 1 }, (_, i) => { const n = n0 + i, on = n === s.n; return `<path d="M${X(n)} 142 V158" stroke="${M4C.ink}" stroke-width="2"/><text x="${X(n)}" y="182" class="g5d-s" text-anchor="middle" style="font-size:14px">${n}</text><text x="${X(n)}" y="${i % 2 ? 132 : 116}" class="g5d-s" text-anchor="middle" style="font-size:12px;fill:${on ? M4C.p : '#8A80B0'}">${fmt(n * d)}</text>`; }).join('')
       + `<path d="M${a4n(X(n0) + (T - n0 * d) / d * 50)} 60 V170" stroke="${M4C.g}" stroke-width="2.6" stroke-dasharray="6 4"/><text x="${a4n(X(n0) + (T - n0 * d) / d * 50)}" y="52" class="g5d-h" text-anchor="middle" style="fill:${M4C.g};font-size:16px">${fmt(T)}</text>` + tgHandle(X(s.n), 150, M4C.p) + `<text x="280" y="226" class="g5d-h" text-anchor="middle" style="font-size:18px">${s.n} × ${d} = ${fmt(s.n * d)} (ห่าง ${fmt(Math.abs(s.n * d - T))})</text>`,
@@ -42082,7 +42093,7 @@ const K1D_TEACH = {
       k1dB('ความชัน = y เปลี่ยน ÷ x เปลี่ยน', [[P.s + k1Line(P, 2, -1, K1C.b), 'เส้นตรง y = 2x − 1'], [k1Dot(P, 1, 1, K1C.p, 'A', -10, -6, 6.5) + k1Dot(P, 2, 3, K1C.p, 'B', -10, -6, 6.5), 'เลือกสองจุดบนเส้น A(1, 1) และ B(2, 3)'], [k1dArrow(P.X(1), P.Y(1), P.X(2), P.Y(1), K1C.o) + k1T(P.X(1.5), P.Y(1) + 18, 'x +1', K1C.o, 'k1l'), 'ไปทางขวา 1 (x เปลี่ยน 1)'], [k1dArrow(P.X(2), P.Y(1), P.X(2), P.Y(3), K1C.g) + k1T(P.X(2) + 8, P.Y(2) + 5, 'y +2', K1C.g, 'k1l', 'start'), 'ขึ้นไป 2 (y เปลี่ยน 2)'], [k1T(P.X(0.55), P.Y(-2.1), 'ความชัน', K1C.p, 'k1big', 'start') + k1T(P.X(0.55), P.Y(-3.2), '= 2 ÷ 1 = 2', K1C.p, 'k1big', 'start'), '<b>ความชัน = 2 ÷ 1 = 2</b> ขวา 1 ขึ้น 2']], `ความชัน = <b>การเปลี่ยนแปลงของ y ÷ การเปลี่ยนแปลงของ x</b>`),
       k1dB('ทิศทางและความชัน', [[P.s + k1Line(P, 2, 0, K1C.b, 2.6, 'y = 2x'), 'ความชัน 2: ลาดขึ้น ชันมาก'], [k1Line(P, 0.5, 0, K1C.g, 2.6, 'y = 0.5x'), 'ความชัน 0.5: ลาดขึ้น ชันน้อย'], [k1Line(P, -1, 0, K1C.p, 2.6, 'y = −x'), 'ความชัน<b>ติดลบ</b>: ลาดลงไปทางขวา'], [k1Line(P, 0, 3, K1C.o, 2.6, ['y = 3', -4.85, 2.3]), 'ความชัน 0: <b>แนวนอน</b>']], `บวก = ลาดขึ้น · ลบ = ลาดลง · 0 = แนวนอน · ค่ายิ่งมากยิ่งชัน`.replace(/ · /g, ', ')),
       T('<b>ลงมือเอง</b> — ลากจุด B ดูความชัน', 'ลงมือเอง ลากจุด B ดูความชัน', el => { const Q = k1Plane({ W: 420, H: 280, xr: [-5, 5], yr: [-4, 4] }), A = [-1, -1], sl = s => s[0] === A[0] ? null : (s[1] - A[1]) / (s[0] - A[0]);
-        el.classList.add('k1pg'); el.append(tgScene({ W: 420, H: 280, st: [2, 1], cap: 'จุด A อยู่ที่ (−1, −1) <b>ลากจุด B</b> ให้ได้ความชันตามภารกิจ', missions: [['ความชัน = 2', s => sl(s) === 2], ['ความชัน = −1', s => sl(s) === -1], ['ความชัน = 0 (แนวนอน)', s => sl(s) === 0 && s[0] !== A[0]]],
+        el.classList.add('k1pg'); el.append(tgScene({ W: 420, H: 280, st: [2, 1], cap: '<b>ลากจุด B</b> ให้ได้ความชันตามภารกิจ', missions: [['ความชัน = 2', s => sl(s) === 2], ['ความชัน = −1', s => sl(s) === -1], ['ความชัน = 0 (แนวนอน)', s => sl(s) === 0 && s[0] !== A[0]]],
           svg: s => Q.s + (s[0] !== A[0] ? k1Line(Q, sl(s), A[1] - sl(s) * A[0], K1C.b) + `<path d="M${a4n(Q.X(A[0]))} ${a4n(Q.Y(A[1]))} H${a4n(Q.X(s[0]))} V${a4n(Q.Y(s[1]))}" stroke="${K1C.o}" stroke-width="2.4" stroke-dasharray="5 4" fill="none"/>` : '') + k1Dot(Q, A[0], A[1], K1C.p, 'A', -10, 16, 7) + tgHandle(Q.X(s[0]), Q.Y(s[1])) + k1T(Q.X(s[0]) + 14, Q.Y(s[1]) - 12, 'B', K1C.o, 'k1l', 'start'),
           drag: p => { const s = Q.snap(p[0], p[1]); return s[0] === A[0] && s[1] === A[1] ? null : s; }, info: s => s[0] === A[0] ? 'x เปลี่ยน 0 — เส้นตั้ง ยังหาความชันไม่ได้' : `x เปลี่ยน <b class="num">${k1N(s[0] - A[0])}</b>${r4vSep}y เปลี่ยน <b class="num">${k1N(s[1] - A[1])}</b>${r4vSep}ความชัน = <b class="num">${(s[1] - A[1]) % (s[0] - A[0]) === 0 ? k1N(sl(s)) : `${k1N(s[1] - A[1])}/${k1N(s[0] - A[0])}`}</b>` })); }),
       r4dShow('ความชันจากสองจุด', e1dEq([{ e: '(1,~2)~และ~(4,~8)' }, { e: 'y~เปลี่ยน = 8 − 2 = !6', w: 'ผลต่างของ y', n: 'ตัวหลัง − ตัวหน้า' }, { e: 'x~เปลี่ยน = 4 − 1 = ^3', w: 'ผลต่างของ x', n: 'ลำดับเดียวกัน' }, { e: 'ความชัน = {!6|^3} = *2', w: 'ความชัน = 2', n: 'y เปลี่ยน ÷ x เปลี่ยน', ans: 1 }],
@@ -58147,7 +58158,14 @@ function h6dChip(cap, vals, draw, o = {}) {
   let nx = 0; const lockUp = () => { if (o.order) row.querySelectorAll('.h6-chip').forEach((b, i) => b.classList.toggle('h6-wait', i > nx)); };
   const pick = v => { if (o.order) { const i = vals.indexOf(v); if (i > nx) { sfx.no(); out.innerHTML = `<b style="color:#C43A4F">${o.order}</b>`; return; } if (i === nx) nx++; lockUp(); } /* v466 (ผู้ใช้ขอ): บังคับแตะตามลำดับ เช่น เริ่มที่หลักหน่วย */ row.querySelectorAll('.h6-chip').forEach(b => b.classList.toggle('on', +b.dataset.v === v)); const r = draw(v); paint(r); if (r.ok) sfx.ok(); else sfx.no(); if (r.done && !done) { done = true; teachDone(pic); } };
   vals.forEach(v => row.append(h('button', { class: 'h6-chip', 'data-v': v, onclick: e => { e.stopPropagation(); pick(v); } }, o.lab ? o.lab(v) : String(v))));
-  paint(draw(null)); lockUp(); return h('div', { class: 'colstack h6d-hand' }, h6wait(), h('div', { class: 'cap', html: cap }), pic, row, out); }
+  paint(draw(null)); lockUp(); const capEl = h('div', { class: 'cap', html: cap }); h6dDupCut(capEl); return h('div', { class: 'colstack h6d-hand' }, h6wait(), capEl, pic, row, out); }
+/* v497 (ผู้ใช้ขอ): คำสั่งใต้หัวข้อที่ซ้ำกับที่ Stella พูด → ตัดส่วนที่ซ้ำออก (ซ้ำทั้งหมด = ไม่แสดง) */
+function h6dDupCut(el) { const T = String(window.__teachT || '').replace(/<[^>]+>/g, '').replace(/^\s*ลงมือเอง\s*[—•·-]?\s*/, '').replace(/\s+/g, ''), C = el.textContent.replace(/\s+/g, ''); if (T.length < 4) return;
+  if (!C.startsWith(T) && C.endsWith(T)) { let k = T.length; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), ns = []; while (tw.nextNode()) ns.push(tw.currentNode); for (const n of ns.reverse()) { if (k <= 0) break; let s = n.nodeValue, i = s.length; while (i > 0 && k > 0) { if (!/\s/.test(s[i - 1])) k--; i--; } n.nodeValue = s.slice(0, i); } el.innerHTML = el.innerHTML.replace(/(\s|—|·|:|<b><\/b>)+$/, ''); return; }
+  if (!C.startsWith(T)) return;
+  let k = T.length; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  for (const n of nodes) { if (k <= 0) break; let s = n.nodeValue, i = 0; while (i < s.length && k > 0) { if (!/\s/.test(s[i])) k--; i++; } n.nodeValue = s.slice(i); }
+  if (el.textContent.replace(/[\s—•·:-]+/g, '').length < 2) el.style.display = 'none'; else el.innerHTML = el.innerHTML.replace(/^(\s|—|·|:|<b><\/b>)+/, ''); }
 /* short division as on paper: divisor at the left, a line under each row · in ค.ร.น. the numbers that are not divided come down (orange) */
 function h6dLad(nums, divs, o = {}) {
   const n = nums.length, cw = o.cw || 58, cx = o.cx || 210, x0 = cx - (n - 1) * cw / 2, X = i => x0 + i * cw, dx = x0 - cw / 2 - 18, y0 = o.y0 || 44, rh = o.rh || 36, Y = k => y0 + k * rh, cls = o.cls || 'r4d-big';
@@ -74477,10 +74495,10 @@ Object.assign(AD1_GAMES, {
    → ② ทำให้ดู (ดินสอ f6dEq) → ③ ลองทำ · แทนการ์ดรู้จัก (lrnBoard) picWalk และ "ลองทำเอง" · วางต่อจาก p2dd.js · ใช้ tm3dClk ของ ป.3 และ w3dSet/w3dTry
    ========================================================= */
 /* month calendar in SVG: o.hl = dates ringed · o.wd = weekday column shaded · o.row = week row shaded */
-const t2dCal = (m, y, o = {}, x = 0, y0 = 0, k = 1) => { const n = tkDays(m, y), f = tkFirst(m, y), cw = 46, rh = 30; let s = `<rect data-cbkeep="1" x="0" y="0" width="${cw * 7}" height="30" rx="8" fill="#FF7B86"/>` + h6dT(cw * 3.5, 21, `${TK_MON[m]} พ.ศ. ${y}`, '#fff', 'r4d-sm');
+const t2dCal = (m, y, o = {}, x = 0, y0 = 0, k = 1) => { const n = tkDays(m, y), f = tkFirst(m, y), cw = 46, rh = 30; let s = `<rect data-cbkeep="1" x="0" y="0" width="${cw * 7}" height="30" rx="8" fill="#D94456"/>` + h6dT(cw * 3.5, 21, `${TK_MON[m]} พ.ศ. ${y}`, '#fff', 'r4d-sm');
   if (o.wd != null) s += `<rect x="${o.wd * cw + 2}" y="34" width="${cw - 4}" height="${rh * (Math.ceil((f + n) / 7) + 1)}" rx="8" fill="${H6C.y}"/>`;
   if (o.row != null) s += `<rect x="0" y="${34 + rh * (o.row + 1)}" width="${cw * 7}" height="${rh - 2}" rx="8" fill="${H6C.sky}"/>`;
-  TK_WD.forEach((w, i) => { s += h6dT(i * cw + cw / 2, 56, w, TK_WC[i], 'r4d-sm'); });
+  TK_WD.forEach((w, i) => { s += `<rect data-cbkeep="1" x="${i * cw + 2}" y="36" width="${cw - 4}" height="26" rx="6" fill="${TK_WC[i]}"/>` + h6dT(i * cw + cw / 2, 55, w, '#fff', 'r4d-sm t2d-wd'); }); /* v497: หัวช่องวันสีสด ตัวขาว แบบปฏิทินหน้าลงมือเอง */
   for (let d = 1; d <= n; d++) { const c = (f + d - 1) % 7, r = Math.floor((f + d - 1) / 7), cx = c * cw + cw / 2, cy = 56 + rh * (r + 1); s += h6dT(cx, cy, String(d), H6C.ink, 'r4d-sm') + ((o.hl || []).includes(d) ? `<circle cx="${cx}" cy="${cy - 6}" r="14" fill="none" stroke="${H6C.p}" stroke-width="2.4"/>` : ''); }
   return `<g transform="translate(${a4n(x)} ${a4n(y0)}) scale(${k})">${s}</g>`; };
 const t2dDig = (h, m, x, y, k = 1, col) => s9dG(tkDigSVG(h, m, col), x, y, k);
@@ -76714,7 +76732,7 @@ function pgdTapSeq(list) {
 
 /* ---------- ลงมือเอง: ลากจุด B (ซ้าย–ขวา) และจุด A (ขึ้น–ลง) — สี่เหลี่ยมจัตุรัสบนด้านทั้งสามโต/เล็กตาม ---------- */
 function pgdSqSim() { const U = 20, O = [30 + 6 * U, 20 + 12 * U], W = 30 + 18 * U + 24, H = 20 + 18 * U + 16;
-  return tgScene({ W, H, st: { a: 4, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> เปลี่ยนความยาวด้านประกอบมุมฉาก แล้วดูพื้นที่ของสี่เหลี่ยมจัตุรัสทั้งสามรูป',
+  return tgScene({ W, H, st: { a: 4, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> เปลี่ยนด้านประกอบมุมฉาก',
     svg: st => { const T = pgTri({ pts: { C: [0, 0], B: [st.a, 0], A: [0, st.b] }, org: O, scale: U, sq: true, grid: true, W, H });
       const ar = k => { const c = T.sqC(k), v = k === 'a' ? st.a * st.a : k === 'b' ? st.b * st.b : st.a * st.a + st.b * st.b; return pgTx(c[0], c[1] + 9, v, PGC.ink, 'pg-ar'); };
       return pgdGridBg(O[0] - 6 * U, O[1] - 12 * U, O[0] + 12 * U, O[1] + 6 * U, U) + T.inner + ar('a') + ar('b') + ar('c') + pgdHandle(T.S.B[0], T.S.B[1]) + pgdHandle(T.S.A[0], T.S.A[1]); },
@@ -76725,7 +76743,7 @@ function pgdSqSim() { const U = 20, O = [30 + 6 * U, 20 + 12 * U], W = 30 + 18 *
 
 /* ---------- ลงมือเอง: ลากจุดบนตาราง — ความยาวด้านตรงข้ามมุมฉาก c คำนวณสด ---------- */
 function pgdHypSim() { const U = 26, O = [50, 268], W = 50 + 10 * U + 40, H = 314;
-  return tgScene({ W, H, st: { a: 2, b: 2 }, cap: 'ลาก<b>จุดสีส้ม</b> บนตาราง (ช่องละ 1 หน่วย) ดูความยาวด้านตรงข้ามมุมฉาก',
+  return tgScene({ W, H, st: { a: 2, b: 2 }, cap: 'ลาก<b>จุดสีส้ม</b> ดูด้านตรงข้ามมุมฉาก',
     svg: st => { const T = pgTri({ pts: { C: [0, 0], B: [st.a, 0], A: [0, st.b] }, org: O, scale: U, W, H, lab: { a: String(st.a), b: String(st.b), c: 'c' }, col: true });
       return pgdGridBg(O[0], O[1] - 9 * U, O[0] + 10 * U, O[1], U) + T.inner + pgdHandle(T.S.B[0], T.S.B[1]) + pgdHandle(T.S.A[0], T.S.A[1]); },
     drag: (p, st) => { const g = pgdGrab(st, p, { B: [O[0] + st.a * U, O[1]], A: [O[0], O[1] - st.b * U] }), n = { ...st, ...g };
@@ -76735,7 +76753,7 @@ function pgdHypSim() { const U = 26, O = [50, 268], W = 50 + 10 * U + 40, H = 31
 
 /* ---------- ลงมือเอง: บันไดยาว 10 ม. ลากเชิงบันได — ความสูงเปลี่ยนตาม (b² = 10² − a²) ---------- */
 function pgdLadderSim() { const U = 26, G = 290, Wx = 330, W = 420, H = 320;
-  return tgScene({ W, H, st: { a: 3 }, cap: 'ลาก<b>เชิงบันได</b> (จุดสีส้ม) เข้า–ออกจากกำแพง บันไดยาว 10 เมตรเสมอ',
+  return tgScene({ W, H, st: { a: 3 }, cap: 'ลาก<b>เชิงบันได</b> — บันไดยาว 10 ม. เสมอ',
     svg: st => { const b = Math.sqrt(100 - st.a * st.a), F = [Wx - st.a * U, G], T = [Wx, G - b * U];
       let s = `<path d="M10 ${G} H410" stroke="#B9A98A" stroke-width="4"/><rect x="${Wx}" y="20" width="40" height="${G - 20}" fill="#E7DDF6" stroke="#B7AED3" stroke-width="2"/>`;
       for (let x = 0; x <= 9; x++) s += `<path d="M${Wx - x * U} ${G} v8" stroke="#9C93BE" stroke-width="1.4"/>` + pgdT(Wx - x * U, G + 24, x, '#8E86B0', 'r4d-sm');
@@ -76748,7 +76766,7 @@ function pgdLadderSim() { const U = 26, G = 290, Wx = 330, W = 420, H = 320;
 
 /* ---------- ลงมือเอง: บานพับ — ด้าน 3 กับ 4 คงที่ ลากเปิดมุม C แล้วเทียบ c² กับ 3² + 4² = 25 ---------- */
 function pgdHingeSim() { const U = 46, O = [190, 250], W = 420, H = 300;
-  return tgScene({ W, H, st: { d: 60 }, cap: 'ลาก<b>จุดสีส้ม</b> เปิด–หุบมุม C ด้าน CA ยาว 3 และ CB ยาว 4 เท่าเดิม',
+  return tgScene({ W, H, st: { d: 60 }, cap: 'ลาก<b>จุดสีส้ม</b> เปิด–หุบมุม C',
     svg: st => { const r = st.d * Math.PI / 180, A = [O[0] + 3 * U * Math.cos(r), O[1] - 3 * U * Math.sin(r)], B = [O[0] + 4 * U, O[1]], c2 = 25 - 24 * Math.cos(r), kd = Math.abs(st.d - 90) < .1 ? 0 : st.d < 90 ? 1 : 2, col = [H6C.g, H6C.b, H6C.p][kd];
       let s = `<path d="M${O[0]} ${O[1]} L${a4n(B[0])} ${B[1]} L${a4n(A[0])} ${a4n(A[1])} Z" fill="${PGC.fill}" stroke="${PGC.ink}" stroke-width="3" stroke-linejoin="round"/><path d="M${a4n(A[0])} ${a4n(A[1])} L${a4n(B[0])} ${B[1]}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`;
       s += kd === 0 ? `<path d="M${O[0] + 16} ${O[1]} V${O[1] - 16} H${O[0]}" fill="none" stroke="${PGC.ink}" stroke-width="2.2"/>` : `<path d="M${O[0] + 30} ${O[1]} A30 30 0 0 0 ${a4n(O[0] + 30 * Math.cos(r))} ${a4n(O[1] - 30 * Math.sin(r))}" fill="none" stroke="${col}" stroke-width="3"/>`;
@@ -76762,7 +76780,7 @@ function pgdHingeSim() { const U = 46, O = [190, 250], W = 420, H = 300;
 
 /* ---------- ลงมือเอง: ลากมุมสี่เหลี่ยมผืนผ้า — เส้นทแยงมุมยาวเท่าใด ---------- */
 function pgdRectSim() { const U = 26, O = [40, 262], W = 40 + 13 * U + 30, H = 290;
-  return tgScene({ W, H, st: { w: 4, h: 2 }, cap: 'ลาก<b>มุมสีส้ม</b> เปลี่ยนความกว้างและความยาว ดูเส้นทแยงมุม',
+  return tgScene({ W, H, st: { w: 4, h: 2 }, cap: 'ลาก<b>มุมสีส้ม</b> ดูเส้นทแยงมุม',
     svg: st => { const x1 = O[0] + st.w * U, y1 = O[1] - st.h * U;
       return pgdGridBg(O[0], O[1] - 9 * U, O[0] + 13 * U, O[1], U) + `<rect x="${O[0]}" y="${a4n(y1)}" width="${st.w * U}" height="${st.h * U}" fill="${PGC.fill}" stroke="${PGC.ink}" stroke-width="3"/><path d="M${O[0]} ${O[1]} L${a4n(x1)} ${a4n(y1)}" stroke="${PGC.c}" stroke-width="4"/>` + pgRA(x1, O[1], -1, -1)
         + pgTx((O[0] + x1) / 2, O[1] - 10, st.w, PGC.ink, 'tg-sv') + pgTx(x1 + 10, (O[1] + y1) / 2 + 8, st.h, PGC.ink, 'tg-sv', 'start') + pgdHandle(x1, y1); },
@@ -76772,7 +76790,7 @@ function pgdRectSim() { const U = 26, O = [40, 262], W = 40 + 13 * U + 30, H = 2
 
 /* ---------- ลงมือเอง: แผนที่ — ลากปลายทาง เทียบระยะที่เดินจริงกับระยะเส้นตรง ---------- */
 function pgdWalkSim() { const U = 26, O = [44, 262], W = 44 + 13 * U + 34, H = 292;
-  return tgScene({ W, H, st: { e: 2, n: 2 }, cap: 'ลาก<b>ธงปลายทาง</b> (ช่องละ 1 กม.) เดินไปทางตะวันออกก่อน แล้วเลี้ยวขึ้นเหนือ',
+  return tgScene({ W, H, st: { e: 2, n: 2 }, cap: 'ลาก<b>ธงปลายทาง</b> (ช่องละ 1 กม.)',
     svg: st => { const X = O[0] + st.e * U, Y = O[1] - st.n * U;
       return `<rect x="${O[0] - 20}" y="${O[1] - 9 * U - 14}" width="${13 * U + 40}" height="${9 * U + 34}" rx="12" fill="#F2F7EC"/>` + pgdGridBg(O[0], O[1] - 9 * U, O[0] + 13 * U, O[1], U)
         + `<path d="M${O[0]} ${O[1]} H${X} V${Y}" fill="none" stroke="${H6C.o}" stroke-width="5" stroke-linejoin="round"/><path d="M${O[0]} ${O[1]} L${X} ${Y}" stroke="${H6C.p}" stroke-width="3.4" stroke-dasharray="8 6"/>`
@@ -77019,7 +77037,7 @@ function rjdOrder(cap, items) {
 
 /* ---------- ลงมือเอง: ลากจุดบนเส้นจำนวนไปที่ √n (pw = 2) หรือ ∛n (pw = 3) ---------- */
 function rjdNLDrag(n, pw = 2, hi = 8) { const W = 460, H = 180, x0 = 30, x1 = W - 30, y = 90, X = v => x0 + v * (x1 - x0) / hi, V = x => Math.max(0, Math.min(hi, Math.round((x - x0) / (x1 - x0) * hi * 10) / 10)), r = n ** (1 / pw), lo = Math.floor(r + 1e-9), sym = pw === 2 ? '√' : '∛', sup = pw === 2 ? '²' : '³';
-  return tgScene({ W, H, st: { v: .5 }, cap: `ลาก<b>จุดสีส้ม</b> ไปที่ตำแหน่งของ <b>${sym}${n}</b> บนเส้นจำนวน (ปรับทีละ 0.1 · ตัวเลขในวงเล็บ = จำนวนนั้นยกกำลัง${pw === 2 ? 'สอง' : 'สาม'})`,
+  return tgScene({ W, H, st: { v: .5 }, cap: `ลาก<b>จุดสีส้ม</b> ไปที่ <b>${sym}${n}</b>`,
     svg: st => { let s = `<path d="M${x0 - 12} ${y} H${x1 + 12}" stroke="#2B2550" stroke-width="2.6"/>`;
       for (let k = 0; k <= hi * 10; k++) { const v = k / 10, big = k % 10 === 0; s += `<path d="M${a4n(X(v))} ${y - (big ? 10 : 4)} V${y + (big ? 10 : 4)}" stroke="#2B2550" stroke-width="${big ? 2 : .9}"/>` + (big ? pgTx(X(v), y + 34, v, '#2B2550', 'tg-sv') + pgTx(X(v), y + 58, `(${v ** pw})`, '#8E86B0', 'r4d-sm') : ''); }
       s += `<path d="M${a4n(X(lo))} ${y - 22} H${a4n(X(lo + 1))}" stroke="${H6C.g}" stroke-width="5" opacity="${st.ok1 ? .7 : 0}"/>`;
@@ -77030,7 +77048,7 @@ function rjdNLDrag(n, pw = 2, hi = 8) { const W = 460, H = 180, x0 = 30, x1 = W 
 
 /* ---------- ลงมือเอง: ลากมุมสี่เหลี่ยมจัตุรัส (ด้านทีละ 0.5) — พื้นที่ = ด้าน² ---------- */
 function rjdSquareSim() { const U = 26, O = [40, 286], W = 40 + 10 * U + 150, H = 306;
-  return tgScene({ W, H, st: { s: 2 }, cap: 'ลาก<b>มุมสีส้ม</b> เปลี่ยนความยาวด้าน (ช่องละ 1 หน่วย) ดูพื้นที่ แล้วกลับกัน: รู้พื้นที่ หาด้าน',
+  return tgScene({ W, H, st: { s: 2 }, cap: 'ลาก<b>มุมสีส้ม</b> — รู้พื้นที่ หาด้าน',
     svg: st => { const a = st.s * U; return pgdGridBg(O[0], O[1] - 10 * U, O[0] + 10 * U, O[1], U) + `<rect x="${O[0]}" y="${a4n(O[1] - a)}" width="${a4n(a)}" height="${a4n(a)}" fill="#D6EAFA" fill-opacity=".85" stroke="${H6C.b}" stroke-width="3"/>`
       + pgTx(O[0] + a / 2, O[1] - a / 2 + 9, rjN(st.s * st.s), '#2B2550', 'pg-ar') + pgTx(O[0] + a / 2, O[1] + 2 - 8, '', '#2B2550') + pgTx(O[0] + 10 * U + 72, 60, `ด้าน = ${rjN(st.s)}`, H6C.p, 'tg-sv') + pgTx(O[0] + 10 * U + 72, 100, `พื้นที่ = ${rjN(st.s * st.s)}`, H6C.b, 'tg-sv') + pgdHandle(O[0] + a, O[1] - a); },
     drag: (p, st) => ({ s: Math.max(.5, Math.min(10, Math.round(Math.max(p[0] - O[0], O[1] - p[1]) / U * 2) / 2)) }),
@@ -77248,7 +77266,7 @@ function cydBoxSim() { const U = 36, ox = 50, oy = 262, dz = [U * .55, -U * .42]
   const quad = (a, b, c, d, fill) => `<path d="M${f(a)} L${f(b)} L${f(c)} L${f(d)} Z" fill="${fill}" stroke="#2B2550" stroke-width="1.3" stroke-linejoin="round"/>`;
   const hs = st => ({ l: P(st.nl, 0, 0), h: P(0, st.nh, 0), w: P(st.nl, 0, st.nw) }), dl = Math.hypot(...dz);
   let first = null;
-  return tgScene({ W, H, st: { nl: 3, nw: 2, nh: 1 } /* st.h, st.t ใช้โดย pgdGrab */, cap: 'ลาก<b>จุดสีส้ม</b> 3 จุด เปลี่ยน <b>ยาว</b> <b>กว้าง</b> และ<b>สูง</b> ของกล่อง แล้วนับลูกบาศก์หน่วยที่บรรจุได้',
+  return tgScene({ W, H, st: { nl: 3, nw: 2, nh: 1 } /* st.h, st.t ใช้โดย pgdGrab */, cap: 'ลาก<b>จุดสีส้ม</b> เปลี่ยน <b>ยาว กว้าง สูง</b>',
     svg: st => { let s = '';
       for (let z = st.nw - 1; z >= 0; z--) for (let y = 0; y < st.nh; y++) for (let x = 0; x < st.nl; x++) { const c = y === 0 ? ['#FFD49A', '#FFE7C4', '#F4B567'] : ['#9FD0F0', '#D3ECFB', '#79B6E0'];
         s += quad(P(x, y, z), P(x + 1, y, z), P(x + 1, y + 1, z), P(x, y + 1, z), c[0]) + quad(P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1), c[1]) + quad(P(x + 1, y, z), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x + 1, y + 1, z), c[2]); }
@@ -77266,7 +77284,7 @@ function cydBoxSim() { const U = 36, ox = 50, oy = 262, dz = [U * .55, -U * .42]
 /* ---------- ลงมือเอง ③: ลอกฉลากทรงกระบอกออกมาเป็นสี่เหลี่ยมผืนผ้า — ยาวเท่าเส้นรอบวง (ลากปลายแผ่น / ลากรัศมี) ---------- */
 function cydUnroll() { const s = 5, Hc = 20, cx = 110, yT = 56, Hp = Hc * s, yB = yT + Hp, W = 510, H = 230, C = r => 2 * 22 / 7 * r;
   const hs = st => { const R = st.r * s; return { e: [cx + R + st.u * C(st.r) * s, (yT + yB) / 2], r: [cx + R, yT] }; };
-  return tgScene({ W, H, st: { r: 7, u: 0, seen: [] }, cap: 'ลาก<b>จุดสีส้ม</b> ที่ปลายฉลาก ลอกฉลากรอบกระป๋องออกมา · ลาก<b>จุดสีฟ้า</b> เปลี่ยนรัศมี (สูง 20 ซม. เสมอ)',
+  return tgScene({ W, H, st: { r: 7, u: 0, seen: [] }, cap: 'ลาก<b>จุดสีส้ม</b> ลอกฉลาก · ลาก<b>จุดสีฟ้า</b> เปลี่ยนรัศมี',
     svg: st => { const R = st.r * s, ry = R * .3, x0 = cx + R, w = st.u * C(st.r) * s; let g = '';
       g += `<path d="M${a4n(cx - R)} ${yT} V${yB} A${a4n(R)} ${a4n(ry)} 0 0 0 ${a4n(cx + R)} ${yB} V${yT} Z" fill="#E8E4F4" stroke="#2B2550" stroke-width="2.4"/>`;
       g += `<path d="M${a4n(cx - R)} ${yT} V${yB} A${a4n(R)} ${a4n(ry)} 0 0 0 ${a4n(cx + R)} ${yB} V${yT} Z" fill="${CYD.side}" fill-opacity="${a4n(1 - st.u)}" stroke="none"/>`;
@@ -77560,14 +77578,14 @@ function txdSlide0(missions, cap) { const T0 = [[-4, -3], [-1, -3], [-3, 0]], r 
 function txdMirror(...a) { return txdBig(txdMirror0(...a)); }
 function txdMirror0(dir = 'v', missions, T0 = [[-5, 1], [-2, 1], [-4, 4]]) { const r = 6, P = k1Plane({ W: 400, H: 400, xr: [-r, r], yr: [-r, r], xl: 2, yl: 2 }), f = k => dir === 'v' ? TX.vx(k) : TX.hy(k);
   const hpos = k => dir === 'v' ? [P.X(k), P.Y(r - .5)] : [P.X(r - .5), P.Y(k)];
-  return tgScene({ W: 400, H: 400, st: { k: dir === 'v' ? -.5 : -1 }, cap: `ลาก<b>จุดสีส้ม</b> เลื่อน<b>เส้นกระจก</b> (เส้นสีม่วง ${dir === 'v' ? 'แนวตั้ง' : 'แนวนอน'}) ดูภาพที่ได้ และระยะของแต่ละจุดจากเส้นกระจก`,
+  return tgScene({ W: 400, H: 400, st: { k: dir === 'v' ? -.5 : -1 }, cap: `ลาก<b>จุดสีส้ม</b> เลื่อน<b>เส้นกระจก</b> (สีม่วง)`,
     svg: st => { const I = T0.map(f(st.k)); let s = P.s + txLine(P, dir === 'v' ? 'x' : 'y', st.k);
       T0.forEach((p, i) => { const q = I[i], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], d = Math.abs(dir === 'v' ? p[0] - st.k : p[1] - st.k);
         if (d) { s += `<path d="M${a4n(P.X(p[0]))} ${a4n(P.Y(p[1]))} L${a4n(P.X(q[0]))} ${a4n(P.Y(q[1]))}" stroke="${TXC.c}" stroke-width="1.8" stroke-dasharray="4 4"/>`;
           if (i < 2 && d >= 1) s += txT(P.X((p[0] + m[0]) / 2), P.Y((p[1] + m[1]) / 2) - 6, txN(d), TXC.c, 'tx-lb') + txT(P.X((q[0] + m[0]) / 2), P.Y((q[1] + m[1]) / 2) - 6, txN(d), TXC.c, 'tx-lb'); } });
       s += txPoly(P, T0, TXC.a, TXC.af, ['A', 'B', 'C']) + txPoly(P, I, TXC.b, TXC.bf, ['A′', 'B′', 'C′']); const h0 = hpos(st.k); return s + pgdHandle(h0[0], h0[1]); },
     drag: (p, st) => { const k = Math.max(-r + 1, Math.min(r - 1, Math.round(((dir === 'v' ? (p[0] - P.X(0)) / P.ux : (P.Y(0) - p[1]) / P.uy)) * 2) / 2)); return txIn(T0.map(f(k)), r) ? { ...st, ...pgdGrab(st, p, { k: hpos(st.k) }), k } : null; },
-    info: st => `เส้นกระจก ${dir === 'v' ? 'x' : 'y'} = ${txN(st.k)}&emsp;${txdPts(T0.map(f(st.k)))}&emsp;จุดคู่กันห่างจากเส้นเท่ากันเสมอ`, missions }); }
+    info: st => `เส้นกระจก ${dir === 'v' ? 'x' : 'y'} = ${txN(st.k)}&emsp;${txdPts(T0.map(f(st.k)))}`, missions }); }
 
 /* ---------- ลงมือเอง ③: Rotation Machine — ลากจุดหมุน เลือกมุมและทิศ ดูเส้นทางการหมุน (หมุนให้ดูทีละนิด) ---------- */
 function txdSpin(missions, o = {}) { const T0 = o.T0 || [[1, 1], [4, 1], [1, 3]], r = 6, W = 400, H = 400, P = k1Plane({ W, H, xr: [-r, r], yr: [-r, r], xl: 2, yl: 2 });
@@ -77805,7 +77823,7 @@ function pndMinus(rounds) {
 function pndArea(missions) { return txdBig(pndArea0(missions)); }
 function pndArea0(missions) { const O = [70, 46], X = 190, U = 30, W = 520, H = 440;
   const hs = st => ({ a: [O[0] + X + st.a * U, O[1] + (X + st.b * U) / 2], b: [O[0] + (X + st.a * U) / 2, O[1] + X + st.b * U] });
-  return tgScene({ W, H, st: { a: 2, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> ที่ขอบขวาและขอบล่าง เปลี่ยนตัวเลขในวงเล็บ ดูพื้นที่ทั้ง 4 ส่วนของ (x + a)(x + b)',
+  return tgScene({ W, H, st: { a: 2, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> เปลี่ยนตัวเลขในวงเล็บ',
     svg: st => { const a = st.a, b = st.b, x1 = O[0] + X, y1 = O[1] + X, x2 = x1 + a * U, y2 = y1 + b * U; let s = '';
       s += `<rect x="${O[0]}" y="${O[1]}" width="${X}" height="${X}" fill="#CFE3F7" stroke="#2B2550" stroke-width="2"/>` + `<rect x="${x1}" y="${O[1]}" width="${a * U}" height="${X}" fill="#CDEEDD" stroke="#2B2550" stroke-width="2"/>` + `<rect x="${O[0]}" y="${y1}" width="${X}" height="${b * U}" fill="#CDEEDD" stroke="#2B2550" stroke-width="2"/>` + `<rect x="${x1}" y="${y1}" width="${a * U}" height="${b * U}" fill="#FFE3B8" stroke="#2B2550" stroke-width="2"/>`;
       for (let i = 1; i < a; i++) s += `<path d="M${x1 + i * U} ${O[1]} V${y2}" stroke="#2B2550" stroke-width=".8" opacity=".5"/>`; for (let j = 1; j < b; j++) s += `<path d="M${O[0]} ${y1 + j * U} H${x2}" stroke="#2B2550" stroke-width=".8" opacity=".5"/>`;
@@ -78056,7 +78074,7 @@ const CGD_BUILD = (() => { const r = d => d * Math.PI / 180, aB = 50, aC = 60, a
 function cgdBuild(kind) { const K = CGD_BUILD[kind], W = 440, H = 440, B = CGD_B, C = cgdPx([6, 0]);
   const meas = A => { const a = cgdPx(A); return { ab: cgdDist(A, [0, 0]), ac: cgdDist(A, [6, 0]), b: cgdAng(a, B, C), c: cgdAng(a, C, B) }; };
   const tri = (A, col, fill, op, lab) => { const a = cgdPx(A); return cgDraw([{ P: [a, B, C], N: lab ? ['A', 'B', 'C'] : [], col, fill, op, ticks: K.ticks, arcs: K.arcs, nl: { 0: [-1.7, A[1] > 0 ? -1.1 : 1.1], 1: [-1, .3], 2: [1, .3] } }], { W, H }).replace(/^<svg[^>]*>|<\/svg>$/g, ''); };
-  return txdBig(tgScene({ W, H, st: { a: [2, 2.6], f: 0 }, cap: `ลาก<b>จุดสีส้ม A</b> ให้ได้สามเหลี่ยมที่ BC = 6 หน่วย และ <b>${K.cond}</b> (เส้นประช่วยบอกทาง)`,
+  return txdBig(tgScene({ W, H, st: { a: [2, 2.6], f: 0 }, cap: `ลาก<b>จุดสีส้ม A</b> ให้ได้สามเหลี่ยมที่ BC = 6 หน่วย และ <b>${K.cond}</b> `,
     svg: st => { let s = K.guide(); if (st.f === 3) s += tri([K.sol[0], -K.sol[1]], CGC.b, CGC.bf, .35, 0); s += tri(st.a, CGC.a, CGC.af, .7, 1); const a = cgdPx(st.a); return s + pgdHandle(a[0], a[1]); },
     drag: (p, st) => { let A = [(Math.max(30, Math.min(W - 30, p[0])) - B[0]) / CGD_U, (B[1] - Math.max(24, Math.min(H - 24, p[1]))) / CGD_U]; let f = st.f;
       [1, -1].forEach((sg, i) => { const S = [K.sol[0], sg * K.sol[1]]; if (cgdDist(A, S) < .32) { A = S; f |= 1 << i; } }); if (Math.abs(A[1]) < .3) return null; return { a: A, f }; },
@@ -78067,7 +78085,7 @@ function cgdBuild(kind) { const K = CGD_BUILD[kind], W = 440, H = 440, B = CGD_B
 /* ---------- ④ ด.ด.ม. ไม่พอ: ลากจุด C บนแขนของมุม A ---------- */
 function cgdSSA() { const W = 460, H = 330, U = 28, A = [50, 290], t = 40 * Math.PI / 180, B = [A[0] + 8 * U * Math.cos(t), A[1] - 8 * U * Math.sin(t)], R = 6 * U, d = Math.sqrt(R * R - (A[1] - B[1]) ** 2), X = [B[0] - d, B[0] + d];
   const tri = (cx, col, fill, op, lab, mk = 1) => cgDraw([{ P: [A, B, [cx, A[1]]], N: lab ? ['A', 'B', 'C'] : [], col, fill, op, ticks: mk ? { 0: 1, 1: 2 } : {}, arcs: mk ? { 0: 1 } : {}, nl: { 0: [-1, .3] } }], { W, H }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
-  return txdBig(tgScene({ W, H, st: { c: 400, f: 0 }, cap: 'กำหนด <b>AB = 8</b>, <b>∠A = 40°</b> และ <b>BC = 6</b> หน่วย (ด.ด.ม.) — ลาก<b>จุดสีส้ม C</b> ไปตามแขนของมุม หาตำแหน่งที่ BC = 6',
+  return txdBig(tgScene({ W, H, st: { c: 400, f: 0 }, cap: '<b>AB = 8, ∠A = 40°, BC = 6</b> — ลาก<b>จุดสีส้ม C</b>',
     svg: st => { let s = `<path d="M${A[0]} ${A[1]} H${W - 10}" stroke="${CGC.ink}" stroke-width="2"/><circle cx="${a4n(B[0])}" cy="${a4n(B[1])}" r="${R}" fill="none" stroke="${CGC.fade}" stroke-width="1.6" stroke-dasharray="5 5"/>`;
       if (st.f === 3) s += tri(X[1], CGC.b, CGC.bf, .25, 0, 0) + tri(X[0], CGC.a, CGC.af, .55, 0, 0) + cgdT(X[0], A[1] + 30, 'C₁', CGC.a) + cgdT(X[1], A[1] + 30, 'C₂', CGC.b) + cgdT(a4n(B[0]), a4n(B[1] - 18), 'B', CGC.ink) + cgdT(A[0] - 14, A[1] + 6, 'A', CGC.ink, 'r4d-tx', 'end');
       else s += tri(st.c, CGC.a, CGC.af, .7, 1); return s + pgdHandle(st.c, A[1]); },
@@ -78259,7 +78277,7 @@ const lndTapPairs = (kind, givens) => givens.map(g => ({ q: `แตะมุม�
 const LND_PR = { co: [2, 6], ai: [3, 6], ae: [2, 7], ci: [4, 6], ce: [2, 8] };
 function lndTurn(kind, missions) { const [p, q] = LND_PR[kind], W = 420, H = 270, C = [W / 2, (76 + 198) / 2], eq = LN_EQ[kind];
   const hp = th => { const u = lnD(th); return [C[0] + u[0] * 122, C[1] + u[1] * 122]; };
-  return txdBig(tgScene({ W, H, st: { th: 60 }, cap: `ℓ // m — ลาก<b>จุดสีส้ม</b>หมุนเส้นตัด t ดูมุม ${p} กับมุม ${q} (${LN_T[kind]})`,
+  return txdBig(tgScene({ W, H, st: { th: 60 }, cap: `ℓ // m — ลาก<b>จุดสีส้ม</b> ดูมุม ${p} กับมุม ${q}`,
     svg: st => { const G = lnGeo({ th: st.th }); return lndIn(lnFig({ th: st.th, par: 1, lab: { [p]: `${Math.round(G.val(p))}°`, [q]: `${Math.round(G.val(q))}°` }, hi: [p, q] })) + pgdHandle(...hp(st.th)); },
     drag: (pt, st) => { let th = Math.round(Math.atan2(-(pt[1] - C[1]), pt[0] - C[0]) / LN_RAD); if (th < 0) th += 180; if (Math.abs(th - 90) <= 4) th = 90; /* v455: ดูดเข้า 90° */ th = Math.max(28, Math.min(152, th)); return { ...st, th }; },
     info: st => { const G = lnGeo({ th: st.th }), a = Math.round(G.val(p)), b = Math.round(G.val(q)); return `มุม ${p} = ${a}°&emsp;มุม ${q} = ${b}°&emsp;${eq ? `<b>เท่ากัน</b>` : `${a}° + ${b}° = <b>180°</b>`} เสมอ เมื่อ ℓ // m`; }, missions })); }
@@ -78301,7 +78319,7 @@ function lndZig(missions) { const A = [90, 50], C = [90, 206];
 /* ---------- ⑥ มุมภายในสามเหลี่ยม ---------- */
 function lndTri(missions) { const A = [60, 210], B = [330, 210];
   const ang = c => { const a = Math.round(Math.atan2(A[1] - c[1], c[0] - A[0]) / LN_RAD), b = Math.round(Math.atan2(B[1] - c[1], B[0] - c[0]) / LN_RAD); return { a, b, c: 180 - a - b }; };
-  return txdBig(tgScene({ W: 420, H: 250, st: { c: [200, 70] }, cap: 'ลาก<b>จุดสีส้ม C</b> เปลี่ยนรูปสามเหลี่ยม ดูเส้น DE ที่ผ่าน C และขนานกับ AB',
+  return txdBig(tgScene({ W: 420, H: 250, st: { c: [200, 70] }, cap: 'ลาก<b>จุดสีส้ม C</b> เปลี่ยนรูปสามเหลี่ยม',
     svg: st => { const m = ang(st.c); return lndIn(lnTri({ par: 1, cx: st.c[0], cy: st.c[1], A: `${m.a}°`, B: `${m.b}°`, C: `${m.c}°`, d: `${m.a}°`, e: `${m.b}°` })) + pgdHandle(st.c[0], st.c[1]); },
     drag: (p, st) => { const c = [Math.round(Math.max(90, Math.min(300, p[0]))), Math.round(Math.max(48, Math.min(160, p[1])))]; return { ...st, c }; },
     info: st => { const m = ang(st.c); return `∠DCA = ∠A = ${m.a}°, ∠ECB = ∠B = ${m.b}° (มุมแย้ง) → ${m.a}° + ${m.c}° + ${m.b}° = <b>180°</b> (มุมตรงบน DE)`; },
@@ -78490,7 +78508,7 @@ function grdBuild(kind) { const S = GR_STEP[kind];
 /* ---------- ③ PA = PB ---------- */
 function grdEqui() { const A = [110, 196], B = [310, 196], U = 40, W = 420, H = 260;
   const dd = (p, q) => Math.round(Math.hypot(p[0] - q[0], p[1] - q[1]) / U * 10) / 10;
-  return txdBig(tgScene({ W, H, st: { p: [150, 80], ys: [] }, cap: 'ลาก<b>จุดสีส้ม P</b> หาตำแหน่งที่ P อยู่ห่างจาก A และ B เท่ากัน (PA = PB) ให้ได้หลาย ๆ จุด',
+  return txdBig(tgScene({ W, H, st: { p: [150, 80], ys: [] }, cap: 'ลาก<b>จุดสีส้ม P</b> ให้ PA = PB',
     svg: st => { const P = st.p, eq = dd(P, A) === dd(P, B); let s = '';
       if (st.ys.length >= 3) s += `<path d="M210 14 V250" stroke="${GRC.res}" stroke-width="3"/>` + `<path d="M210 184 h12 v12" fill="none" stroke="${GRC.res}" stroke-width="2"/>`;
       s += st.ys.map(y => `<circle cx="210" cy="${y}" r="6" fill="${GRC.res}"/>`).join('') + grLine(A, B) + grLine(P, A, eq ? GRC.res : GRC.arc, 2.4, 1) + grLine(P, B, eq ? GRC.res : GRC.arc, 2.4, 1);
@@ -78535,7 +78553,7 @@ function grdProof(keys) {
 /* ---------- ⑥ สามเหลี่ยมหน้าจั่ว ---------- */
 function grdIso() { const B = [110, 236], C = [310, 236], U = 40, W = 420, H = 260;
   const m = A => { const ab = Math.round(Math.hypot(A[0] - B[0], A[1] - B[1]) / U * 10) / 10, ac = Math.round(Math.hypot(A[0] - C[0], A[1] - C[1]) / U * 10) / 10, b = Math.round(Math.atan2(B[1] - A[1], A[0] - B[0]) / LN_RAD), c = Math.round(Math.atan2(C[1] - A[1], C[0] - A[0]) / LN_RAD); return { ab, ac, b, c, a: 180 - b - c }; };
-  return txdBig(tgScene({ W, H, st: { a: [150, 100] }, cap: 'ลาก<b>จุดสีส้ม A</b> ดูความยาว AB, AC และขนาดของมุม B, C',
+  return txdBig(tgScene({ W, H, st: { a: [150, 100] }, cap: 'ลาก<b>จุดสีส้ม A</b> ดูด้านและมุม',
     svg: st => { const A = st.a, v = m(A), iso = v.ab === v.ac; return grdIn(cgDraw([{ P: [A, B, C], N: ['A', 'B', 'C'], ticks: iso ? { 0: 1, 2: 1 } : {}, arcs: v.b === v.c ? { 1: 1, 2: 1 } : {}, al: { 1: `${v.b}°`, 2: `${v.c}°` }, sl: { 0: v.ab, 2: v.ac } }], { W, H })) + pgdHandle(A[0], A[1]); },
     drag: (p, st) => { let x = Math.round(Math.max(60, Math.min(W - 60, p[0]))); const y = Math.round(Math.max(30, Math.min(196, p[1]))); if (Math.abs(x - 210) < 7) x = 210; return { a: [x, y] }; },
     info: st => { const v = m(st.a); return `AB = ${v.ab}&ensp;AC = ${v.ac}&ensp;∠B = ${v.b}°&ensp;∠C = ${v.c}°&emsp;${v.ab === v.ac ? '<b style="color:#1B8862">AB = AC ⇔ ∠B = ∠C ✓</b>' : 'ด้านไม่เท่ากัน มุมฐานก็ไม่เท่ากัน'}${v.ab === v.ac && v.b === 60 ? ' และเป็นสามเหลี่ยมด้านเท่า' : ''}`; },
@@ -78546,12 +78564,12 @@ function grdPar() { const A = [70, 226], B = [230, 226], L = 160, W = 420, H = 2
   const fix = D => { let [x, y] = D; if (Math.abs(x - A[0]) < 7) x = A[0]; const ad = Math.hypot(x - A[0], y - A[1]); if (Math.abs(ad - L) < 7) { const k = L / ad; x = A[0] + (x - A[0]) * k; y = A[1] + (y - A[1]) * k; if (Math.abs(x - A[0]) < 1) x = A[0]; } return [Math.round(x * 10) / 10, Math.round(y * 10) / 10]; };
   const m = D => { const C = [B[0] + D[0] - A[0], B[1] + D[1] - A[1]], ad = Math.hypot(D[0] - A[0], D[1] - A[1]), ang = Math.round(Math.atan2(A[1] - D[1], D[0] - A[0]) / LN_RAD), ac = Math.hypot(C[0] - A[0], C[1] - A[1]), bd = Math.hypot(D[0] - B[0], D[1] - B[1]), u = [C[0] - A[0], C[1] - A[1]], w = [D[0] - B[0], D[1] - B[1]], cr = Math.round(Math.acos(Math.abs(u[0] * w[0] + u[1] * w[1]) / (ac * bd)) / LN_RAD);
     return { C, ad: Math.round(ad / U * 10) / 10, ang, ac: Math.round(ac / U * 10) / 10, bd: Math.round(bd / U * 10) / 10, cr, rect: ang === 90, rhom: Math.abs(ad - L) < .5 }; };
-  return txdBig(tgScene({ W, H, st: { d: [140, 110] }, cap: 'ลาก<b>จุดสีส้ม D</b> เปลี่ยนรูปสี่เหลี่ยมด้านขนาน ABCD ดูด้าน มุม และเส้นทแยงมุม',
+  return txdBig(tgScene({ W, H, st: { d: [140, 110] }, cap: 'ลาก<b>จุดสีส้ม D</b> เปลี่ยนรูป',
     svg: st => { const D = st.d, v = m(D), C = v.C, O = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2]; let s = grdIn(cgDraw([{ P: [A, B, C, D], N: ['A', 'B', 'C', 'D'], arcs: v.rect ? { 0: 'r' } : {}, ticks: v.rhom ? { 0: 1, 1: 1, 2: 1, 3: 1 } : {} }], { W, H }));
       s += grLine(A, C, GRC.arc, 2.2, 1) + grLine(B, D, GRC.arc, 2.2, 1) + cgTicks(A, O, 1, GRC.res) + cgTicks(O, C, 1, GRC.res) + cgTicks(B, O, 2, GRC.res) + cgTicks(O, D, 2, GRC.res) + grT(O[0] + 14, O[1] + 20, 'O', GRC.ink, 'ln-nm', 'start');
       return s + pgdHandle(D[0], D[1]); },
     drag: (p, st) => ({ d: fix([Math.max(30, Math.min(240, p[0])), Math.max(40, Math.min(196, p[1]))]) }),
-    info: st => { const v = m(st.d); return `AB = 4&ensp;AD = ${v.ad}&ensp;∠A = ${v.ang}°&ensp;AC = ${v.ac}&ensp;BD = ${v.bd}&ensp;มุมที่ O = ${v.cr}°&emsp;AO = OC, BO = OD เสมอ${v.rect && v.rhom ? ' — <b>จัตุรัส</b>' : v.rect ? ' — <b>ผืนผ้า: AC = BD</b>' : v.rhom ? ' — <b>ขนมเปียกปูน: AC ⊥ BD</b>' : ''}`; },
+    info: st => { const v = m(st.d); return `AB = 4&ensp;AD = ${v.ad}&ensp;∠A = ${v.ang}°&ensp;AC = ${v.ac}&ensp;BD = ${v.bd}&ensp;มุมที่ O = ${v.cr}°${v.rect && v.rhom ? ' — <b>จัตุรัส</b>' : v.rect ? ' — <b>ผืนผ้า: AC = BD</b>' : v.rhom ? ' — <b>ขนมเปียกปูน: AC ⊥ BD</b>' : ''}`; },
     missions: [['ทำให้เป็นสี่เหลี่ยมผืนผ้า (∠A = 90°)', st => m(st.d).rect], ['ทำให้เป็นสี่เหลี่ยมขนมเปียกปูน (AD = AB)', st => m(st.d).rhom], ['ทำให้เป็นสี่เหลี่ยมจัตุรัส', st => { const v = m(st.d); return v.rect && v.rhom; }]] })); }
 
 /* =========================================================
@@ -83216,7 +83234,8 @@ function fitBody(body, opts = {}) {
 /* reading order for questions with a keypad (ผู้ใช้ขอ): TOP = the problem (story / picture / sum), BOTTOM-LEFT = what the child is
    filling in (step label, answer slots, messages), BOTTOM-RIGHT = the keypad. Done with a CSS grid + display:contents on the
    wrappers, so no element moves in the DOM (components still find their own keypad). Re-runs when a step swaps the answer area. */
-const QL_SIDE = .2; /* v470 (ผู้ใช้ขอ): ข้อที่มีรูป วางรูปซ้าย ตอบขวา (เดิมเฉพาะรูปสูง/กว้าง ≥ .45) — เหลือแค่แถบบางมาก (เส้นจำนวน ไม้บรรทัด) ที่วางบน */
+const qlTxtOut = c => [...c.querySelectorAll('*')].filter(n => !n.closest('svg') && !n.children.length).reduce((a, n) => a + n.textContent.trim().length, 0); /* v497: แถบบางที่มีข้อความประกอบ (เริ่ม/สิ้นสุด) เท่านั้นที่วางซ้าย — เส้นจำนวนเดี่ยวคงไว้ด้านบน ตัวใหญ่ */
+const QL_SIDE = .04; /* v497 (ผู้ใช้ขอ): แถบบาง (เส้นเวลา ตาราง) ก็วางรูปซ้าย ช่อง ? บนแป้นตัวเลขขวา */ /* v470 (ผู้ใช้ขอ): ข้อที่มีรูป วางรูปซ้าย ตอบขวา (เดิมเฉพาะรูปสูง/กว้าง ≥ .45) — เหลือแค่แถบบางมาก (เส้นจำนวน ไม้บรรทัด) ที่วางบน */
 /* v482 (ผู้ใช้ขอ): ข้อเลือกตอบที่มีรูป (ลูกคิด รูปภาพ) อยู่บน ตัวเลือกอยู่ล่าง → รูปซ้าย ตัวเลือกขวา (รูปกว้างแบบแถบ/เส้นจำนวนคงไว้บน) */
 function qlCside(root) { if (!root || !root.matches || !root.matches('.colstack') || root.classList.contains('ql-cside') || root.closest('.pgq, .pzprac, .prac')) return; const K = [...root.children];
   if (K.length !== 2 || !K[1].matches('.opts') || !K[1].querySelector('.opt')) return; const f = K[0], g = f.matches('.abacus, svg, img, canvas') ? f : f.querySelector('.abacus, svg:not(.icon):not(.ic), img, canvas'); if (!g) return;
@@ -83226,7 +83245,8 @@ function qlCside(root) { if (!root || !root.matches || !root.matches('.colstack'
 const QL_S2_SKIP = new Set([905, 987, 1001, 622]); /* ผู้ใช้เลือก (#5–8, #29): คงแบบเดิม */
 function qlSide2(body) { if (!body || body.__s2 || QL_S2_SKIP.has(typeof GAME_LID !== 'undefined' && GAME_LID || (typeof TEACH_LID !== 'undefined' ? TEACH_LID : 0)) || body.closest('.pzprac') || body.querySelector('.ql-side2, .g4sd, .p4sfin, .xopts, .colstack.prac')) return;
   const op = [...body.querySelectorAll('.opts')].find(o => o.offsetParent && o.querySelector('.opt')); if (!op) return; const R = op.getBoundingClientRect();
-  const pics = [...body.querySelectorAll('svg:not(.icon):not(.ic), img, canvas, .abacus')].filter(e => e.offsetParent !== null && !op.contains(e) && !e.parentElement.closest('svg')).map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width > 80 && r.height > 60 && r.bottom <= R.top + 4);
+  const pk = sel => [...body.querySelectorAll(sel)].filter(e => e.offsetParent !== null && !op.contains(e) && !e.parentElement.closest('svg, table')).map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width > 80 && r.height > 60 && r.bottom <= R.top + 4);
+  let pics = pk('svg:not(.icon):not(.ic), img, canvas, .abacus'); if (!pics.length) pics = pk('table'); /* v497 (ผู้ใช้ขอ): ตาราง (ไม่มีรูปอื่น) ก็วางซ้าย ตัวเลือกเรียงลงทางขวา */
   if (!pics.length) return; const [pic, pr] = pics.sort((a, b) => b[1].width * b[1].height - a[1].width * a[1].height)[0], vb = pic.viewBox && pic.viewBox.baseVal, asp = vb && vb.width ? vb.height / vb.width : pr.height / pr.width;
   if (asp < .42) return; let P = pic.parentElement; while (P && P !== body && !P.contains(op)) P = P.parentElement; if (!P || P.clientWidth < 640) return;
   const kid = e => { while (e && e.parentElement !== P) e = e.parentElement; return e; }, F = kid(pic), O = kid(op), K = [...P.children]; if (!F || !O || F === O || K.indexOf(F) > K.indexOf(O)) return;
@@ -83236,12 +83256,12 @@ function qlSide2(body) { if (!body || body.__s2 || QL_S2_SKIP.has(typeof GAME_LI
 function qLayout(body) {
   let raf = 0; const CL = ['ql-top', 'ql-left', 'ql-right'];
   const reset = () => { body.querySelectorAll('.ql-flat').forEach(n => n.classList.remove('ql-flat')); body.querySelectorAll('.ql-grid').forEach(n => n.classList.remove('ql-grid', 'ql-side', 'ql-mid')); body.querySelectorAll('.ql-pic').forEach(n => { n.classList.remove('ql-pic'); n.style.removeProperty('max-height'); }); body.querySelectorAll('.ql-picw').forEach(n => n.classList.remove('ql-picw'));
-    body.querySelectorAll('.ql-top,.ql-left,.ql-right').forEach(n => { n.classList.remove(...CL); n.style.gridRow = ''; }); };
+    body.querySelectorAll('.ql-top,.ql-left,.ql-right').forEach(n => { n.classList.remove(...CL, 'ql-thin'); n.style.gridRow = ''; }); };
   const run = () => { const st0 = body.scrollTop; run0(); if (st0 && body.scrollTop !== st0) body.scrollTop = st0; }; // re-layout must not move the scroll (ผู้ใช้ขอ)
   let wait = 0; const run0 = () => { raf = 0; if (!body.isConnected) { if (wait++ < 90) raf = requestAnimationFrame(run); else mo.disconnect(); return; } /* v331: ข้อลองทำสร้างก่อนติดหน้า — รอจนติดหน้าแล้วจัดวางเหมือนในเกม (เดิมเลิกเลย จัดวางไม่เหมือนเกม) */
     body.querySelectorAll('.rowstack > .ans + .cap').forEach(cap => { const an = cap.previousElementSibling, sl = an.querySelector(':scope > .ans-slot'); if (!sl) return; // keep the unit beside its answer slot (v331: ก่อนทุกแบบ รวมแบบรูปซ้าย-ตอบขวา g4sd ที่เดิมหน่วยหล่นไปใต้แป้น)
       const row = h('div', { class: 'ans-urow' }); sl.replaceWith(row); row.append(sl, cap); });
-    if (body.querySelector('.g4sd, .cw1, .cm1, .h6side, .p4sfin')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v474 .h6side บท ห.ร.ม. ค.ร.น.: จัดวางเอง (แผนภาพซ้าย ตอบขวา) */ /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
+    if (body.querySelector('.g4sd, .cw1, .cm1, .h6side, .p4sfin, .pc3cnt')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v474 .h6side บท ห.ร.ม. ค.ร.น.: จัดวางเอง (แผนภาพซ้าย ตอบขวา) */ /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
     if (body.closest('.pzprac')) { if (body.querySelector('.ql-grid')) reset(); return; }
     if (body.querySelector('.feq-row')) { if (body.querySelector('.ql-grid')) reset(); return; } // ป.5: own row (fraction with the ? box left · keys right) // own fixed grid (pie-chart practice)
     const kp = [...body.querySelectorAll('.keypad, canvas.pad')].find(k => k.offsetParent !== null), root = body.firstElementChild;
@@ -83259,9 +83279,9 @@ function qLayout(body) {
     const figAsp = c => { const all = [...c.querySelectorAll('svg:not(.icon):not(.ic), img, canvas, table')].filter(n => !n.parentElement.closest('svg, table')), sv = c.querySelector('.w3w, svg:not(.icon):not(.ic), img, canvas, table, .p4col, .ldiv, .d3sd'); if (!sv) return 0; if (all.length > 1 && !sv.matches('.p4col, .ldiv, .d3sd, .w3w') && !c.querySelector('.p4col, .ldiv, .d3sd, .w3w')) return -1; if (sv.matches('.p4col, .ldiv, .d3sd, .w3w')) return 1; /* v136: กระดานหารสั้นของ ป.3 วางซ้ายเหมือนหารยาว */ const vb = sv.viewBox && sv.viewBox.baseVal;
       if (vb && vb.width) return vb.height / vb.width; const r = sv.getBoundingClientRect(); return r.width ? r.height / r.width : 0; };
     const textLen = c => [...c.querySelectorAll('.storybox, p, .word')].reduce((a, n) => a + n.textContent.trim().length, 0);
-    const side = body.clientWidth >= 700 && body.clientWidth > body.clientHeight * 1.12 && tops.length <= 2 && tops.every(c => figAsp(c) >= QL_SIDE || (figAsp(c) === 0 && c.textContent.trim().length < 40 && tops.some(t => figAsp(t) >= QL_SIDE))) && tops.reduce((a, c) => a + textLen(c), 0) < 120 && !root.querySelector('.p2st') && (!root.querySelector('.p4steplab') || tops.some(t => t.querySelector('.p4col, .ldiv, .d3sd, .w3w')) || root.classList.contains('ql-pref-side'));
+    const side = body.clientWidth >= 700 && body.clientWidth > body.clientHeight * 1.12 && tops.length <= 2 && tops.every(c => figAsp(c) >= .2 || (figAsp(c) >= QL_SIDE && qlTxtOut(c) >= 4 && !!c.querySelector('svg:not(.icon):not(.ic)')) || (figAsp(c) === 0 && c.textContent.trim().length < 40 && tops.some(t => figAsp(t) >= QL_SIDE))) && tops.reduce((a, c) => a + textLen(c), 0) < 120 && !root.querySelector('.p2st') && (![...root.querySelectorAll('.p4steplab')].some(s => !tops.some(t => t.contains(s))) || tops.some(t => t.querySelector('.p4col, .ldiv, .d3sd, .w3w')) || root.classList.contains('ql-pref-side'));
     if (side) { root.classList.add('ql-side'); const n = left.length + 1;
-      tops.forEach((c, i) => { c.classList.add('ql-top'); c.style.gridRow = tops.length === 1 ? `1 / span ${n}` : i ? `2 / span ${n - 1}` : '1'; });
+      tops.forEach((c, i) => { c.classList.add('ql-top'); c.classList.toggle('ql-thin', figAsp(c) > 0 && figAsp(c) < .2); c.style.gridRow = tops.length === 1 ? `1 / span ${n}` : i ? `2 / span ${n - 1}` : '1'; }); /* v497: แถบบาง → เต็มคอลัมน์ซ้าย */
       left.forEach((c, i) => { c.classList.add('ql-left'); c.style.gridRow = String(1 + i); });
       H.classList.add('ql-right'); H.style.gridRow = String(n); }
     else { root.classList.add('ql-mid'); /* v470 (ผู้ใช้ขอ): โจทย์ตัวเลข/รูปแถบบางอยู่บน · ช่องตอบกับแป้นตัวเลขอยู่ติดกันตรงกลาง (เดิมช่องตอบชิดซ้าย แป้นชิดขวา) · รูปเดี่ยวขยายเต็มความกว้าง */
