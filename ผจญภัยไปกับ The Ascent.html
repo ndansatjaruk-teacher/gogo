@@ -6172,6 +6172,22 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .f4w2 > .f4w-l .f4wrow{white-space:nowrap;font-size:clamp(17px,2.1cqw,23px)}
 .opts.long > .opt{font-size:clamp(18px,2.2cqw,25px);font-weight:600;padding-block:10px} /* v499 (ผู้ใช้ขอ): ขนาดเท่าโจทย์ */
 .f6-newv{background:#DDF5E8!important;box-shadow:inset 0 0 0 2px #3FAE5A!important} /* v499 (ผู้ใช้ขอ): สีเขียว ไม่ซ้ำกับกรอบเหลืองของเครื่องหมาย */
+/* v500 (ผู้ใช้ขอ): ข้อความ “ถูกแล้ว! แต่…” ใต้ช่องเศษส่วน ไม่ดันอย่างอื่นให้ขยับ */
+.fbox{position:relative}
+.fbox > .pad-msg{position:absolute;right:calc(100% + 14px);top:50%;translate:0 -50%;width:max-content;max-width:min(260px,30cqw);min-height:0;text-align:right;font-size:16px;line-height:1.35;pointer-events:none;z-index:2}
+
+/* v500: หารทศนิยมทีละขั้น (d6Div) — ฝั่งขวาประโยคใหญ่ ช่องตอบในประโยค; กระดานหารยาวกลับเป็นแถวเดียว */
+.d6divq .f4wcur .fq i{font-size:.92em}
+.f4w2.d6divq > .f4w-r .f4wcur{font-size:clamp(28px,3.4cqw,38px)}
+.d6divq .f4wcur .ans-slot{min-width:2.6em;height:1.3em;font-size:.95em}
+.d6divq .f4wcur .fq .ans-slot{height:1.2em;margin-bottom:.08em}
+.f4work.f4w2.d6wide{grid-template-columns:minmax(0,1fr)!important;row-gap:8px}
+/* v500 (ผู้ใช้ขอ): คิดทีละขั้น — ฝั่งซ้าย (โจทย์ + ขั้นที่ทำแล้ว) อยู่กลางแนวตั้ง · ขั้นใหม่ต่อด้านล่างแล้วค่อย ๆ ดันขึ้น */
+.f4work.f4w2{align-items:stretch}
+.f4w2 > .f4w-l{align-self:center;justify-content:center;padding-top:0}
+.f4w2 > .f4w-r{align-self:start}
+.f4w2 > .f4w-l .f4wrow{animation:f4wGrow .45s ease-out both;overflow:hidden}
+@keyframes f4wGrow{from{max-height:0;opacity:0}to{max-height:5em;opacity:1}}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -11597,12 +11613,12 @@ function fracAnswer(ctx, expected, opts = {}) {
     const simplest = n == null || (gcdN(n, d) === 1 && n !== 0 && !(w && n >= d));
     if (same && simplest) { wrap.classList.add('done'); msg.textContent = ''; ctx.check(true); return; }
     /* the value is right but not in lowest terms → tell the child, keep the answer, it is not a wrong try (ผู้ใช้ขอ) */
-    if (same) { const t = n >= d && w ? 'ถูกแล้ว! แต่เศษต้องน้อยกว่าส่วน — ทำเป็นจำนวนคละที่ถูกต้องนะ' : n % d === 0 ? 'ถูกแล้ว! เขียนเป็นจำนวนนับได้เลยนะ' : 'ถูกแล้ว! แต่ยังไม่เป็นเศษส่วนอย่างต่ำ — ทำเป็นเศษส่วนอย่างต่ำนะ (หารทั้งเศษและส่วนด้วยตัวเดียวกัน)';
-      msg.innerHTML = `<b class="fl-low">${t}</b>`; msg.classList.remove('lowtip'); void msg.offsetWidth; msg.classList.add('lowtip'); sfx.pop(3); if (ctx.say) ctx.say(t); else say(t); return; }
+    if (same) { const t = n >= d && w ? 'ถูกแล้ว! แต่เศษต้องน้อยกว่าส่วน — ทำเป็นจำนวนคละที่ถูกต้องนะ' : n % d === 0 ? 'ถูกแล้ว! เขียนเป็นจำนวนนับได้เลยนะ' : 'ถูกแล้ว! แต่ยังไม่เป็นเศษส่วนอย่างต่ำ — หารทั้งเศษและส่วนด้วยตัวเดียวกัน';
+      msg.innerHTML = `<b class="fl-low">${t}</b>`; msg.classList.remove('lowtip'); void msg.offsetWidth; msg.classList.add('lowtip'); sfx.pop(3); const t1 = t.split(' — ')[0]; /* v500 (ผู้ใช้ขอ): ห้ามดันหน้าให้ขยับ — ไม่ขึ้นที่หัว Stella (หัวสูงขึ้น) · ข้อความลอยใต้ช่องเศษส่วน (absolute) + อ่านออกเสียง */ if (typeof say === 'function') say(t1); return; }
     ctx.check(false, opts.hint); if (!wrap.classList.contains('revealed')) { slots.w = slots.n = slots.d = ''; cur = hasW ? 'w' : 'n'; draw(); }
   }
   wrap.reveal = () => { const w = hasW ? Math.floor(expected.n / expected.d) : 0, n = hasW ? expected.n % expected.d : expected.n; slots.w = w ? String(w) : ''; slots.n = n ? String(n) : ''; slots.d = n ? String(expected.d) : ''; draw(); wrap.classList.add('done', 'revealed'); };
-  draw(); wrap.append(box, kp, msg);
+  draw(); box.append(msg); wrap.append(box, kp); /* v500: ข้อความอยู่ใน .fbox แบบลอย ไม่กินที่ */
   return wrap;
 }
 const numOrFrac = (ctx, r, hint) => r.d === 1 ? answerBox(ctx, r.n, { hint }) : fracAnswer(ctx, r, { hint });
@@ -15176,7 +15192,7 @@ Object.assign(Q, {
         ctx.onRight = () => { const q = bd.querySelector('.fbig .fsign'); if (q) q.outerHTML = rHTML(r); }; } };
   }
 });
-const D6H_FRAC = 'เขียนเป็นเศษส่วนที่ตัวส่วนเท่ากัน (10, 100, 1,000) แล้วหารตัวเศษ — หรือคูณทั้งตัวตั้งและตัวหารด้วย 10, 100, 1,000 ให้ตัวหารเป็นจำนวนนับ';
+const D6H_FRAC = 'คูณทั้งตัวตั้งและตัวหารด้วย 10, 100, 1,000 (ตามจำนวนตำแหน่งของตัวหาร) ให้ตัวหารเป็นจำนวนนับ แล้วหาร';
 const D6H_LONG = 'เลื่อนจุดทศนิยมของตัวหารและตัวตั้งไปทางขวาเท่ากัน (ให้ตัวหารเป็นจำนวนนับ) แล้วตั้งหาร ใส่จุดของผลหารให้ตรงกับตัวตั้ง';
 const d6div = (hint) => expr => Q.d6Div({ expr, mode: hint === D6H_LONG ? 'long' : 'frac' }); /* v158: ทำตามวิธีของด่านทีละขั้น (เดิม Q.dCalc พิมพ์ผลหารอย่างเดียว) */
 /* v158 — หารทศนิยมทีละขั้น: ① ทำตัวหารให้เป็นจำนวนนับ (เลือก × 10 / 100 / 1,000 หรือเลื่อนจุดกี่ตำแหน่ง) ② เขียนตัวตั้งใหม่ ③ หาร (หารยาวบนกระดาน d3Work เมื่อเป็นจำนวนนับหารลงตัว) */
@@ -15188,14 +15204,16 @@ Object.assign(Q, {
       const sub = f => ({ check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(4); f(); }, say: ctx.say });
       const s3 = () => { slot.innerHTML = ''; const Ai = /^\d+$/.test(A) ? +A : null;
         lab.innerHTML = `${p ? `${fmtDec(A)} ÷ ${fmt(B)}` : exprHTML(expr)} — <b>ตั้งหารยาว</b>${Ai == null ? ' ใส่จุดของผลหารให้ตรงกับจุดของตัวตั้ง' : ''}`;
-        if (Ai != null && Ai % B === 0 && B <= 999 && Ai <= 9999999 && typeof d3Work === 'function') return slot.append(d3Work(Ai, B, ctx));
-        slot.append(decAnswer(ctx, Qv, { hint: `ตั้งหาร ${fmtDec(A)} ÷ ${fmt(B)} — จุดของผลหารตรงกับจุดของตัวตั้ง (เติม 0 ท้ายตัวตั้งได้)` })); };
-      const s2 = () => { slot.innerHTML = ''; lab.innerHTML = mode === 'frac' ? `คูณทั้งตัวเศษและตัวส่วนด้วย ${fmt(K)}: ${fqHTML(fmtDec(a), fmtDec(b))} = ${fqHTML(P4BOX, fmt(B))}` : `เลื่อนจุดไป ${p} ตำแหน่ง: ${exprHTML(expr)} = ${P4BOX} ÷ ${fmt(B)}`;
-        slot.append(decAnswer(sub(() => { rows.append(h('div', { class: 'f3-eq f4wrow', html: `${exprHTML(expr)} = ${mode === 'frac' ? fqHTML(fmtDec(A), fmt(B)) : `${fmtDec(A)} ÷ ${fmt(B)}`} <span class="f4ok">✓</span>` })); s3(); }), DQ(A), { hint: `${fmtDec(a)} × ${fmt(K)} — เลื่อนจุดไปทางขวา ${p} ตำแหน่ง${dPl(a) < p ? ' (เติม 0 ให้ครบ)' : ''}` })); };
+        if (Ai != null && Ai % B === 0 && B <= 999 && Ai <= 9999999 && typeof d3Work === 'function') { const W = slot.closest('.d6divq'); W && W.classList.add('d6wide'); return slot.append(d3Work(Ai, B, ctx)); } /* v500: กระดานหารยาวกว้าง — กลับเป็นแถวเดียว */
+        lab.innerHTML = `<b>ตั้งหารยาว</b>${Ai == null ? ' ใส่จุดของผลหารให้ตรงกับจุดของตัวตั้ง' : ''}`; const cur = h('div', { class: 'f3-eq f4-fill f4wcur', html: `${p ? `${fmtDec(A)} ÷ ${fmt(B)}` : exprHTML(expr)} = ${P4BOX}` }); slot.append(cur);
+        const A3 = decAnswer(ctx, Qv, { hint: `ตั้งหาร ${fmtDec(A)} ÷ ${fmt(B)} — จุดของผลหารตรงกับจุดของตัวตั้ง (เติม 0 ท้ายตัวตั้งได้)` }), sl = A3.querySelector('.ans-slot'), hole = cur.querySelector('.p4box'); if (sl && hole) hole.replaceWith(sl); slot.append(A3); };
+      const s2 = () => { slot.innerHTML = ''; lab.innerHTML = mode === 'frac' ? `คูณทั้งตัวเศษและตัวส่วนด้วย <b>${fmt(K)}</b>` : `เลื่อนจุดไปทางขวา <b>${p} ตำแหน่ง</b>`; /* v500: ประโยคใหญ่ ช่องตอบอยู่ในประโยค (แบบคิดทีละขั้นของเศษส่วน) */
+        const cur = h('div', { class: 'f3-eq f4-fill f4wcur', html: mode === 'frac' ? `${fqHTML(fmtDec(a), fmtDec(b))} = ${fqHTML(P4BOX, fmt(B))}` : `${exprHTML(expr)} = ${P4BOX} ÷ ${fmt(B)}` });
+        slot.append(cur); const A2 = decAnswer(sub(() => { rows.append(h('div', { class: 'f3-eq f4wrow', html: `${exprHTML(expr)} = ${mode === 'frac' ? fqHTML(fmtDec(A), fmt(B)) : `${fmtDec(A)} ÷ ${fmt(B)}`} <span class="f4ok">✓</span>` })); s3(); }), DQ(A), { hint: `${fmtDec(a)} × ${fmt(K)} — เลื่อนจุดไปทางขวา ${p} ตำแหน่ง${dPl(a) < p ? ' (เติม 0 ให้ครบ)' : ''}` }); const sl = A2.querySelector('.ans-slot'), hole = cur.querySelector('.p4box'); if (sl && hole) hole.replaceWith(sl); slot.append(A2); };
       const s1 = () => { const right = mode === 'frac' ? `× ${fmt(K)}` : `${p} ตำแหน่ง`, opts = mode === 'frac' ? ['× 10', '× 100', '× 1,000'] : ['1 ตำแหน่ง', '2 ตำแหน่ง', '3 ตำแหน่ง'];
         lab.innerHTML = mode === 'frac' ? `ตัวส่วน ${fmtDec(b)} ต้อง<b>คูณด้วยเท่าใด</b> จึงเป็นจำนวนนับ (คูณทั้งเศษและส่วน)` : `ตัวหาร ${fmtDec(b)} — เลื่อนจุดทศนิยม<b>ไปทางขวากี่ตำแหน่ง</b> จึงเป็นจำนวนนับ`;
         slot.append(choices(sub(s2), opts.map(v => ({ value: v, label: v })), right, { hint: `${fmtDec(b)} มีทศนิยม ${p} ตำแหน่ง` })); };
-      bd.append(h('div', { class: 'colstack d6divq' }, top, rows, lab, slot)); if (p) s1(); else s3(); } }; }
+      bd.append(h('div', { class: 'p2q f4work f4w2 d6divq' }, h('div', { class: 'colstack f4w-l' }, top, rows), h('div', { class: 'colstack f4w-r' }, lab, slot))); if (p) s1(); else s3(); } }; } /* v500 (ผู้ใช้ขอ): จัดแบบคิดทีละขั้นของเศษส่วน — ซ้ายโจทย์ + ขั้นที่ทำแล้ว · ขวาขั้นที่กำลังทำ + แป้น */
 });
 
 /* =========================================================
@@ -58790,8 +58808,8 @@ const D6D_TEACH = {
         'ตัวหารเป็นทศนิยม 1 ตำแหน่ง คูณ 10 ทั้งตัวตั้งและตัวหาร ผลหารไม่เปลี่ยน', { H: 226 }),
       f6dEq('8.4 ÷ 0.7 โดยใช้เศษส่วน', [{ e: '8.4 ÷ 0.7' }, { e: '= {8.4|0.7}', w: 'เขียนเป็นเศษส่วน', n: '' }, { e: '= {8.4~×~10|0.7~×~10}', w: 'คูณ 10 ทั้งตัวเศษและตัวส่วน', n: 'ตัวหารเป็นจำนวนนับ' }, { e: '= {84|7}', w: '84 ÷ 7', n: '' }, { e: '= *12', w: '8.4 ÷ 0.7 = 12', n: '', ans: 1 }],
         { q: 'หาผลลัพธ์ 8.4 ÷ 0.7 โดยใช้ความสัมพันธ์กับเศษส่วน', fin: 'คูณทั้งตัวเศษและตัวส่วนด้วย 10 ให้ตัวหารเป็นจำนวนนับ', say: 'คูณทั้งตัวเศษและตัวส่วนด้วยสิบ ให้ตัวหารเป็นจำนวนนับ' }),
-      f6dEq('3.915 ÷ 0.5', [{ e: '3.915 ÷ 0.5' }, { e: '= {3.915~×~1,000|0.5~×~1,000}', w: 'ตัวตั้งมี 3 ตำแหน่ง คูณ 1,000', n: 'ให้เป็นจำนวนนับทั้งคู่' }, { e: '= {3,915|500}', w: '3,915 ÷ 500', n: '' }, { e: '= *7.83', w: '3.915 ÷ 0.5 = 7.83', n: '3,915 ÷ 500 = 7.83', ans: 1 }],
-        { q: 'หาผลลัพธ์ 3.915 ÷ 0.5', fin: 'คูณด้วย 10, 100, 1,000 ตามตำแหน่งที่มากที่สุด', say: 'คูณด้วยสิบ ร้อย พัน ตามตำแหน่งที่มากที่สุด' }),
+      f6dEq('3.915 ÷ 0.5', [{ e: '3.915 ÷ 0.5' }, { e: '= {3.915~×~10|0.5~×~10}', w: 'ตัวหาร 0.5 มี 1 ตำแหน่ง คูณ 10', n: 'ให้ตัวหารเป็นจำนวนนับ' }, { e: '= {39.15|5}', w: '39.15 ÷ 5', n: '' }, { e: '= *7.83', w: '3.915 ÷ 0.5 = 7.83', n: '39.15 ÷ 5 = 7.83', ans: 1 }],
+        { q: 'หาผลลัพธ์ 3.915 ÷ 0.5', fin: 'คูณด้วย 10, 100, 1,000 ตามจำนวนตำแหน่งของ<b>ตัวหาร</b> ให้ตัวหารเป็นจำนวนนับ', say: 'คูณด้วยสิบ ร้อย พัน ตามจำนวนตำแหน่งของตัวหาร ให้ตัวหารเป็นจำนวนนับ' }), /* v500 (ผู้ใช้ขอ): ทำให้ตัวหารเป็นจำนวนนับเท่านั้น (เดิมคูณ 1,000 ให้เป็นจำนวนนับทั้งคู่) */
       f6dTry(752, () => d6div(D6H_FRAC)(pick(['4.8 ÷ 0.6', '2.7 ÷ 0.9', '6.25 ÷ 0.5', '1.44 ÷ 1.2'])), 'หารโดยใช้เศษส่วน')]; },
 
   /* ด่าน 3 หารด้วยทศนิยม 2–3 ตำแหน่ง (เศษส่วน) */
@@ -70617,7 +70635,7 @@ Object.assign(AD1_GAMES, {
       steps: [k6zOD(A, [A * 10, A / 10, k6zR(A + 1)])], dots: () => [], doneMsg: () => `ถูกต้อง! ${k6zT(A)} ÷ ${k6zT(B)} = ${k6zT(q)}` }; },
 
   /* 756 แบ่งน้ำใส่ขวด */
-  c6zBottle: (_i, _b, _m, r) => { const lv = r.lv || 0, B = pick([[.125, .25, .375, .625], [.125, .175, .225, .375], [.125, .075, .045, .035]][lv]), q = lv === 2 ? rnd(4, 30) : rnd(4, 40), A = k6zR(B * q), SA = Math.round(A * 1000), SB = Math.round(B * 1000);
+  c6zBottle: (_i, _b, _m, r) => { const lv = r.lv || 0, B = pick([[.125, .375, .625, .875], /* v500: ตัวหารทศนิยม 3 ตำแหน่งทุกตัว (× 1,000 ทำให้ตัวหารเป็นจำนวนนับพอดี) */ [.125, .175, .225, .375], [.125, .075, .045, .035]][lv]), q = lv === 2 ? rnd(4, 30) : rnd(4, 40), A = k6zR(B * q), SA = Math.round(A * 1000), SB = Math.round(B * 1000);
     const C = shuffle([[`${k6zT(SA)} ÷ ${SB}`, 1], [`${k6zT(k6zR(A * 10))} ÷ ${SB}`, 0], [`${k6zT(A)} ÷ ${SB}`, 0]]);
     return { ready: false, init(st) { st.p = -1; },
       ask: st => !st.ready ? `น้ำ ${k6zT(A)} ลิตร แบ่งใส่ขวด ขวดละ ${k6zT(B)} ลิตร — แตะประโยคที่เลื่อนจุดถูกต้อง` : st.done ? `ได้ ${q} ขวด` : `${k6zT(SA)} ÷ ${SB} = ? ได้กี่ขวด`,
