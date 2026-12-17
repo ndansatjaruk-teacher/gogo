@@ -49,7 +49,7 @@ function lqBalance(rounds, cap) {
 /* substitute and check: drag x on the number line, the scale tips until both sides are equal */
 function lqSimTry(a, b, c, lo = -2, hi = 10) {
   const W = 620, H = 270, X0 = 40, SX = (W - 80) / (hi - lo), Y = 220, sol = (c - b) / a, ex = x => `${a === 1 ? '' : a === -1 ? '−' : lqN(a)}${a === 1 || a === -1 ? lqP(x) : `(${lqN(x)})`}${b ? (b > 0 ? ' + ' + b : ' − ' + -b) : ''}`;
-  return tgScene({ W, H, st: { x: lo + 1, lo: false, hi: false }, cap: `สมการ ${lqE(`${lqLin(a, b)} = ${lqN(c)}`)} — <b>ลากจุดบนเส้นจำนวน</b> เพื่อลองแทนค่า x`,
+  return tgScene({ W, H, st: { x: lo + 1, lo: false, hi: false }, cap: `สมการ ${lqE(`${lqLin(a, b)} = ${lqN(c)}`)} — <b>ลากจุด</b> ลองแทนค่า x`,
     missions: [['ลองค่าที่ทำให้ข้างซ้ายน้อยไป', s => s.lo], ['ลองค่าที่ทำให้ข้างซ้ายมากไป', s => s.hi], ['หาคำตอบของสมการ', s => s.x === sol]],
     svg: s => { const v = a * s.x + b, t = Math.max(-10, Math.min(10, (c - v) * 1.5)) * Math.PI / 180, cx = 310, cy = 80, A = 170;
       let g = `<path d="M${cx} ${cy} L${cx - 20} ${cy + 60} h40 z" fill="#CFC7E6"/><path d="M${cx - A * Math.cos(t)} ${cy - A * Math.sin(t)} L${cx + A * Math.cos(t)} ${cy + A * Math.sin(t)}" stroke="#2B2550" stroke-width="6" stroke-linecap="round"/>`;
@@ -62,7 +62,7 @@ function lqSimTry(a, b, c, lo = -2, hi = 10) {
 /* value of an expression: drag x on the number line */
 function lqSimSub(a, b, xs = [4, -2, 0], lo = -5, hi = 8) {
   const W = 620, H = 200, X0 = 40, SX = (W - 80) / (hi - lo), Y = 120, ex = x => `${a === 1 ? '' : lqN(a) + ' × '}${lqP(x)}${b > 0 ? ' + ' + b : b < 0 ? ' − ' + -b : ''}`;
-  return tgScene({ W, H, st: { x: 1 }, cap: `นิพจน์ ${lqE(lqLin(a, b))} — <b>ลากจุดบนเส้นจำนวน</b> เพื่อเปลี่ยนค่าของ x`,
+  return tgScene({ W, H, st: { x: 1 }, cap: `นิพจน์ ${lqE(lqLin(a, b))} — <b>ลากจุด</b> เปลี่ยนค่า x`,
     missions: xs.map(x => [`ทำให้ค่าเป็น ${lqN(a * x + b)}`, s => s.x === x]),
     svg: s => { let g = `<path d="M${X0} ${Y} h${SX * (hi - lo)}" stroke="#2B2550" stroke-width="2"/>`; for (let i = lo; i <= hi; i++) g += `<path d="M${X0 + (i - lo) * SX} ${Y - 6} v12" stroke="#2B2550" stroke-width="1.5"/><text x="${X0 + (i - lo) * SX}" y="${Y + 26}" class="rp-sm" text-anchor="middle">${lqN(i)}</text>`;
       return g + `<text x="${X0 + (s.x - lo) * SX}" y="${Y - 30}" class="rp-sv" text-anchor="middle" style="fill:${LQ_C.x}">x = ${lqN(s.x)}</text>` + tgHandle(X0 + (s.x - lo) * SX, Y, RP_C.o); },
@@ -72,7 +72,7 @@ function lqSimSub(a, b, xs = [4, -2, 0], lo = -5, hi = 8) {
 /* distributive property: drag the divider of a rows × cols rectangle */
 function lqSimDist(rows = 3, cols = 8, picks = [5, 2, 6]) {
   const C = 40, X0 = 30, Y0 = 30, W = X0 * 2 + cols * C, H = Y0 + rows * C + 40;
-  return tgScene({ W, H, st: { b: 4 }, cap: `สี่เหลี่ยม ${rows} แถว แถวละ ${cols} ช่อง — <b>ลากเส้นแบ่งสีส้ม</b> แบ่งเป็นสองส่วน แล้วนับทีละส่วน`,
+  return tgScene({ W, H, st: { b: 4 }, cap: `<b>ลากเส้นแบ่งสีส้ม</b> แบ่งเป็นสองส่วน`,
     missions: picks.map(b => [`${cols} = ${b} + ${cols - b}`, s => s.b === b]),
     svg: s => { let g = ''; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) g += `<rect x="${X0 + c * C + 2}" y="${Y0 + r * C + 2}" width="${C - 4}" height="${C - 4}" rx="5" fill="${c < s.b ? '#BFE0FF' : '#FFE1C2'}"/>`;
       const x = X0 + s.b * C; return g + `<path d="M${x} ${Y0 - 14} V${Y0 + rows * C + 14}" stroke="${RP_C.o}" stroke-width="4"/>` + tgHandle(x, Y0 + rows * C + 22, RP_C.o) + `<text x="${X0 + s.b * C / 2}" y="${Y0 - 10}" class="rp-sv" text-anchor="middle">${s.b}</text><text x="${x + (cols - s.b) * C / 2}" y="${Y0 - 10}" class="rp-sv" text-anchor="middle">${cols - s.b}</text>`; },
@@ -108,7 +108,7 @@ function lqSimClear(d1 = 2, d2 = 3, rhs = 5, cands = [2, 3, 5, 6]) {
 /* consecutive numbers: drag n, see n, n + 1, n + 2 and their sum */
 function lqSimConsec(targets = [48, 66, 33]) {
   const W = 620, H = 190, X0 = 30, SX = 19, Y = 110;
-  return tgScene({ W, H, st: { n: 5 }, cap: '<b>ลากจุด</b> เลือกจำนวนแรก n — จำนวนเรียงกันสามจำนวนคือ n, n + 1, n + 2',
+  return tgScene({ W, H, st: { n: 5 }, cap: '<b>ลากจุด</b> เลือกจำนวนแรก n',
     missions: targets.map(t => [`ผลบวกเป็น ${t}`, s => 3 * s.n + 3 === t]),
     svg: s => { let g = `<path d="M${X0} ${Y} h${SX * 29}" stroke="#2B2550" stroke-width="2"/>`; for (let i = 1; i <= 30; i++) g += `<path d="M${X0 + (i - 1) * SX} ${Y - 5} v10" stroke="#2B2550" stroke-width="1.3"/>${i % 5 === 0 || i === 1 ? `<text x="${X0 + (i - 1) * SX}" y="${Y + 26}" class="rp-sm" text-anchor="middle">${i}</text>` : ''}`;
       [0, 1, 2].forEach(k => { if (s.n + k <= 30) g += `<circle cx="${X0 + (s.n + k - 1) * SX}" cy="${Y}" r="9" fill="${[RP_C.o, RP_C.b, RP_C.g][k]}"/><text x="${X0 + (s.n + k - 1) * SX}" y="${Y - 20 - k * 18}" class="rp-sv" text-anchor="middle">${s.n + k}</text>`; }); return g + tgHandle(X0 + (s.n - 1) * SX, Y, RP_C.o); },
@@ -118,7 +118,7 @@ function lqSimConsec(targets = [48, 66, 33]) {
 /* ages over time: drag the year — the difference never changes, the "times" does */
 function lqSimAge(f0 = 40, c0 = 10, missions) {
   const W = 620, H = 250, X0 = 60, SX = 21, Y = 210, lo = -10, hi = 15, U = 2.6;
-  return tgScene({ W, H, st: { t: 0 }, cap: `ตอนนี้พ่ออายุ ${f0} ปี ลูกอายุ ${c0} ปี — <b>ลากจุดบนเส้นเวลา</b> ไปอดีต (ซ้าย) หรืออนาคต (ขวา)`,
+  return tgScene({ W, H, st: { t: 0 }, cap: `พ่อ ${f0} ปี ลูก ${c0} ปี — <b>ลากจุด</b>ไปอดีตหรืออนาคต`,
     missions: missions || [['พ่ออายุเป็น 3 เท่าของลูก', s => f0 + s.t === 3 * (c0 + s.t)], ['อายุรวมกัน 70 ปี', s => f0 + c0 + 2 * s.t === 70], ['พ่ออายุเป็น 6 เท่าของลูก', s => f0 + s.t === 6 * (c0 + s.t)]],
     svg: s => { const fa = f0 + s.t, ca = c0 + s.t; let g = `<rect x="${X0}" y="30" width="${fa * U * 2}" height="34" rx="6" fill="${RP_C.b}" fill-opacity=".8"/><text x="${X0 - 8}" y="53" class="rp-sv" text-anchor="end">พ่อ</text><text x="${X0 + fa * U * 2 + 8}" y="53" class="rp-sv">${fa} ปี</text>`;
       g += `<rect x="${X0}" y="80" width="${Math.max(0, ca) * U * 2}" height="34" rx="6" fill="${RP_C.o}" fill-opacity=".85"/><text x="${X0 - 8}" y="103" class="rp-sv" text-anchor="end">ลูก</text><text x="${X0 + Math.max(0, ca) * U * 2 + 8}" y="103" class="rp-sv">${ca} ปี</text>`;
@@ -130,9 +130,9 @@ function lqSimAge(f0 = 40, c0 = 10, missions) {
 /* rectangle: drag the width, length = width + d, see the perimeter */
 function lqSimRect(d = 4, targets = [20, 28, 40]) {
   const W = 620, H = 360, X0 = 30, Y0 = 40, U = 29;
-  return tgScene({ W, H, st: { w: 4 }, cap: `สี่เหลี่ยมผืนผ้ามีความยาว<b>มากกว่า</b>ความกว้าง ${d} หน่วย — <b>ลากมุมขวาล่าง</b>เพื่อเปลี่ยนความกว้าง`,
+  return tgScene({ W, H, st: { w: 4 }, cap: `ยาว<b>มากกว่า</b>กว้าง ${d} หน่วย — <b>ลากมุมขวาล่าง</b>`,
     missions: targets.map(t => [`ความยาวรอบรูป ${t} หน่วย`, s => 2 * (2 * s.w + d) === t]),
     svg: s => { const L = s.w + d; return `<rect x="${X0}" y="${Y0}" width="${L * U}" height="${s.w * U}" fill="${RP_C.g}" fill-opacity=".18" stroke="${RP_C.g}" stroke-width="3"/><text x="${X0 + L * U / 2}" y="${Y0 - 10}" class="rp-sv" text-anchor="middle">ยาว x + ${d} = ${L}</text><text x="${X0 + L * U + 10}" y="${Y0 + s.w * U / 2 + 6}" class="rp-sv">กว้าง x = ${s.w}</text>` + tgHandle(X0 + L * U, Y0 + s.w * U, RP_C.o); },
     drag: p => ({ w: Math.max(1, Math.min(10, Math.round((p[1] - Y0) / U))) }),
-    info: s => `ความยาวรอบรูป = 2 × (กว้าง + ยาว) = 2 × (${s.w} + ${s.w + d}) = <b>${2 * (2 * s.w + d)}</b><span class="rp-sep"></span>เป็นนิพจน์: 2(x + x + ${d}) = <b>4x + ${2 * d}</b>` });
+    info: s => `รอบรูป = 2 × (${s.w} + ${s.w + d}) = <b>${2 * (2 * s.w + d)}</b><span class="rp-sep"></span>นิพจน์: <b>4x + ${2 * d}</b>` });
 }

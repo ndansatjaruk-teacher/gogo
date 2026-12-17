@@ -21,7 +21,7 @@ function pc3Cells(ctx, want, o = {}) { const val = want.map(() => ''); let cur =
     if (!good) { msg.textContent = `ยังผิด ${bad.filter(Boolean).length} ช่อง (สีแดง) ลองใหม่`; cur = bad.indexOf(true); paint(); } };
   const kp = h('div', { class: 'keypad' }); [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(d => kp.append(h('button', { class: 'btn', onclick: () => type(d) }, d)));
   kp.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: () => { sfx.tap(); val[cur] = val[cur].slice(0, -1); paint(); } }, icon('left')), h('button', { class: 'btn', onclick: () => type(0) }, '0'), h('button', { class: 'btn primary', 'aria-label': 'ตกลง', onclick: ok }, icon('check')));
-  const wrap = h('div', { class: 'ans mc-ans ia pc3-ans' }, h('div', { class: 'cap' }, 'แตะช่อง ? แล้วกดตัวเลข · ✓ ไปช่องถัดไป/ตรวจ'), kp, msg);
+  const wrap = h('div', { class: 'ans mc-ans ia pc3-ans' }, h('div', { class: 'cap' }, 'แตะ ? แล้วกดตัวเลข'), kp, msg);
   wrap.reveal = () => { want.forEach((w, i) => { val[i] = String(w); }); done = true; slots.forEach(s => s.classList.remove('bad')); paint(); wrap.classList.add('done', 'revealed'); }; wrap.ansText = want.map(String);
   paint(); return { wrap, slots }; }
 /* ---------- survey sheet: responses as word chips ---------- */
@@ -64,7 +64,7 @@ Object.assign(Q, {
       ixTapFig(tb, '[data-r]', ctx, i => T.rows[i][1] === t, 'เทียบตัวเลขทีละหลัก เริ่มจากหลักที่มีค่ามากที่สุด'); tb.querySelectorAll('[data-r]').forEach(r => { r.dataset.i = r.dataset.r; });
       bd.append(h('div', { class: 'colstack' }, f, h('div', { class: 'cap ixcap' }, 'แตะที่แถวในตารางได้เลย'))); } }; },
   pc3TFill({ T, src, give = [] }) { const blanks = T.rows.map((_, i) => i).filter(i => !give.includes(i)), q = 'เขียนตารางทางเดียวจากข้อมูลให้ครบ';
-    return { prompt: q + ' <small>(แตะช่อง ? แล้วกดตัวเลข)</small>', say: q, __sig: `pc3f ${T.title} ${src.kind}`, mount(bd, ctx) { const C = pc3Cells(ctx, blanks.map(i => T.rows[i][1]), { hint: src.kind === 'pp' ? `นับรูปแล้วคูณด้วยค่าของ 1 รูป (${src.D.k})` : src.kind === 'tally' ? 'นับรอยขีดกลุ่มละ 5' : src.kind === 'clue' ? 'เริ่มจากข้อมูลที่รู้แน่นอนก่อน แล้วบวกหรือลบตามเงื่อนไข' : 'อ่านข้อมูลทีละรายการ แล้วเติมให้ตรงแถว' });
+    return { prompt: q, say: q, __sig: `pc3f ${T.title} ${src.kind}`, mount(bd, ctx) { const C = pc3Cells(ctx, blanks.map(i => T.rows[i][1]), { hint: src.kind === 'pp' ? `นับรูปแล้วคูณด้วยค่าของ 1 รูป (${src.D.k})` : src.kind === 'tally' ? 'นับรอยขีดกลุ่มละ 5' : src.kind === 'clue' ? 'เริ่มจากข้อมูลที่รู้แน่นอนก่อน แล้วบวกหรือลบตามเงื่อนไข' : 'อ่านข้อมูลทีละรายการ แล้วเติมให้ตรงแถว' });
       const top = src.kind === 'pp' ? ppHTML(src.D) : src.kind === 'tally' ? `<div class="pc3-tab"><div class="pc3-tt">${src.title || T.title}</div><table>${T.rows.map(([n, v]) => `<tr><td>${n}</td><td class="tl">${tallySVG(v, { scale: .9 })}</td></tr>`).join('')}</table></div>`
         : `<div class="pc3-src">${(src.lines || T.rows.map(([n, v]) => `${n} ${fmt(v)} ${T.unit}`)).map(l => `<div>• ${l}</div>`).join('')}</div>`;
       const tb = h('div', { html: pc3TabHTML(T, { blank: blanks }) }); tb.querySelectorAll('.pc3-b').forEach(td => td.append(C.slots[blanks.indexOf(+td.dataset.i)]));

@@ -48,7 +48,7 @@ function cydBoxSim() { const U = 36, ox = 50, oy = 262, dz = [U * .55, -U * .42]
   const quad = (a, b, c, d, fill) => `<path d="M${f(a)} L${f(b)} L${f(c)} L${f(d)} Z" fill="${fill}" stroke="#2B2550" stroke-width="1.3" stroke-linejoin="round"/>`;
   const hs = st => ({ l: P(st.nl, 0, 0), h: P(0, st.nh, 0), w: P(st.nl, 0, st.nw) }), dl = Math.hypot(...dz);
   let first = null;
-  return tgScene({ W, H, st: { nl: 3, nw: 2, nh: 1 } /* st.h, st.t ใช้โดย pgdGrab */, cap: 'ลาก<b>จุดสีส้ม</b> 3 จุด เปลี่ยน <b>ยาว</b> <b>กว้าง</b> และ<b>สูง</b> ของกล่อง แล้วนับลูกบาศก์หน่วยที่บรรจุได้',
+  return tgScene({ W, H, st: { nl: 3, nw: 2, nh: 1 } /* st.h, st.t ใช้โดย pgdGrab */, cap: 'ลาก<b>จุดสีส้ม</b> เปลี่ยน <b>ยาว กว้าง สูง</b>',
     svg: st => { let s = '';
       for (let z = st.nw - 1; z >= 0; z--) for (let y = 0; y < st.nh; y++) for (let x = 0; x < st.nl; x++) { const c = y === 0 ? ['#FFD49A', '#FFE7C4', '#F4B567'] : ['#9FD0F0', '#D3ECFB', '#79B6E0'];
         s += quad(P(x, y, z), P(x + 1, y, z), P(x + 1, y + 1, z), P(x, y + 1, z), c[0]) + quad(P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1), c[1]) + quad(P(x + 1, y, z), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x + 1, y + 1, z), c[2]); }
@@ -66,7 +66,7 @@ function cydBoxSim() { const U = 36, ox = 50, oy = 262, dz = [U * .55, -U * .42]
 /* ---------- ลงมือเอง ③: ลอกฉลากทรงกระบอกออกมาเป็นสี่เหลี่ยมผืนผ้า — ยาวเท่าเส้นรอบวง (ลากปลายแผ่น / ลากรัศมี) ---------- */
 function cydUnroll() { const s = 5, Hc = 20, cx = 110, yT = 56, Hp = Hc * s, yB = yT + Hp, W = 510, H = 230, C = r => 2 * 22 / 7 * r;
   const hs = st => { const R = st.r * s; return { e: [cx + R + st.u * C(st.r) * s, (yT + yB) / 2], r: [cx + R, yT] }; };
-  return tgScene({ W, H, st: { r: 7, u: 0, seen: [] }, cap: 'ลาก<b>จุดสีส้ม</b> ที่ปลายฉลาก ลอกฉลากรอบกระป๋องออกมา · ลาก<b>จุดสีฟ้า</b> เปลี่ยนรัศมี (สูง 20 ซม. เสมอ)',
+  return tgScene({ W, H, st: { r: 7, u: 0, seen: [] }, cap: 'ลาก<b>จุดสีส้ม</b> ลอกฉลาก · ลาก<b>จุดสีฟ้า</b> เปลี่ยนรัศมี',
     svg: st => { const R = st.r * s, ry = R * .3, x0 = cx + R, w = st.u * C(st.r) * s; let g = '';
       g += `<path d="M${a4n(cx - R)} ${yT} V${yB} A${a4n(R)} ${a4n(ry)} 0 0 0 ${a4n(cx + R)} ${yB} V${yT} Z" fill="#E8E4F4" stroke="#2B2550" stroke-width="2.4"/>`;
       g += `<path d="M${a4n(cx - R)} ${yT} V${yB} A${a4n(R)} ${a4n(ry)} 0 0 0 ${a4n(cx + R)} ${yB} V${yT} Z" fill="${CYD.side}" fill-opacity="${a4n(1 - st.u)}" stroke="none"/>`;

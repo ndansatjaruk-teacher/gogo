@@ -61,7 +61,7 @@ const o4dTry = (id, mk, title) => g5dTry(id, mk, title);
 /* shop: tap / drag along a row of items to choose how many — the story, the sentence and the change follow */
 function o4dShopPlay() { const IT = [['สมุด', 'เล่ม', 35, o4dBook, 11, 14], ['นม', 'กล่อง', 15, o4dMilk, 9, 15]], M = 200, gx = i => 150 + i * 58, gy = j => 34 + j * 104;
   const total = s => IT[0][2] * s.a + IT[1][2] * s.b;
-  return tgScene({ W: 560, H: 250, st: { a: 1, b: 0 }, cap: `มีเงิน <b>${M} บาท</b> — <b>แตะหรือลากนิ้ว</b>ไปตามแถว เพื่อเลือกจำนวนของที่ซื้อ (ลากไปซ้ายสุด = ไม่ซื้อ)`,
+  return tgScene({ W: 560, H: 250, st: { a: 1, b: 0 }, cap: `มีเงิน <b>${M} บาท</b> — <b>ลากนิ้ว</b>เลือกจำนวนของที่ซื้อ`,
     missions: [['ซื้อสมุด 3 เล่ม และนม 2 กล่อง', s => s.a === 3 && s.b === 2], ['ซื้อจนเงินทอนเป็น 0 บาทพอดี', s => total(s) === M], ['ลองซื้อจนเงินไม่พอ', s => total(s) > M]],
     svg: s => IT.map(([nm, u, p, art, ox, oy], j) => `<text x="16" y="${gy(j) + 34}" class="g5d-h" style="font-size:18px">${nm}</text><text x="16" y="${gy(j) + 58}" class="g5d-s" style="font-size:14px">${u}ละ ${p} บาท</text>` + Array.from({ length: 6 }, (_, i) => { const on = i < (j ? s.b : s.a);
       return `<rect x="${gx(i)}" y="${gy(j)}" width="52" height="78" rx="10" fill="${on ? '#FFF1C9' : '#fff'}" stroke="${on ? O4DC.o : '#E1DAF2'}" stroke-width="2.4"/>` + `<g opacity="${on ? 1 : .25}" transform="translate(${gx(i) + 26} ${gy(j) + 39}) scale(1.6) translate(${-ox} ${-oy})">${art(0, 0)}</g>`; }).join('') + `<text x="${gx(6) + 6}" y="${gy(j) + 46}" class="g5d-h" style="fill:${O4DC.o};font-size:20px">× ${j ? s.b : s.a}</text>`).join(''),
@@ -70,7 +70,7 @@ function o4dShopPlay() { const IT = [['สมุด', 'เล่ม', 35, o4dBoo
 /* mean: drag the level line — the parts above it (too much) must fill the gaps below it (too little) */
 function o4dLevelPlay() { const V = [6, 2, 5, 3, 4], m = 4, g = 25, base = 204, bx = i => 130 + i * 72, Y = v => base - v * g;
   const over = lv => V.reduce((a, v) => a + Math.max(0, v - lv), 0), under = lv => V.reduce((a, v) => a + Math.max(0, lv - v), 0);
-  return tgScene({ W: 560, H: 250, st: { lv: 1, seen: [] }, cap: 'ส้มของเด็ก 5 คน — <b>ลากจุดสีชมพู</b>ขึ้นลง หาระดับที่ส่วนเกิน (ชมพู) เท่ากับส่วนที่ขาด (ฟ้า)',
+  return tgScene({ W: 560, H: 250, st: { lv: 1, seen: [] }, cap: 'ส้มของเด็ก 5 คน — <b>ลากจุดสีชมพู</b> ให้ส่วนเกินเท่ากับส่วนที่ขาด',
     missions: [['ลองระดับที่สูงเกินไป', s => s.seen.includes(-1)], ['ลองระดับที่ต่ำเกินไป', s => s.seen.includes(1)], ['หาระดับที่เกินเท่ากับขาด', s => s.lv === m]],
     svg: s => V.map((v, i) => Array.from({ length: Math.max(v, s.lv) }, (_, j) => { const has = j < v, ab = j >= s.lv; return `<rect x="${bx(i)}" y="${Y(j + 1) + 1}" width="52" height="${g - 2}" rx="4" fill="${has ? (ab ? '#F9B8CC' : '#FFC24C') : '#D6ECFA'}" stroke="${has ? O4DC.ink : '#7FB8E0'}" stroke-width="1.3" ${has ? '' : 'stroke-dasharray="4 3"'}/>`; }).join('') + `<text x="${bx(i) + 26}" y="${base + 18}" class="g5d-s" text-anchor="middle" style="font-size:14px">คนที่ ${i + 1}</text><text x="${bx(i) + 26}" y="${base + 36}" class="g5d-h" text-anchor="middle" style="font-size:15px">${v} ผล</text>`).join('')
       + `<path d="M110 ${Y(s.lv)} H496" stroke="${O4DC.p}" stroke-width="2.6" stroke-dasharray="7 5"/>` + tgHandle(522, Y(s.lv), O4DC.p) + `<text x="30" y="${Y(s.lv) + 6}" class="g5d-h" style="fill:${O4DC.p};font-size:18px">${s.lv} ผล</text>`,

@@ -6124,7 +6124,9 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .tkc-g span{background:#FFFBF2;box-shadow:inset 0 0 0 1px #F1E6CF}
 .tkc-g span.e{box-shadow:none}
 /* v496 (ผู้ใช้ขอ): รูปบน–ตัวเลือกล่าง แยกห่างกันอีกหน่อย */
-.t6-q.p4-q:not(.ql-grid) > .p4-fig + .opts{margin-top:clamp(10px,2.4cqh,26px)}
+.t6-q.p4-q:not(.ql-grid) > .p4-fig + .opts{margin-top:clamp(14px,3.4cqh,34px)}
+/* v497 (ผู้ใช้ขอ): โจทย์ตัวเลขบน–ตัวเลือกล่าง แยกห่างขึ้น */
+.t6-q.p4-q:not(.ql-grid) > .p4-fig:has(> .fbig) + .opts{margin-top:clamp(30px,8cqh,70px)}
 /* v496: นาฬิกาสองเรือน (เริ่ม–สิ้นสุด) อยู่ระดับเดียวกันเสมอ */
 .p4-fig > .tk-pair{flex-wrap:nowrap!important;gap:clamp(12px,2cqw,24px);padding:6px 4px 0}
 .p4-fig > .tk-pair .tk-c svg.tkclk{width:100%;max-width:210px}
@@ -6134,3 +6136,10 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .p4-fig > .tk-pair .tk-c small{white-space:nowrap;font-size:15px}
 .p4-fig:has(> .tk-pair){width:100%;max-width:100%!important}
 .p4-fig > .tk-pair{width:100%}.p4-fig > .tk-pair > .tk-c{flex:1 1 0;min-width:0}
+/* v497 (ผู้ใช้ขอ): รูปซ้าย–แป้นขวา ใช้กับรูปแถบบาง (เส้นเวลา) ด้วย — รูปเต็มคอลัมน์ซ้าย */
+.ql-side > .p4-fig.ql-top{max-width:100%!important}
+.ql-side > .ql-top.ql-thin{width:100%;justify-self:stretch}
+.ql-side > .ql-top.ql-thin svg:not(.icon):not(.ic){width:min(600px,100%)!important}
+/* v497 (ผู้ใช้ขอ): คำบอกวิธีใช้เหนือแป้นตัวเลข ตัวเล็กลง */
+.pc3-ans > .cap{font-size:14px!important;font-weight:600;color:var(--ink-2);opacity:.85;max-width:320px;text-align:center}
+.r4d-svg .t2d-wd,.d1b-svg .t2d-wd{stroke:none!important;font-weight:800}

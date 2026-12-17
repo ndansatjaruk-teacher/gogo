@@ -837,7 +837,8 @@ function fitBody(body, opts = {}) {
 /* reading order for questions with a keypad (ผู้ใช้ขอ): TOP = the problem (story / picture / sum), BOTTOM-LEFT = what the child is
    filling in (step label, answer slots, messages), BOTTOM-RIGHT = the keypad. Done with a CSS grid + display:contents on the
    wrappers, so no element moves in the DOM (components still find their own keypad). Re-runs when a step swaps the answer area. */
-const QL_SIDE = .2; /* v470 (ผู้ใช้ขอ): ข้อที่มีรูป วางรูปซ้าย ตอบขวา (เดิมเฉพาะรูปสูง/กว้าง ≥ .45) — เหลือแค่แถบบางมาก (เส้นจำนวน ไม้บรรทัด) ที่วางบน */
+const qlTxtOut = c => [...c.querySelectorAll('*')].filter(n => !n.closest('svg') && !n.children.length).reduce((a, n) => a + n.textContent.trim().length, 0); /* v497: แถบบางที่มีข้อความประกอบ (เริ่ม/สิ้นสุด) เท่านั้นที่วางซ้าย — เส้นจำนวนเดี่ยวคงไว้ด้านบน ตัวใหญ่ */
+const QL_SIDE = .04; /* v497 (ผู้ใช้ขอ): แถบบาง (เส้นเวลา ตาราง) ก็วางรูปซ้าย ช่อง ? บนแป้นตัวเลขขวา */ /* v470 (ผู้ใช้ขอ): ข้อที่มีรูป วางรูปซ้าย ตอบขวา (เดิมเฉพาะรูปสูง/กว้าง ≥ .45) — เหลือแค่แถบบางมาก (เส้นจำนวน ไม้บรรทัด) ที่วางบน */
 /* v482 (ผู้ใช้ขอ): ข้อเลือกตอบที่มีรูป (ลูกคิด รูปภาพ) อยู่บน ตัวเลือกอยู่ล่าง → รูปซ้าย ตัวเลือกขวา (รูปกว้างแบบแถบ/เส้นจำนวนคงไว้บน) */
 function qlCside(root) { if (!root || !root.matches || !root.matches('.colstack') || root.classList.contains('ql-cside') || root.closest('.pgq, .pzprac, .prac')) return; const K = [...root.children];
   if (K.length !== 2 || !K[1].matches('.opts') || !K[1].querySelector('.opt')) return; const f = K[0], g = f.matches('.abacus, svg, img, canvas') ? f : f.querySelector('.abacus, svg:not(.icon):not(.ic), img, canvas'); if (!g) return;
@@ -847,7 +848,8 @@ function qlCside(root) { if (!root || !root.matches || !root.matches('.colstack'
 const QL_S2_SKIP = new Set([905, 987, 1001, 622]); /* ผู้ใช้เลือก (#5–8, #29): คงแบบเดิม */
 function qlSide2(body) { if (!body || body.__s2 || QL_S2_SKIP.has(typeof GAME_LID !== 'undefined' && GAME_LID || (typeof TEACH_LID !== 'undefined' ? TEACH_LID : 0)) || body.closest('.pzprac') || body.querySelector('.ql-side2, .g4sd, .p4sfin, .xopts, .colstack.prac')) return;
   const op = [...body.querySelectorAll('.opts')].find(o => o.offsetParent && o.querySelector('.opt')); if (!op) return; const R = op.getBoundingClientRect();
-  const pics = [...body.querySelectorAll('svg:not(.icon):not(.ic), img, canvas, .abacus')].filter(e => e.offsetParent !== null && !op.contains(e) && !e.parentElement.closest('svg')).map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width > 80 && r.height > 60 && r.bottom <= R.top + 4);
+  const pk = sel => [...body.querySelectorAll(sel)].filter(e => e.offsetParent !== null && !op.contains(e) && !e.parentElement.closest('svg, table')).map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width > 80 && r.height > 60 && r.bottom <= R.top + 4);
+  let pics = pk('svg:not(.icon):not(.ic), img, canvas, .abacus'); if (!pics.length) pics = pk('table'); /* v497 (ผู้ใช้ขอ): ตาราง (ไม่มีรูปอื่น) ก็วางซ้าย ตัวเลือกเรียงลงทางขวา */
   if (!pics.length) return; const [pic, pr] = pics.sort((a, b) => b[1].width * b[1].height - a[1].width * a[1].height)[0], vb = pic.viewBox && pic.viewBox.baseVal, asp = vb && vb.width ? vb.height / vb.width : pr.height / pr.width;
   if (asp < .42) return; let P = pic.parentElement; while (P && P !== body && !P.contains(op)) P = P.parentElement; if (!P || P.clientWidth < 640) return;
   const kid = e => { while (e && e.parentElement !== P) e = e.parentElement; return e; }, F = kid(pic), O = kid(op), K = [...P.children]; if (!F || !O || F === O || K.indexOf(F) > K.indexOf(O)) return;
@@ -857,12 +859,12 @@ function qlSide2(body) { if (!body || body.__s2 || QL_S2_SKIP.has(typeof GAME_LI
 function qLayout(body) {
   let raf = 0; const CL = ['ql-top', 'ql-left', 'ql-right'];
   const reset = () => { body.querySelectorAll('.ql-flat').forEach(n => n.classList.remove('ql-flat')); body.querySelectorAll('.ql-grid').forEach(n => n.classList.remove('ql-grid', 'ql-side', 'ql-mid')); body.querySelectorAll('.ql-pic').forEach(n => { n.classList.remove('ql-pic'); n.style.removeProperty('max-height'); }); body.querySelectorAll('.ql-picw').forEach(n => n.classList.remove('ql-picw'));
-    body.querySelectorAll('.ql-top,.ql-left,.ql-right').forEach(n => { n.classList.remove(...CL); n.style.gridRow = ''; }); };
+    body.querySelectorAll('.ql-top,.ql-left,.ql-right').forEach(n => { n.classList.remove(...CL, 'ql-thin'); n.style.gridRow = ''; }); };
   const run = () => { const st0 = body.scrollTop; run0(); if (st0 && body.scrollTop !== st0) body.scrollTop = st0; }; // re-layout must not move the scroll (ผู้ใช้ขอ)
   let wait = 0; const run0 = () => { raf = 0; if (!body.isConnected) { if (wait++ < 90) raf = requestAnimationFrame(run); else mo.disconnect(); return; } /* v331: ข้อลองทำสร้างก่อนติดหน้า — รอจนติดหน้าแล้วจัดวางเหมือนในเกม (เดิมเลิกเลย จัดวางไม่เหมือนเกม) */
     body.querySelectorAll('.rowstack > .ans + .cap').forEach(cap => { const an = cap.previousElementSibling, sl = an.querySelector(':scope > .ans-slot'); if (!sl) return; // keep the unit beside its answer slot (v331: ก่อนทุกแบบ รวมแบบรูปซ้าย-ตอบขวา g4sd ที่เดิมหน่วยหล่นไปใต้แป้น)
       const row = h('div', { class: 'ans-urow' }); sl.replaceWith(row); row.append(sl, cap); });
-    if (body.querySelector('.g4sd, .cw1, .cm1, .h6side, .p4sfin')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v474 .h6side บท ห.ร.ม. ค.ร.น.: จัดวางเอง (แผนภาพซ้าย ตอบขวา) */ /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
+    if (body.querySelector('.g4sd, .cw1, .cm1, .h6side, .p4sfin, .pc3cnt')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v474 .h6side บท ห.ร.ม. ค.ร.น.: จัดวางเอง (แผนภาพซ้าย ตอบขวา) */ /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
     if (body.closest('.pzprac')) { if (body.querySelector('.ql-grid')) reset(); return; }
     if (body.querySelector('.feq-row')) { if (body.querySelector('.ql-grid')) reset(); return; } // ป.5: own row (fraction with the ? box left · keys right) // own fixed grid (pie-chart practice)
     const kp = [...body.querySelectorAll('.keypad, canvas.pad')].find(k => k.offsetParent !== null), root = body.firstElementChild;
@@ -880,9 +882,9 @@ function qLayout(body) {
     const figAsp = c => { const all = [...c.querySelectorAll('svg:not(.icon):not(.ic), img, canvas, table')].filter(n => !n.parentElement.closest('svg, table')), sv = c.querySelector('.w3w, svg:not(.icon):not(.ic), img, canvas, table, .p4col, .ldiv, .d3sd'); if (!sv) return 0; if (all.length > 1 && !sv.matches('.p4col, .ldiv, .d3sd, .w3w') && !c.querySelector('.p4col, .ldiv, .d3sd, .w3w')) return -1; if (sv.matches('.p4col, .ldiv, .d3sd, .w3w')) return 1; /* v136: กระดานหารสั้นของ ป.3 วางซ้ายเหมือนหารยาว */ const vb = sv.viewBox && sv.viewBox.baseVal;
       if (vb && vb.width) return vb.height / vb.width; const r = sv.getBoundingClientRect(); return r.width ? r.height / r.width : 0; };
     const textLen = c => [...c.querySelectorAll('.storybox, p, .word')].reduce((a, n) => a + n.textContent.trim().length, 0);
-    const side = body.clientWidth >= 700 && body.clientWidth > body.clientHeight * 1.12 && tops.length <= 2 && tops.every(c => figAsp(c) >= QL_SIDE || (figAsp(c) === 0 && c.textContent.trim().length < 40 && tops.some(t => figAsp(t) >= QL_SIDE))) && tops.reduce((a, c) => a + textLen(c), 0) < 120 && !root.querySelector('.p2st') && (!root.querySelector('.p4steplab') || tops.some(t => t.querySelector('.p4col, .ldiv, .d3sd, .w3w')) || root.classList.contains('ql-pref-side'));
+    const side = body.clientWidth >= 700 && body.clientWidth > body.clientHeight * 1.12 && tops.length <= 2 && tops.every(c => figAsp(c) >= .2 || (figAsp(c) >= QL_SIDE && qlTxtOut(c) >= 4 && !!c.querySelector('svg:not(.icon):not(.ic)')) || (figAsp(c) === 0 && c.textContent.trim().length < 40 && tops.some(t => figAsp(t) >= QL_SIDE))) && tops.reduce((a, c) => a + textLen(c), 0) < 120 && !root.querySelector('.p2st') && (![...root.querySelectorAll('.p4steplab')].some(s => !tops.some(t => t.contains(s))) || tops.some(t => t.querySelector('.p4col, .ldiv, .d3sd, .w3w')) || root.classList.contains('ql-pref-side'));
     if (side) { root.classList.add('ql-side'); const n = left.length + 1;
-      tops.forEach((c, i) => { c.classList.add('ql-top'); c.style.gridRow = tops.length === 1 ? `1 / span ${n}` : i ? `2 / span ${n - 1}` : '1'; });
+      tops.forEach((c, i) => { c.classList.add('ql-top'); c.classList.toggle('ql-thin', figAsp(c) > 0 && figAsp(c) < .2); c.style.gridRow = tops.length === 1 ? `1 / span ${n}` : i ? `2 / span ${n - 1}` : '1'; }); /* v497: แถบบาง → เต็มคอลัมน์ซ้าย */
       left.forEach((c, i) => { c.classList.add('ql-left'); c.style.gridRow = String(1 + i); });
       H.classList.add('ql-right'); H.style.gridRow = String(n); }
     else { root.classList.add('ql-mid'); /* v470 (ผู้ใช้ขอ): โจทย์ตัวเลข/รูปแถบบางอยู่บน · ช่องตอบกับแป้นตัวเลขอยู่ติดกันตรงกลาง (เดิมช่องตอบชิดซ้าย แป้นชิดขวา) · รูปเดี่ยวขยายเต็มความกว้าง */

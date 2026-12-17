@@ -32,6 +32,8 @@ function m4dMul(a, b, o = {}) {
   return { W, H, fig, steps, q: o.q || `หาผลคูณ ${fmt(a)} × ${fmt(b)}`, fin: o.fin, say: o.say, dense: steps.length > 4 }; }
 
 /* ---------- long division (ตั้งหารยาว): quotient above the bar · each step = write the quotient digit, multiply, subtract, bring the next digit down ---------- */
+/* v497 (ผู้ใช้ขอ): เลขที่ดึงลงมา (สีส้ม) มีเส้นประลากลงจากตัวตั้ง ให้เห็นว่ามาจากไหน */
+const m4dDown = (x, y1, y2) => `<path d="M${a4n(x)} ${a4n(y1)} V${a4n(y2)}" fill="none" stroke="${M4C.o}" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/><path d="M${a4n(x - 5)} ${a4n(y2 - 7)} L${a4n(x)} ${a4n(y2)} L${a4n(x + 5)} ${a4n(y2 - 7)}" fill="none" stroke="${M4C.o}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 function m4dDiv(D, k, o = {}) {
   const P = p4ldivPlan(D, k), nd = P.digs.length, first = Math.max(0, P.steps.findIndex(s => !s.quiet)), cw = 26, rh = 31, NQ = P.steps.filter((s, i) => i >= first && !s.quiet).length;
   const W = 360, kw = String(k).length * 16 + 4, blk = kw + 16 + nd * cw, L = (W - blk) / 2, xd = i => L + kw + 16 + i * cw + cw / 2, yQ = 38, yD = 74, Y = r => yD + (r + 1) * rh + (r % 2 ? 6 : 0), H = Math.max(240, Y(2 * NQ - 1) + 16);
@@ -39,13 +41,13 @@ function m4dDiv(D, k, o = {}) {
   const fig = m4dT(L + kw, yD, String(k), M4C.b, 'e4d-dg', 'end') + `<path d="M${a4n(L + kw + 5)} ${yD - 25} Q${a4n(L + kw + 15)} ${yD - 8} ${a4n(L + kw + 5)} ${yD + 8}" fill="none" stroke="${M4C.ink}" stroke-width="2.4"/>` + m4dLn(L + kw + 7, xd(nd - 1) + cw / 2 + 4, yD - 27) + P.digs.map((d, i) => m4dT(xd(i), yD, String(d))).join('');
   const steps = []; let r = 0;
   for (let i = first; i < nd; i++) { const s = P.steps[i], nxt = i + 1 < nd;
-    if (s.quiet) { if (i === first) continue; steps.push({ ink: m4dT(xd(i), yQ, '0', M4C.p) + (nxt ? m4dT(xd(i + 1), Y(r - 1), String(P.digs[i + 1]), M4C.o) : ''), w: `${fmt(s.cur)} ÷ ${fmt(k)} ไม่ได้`, n: nxt ? `ใส่ 0 แล้วดึง ${P.digs[i + 1]} ลงมา` : 'ใส่ 0 ที่เหลือเป็นเศษ' }); continue; }
+    if (s.quiet) { if (i === first) continue; steps.push({ ink: m4dT(xd(i), yQ, '0', M4C.p) + (nxt ? m4dDown(xd(i + 1), yD + 10, Y(r - 1) - 24) + m4dT(xd(i + 1), Y(r - 1), String(P.digs[i + 1]), M4C.o) : ''), w: `${fmt(s.cur)} ÷ ${fmt(k)} ไม่ได้`, n: nxt ? `ใส่ 0 แล้วดึง ${P.digs[i + 1]} ลงมาต่อท้าย หารต่อ` : 'ใส่ 0 ที่เหลือเป็นเศษ' }); continue; }
     const yP = Y(r), yR = Y(r + 1), lo = i - String(s.prod).length + 1;
     if (o.trial && k >= 10) { const g = Math.min(9, Math.floor(s.cur / p4lead(k))); if (g >= 1 && g !== s.q) steps.push({ ink: m4dT(xd(i), yQ, String(g), M4C.o) + dg(g * k, i, yP, M4C.o) + (g > s.q ? o4dCross(xd(i) + cw * .9, yP - 9, 9) : ''),
       w: `ลอง ${g}: ${g} × ${fmt(k)} = ${fmt(g * k)}`, n: g > s.q ? `เกิน ${fmt(s.cur)} → ลดเป็น ${s.q}` : `เหลือ ${fmt(s.cur - g * k)} ไม่น้อยกว่า ${fmt(k)} → เพิ่มเป็น ${s.q}`, tmp: 1 }); }
     steps.push({ ink: (i === first && first > 0 ? `<path d="M${a4n(xd(0) - cw / 2 + 3)} ${yD + 8} Q${a4n((xd(0) + xd(first)) / 2)} ${yD + 15} ${a4n(xd(first) + cw / 2 - 3)} ${yD + 8}" fill="none" stroke="${M4C.p}" stroke-width="2.2"/>` : '')
-        + m4dT(xd(i), yQ, String(s.q), M4C.p) + dg(s.prod, i, yP, M4C.ink) + m4dLn(xd(lo) - cw / 2, xd(i) + cw / 2, yP + 9) + (s.rem || !nxt ? dg(s.rem, i, yR, M4C.ink) : '') + (nxt ? m4dT(xd(i + 1), yR, String(P.digs[i + 1]), M4C.o) : ''),
-      w: `${fmt(s.cur)} ÷ ${fmt(k)} ได้ ${s.q}`, n: (o.ten && k % 10 === 0 ? `คิด ${fmt(Math.floor(s.cur / 10))} ÷ ${k / 10}: ` : '') + `${s.q} × ${fmt(k)} = ${fmt(s.prod)} เหลือ ${fmt(s.rem)}` });
+        + m4dT(xd(i), yQ, String(s.q), M4C.p) + dg(s.prod, i, yP, M4C.ink) + m4dLn(xd(lo) - cw / 2, xd(i) + cw / 2, yP + 9) + (s.rem || !nxt ? dg(s.rem, i, yR, M4C.ink) : '') + (nxt ? m4dDown(xd(i + 1), yD + 10, yR - 24) + m4dT(xd(i + 1), yR, String(P.digs[i + 1]), M4C.o) : ''),
+      w: `${fmt(s.cur)} ÷ ${fmt(k)} ได้ ${s.q}`, n: (o.ten && k % 10 === 0 ? `คิด ${fmt(Math.floor(s.cur / 10))} ÷ ${k / 10}: ` : '') + `${s.q} × ${fmt(k)} = ${fmt(s.prod)} เหลือ ${fmt(s.rem)}` + (nxt ? ` · ดึง ${P.digs[i + 1]} ลงมาต่อท้าย เพื่อหารหลักถัดไป` : '') });
     r += 2; }
   steps.push({ w: `${fmt(D)} ÷ ${fmt(k)} = ${fmt(P.q)}${P.rem ? ` เศษ ${fmt(P.rem)}` : ''}`, n: P.rem ? `เศษ ${fmt(P.rem)} น้อยกว่า ${fmt(k)}` : 'หารลงตัว', ans: 1 });
   return { W, H, fig, steps, q: o.q || `หาผลหาร${P.rem ? 'และเศษ' : ''} ${fmt(D)} ÷ ${fmt(k)}`, fin: o.fin, say: o.say, dense: true }; }
@@ -93,7 +95,7 @@ const m4dBar = (n, lab, tot, x0 = 30, y = 120, w = 300, col = '#C9F0D9') => `<re
 /* ---------- hands-on (no steppers) ---------- */
 /* an array of marbles: drag the corner — one picture gives 2 multiplication and 2 division sentences */
 function m4dArrayPlay() { const g = 30, x0 = 60, y0 = 26;
-  return tgScene({ W: 560, H: 250, st: { r: 3, c: 4, seen: [] }, cap: '<b>ลากจุดสีชมพู</b> (มุมขวาล่าง) เพื่อเปลี่ยนจำนวนแถวและจำนวนต่อแถว',
+  return tgScene({ W: 560, H: 250, st: { r: 3, c: 4, seen: [] }, cap: '<b>ลากจุดสีชมพู</b> เปลี่ยนจำนวนแถว',
     missions: [['ทำ 4 แถว แถวละ 6', s => s.r === 4 && s.c === 6], ['ทำ 6 แถว แถวละ 4', s => s.r === 6 && s.c === 4], ['ทำให้มี 12 ลูก แบบอื่น', s => s.r * s.c === 12 && s.seen.some(x => x === `${s.r}x${s.c}`) && !(s.r === 3 && s.c === 4)]],
     svg: s => Array.from({ length: s.r * s.c }, (_, i) => m4dDot(x0 + (i % s.c) * g + g / 2, y0 + Math.floor(i / s.c) * g + g / 2, 9, i < s.c ? '#FFC24C' : '#9FD0F0')).join('') + `<rect x="${x0}" y="${y0}" width="${s.c * g}" height="${s.r * g}" rx="8" fill="none" stroke="#C9C1E4" stroke-width="2" stroke-dasharray="5 4"/>` + tgHandle(x0 + s.c * g, y0 + s.r * g, M4C.p)
       + `<text x="${x0 + 8 * g + 40}" y="70" class="g5d-h" style="font-size:20px">${s.r} × ${s.c} = ${s.r * s.c}</text><text x="${x0 + 8 * g + 40}" y="102" class="g5d-h" style="font-size:20px">${s.c} × ${s.r} = ${s.r * s.c}</text><text x="${x0 + 8 * g + 40}" y="146" class="g5d-h" style="font-size:20px;fill:${M4C.b}">${s.r * s.c} ÷ ${s.r} = ${s.c}</text><text x="${x0 + 8 * g + 40}" y="178" class="g5d-h" style="font-size:20px;fill:${M4C.b}">${s.r * s.c} ÷ ${s.c} = ${s.r}</text>`,
@@ -101,7 +103,7 @@ function m4dArrayPlay() { const g = 30, x0 = 60, y0 = 26;
     info: s => `${s.r} แถว แถวละ ${s.c} ลูก = <b>${s.r * s.c}</b> ลูก${r4vSep}ภาพเดียวกัน: คูณ 2 ประโยค หาร 2 ประโยค` }); }
 /* near: slide along the multiples of 54 and watch how far each one is from 4,000 */
 function m4dNearPlay() { const d = 54, T = 4000, n0 = 70, n1 = 79, X = n => 50 + (n - n0) * 50;
-  return tgScene({ W: 560, H: 250, st: { n: 71, seen: [] }, cap: `<b>ลากจุดสีชมพู</b>ไปตามจำนวนที่คูณกับ ${d} — ผลคูณใดใกล้ ${fmt(T)} ที่สุด`,
+  return tgScene({ W: 560, H: 250, st: { n: 71, seen: [] }, cap: `<b>ลากจุดสีชมพู</b> — ผลคูณใดใกล้ ${fmt(T)} ที่สุด`,
     missions: [['ลองผลคูณที่น้อยกว่า 4,000', s => s.seen.some(n => n * d < T)], ['ลองผลคูณที่มากกว่า 4,000', s => s.seen.some(n => n * d > T)], ['หาผลคูณที่ใกล้ที่สุด', s => s.n === p4bestN(d, T)]],
     svg: s => `<path d="M30 150 H530" stroke="${M4C.ink}" stroke-width="2.4"/>` + Array.from({ length: n1 - n0 + 1 }, (_, i) => { const n = n0 + i, on = n === s.n; return `<path d="M${X(n)} 142 V158" stroke="${M4C.ink}" stroke-width="2"/><text x="${X(n)}" y="182" class="g5d-s" text-anchor="middle" style="font-size:14px">${n}</text><text x="${X(n)}" y="${i % 2 ? 132 : 116}" class="g5d-s" text-anchor="middle" style="font-size:12px;fill:${on ? M4C.p : '#8A80B0'}">${fmt(n * d)}</text>`; }).join('')
       + `<path d="M${a4n(X(n0) + (T - n0 * d) / d * 50)} 60 V170" stroke="${M4C.g}" stroke-width="2.6" stroke-dasharray="6 4"/><text x="${a4n(X(n0) + (T - n0 * d) / d * 50)}" y="52" class="g5d-h" text-anchor="middle" style="fill:${M4C.g};font-size:16px">${fmt(T)}</text>` + tgHandle(X(s.n), 150, M4C.p) + `<text x="280" y="226" class="g5d-h" text-anchor="middle" style="font-size:18px">${s.n} × ${d} = ${fmt(s.n * d)} (ห่าง ${fmt(Math.abs(s.n * d - T))})</text>`,

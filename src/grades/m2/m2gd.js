@@ -67,7 +67,7 @@ const CGD_BUILD = (() => { const r = d => d * Math.PI / 180, aB = 50, aC = 60, a
 function cgdBuild(kind) { const K = CGD_BUILD[kind], W = 440, H = 440, B = CGD_B, C = cgdPx([6, 0]);
   const meas = A => { const a = cgdPx(A); return { ab: cgdDist(A, [0, 0]), ac: cgdDist(A, [6, 0]), b: cgdAng(a, B, C), c: cgdAng(a, C, B) }; };
   const tri = (A, col, fill, op, lab) => { const a = cgdPx(A); return cgDraw([{ P: [a, B, C], N: lab ? ['A', 'B', 'C'] : [], col, fill, op, ticks: K.ticks, arcs: K.arcs, nl: { 0: [-1.7, A[1] > 0 ? -1.1 : 1.1], 1: [-1, .3], 2: [1, .3] } }], { W, H }).replace(/^<svg[^>]*>|<\/svg>$/g, ''); };
-  return txdBig(tgScene({ W, H, st: { a: [2, 2.6], f: 0 }, cap: `ลาก<b>จุดสีส้ม A</b> ให้ได้สามเหลี่ยมที่ BC = 6 หน่วย และ <b>${K.cond}</b> (เส้นประช่วยบอกทาง)`,
+  return txdBig(tgScene({ W, H, st: { a: [2, 2.6], f: 0 }, cap: `ลาก<b>จุดสีส้ม A</b> ให้ได้สามเหลี่ยมที่ BC = 6 หน่วย และ <b>${K.cond}</b> `,
     svg: st => { let s = K.guide(); if (st.f === 3) s += tri([K.sol[0], -K.sol[1]], CGC.b, CGC.bf, .35, 0); s += tri(st.a, CGC.a, CGC.af, .7, 1); const a = cgdPx(st.a); return s + pgdHandle(a[0], a[1]); },
     drag: (p, st) => { let A = [(Math.max(30, Math.min(W - 30, p[0])) - B[0]) / CGD_U, (B[1] - Math.max(24, Math.min(H - 24, p[1]))) / CGD_U]; let f = st.f;
       [1, -1].forEach((sg, i) => { const S = [K.sol[0], sg * K.sol[1]]; if (cgdDist(A, S) < .32) { A = S; f |= 1 << i; } }); if (Math.abs(A[1]) < .3) return null; return { a: A, f }; },
@@ -78,7 +78,7 @@ function cgdBuild(kind) { const K = CGD_BUILD[kind], W = 440, H = 440, B = CGD_B
 /* ---------- ④ ด.ด.ม. ไม่พอ: ลากจุด C บนแขนของมุม A ---------- */
 function cgdSSA() { const W = 460, H = 330, U = 28, A = [50, 290], t = 40 * Math.PI / 180, B = [A[0] + 8 * U * Math.cos(t), A[1] - 8 * U * Math.sin(t)], R = 6 * U, d = Math.sqrt(R * R - (A[1] - B[1]) ** 2), X = [B[0] - d, B[0] + d];
   const tri = (cx, col, fill, op, lab, mk = 1) => cgDraw([{ P: [A, B, [cx, A[1]]], N: lab ? ['A', 'B', 'C'] : [], col, fill, op, ticks: mk ? { 0: 1, 1: 2 } : {}, arcs: mk ? { 0: 1 } : {}, nl: { 0: [-1, .3] } }], { W, H }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
-  return txdBig(tgScene({ W, H, st: { c: 400, f: 0 }, cap: 'กำหนด <b>AB = 8</b>, <b>∠A = 40°</b> และ <b>BC = 6</b> หน่วย (ด.ด.ม.) — ลาก<b>จุดสีส้ม C</b> ไปตามแขนของมุม หาตำแหน่งที่ BC = 6',
+  return txdBig(tgScene({ W, H, st: { c: 400, f: 0 }, cap: '<b>AB = 8, ∠A = 40°, BC = 6</b> — ลาก<b>จุดสีส้ม C</b>',
     svg: st => { let s = `<path d="M${A[0]} ${A[1]} H${W - 10}" stroke="${CGC.ink}" stroke-width="2"/><circle cx="${a4n(B[0])}" cy="${a4n(B[1])}" r="${R}" fill="none" stroke="${CGC.fade}" stroke-width="1.6" stroke-dasharray="5 5"/>`;
       if (st.f === 3) s += tri(X[1], CGC.b, CGC.bf, .25, 0, 0) + tri(X[0], CGC.a, CGC.af, .55, 0, 0) + cgdT(X[0], A[1] + 30, 'C₁', CGC.a) + cgdT(X[1], A[1] + 30, 'C₂', CGC.b) + cgdT(a4n(B[0]), a4n(B[1] - 18), 'B', CGC.ink) + cgdT(A[0] - 14, A[1] + 6, 'A', CGC.ink, 'r4d-tx', 'end');
       else s += tri(st.c, CGC.a, CGC.af, .7, 1); return s + pgdHandle(st.c, A[1]); },

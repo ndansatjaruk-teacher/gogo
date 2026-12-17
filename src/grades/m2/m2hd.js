@@ -48,7 +48,7 @@ function grdBuild(kind) { const S = GR_STEP[kind];
 /* ---------- ③ PA = PB ---------- */
 function grdEqui() { const A = [110, 196], B = [310, 196], U = 40, W = 420, H = 260;
   const dd = (p, q) => Math.round(Math.hypot(p[0] - q[0], p[1] - q[1]) / U * 10) / 10;
-  return txdBig(tgScene({ W, H, st: { p: [150, 80], ys: [] }, cap: 'ลาก<b>จุดสีส้ม P</b> หาตำแหน่งที่ P อยู่ห่างจาก A และ B เท่ากัน (PA = PB) ให้ได้หลาย ๆ จุด',
+  return txdBig(tgScene({ W, H, st: { p: [150, 80], ys: [] }, cap: 'ลาก<b>จุดสีส้ม P</b> ให้ PA = PB',
     svg: st => { const P = st.p, eq = dd(P, A) === dd(P, B); let s = '';
       if (st.ys.length >= 3) s += `<path d="M210 14 V250" stroke="${GRC.res}" stroke-width="3"/>` + `<path d="M210 184 h12 v12" fill="none" stroke="${GRC.res}" stroke-width="2"/>`;
       s += st.ys.map(y => `<circle cx="210" cy="${y}" r="6" fill="${GRC.res}"/>`).join('') + grLine(A, B) + grLine(P, A, eq ? GRC.res : GRC.arc, 2.4, 1) + grLine(P, B, eq ? GRC.res : GRC.arc, 2.4, 1);
@@ -93,7 +93,7 @@ function grdProof(keys) {
 /* ---------- ⑥ สามเหลี่ยมหน้าจั่ว ---------- */
 function grdIso() { const B = [110, 236], C = [310, 236], U = 40, W = 420, H = 260;
   const m = A => { const ab = Math.round(Math.hypot(A[0] - B[0], A[1] - B[1]) / U * 10) / 10, ac = Math.round(Math.hypot(A[0] - C[0], A[1] - C[1]) / U * 10) / 10, b = Math.round(Math.atan2(B[1] - A[1], A[0] - B[0]) / LN_RAD), c = Math.round(Math.atan2(C[1] - A[1], C[0] - A[0]) / LN_RAD); return { ab, ac, b, c, a: 180 - b - c }; };
-  return txdBig(tgScene({ W, H, st: { a: [150, 100] }, cap: 'ลาก<b>จุดสีส้ม A</b> ดูความยาว AB, AC และขนาดของมุม B, C',
+  return txdBig(tgScene({ W, H, st: { a: [150, 100] }, cap: 'ลาก<b>จุดสีส้ม A</b> ดูด้านและมุม',
     svg: st => { const A = st.a, v = m(A), iso = v.ab === v.ac; return grdIn(cgDraw([{ P: [A, B, C], N: ['A', 'B', 'C'], ticks: iso ? { 0: 1, 2: 1 } : {}, arcs: v.b === v.c ? { 1: 1, 2: 1 } : {}, al: { 1: `${v.b}°`, 2: `${v.c}°` }, sl: { 0: v.ab, 2: v.ac } }], { W, H })) + pgdHandle(A[0], A[1]); },
     drag: (p, st) => { let x = Math.round(Math.max(60, Math.min(W - 60, p[0]))); const y = Math.round(Math.max(30, Math.min(196, p[1]))); if (Math.abs(x - 210) < 7) x = 210; return { a: [x, y] }; },
     info: st => { const v = m(st.a); return `AB = ${v.ab}&ensp;AC = ${v.ac}&ensp;∠B = ${v.b}°&ensp;∠C = ${v.c}°&emsp;${v.ab === v.ac ? '<b style="color:#1B8862">AB = AC ⇔ ∠B = ∠C ✓</b>' : 'ด้านไม่เท่ากัน มุมฐานก็ไม่เท่ากัน'}${v.ab === v.ac && v.b === 60 ? ' และเป็นสามเหลี่ยมด้านเท่า' : ''}`; },
@@ -104,12 +104,12 @@ function grdPar() { const A = [70, 226], B = [230, 226], L = 160, W = 420, H = 2
   const fix = D => { let [x, y] = D; if (Math.abs(x - A[0]) < 7) x = A[0]; const ad = Math.hypot(x - A[0], y - A[1]); if (Math.abs(ad - L) < 7) { const k = L / ad; x = A[0] + (x - A[0]) * k; y = A[1] + (y - A[1]) * k; if (Math.abs(x - A[0]) < 1) x = A[0]; } return [Math.round(x * 10) / 10, Math.round(y * 10) / 10]; };
   const m = D => { const C = [B[0] + D[0] - A[0], B[1] + D[1] - A[1]], ad = Math.hypot(D[0] - A[0], D[1] - A[1]), ang = Math.round(Math.atan2(A[1] - D[1], D[0] - A[0]) / LN_RAD), ac = Math.hypot(C[0] - A[0], C[1] - A[1]), bd = Math.hypot(D[0] - B[0], D[1] - B[1]), u = [C[0] - A[0], C[1] - A[1]], w = [D[0] - B[0], D[1] - B[1]], cr = Math.round(Math.acos(Math.abs(u[0] * w[0] + u[1] * w[1]) / (ac * bd)) / LN_RAD);
     return { C, ad: Math.round(ad / U * 10) / 10, ang, ac: Math.round(ac / U * 10) / 10, bd: Math.round(bd / U * 10) / 10, cr, rect: ang === 90, rhom: Math.abs(ad - L) < .5 }; };
-  return txdBig(tgScene({ W, H, st: { d: [140, 110] }, cap: 'ลาก<b>จุดสีส้ม D</b> เปลี่ยนรูปสี่เหลี่ยมด้านขนาน ABCD ดูด้าน มุม และเส้นทแยงมุม',
+  return txdBig(tgScene({ W, H, st: { d: [140, 110] }, cap: 'ลาก<b>จุดสีส้ม D</b> เปลี่ยนรูป',
     svg: st => { const D = st.d, v = m(D), C = v.C, O = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2]; let s = grdIn(cgDraw([{ P: [A, B, C, D], N: ['A', 'B', 'C', 'D'], arcs: v.rect ? { 0: 'r' } : {}, ticks: v.rhom ? { 0: 1, 1: 1, 2: 1, 3: 1 } : {} }], { W, H }));
       s += grLine(A, C, GRC.arc, 2.2, 1) + grLine(B, D, GRC.arc, 2.2, 1) + cgTicks(A, O, 1, GRC.res) + cgTicks(O, C, 1, GRC.res) + cgTicks(B, O, 2, GRC.res) + cgTicks(O, D, 2, GRC.res) + grT(O[0] + 14, O[1] + 20, 'O', GRC.ink, 'ln-nm', 'start');
       return s + pgdHandle(D[0], D[1]); },
     drag: (p, st) => ({ d: fix([Math.max(30, Math.min(240, p[0])), Math.max(40, Math.min(196, p[1]))]) }),
-    info: st => { const v = m(st.d); return `AB = 4&ensp;AD = ${v.ad}&ensp;∠A = ${v.ang}°&ensp;AC = ${v.ac}&ensp;BD = ${v.bd}&ensp;มุมที่ O = ${v.cr}°&emsp;AO = OC, BO = OD เสมอ${v.rect && v.rhom ? ' — <b>จัตุรัส</b>' : v.rect ? ' — <b>ผืนผ้า: AC = BD</b>' : v.rhom ? ' — <b>ขนมเปียกปูน: AC ⊥ BD</b>' : ''}`; },
+    info: st => { const v = m(st.d); return `AB = 4&ensp;AD = ${v.ad}&ensp;∠A = ${v.ang}°&ensp;AC = ${v.ac}&ensp;BD = ${v.bd}&ensp;มุมที่ O = ${v.cr}°${v.rect && v.rhom ? ' — <b>จัตุรัส</b>' : v.rect ? ' — <b>ผืนผ้า: AC = BD</b>' : v.rhom ? ' — <b>ขนมเปียกปูน: AC ⊥ BD</b>' : ''}`; },
     missions: [['ทำให้เป็นสี่เหลี่ยมผืนผ้า (∠A = 90°)', st => m(st.d).rect], ['ทำให้เป็นสี่เหลี่ยมขนมเปียกปูน (AD = AB)', st => m(st.d).rhom], ['ทำให้เป็นสี่เหลี่ยมจัตุรัส', st => { const v = m(st.d); return v.rect && v.rhom; }]] })); }
 
 /* =========================================================

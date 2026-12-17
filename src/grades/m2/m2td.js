@@ -30,14 +30,14 @@ function txdSlide0(missions, cap) { const T0 = [[-4, -3], [-1, -3], [-3, 0]], r 
 function txdMirror(...a) { return txdBig(txdMirror0(...a)); }
 function txdMirror0(dir = 'v', missions, T0 = [[-5, 1], [-2, 1], [-4, 4]]) { const r = 6, P = k1Plane({ W: 400, H: 400, xr: [-r, r], yr: [-r, r], xl: 2, yl: 2 }), f = k => dir === 'v' ? TX.vx(k) : TX.hy(k);
   const hpos = k => dir === 'v' ? [P.X(k), P.Y(r - .5)] : [P.X(r - .5), P.Y(k)];
-  return tgScene({ W: 400, H: 400, st: { k: dir === 'v' ? -.5 : -1 }, cap: `ลาก<b>จุดสีส้ม</b> เลื่อน<b>เส้นกระจก</b> (เส้นสีม่วง ${dir === 'v' ? 'แนวตั้ง' : 'แนวนอน'}) ดูภาพที่ได้ และระยะของแต่ละจุดจากเส้นกระจก`,
+  return tgScene({ W: 400, H: 400, st: { k: dir === 'v' ? -.5 : -1 }, cap: `ลาก<b>จุดสีส้ม</b> เลื่อน<b>เส้นกระจก</b> (สีม่วง)`,
     svg: st => { const I = T0.map(f(st.k)); let s = P.s + txLine(P, dir === 'v' ? 'x' : 'y', st.k);
       T0.forEach((p, i) => { const q = I[i], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], d = Math.abs(dir === 'v' ? p[0] - st.k : p[1] - st.k);
         if (d) { s += `<path d="M${a4n(P.X(p[0]))} ${a4n(P.Y(p[1]))} L${a4n(P.X(q[0]))} ${a4n(P.Y(q[1]))}" stroke="${TXC.c}" stroke-width="1.8" stroke-dasharray="4 4"/>`;
           if (i < 2 && d >= 1) s += txT(P.X((p[0] + m[0]) / 2), P.Y((p[1] + m[1]) / 2) - 6, txN(d), TXC.c, 'tx-lb') + txT(P.X((q[0] + m[0]) / 2), P.Y((q[1] + m[1]) / 2) - 6, txN(d), TXC.c, 'tx-lb'); } });
       s += txPoly(P, T0, TXC.a, TXC.af, ['A', 'B', 'C']) + txPoly(P, I, TXC.b, TXC.bf, ['A′', 'B′', 'C′']); const h0 = hpos(st.k); return s + pgdHandle(h0[0], h0[1]); },
     drag: (p, st) => { const k = Math.max(-r + 1, Math.min(r - 1, Math.round(((dir === 'v' ? (p[0] - P.X(0)) / P.ux : (P.Y(0) - p[1]) / P.uy)) * 2) / 2)); return txIn(T0.map(f(k)), r) ? { ...st, ...pgdGrab(st, p, { k: hpos(st.k) }), k } : null; },
-    info: st => `เส้นกระจก ${dir === 'v' ? 'x' : 'y'} = ${txN(st.k)}&emsp;${txdPts(T0.map(f(st.k)))}&emsp;จุดคู่กันห่างจากเส้นเท่ากันเสมอ`, missions }); }
+    info: st => `เส้นกระจก ${dir === 'v' ? 'x' : 'y'} = ${txN(st.k)}&emsp;${txdPts(T0.map(f(st.k)))}`, missions }); }
 
 /* ---------- ลงมือเอง ③: Rotation Machine — ลากจุดหมุน เลือกมุมและทิศ ดูเส้นทางการหมุน (หมุนให้ดูทีละนิด) ---------- */
 function txdSpin(missions, o = {}) { const T0 = o.T0 || [[1, 1], [4, 1], [1, 3]], r = 6, W = 400, H = 400, P = k1Plane({ W, H, xr: [-r, r], yr: [-r, r], xl: 2, yl: 2 });

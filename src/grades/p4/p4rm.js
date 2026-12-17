@@ -53,7 +53,7 @@ function r4vWalk(U, unit, missions, cap) {
 function r4vStair() {
   const U0 = t => [[0, 0], [3 + 4 * t, 0], [3 + 4 * t, 1 - t], [5 + 2 * t, 1 - t], [5 + 2 * t, 3 - 3 * t], [7, 3 - 3 * t], [7, 5], [0, 5]], F = r4Fit([[0, 0], [7, 0], [7, 5], [0, 5]], 560, 320, 58), k = F.k, mp = ([x, y]) => [F.ox + x * k, F.oy + y * k];
   const H0 = mp([5, 1]), H1 = mp([7, 0]);
-  return tgScene({ W: 560, H: 320, st: { t: 0, b: 0 }, cap: '<b>ลากจุดสีชมพู</b> ดันขั้นบันไดออกไปที่มุมขวาบน — ความยาวรอบรูปเปลี่ยนไหม?',
+  return tgScene({ W: 560, H: 320, st: { t: 0, b: 0 }, cap: '<b>ลากจุดสีชมพู</b> ดันขั้นบันได — รอบรูปเปลี่ยนไหม?',
     missions: [['ดันขั้นบันไดออกจนเป็นรูปสี่เหลี่ยมผืนผ้า', s => s.t === 1], ['ดึงกลับเป็นขั้นบันไดเหมือนเดิม', s => s.t === 0 && s.b]],
     svg: s => { const Q = U0(s.t).map(mp), seg = (i, col) => `<path d="M${Q[i].map(a4n).join(' ')} L${Q[(i + 1) % 8].map(a4n).join(' ')}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`;
       const lab = (i, txt, dx, dy, col = '#2B2550') => { const m = r4mid(Q[i], Q[(i + 1) % 8]); return `<text x="${a4n(m[0] + dx)}" y="${a4n(m[1] + dy)}" class="r4-lab" text-anchor="middle" style="fill:${col}">${txt}</text>`; };
@@ -68,7 +68,7 @@ function r4vStair() {
 /* ⑤ paint every piece of the pond: full cell 1 · half cell ½ */
 function r4vPond(S) {
   const g = 50, x0 = 24, y0 = 20, W = x0 * 2 + S.W * g, H = y0 * 2 + S.H * g, all = r4estVal(S), cnt = (s, k) => S.cells.filter((c, i) => s.m[i] && c[2] === k).length;
-  return tgScene({ W, H, st: { m: S.cells.map(() => 0) }, cap: '<b>ลากระบาย</b>ทุกชิ้นของสระน้ำ — ช่องเต็มนับ 1 · ครึ่งช่อง 2 ชิ้นนับเป็น 1',
+  return tgScene({ W, H, st: { m: S.cells.map(() => 0) }, cap: '<b>ลากระบาย</b>สระน้ำ — ครึ่งช่อง 2 ชิ้น นับเป็น 1',
     missions: [[`ระบายช่องเต็มครบ ${all.f} ช่อง`, s => cnt(s, 'f') === all.f], [`ระบายครึ่งช่องครบ ${all.hf} ชิ้น`, s => cnt(s, 'h') === all.hf]],
     svg: s => { let t = r4gridS(x0, y0, S.W, S.H, g); S.cells.forEach(([x, y, k, d], i) => { const X = x0 + x * g, Y = y0 + y * g, col = s.m[i] ? (k === 'f' ? '#7FCF9E' : '#FFD27A') : '#9FD0F0';
         t += k === 'f' ? `<rect x="${X}" y="${Y}" width="${g}" height="${g}" fill="${col}" stroke="#4C83B8" stroke-width="1"/>` : `<path d="M${r4triPts(X, Y, g, d).map(p => p.join(' ')).join(' L')}Z" fill="${col}" stroke="#4C83B8" stroke-width="1"/>`;
@@ -83,7 +83,7 @@ function r4vCut() {
   const txt = (x, y, t) => { const q = mp([x, y]); return `<text x="${a4n(q[0])}" y="${a4n(q[1]) + 6}" class="r4-lab" text-anchor="middle">${t}</text>`; };
   const rect = (x1, y1, x2, y2, col) => r4PolyS([[x1, y1], [x2, y1], [x2, y2], [x1, y2]].map(mp), { fill: col, rm: false, sw: 2 }) + (x2 - x1 >= 3 ? txt((x1 + x2) / 2, (y1 + y2) / 2, `${x2 - x1} × ${y2 - y1} = ${(x2 - x1) * (y2 - y1)}`) : '');
   const poly = Pu => r4PolyS(Pu.map(mp), { fill: '#E9E4F5', rm: false, sw: 2 });
-  return tgScene({ W: 560, H: 330, st: { x: 2 }, cap: '<b>ลากเส้นตัด</b> (จุดสีชมพู) ไปทางซ้าย–ขวา — ตัดตรงไหนจึงได้<b>รูปสี่เหลี่ยมมุมฉาก</b>ทั้ง 2 ชิ้น',
+  return tgScene({ W: 560, H: 330, st: { x: 2 }, cap: '<b>ลากเส้นตัด</b> ให้ได้<b>รูปสี่เหลี่ยมมุมฉาก</b> 2 ชิ้น',
     missions: [['ตัดแล้วได้รูปสี่เหลี่ยมมุมฉาก 2 ชิ้น', s => s.x === 5], ['ลากไปขวาสุด: เติมเป็นสี่เหลี่ยมใหญ่', s => s.x === 8]],
     svg: s => { const x = s.x; let t = '';
       if (x === 8) { const a = mp([5, 0]), b = mp([8, 2]); t += rect(0, 0, 8, 6, '#FFD27A') + `<rect x="${a[0]}" y="${a[1]}" width="${b[0] - a[0]}" height="${b[1] - a[1]}" fill="#fff" stroke="#E5487A" stroke-width="2.5" stroke-dasharray="7 5"/>` + txt(6.5, 1, '3 × 2 = 6'); }
@@ -98,7 +98,7 @@ function r4vCut() {
 /* ⑦ the same fence (20 m), another shape: drag the corner along the dashed line */
 function r4vFence() {
   const g = 26, x0 = 46, y0 = 34, N = 10, M = 9, W = x0 + N * g + 74, H = y0 + M * g + 30;
-  return tgScene({ W, H, st: { w: 2 }, cap: 'รั้วยาว <b>20 ม.</b> เท่าเดิม — <b>ลากมุมสีชมพู</b>เปลี่ยนรูปแปลง (1 ช่อง = 1 ม.)',
+  return tgScene({ W, H, st: { w: 2 }, cap: 'รั้วยาว <b>20 ม.</b> — <b>ลากมุมสีชมพู</b>เปลี่ยนรูปแปลง',
     missions: [['แปลงกว้าง 1 ม.', s => s.w === 1], ['แปลงมีพื้นที่ 24 ตร.ม.', s => s.w * (10 - s.w) === 24], ['แปลงที่มีพื้นที่มากที่สุด', s => s.w === 5]],
     svg: s => { const l = 10 - s.w, X = x0 + l * g, Y = y0 + s.w * g;
       return r4gridS(x0, y0, N, M, g, '#EAE4F4') + `<path d="M${x0 + 9 * g} ${y0 + g} L${x0 + g} ${y0 + 9 * g}" stroke="#E5487A" stroke-width="2" stroke-dasharray="5 6" opacity=".5"/>` + r4grass(x0, y0, l * g, s.w * g, 'r4vfg') + `<rect x="${x0}" y="${y0}" width="${l * g}" height="${s.w * g}" fill="none" stroke="#8A5A1E" stroke-width="5" stroke-dasharray="3 5"/>` +
@@ -110,7 +110,7 @@ function r4vFence() {
 /* ⑧ a garden 10 m long: drag the bottom edge — how much fence? (and back: fence → width) */
 function r4vGarden() {
   const g = 23, x0 = 50, y0 = 36, L = 10, N = 12, M = 10, W = x0 + N * g + 40, H = y0 + M * g + 40;
-  return tgScene({ W, H, st: { w: 1 }, cap: 'สวนยาว <b>10 ม.</b> — <b>ลากขอบล่าง</b> (จุดสีชมพู) เปลี่ยนความกว้าง แล้วดูว่าต้องใช้รั้วกี่เมตร',
+  return tgScene({ W, H, st: { w: 1 }, cap: 'สวนยาว <b>10 ม.</b> — <b>ลากขอบล่าง</b> เปลี่ยนความกว้าง',
     missions: [['ใช้รั้วพอดี 30 ม.', s => s.w === 5], ['ใช้รั้วพอดี 40 ม.', s => s.w === 10], ['ใช้รั้วพอดี 26 ม.', s => s.w === 3]],
     svg: s => { const Y = y0 + s.w * g; return r4gridS(x0, y0, N, M, g, '#EAE4F4') + r4grass(x0, y0, L * g, s.w * g, 'r4vgg') + `<rect x="${x0}" y="${y0}" width="${L * g}" height="${s.w * g}" fill="none" stroke="#8A5A1E" stroke-width="5" stroke-dasharray="3 5"/>` +
       `<text x="${x0 + L * g / 2}" y="${y0 - 10}" class="r4-lab" text-anchor="middle">10 ม.</text><text x="${x0 + L * g + 10}" y="${y0 + s.w * g / 2 + 6}" class="r4-lab">${s.w} ม.</text>` + tgHandle(x0 + L * g / 2, Y, '#E5487A'); },
@@ -121,7 +121,7 @@ function r4vGarden() {
 /* ⑨ lay the carpet row by row: area so far and the price */
 function r4vCarpet() {
   const g = 44, x0 = 56, y0 = 40, Wd = 8, Hd = 5, W = x0 + Wd * g + 40, H = y0 + Hd * g + 46;
-  return tgScene({ W, H, st: { r: 0 }, cap: 'ห้องยาว <b>8 ม.</b> กว้าง <b>5 ม.</b> พรม<b>ตารางเมตรละ 150 บาท</b> — <b>ลากม้วนพรม</b>ลงมาปูทีละแถว',
+  return tgScene({ W, H, st: { r: 0 }, cap: 'พรม<b>ตารางเมตรละ 150 บาท</b> — <b>ลากม้วนพรม</b>ลงมาปู',
     missions: [['ค่าพรม 1,200 บาท', s => s.r === 1], ['ปูพรม 24 ตร.ม.', s => s.r === 3], ['ปูพรมเต็มห้อง', s => s.r === 5]],
     svg: s => { let t = `<rect x="${x0}" y="${y0}" width="${Wd * g}" height="${Hd * g}" fill="#F3E3C3"/>`; for (let j = 0; j < s.r; j++) for (let i = 0; i < Wd; i++) t += `<rect x="${x0 + i * g + 1.5}" y="${y0 + j * g + 1.5}" width="${g - 3}" height="${g - 3}" rx="3" fill="${(i + j) % 2 ? '#E77FA2' : '#D9668D'}"/>`;
       t += r4gridS(x0, y0, Wd, Hd, g, 'rgba(43,37,80,.25)') + `<rect x="${x0}" y="${y0}" width="${Wd * g}" height="${Hd * g}" fill="none" stroke="#2B2550" stroke-width="3"/>`;

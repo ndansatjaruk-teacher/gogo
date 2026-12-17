@@ -37,7 +37,7 @@ const lndTapPairs = (kind, givens) => givens.map(g => ({ q: `แตะมุม�
 const LND_PR = { co: [2, 6], ai: [3, 6], ae: [2, 7], ci: [4, 6], ce: [2, 8] };
 function lndTurn(kind, missions) { const [p, q] = LND_PR[kind], W = 420, H = 270, C = [W / 2, (76 + 198) / 2], eq = LN_EQ[kind];
   const hp = th => { const u = lnD(th); return [C[0] + u[0] * 122, C[1] + u[1] * 122]; };
-  return txdBig(tgScene({ W, H, st: { th: 60 }, cap: `ℓ // m — ลาก<b>จุดสีส้ม</b>หมุนเส้นตัด t ดูมุม ${p} กับมุม ${q} (${LN_T[kind]})`,
+  return txdBig(tgScene({ W, H, st: { th: 60 }, cap: `ℓ // m — ลาก<b>จุดสีส้ม</b> ดูมุม ${p} กับมุม ${q}`,
     svg: st => { const G = lnGeo({ th: st.th }); return lndIn(lnFig({ th: st.th, par: 1, lab: { [p]: `${Math.round(G.val(p))}°`, [q]: `${Math.round(G.val(q))}°` }, hi: [p, q] })) + pgdHandle(...hp(st.th)); },
     drag: (pt, st) => { let th = Math.round(Math.atan2(-(pt[1] - C[1]), pt[0] - C[0]) / LN_RAD); if (th < 0) th += 180; if (Math.abs(th - 90) <= 4) th = 90; /* v455: ดูดเข้า 90° */ th = Math.max(28, Math.min(152, th)); return { ...st, th }; },
     info: st => { const G = lnGeo({ th: st.th }), a = Math.round(G.val(p)), b = Math.round(G.val(q)); return `มุม ${p} = ${a}°&emsp;มุม ${q} = ${b}°&emsp;${eq ? `<b>เท่ากัน</b>` : `${a}° + ${b}° = <b>180°</b>`} เสมอ เมื่อ ℓ // m`; }, missions })); }
@@ -79,7 +79,7 @@ function lndZig(missions) { const A = [90, 50], C = [90, 206];
 /* ---------- ⑥ มุมภายในสามเหลี่ยม ---------- */
 function lndTri(missions) { const A = [60, 210], B = [330, 210];
   const ang = c => { const a = Math.round(Math.atan2(A[1] - c[1], c[0] - A[0]) / LN_RAD), b = Math.round(Math.atan2(B[1] - c[1], B[0] - c[0]) / LN_RAD); return { a, b, c: 180 - a - b }; };
-  return txdBig(tgScene({ W: 420, H: 250, st: { c: [200, 70] }, cap: 'ลาก<b>จุดสีส้ม C</b> เปลี่ยนรูปสามเหลี่ยม ดูเส้น DE ที่ผ่าน C และขนานกับ AB',
+  return txdBig(tgScene({ W: 420, H: 250, st: { c: [200, 70] }, cap: 'ลาก<b>จุดสีส้ม C</b> เปลี่ยนรูปสามเหลี่ยม',
     svg: st => { const m = ang(st.c); return lndIn(lnTri({ par: 1, cx: st.c[0], cy: st.c[1], A: `${m.a}°`, B: `${m.b}°`, C: `${m.c}°`, d: `${m.a}°`, e: `${m.b}°` })) + pgdHandle(st.c[0], st.c[1]); },
     drag: (p, st) => { const c = [Math.round(Math.max(90, Math.min(300, p[0]))), Math.round(Math.max(48, Math.min(160, p[1])))]; return { ...st, c }; },
     info: st => { const m = ang(st.c); return `∠DCA = ∠A = ${m.a}°, ∠ECB = ∠B = ${m.b}° (มุมแย้ง) → ${m.a}° + ${m.c}° + ${m.b}° = <b>180°</b> (มุมตรงบน DE)`; },

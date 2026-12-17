@@ -5,10 +5,10 @@
    → ② ทำให้ดู (ดินสอ f6dEq) → ③ ลองทำ · แทนการ์ดรู้จัก (lrnBoard) picWalk และ "ลองทำเอง" · วางต่อจาก p2dd.js · ใช้ tm3dClk ของ ป.3 และ w3dSet/w3dTry
    ========================================================= */
 /* month calendar in SVG: o.hl = dates ringed · o.wd = weekday column shaded · o.row = week row shaded */
-const t2dCal = (m, y, o = {}, x = 0, y0 = 0, k = 1) => { const n = tkDays(m, y), f = tkFirst(m, y), cw = 46, rh = 30; let s = `<rect data-cbkeep="1" x="0" y="0" width="${cw * 7}" height="30" rx="8" fill="#FF7B86"/>` + h6dT(cw * 3.5, 21, `${TK_MON[m]} พ.ศ. ${y}`, '#fff', 'r4d-sm');
+const t2dCal = (m, y, o = {}, x = 0, y0 = 0, k = 1) => { const n = tkDays(m, y), f = tkFirst(m, y), cw = 46, rh = 30; let s = `<rect data-cbkeep="1" x="0" y="0" width="${cw * 7}" height="30" rx="8" fill="#D94456"/>` + h6dT(cw * 3.5, 21, `${TK_MON[m]} พ.ศ. ${y}`, '#fff', 'r4d-sm');
   if (o.wd != null) s += `<rect x="${o.wd * cw + 2}" y="34" width="${cw - 4}" height="${rh * (Math.ceil((f + n) / 7) + 1)}" rx="8" fill="${H6C.y}"/>`;
   if (o.row != null) s += `<rect x="0" y="${34 + rh * (o.row + 1)}" width="${cw * 7}" height="${rh - 2}" rx="8" fill="${H6C.sky}"/>`;
-  TK_WD.forEach((w, i) => { s += h6dT(i * cw + cw / 2, 56, w, TK_WC[i], 'r4d-sm'); });
+  TK_WD.forEach((w, i) => { s += `<rect data-cbkeep="1" x="${i * cw + 2}" y="36" width="${cw - 4}" height="26" rx="6" fill="${TK_WC[i]}"/>` + h6dT(i * cw + cw / 2, 55, w, '#fff', 'r4d-sm t2d-wd'); }); /* v497: หัวช่องวันสีสด ตัวขาว แบบปฏิทินหน้าลงมือเอง */
   for (let d = 1; d <= n; d++) { const c = (f + d - 1) % 7, r = Math.floor((f + d - 1) / 7), cx = c * cw + cw / 2, cy = 56 + rh * (r + 1); s += h6dT(cx, cy, String(d), H6C.ink, 'r4d-sm') + ((o.hl || []).includes(d) ? `<circle cx="${cx}" cy="${cy - 6}" r="14" fill="none" stroke="${H6C.p}" stroke-width="2.4"/>` : ''); }
   return `<g transform="translate(${a4n(x)} ${a4n(y0)}) scale(${k})">${s}</g>`; };
 const t2dDig = (h, m, x, y, k = 1, col) => s9dG(tkDigSVG(h, m, col), x, y, k);

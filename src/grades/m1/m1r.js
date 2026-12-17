@@ -90,7 +90,7 @@ const rpNumOpts = (a, cands, unit = '') => [a, ...rpWrong(a, cands)].map(v => rp
 function rpSimCmp(a = 4) {
   const W = 560, H = 330, B = 300, U = 22;
   const stack = (x, n, c, lab) => { let s = ''; for (let i = 0; i < n; i++) s += rpIcon('box', x, B - U / 2 - i * U, 24, c); return s + `<text x="${x}" y="${B + 22}" class="rp-sv" text-anchor="middle">${lab}</text>`; };
-  return tgScene({ W, H, st: { b: 6 }, cap: '<b>ลากกองลังสีส้มขึ้น–ลง</b> แล้วเทียบกับกองสีฟ้า 2 แบบ: <b>ลบ</b> (มากกว่ากี่ลัง) กับ <b>หาร</b> (เป็นกี่เท่า)',
+  return tgScene({ W, H, st: { b: 6 }, cap: '<b>ลากกองลังสีส้ม</b> — เทียบด้วย<b>ลบ</b>และ<b>หาร</b>',
     missions: [['ส้มมากกว่าฟ้า 4 ลัง', s => s.b === a + 4], ['ส้มเป็น 3 เท่าของฟ้า', s => s.b === a * 3], ['ส้มเป็นครึ่งหนึ่งของฟ้า', s => s.b * 2 === a]],
     svg: s => `<rect x="20" y="${B}" width="${W - 40}" height="4" rx="2" fill="#CFC7E6"/>${stack(170, a, RP_C.b, `ฟ้า ${a} ลัง`)}${stack(390, s.b, RP_C.o, `ส้ม ${s.b} ลัง`)}${tgHandle(390, B - s.b * U - 6, RP_C.o)}`,
     drag: p => ({ b: Math.max(1, Math.min(12, Math.round((B - p[1]) / U))) }),
@@ -124,11 +124,11 @@ function rpSimMix(a = 2, b = 3) {
   const W = 600, H = 360, B = 330, U = 25, mix = (s, w) => { const f = s / (s + w), c1 = [229, 72, 122], c0 = [207, 239, 255]; return `rgb(${c0.map((v, i) => Math.round(v + (c1[i] - v) * Math.min(1, f * 1.6))).join(',')})`; };
   const col = (x, n, c, lab) => { let s = ''; for (let i = 0; i < n; i++) s += rpIcon('cup', x, B - U / 2 - i * U, 30, c); return s + `<text x="${x}" y="${B + 24}" class="rp-sv" text-anchor="middle">${lab}</text>`; };
   const jug = (x, c, lab) => `<path d="M${x - 46} 150 h92 l-8 150 h-76 z" fill="${c}" stroke="#2B2550" stroke-width="3"/><path d="M${x + 46} 170 q22 0 22 30 q0 30 -26 32" fill="none" stroke="#2B2550" stroke-width="3"/><text x="${x}" y="${B + 24}" class="rp-sv" text-anchor="middle">${lab}</text>`;
-  return tgScene({ W, H, st: { s: a, w: b }, cap: `สูตรน้ำหวาน <b>น้ำหวาน : น้ำ = ${a} : ${b}</b> — <b>ลากกองแก้วสีชมพู</b> (น้ำหวาน) และ <b>กองแก้วสีฟ้า</b> (น้ำ) ขึ้น–ลง แล้วดูสีในเหยือก`,
+  return tgScene({ W, H, st: { s: a, w: b }, cap: `สูตร <b>น้ำหวาน : น้ำ = ${a} : ${b}</b> — <b>ลากกองแก้ว</b>`,
     missions: [[`ผสม ${2 * a} : ${2 * b}`, s => s.s === 2 * a && s.w === 2 * b], [`ผสม ${3 * a} : ${3 * b}`, s => s.s === 3 * a && s.w === 3 * b], [`ผสม ${4 * a} : ${4 * b}`, s => s.s === 4 * a && s.w === 4 * b]],
     svg: s => `<rect x="10" y="${B}" width="${W - 20}" height="4" rx="2" fill="#CFC7E6"/>${col(70, s.s, RP_C.p, 'น้ำหวาน')}${col(170, s.w, '#7FC4F5', 'น้ำ')}${tgHandle(70, B - s.s * U - 8, RP_C.p)}${tgHandle(170, B - s.w * U - 8, RP_C.b)}${jug(330, mix(a, b), `สูตร ${a} : ${b}`)}${jug(500, mix(s.s, s.w), 'ของเรา')}`,
     drag: (p, s) => { const n = Math.max(1, Math.min(12, Math.round((B - p[1]) / U))); return p[0] < 120 ? { ...s, s: Math.min(n, 8) } : p[0] < 240 ? { ...s, w: n } : null; },
-    info: s => { const eq = s.s * b === s.w * a; return `น้ำหวาน : น้ำ = ${rpRat(s.s, s.w)} ${eq ? `= ${rpRat(a, b)} ✓ <b>สีเท่าสูตรเดิม</b> (คูณ/หารทั้งสองจำนวนด้วย ${rpFrac(s.s, a)} เท่ากัน)` : `≠ ${rpRat(a, b)} → สี<b>${s.s * b > s.w * a ? 'เข้มกว่า' : 'อ่อนกว่า'}</b>สูตรเดิม`}`; } });
+    info: s => { const eq = s.s * b === s.w * a; return `น้ำหวาน : น้ำ = ${rpRat(s.s, s.w)} ${eq ? `= ${rpRat(a, b)} ✓ <b>สีเท่าสูตรเดิม</b>` : `≠ ${rpRat(a, b)} → สี<b>${s.s * b > s.w * a ? 'เข้มกว่า' : 'อ่อนกว่า'}</b>สูตรเดิม`}`; } });
 }
 /* 5 · lowest terms: tap how many equal groups — the most groups gives the lowest terms */
 function rpSimGroup(a = 12, b = 18) {
@@ -147,7 +147,7 @@ function rpSimGroup(a = 12, b = 18) {
 function rpSimChain(r1 = [2, 3], r2 = [4, 5]) {
   const W = 600, H = 290, X0 = 40, U = 17, Y1 = 66, Y2 = 196, M = 8, M2 = Math.floor((W - X0 - 40) / (Math.max(...r2) * U));
   const bar = (y, n, c, lab, hd) => `<text x="${X0 - 12}" y="${y + 15}" class="rp-sv" text-anchor="end">${lab}</text><rect x="${X0}" y="${y}" width="${n * U}" height="22" rx="5" fill="${c}"/>${Array.from({ length: n - 1 }, (_, i) => `<path d="M${X0 + (i + 1) * U} ${y} v22" stroke="#fff" stroke-opacity=".55"/>`).join('')}<text x="${X0 + n * U + 10}" y="${y + 16}" class="rp-sv">${n}</text>${hd ? tgHandle(X0 + n * U, y + 11, c) : ''}`;
-  return tgScene({ W, H, st: { k1: 1, k2: 1 }, cap: `${rpRat('a', 'b')} = ${rpRat(...r1)} และ ${rpRat('b', 'c')} = ${rpRat(...r2)} — <b>ลากปลายแถบ b ของแต่ละแถว</b> (คูณทั้งคู่ด้วยจำนวนเดียวกัน) ให้ b ยาวเท่ากัน`,
+  return tgScene({ W, H, st: { k1: 1, k2: 1 }, cap: `${rpRat('a', 'b')} = ${rpRat(...r1)} และ ${rpRat('b', 'c')} = ${rpRat(...r2)} — <b>ลากปลายแถบ</b> ให้ b ยาวเท่ากัน`,
     missions: [[`b เท่ากันเป็น ${rpLcm(r1[1], r2[0])}`, s => s.k1 * r1[1] === rpLcm(r1[1], r2[0]) && s.k2 * r2[0] === rpLcm(r1[1], r2[0])], [`b เท่ากันเป็น ${2 * rpLcm(r1[1], r2[0])}`, s => s.k1 * r1[1] === 2 * rpLcm(r1[1], r2[0]) && s.k2 * r2[0] === 2 * rpLcm(r1[1], r2[0])]],
     svg: s => `${bar(Y1 - 30, s.k1 * r1[0], RP_C.p, 'a')}${bar(Y1, s.k1 * r1[1], RP_C.b, 'b', 1)}${bar(Y2, s.k2 * r2[0], RP_C.b, 'b', 1)}${bar(Y2 + 30, s.k2 * r2[1], RP_C.g, 'c')}<text x="${X0}" y="${Y1 + 52}" class="rp-sm">แถวที่ 1 คูณด้วย ${s.k1}</text><text x="${X0}" y="${Y2 - 12}" class="rp-sm">แถวที่ 2 คูณด้วย ${s.k2}</text>${s.k1 * r1[1] === s.k2 * r2[0] ? `<path d="M${X0 + s.k1 * r1[1] * U} ${Y1 + 26} V${Y2 - 4}" stroke="${RP_C.g}" stroke-width="3" stroke-dasharray="6 5"/>` : ''}`,
     drag: (p, s) => p[1] < (Y1 + Y2) / 2 + 10 ? { ...s, k1: Math.max(1, Math.min(M, Math.round((p[0] - X0) / (r1[1] * U)))) } : { ...s, k2: Math.max(1, Math.min(M2, Math.round((p[0] - X0) / (r2[0] * U)))) },
@@ -195,7 +195,7 @@ function rpSimCross(a = 'x', b = 12, c = 5, d = 4) {
 /* 10 · direct proportion: drag the number of pens — table and straight-line graph build together */
 function rpSimDirect(k = 12) {
   const W = 620, H = 330, X0 = 60, Y0 = 290, SX = 27, SY = 2.1;
-  return tgScene({ W, H, st: { n: 1, seen: [1] }, cap: `ปากกาด้ามละ ${k} บาท — <b>ลากจุดบนกราฟ</b> ไปทางซ้าย–ขวา เพื่อเปลี่ยนจำนวนปากกา`,
+  return tgScene({ W, H, st: { n: 1, seen: [1] }, cap: `ปากกาด้ามละ ${k} บาท — <b>ลากจุดบนกราฟ</b>`,
     missions: [['ซื้อ 3 ด้าม', s => s.seen.includes(3)], ['ซื้อเพิ่มเป็น 2 เท่า (6 ด้าม)', s => s.seen.includes(3) && s.seen.includes(6)], ['ซื้อ 10 ด้าม', s => s.seen.includes(10)]],
     svg: s => { let g = `<path d="M${X0} ${Y0} h${SX * 10 + 20} M${X0} ${Y0} v-${k * 10 * SY + 20}" stroke="#2B2550" stroke-width="2"/>`;
       for (let i = 1; i <= 10; i++) g += `<text x="${X0 + i * SX}" y="${Y0 + 20}" class="rp-sm" text-anchor="middle">${i}</text>`; for (let v = 20; v <= k * 10; v += 20) g += `<text x="${X0 - 8}" y="${Y0 - v * SY + 5}" class="rp-sm" text-anchor="end">${v}</text><path d="M${X0} ${Y0 - v * SY} h${SX * 10}" stroke="#E8E2F3"/>`;
@@ -203,12 +203,12 @@ function rpSimDirect(k = 12) {
       s.seen.forEach(n => { g += `<circle cx="${X0 + n * SX}" cy="${Y0 - n * k * SY}" r="5" fill="${RP_C.b}"/>`; }); g += tgHandle(X0 + s.n * SX, Y0 - s.n * k * SY, RP_C.o);
       const rows = [...s.seen].sort((a, b) => a - b).slice(-6); g += `<g transform="translate(400 30)"><rect width="200" height="${28 + rows.length * 26}" rx="10" fill="#fff" stroke="#E2DCF0"/><text x="50" y="20" class="rp-sm" text-anchor="middle">ด้าม</text><text x="140" y="20" class="rp-sm" text-anchor="middle">บาท</text>${rows.map((n, i) => `<text x="50" y="${46 + i * 26}" class="rp-sv" text-anchor="middle">${n}</text><text x="140" y="${46 + i * 26}" class="rp-sv" text-anchor="middle">${n * k}</text>`).join('')}</g>`; return g; },
     drag: (p, s) => { const n = Math.max(1, Math.min(10, Math.round((p[0] - X0) / SX))); return { n, seen: s.seen.includes(n) ? s.seen : [...s.seen, n] }; },
-    info: s => `${s.n} ด้าม ราคา ${s.n * k} บาท<span class="rp-sep"></span><b>ราคา ÷ จำนวน = ${s.n * k} ÷ ${s.n} = ${k}</b> เท่าเดิมเสมอ → เป็น<b>สัดส่วนตรง</b> กราฟเป็นเส้นตรงผ่านจุด (0, 0)` });
+    info: s => `${s.n} ด้าม ราคา ${s.n * k} บาท<span class="rp-sep"></span><b>ราคา ÷ จำนวน = ${s.n * k} ÷ ${s.n} = ${k}</b> เท่าเดิมเสมอ → เป็น<b>สัดส่วนตรง</b>` });
 }
 /* 11 · inverse proportion: drag the corner of the work rectangle (คน × วัน = คงที่) */
 function rpSimInverse(P = 24) {
   const W = 620, H = 330, X0 = 60, Y0 = 290, SX = 24, SY = 10.5, ok = [1, 2, 3, 4, 6, 8, 12].filter(x => P % x === 0);
-  return tgScene({ W, H, st: { n: 2, seen: [2] }, cap: `งานหนึ่งใช้แรงงานทั้งหมด ${P} คน·วัน — <b>ลากมุมของสี่เหลี่ยม</b> เพื่อเปลี่ยนจำนวนคน แล้วดูจำนวนวัน`,
+  return tgScene({ W, H, st: { n: 2, seen: [2] }, cap: `งานใช้ ${P} คน·วัน — <b>ลากมุม</b>เปลี่ยนจำนวนคน`,
     missions: [['ใช้ 3 คน', s => s.seen.includes(3)], ['เพิ่มคนเป็น 2 เท่า (6 คน)', s => s.seen.includes(3) && s.seen.includes(6)], ['ใช้ 12 คน', s => s.seen.includes(12)]],
     svg: s => { const d = P / s.n; let g = `<rect x="${X0}" y="${Y0 - d * SY}" width="${s.n * SX}" height="${d * SY}" fill="${RP_C.b}" fill-opacity=".18" stroke="${RP_C.b}" stroke-width="2"/>`;
       g += `<path d="M${X0} ${Y0} h${SX * 12 + 16} M${X0} ${Y0} v-${P * SY + 10}" stroke="#2B2550" stroke-width="2"/>`; for (let i = 2; i <= 12; i += 2) g += `<text x="${X0 + i * SX}" y="${Y0 + 20}" class="rp-sm" text-anchor="middle">${i}</text>`; for (let v = 4; v <= P; v += 4) g += `<text x="${X0 - 8}" y="${Y0 - v * SY + 5}" class="rp-sm" text-anchor="end">${v}</text>`;
@@ -216,7 +216,7 @@ function rpSimInverse(P = 24) {
       s.seen.forEach(n => { g += `<circle cx="${X0 + n * SX}" cy="${Y0 - P / n * SY}" r="5" fill="${RP_C.b}"/>`; }); g += tgHandle(X0 + s.n * SX, Y0 - d * SY, RP_C.o) + `<text x="${X0 + SX * 12 + 20}" y="${Y0 + 6}" class="rp-sm">คน</text><text x="${X0}" y="${Y0 - P * SY - 18}" class="rp-sm" text-anchor="middle">วัน</text>`;
       const rows = [...s.seen].sort((a, b) => a - b).slice(-6); g += `<g transform="translate(400 30)"><rect width="200" height="${28 + rows.length * 26}" rx="10" fill="#fff" stroke="#E2DCF0"/><text x="50" y="20" class="rp-sm" text-anchor="middle">คน</text><text x="140" y="20" class="rp-sm" text-anchor="middle">วัน</text>${rows.map((n, i) => `<text x="50" y="${46 + i * 26}" class="rp-sv" text-anchor="middle">${n}</text><text x="140" y="${46 + i * 26}" class="rp-sv" text-anchor="middle">${P / n}</text>`).join('')}</g>`; return g; },
     drag: (p, s) => { const x = (p[0] - X0) / SX, n = ok.reduce((m, v) => Math.abs(v - x) < Math.abs(m - x) ? v : m, ok[0]); return { n, seen: s.seen.includes(n) ? s.seen : [...s.seen, n] }; },
-    info: s => `${s.n} คน ใช้ ${P / s.n} วัน<span class="rp-sep"></span><b>คน × วัน = ${s.n} × ${P / s.n} = ${P}</b> เท่าเดิมเสมอ → เป็น<b>สัดส่วนผกผัน</b> (คนเพิ่มกี่เท่า วันลดลงเท่านั้น)` });
+    info: s => `${s.n} คน ใช้ ${P / s.n} วัน<span class="rp-sep"></span><b>คน × วัน = ${s.n} × ${P / s.n} = ${P}</b> เท่าเดิมเสมอ → เป็น<b>สัดส่วนผกผัน</b>` });
 }
 /* 12 · sort cards into bins (tap a card, then tap a bin) */
 function rpSort(cards, bins, cap, fin) { /* fin = ข้อความสรุปเมื่อจัดครบ (v245) */
@@ -231,7 +231,7 @@ function rpSort(cards, bins, cap, fin) { /* fin = ข้อความสรุ
 /* 13 · percent grid: drag across the 10×10 grid to shade squares */
 function rpSimGrid() {
   const C = 26, X0 = 20, Y0 = 20;
-  return tgScene({ W: 300, H: 300, st: { n: 12 }, cap: '<b>ลากบนตาราง 100 ช่อง</b> เพื่อระบายสี — 1 ช่อง = 1 ใน 100 = 1%',
+  return tgScene({ W: 300, H: 300, st: { n: 12 }, cap: '<b>ลากระบาย</b> — 1 ช่อง = 1%',
     missions: [['ระบาย 30%', s => s.n === 30], ['ระบาย 75%', s => s.n === 75], ['ระบาย 5%', s => s.n === 5]],
     svg: s => { let g = ''; for (let i = 0; i < 100; i++) g += `<rect x="${X0 + (i % 10) * C + 1}" y="${Y0 + Math.floor(i / 10) * C + 1}" width="${C - 2}" height="${C - 2}" rx="3" fill="${i < s.n ? RP_C.b : '#F1EEF8'}"/>`; return g; },
     drag: p => { const c = Math.max(0, Math.min(9, Math.floor((p[0] - X0) / C))), r = Math.max(0, Math.min(9, Math.floor((p[1] - Y0) / C))); return { n: r * 10 + c + 1 }; },
@@ -240,7 +240,7 @@ function rpSimGrid() {
 /* 14 · one point, three names: fraction · decimal · percent on a 0–1 line */
 function rpSimConv() {
   const W = 620, H = 220, X0 = 50, L = 520, Y = 120;
-  return tgScene({ W, H, st: { v: 10 }, cap: '<b>ลากจุดบนเส้น 0 ถึง 1</b> — ตำแหน่งเดียวกันเขียนได้ทั้ง<b>เศษส่วน ทศนิยม และร้อยละ</b>',
+  return tgScene({ W, H, st: { v: 10 }, cap: '<b>ลากจุดบนเส้น 0 ถึง 1</b>',
     missions: [[`ไปที่ ${'1/4'}`, s => s.v === 5], ['ไปที่ 0.6', s => s.v === 12], ['ไปที่ 90%', s => s.v === 18]],
     svg: s => { let g = `<rect x="${X0}" y="${Y - 30}" width="${L}" height="26" rx="6" fill="#F1EEF8"/><rect x="${X0}" y="${Y - 30}" width="${s.v / 20 * L}" height="26" rx="6" fill="${RP_C.b}" fill-opacity=".75"/><path d="M${X0} ${Y} h${L}" stroke="#2B2550" stroke-width="2"/>`;
       for (let i = 0; i <= 20; i++) g += `<path d="M${X0 + i * L / 20} ${Y - (i % 2 ? 5 : 9)} v${i % 2 ? 10 : 18}" stroke="#2B2550" stroke-width="1.5"/>`; g += `<text x="${X0}" y="${Y + 30}" class="rp-sm" text-anchor="middle">0</text><text x="${X0 + L}" y="${Y + 30}" class="rp-sm" text-anchor="middle">1</text>`;
@@ -251,7 +251,7 @@ function rpSimConv() {
 /* 15 · double number line: percent on top, amount below */
 function rpSimDNL(N = 80, unit = 'บาท') {
   const W = 620, H = 220, X0 = 40, L = 540, Y1 = 70, Y2 = 150;
-  return tgScene({ W, H, st: { p: 50 }, cap: `เงินทั้งหมด ${N} ${unit} = 100% — <b>ลากเส้นสีส้ม</b> แล้วอ่านค่าบนเส้นล่าง`,
+  return tgScene({ W, H, st: { p: 50 }, cap: `${N} ${unit} = 100% — <b>ลากเส้นสีส้ม</b>`,
     missions: [['10%', s => s.p === 10], ['25%', s => s.p === 25], ['75%', s => s.p === 75]],
     svg: s => { const x = X0 + s.p / 100 * L; let g = `<path d="M${X0} ${Y1} h${L} M${X0} ${Y2} h${L}" stroke="#2B2550" stroke-width="2"/>`;
       for (let p = 0; p <= 100; p += 10) g += `<path d="M${X0 + p / 100 * L} ${Y1 - 6} v12 M${X0 + p / 100 * L} ${Y2 - 6} v12" stroke="#2B2550" stroke-width="1.5"/>`;
@@ -264,7 +264,7 @@ function rpSimDNL(N = 80, unit = 'บาท') {
 /* 16 · percent change: drag the new bar against the old one (old = 100%) */
 function rpSimChange(old = 80) {
   const W = 620, H = 230, X0 = 70, U = 3.2, Y1 = 50, Y2 = 130;
-  return tgScene({ W, H, st: { p: 100 }, cap: `ราคาเดิม ${old} บาท = 100% — <b>ลากปลายแถบราคาใหม่</b> (สีส้ม) ให้ยาวขึ้นหรือสั้นลง`,
+  return tgScene({ W, H, st: { p: 100 }, cap: `ราคาเดิม ${old} บาท = 100% — <b>ลากแถบสีส้ม</b>`,
     missions: [['เพิ่มขึ้น 25%', s => s.p === 125], ['ลดลง 20%', s => s.p === 80], ['เพิ่มขึ้น 50%', s => s.p === 150]],
     svg: s => { let g = `<text x="${X0 - 10}" y="${Y1 + 24}" class="rp-sv" text-anchor="end">เดิม</text><rect x="${X0}" y="${Y1}" width="${100 * U}" height="36" rx="6" fill="${RP_C.b}" fill-opacity=".8"/><text x="${X0 + 100 * U - 8}" y="${Y1 + 24}" class="rp-sv" text-anchor="end" style="fill:#fff">${old}</text>`;
       g += `<text x="${X0 - 10}" y="${Y2 + 24}" class="rp-sv" text-anchor="end">ใหม่</text><rect x="${X0}" y="${Y2}" width="${s.p * U}" height="36" rx="6" fill="${RP_C.o}" fill-opacity=".85"/><path d="M${X0 + 100 * U} ${Y1 - 8} V${Y2 + 50}" stroke="#2B2550" stroke-dasharray="5 5"/>`;
@@ -275,7 +275,7 @@ function rpSimChange(old = 80) {
 /* 17 · profit / loss: drag the selling price against the cost (cost = 100%) */
 function rpSimProfit(cost = 300) {
   const W = 620, H = 230, X0 = 80, U = 1.1, Y1 = 50, Y2 = 130;
-  return tgScene({ W, H, st: { s: cost }, cap: `ราคาทุน ${cost} บาท — <b>ลากปลายแถบราคาขาย</b> แล้วดูว่ากำไรหรือขาดทุนกี่เปอร์เซ็นต์<b>ของทุน</b>`,
+  return tgScene({ W, H, st: { s: cost }, cap: `ราคาทุน ${cost} บาท — <b>ลากแถบราคาขาย</b>`,
     missions: [['กำไร 20%', s => s.s === cost * 1.2], ['ขาดทุน 10%', s => s.s === cost * .9], ['กำไร 50%', s => s.s === cost * 1.5]],
     svg: s => { let g = `<text x="${X0 - 10}" y="${Y1 + 24}" class="rp-sv" text-anchor="end">ทุน</text><rect x="${X0}" y="${Y1}" width="${cost * U}" height="36" rx="6" fill="${RP_C.b}" fill-opacity=".8"/><text x="${X0 + cost * U - 8}" y="${Y1 + 24}" class="rp-sv" text-anchor="end" style="fill:#fff">${cost}</text>`;
       g += `<text x="${X0 - 10}" y="${Y2 + 24}" class="rp-sv" text-anchor="end">ขาย</text><rect x="${X0}" y="${Y2}" width="${s.s * U}" height="36" rx="6" fill="${s.s >= cost ? RP_C.g : RP_C.p}" fill-opacity=".85"/><text x="${X0 + s.s * U - 8}" y="${Y2 + 24}" class="rp-sv" text-anchor="end" style="fill:#fff">${s.s}</text><path d="M${X0 + cost * U} ${Y1 - 8} V${Y2 + 48}" stroke="#2B2550" stroke-dasharray="5 5"/>`;

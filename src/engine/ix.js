@@ -8,7 +8,7 @@
    ========================================================= */
 Object.assign(Q, {
   /* pairs: [[leftHTML, rightHTML]] — identical right labels share one key, so any of them is accepted */
-  ixMatch({ q, say: sy, pairs, hint, wide, rows }) {
+  ixMatch({ q, say: sy, pairs, hint, wide, rows }) { if (rows == null && pairs.length <= 4 && pairs.every(([l, r]) => /<svg|<img/.test(String(l)) && !/<svg|<img/.test(String(r)))) rows = true; /* v497 (ผู้ใช้ขอ): จับคู่รูปกับคำ → รูปเรียงแนวนอนด้านบน */
     return { __ix: 'match', __pairs: pairs, prompt: q, say: sy || speakText(q.replace(/<[^>]+>/g, '')), mount(bd, ctx) {
       const key = r => String(r).replace(/<[^>]+>/g, '');
       const m = matchBoard(ctx, shuffle(pairs.map(([l, r]) => ({ key: key(r), label: l }))), shuffle(pairs.map(([, r]) => ({ key: key(r), label: r }))), { hint: hint || (rows ? 'ลากเส้นหรือแตะการ์ดบนแล้วแตะการ์ดล่างที่เป็นคู่กัน' : 'ลากเส้นหรือแตะการ์ดซ้ายแล้วแตะการ์ดขวาที่เป็นคู่กัน'), rows });

@@ -50,7 +50,7 @@ function pndMinus(rounds) {
 function pndArea(missions) { return txdBig(pndArea0(missions)); }
 function pndArea0(missions) { const O = [70, 46], X = 190, U = 30, W = 520, H = 440;
   const hs = st => ({ a: [O[0] + X + st.a * U, O[1] + (X + st.b * U) / 2], b: [O[0] + (X + st.a * U) / 2, O[1] + X + st.b * U] });
-  return tgScene({ W, H, st: { a: 2, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> ที่ขอบขวาและขอบล่าง เปลี่ยนตัวเลขในวงเล็บ ดูพื้นที่ทั้ง 4 ส่วนของ (x + a)(x + b)',
+  return tgScene({ W, H, st: { a: 2, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> เปลี่ยนตัวเลขในวงเล็บ',
     svg: st => { const a = st.a, b = st.b, x1 = O[0] + X, y1 = O[1] + X, x2 = x1 + a * U, y2 = y1 + b * U; let s = '';
       s += `<rect x="${O[0]}" y="${O[1]}" width="${X}" height="${X}" fill="#CFE3F7" stroke="#2B2550" stroke-width="2"/>` + `<rect x="${x1}" y="${O[1]}" width="${a * U}" height="${X}" fill="#CDEEDD" stroke="#2B2550" stroke-width="2"/>` + `<rect x="${O[0]}" y="${y1}" width="${X}" height="${b * U}" fill="#CDEEDD" stroke="#2B2550" stroke-width="2"/>` + `<rect x="${x1}" y="${y1}" width="${a * U}" height="${b * U}" fill="#FFE3B8" stroke="#2B2550" stroke-width="2"/>`;
       for (let i = 1; i < a; i++) s += `<path d="M${x1 + i * U} ${O[1]} V${y2}" stroke="#2B2550" stroke-width=".8" opacity=".5"/>`; for (let j = 1; j < b; j++) s += `<path d="M${O[0]} ${y1 + j * U} H${x2}" stroke="#2B2550" stroke-width=".8" opacity=".5"/>`;

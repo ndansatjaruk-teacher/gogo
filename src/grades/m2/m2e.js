@@ -41,7 +41,7 @@ function epSimLadder(b = 2) {
 /* การเติบโตเป็นเท่า: ลากเวลา จำนวนเพิ่มเป็น 2 เท่าทุกช่วง */
 function epSimGrow(s0 = 3, step = 20) {
   const W = 640, H = 260, X0 = 50, SX = 85, Y = 220;
-  return tgScene({ W, H, st: { t: 0 }, cap: `แบคทีเรีย (สถานการณ์สมมติ) ${s0} ตัว แบ่งตัวเพิ่มเป็น 2 เท่าทุก ${step} นาที — <b>ลากจุดบนเส้นเวลา</b>`,
+  return tgScene({ W, H, st: { t: 0 }, cap: `แบคทีเรีย ${s0} ตัว เพิ่ม 2 เท่าทุก ${step} นาที — <b>ลากจุด</b>`,
     missions: [['ผ่านไป 1 ชั่วโมง', s => s.t === 3], ['ผ่านไป 2 ชั่วโมง', s => s.t === 6]],
     svg: s => { let g = `<path d="M${X0} ${Y} h${SX * 6}" stroke="#2B2550" stroke-width="2"/>`; for (let i = 0; i <= 6; i++) g += `<path d="M${X0 + i * SX} ${Y - 6} v12" stroke="#2B2550" stroke-width="1.5"/><text x="${X0 + i * SX}" y="${Y + 24}" class="rp-sm" text-anchor="middle">${i * step} น.</text>`;
       for (let i = 0; i <= s.t; i++) { const hgt = Math.max(4, Math.log2(s0 * 2 ** i) * 20); g += `<rect x="${X0 + i * SX - 16}" y="${Y - 14 - hgt}" width="32" height="${hgt}" rx="5" fill="${i === s.t ? RP_C.o : RP_C.b}" fill-opacity=".75"/><text x="${X0 + i * SX}" y="${Y - 20 - hgt}" class="rp-sm" text-anchor="middle">${s0 * 2 ** i}</text>`; }

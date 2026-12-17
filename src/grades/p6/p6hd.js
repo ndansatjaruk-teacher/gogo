@@ -36,7 +36,14 @@ function h6dChip(cap, vals, draw, o = {}) {
   let nx = 0; const lockUp = () => { if (o.order) row.querySelectorAll('.h6-chip').forEach((b, i) => b.classList.toggle('h6-wait', i > nx)); };
   const pick = v => { if (o.order) { const i = vals.indexOf(v); if (i > nx) { sfx.no(); out.innerHTML = `<b style="color:#C43A4F">${o.order}</b>`; return; } if (i === nx) nx++; lockUp(); } /* v466 (ผู้ใช้ขอ): บังคับแตะตามลำดับ เช่น เริ่มที่หลักหน่วย */ row.querySelectorAll('.h6-chip').forEach(b => b.classList.toggle('on', +b.dataset.v === v)); const r = draw(v); paint(r); if (r.ok) sfx.ok(); else sfx.no(); if (r.done && !done) { done = true; teachDone(pic); } };
   vals.forEach(v => row.append(h('button', { class: 'h6-chip', 'data-v': v, onclick: e => { e.stopPropagation(); pick(v); } }, o.lab ? o.lab(v) : String(v))));
-  paint(draw(null)); lockUp(); return h('div', { class: 'colstack h6d-hand' }, h6wait(), h('div', { class: 'cap', html: cap }), pic, row, out); }
+  paint(draw(null)); lockUp(); const capEl = h('div', { class: 'cap', html: cap }); h6dDupCut(capEl); return h('div', { class: 'colstack h6d-hand' }, h6wait(), capEl, pic, row, out); }
+/* v497 (ผู้ใช้ขอ): คำสั่งใต้หัวข้อที่ซ้ำกับที่ Stella พูด → ตัดส่วนที่ซ้ำออก (ซ้ำทั้งหมด = ไม่แสดง) */
+function h6dDupCut(el) { const T = String(window.__teachT || '').replace(/<[^>]+>/g, '').replace(/^\s*ลงมือเอง\s*[—•·-]?\s*/, '').replace(/\s+/g, ''), C = el.textContent.replace(/\s+/g, ''); if (T.length < 4) return;
+  if (!C.startsWith(T) && C.endsWith(T)) { let k = T.length; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), ns = []; while (tw.nextNode()) ns.push(tw.currentNode); for (const n of ns.reverse()) { if (k <= 0) break; let s = n.nodeValue, i = s.length; while (i > 0 && k > 0) { if (!/\s/.test(s[i - 1])) k--; i--; } n.nodeValue = s.slice(0, i); } el.innerHTML = el.innerHTML.replace(/(\s|—|·|:|<b><\/b>)+$/, ''); return; }
+  if (!C.startsWith(T)) return;
+  let k = T.length; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  for (const n of nodes) { if (k <= 0) break; let s = n.nodeValue, i = 0; while (i < s.length && k > 0) { if (!/\s/.test(s[i])) k--; i++; } n.nodeValue = s.slice(i); }
+  if (el.textContent.replace(/[\s—•·:-]+/g, '').length < 2) el.style.display = 'none'; else el.innerHTML = el.innerHTML.replace(/^(\s|—|·|:|<b><\/b>)+/, ''); }
 /* short division as on paper: divisor at the left, a line under each row · in ค.ร.น. the numbers that are not divided come down (orange) */
 function h6dLad(nums, divs, o = {}) {
   const n = nums.length, cw = o.cw || 58, cx = o.cx || 210, x0 = cx - (n - 1) * cw / 2, X = i => x0 + i * cw, dx = x0 - cw / 2 - 18, y0 = o.y0 || 44, rh = o.rh || 36, Y = k => y0 + k * rh, cls = o.cls || 'r4d-big';

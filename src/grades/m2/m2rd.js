@@ -29,7 +29,7 @@ function rjdOrder(cap, items) {
 
 /* ---------- ลงมือเอง: ลากจุดบนเส้นจำนวนไปที่ √n (pw = 2) หรือ ∛n (pw = 3) ---------- */
 function rjdNLDrag(n, pw = 2, hi = 8) { const W = 460, H = 180, x0 = 30, x1 = W - 30, y = 90, X = v => x0 + v * (x1 - x0) / hi, V = x => Math.max(0, Math.min(hi, Math.round((x - x0) / (x1 - x0) * hi * 10) / 10)), r = n ** (1 / pw), lo = Math.floor(r + 1e-9), sym = pw === 2 ? '√' : '∛', sup = pw === 2 ? '²' : '³';
-  return tgScene({ W, H, st: { v: .5 }, cap: `ลาก<b>จุดสีส้ม</b> ไปที่ตำแหน่งของ <b>${sym}${n}</b> บนเส้นจำนวน (ปรับทีละ 0.1 · ตัวเลขในวงเล็บ = จำนวนนั้นยกกำลัง${pw === 2 ? 'สอง' : 'สาม'})`,
+  return tgScene({ W, H, st: { v: .5 }, cap: `ลาก<b>จุดสีส้ม</b> ไปที่ <b>${sym}${n}</b>`,
     svg: st => { let s = `<path d="M${x0 - 12} ${y} H${x1 + 12}" stroke="#2B2550" stroke-width="2.6"/>`;
       for (let k = 0; k <= hi * 10; k++) { const v = k / 10, big = k % 10 === 0; s += `<path d="M${a4n(X(v))} ${y - (big ? 10 : 4)} V${y + (big ? 10 : 4)}" stroke="#2B2550" stroke-width="${big ? 2 : .9}"/>` + (big ? pgTx(X(v), y + 34, v, '#2B2550', 'tg-sv') + pgTx(X(v), y + 58, `(${v ** pw})`, '#8E86B0', 'r4d-sm') : ''); }
       s += `<path d="M${a4n(X(lo))} ${y - 22} H${a4n(X(lo + 1))}" stroke="${H6C.g}" stroke-width="5" opacity="${st.ok1 ? .7 : 0}"/>`;
@@ -40,7 +40,7 @@ function rjdNLDrag(n, pw = 2, hi = 8) { const W = 460, H = 180, x0 = 30, x1 = W 
 
 /* ---------- ลงมือเอง: ลากมุมสี่เหลี่ยมจัตุรัส (ด้านทีละ 0.5) — พื้นที่ = ด้าน² ---------- */
 function rjdSquareSim() { const U = 26, O = [40, 286], W = 40 + 10 * U + 150, H = 306;
-  return tgScene({ W, H, st: { s: 2 }, cap: 'ลาก<b>มุมสีส้ม</b> เปลี่ยนความยาวด้าน (ช่องละ 1 หน่วย) ดูพื้นที่ แล้วกลับกัน: รู้พื้นที่ หาด้าน',
+  return tgScene({ W, H, st: { s: 2 }, cap: 'ลาก<b>มุมสีส้ม</b> — รู้พื้นที่ หาด้าน',
     svg: st => { const a = st.s * U; return pgdGridBg(O[0], O[1] - 10 * U, O[0] + 10 * U, O[1], U) + `<rect x="${O[0]}" y="${a4n(O[1] - a)}" width="${a4n(a)}" height="${a4n(a)}" fill="#D6EAFA" fill-opacity=".85" stroke="${H6C.b}" stroke-width="3"/>`
       + pgTx(O[0] + a / 2, O[1] - a / 2 + 9, rjN(st.s * st.s), '#2B2550', 'pg-ar') + pgTx(O[0] + a / 2, O[1] + 2 - 8, '', '#2B2550') + pgTx(O[0] + 10 * U + 72, 60, `ด้าน = ${rjN(st.s)}`, H6C.p, 'tg-sv') + pgTx(O[0] + 10 * U + 72, 100, `พื้นที่ = ${rjN(st.s * st.s)}`, H6C.b, 'tg-sv') + pgdHandle(O[0] + a, O[1] - a); },
     drag: (p, st) => ({ s: Math.max(.5, Math.min(10, Math.round(Math.max(p[0] - O[0], O[1] - p[1]) / U * 2) / 2)) }),

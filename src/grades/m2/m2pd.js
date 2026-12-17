@@ -27,7 +27,7 @@ function pgdTapSeq(list) {
 
 /* ---------- ลงมือเอง: ลากจุด B (ซ้าย–ขวา) และจุด A (ขึ้น–ลง) — สี่เหลี่ยมจัตุรัสบนด้านทั้งสามโต/เล็กตาม ---------- */
 function pgdSqSim() { const U = 20, O = [30 + 6 * U, 20 + 12 * U], W = 30 + 18 * U + 24, H = 20 + 18 * U + 16;
-  return tgScene({ W, H, st: { a: 4, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> เปลี่ยนความยาวด้านประกอบมุมฉาก แล้วดูพื้นที่ของสี่เหลี่ยมจัตุรัสทั้งสามรูป',
+  return tgScene({ W, H, st: { a: 4, b: 1 }, cap: 'ลาก<b>จุดสีส้ม</b> เปลี่ยนด้านประกอบมุมฉาก',
     svg: st => { const T = pgTri({ pts: { C: [0, 0], B: [st.a, 0], A: [0, st.b] }, org: O, scale: U, sq: true, grid: true, W, H });
       const ar = k => { const c = T.sqC(k), v = k === 'a' ? st.a * st.a : k === 'b' ? st.b * st.b : st.a * st.a + st.b * st.b; return pgTx(c[0], c[1] + 9, v, PGC.ink, 'pg-ar'); };
       return pgdGridBg(O[0] - 6 * U, O[1] - 12 * U, O[0] + 12 * U, O[1] + 6 * U, U) + T.inner + ar('a') + ar('b') + ar('c') + pgdHandle(T.S.B[0], T.S.B[1]) + pgdHandle(T.S.A[0], T.S.A[1]); },
@@ -38,7 +38,7 @@ function pgdSqSim() { const U = 20, O = [30 + 6 * U, 20 + 12 * U], W = 30 + 18 *
 
 /* ---------- ลงมือเอง: ลากจุดบนตาราง — ความยาวด้านตรงข้ามมุมฉาก c คำนวณสด ---------- */
 function pgdHypSim() { const U = 26, O = [50, 268], W = 50 + 10 * U + 40, H = 314;
-  return tgScene({ W, H, st: { a: 2, b: 2 }, cap: 'ลาก<b>จุดสีส้ม</b> บนตาราง (ช่องละ 1 หน่วย) ดูความยาวด้านตรงข้ามมุมฉาก',
+  return tgScene({ W, H, st: { a: 2, b: 2 }, cap: 'ลาก<b>จุดสีส้ม</b> ดูด้านตรงข้ามมุมฉาก',
     svg: st => { const T = pgTri({ pts: { C: [0, 0], B: [st.a, 0], A: [0, st.b] }, org: O, scale: U, W, H, lab: { a: String(st.a), b: String(st.b), c: 'c' }, col: true });
       return pgdGridBg(O[0], O[1] - 9 * U, O[0] + 10 * U, O[1], U) + T.inner + pgdHandle(T.S.B[0], T.S.B[1]) + pgdHandle(T.S.A[0], T.S.A[1]); },
     drag: (p, st) => { const g = pgdGrab(st, p, { B: [O[0] + st.a * U, O[1]], A: [O[0], O[1] - st.b * U] }), n = { ...st, ...g };
@@ -48,7 +48,7 @@ function pgdHypSim() { const U = 26, O = [50, 268], W = 50 + 10 * U + 40, H = 31
 
 /* ---------- ลงมือเอง: บันไดยาว 10 ม. ลากเชิงบันได — ความสูงเปลี่ยนตาม (b² = 10² − a²) ---------- */
 function pgdLadderSim() { const U = 26, G = 290, Wx = 330, W = 420, H = 320;
-  return tgScene({ W, H, st: { a: 3 }, cap: 'ลาก<b>เชิงบันได</b> (จุดสีส้ม) เข้า–ออกจากกำแพง บันไดยาว 10 เมตรเสมอ',
+  return tgScene({ W, H, st: { a: 3 }, cap: 'ลาก<b>เชิงบันได</b> — บันไดยาว 10 ม. เสมอ',
     svg: st => { const b = Math.sqrt(100 - st.a * st.a), F = [Wx - st.a * U, G], T = [Wx, G - b * U];
       let s = `<path d="M10 ${G} H410" stroke="#B9A98A" stroke-width="4"/><rect x="${Wx}" y="20" width="40" height="${G - 20}" fill="#E7DDF6" stroke="#B7AED3" stroke-width="2"/>`;
       for (let x = 0; x <= 9; x++) s += `<path d="M${Wx - x * U} ${G} v8" stroke="#9C93BE" stroke-width="1.4"/>` + pgdT(Wx - x * U, G + 24, x, '#8E86B0', 'r4d-sm');
@@ -61,7 +61,7 @@ function pgdLadderSim() { const U = 26, G = 290, Wx = 330, W = 420, H = 320;
 
 /* ---------- ลงมือเอง: บานพับ — ด้าน 3 กับ 4 คงที่ ลากเปิดมุม C แล้วเทียบ c² กับ 3² + 4² = 25 ---------- */
 function pgdHingeSim() { const U = 46, O = [190, 250], W = 420, H = 300;
-  return tgScene({ W, H, st: { d: 60 }, cap: 'ลาก<b>จุดสีส้ม</b> เปิด–หุบมุม C ด้าน CA ยาว 3 และ CB ยาว 4 เท่าเดิม',
+  return tgScene({ W, H, st: { d: 60 }, cap: 'ลาก<b>จุดสีส้ม</b> เปิด–หุบมุม C',
     svg: st => { const r = st.d * Math.PI / 180, A = [O[0] + 3 * U * Math.cos(r), O[1] - 3 * U * Math.sin(r)], B = [O[0] + 4 * U, O[1]], c2 = 25 - 24 * Math.cos(r), kd = Math.abs(st.d - 90) < .1 ? 0 : st.d < 90 ? 1 : 2, col = [H6C.g, H6C.b, H6C.p][kd];
       let s = `<path d="M${O[0]} ${O[1]} L${a4n(B[0])} ${B[1]} L${a4n(A[0])} ${a4n(A[1])} Z" fill="${PGC.fill}" stroke="${PGC.ink}" stroke-width="3" stroke-linejoin="round"/><path d="M${a4n(A[0])} ${a4n(A[1])} L${a4n(B[0])} ${B[1]}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`;
       s += kd === 0 ? `<path d="M${O[0] + 16} ${O[1]} V${O[1] - 16} H${O[0]}" fill="none" stroke="${PGC.ink}" stroke-width="2.2"/>` : `<path d="M${O[0] + 30} ${O[1]} A30 30 0 0 0 ${a4n(O[0] + 30 * Math.cos(r))} ${a4n(O[1] - 30 * Math.sin(r))}" fill="none" stroke="${col}" stroke-width="3"/>`;
@@ -75,7 +75,7 @@ function pgdHingeSim() { const U = 46, O = [190, 250], W = 420, H = 300;
 
 /* ---------- ลงมือเอง: ลากมุมสี่เหลี่ยมผืนผ้า — เส้นทแยงมุมยาวเท่าใด ---------- */
 function pgdRectSim() { const U = 26, O = [40, 262], W = 40 + 13 * U + 30, H = 290;
-  return tgScene({ W, H, st: { w: 4, h: 2 }, cap: 'ลาก<b>มุมสีส้ม</b> เปลี่ยนความกว้างและความยาว ดูเส้นทแยงมุม',
+  return tgScene({ W, H, st: { w: 4, h: 2 }, cap: 'ลาก<b>มุมสีส้ม</b> ดูเส้นทแยงมุม',
     svg: st => { const x1 = O[0] + st.w * U, y1 = O[1] - st.h * U;
       return pgdGridBg(O[0], O[1] - 9 * U, O[0] + 13 * U, O[1], U) + `<rect x="${O[0]}" y="${a4n(y1)}" width="${st.w * U}" height="${st.h * U}" fill="${PGC.fill}" stroke="${PGC.ink}" stroke-width="3"/><path d="M${O[0]} ${O[1]} L${a4n(x1)} ${a4n(y1)}" stroke="${PGC.c}" stroke-width="4"/>` + pgRA(x1, O[1], -1, -1)
         + pgTx((O[0] + x1) / 2, O[1] - 10, st.w, PGC.ink, 'tg-sv') + pgTx(x1 + 10, (O[1] + y1) / 2 + 8, st.h, PGC.ink, 'tg-sv', 'start') + pgdHandle(x1, y1); },
@@ -85,7 +85,7 @@ function pgdRectSim() { const U = 26, O = [40, 262], W = 40 + 13 * U + 30, H = 2
 
 /* ---------- ลงมือเอง: แผนที่ — ลากปลายทาง เทียบระยะที่เดินจริงกับระยะเส้นตรง ---------- */
 function pgdWalkSim() { const U = 26, O = [44, 262], W = 44 + 13 * U + 34, H = 292;
-  return tgScene({ W, H, st: { e: 2, n: 2 }, cap: 'ลาก<b>ธงปลายทาง</b> (ช่องละ 1 กม.) เดินไปทางตะวันออกก่อน แล้วเลี้ยวขึ้นเหนือ',
+  return tgScene({ W, H, st: { e: 2, n: 2 }, cap: 'ลาก<b>ธงปลายทาง</b> (ช่องละ 1 กม.)',
     svg: st => { const X = O[0] + st.e * U, Y = O[1] - st.n * U;
       return `<rect x="${O[0] - 20}" y="${O[1] - 9 * U - 14}" width="${13 * U + 40}" height="${9 * U + 34}" rx="12" fill="#F2F7EC"/>` + pgdGridBg(O[0], O[1] - 9 * U, O[0] + 13 * U, O[1], U)
         + `<path d="M${O[0]} ${O[1]} H${X} V${Y}" fill="none" stroke="${H6C.o}" stroke-width="5" stroke-linejoin="round"/><path d="M${O[0]} ${O[1]} L${X} ${Y}" stroke="${H6C.p}" stroke-width="3.4" stroke-dasharray="8 6"/>`
