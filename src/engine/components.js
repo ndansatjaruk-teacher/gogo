@@ -257,6 +257,9 @@ function choices(ctx, options, correct, opts = {}) {
   const ci = options.findIndex(o => o.value === correct), co = options[ci];
   wrap.ansText = co ? (co.node ? co.node.textContent : String(co.label || '').replace(/<[^>]*>/g, '')).trim() : '';
   wrap.reveal = () => { const b = wrap.children[ci]; if (b) b.classList.add('right', 'reveal'); wrap.dataset.done = 1; opts.onRight && opts.onRight(co); };
+  /* v499 (ผู้ใช้ขอ): ตัวเลือกที่เป็นข้อความยาวจนตกบรรทัดในการ์ด → เรียงซ้อนกันทีละแถว (การ์ดกว้าง อ่านบรรทัดเดียว) */
+  if (longest > 12) requestAnimationFrame(() => requestAnimationFrame(() => { if (!wrap.isConnected || getComputedStyle(wrap).flexDirection !== 'row') return; const os = [...wrap.children]; if (os.some(o => o.querySelector('svg, img, .fr, .frac, .fq'))) return;
+    const wr = os.some(o => { const r = document.createRange(); r.selectNodeContents(o); return new Set([...r.getClientRects()].filter(x => x.width > 2).map(x => Math.round(x.top / 6))).size > 1; }); if (wr) wrap.classList.add('long'); }));
   return wrap;
 }
 function checkButton(label, fn) { return h('button', { class: 'btn primary ia', onclick: e => { e.stopPropagation(); fn(); } }, icon('check'), label || 'ตรวจคำตอบ'); }

@@ -44,18 +44,18 @@ function p4stepBox(ctx, expr, o = {}) {
     if (!done) { line.append(h('b', { class: 'fop' }, '=')); if (!(pick && pick.all)) line.append(h('span', { class: 'fsign' }, '?')); } };
   const apply = P => { T = [...T.slice(0, P.lo), F.s(P.val), ...T.slice(P.hi + 1)];
     for (let i = 1; i < T.length - 1; i++) if (T[i - 1] === '(' && T[i + 1] === ')') { T.splice(i + 1, 1); T.splice(i - 1, 1); i = 0; } };
-  const addLog = P => log.append(h('div', { class: 'fstep-row' }, h('span', { class: 'ms-lab' }, `ขั้นที่ ${k}`), h('span', { html: `${exprHTML(P.part)} <b class="fop">=</b> <b class="num">${F.vh(P.val)}</b> ✓` })));
+  const addLog = P => 0 && log.append(h('div', { class: 'fstep-row' }, h('span', { class: 'ms-lab' }, `ขั้นที่ ${k}`), h('span', { html: `${exprHTML(P.part)} <b class="fop">=</b> <b class="num">${F.vh(P.val)}</b> ✓` })));
   const ask = () => { slot.innerHTML = ''; pick = null; draw();
     if (T.length === 1) { done = true; draw(); lab.innerHTML = `${exprHTML(expr)} = <b>${F.html(T[0])}</b>`; return; }
     if (o.final && !k) { const T0 = T; while (T.length > 1) apply(nx().N[0]); const v = F.v(T[0]); T = T0; return choose({ ops: T.map((t, i) => p4isOp(t) ? i : -1).filter(i => i >= 0), lo: 0, hi: T.length - 1, val: v, part: expr, all: 1 }, true); } /* v478 (ผู้ใช้ขอ): โจทย์ปัญหา ไม่ต้องคิดทีละขั้น — เด็กทดเองแล้วกรอกคำตอบสุดท้าย (เฉลยยังแสดงทีละขั้น) */
     const { N } = nx(), nOps = T.filter(p4isOp).length;
     if (nOps === 1 || (N.length === 1 && N[0].ops.length === nOps)) return choose(N[0], true);
-    lab.innerHTML = `ขั้นที่ ${k + 1}: แตะ<b>เครื่องหมาย</b>ที่ต้องคิดก่อน${swapped && !k ? ' <small>(คูณสลับที่ได้ — ย้ายเศษส่วนไว้ท้าย)</small>' : ''}`; };
+    lab.innerHTML = `แตะ<b>เครื่องหมาย</b>ที่ต้องคิดก่อน${swapped && !k ? ' <small>(คูณสลับที่ได้ — ย้ายเศษส่วนไว้ท้าย)</small>' : ''}`; };
   const choose = (P, auto) => { pick = P; draw(); const last = T.length === P.hi - P.lo + 1;
-    lab.innerHTML = P.all ? '' : `ขั้นที่ ${k + 1}: ${exprHTML(P.part)} = ?`;
+    lab.innerHTML = ''; /* v499 (ผู้ใช้ขอ): ไม่เขียน “ขั้นที่ …” — กรอบเหลืองในโจทย์บอกว่าคิดส่วนไหน */
     const sub = last ? ctx : { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); k++; sfx.pop(Math.min(8, k + 2)); addLog(P); apply(P); ask(); }, say: ctx.say };
     const AH = 'วงเล็บก่อน → คูณ หาร → บวก ลบ', hint = P.all ? AH : o.frac ? (P.ops.length > 1 ? 'ทำตัวส่วนให้เท่ากัน แล้วรวมทุกจำนวนในวงเล็บ' : /[+−]/.test(T[P.ops[0]]) ? 'ทำตัวส่วนให้เท่ากัน แล้วบวก/ลบตัวเศษ' : T[P.ops[0]] === '×' ? 'เปลี่ยนจำนวนคละเป็นเศษเกิน แล้วเศษคูณเศษ ส่วนคูณส่วน' : 'หารด้วยเศษส่วน = คูณด้วยส่วนกลับของตัวหาร') : null;
-    slot.append(o.dec && !p4term(P.val) ? numOrFrac(sub, P.val, 'คิดเป็นเศษส่วน (ตัดทอนก่อนคูณได้)') : o.dec ? decAnswer(sub, P.val, { hint: P.all ? AH : /[×÷]/.test(T[P.ops[0]]) ? (T[P.ops[0]] === '×' ? 'คูณแบบจำนวนนับ แล้วนับตำแหน่งทศนิยมรวมของตัวตั้งและตัวคูณ' : 'ทำตัวหารให้เป็นจำนวนนับ (เลื่อนจุดทั้งสองจำนวนเท่ากัน) แล้วหาร') : 'ตั้งให้จุดตรงกัน แล้วบวก/ลบ' }) : o.frac ? numOrFrac(sub, P.val, hint) : answerBox(sub, String(P.val), { hint: P.all ? AH : P.ops.length > 1 ? `รวมทุกจำนวนในวงเล็บ` : /[×÷]/.test(P.part) && P.val > 999 ? `ตั้ง${P.part.includes('×') ? 'คูณ' : 'หาร'} ${exprHTML(P.part)} ในกระดาษทด` : `คิด ${exprHTML(P.part)}` }));
+    slot.append(o.dec && !p4term(P.val) ? numOrFrac(sub, P.val, 'คิดเป็นเศษส่วน (ตัดทอนก่อนคูณได้)') : o.dec ? decAnswer(sub, P.val, { hint: P.all ? AH : /[×÷]/.test(T[P.ops[0]]) ? (T[P.ops[0]] === '×' ? 'คูณแบบจำนวนนับ แล้วนับตำแหน่งทศนิยมรวมของตัวตั้งและตัวคูณ' : 'ทำตัวหารให้เป็นจำนวนนับ (เลื่อนจุดทั้งสองจำนวนเท่ากัน) แล้วหาร') : 'ตั้งให้จุดตรงกัน แล้วบวก/ลบ' }) : o.frac ? (P.val.d === 1 ? answerBox(sub, String(P.val.n), { hint }) : fracAnswer(sub, P.val, { hint, improper: !last })) /* v499 (ผู้ใช้ขอ): ขั้นกลางตอบเป็นเศษเกิน คิดต่อง่าย */ : answerBox(sub, String(P.val), { hint: P.all ? AH : P.ops.length > 1 ? `รวมทุกจำนวนในวงเล็บ` : /[×÷]/.test(P.part) && P.val > 999 ? `ตั้ง${P.part.includes('×') ? 'คูณ' : 'หาร'} ${exprHTML(P.part)} ในกระดาษทด` : `คิด ${exprHTML(P.part)}` }));
     if (last) { const r = ctx.onRight; ctx.onRight = () => { if (!done) { k++; if (!P.all) addLog(P); apply(P); ask(); } r && r(); }; }
     if (!auto && ctx.say && k === 0) ctx.say('ใช่แล้ว! คิดส่วนนี้ก่อน'); };
   function tap(i) { if (pick || done) return; const { N, G } = nx(), P = N.find(x => x.ops.includes(i)); if (P) { sfx.tap(); return choose(P); }

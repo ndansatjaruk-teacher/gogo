@@ -113,18 +113,17 @@ const frChip = (r, cls = '') => h('span', { class: 'frchip ' + cls, html: rHTML(
 
 /* ---------- answer box for a fraction or mixed number ---------- */
 function fracAnswer(ctx, expected, opts = {}) {
-  const slots = { w: '', n: '', d: '' }; let cur = 'n';
+  const slots = { w: '', n: '', d: '' }; let cur = 'n'; /* v499 (ผู้ใช้ขอ): ไม่มีปุ่ม จำนวนเต็ม/ตัวเศษ/ตัวส่วน — แตะช่องเอง เริ่มที่จำนวนเต็ม · opts.improper = ตอบเป็นเศษเกิน (ขั้นกลางของการคิดทีละขั้น) */
   const msg = h('div', { class: 'pad-msg' }), wrap = h('div', { class: 'ans fans ia' });
   const sl = k => { const b = h('button', { class: 'fslot ' + k }); b.onclick = e => { e.stopPropagation(); if (wrap.classList.contains('done')) return; cur = k; draw(); }; return b; };
   const S = { w: sl('w'), n: sl('n'), d: sl('d') };
-  const hasW = expected.n >= expected.d; // no whole-number slot when the answer is less than 1
+  const hasW = !opts.improper && expected.n >= expected.d; if (hasW) cur = 'w'; // no whole-number slot when the answer is less than 1
   const box = h('div', { class: 'fbox' }, hasW ? S.w : null, h('div', { class: 'fstack' }, S.n, h('i', { class: 'fline-bar' }), S.d));
   function draw() { ['w', 'n', 'd'].forEach(k => { S[k].textContent = slots[k] || (k === cur ? '' : '·'); S[k].classList.toggle('on', k === cur); S[k].classList.toggle('filled', !!slots[k]); }); }
   const press = d => { sfx.tap(); slots[cur] = (slots[cur] + d).slice(0, 4).replace(/^0+(\d)/, '$1'); if (cur === 'n' && slots.n.length >= String(Math.max(expected.n, 9)).length && !slots.d) {} draw(); };
   const kp = h('div', { class: 'keypad' });
   [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(d => kp.append(h('button', { class: 'btn', onclick: () => press(d) }, d)));
   kp.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: () => { sfx.tap(); slots[cur] = slots[cur].slice(0, -1); draw(); } }, icon('left')), h('button', { class: 'btn', onclick: () => press(0) }, '0'), h('button', { class: 'btn primary', 'aria-label': 'ส่งคำตอบ', onclick: submit }, icon('check')));
-  const nav = h('div', { class: 'fnav' }, ...[['w', 'จำนวนเต็ม'], ['n', 'ตัวเศษ'], ['d', 'ตัวส่วน']].filter(([k]) => k !== 'w' || hasW).map(([k, t]) => { const b = h('button', { class: 'btn sm' }, t); b.onclick = e => { e.stopPropagation(); cur = k; draw(); }; return b; }));
   function submit() {
     if (wrap.classList.contains('done')) return;
     const w = +(slots.w || 0), n = slots.n === '' ? null : +slots.n, d = slots.d === '' ? null : +slots.d;
@@ -137,10 +136,10 @@ function fracAnswer(ctx, expected, opts = {}) {
     /* the value is right but not in lowest terms → tell the child, keep the answer, it is not a wrong try (ผู้ใช้ขอ) */
     if (same) { const t = n >= d && w ? 'ถูกแล้ว! แต่เศษต้องน้อยกว่าส่วน — ทำเป็นจำนวนคละที่ถูกต้องนะ' : n % d === 0 ? 'ถูกแล้ว! เขียนเป็นจำนวนนับได้เลยนะ' : 'ถูกแล้ว! แต่ยังไม่เป็นเศษส่วนอย่างต่ำ — ทำเป็นเศษส่วนอย่างต่ำนะ (หารทั้งเศษและส่วนด้วยตัวเดียวกัน)';
       msg.innerHTML = `<b class="fl-low">${t}</b>`; msg.classList.remove('lowtip'); void msg.offsetWidth; msg.classList.add('lowtip'); sfx.pop(3); if (ctx.say) ctx.say(t); else say(t); return; }
-    ctx.check(false, opts.hint); if (!wrap.classList.contains('revealed')) { slots.w = slots.n = slots.d = ''; cur = 'n'; draw(); }
+    ctx.check(false, opts.hint); if (!wrap.classList.contains('revealed')) { slots.w = slots.n = slots.d = ''; cur = hasW ? 'w' : 'n'; draw(); }
   }
-  wrap.reveal = () => { const w = Math.floor(expected.n / expected.d), n = expected.n % expected.d; slots.w = w ? String(w) : ''; slots.n = n ? String(n) : ''; slots.d = n ? String(expected.d) : ''; draw(); wrap.classList.add('done', 'revealed'); };
-  draw(); wrap.append(box, nav, kp, msg);
+  wrap.reveal = () => { const w = hasW ? Math.floor(expected.n / expected.d) : 0, n = hasW ? expected.n % expected.d : expected.n; slots.w = w ? String(w) : ''; slots.n = n ? String(n) : ''; slots.d = n ? String(expected.d) : ''; draw(); wrap.classList.add('done', 'revealed'); };
+  draw(); wrap.append(box, kp, msg);
   return wrap;
 }
 const numOrFrac = (ctx, r, hint) => r.d === 1 ? answerBox(ctx, r.n, { hint }) : fracAnswer(ctx, r, { hint });

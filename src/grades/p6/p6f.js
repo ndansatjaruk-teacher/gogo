@@ -81,22 +81,20 @@ function simOrderTap(expr) { // v117 (ผู้ใช้ขอ): โจทย์
   const rule = h('div', { class: 'f6-rule', html: '<b>①</b> ในวงเล็บ &nbsp; <b>②</b> × ÷ จากซ้ายไปขวา &nbsp; <b>③</b> + − จากซ้ายไปขวา' });
   const unwrap = () => { while (exprStep(cur) && f6next(cur) === -1) cur = exprStep(cur).src; };
   const stat = (src, hl) => { const d = h('div', { class: 'fbig f6-line one-line', html: exprHTML(src) }); if (hl) lbMark(d, [lbNorm(hl)], false); return d; };
-  const tapLine = () => { const line = h('div', { class: 'fbig f6-tap one-line' }), t = exprTokens(cur), right = f6next(cur);
-    t.forEach((k, i) => { if (k.lit) line.insertAdjacentHTML('beforeend', litHTML(k.lit));
+  const tapLine = (hl = -1) => { const line = h('div', { class: 'fbig f6-tap one-line' }), t = exprTokens(cur), right = f6next(cur);
+    t.forEach((k, i) => { if (k.lit) line.insertAdjacentHTML('beforeend', i === hl ? `<span class="f6-newv">${litHTML(k.lit)}</span>` : litHTML(k.lit));
       else if ('()'.includes(k.op)) line.insertAdjacentHTML('beforeend', `<b class="fop br">${k.op}</b>`);
       else line.append(h('button', { class: 'f6-op ia', onclick: e => { e.stopPropagation();
         if (i !== right) { sfx.no(); e.currentTarget.classList.remove('bad'); void e.currentTarget.offsetWidth; e.currentTarget.classList.add('bad'); const inB = t.slice(0, i).filter(x => x.op === '(').length > t.slice(0, i).filter(x => x.op === ')').length;
           out.innerHTML = t.some(x => x.op === '(') && !inB ? 'ยังไม่ใช่ — ต้องทำ<b>ในวงเล็บ</b>ก่อน' : /[+−]/.test(k.op) && t.some((x, j) => j !== i && (x.op === '×' || x.op === '÷')) ? 'ยังไม่ใช่ — ต้องทำ <b>× ÷</b> ก่อน + −' : 'ยังไม่ใช่ — ทำจาก<b>ซ้ายไปขวา</b>'; return; }
         const st = exprStep(cur); hist.push({ from: cur, part: st.part, val: st.val }); out.innerHTML = `ถูกต้อง! ${exprHTML(st.part)} = ${rHTML(st.val)}`; cur = st.src; sfx.pop(hist.length); draw(); } }, k.op)); });
     return line; };
-  const draw = () => { unwrap(); board.innerHTML = ''; const done = !exprStep(cur);
-    if (!hist.length) { board.append(tapLine()); return; }
-    hist.forEach((st, i) => { board.append(stat(st.from, st.part), h('div', { class: 'fstep-row' }, h('span', { class: 'ms-lab' }, `ขั้นที่ ${i + 1}`), h('span', { html: `${exprHTML(st.part)} <b class="fop">=</b> ${rHTML(st.val)}` }))); if (i < hist.length - 1) board.lastChild.classList.add('f6-mid'); });
-    [...board.querySelectorAll('.f6-line')].slice(1).forEach(x => x.classList.add('f6-rest'));
-    if (!done) { board.append(tapLine()); return; }
-    board.append(h('div', { class: 'fbig f6-line f6-final one-line', html: `${exprHTML(expr)} <b class="fop">=</b> ${rHTML(exprEval(expr))}` }));
+  /* v499 (ผู้ใช้ขอ): แตะแล้วคำนวณ แทนค่าลงในบรรทัดเดิมเลย (ทั้งวงเล็บ / สองจำนวนที่คูณกัน) ไม่เขียนต่อลงมา · ขั้นสุดท้ายจบด้วย “= คำตอบ” */
+  const draw = () => { unwrap(); board.innerHTML = ''; const done = !exprStep(cur), L = hist[hist.length - 1];
+    if (!done) { let hl = -1; if (L) { const A = exprTokens(L.from).map(k => k.lit || k.op), B = exprTokens(cur).map(k => k.lit || k.op); hl = B.findIndex((x, i) => x !== A[i]); } board.append(tapLine(hl)); return; }
+    board.append(h('div', { class: 'fbig f6-line f6-final one-line', html: `${exprHTML(L.from)} <b class="fop">=</b> <span class="f6-newv">${rHTML(exprEval(expr))}</span>` }));
     out.innerHTML = `เสร็จแล้ว! ผลลัพธ์คือ ${rHTML(exprEval(expr))}`; sfx.ok(); say(`ผลลัพธ์คือ ${FXsay(`[${rText(exprEval(expr))}]`)}`, true); teachDone(board); };
-  draw(); return h('div', { class: 'colstack' }, h6wait(), rule, h('div', { class: 'cap' }, 'แตะเครื่องหมายที่ต้องคำนวณก่อน'), board, out);
+  draw(); return h('div', { class: 'colstack' }, h6wait(), rule, board, out);
 }
 
 /* ---------- bar model for word problems: take parts of the whole or of what is left ---------- */
@@ -180,7 +178,7 @@ const LESSONS_P6C2 = [
     T('อีกวิธี: ทำเป็น<b>เศษเกิน</b>ก่อน แล้วบวกลบ', 'อีกวิธี ทำเป็นเศษเกินก่อน แล้วบวกลบ', el => el.append(dcWalk(FX('[3 1/5] − [1 1/2]'), [['① เขียนเป็นเศษเกิน', '[16/5] − [3/2]'], ['② ค.ร.น. ของ 5 และ 2', '= 10 → [32/10] − [15/10]'], ['③ ลบตัวเศษ', '[17/10]'], ['④ เขียนเป็นจำนวนคละ', '[1 7/10]']], FX('[3 1/5] − [1 1/2] = [1 7/10]'), 'ได้ หนึ่งเศษเจ็ดส่วนสิบ')))],
     () => [...pkF(F6W_MADD, 3).map(expr => Q.f4Calc2({ expr, lcm: true })), ...pkF(F6W_MSUB, 3).map(expr => Q.f4Calc2({ expr, lcm: true }))]), /* v157 */
   L6F(7, 21, 'ถ้ำวงเล็บ', 'การบวก ลบ คูณ หารระคนเศษส่วนกับจำนวนคละ 4 จำนวน แบบมีวงเล็บ', 'ระคน (มีวงเล็บ)', 'หาผลลัพธ์การบวก ลบ คูณ หารระคนที่มีวงเล็บ — ทำในวงเล็บก่อน แล้วคูณ หาร ก่อน บวก ลบ', [
-    T('แตะเครื่องหมายที่ต้องคำนวณ<b>ก่อน</b> — ในวงเล็บต้องมาก่อนเสมอ', 'แตะเครื่องหมายที่ต้องคำนวณก่อน ในวงเล็บต้องมาก่อนเสมอ', el => el.append(simOrderTap('(1 1/2 + 3/4) × 2/3 − 1/2'))),
+    T('แตะเครื่องหมายที่ต้องคำนวณ<b>ก่อน</b>', 'แตะเครื่องหมายที่ต้องคำนวณก่อน ในวงเล็บต้องมาก่อนเสมอ', el => el.append(simOrderTap('(1 1/2 + 3/4) × 2/3 − 1/2'))),
     T('ตัวอย่างทีละขั้น (วงเล็บ 2 คู่)', 'ตัวอย่างทีละขั้น วงเล็บสองคู่', el => el.append(simSteps('(2 1/3 − 5/6) ÷ (1/4 + 1/2)')))],
     () => [...pkF(F6W_PAR, 4).map(expr => Q.f6Steps({ expr })), /* v157 */ ...pkF(F6W_PAR, 2).map(expr => Q.fFirst({ expr }))]),
   L6F(8, 22, 'ลานไม่มีวงเล็บ', 'การบวก ลบ คูณ หารระคนเศษส่วนกับจำนวนคละ 4 จำนวน แบบไม่มีวงเล็บ', 'ระคน (ไม่มีวงเล็บ)', 'หาผลลัพธ์การบวก ลบ คูณ หารระคนที่ไม่มีวงเล็บ — คูณ หาร ก่อน บวก ลบ (จากซ้ายไปขวา)', [
@@ -188,7 +186,7 @@ const LESSONS_P6C2 = [
     T('ตัวอย่างทีละขั้น', 'ตัวอย่างทีละขั้น', el => el.append(simSteps('1 2/3 + 5/6 ÷ 5/8 − 1 1/2')))],
     () => [...pkF(F6W_NOP.slice(0, 3), 2).map(expr => Q.f6Steps({ expr })), ...pkF(F6W_NOP.slice(3), 2).map(expr => Q.f6Steps({ expr })), /* v157 */ ...pkF(F6W_NOP, 2).map(expr => Q.fFirst({ expr }))]),
   L6F(9, 23, 'ทางแยกวงเล็บ', 'การบวก ลบ คูณ หารระคนเศษส่วนกับจำนวนคละ แบบที่มีวงเล็บ และไม่มีวงเล็บ', 'มี/ไม่มีวงเล็บ', 'บอกได้ว่าวงเล็บเปลี่ยนลำดับการคำนวณ และหาผลลัพธ์ทั้งแบบมีและไม่มีวงเล็บได้ถูกต้อง', [
-    T('ลองเอง: โจทย์นี้มีวงเล็บ<b>ซ้อนอยู่ตรงกลาง</b> — แตะเครื่องหมายตามลำดับ', 'ลองเอง โจทย์นี้มีวงเล็บซ้อนอยู่ตรงกลาง แตะเครื่องหมายตามลำดับ', el => el.append(simOrderTap('3/4 + (2 1/2 − 1 1/6) × 3/8'))),
+    T('ลองเอง: วงเล็บ<b>ซ้อนตรงกลาง</b> — แตะตามลำดับ', 'ลองเอง โจทย์นี้มีวงเล็บซ้อนอยู่ตรงกลาง แตะเครื่องหมายตามลำดับ', el => el.append(simOrderTap('3/4 + (2 1/2 − 1 1/6) × 3/8'))),
     T('ตัวอย่างทีละขั้น: ตัวเลขชุดเดียวกัน แต่<b>วงเล็บ</b>ทำให้ผลต่างกัน', 'ตัวอย่างทีละขั้น ตัวเลขชุดเดียวกัน แต่วงเล็บทำให้ผลต่างกัน', el => el.append(dcWalk('', [['ไม่มีวงเล็บ', '[1/2] + [1/4] × [2/3] → คูณก่อน [1/4] × [2/3] = [1/6] → [1/2] + [1/6] = [2/3]'], ['มีวงเล็บ', '([1/2] + [1/4]) × [2/3] → ในวงเล็บก่อน [3/4] → [3/4] × [2/3] = [1/2]'], ['เปรียบเทียบ', '[2/3] &gt; [1/2] — วงเล็บเปลี่ยนลำดับ ผลจึงต่างกัน']], 'อ่านโจทย์ให้ดีว่ามีวงเล็บหรือไม่', 'วงเล็บเปลี่ยนลำดับการคำนวณ ผลจึงต่างกัน')))],
     () => [...pkF(F6_PAIRS, 4).map(f6pairQ), ...pkF([...F6W_PAR, ...F6W_NOP], 8).map(expr => Q.f6Steps({ expr }))] /* v134: ≥ 8 ข้อ */),
   L6F(10, 24, 'ฐานโจทย์ 2 ขั้น', 'การวิเคราะห์โจทย์ปัญหาเศษส่วนไม่เกิน 2 ขั้นตอน', 'โจทย์ 2 ขั้นตอน', 'วิเคราะห์โจทย์ปัญหาเศษส่วนไม่เกิน 2 ขั้นตอน เขียนประโยคสัญลักษณ์ และหาคำตอบ', [

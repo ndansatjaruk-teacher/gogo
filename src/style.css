@@ -6144,3 +6144,22 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .pc3-ans > .cap{font-size:14px!important;font-weight:600;color:var(--ink-2);opacity:.85;max-width:320px;text-align:center}
 .r4d-svg .t2d-wd,.d1b-svg .t2d-wd{stroke:none!important;font-weight:800}
 .opt.right .tcl,.opt.wrong .tcl,.opt[disabled] .tcl{color:inherit!important}
+/* v499 (ผู้ใช้ขอ): แตะเครื่องหมายแล้วแทนค่าในบรรทัดเดิม — ค่าที่เพิ่งได้มีกรอบเหลือง */
+.f6-newv{display:inline-flex;align-items:center;background:#FFF1C2;border-radius:10px;padding:0 6px;box-shadow:inset 0 0 0 2px #F2C94C;animation:f6pop .5s ease-out}
+@keyframes f6pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+/* v499 (ผู้ใช้ขอ): คิดทีละขั้น บวกลบเศษส่วน — ซ้ายโจทย์ + ขั้นที่ทำแล้ว · ขวาขั้นที่กำลังทำ + แป้น */
+.f4work.f4w2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(16px,3cqw,40px);align-items:start;width:100%;padding-inline:clamp(8px,2cqw,28px)}
+.f4w2 > .f4w-l{align-items:center;gap:10px;padding-top:6px}
+.f4w2 > .f4w-l .f4wtop{margin-bottom:6px}
+.f4w2 > .f4w-l .f4wrows{gap:6px}
+.f4w2 > .f4w-r{align-items:center;gap:10px}
+.f4w2 > .f4w-r .p4steplab{max-width:100%}
+.p4slog:empty,.p4steplab:empty{display:none}
+/* v499 (ผู้ใช้ขอ): ตัวเลือกข้อความยาว เรียงซ้อนกันทีละแถว */
+.opts.long{flex-direction:column;flex-wrap:nowrap;align-items:center}
+.opts.long > .opt{width:min(680px,100%);max-width:100%;flex:none;white-space:normal}
+.f4w2{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important}
+.f4w2 > .f4w-r > .f4wslot{display:flex;flex-direction:column!important;align-items:center;gap:12px}
+.f4w2 > .f4w-r .f4wcur{font-size:clamp(22px,2.6cqw,30px);white-space:nowrap}
+.f4w2 > .f4w-r .p4steplab{font-size:clamp(14px,1.6cqw,17px)}
+.f4w2 > .f4w-l .f4wrow{white-space:nowrap;font-size:clamp(17px,2.1cqw,23px)}

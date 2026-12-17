@@ -123,7 +123,7 @@ function f4Work(expr, ctx, o = {}) { const P = /[×÷]/.test(expr) ? f5Plan(expr
     const sl = !s.fin && A.querySelector('.ans-slot'), hole = cur.querySelector('.p4box'); if (sl && hole) hole.replaceWith(sl); /* ช่องคำตอบอยู่ในเศษส่วนเลย (เหมือน fEquiv) */
     slot.append(cur, A);
     if (last) ctx.onRight = () => { const q = top.querySelector('.fsign'); if (q) q.outerHTML = rHTML(exprEval(expr)); }; };
-  run(); return h('div', { class: 'colstack p2q f4work' }, top, o.pic || null, rows, lab, slot); }
+  run(); return h('div', { class: 'p2q f4work f4w2' }, h('div', { class: 'colstack f4w-l' }, top, rows), h('div', { class: 'colstack f4w-r' }, lab, slot)); } /* v499 (ผู้ใช้ขอ): ไม่มีแผนภาพ · ซ้าย = โจทย์ + ขั้นที่ทำแล้วต่อลงมา · ขวา = ขั้นที่กำลังทำ + แป้น */
 Object.assign(Q, {
   f4Calc2({ expr, bars, lcm }) { return { prompt: `หาผลลัพธ์ ${exprHTML(expr)} — ทำทีละขั้น`, say: `หาผลลัพธ์ ${exprSay(expr)}`, __sig: 'f4w ' + expr, mount(bd, ctx) {
     let pic = null; if (bars) { const P = f4Plan(expr); pic = h('div', { class: 'colstack f4wpic' }, fracBars(Rr(P.a.w * P.a.d + P.a.n, P.a.d), { col: 'a', sm: true }), fracBars(Rr(P.b.w * P.b.d + P.b.n, P.b.d), { col: 'b', sm: true })); }
