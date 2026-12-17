@@ -102,7 +102,7 @@ Object.assign(Q, {
         ctx.onRight = () => { const q = bd.querySelector('.fbig .fsign'); if (q) q.outerHTML = rHTML(r); }; } };
   }
 });
-const D6H_FRAC = 'เขียนเป็นเศษส่วนที่ตัวส่วนเท่ากัน (10, 100, 1,000) แล้วหารตัวเศษ — หรือคูณทั้งตัวตั้งและตัวหารด้วย 10, 100, 1,000 ให้ตัวหารเป็นจำนวนนับ';
+const D6H_FRAC = 'คูณทั้งตัวตั้งและตัวหารด้วย 10, 100, 1,000 (ตามจำนวนตำแหน่งของตัวหาร) ให้ตัวหารเป็นจำนวนนับ แล้วหาร';
 const D6H_LONG = 'เลื่อนจุดทศนิยมของตัวหารและตัวตั้งไปทางขวาเท่ากัน (ให้ตัวหารเป็นจำนวนนับ) แล้วตั้งหาร ใส่จุดของผลหารให้ตรงกับตัวตั้ง';
 const d6div = (hint) => expr => Q.d6Div({ expr, mode: hint === D6H_LONG ? 'long' : 'frac' }); /* v158: ทำตามวิธีของด่านทีละขั้น (เดิม Q.dCalc พิมพ์ผลหารอย่างเดียว) */
 /* v158 — หารทศนิยมทีละขั้น: ① ทำตัวหารให้เป็นจำนวนนับ (เลือก × 10 / 100 / 1,000 หรือเลื่อนจุดกี่ตำแหน่ง) ② เขียนตัวตั้งใหม่ ③ หาร (หารยาวบนกระดาน d3Work เมื่อเป็นจำนวนนับหารลงตัว) */
@@ -114,14 +114,16 @@ Object.assign(Q, {
       const sub = f => ({ check: (ok, hn) => { if (!ok) return ctx.check(false, hn); sfx.pop(4); f(); }, say: ctx.say });
       const s3 = () => { slot.innerHTML = ''; const Ai = /^\d+$/.test(A) ? +A : null;
         lab.innerHTML = `${p ? `${fmtDec(A)} ÷ ${fmt(B)}` : exprHTML(expr)} — <b>ตั้งหารยาว</b>${Ai == null ? ' ใส่จุดของผลหารให้ตรงกับจุดของตัวตั้ง' : ''}`;
-        if (Ai != null && Ai % B === 0 && B <= 999 && Ai <= 9999999 && typeof d3Work === 'function') return slot.append(d3Work(Ai, B, ctx));
-        slot.append(decAnswer(ctx, Qv, { hint: `ตั้งหาร ${fmtDec(A)} ÷ ${fmt(B)} — จุดของผลหารตรงกับจุดของตัวตั้ง (เติม 0 ท้ายตัวตั้งได้)` })); };
-      const s2 = () => { slot.innerHTML = ''; lab.innerHTML = mode === 'frac' ? `คูณทั้งตัวเศษและตัวส่วนด้วย ${fmt(K)}: ${fqHTML(fmtDec(a), fmtDec(b))} = ${fqHTML(P4BOX, fmt(B))}` : `เลื่อนจุดไป ${p} ตำแหน่ง: ${exprHTML(expr)} = ${P4BOX} ÷ ${fmt(B)}`;
-        slot.append(decAnswer(sub(() => { rows.append(h('div', { class: 'f3-eq f4wrow', html: `${exprHTML(expr)} = ${mode === 'frac' ? fqHTML(fmtDec(A), fmt(B)) : `${fmtDec(A)} ÷ ${fmt(B)}`} <span class="f4ok">✓</span>` })); s3(); }), DQ(A), { hint: `${fmtDec(a)} × ${fmt(K)} — เลื่อนจุดไปทางขวา ${p} ตำแหน่ง${dPl(a) < p ? ' (เติม 0 ให้ครบ)' : ''}` })); };
+        if (Ai != null && Ai % B === 0 && B <= 999 && Ai <= 9999999 && typeof d3Work === 'function') { const W = slot.closest('.d6divq'); W && W.classList.add('d6wide'); return slot.append(d3Work(Ai, B, ctx)); } /* v500: กระดานหารยาวกว้าง — กลับเป็นแถวเดียว */
+        lab.innerHTML = `<b>ตั้งหารยาว</b>${Ai == null ? ' ใส่จุดของผลหารให้ตรงกับจุดของตัวตั้ง' : ''}`; const cur = h('div', { class: 'f3-eq f4-fill f4wcur', html: `${p ? `${fmtDec(A)} ÷ ${fmt(B)}` : exprHTML(expr)} = ${P4BOX}` }); slot.append(cur);
+        const A3 = decAnswer(ctx, Qv, { hint: `ตั้งหาร ${fmtDec(A)} ÷ ${fmt(B)} — จุดของผลหารตรงกับจุดของตัวตั้ง (เติม 0 ท้ายตัวตั้งได้)` }), sl = A3.querySelector('.ans-slot'), hole = cur.querySelector('.p4box'); if (sl && hole) hole.replaceWith(sl); slot.append(A3); };
+      const s2 = () => { slot.innerHTML = ''; lab.innerHTML = mode === 'frac' ? `คูณทั้งตัวเศษและตัวส่วนด้วย <b>${fmt(K)}</b>` : `เลื่อนจุดไปทางขวา <b>${p} ตำแหน่ง</b>`; /* v500: ประโยคใหญ่ ช่องตอบอยู่ในประโยค (แบบคิดทีละขั้นของเศษส่วน) */
+        const cur = h('div', { class: 'f3-eq f4-fill f4wcur', html: mode === 'frac' ? `${fqHTML(fmtDec(a), fmtDec(b))} = ${fqHTML(P4BOX, fmt(B))}` : `${exprHTML(expr)} = ${P4BOX} ÷ ${fmt(B)}` });
+        slot.append(cur); const A2 = decAnswer(sub(() => { rows.append(h('div', { class: 'f3-eq f4wrow', html: `${exprHTML(expr)} = ${mode === 'frac' ? fqHTML(fmtDec(A), fmt(B)) : `${fmtDec(A)} ÷ ${fmt(B)}`} <span class="f4ok">✓</span>` })); s3(); }), DQ(A), { hint: `${fmtDec(a)} × ${fmt(K)} — เลื่อนจุดไปทางขวา ${p} ตำแหน่ง${dPl(a) < p ? ' (เติม 0 ให้ครบ)' : ''}` }); const sl = A2.querySelector('.ans-slot'), hole = cur.querySelector('.p4box'); if (sl && hole) hole.replaceWith(sl); slot.append(A2); };
       const s1 = () => { const right = mode === 'frac' ? `× ${fmt(K)}` : `${p} ตำแหน่ง`, opts = mode === 'frac' ? ['× 10', '× 100', '× 1,000'] : ['1 ตำแหน่ง', '2 ตำแหน่ง', '3 ตำแหน่ง'];
         lab.innerHTML = mode === 'frac' ? `ตัวส่วน ${fmtDec(b)} ต้อง<b>คูณด้วยเท่าใด</b> จึงเป็นจำนวนนับ (คูณทั้งเศษและส่วน)` : `ตัวหาร ${fmtDec(b)} — เลื่อนจุดทศนิยม<b>ไปทางขวากี่ตำแหน่ง</b> จึงเป็นจำนวนนับ`;
         slot.append(choices(sub(s2), opts.map(v => ({ value: v, label: v })), right, { hint: `${fmtDec(b)} มีทศนิยม ${p} ตำแหน่ง` })); };
-      bd.append(h('div', { class: 'colstack d6divq' }, top, rows, lab, slot)); if (p) s1(); else s3(); } }; }
+      bd.append(h('div', { class: 'p2q f4work f4w2 d6divq' }, h('div', { class: 'colstack f4w-l' }, top, rows), h('div', { class: 'colstack f4w-r' }, lab, slot))); if (p) s1(); else s3(); } }; } /* v500 (ผู้ใช้ขอ): จัดแบบคิดทีละขั้นของเศษส่วน — ซ้ายโจทย์ + ขั้นที่ทำแล้ว · ขวาขั้นที่กำลังทำ + แป้น */
 });
 
 /* =========================================================

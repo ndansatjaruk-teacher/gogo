@@ -134,12 +134,12 @@ function fracAnswer(ctx, expected, opts = {}) {
     const simplest = n == null || (gcdN(n, d) === 1 && n !== 0 && !(w && n >= d));
     if (same && simplest) { wrap.classList.add('done'); msg.textContent = ''; ctx.check(true); return; }
     /* the value is right but not in lowest terms → tell the child, keep the answer, it is not a wrong try (ผู้ใช้ขอ) */
-    if (same) { const t = n >= d && w ? 'ถูกแล้ว! แต่เศษต้องน้อยกว่าส่วน — ทำเป็นจำนวนคละที่ถูกต้องนะ' : n % d === 0 ? 'ถูกแล้ว! เขียนเป็นจำนวนนับได้เลยนะ' : 'ถูกแล้ว! แต่ยังไม่เป็นเศษส่วนอย่างต่ำ — ทำเป็นเศษส่วนอย่างต่ำนะ (หารทั้งเศษและส่วนด้วยตัวเดียวกัน)';
-      msg.innerHTML = `<b class="fl-low">${t}</b>`; msg.classList.remove('lowtip'); void msg.offsetWidth; msg.classList.add('lowtip'); sfx.pop(3); if (ctx.say) ctx.say(t); else say(t); return; }
+    if (same) { const t = n >= d && w ? 'ถูกแล้ว! แต่เศษต้องน้อยกว่าส่วน — ทำเป็นจำนวนคละที่ถูกต้องนะ' : n % d === 0 ? 'ถูกแล้ว! เขียนเป็นจำนวนนับได้เลยนะ' : 'ถูกแล้ว! แต่ยังไม่เป็นเศษส่วนอย่างต่ำ — หารทั้งเศษและส่วนด้วยตัวเดียวกัน';
+      msg.innerHTML = `<b class="fl-low">${t}</b>`; msg.classList.remove('lowtip'); void msg.offsetWidth; msg.classList.add('lowtip'); sfx.pop(3); const t1 = t.split(' — ')[0]; /* v500 (ผู้ใช้ขอ): ห้ามดันหน้าให้ขยับ — ไม่ขึ้นที่หัว Stella (หัวสูงขึ้น) · ข้อความลอยใต้ช่องเศษส่วน (absolute) + อ่านออกเสียง */ if (typeof say === 'function') say(t1); return; }
     ctx.check(false, opts.hint); if (!wrap.classList.contains('revealed')) { slots.w = slots.n = slots.d = ''; cur = hasW ? 'w' : 'n'; draw(); }
   }
   wrap.reveal = () => { const w = hasW ? Math.floor(expected.n / expected.d) : 0, n = hasW ? expected.n % expected.d : expected.n; slots.w = w ? String(w) : ''; slots.n = n ? String(n) : ''; slots.d = n ? String(expected.d) : ''; draw(); wrap.classList.add('done', 'revealed'); };
-  draw(); wrap.append(box, kp, msg);
+  draw(); box.append(msg); wrap.append(box, kp); /* v500: ข้อความอยู่ใน .fbox แบบลอย ไม่กินที่ */
   return wrap;
 }
 const numOrFrac = (ctx, r, hint) => r.d === 1 ? answerBox(ctx, r.n, { hint }) : fracAnswer(ctx, r, { hint });

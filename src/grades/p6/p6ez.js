@@ -106,7 +106,7 @@ Object.assign(AD1_GAMES, {
       steps: [k6zOD(A, [A * 10, A / 10, k6zR(A + 1)])], dots: () => [], doneMsg: () => `ถูกต้อง! ${k6zT(A)} ÷ ${k6zT(B)} = ${k6zT(q)}` }; },
 
   /* 756 แบ่งน้ำใส่ขวด */
-  c6zBottle: (_i, _b, _m, r) => { const lv = r.lv || 0, B = pick([[.125, .25, .375, .625], [.125, .175, .225, .375], [.125, .075, .045, .035]][lv]), q = lv === 2 ? rnd(4, 30) : rnd(4, 40), A = k6zR(B * q), SA = Math.round(A * 1000), SB = Math.round(B * 1000);
+  c6zBottle: (_i, _b, _m, r) => { const lv = r.lv || 0, B = pick([[.125, .375, .625, .875], /* v500: ตัวหารทศนิยม 3 ตำแหน่งทุกตัว (× 1,000 ทำให้ตัวหารเป็นจำนวนนับพอดี) */ [.125, .175, .225, .375], [.125, .075, .045, .035]][lv]), q = lv === 2 ? rnd(4, 30) : rnd(4, 40), A = k6zR(B * q), SA = Math.round(A * 1000), SB = Math.round(B * 1000);
     const C = shuffle([[`${k6zT(SA)} ÷ ${SB}`, 1], [`${k6zT(k6zR(A * 10))} ÷ ${SB}`, 0], [`${k6zT(A)} ÷ ${SB}`, 0]]);
     return { ready: false, init(st) { st.p = -1; },
       ask: st => !st.ready ? `น้ำ ${k6zT(A)} ลิตร แบ่งใส่ขวด ขวดละ ${k6zT(B)} ลิตร — แตะประโยคที่เลื่อนจุดถูกต้อง` : st.done ? `ได้ ${q} ขวด` : `${k6zT(SA)} ÷ ${SB} = ? ได้กี่ขวด`,

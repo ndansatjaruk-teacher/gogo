@@ -6165,3 +6165,19 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .f4w2 > .f4w-l .f4wrow{white-space:nowrap;font-size:clamp(17px,2.1cqw,23px)}
 .opts.long > .opt{font-size:clamp(18px,2.2cqw,25px);font-weight:600;padding-block:10px} /* v499 (ผู้ใช้ขอ): ขนาดเท่าโจทย์ */
 .f6-newv{background:#DDF5E8!important;box-shadow:inset 0 0 0 2px #3FAE5A!important} /* v499 (ผู้ใช้ขอ): สีเขียว ไม่ซ้ำกับกรอบเหลืองของเครื่องหมาย */
+/* v500 (ผู้ใช้ขอ): ข้อความ “ถูกแล้ว! แต่…” ใต้ช่องเศษส่วน ไม่ดันอย่างอื่นให้ขยับ */
+.fbox{position:relative}
+.fbox > .pad-msg{position:absolute;right:calc(100% + 14px);top:50%;translate:0 -50%;width:max-content;max-width:min(260px,30cqw);min-height:0;text-align:right;font-size:16px;line-height:1.35;pointer-events:none;z-index:2}
+
+/* v500: หารทศนิยมทีละขั้น (d6Div) — ฝั่งขวาประโยคใหญ่ ช่องตอบในประโยค; กระดานหารยาวกลับเป็นแถวเดียว */
+.d6divq .f4wcur .fq i{font-size:.92em}
+.f4w2.d6divq > .f4w-r .f4wcur{font-size:clamp(28px,3.4cqw,38px)}
+.d6divq .f4wcur .ans-slot{min-width:2.6em;height:1.3em;font-size:.95em}
+.d6divq .f4wcur .fq .ans-slot{height:1.2em;margin-bottom:.08em}
+.f4work.f4w2.d6wide{grid-template-columns:minmax(0,1fr)!important;row-gap:8px}
+/* v500 (ผู้ใช้ขอ): คิดทีละขั้น — ฝั่งซ้าย (โจทย์ + ขั้นที่ทำแล้ว) อยู่กลางแนวตั้ง · ขั้นใหม่ต่อด้านล่างแล้วค่อย ๆ ดันขึ้น */
+.f4work.f4w2{align-items:stretch}
+.f4w2 > .f4w-l{align-self:center;justify-content:center;padding-top:0}
+.f4w2 > .f4w-r{align-self:start}
+.f4w2 > .f4w-l .f4wrow{animation:f4wGrow .45s ease-out both;overflow:hidden}
+@keyframes f4wGrow{from{max-height:0;opacity:0}to{max-height:5em;opacity:1}}
