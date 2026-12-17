@@ -6151,6 +6151,27 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .pc3-ans > .cap{font-size:14px!important;font-weight:600;color:var(--ink-2);opacity:.85;max-width:320px;text-align:center}
 .r4d-svg .t2d-wd,.d1b-svg .t2d-wd{stroke:none!important;font-weight:800}
 .opt.right .tcl,.opt.wrong .tcl,.opt[disabled] .tcl{color:inherit!important}
+/* v499 (ผู้ใช้ขอ): แตะเครื่องหมายแล้วแทนค่าในบรรทัดเดิม — ค่าที่เพิ่งได้มีกรอบเหลือง */
+.f6-newv{display:inline-flex;align-items:center;background:#FFF1C2;border-radius:10px;padding:0 6px;box-shadow:inset 0 0 0 2px #F2C94C;animation:f6pop .5s ease-out}
+@keyframes f6pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+/* v499 (ผู้ใช้ขอ): คิดทีละขั้น บวกลบเศษส่วน — ซ้ายโจทย์ + ขั้นที่ทำแล้ว · ขวาขั้นที่กำลังทำ + แป้น */
+.f4work.f4w2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(16px,3cqw,40px);align-items:start;width:100%;padding-inline:clamp(8px,2cqw,28px)}
+.f4w2 > .f4w-l{align-items:center;gap:10px;padding-top:6px}
+.f4w2 > .f4w-l .f4wtop{margin-bottom:6px}
+.f4w2 > .f4w-l .f4wrows{gap:6px}
+.f4w2 > .f4w-r{align-items:center;gap:10px}
+.f4w2 > .f4w-r .p4steplab{max-width:100%}
+.p4slog:empty,.p4steplab:empty{display:none}
+/* v499 (ผู้ใช้ขอ): ตัวเลือกข้อความยาว เรียงซ้อนกันทีละแถว */
+.opts.long{flex-direction:column;flex-wrap:nowrap;align-items:center}
+.opts.long > .opt{width:min(680px,100%);max-width:100%;flex:none;white-space:normal}
+.f4w2{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important}
+.f4w2 > .f4w-r > .f4wslot{display:flex;flex-direction:column!important;align-items:center;gap:12px}
+.f4w2 > .f4w-r .f4wcur{font-size:clamp(22px,2.6cqw,30px);white-space:nowrap}
+.f4w2 > .f4w-r .p4steplab{font-size:clamp(14px,1.6cqw,17px)}
+.f4w2 > .f4w-l .f4wrow{white-space:nowrap;font-size:clamp(17px,2.1cqw,23px)}
+.opts.long > .opt{font-size:clamp(18px,2.2cqw,25px);font-weight:600;padding-block:10px} /* v499 (ผู้ใช้ขอ): ขนาดเท่าโจทย์ */
+.f6-newv{background:#DDF5E8!important;box-shadow:inset 0 0 0 2px #3FAE5A!important} /* v499 (ผู้ใช้ขอ): สีเขียว ไม่ซ้ำกับกรอบเหลืองของเครื่องหมาย */
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -8515,6 +8536,9 @@ function choices(ctx, options, correct, opts = {}) {
   const ci = options.findIndex(o => o.value === correct), co = options[ci];
   wrap.ansText = co ? (co.node ? co.node.textContent : String(co.label || '').replace(/<[^>]*>/g, '')).trim() : '';
   wrap.reveal = () => { const b = wrap.children[ci]; if (b) b.classList.add('right', 'reveal'); wrap.dataset.done = 1; opts.onRight && opts.onRight(co); };
+  /* v499 (ผู้ใช้ขอ): ตัวเลือกที่เป็นข้อความยาวจนตกบรรทัดในการ์ด → เรียงซ้อนกันทีละแถว (การ์ดกว้าง อ่านบรรทัดเดียว) */
+  if (longest > 12) requestAnimationFrame(() => requestAnimationFrame(() => { if (!wrap.isConnected || getComputedStyle(wrap).flexDirection !== 'row') return; const os = [...wrap.children]; if (os.some(o => o.querySelector('svg, img, .fr, .frac, .fq'))) return;
+    const wr = os.some(o => { const r = document.createRange(); r.selectNodeContents(o); return new Set([...r.getClientRects()].filter(x => x.width > 2).map(x => Math.round(x.top / 6))).size > 1; }); if (wr) wrap.classList.add('long'); }));
   return wrap;
 }
 function checkButton(label, fn) { return h('button', { class: 'btn primary ia', onclick: e => { e.stopPropagation(); fn(); } }, icon('check'), label || 'ตรวจคำตอบ'); }
@@ -11552,18 +11576,17 @@ const frChip = (r, cls = '') => h('span', { class: 'frchip ' + cls, html: rHTML(
 
 /* ---------- answer box for a fraction or mixed number ---------- */
 function fracAnswer(ctx, expected, opts = {}) {
-  const slots = { w: '', n: '', d: '' }; let cur = 'n';
+  const slots = { w: '', n: '', d: '' }; let cur = 'n'; /* v499 (ผู้ใช้ขอ): ไม่มีปุ่ม จำนวนเต็ม/ตัวเศษ/ตัวส่วน — แตะช่องเอง เริ่มที่จำนวนเต็ม · opts.improper = ตอบเป็นเศษเกิน (ขั้นกลางของการคิดทีละขั้น) */
   const msg = h('div', { class: 'pad-msg' }), wrap = h('div', { class: 'ans fans ia' });
   const sl = k => { const b = h('button', { class: 'fslot ' + k }); b.onclick = e => { e.stopPropagation(); if (wrap.classList.contains('done')) return; cur = k; draw(); }; return b; };
   const S = { w: sl('w'), n: sl('n'), d: sl('d') };
-  const hasW = expected.n >= expected.d; // no whole-number slot when the answer is less than 1
+  const hasW = !opts.improper && expected.n >= expected.d; if (hasW) cur = 'w'; // no whole-number slot when the answer is less than 1
   const box = h('div', { class: 'fbox' }, hasW ? S.w : null, h('div', { class: 'fstack' }, S.n, h('i', { class: 'fline-bar' }), S.d));
   function draw() { ['w', 'n', 'd'].forEach(k => { S[k].textContent = slots[k] || (k === cur ? '' : '·'); S[k].classList.toggle('on', k === cur); S[k].classList.toggle('filled', !!slots[k]); }); }
   const press = d => { sfx.tap(); slots[cur] = (slots[cur] + d).slice(0, 4).replace(/^0+(\d)/, '$1'); if (cur === 'n' && slots.n.length >= String(Math.max(expected.n, 9)).length && !slots.d) {} draw(); };
   const kp = h('div', { class: 'keypad' });
   [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(d => kp.append(h('button', { class: 'btn', onclick: () => press(d) }, d)));
   kp.append(h('button', { class: 'btn', 'aria-label': 'ลบ', onclick: () => { sfx.tap(); slots[cur] = slots[cur].slice(0, -1); draw(); } }, icon('left')), h('button', { class: 'btn', onclick: () => press(0) }, '0'), h('button', { class: 'btn primary', 'aria-label': 'ส่งคำตอบ', onclick: submit }, icon('check')));
-  const nav = h('div', { class: 'fnav' }, ...[['w', 'จำนวนเต็ม'], ['n', 'ตัวเศษ'], ['d', 'ตัวส่วน']].filter(([k]) => k !== 'w' || hasW).map(([k, t]) => { const b = h('button', { class: 'btn sm' }, t); b.onclick = e => { e.stopPropagation(); cur = k; draw(); }; return b; }));
   function submit() {
     if (wrap.classList.contains('done')) return;
     const w = +(slots.w || 0), n = slots.n === '' ? null : +slots.n, d = slots.d === '' ? null : +slots.d;
@@ -11576,10 +11599,10 @@ function fracAnswer(ctx, expected, opts = {}) {
     /* the value is right but not in lowest terms → tell the child, keep the answer, it is not a wrong try (ผู้ใช้ขอ) */
     if (same) { const t = n >= d && w ? 'ถูกแล้ว! แต่เศษต้องน้อยกว่าส่วน — ทำเป็นจำนวนคละที่ถูกต้องนะ' : n % d === 0 ? 'ถูกแล้ว! เขียนเป็นจำนวนนับได้เลยนะ' : 'ถูกแล้ว! แต่ยังไม่เป็นเศษส่วนอย่างต่ำ — ทำเป็นเศษส่วนอย่างต่ำนะ (หารทั้งเศษและส่วนด้วยตัวเดียวกัน)';
       msg.innerHTML = `<b class="fl-low">${t}</b>`; msg.classList.remove('lowtip'); void msg.offsetWidth; msg.classList.add('lowtip'); sfx.pop(3); if (ctx.say) ctx.say(t); else say(t); return; }
-    ctx.check(false, opts.hint); if (!wrap.classList.contains('revealed')) { slots.w = slots.n = slots.d = ''; cur = 'n'; draw(); }
+    ctx.check(false, opts.hint); if (!wrap.classList.contains('revealed')) { slots.w = slots.n = slots.d = ''; cur = hasW ? 'w' : 'n'; draw(); }
   }
-  wrap.reveal = () => { const w = Math.floor(expected.n / expected.d), n = expected.n % expected.d; slots.w = w ? String(w) : ''; slots.n = n ? String(n) : ''; slots.d = n ? String(expected.d) : ''; draw(); wrap.classList.add('done', 'revealed'); };
-  draw(); wrap.append(box, nav, kp, msg);
+  wrap.reveal = () => { const w = hasW ? Math.floor(expected.n / expected.d) : 0, n = hasW ? expected.n % expected.d : expected.n; slots.w = w ? String(w) : ''; slots.n = n ? String(n) : ''; slots.d = n ? String(expected.d) : ''; draw(); wrap.classList.add('done', 'revealed'); };
+  draw(); wrap.append(box, kp, msg);
   return wrap;
 }
 const numOrFrac = (ctx, r, hint) => r.d === 1 ? answerBox(ctx, r.n, { hint }) : fracAnswer(ctx, r, { hint });
@@ -14872,22 +14895,20 @@ function simOrderTap(expr) { // v117 (ผู้ใช้ขอ): โจทย์
   const rule = h('div', { class: 'f6-rule', html: '<b>①</b> ในวงเล็บ &nbsp; <b>②</b> × ÷ จากซ้ายไปขวา &nbsp; <b>③</b> + − จากซ้ายไปขวา' });
   const unwrap = () => { while (exprStep(cur) && f6next(cur) === -1) cur = exprStep(cur).src; };
   const stat = (src, hl) => { const d = h('div', { class: 'fbig f6-line one-line', html: exprHTML(src) }); if (hl) lbMark(d, [lbNorm(hl)], false); return d; };
-  const tapLine = () => { const line = h('div', { class: 'fbig f6-tap one-line' }), t = exprTokens(cur), right = f6next(cur);
-    t.forEach((k, i) => { if (k.lit) line.insertAdjacentHTML('beforeend', litHTML(k.lit));
+  const tapLine = (hl = -1) => { const line = h('div', { class: 'fbig f6-tap one-line' }), t = exprTokens(cur), right = f6next(cur);
+    t.forEach((k, i) => { if (k.lit) line.insertAdjacentHTML('beforeend', i === hl ? `<span class="f6-newv">${litHTML(k.lit)}</span>` : litHTML(k.lit));
       else if ('()'.includes(k.op)) line.insertAdjacentHTML('beforeend', `<b class="fop br">${k.op}</b>`);
       else line.append(h('button', { class: 'f6-op ia', onclick: e => { e.stopPropagation();
         if (i !== right) { sfx.no(); e.currentTarget.classList.remove('bad'); void e.currentTarget.offsetWidth; e.currentTarget.classList.add('bad'); const inB = t.slice(0, i).filter(x => x.op === '(').length > t.slice(0, i).filter(x => x.op === ')').length;
           out.innerHTML = t.some(x => x.op === '(') && !inB ? 'ยังไม่ใช่ — ต้องทำ<b>ในวงเล็บ</b>ก่อน' : /[+−]/.test(k.op) && t.some((x, j) => j !== i && (x.op === '×' || x.op === '÷')) ? 'ยังไม่ใช่ — ต้องทำ <b>× ÷</b> ก่อน + −' : 'ยังไม่ใช่ — ทำจาก<b>ซ้ายไปขวา</b>'; return; }
         const st = exprStep(cur); hist.push({ from: cur, part: st.part, val: st.val }); out.innerHTML = `ถูกต้อง! ${exprHTML(st.part)} = ${rHTML(st.val)}`; cur = st.src; sfx.pop(hist.length); draw(); } }, k.op)); });
     return line; };
-  const draw = () => { unwrap(); board.innerHTML = ''; const done = !exprStep(cur);
-    if (!hist.length) { board.append(tapLine()); return; }
-    hist.forEach((st, i) => { board.append(stat(st.from, st.part), h('div', { class: 'fstep-row' }, h('span', { class: 'ms-lab' }, `ขั้นที่ ${i + 1}`), h('span', { html: `${exprHTML(st.part)} <b class="fop">=</b> ${rHTML(st.val)}` }))); if (i < hist.length - 1) board.lastChild.classList.add('f6-mid'); });
-    [...board.querySelectorAll('.f6-line')].slice(1).forEach(x => x.classList.add('f6-rest'));
-    if (!done) { board.append(tapLine()); return; }
-    board.append(h('div', { class: 'fbig f6-line f6-final one-line', html: `${exprHTML(expr)} <b class="fop">=</b> ${rHTML(exprEval(expr))}` }));
+  /* v499 (ผู้ใช้ขอ): แตะแล้วคำนวณ แทนค่าลงในบรรทัดเดิมเลย (ทั้งวงเล็บ / สองจำนวนที่คูณกัน) ไม่เขียนต่อลงมา · ขั้นสุดท้ายจบด้วย “= คำตอบ” */
+  const draw = () => { unwrap(); board.innerHTML = ''; const done = !exprStep(cur), L = hist[hist.length - 1];
+    if (!done) { let hl = -1; if (L) { const A = exprTokens(L.from).map(k => k.lit || k.op), B = exprTokens(cur).map(k => k.lit || k.op); hl = B.findIndex((x, i) => x !== A[i]); } board.append(tapLine(hl)); return; }
+    board.append(h('div', { class: 'fbig f6-line f6-final one-line', html: `${exprHTML(L.from)} <b class="fop">=</b> <span class="f6-newv">${rHTML(exprEval(expr))}</span>` }));
     out.innerHTML = `เสร็จแล้ว! ผลลัพธ์คือ ${rHTML(exprEval(expr))}`; sfx.ok(); say(`ผลลัพธ์คือ ${FXsay(`[${rText(exprEval(expr))}]`)}`, true); teachDone(board); };
-  draw(); return h('div', { class: 'colstack' }, h6wait(), rule, h('div', { class: 'cap' }, 'แตะเครื่องหมายที่ต้องคำนวณก่อน'), board, out);
+  draw(); return h('div', { class: 'colstack' }, h6wait(), rule, board, out);
 }
 
 /* ---------- bar model for word problems: take parts of the whole or of what is left ---------- */
@@ -14971,7 +14992,7 @@ const LESSONS_P6C2 = [
     T('อีกวิธี: ทำเป็น<b>เศษเกิน</b>ก่อน แล้วบวกลบ', 'อีกวิธี ทำเป็นเศษเกินก่อน แล้วบวกลบ', el => el.append(dcWalk(FX('[3 1/5] − [1 1/2]'), [['① เขียนเป็นเศษเกิน', '[16/5] − [3/2]'], ['② ค.ร.น. ของ 5 และ 2', '= 10 → [32/10] − [15/10]'], ['③ ลบตัวเศษ', '[17/10]'], ['④ เขียนเป็นจำนวนคละ', '[1 7/10]']], FX('[3 1/5] − [1 1/2] = [1 7/10]'), 'ได้ หนึ่งเศษเจ็ดส่วนสิบ')))],
     () => [...pkF(F6W_MADD, 3).map(expr => Q.f4Calc2({ expr, lcm: true })), ...pkF(F6W_MSUB, 3).map(expr => Q.f4Calc2({ expr, lcm: true }))]), /* v157 */
   L6F(7, 21, 'ถ้ำวงเล็บ', 'การบวก ลบ คูณ หารระคนเศษส่วนกับจำนวนคละ 4 จำนวน แบบมีวงเล็บ', 'ระคน (มีวงเล็บ)', 'หาผลลัพธ์การบวก ลบ คูณ หารระคนที่มีวงเล็บ — ทำในวงเล็บก่อน แล้วคูณ หาร ก่อน บวก ลบ', [
-    T('แตะเครื่องหมายที่ต้องคำนวณ<b>ก่อน</b> — ในวงเล็บต้องมาก่อนเสมอ', 'แตะเครื่องหมายที่ต้องคำนวณก่อน ในวงเล็บต้องมาก่อนเสมอ', el => el.append(simOrderTap('(1 1/2 + 3/4) × 2/3 − 1/2'))),
+    T('แตะเครื่องหมายที่ต้องคำนวณ<b>ก่อน</b>', 'แตะเครื่องหมายที่ต้องคำนวณก่อน ในวงเล็บต้องมาก่อนเสมอ', el => el.append(simOrderTap('(1 1/2 + 3/4) × 2/3 − 1/2'))),
     T('ตัวอย่างทีละขั้น (วงเล็บ 2 คู่)', 'ตัวอย่างทีละขั้น วงเล็บสองคู่', el => el.append(simSteps('(2 1/3 − 5/6) ÷ (1/4 + 1/2)')))],
     () => [...pkF(F6W_PAR, 4).map(expr => Q.f6Steps({ expr })), /* v157 */ ...pkF(F6W_PAR, 2).map(expr => Q.fFirst({ expr }))]),
   L6F(8, 22, 'ลานไม่มีวงเล็บ', 'การบวก ลบ คูณ หารระคนเศษส่วนกับจำนวนคละ 4 จำนวน แบบไม่มีวงเล็บ', 'ระคน (ไม่มีวงเล็บ)', 'หาผลลัพธ์การบวก ลบ คูณ หารระคนที่ไม่มีวงเล็บ — คูณ หาร ก่อน บวก ลบ (จากซ้ายไปขวา)', [
@@ -14979,7 +15000,7 @@ const LESSONS_P6C2 = [
     T('ตัวอย่างทีละขั้น', 'ตัวอย่างทีละขั้น', el => el.append(simSteps('1 2/3 + 5/6 ÷ 5/8 − 1 1/2')))],
     () => [...pkF(F6W_NOP.slice(0, 3), 2).map(expr => Q.f6Steps({ expr })), ...pkF(F6W_NOP.slice(3), 2).map(expr => Q.f6Steps({ expr })), /* v157 */ ...pkF(F6W_NOP, 2).map(expr => Q.fFirst({ expr }))]),
   L6F(9, 23, 'ทางแยกวงเล็บ', 'การบวก ลบ คูณ หารระคนเศษส่วนกับจำนวนคละ แบบที่มีวงเล็บ และไม่มีวงเล็บ', 'มี/ไม่มีวงเล็บ', 'บอกได้ว่าวงเล็บเปลี่ยนลำดับการคำนวณ และหาผลลัพธ์ทั้งแบบมีและไม่มีวงเล็บได้ถูกต้อง', [
-    T('ลองเอง: โจทย์นี้มีวงเล็บ<b>ซ้อนอยู่ตรงกลาง</b> — แตะเครื่องหมายตามลำดับ', 'ลองเอง โจทย์นี้มีวงเล็บซ้อนอยู่ตรงกลาง แตะเครื่องหมายตามลำดับ', el => el.append(simOrderTap('3/4 + (2 1/2 − 1 1/6) × 3/8'))),
+    T('ลองเอง: วงเล็บ<b>ซ้อนตรงกลาง</b> — แตะตามลำดับ', 'ลองเอง โจทย์นี้มีวงเล็บซ้อนอยู่ตรงกลาง แตะเครื่องหมายตามลำดับ', el => el.append(simOrderTap('3/4 + (2 1/2 − 1 1/6) × 3/8'))),
     T('ตัวอย่างทีละขั้น: ตัวเลขชุดเดียวกัน แต่<b>วงเล็บ</b>ทำให้ผลต่างกัน', 'ตัวอย่างทีละขั้น ตัวเลขชุดเดียวกัน แต่วงเล็บทำให้ผลต่างกัน', el => el.append(dcWalk('', [['ไม่มีวงเล็บ', '[1/2] + [1/4] × [2/3] → คูณก่อน [1/4] × [2/3] = [1/6] → [1/2] + [1/6] = [2/3]'], ['มีวงเล็บ', '([1/2] + [1/4]) × [2/3] → ในวงเล็บก่อน [3/4] → [3/4] × [2/3] = [1/2]'], ['เปรียบเทียบ', '[2/3] &gt; [1/2] — วงเล็บเปลี่ยนลำดับ ผลจึงต่างกัน']], 'อ่านโจทย์ให้ดีว่ามีวงเล็บหรือไม่', 'วงเล็บเปลี่ยนลำดับการคำนวณ ผลจึงต่างกัน')))],
     () => [...pkF(F6_PAIRS, 4).map(f6pairQ), ...pkF([...F6W_PAR, ...F6W_NOP], 8).map(expr => Q.f6Steps({ expr }))] /* v134: ≥ 8 ข้อ */),
   L6F(10, 24, 'ฐานโจทย์ 2 ขั้น', 'การวิเคราะห์โจทย์ปัญหาเศษส่วนไม่เกิน 2 ขั้นตอน', 'โจทย์ 2 ขั้นตอน', 'วิเคราะห์โจทย์ปัญหาเศษส่วนไม่เกิน 2 ขั้นตอน เขียนประโยคสัญลักษณ์ และหาคำตอบ', [
@@ -20173,18 +20194,18 @@ function p4stepBox(ctx, expr, o = {}) {
     if (!done) { line.append(h('b', { class: 'fop' }, '=')); if (!(pick && pick.all)) line.append(h('span', { class: 'fsign' }, '?')); } };
   const apply = P => { T = [...T.slice(0, P.lo), F.s(P.val), ...T.slice(P.hi + 1)];
     for (let i = 1; i < T.length - 1; i++) if (T[i - 1] === '(' && T[i + 1] === ')') { T.splice(i + 1, 1); T.splice(i - 1, 1); i = 0; } };
-  const addLog = P => log.append(h('div', { class: 'fstep-row' }, h('span', { class: 'ms-lab' }, `ขั้นที่ ${k}`), h('span', { html: `${exprHTML(P.part)} <b class="fop">=</b> <b class="num">${F.vh(P.val)}</b> ✓` })));
+  const addLog = P => 0 && log.append(h('div', { class: 'fstep-row' }, h('span', { class: 'ms-lab' }, `ขั้นที่ ${k}`), h('span', { html: `${exprHTML(P.part)} <b class="fop">=</b> <b class="num">${F.vh(P.val)}</b> ✓` })));
   const ask = () => { slot.innerHTML = ''; pick = null; draw();
     if (T.length === 1) { done = true; draw(); lab.innerHTML = `${exprHTML(expr)} = <b>${F.html(T[0])}</b>`; return; }
     if (o.final && !k) { const T0 = T; while (T.length > 1) apply(nx().N[0]); const v = F.v(T[0]); T = T0; return choose({ ops: T.map((t, i) => p4isOp(t) ? i : -1).filter(i => i >= 0), lo: 0, hi: T.length - 1, val: v, part: expr, all: 1 }, true); } /* v478 (ผู้ใช้ขอ): โจทย์ปัญหา ไม่ต้องคิดทีละขั้น — เด็กทดเองแล้วกรอกคำตอบสุดท้าย (เฉลยยังแสดงทีละขั้น) */
     const { N } = nx(), nOps = T.filter(p4isOp).length;
     if (nOps === 1 || (N.length === 1 && N[0].ops.length === nOps)) return choose(N[0], true);
-    lab.innerHTML = `ขั้นที่ ${k + 1}: แตะ<b>เครื่องหมาย</b>ที่ต้องคิดก่อน${swapped && !k ? ' <small>(คูณสลับที่ได้ — ย้ายเศษส่วนไว้ท้าย)</small>' : ''}`; };
+    lab.innerHTML = `แตะ<b>เครื่องหมาย</b>ที่ต้องคิดก่อน${swapped && !k ? ' <small>(คูณสลับที่ได้ — ย้ายเศษส่วนไว้ท้าย)</small>' : ''}`; };
   const choose = (P, auto) => { pick = P; draw(); const last = T.length === P.hi - P.lo + 1;
-    lab.innerHTML = P.all ? '' : `ขั้นที่ ${k + 1}: ${exprHTML(P.part)} = ?`;
+    lab.innerHTML = ''; /* v499 (ผู้ใช้ขอ): ไม่เขียน “ขั้นที่ …” — กรอบเหลืองในโจทย์บอกว่าคิดส่วนไหน */
     const sub = last ? ctx : { check: (ok, hn) => { if (!ok) return ctx.check(false, hn); k++; sfx.pop(Math.min(8, k + 2)); addLog(P); apply(P); ask(); }, say: ctx.say };
     const AH = 'วงเล็บก่อน → คูณ หาร → บวก ลบ', hint = P.all ? AH : o.frac ? (P.ops.length > 1 ? 'ทำตัวส่วนให้เท่ากัน แล้วรวมทุกจำนวนในวงเล็บ' : /[+−]/.test(T[P.ops[0]]) ? 'ทำตัวส่วนให้เท่ากัน แล้วบวก/ลบตัวเศษ' : T[P.ops[0]] === '×' ? 'เปลี่ยนจำนวนคละเป็นเศษเกิน แล้วเศษคูณเศษ ส่วนคูณส่วน' : 'หารด้วยเศษส่วน = คูณด้วยส่วนกลับของตัวหาร') : null;
-    slot.append(o.dec && !p4term(P.val) ? numOrFrac(sub, P.val, 'คิดเป็นเศษส่วน (ตัดทอนก่อนคูณได้)') : o.dec ? decAnswer(sub, P.val, { hint: P.all ? AH : /[×÷]/.test(T[P.ops[0]]) ? (T[P.ops[0]] === '×' ? 'คูณแบบจำนวนนับ แล้วนับตำแหน่งทศนิยมรวมของตัวตั้งและตัวคูณ' : 'ทำตัวหารให้เป็นจำนวนนับ (เลื่อนจุดทั้งสองจำนวนเท่ากัน) แล้วหาร') : 'ตั้งให้จุดตรงกัน แล้วบวก/ลบ' }) : o.frac ? numOrFrac(sub, P.val, hint) : answerBox(sub, String(P.val), { hint: P.all ? AH : P.ops.length > 1 ? `รวมทุกจำนวนในวงเล็บ` : /[×÷]/.test(P.part) && P.val > 999 ? `ตั้ง${P.part.includes('×') ? 'คูณ' : 'หาร'} ${exprHTML(P.part)} ในกระดาษทด` : `คิด ${exprHTML(P.part)}` }));
+    slot.append(o.dec && !p4term(P.val) ? numOrFrac(sub, P.val, 'คิดเป็นเศษส่วน (ตัดทอนก่อนคูณได้)') : o.dec ? decAnswer(sub, P.val, { hint: P.all ? AH : /[×÷]/.test(T[P.ops[0]]) ? (T[P.ops[0]] === '×' ? 'คูณแบบจำนวนนับ แล้วนับตำแหน่งทศนิยมรวมของตัวตั้งและตัวคูณ' : 'ทำตัวหารให้เป็นจำนวนนับ (เลื่อนจุดทั้งสองจำนวนเท่ากัน) แล้วหาร') : 'ตั้งให้จุดตรงกัน แล้วบวก/ลบ' }) : o.frac ? (P.val.d === 1 ? answerBox(sub, String(P.val.n), { hint }) : fracAnswer(sub, P.val, { hint, improper: !last })) /* v499 (ผู้ใช้ขอ): ขั้นกลางตอบเป็นเศษเกิน คิดต่อง่าย */ : answerBox(sub, String(P.val), { hint: P.all ? AH : P.ops.length > 1 ? `รวมทุกจำนวนในวงเล็บ` : /[×÷]/.test(P.part) && P.val > 999 ? `ตั้ง${P.part.includes('×') ? 'คูณ' : 'หาร'} ${exprHTML(P.part)} ในกระดาษทด` : `คิด ${exprHTML(P.part)}` }));
     if (last) { const r = ctx.onRight; ctx.onRight = () => { if (!done) { k++; if (!P.all) addLog(P); apply(P); ask(); } r && r(); }; }
     if (!auto && ctx.say && k === 0) ctx.say('ใช่แล้ว! คิดส่วนนี้ก่อน'); };
   function tap(i) { if (pick || done) return; const { N, G } = nx(), P = N.find(x => x.ops.includes(i)); if (P) { sfx.tap(); return choose(P); }
@@ -27711,7 +27732,7 @@ function f4Work(expr, ctx, o = {}) { const P = /[×÷]/.test(expr) ? f5Plan(expr
     const sl = !s.fin && A.querySelector('.ans-slot'), hole = cur.querySelector('.p4box'); if (sl && hole) hole.replaceWith(sl); /* ช่องคำตอบอยู่ในเศษส่วนเลย (เหมือน fEquiv) */
     slot.append(cur, A);
     if (last) ctx.onRight = () => { const q = top.querySelector('.fsign'); if (q) q.outerHTML = rHTML(exprEval(expr)); }; };
-  run(); return h('div', { class: 'colstack p2q f4work' }, top, o.pic || null, rows, lab, slot); }
+  run(); return h('div', { class: 'p2q f4work f4w2' }, h('div', { class: 'colstack f4w-l' }, top, rows), h('div', { class: 'colstack f4w-r' }, lab, slot)); } /* v499 (ผู้ใช้ขอ): ไม่มีแผนภาพ · ซ้าย = โจทย์ + ขั้นที่ทำแล้วต่อลงมา · ขวา = ขั้นที่กำลังทำ + แป้น */
 Object.assign(Q, {
   f4Calc2({ expr, bars, lcm }) { return { prompt: `หาผลลัพธ์ ${exprHTML(expr)} — ทำทีละขั้น`, say: `หาผลลัพธ์ ${exprSay(expr)}`, __sig: 'f4w ' + expr, mount(bd, ctx) {
     let pic = null; if (bars) { const P = f4Plan(expr); pic = h('div', { class: 'colstack f4wpic' }, fracBars(Rr(P.a.w * P.a.d + P.a.n, P.a.d), { col: 'a', sm: true }), fracBars(Rr(P.b.w * P.b.d + P.b.n, P.b.d), { col: 'b', sm: true })); }
@@ -36398,7 +36419,8 @@ function r4dDo(o) {
       const cov = [...g.querySelectorAll('rect, circle, ellipse, polygon')].filter(c => { const f = c.getAttribute('fill'); return f && f !== 'none' && !c.classList.contains('r4d-colhl'); }).map(c => d1dBB(svg, c, W, H)).filter(Boolean); /* v482 (ผู้ใช้ขอ): ช่องที่ระบายสีทับตัวเลขเดิม → ตัวเลขซ้ำในขั้นนั้นต้องอยู่บนช่อง (ไม่หายไป) */
       els = els.filter(e => { if (e.tagName === 'svg' || e.hasAttribute('data-grp') || !have.has(sigOf(e))) return true; const bb = e.tagName === 'text' && cov.length ? d1dBB(svg, e, W, H) : null;
         if (bb && cov.some(c => bb.x + bb.width / 2 > c.x && bb.x + bb.width / 2 < c.x + c.width && bb.y + bb.height / 2 > c.y && bb.y + bb.height / 2 < c.y + c.height)) { e.__keep = 1; return false; } e.remove(); return false; }); } /* v466 (ผู้ใช้ขอ): ขั้นที่วาดรูปเดิมซ้ำ (ชื่อแถว ไอคอน) ไม่วาดทับซ้ำ → ไม่ซ้อนกันบน iPad และดินสอไม่วิ่งไปทั่ว */
-    if (mode === 'pre') { els.filter(e => e.tagName === 'text').forEach(e => { e.style.opacity = 0; }); els = els.filter(e => e.tagName !== 'text'); } else if (mode === 'post') { els = els.filter(e => e.tagName === 'text' && !e.__keep); els.forEach(e => { e.style.opacity = ''; }); } /* v466 (ผู้ใช้ขอ): คิดในสมุดก่อน แล้วค่อยเขียนคำตอบลงรูป */
+    const txtL = e => e.tagName === 'text' || (e.tagName === 'path' && /^M\s*-?[\d.]+[\s,]+-?[\d.]+\s*H\s*-?[\d.]+\s*$/.test(e.getAttribute('d') || '')) || (e.tagName === 'line' && e.getAttribute('y1') === e.getAttribute('y2')); /* v499 (ผู้ใช้ขอ): ขีดเศษส่วน (เส้นนอนสั้น) เขียนพร้อมตัวเลข หลังทดในสมุดแล้ว */
+    if (mode === 'pre') { els.filter(txtL).forEach(e => { e.style.opacity = 0; }); els = els.filter(e => !txtL(e)); } else if (mode === 'post') { els = els.filter(e => txtL(e) && !e.__keep); els.forEach(e => { e.style.opacity = ''; }); } /* v466 (ผู้ใช้ขอ): คิดในสมุดก่อน แล้วค่อยเขียนคำตอบลงรูป */
     if (mode !== 'post') { const bk = svg.querySelector('.r4d-back'); if (bk) g.querySelectorAll('.r4d-colhl').forEach(e => bk.append(e)); } /* v482 (ผู้ใช้ขอ): แถบไฮไลต์หลักอยู่ใต้ตัวเลข — ตัวเลขไม่จางลง */
     if (!els.length) return 0; let t = 160; const kf = [{ ...pct(pF), offset: 0, t: 0 }];
     const pops = els.filter(e => e.tagName !== 'text' && (e.hasAttribute('data-pop') || !(e.getAttribute('stroke') && (e.getAttribute('fill') || 'none') === 'none' && !e.getAttribute('stroke-dasharray')))).length, popD = Math.max(45, Math.min(130, 1500 / Math.max(1, pops)));
@@ -83287,7 +83309,7 @@ function qLayout(body) {
   let wait = 0; const run0 = () => { raf = 0; if (!body.isConnected) { if (wait++ < 90) raf = requestAnimationFrame(run); else mo.disconnect(); return; } /* v331: ข้อลองทำสร้างก่อนติดหน้า — รอจนติดหน้าแล้วจัดวางเหมือนในเกม (เดิมเลิกเลย จัดวางไม่เหมือนเกม) */
     body.querySelectorAll('.rowstack > .ans + .cap').forEach(cap => { const an = cap.previousElementSibling, sl = an.querySelector(':scope > .ans-slot'); if (!sl) return; // keep the unit beside its answer slot (v331: ก่อนทุกแบบ รวมแบบรูปซ้าย-ตอบขวา g4sd ที่เดิมหน่วยหล่นไปใต้แป้น)
       const row = h('div', { class: 'ans-urow' }); sl.replaceWith(row); row.append(sl, cap); });
-    if (body.querySelector('.g4sd, .cw1, .cm1, .h6side, .p4sfin, .pc3cnt')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v474 .h6side บท ห.ร.ม. ค.ร.น.: จัดวางเอง (แผนภาพซ้าย ตอบขวา) */ /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
+    if (body.querySelector('.g4sd, .cw1, .cm1, .h6side, .p4sfin, .pc3cnt, .f4w2')) { if (body.querySelector('.ql-grid')) reset(); return; } /* v474 .h6side บท ห.ร.ม. ค.ร.น.: จัดวางเอง (แผนภาพซ้าย ตอบขวา) */ /* v351 .cw1 เมฆกินกระดาน: จัดวางเอง */ // ป.4 บท 10: own side-by-side grid (table/chart left · answer right)
     if (body.closest('.pzprac')) { if (body.querySelector('.ql-grid')) reset(); return; }
     if (body.querySelector('.feq-row')) { if (body.querySelector('.ql-grid')) reset(); return; } // ป.5: own row (fraction with the ? box left · keys right) // own fixed grid (pie-chart practice)
     const kp = [...body.querySelectorAll('.keypad, canvas.pad')].find(k => k.offsetParent !== null), root = body.firstElementChild;
