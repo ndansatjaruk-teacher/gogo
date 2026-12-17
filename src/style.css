@@ -6143,3 +6143,4 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 /* v497 (ผู้ใช้ขอ): คำบอกวิธีใช้เหนือแป้นตัวเลข ตัวเล็กลง */
 .pc3-ans > .cap{font-size:14px!important;font-weight:600;color:var(--ink-2);opacity:.85;max-width:320px;text-align:center}
 .r4d-svg .t2d-wd,.d1b-svg .t2d-wd{stroke:none!important;font-weight:800}
+.opt.right .tcl,.opt.wrong .tcl,.opt[disabled] .tcl{color:inherit!important}
