@@ -12,9 +12,12 @@ function react(el, kind) { const m = el.querySelector('.mascot') || el; m.classL
 /* v468 (ผู้ใช้ขอ): ตอนถาม (บรรทัดคำตอบยังว่าง .bsub.ph) คำถามอยู่กึ่งกลางแนวตั้งข้างสเตลล่า — กล่องยังสูงเท่าเดิม (จอไม่กระโดด)
    ตอนตอบ/เฉลย (มีบรรทัดผลลัพธ์จริง) วางแบบเดิม */
 function bubPhC(txt, n = 0) { if (!txt.isConnected) { if (n < 30) requestAnimationFrame(() => bubPhC(txt, n + 1)); return; }
-  txt.classList.remove('ph-c'); txt.style.minHeight = ''; if (!txt.querySelector(':scope > .bsub.ph')) return;
+  txt.classList.remove('ph-c'); txt.style.minHeight = ''; const row = txt.closest('.tutor.in-card'), sp = txt.parentNode;
+  if (!txt.querySelector(':scope > .bsub.ph')) { if (row && row.classList.contains('fb-lock')) requestAnimationFrame(() => sp.classList.toggle('fb-over', sp.offsetHeight > row.clientHeight + 1)); return; } /* v503: ข้อความยาวหลายบรรทัด → ลอยทับ ไม่ดันหน้าลง */
+  if (row) { row.classList.remove('fb-lock'); row.style.height = ''; sp.classList.remove('fb-over'); }
   const hh = txt.offsetHeight; if (!hh) return; const ph = txt.querySelector(':scope > .bsub.ph'), w = h('div', { class: 'ph-in' }); /* ห่อข้อความไว้ก้อนเดียว — ไม่งั้น <span>/<b> ในแนว flex แตกบรรทัด */
-  [...txt.childNodes].forEach(n => { if (n !== ph) w.append(n); }); txt.insertBefore(w, ph); txt.style.minHeight = hh + 'px'; txt.classList.add('ph-c'); }
+  [...txt.childNodes].forEach(n => { if (n !== ph) w.append(n); }); txt.insertBefore(w, ph); txt.style.minHeight = hh + 'px'; txt.classList.add('ph-c');
+  if (row && row.offsetHeight) { row.style.height = row.offsetHeight + 'px'; row.classList.add('fb-lock'); } /* v503 (ผู้ใช้ขอ: ห้ามขยับ): ล็อกความสูงหัวการ์ดตอนถาม — คำตอบ/คำใบ้ยาวเกินบรรทัดสำรอง ลอยทับลงมาแทนการดันโจทย์ */ }
 function bubbleRow(html, opts = {}) {
   const txt = h('div', { class: 'txt', html });
   const b = h('div', { class: 'speech' }, txt, h('button', { class: 'spk ia', 'aria-label': 'ฟังอีกครั้ง', onclick: e => { e.stopPropagation(); say(opts.speak || txt.innerHTML, 'listen'); } }, icon('sound')));

@@ -6181,3 +6181,10 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .f4w2 > .f4w-r{align-self:start}
 .f4w2 > .f4w-l .f4wrow{animation:f4wGrow .45s ease-out both;overflow:hidden}
 @keyframes f4wGrow{from{max-height:0;opacity:0}to{max-height:5em;opacity:1}}
+
+/* v503 (ผู้ใช้ขอ: ข้อความขึ้นได้ แต่ห้ามขยับอย่างอื่น) — หัวการ์ดในเกมล็อกความสูงตอนถาม; ข้อความตอบ/คำใบ้/เฉลยที่ยาวเกินบรรทัดสำรอง ลอยทับลงมา (มีพื้น) ไม่ดันโจทย์ */
+.tutor.in-card.fb-lock{overflow:visible;position:relative;z-index:6;box-sizing:border-box}
+.tutor.in-card.fb-lock > .speech{align-self:flex-start}
+.tutor.in-card.fb-lock > .speech.fb-over{background:#FFFDF5;box-shadow:0 8px 18px rgba(43,37,80,.12),inset 0 0 0 1.5px #EFE4CB;padding:4px 10px}
+.tutor.in-card.fb-lock > .speech.fb-over.bad{background:#FFF1EE;box-shadow:0 8px 18px rgba(43,37,80,.12),inset 0 0 0 1.5px #F6C9BF}
+.tutor.in-card.fb-lock > .speech.fb-over.good{background:#EAF8F0}
