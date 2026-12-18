@@ -126,7 +126,7 @@ function dvFillAll(d) {
   box.append(h('div', { class: 'g4sd p2sd mtfa' }, h('div', { class: 'p2sd-l' }, tab), h('div', { class: 'g4sd-r' }, out, slot))); ask(); return box;
 }
 const dvTablePages = d => [T(`หารด้วย ${d}: การ์ดคู่กับแม่ ${d}`, `หารด้วย ${d} การ์ดคู่กับแม่ ${d}`, el => el.append(dvCards(d))),
-  T(`พลิกการ์ดหารด้วย ${d}: ฝึกจำ`, `พลิกการ์ดหารด้วย ${d} ฝึกจำ`, el => el.append(dvFlip(d))), T(`เติมผลหาร หารด้วย ${d} ให้ครบ`, `เติมผลหาร หารด้วย ${d} ให้ครบ`, el => el.append(dvFillAll(d)))];
+  T(`ท่องเองหารด้วย ${d}: พลิกการ์ดฝึกจำ`, `ท่องเองหารด้วย ${d} พลิกการ์ดฝึกจำ`, el => el.append(dvFlip(d))), T(`เติมผลหาร หารด้วย ${d} ให้ครบ`, `เติมผลหาร หารด้วย ${d} ให้ครบ`, el => el.append(dvFillAll(d)))];
 
 /* ---------- question types ---------- */
 const dvOpts = (n, d) => [`${fmt(n)} ÷ ${d}`, `${fmt(n)} × ${d}`, `${fmt(n)} − ${d}`];
