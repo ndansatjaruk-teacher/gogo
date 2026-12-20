@@ -79,6 +79,7 @@ def run():
     def pick():  # every card: try the buttons until the card turns green (wrong ones keep the page locked)
         n = pg.evaluate("document.querySelectorAll('#stage .pg-card').length")
         for i in range(n):
+            pg.evaluate("(() => { const b = document.querySelector('#stage .rj1-nx'); if (b && getComputedStyle(b).visibility !== 'hidden') b.click(); })()"); pg.wait_for_timeout(120)  # v504: rjdPick ทีละการ์ด
             nb = pg.evaluate(f"document.querySelectorAll('#stage .pg-card')[{i}].querySelectorAll('.pg-pick').length")
             for j in range(nb):
                 if pg.evaluate(f"document.querySelectorAll('#stage .pg-card')[{i}].classList.contains('ok')"): break

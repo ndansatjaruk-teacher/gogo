@@ -11,6 +11,13 @@
 const cgdT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => h6dT(x, y, t, col, cls, anc);
 const cgdN = v => String(Math.round(v * 10) / 10).replace('-', '−');
 const cgdAng = (p, v, q) => { const a = Math.atan2(p[1] - v[1], p[0] - v[0]), b = Math.atan2(q[1] - v[1], q[0] - v[0]); let d = Math.abs(a - b) * 180 / Math.PI; return d > 180 ? 360 - d : d; };
+/* v504 (ผู้ใช้ขอ): ลงมือเลือกเงื่อนไข ทีละการ์ด มีรูป — สามเหลี่ยมคู่ ทำเครื่องหมายส่วนที่เท่ากันตามข้อมูล (ด้าน = ขีด, มุม = ส่วนโค้ง, คู่ที่ 1/2/3 = 1/2/3 ขีด) แทนการ์ดตัวหนังสือ 6 ใบติดกัน */
+const CGD_NM = [['ABC', 'DEF'], ['PQR', 'XYZ'], ['KLM', 'UVW']];
+const cgdMarks = t => { const cl = t.split(/,\s*/), all = t.replace(/[^A-Z]/g, ''), nm = CGD_NM.find(([a]) => [...all].some(c => a.includes(c))) || CGD_NM[0], N = nm[0], ticks = {}, arcs = {};
+  cl.forEach((c, i) => { const L = c.split('=')[0].trim(); if (L.startsWith('∠')) arcs[N.indexOf(L[1])] = i + 1; else { const a = N.indexOf(L[0]), b = N.indexOf(L[1]); ticks[(b - a + 3) % 3 === 1 ? a : b] = i + 1; } });
+  return { L1: [...N], L2: [...nm[1]], ticks, arcs }; };
+const cgdLines = C => C.map(([t, k]) => [`<span class="cgd1-ls">${t.split(/,\s*/).map((c, j) => { const an = c.trim().startsWith('∠'); return `<span class="cgd1-c ${an ? 'an' : 'sd'}"><i class="cgd1-mk">${(an ? '⌒' : '|').repeat(j + 1)}</i>${c}</span>`; }).join('')}</span>`, k]);
+const cgdPic = cards => i => cgPair({ sh: [0, 1, 3, 2, 0, 1][i % 6], r1: 0, r2: 180, ...cgdMarks(cards[i][0]) });
 const cgdDist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 const cgdSvgPt = (fig, e) => { const s = fig.querySelector('svg'), m = s.getScreenCTM().inverse(), q = s.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; const r = q.matrixTransform(m); return [r.x, r.y]; };
 
@@ -187,8 +194,8 @@ const CGD_TEACH = {
     h6dB('มุม–มุม–ด้าน', [[cgdP({ sh: 1, r2: 200, f2: 1, ticks: { 1: 1 }, arcs: { 0: 1, 1: 2 } }), '∠A = ∠D, ∠B = ∠E, BC = EF'], [cgdT(210, 262, 'BC ไม่อยู่ระหว่าง ∠A กับ ∠B', H6C.p), 'แต่มุมคู่ที่สามเท่ากันด้วย (รวม 180°)'], [cgdT(210, 298, '∠C = ∠F → เป็น ม.ด.ม. ได้', H6C.g, 'r4d-big'), 'ด้าน BC อยู่ระหว่าง ∠B กับ ∠C']], 'มุมสองคู่ + ด้านที่สมนัยกันหนึ่งคู่', { W: 440, H: 314 }),
     pgdShow('ม.ม.ด. กลายเป็น ม.ด.ม.', { W: 360, H: 100, fig: cgdT(180, 40, '∠A = ∠D = 70°, ∠B = ∠E = 45°', H6C.b) + cgdT(180, 80, 'BC = EF = 6', H6C.ink), q: '△ABC ≅ △DEF หรือไม่',
       steps: [{ w: '∠C = 180° − 70° − 45° = 65°', n: 'มุมภายในรวม 180°' }, { w: '∠F = 180° − 70° − 45° = 65°', n: '' }, { w: '∠B = ∠E, BC = EF, ∠C = ∠F', n: 'ด้านอยู่ระหว่างมุม' }, { w: '△ABC ≅ △DEF', n: 'ม.ด.ม. (หรือ ม.ม.ด.)', ans: 1 }], fin: 'ด้านต้องเป็นคู่ที่สมนัยกัน', say: 'เท่ากันทุกประการ' }),
-    h6dOld('แยก ม.ด.ม. กับ ม.ม.ด.', el => el.append(rjdPick('ด้านที่เท่ากันอยู่ตรงไหน', [['∠A = ∠D, AB = DE, ∠B = ∠E', 0], ['∠A = ∠D, ∠B = ∠E, BC = EF', 1], ['∠P = ∠X, PQ = XY, ∠Q = ∠Y', 0], ['∠P = ∠X, ∠Q = ∠Y, PR = XZ', 1], ['∠K = ∠U, ∠L = ∠V, KM = UW', 1], ['∠L = ∠V, LM = VW, ∠M = ∠W', 0]], ['ม.ด.ม.', 'ม.ม.ด.'],
-      i => ['AB อยู่ระหว่าง ∠A กับ ∠B', 'BC ไม่อยู่ระหว่าง ∠A กับ ∠B', 'PQ อยู่ระหว่าง ∠P กับ ∠Q', 'PR ไม่อยู่ระหว่าง ∠P กับ ∠Q', 'KM ไม่อยู่ระหว่าง ∠K กับ ∠L', 'LM อยู่ระหว่าง ∠L กับ ∠M'][i]))),
+    h6dOld('แยก ม.ด.ม. กับ ม.ม.ด.', el => el.append(rjdPick('ด้านที่เท่ากันอยู่ตรงไหน', cgdLines([['∠A = ∠D, AB = DE, ∠B = ∠E', 0], ['∠A = ∠D, ∠B = ∠E, BC = EF', 1], ['∠P = ∠X, PQ = XY, ∠Q = ∠Y', 0], ['∠P = ∠X, ∠Q = ∠Y, PR = XZ', 1], ['∠K = ∠U, ∠L = ∠V, KM = UW', 1], ['∠L = ∠V, LM = VW, ∠M = ∠W', 0]]), ['ม.ด.ม.', 'ม.ม.ด.'],
+      i => ['AB อยู่ระหว่าง ∠A กับ ∠B', 'BC ไม่อยู่ระหว่าง ∠A กับ ∠B', 'PQ อยู่ระหว่าง ∠P กับ ∠Q', 'PR ไม่อยู่ระหว่าง ∠P กับ ∠Q', 'KM ไม่อยู่ระหว่าง ∠K กับ ∠L', 'LM อยู่ระหว่าง ∠L กับ ∠M'][i], cgdPic([['∠A = ∠D, AB = DE, ∠B = ∠E', 0], ['∠A = ∠D, ∠B = ∠E, BC = EF', 1], ['∠P = ∠X, PQ = XY, ∠Q = ∠Y', 0], ['∠P = ∠X, ∠Q = ∠Y, PR = XZ', 1], ['∠K = ∠U, ∠L = ∠V, KM = UW', 1], ['∠L = ∠V, LM = VW, ∠M = ∠W', 0]])))),
     pgdTry(L, 'ม.ม.ด.', 4)],
 
   8811: L => [
@@ -199,8 +206,8 @@ const CGD_TEACH = {
 
   8812: L => [
     h6dB('สรุป 5 เงื่อนไข', [[cgdT(210, 34, 'ด.ม.ด.  มุมอยู่ระหว่างด้าน', H6C.b), 'ใช้ได้'], [cgdT(210, 70, 'ม.ด.ม.  ด้านอยู่ระหว่างมุม', H6C.b), 'ใช้ได้'], [cgdT(210, 106, 'ด.ด.ด.  ด้านครบสามคู่', H6C.b), 'ใช้ได้'], [cgdT(210, 142, 'ม.ม.ด.  ด้านไม่อยู่ระหว่างมุม', H6C.b), 'ใช้ได้ (หามุมที่สามได้)'], [cgdT(210, 178, 'ฉ.ด.ด.  เฉพาะสามเหลี่ยมมุมฉาก', H6C.b), 'ใช้ได้'], [cgdT(210, 222, 'ม.ม.ม. และ ด.ด.ม.  ใช้ไม่ได้', H6C.o, 'r4d-big'), 'ระวัง!']], 'ดูว่ามุมกับด้านอยู่ตำแหน่งไหน', { W: 420, H: 240 }),
-    h6dOld('แตะเลือกเงื่อนไข', el => el.append(rjdPick('ข้อมูลแต่ละการ์ดสรุปได้แบบใด', [['AB = DE, ∠B = ∠E, BC = EF', 0], ['∠A = ∠D, AB = DE, ∠B = ∠E', 1], ['PQ = XY, ∠Q = ∠Y, QR = YZ', 0], ['∠A = ∠D, ∠B = ∠E, ∠C = ∠F', 2], ['AB = DE, BC = EF, ∠A = ∠D', 2], ['∠B = ∠E, BC = EF, ∠C = ∠F', 1]], ['ด.ม.ด.', 'ม.ด.ม.', 'สรุปไม่ได้'],
-      i => ['∠B อยู่ระหว่าง AB กับ BC', 'AB อยู่ระหว่าง ∠A กับ ∠B', '∠Q อยู่ระหว่าง PQ กับ QR', 'ม.ม.ม. ไม่รู้ขนาด', '∠A ไม่อยู่ระหว่าง AB กับ BC (ด.ด.ม.)', 'BC อยู่ระหว่าง ∠B กับ ∠C'][i]))),
+    h6dOld('แตะเลือกเงื่อนไข', el => el.append(rjdPick('ข้อมูลแต่ละการ์ดสรุปได้แบบใด', cgdLines([['AB = DE, ∠B = ∠E, BC = EF', 0], ['∠A = ∠D, AB = DE, ∠B = ∠E', 1], ['PQ = XY, ∠Q = ∠Y, QR = YZ', 0], ['∠A = ∠D, ∠B = ∠E, ∠C = ∠F', 2], ['AB = DE, BC = EF, ∠A = ∠D', 2], ['∠B = ∠E, BC = EF, ∠C = ∠F', 1]]), ['ด.ม.ด.', 'ม.ด.ม.', 'สรุปไม่ได้'],
+      i => ['∠B อยู่ระหว่าง AB กับ BC', 'AB อยู่ระหว่าง ∠A กับ ∠B', '∠Q อยู่ระหว่าง PQ กับ QR', 'ม.ม.ม. ไม่รู้ขนาด', '∠A ไม่อยู่ระหว่าง AB กับ BC (ด.ด.ม.)', 'BC อยู่ระหว่าง ∠B กับ ∠C'][i], cgdPic([['AB = DE, ∠B = ∠E, BC = EF', 0], ['∠A = ∠D, AB = DE, ∠B = ∠E', 1], ['PQ = XY, ∠Q = ∠Y, QR = YZ', 0], ['∠A = ∠D, ∠B = ∠E, ∠C = ∠F', 2], ['AB = DE, BC = EF, ∠A = ∠D', 2], ['∠B = ∠E, BC = EF, ∠C = ∠F', 1]])))),
     pgdTry(L, 'เลือกเงื่อนไข', 5)],
 
   8813: L => [

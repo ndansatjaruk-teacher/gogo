@@ -8,15 +8,31 @@ const rjdT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => h6dT(x,
 const rjdIn = s => String(s).replace(/^<svg[^>]*>|<\/svg>$/g, '');
 
 /* ---------- ลงมือเอง: แตะเลือกประเภทให้ครบทุกการ์ด ---------- */
-function rjdPick(cap, cards, labels, why) {
-  const wrap = pgdWrap(), out = fNote2(), done = new Set(), box = h('div', { class: 'pg-sort rj-sort' + (labels.length === 2 && cards.length >= 5 ? ' rj-c3' : '') });
-  cards.forEach(([t, k], i) => { const card = h('div', { class: 'pg-card' }, h('div', { class: 'pg-ct rj-ct', html: t })), row = h('div', { class: 'pg-cb' });
-    labels.forEach((lb, j) => row.append(h('button', { class: 'btn pg-pick', onclick: e => { e.stopPropagation(); if (done.has(i)) return;
-      if (j !== k) { sfx.no(); out.innerHTML = why(i, k); return; }
-      done.add(i); card.classList.add('ok'); e.currentTarget.classList.add('on'); sfx.pop(done.size + 2); out.innerHTML = `ถูกต้อง (${done.size}/${cards.length}) — ${why(i, k)}`;
-      if (done.size === cards.length) { sfx.ok(); out.innerHTML = `ครบทุกการ์ดแล้ว ✓`; teachDone(wrap); } } }, lb)));
+/* v504 (ผู้ใช้ขอ): ทีละการ์ด ปุ่มตอบใหญ่ + ลูกเล่น — การ์ดทุกใบอยู่ใน DOM (.pg-card) แต่เห็นทีละใบ; pic(i) (ถ้ามี) = รูปประกอบ (svg) อยู่ซ้าย
+   ลูกเล่น: กองการ์ดซ้อนด้านหลัง (เหลือกี่ใบ) · แถบการ์ดเล็กด้านบน (★ ถูกครั้งแรก / ✓ ถูกหลังลองใหม่) · ตอบถูก = ตราประทับ “ถูก!” + ดาวลอย + คอมโบติดกัน · ผิด = การ์ดสั่น
+   · การ์ดใหม่พลิกเข้ามา · รูปเด้งตอนตอบถูก · จบ = สรุปดาว 1–3 ดวง */
+function rjdPick(cap, cards, labels, why, pic) {
+  const wrap = pgdWrap(), out = fNote2(), done = new Set(), miss = new Set(), box = h('div', { class: 'pg-sort rj1-box' }), cnt = h('div', { class: 'rj1-n' }), nx = h('button', { class: 'btn primary rj1-nx' }, 'การ์ดถัดไป ›'), fig = h('div', { class: 'rj1-pic' });
+  const dots = h('div', { class: 'rj1-dots' }, ...cards.map(() => h('span', { class: 'rj1-dot' }))), combo = h('div', { class: 'rj1-combo' }), deck = h('div', { class: 'rj1-deck' }, box, combo); let cur = 0, streak = 0;
+  const long = cards.some(([t]) => String(t).replace(/<[^>]+>/g, '').length > 26) || labels.some(l => l.length > 12);
+  const pulse = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+  const left = () => cards.length - done.size;
+  const show = i => { cur = i; [...box.children].forEach((c, k) => { c.hidden = k !== i; if (k === i) pulse(c, 'in'); }); [...dots.children].forEach((d, k) => d.classList.toggle('cur', k === i));
+    deck.dataset.left = Math.min(3, left() - 1); cnt.textContent = `การ์ดที่ ${i + 1} จาก ${cards.length}`; nx.style.visibility = 'hidden'; if (pic) { fig.innerHTML = pic(i) || ''; pulse(fig, 'in'); } out.innerHTML = i ? 'แตะเลือกคำตอบ' : 'แตะเลือกคำตอบ ทีละการ์ด'; };
+  const finish = () => { const first = cards.length - miss.size, st = first === cards.length ? 3 : first >= cards.length - 2 ? 2 : 1; deck.dataset.left = 0;
+    nx.replaceWith(h('div', { class: 'rj1-end', html: `<div class="rj1-stars">${[0, 1, 2].map(k => `<i class="${k < st ? 'on' : ''}" style="animation-delay:${k * .18}s">★</i>`).join('')}</div><span><b>ครบ ${cards.length} ใบ!</b><br>ถูกตั้งแต่ครั้งแรก ${first} ใบ</span>` })); };
+  cards.forEach(([t, k], i) => { const card = h('div', { class: 'pg-card rj1-card' }, h('div', { class: 'pg-ct rj-ct rj1-ct', html: t }), h('div', { class: 'rj1-stamp' }, 'ถูก!')), row = h('div', { class: 'pg-cb rj1-cb' + (labels.length > 3 || long ? ' wrap' : '') });
+    labels.forEach((lb, j) => row.append(h('button', { class: 'btn pg-pick rj1-b', onclick: e => { e.stopPropagation(); if (done.has(i)) return; const b = e.currentTarget;
+      if (j !== k) { sfx.no(); b.classList.add('no'); miss.add(i); streak = 0; combo.className = 'rj1-combo'; pulse(card, 'shake'); out.innerHTML = `ยังไม่ใช่ — ${why(i, k)}`; return; }
+      done.add(i); card.classList.add('ok'); b.classList.add('on'); const d = dots.children[i]; d.classList.add(miss.has(i) ? 'ok' : 'star'); pulse(d, 'pop');
+      if (!miss.has(i)) { streak++; const st = h('span', { class: 'rj1-fly' }, '★'); b.append(st); setTimeout(() => st.remove(), 900); } else streak = 0;
+      if (streak >= 2) { combo.innerHTML = `ติดกัน <b>×${streak}</b>`; combo.className = 'rj1-combo'; pulse(combo, 'show'); } else combo.className = 'rj1-combo';
+      sfx.pop(done.size + 2 + streak); if (pic) pulse(fig, 'hit'); out.innerHTML = `ถูกต้อง ✓ ${why(i, k)}`;
+      if (done.size === cards.length) { setTimeout(() => sfx.win ? sfx.win() : sfx.ok(), 250); finish(); teachDone(wrap); } else nx.style.visibility = ''; } }, lb)));
     card.append(row); box.append(card); });
-  out.innerHTML = 'แตะเลือกให้ครบทุกการ์ด'; wrap.append(h('div', { class: 'cap', html: cap }), box, out); return wrap; }
+  nx.onclick = e => { e.stopPropagation(); const n = cards.findIndex((_, k) => k > cur && !done.has(k)); if (n >= 0) { sfx.page && sfx.page(); show(n); } };
+  const right = h('div', { class: 'rj1-r' }, h('div', { class: 'rj1-top' }, cnt, dots), deck, nx);
+  wrap.append(h('div', { class: 'cap', html: cap }), h('div', { class: 'rj1' + (pic ? ' pic' : '') }, ...(pic ? [fig] : []), right), out); show(0); return wrap; }
 
 /* ---------- ลงมือเอง: แตะจำนวนจากน้อยไปมาก ---------- */
 function rjdOrder(cap, items) {
