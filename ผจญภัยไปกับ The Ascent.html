@@ -6195,6 +6195,80 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .tutor.in-card.fb-lock > .speech.fb-over{background:#FFFDF5;box-shadow:0 8px 18px rgba(43,37,80,.12),inset 0 0 0 1.5px #EFE4CB;padding:4px 10px}
 .tutor.in-card.fb-lock > .speech.fb-over.bad{background:#FFF1EE;box-shadow:0 8px 18px rgba(43,37,80,.12),inset 0 0 0 1.5px #F6C9BF}
 .tutor.in-card.fb-lock > .speech.fb-over.good{background:#EAF8F0}
+
+/* v504: ม.2 ลงมือเลือกเงื่อนไข ทีละการ์ด + รูป (cgdPick1) */
+.cgd1{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:center;width:min(1040px,92cqw);margin:0 auto}
+.cgd1-pic svg{width:100%;height:auto;max-height:min(380px,48cqh);display:block}
+.cgd1-r{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cgd1-n{font-size:15px;font-weight:700;color:#8E86B0}
+.cgd1-ct{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:clamp(22px,2.6cqw,30px);font-weight:800;color:#2B2550}
+.cgd1-opts{display:flex;gap:8px;flex-wrap:nowrap;justify-content:center}
+.cgd1-opts .cgd1-b{font-size:clamp(17px,1.9cqw,21px);padding:10px 12px;min-width:0;white-space:nowrap}
+.cgd1-opts .cgd1-b.no{opacity:.45}
+.cgd1-nx{font-size:18px;padding:8px 20px}
+.cgd1-c{display:flex;align-items:center;gap:10px}
+.cgd1-mk{font-style:normal;font-size:.7em;min-width:2.4em;text-align:right;letter-spacing:-.05em}
+.cgd1-c.sd .cgd1-mk{color:#C2185B;font-weight:900}
+.cgd1-c.an .cgd1-mk{color:#1B8862}
+.cgd1-opts .cgd1-b.on{background:#DDF5E8;box-shadow:inset 0 0 0 2px #3FAE5A,0 3px 0 #BFE6CD;color:#1B6B3A}
+
+/* v504 (ผู้ใช้ขอ): rjdPick ทีละการ์ด ปุ่มตอบใหญ่ (+ รูปซ้ายถ้ามี) — ม.2–ม.3 หน้าลงมือแตะเลือก */
+.rj1{display:flex;flex-direction:column;align-items:center;width:min(1040px,92cqw);margin:0 auto}
+.rj1.pic{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center}
+.rj1-pic svg{width:100%;height:auto;max-height:min(380px,48cqh);display:block}
+.rj1-r{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.rj1-n{font-size:15px;font-weight:700;color:#8E86B0}
+.pg-sort.rj1-box{display:block;width:100%;max-width:860px}
+.rj1-box > .pg-card.rj1-card{display:flex;flex-direction:column;align-items:center;gap:16px;padding:18px 16px 20px;width:100%;box-sizing:border-box}
+.rj1-box > .pg-card.rj1-card[hidden]{display:none}
+.rj1-card > .rj1-ct{font-size:clamp(28px,3.4cqw,40px);font-weight:800;line-height:1.35;text-align:center}
+.rj1.pic .rj1-card > .rj1-ct{font-size:clamp(23px,2.6cqw,31px)}
+.rj1-cb{display:flex;gap:12px;flex-wrap:nowrap;justify-content:center;width:100%}
+.rj1-cb.wrap{flex-wrap:wrap}
+.rj1-cb > .pg-pick.rj1-b{font-size:clamp(24px,2.9cqw,33px);font-weight:800;padding:16px 28px;min-height:80px;min-width:150px;border-radius:16px;white-space:nowrap}
+.rj1.pic .rj1-cb > .pg-pick.rj1-b{font-size:clamp(21px,2.4cqw,28px);padding:14px 16px;min-height:72px;min-width:0}
+.rj1-cb > .pg-pick.rj1-b.no{opacity:.4}
+.rj1-cb > .pg-pick.rj1-b.on{background:#DDF5E8;box-shadow:inset 0 0 0 2.5px #3FAE5A,0 4px 0 #BFE6CD;color:#1B6B3A}
+.rj1-nx{font-size:19px;padding:10px 24px}
+.cgd1-ls{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rj1.pic .rj1-cb{flex-wrap:nowrap;gap:10px}
+.rj1.pic .rj1-cb > .pg-pick.rj1-b{font-size:clamp(20px,2.2cqw,26px);min-height:72px;padding:12px 16px;flex:1 1 0}
+
+/* v504 ลูกเล่น rjdPick */
+.rj1-top{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rj1-dots{display:flex;gap:6px}
+.rj1-dot{width:22px;height:30px;border-radius:5px;background:#EEEAF8;box-shadow:inset 0 0 0 1.5px #D9D2F0;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;transition:transform .2s}
+.rj1-dot.cur{background:#fff;box-shadow:inset 0 0 0 2.5px #7C6CE0;transform:translateY(-3px)}
+.rj1-dot.star{background:#FFC93C;box-shadow:inset 0 0 0 1.5px #E0A800}.rj1-dot.star::after{content:'★'}
+.rj1-dot.ok{background:#5CC08A;box-shadow:inset 0 0 0 1.5px #3FA06C}.rj1-dot.ok::after{content:'✓'}
+.rj1-dot.pop{animation:rj1Pop .45s ease-out}
+@keyframes rj1Pop{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.rj1-deck{position:relative;width:100%;max-width:860px;display:flex;justify-content:center}
+.rj1-deck::before,.rj1-deck::after{content:'';position:absolute;left:4%;right:4%;top:10px;bottom:-10px;border-radius:18px;background:#fff;box-shadow:0 2px 8px rgba(43,37,80,.10);z-index:0;transition:opacity .3s}
+.rj1-deck::after{left:8%;right:8%;top:20px;bottom:-20px;opacity:.7}
+.rj1-deck[data-left="0"]::before,.rj1-deck[data-left="0"]::after,.rj1-deck[data-left="1"]::after{opacity:0}
+.rj1-deck > .rj1-box{position:relative;z-index:1}
+.rj1-box > .pg-card.rj1-card{position:relative;background:#fff;box-shadow:0 4px 14px rgba(43,37,80,.12)}
+.rj1-card.in{animation:rj1In .45s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes rj1In{0%{transform:perspective(700px) rotateY(-70deg) translateX(60px);opacity:0}100%{transform:none;opacity:1}}
+.rj1-card.shake{animation:rj1Shake .42s}
+@keyframes rj1Shake{0%,100%{transform:none}20%{transform:translateX(-10px) rotate(-1.5deg)}40%{transform:translateX(9px) rotate(1.2deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.rj1-stamp{position:absolute;top:8px;right:12px;padding:2px 12px;border:3px solid #3FAE5A;border-radius:10px;color:#2E9A4D;font-weight:900;font-size:22px;transform:rotate(12deg) scale(0);opacity:0;pointer-events:none}
+.rj1-card.ok .rj1-stamp{animation:rj1Stamp .4s ease-out forwards}
+@keyframes rj1Stamp{0%{transform:rotate(12deg) scale(2.2);opacity:0}70%{transform:rotate(12deg) scale(.9);opacity:1}100%{transform:rotate(12deg) scale(1);opacity:1}}
+.rj1-b{position:relative;overflow:visible}
+.rj1-fly{position:absolute;left:50%;top:-6px;color:#FFB800;font-size:30px;text-shadow:0 2px 0 #E09A00;pointer-events:none;animation:rj1Fly .9s ease-out forwards}
+@keyframes rj1Fly{0%{transform:translate(-50%,0) scale(.5);opacity:1}100%{transform:translate(-50%,-70px) scale(1.3);opacity:0}}
+.rj1-combo{position:absolute;right:-6px;top:-18px;z-index:3;background:#FF7A45;color:#fff;font-weight:800;font-size:16px;padding:4px 12px;border-radius:999px;box-shadow:0 3px 0 #D9572A;opacity:0;transform:scale(.4);pointer-events:none}
+.rj1-combo.show{animation:rj1Combo 1.4s ease-out forwards}
+@keyframes rj1Combo{0%{opacity:0;transform:scale(.4) rotate(-8deg)}20%{opacity:1;transform:scale(1.15) rotate(4deg)}35%{transform:scale(1) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.rj1-pic.in{animation:rj1PicIn .4s ease-out}
+@keyframes rj1PicIn{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
+.rj1-pic.hit svg{animation:rj1Hit .6s ease-out}
+@keyframes rj1Hit{0%{transform:none;filter:none}35%{transform:scale(1.05);filter:drop-shadow(0 0 10px rgba(255,190,40,.8))}100%{transform:none;filter:none}}
+.rj1-end{display:flex;flex-direction:row;align-items:center;gap:14px;font-size:17px;line-height:1.3;color:#2B2550;animation:rj1In .5s ease-out}
+.rj1-stars{display:flex;gap:6px}.rj1-stars i{font-style:normal;font-size:38px;line-height:1;color:#E3DEF3;animation:rj1Pop .5s ease-out backwards}.rj1-stars i.on{color:#FFC93C;text-shadow:0 2px 0 #E0A800}
+@media (prefers-reduced-motion:reduce){.rj1-card.in,.rj1-card.shake,.rj1-pic.in,.rj1-pic.hit svg,.rj1-fly,.rj1-combo.show{animation:none}.rj1-combo.show{opacity:1;transform:none}}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -77071,15 +77145,31 @@ const rjdT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => h6dT(x,
 const rjdIn = s => String(s).replace(/^<svg[^>]*>|<\/svg>$/g, '');
 
 /* ---------- ลงมือเอง: แตะเลือกประเภทให้ครบทุกการ์ด ---------- */
-function rjdPick(cap, cards, labels, why) {
-  const wrap = pgdWrap(), out = fNote2(), done = new Set(), box = h('div', { class: 'pg-sort rj-sort' + (labels.length === 2 && cards.length >= 5 ? ' rj-c3' : '') });
-  cards.forEach(([t, k], i) => { const card = h('div', { class: 'pg-card' }, h('div', { class: 'pg-ct rj-ct', html: t })), row = h('div', { class: 'pg-cb' });
-    labels.forEach((lb, j) => row.append(h('button', { class: 'btn pg-pick', onclick: e => { e.stopPropagation(); if (done.has(i)) return;
-      if (j !== k) { sfx.no(); out.innerHTML = why(i, k); return; }
-      done.add(i); card.classList.add('ok'); e.currentTarget.classList.add('on'); sfx.pop(done.size + 2); out.innerHTML = `ถูกต้อง (${done.size}/${cards.length}) — ${why(i, k)}`;
-      if (done.size === cards.length) { sfx.ok(); out.innerHTML = `ครบทุกการ์ดแล้ว ✓`; teachDone(wrap); } } }, lb)));
+/* v504 (ผู้ใช้ขอ): ทีละการ์ด ปุ่มตอบใหญ่ + ลูกเล่น — การ์ดทุกใบอยู่ใน DOM (.pg-card) แต่เห็นทีละใบ; pic(i) (ถ้ามี) = รูปประกอบ (svg) อยู่ซ้าย
+   ลูกเล่น: กองการ์ดซ้อนด้านหลัง (เหลือกี่ใบ) · แถบการ์ดเล็กด้านบน (★ ถูกครั้งแรก / ✓ ถูกหลังลองใหม่) · ตอบถูก = ตราประทับ “ถูก!” + ดาวลอย + คอมโบติดกัน · ผิด = การ์ดสั่น
+   · การ์ดใหม่พลิกเข้ามา · รูปเด้งตอนตอบถูก · จบ = สรุปดาว 1–3 ดวง */
+function rjdPick(cap, cards, labels, why, pic) {
+  const wrap = pgdWrap(), out = fNote2(), done = new Set(), miss = new Set(), box = h('div', { class: 'pg-sort rj1-box' }), cnt = h('div', { class: 'rj1-n' }), nx = h('button', { class: 'btn primary rj1-nx' }, 'การ์ดถัดไป ›'), fig = h('div', { class: 'rj1-pic' });
+  const dots = h('div', { class: 'rj1-dots' }, ...cards.map(() => h('span', { class: 'rj1-dot' }))), combo = h('div', { class: 'rj1-combo' }), deck = h('div', { class: 'rj1-deck' }, box, combo); let cur = 0, streak = 0;
+  const long = cards.some(([t]) => String(t).replace(/<[^>]+>/g, '').length > 26) || labels.some(l => l.length > 12);
+  const pulse = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+  const left = () => cards.length - done.size;
+  const show = i => { cur = i; [...box.children].forEach((c, k) => { c.hidden = k !== i; if (k === i) pulse(c, 'in'); }); [...dots.children].forEach((d, k) => d.classList.toggle('cur', k === i));
+    deck.dataset.left = Math.min(3, left() - 1); cnt.textContent = `การ์ดที่ ${i + 1} จาก ${cards.length}`; nx.style.visibility = 'hidden'; if (pic) { fig.innerHTML = pic(i) || ''; pulse(fig, 'in'); } out.innerHTML = i ? 'แตะเลือกคำตอบ' : 'แตะเลือกคำตอบ ทีละการ์ด'; };
+  const finish = () => { const first = cards.length - miss.size, st = first === cards.length ? 3 : first >= cards.length - 2 ? 2 : 1; deck.dataset.left = 0;
+    nx.replaceWith(h('div', { class: 'rj1-end', html: `<div class="rj1-stars">${[0, 1, 2].map(k => `<i class="${k < st ? 'on' : ''}" style="animation-delay:${k * .18}s">★</i>`).join('')}</div><span><b>ครบ ${cards.length} ใบ!</b><br>ถูกตั้งแต่ครั้งแรก ${first} ใบ</span>` })); };
+  cards.forEach(([t, k], i) => { const card = h('div', { class: 'pg-card rj1-card' }, h('div', { class: 'pg-ct rj-ct rj1-ct', html: t }), h('div', { class: 'rj1-stamp' }, 'ถูก!')), row = h('div', { class: 'pg-cb rj1-cb' + (labels.length > 3 || long ? ' wrap' : '') });
+    labels.forEach((lb, j) => row.append(h('button', { class: 'btn pg-pick rj1-b', onclick: e => { e.stopPropagation(); if (done.has(i)) return; const b = e.currentTarget;
+      if (j !== k) { sfx.no(); b.classList.add('no'); miss.add(i); streak = 0; combo.className = 'rj1-combo'; pulse(card, 'shake'); out.innerHTML = `ยังไม่ใช่ — ${why(i, k)}`; return; }
+      done.add(i); card.classList.add('ok'); b.classList.add('on'); const d = dots.children[i]; d.classList.add(miss.has(i) ? 'ok' : 'star'); pulse(d, 'pop');
+      if (!miss.has(i)) { streak++; const st = h('span', { class: 'rj1-fly' }, '★'); b.append(st); setTimeout(() => st.remove(), 900); } else streak = 0;
+      if (streak >= 2) { combo.innerHTML = `ติดกัน <b>×${streak}</b>`; combo.className = 'rj1-combo'; pulse(combo, 'show'); } else combo.className = 'rj1-combo';
+      sfx.pop(done.size + 2 + streak); if (pic) pulse(fig, 'hit'); out.innerHTML = `ถูกต้อง ✓ ${why(i, k)}`;
+      if (done.size === cards.length) { setTimeout(() => sfx.win ? sfx.win() : sfx.ok(), 250); finish(); teachDone(wrap); } else nx.style.visibility = ''; } }, lb)));
     card.append(row); box.append(card); });
-  out.innerHTML = 'แตะเลือกให้ครบทุกการ์ด'; wrap.append(h('div', { class: 'cap', html: cap }), box, out); return wrap; }
+  nx.onclick = e => { e.stopPropagation(); const n = cards.findIndex((_, k) => k > cur && !done.has(k)); if (n >= 0) { sfx.page && sfx.page(); show(n); } };
+  const right = h('div', { class: 'rj1-r' }, h('div', { class: 'rj1-top' }, cnt, dots), deck, nx);
+  wrap.append(h('div', { class: 'cap', html: cap }), h('div', { class: 'rj1' + (pic ? ' pic' : '') }, ...(pic ? [fig] : []), right), out); show(0); return wrap; }
 
 /* ---------- ลงมือเอง: แตะจำนวนจากน้อยไปมาก ---------- */
 function rjdOrder(cap, items) {
@@ -78073,6 +78163,13 @@ LESSONS_M2C6.forEach(L => { const f = PND_TEACH[L.id]; if (!f || L.boss) return;
 const cgdT = (x, y, t, col = H6C.ink, cls = 'r4d-tx', anc = 'middle') => h6dT(x, y, t, col, cls, anc);
 const cgdN = v => String(Math.round(v * 10) / 10).replace('-', '−');
 const cgdAng = (p, v, q) => { const a = Math.atan2(p[1] - v[1], p[0] - v[0]), b = Math.atan2(q[1] - v[1], q[0] - v[0]); let d = Math.abs(a - b) * 180 / Math.PI; return d > 180 ? 360 - d : d; };
+/* v504 (ผู้ใช้ขอ): ลงมือเลือกเงื่อนไข ทีละการ์ด มีรูป — สามเหลี่ยมคู่ ทำเครื่องหมายส่วนที่เท่ากันตามข้อมูล (ด้าน = ขีด, มุม = ส่วนโค้ง, คู่ที่ 1/2/3 = 1/2/3 ขีด) แทนการ์ดตัวหนังสือ 6 ใบติดกัน */
+const CGD_NM = [['ABC', 'DEF'], ['PQR', 'XYZ'], ['KLM', 'UVW']];
+const cgdMarks = t => { const cl = t.split(/,\s*/), all = t.replace(/[^A-Z]/g, ''), nm = CGD_NM.find(([a]) => [...all].some(c => a.includes(c))) || CGD_NM[0], N = nm[0], ticks = {}, arcs = {};
+  cl.forEach((c, i) => { const L = c.split('=')[0].trim(); if (L.startsWith('∠')) arcs[N.indexOf(L[1])] = i + 1; else { const a = N.indexOf(L[0]), b = N.indexOf(L[1]); ticks[(b - a + 3) % 3 === 1 ? a : b] = i + 1; } });
+  return { L1: [...N], L2: [...nm[1]], ticks, arcs }; };
+const cgdLines = C => C.map(([t, k]) => [`<span class="cgd1-ls">${t.split(/,\s*/).map((c, j) => { const an = c.trim().startsWith('∠'); return `<span class="cgd1-c ${an ? 'an' : 'sd'}"><i class="cgd1-mk">${(an ? '⌒' : '|').repeat(j + 1)}</i>${c}</span>`; }).join('')}</span>`, k]);
+const cgdPic = cards => i => cgPair({ sh: [0, 1, 3, 2, 0, 1][i % 6], r1: 0, r2: 180, ...cgdMarks(cards[i][0]) });
 const cgdDist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 const cgdSvgPt = (fig, e) => { const s = fig.querySelector('svg'), m = s.getScreenCTM().inverse(), q = s.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; const r = q.matrixTransform(m); return [r.x, r.y]; };
 
@@ -78249,8 +78346,8 @@ const CGD_TEACH = {
     h6dB('มุม–มุม–ด้าน', [[cgdP({ sh: 1, r2: 200, f2: 1, ticks: { 1: 1 }, arcs: { 0: 1, 1: 2 } }), '∠A = ∠D, ∠B = ∠E, BC = EF'], [cgdT(210, 262, 'BC ไม่อยู่ระหว่าง ∠A กับ ∠B', H6C.p), 'แต่มุมคู่ที่สามเท่ากันด้วย (รวม 180°)'], [cgdT(210, 298, '∠C = ∠F → เป็น ม.ด.ม. ได้', H6C.g, 'r4d-big'), 'ด้าน BC อยู่ระหว่าง ∠B กับ ∠C']], 'มุมสองคู่ + ด้านที่สมนัยกันหนึ่งคู่', { W: 440, H: 314 }),
     pgdShow('ม.ม.ด. กลายเป็น ม.ด.ม.', { W: 360, H: 100, fig: cgdT(180, 40, '∠A = ∠D = 70°, ∠B = ∠E = 45°', H6C.b) + cgdT(180, 80, 'BC = EF = 6', H6C.ink), q: '△ABC ≅ △DEF หรือไม่',
       steps: [{ w: '∠C = 180° − 70° − 45° = 65°', n: 'มุมภายในรวม 180°' }, { w: '∠F = 180° − 70° − 45° = 65°', n: '' }, { w: '∠B = ∠E, BC = EF, ∠C = ∠F', n: 'ด้านอยู่ระหว่างมุม' }, { w: '△ABC ≅ △DEF', n: 'ม.ด.ม. (หรือ ม.ม.ด.)', ans: 1 }], fin: 'ด้านต้องเป็นคู่ที่สมนัยกัน', say: 'เท่ากันทุกประการ' }),
-    h6dOld('แยก ม.ด.ม. กับ ม.ม.ด.', el => el.append(rjdPick('ด้านที่เท่ากันอยู่ตรงไหน', [['∠A = ∠D, AB = DE, ∠B = ∠E', 0], ['∠A = ∠D, ∠B = ∠E, BC = EF', 1], ['∠P = ∠X, PQ = XY, ∠Q = ∠Y', 0], ['∠P = ∠X, ∠Q = ∠Y, PR = XZ', 1], ['∠K = ∠U, ∠L = ∠V, KM = UW', 1], ['∠L = ∠V, LM = VW, ∠M = ∠W', 0]], ['ม.ด.ม.', 'ม.ม.ด.'],
-      i => ['AB อยู่ระหว่าง ∠A กับ ∠B', 'BC ไม่อยู่ระหว่าง ∠A กับ ∠B', 'PQ อยู่ระหว่าง ∠P กับ ∠Q', 'PR ไม่อยู่ระหว่าง ∠P กับ ∠Q', 'KM ไม่อยู่ระหว่าง ∠K กับ ∠L', 'LM อยู่ระหว่าง ∠L กับ ∠M'][i]))),
+    h6dOld('แยก ม.ด.ม. กับ ม.ม.ด.', el => el.append(rjdPick('ด้านที่เท่ากันอยู่ตรงไหน', cgdLines([['∠A = ∠D, AB = DE, ∠B = ∠E', 0], ['∠A = ∠D, ∠B = ∠E, BC = EF', 1], ['∠P = ∠X, PQ = XY, ∠Q = ∠Y', 0], ['∠P = ∠X, ∠Q = ∠Y, PR = XZ', 1], ['∠K = ∠U, ∠L = ∠V, KM = UW', 1], ['∠L = ∠V, LM = VW, ∠M = ∠W', 0]]), ['ม.ด.ม.', 'ม.ม.ด.'],
+      i => ['AB อยู่ระหว่าง ∠A กับ ∠B', 'BC ไม่อยู่ระหว่าง ∠A กับ ∠B', 'PQ อยู่ระหว่าง ∠P กับ ∠Q', 'PR ไม่อยู่ระหว่าง ∠P กับ ∠Q', 'KM ไม่อยู่ระหว่าง ∠K กับ ∠L', 'LM อยู่ระหว่าง ∠L กับ ∠M'][i], cgdPic([['∠A = ∠D, AB = DE, ∠B = ∠E', 0], ['∠A = ∠D, ∠B = ∠E, BC = EF', 1], ['∠P = ∠X, PQ = XY, ∠Q = ∠Y', 0], ['∠P = ∠X, ∠Q = ∠Y, PR = XZ', 1], ['∠K = ∠U, ∠L = ∠V, KM = UW', 1], ['∠L = ∠V, LM = VW, ∠M = ∠W', 0]])))),
     pgdTry(L, 'ม.ม.ด.', 4)],
 
   8811: L => [
@@ -78261,8 +78358,8 @@ const CGD_TEACH = {
 
   8812: L => [
     h6dB('สรุป 5 เงื่อนไข', [[cgdT(210, 34, 'ด.ม.ด.  มุมอยู่ระหว่างด้าน', H6C.b), 'ใช้ได้'], [cgdT(210, 70, 'ม.ด.ม.  ด้านอยู่ระหว่างมุม', H6C.b), 'ใช้ได้'], [cgdT(210, 106, 'ด.ด.ด.  ด้านครบสามคู่', H6C.b), 'ใช้ได้'], [cgdT(210, 142, 'ม.ม.ด.  ด้านไม่อยู่ระหว่างมุม', H6C.b), 'ใช้ได้ (หามุมที่สามได้)'], [cgdT(210, 178, 'ฉ.ด.ด.  เฉพาะสามเหลี่ยมมุมฉาก', H6C.b), 'ใช้ได้'], [cgdT(210, 222, 'ม.ม.ม. และ ด.ด.ม.  ใช้ไม่ได้', H6C.o, 'r4d-big'), 'ระวัง!']], 'ดูว่ามุมกับด้านอยู่ตำแหน่งไหน', { W: 420, H: 240 }),
-    h6dOld('แตะเลือกเงื่อนไข', el => el.append(rjdPick('ข้อมูลแต่ละการ์ดสรุปได้แบบใด', [['AB = DE, ∠B = ∠E, BC = EF', 0], ['∠A = ∠D, AB = DE, ∠B = ∠E', 1], ['PQ = XY, ∠Q = ∠Y, QR = YZ', 0], ['∠A = ∠D, ∠B = ∠E, ∠C = ∠F', 2], ['AB = DE, BC = EF, ∠A = ∠D', 2], ['∠B = ∠E, BC = EF, ∠C = ∠F', 1]], ['ด.ม.ด.', 'ม.ด.ม.', 'สรุปไม่ได้'],
-      i => ['∠B อยู่ระหว่าง AB กับ BC', 'AB อยู่ระหว่าง ∠A กับ ∠B', '∠Q อยู่ระหว่าง PQ กับ QR', 'ม.ม.ม. ไม่รู้ขนาด', '∠A ไม่อยู่ระหว่าง AB กับ BC (ด.ด.ม.)', 'BC อยู่ระหว่าง ∠B กับ ∠C'][i]))),
+    h6dOld('แตะเลือกเงื่อนไข', el => el.append(rjdPick('ข้อมูลแต่ละการ์ดสรุปได้แบบใด', cgdLines([['AB = DE, ∠B = ∠E, BC = EF', 0], ['∠A = ∠D, AB = DE, ∠B = ∠E', 1], ['PQ = XY, ∠Q = ∠Y, QR = YZ', 0], ['∠A = ∠D, ∠B = ∠E, ∠C = ∠F', 2], ['AB = DE, BC = EF, ∠A = ∠D', 2], ['∠B = ∠E, BC = EF, ∠C = ∠F', 1]]), ['ด.ม.ด.', 'ม.ด.ม.', 'สรุปไม่ได้'],
+      i => ['∠B อยู่ระหว่าง AB กับ BC', 'AB อยู่ระหว่าง ∠A กับ ∠B', '∠Q อยู่ระหว่าง PQ กับ QR', 'ม.ม.ม. ไม่รู้ขนาด', '∠A ไม่อยู่ระหว่าง AB กับ BC (ด.ด.ม.)', 'BC อยู่ระหว่าง ∠B กับ ∠C'][i], cgdPic([['AB = DE, ∠B = ∠E, BC = EF', 0], ['∠A = ∠D, AB = DE, ∠B = ∠E', 1], ['PQ = XY, ∠Q = ∠Y, QR = YZ', 0], ['∠A = ∠D, ∠B = ∠E, ∠C = ∠F', 2], ['AB = DE, BC = EF, ∠A = ∠D', 2], ['∠B = ∠E, BC = EF, ∠C = ∠F', 1]])))),
     pgdTry(L, 'เลือกเงื่อนไข', 5)],
 
   8813: L => [
@@ -78469,7 +78566,7 @@ const LND_TEACH = {
     h6dB('มุมภายนอกข้างเดียวกัน', [[lndShape('ce'), 'มุม 2 กับมุม 8: อยู่ภายนอก และข้างเดียวกันของ t'], [lndT(210, 294, 'คู่: 1–7 และ 2–8', H6C.p), 'มีแค่ 2 คู่'], [lndT(210, 326, 'ถ้า ℓ // m → รวมกันได้ 180°', H6C.g, 'r4d-big'), 'เหมือนมุมภายในข้างเดียวกัน']], 'ภายนอก + ข้างเดียวกัน → รวม 180°', { W: 420, H: 340 }),
     h6dOld('แตะมุมภายนอกข้างเดียวกัน', el => el.append(lndTap(lndTapPairs('ce', [1, 8])))),
     h6dOld('หมุนเส้นตัด', el => el.append(lndTurn('ce', [['ทำให้มุม 2 = 40°', st => st.th === 40], ['ทำให้มุม 8 = 100°', st => st.th === 80]]))),
-    h6dOld('สรุป 5 คู่', el => el.append(rjdPick('ถ้า ℓ // m คู่มุมแต่ละคู่เท่ากันหรือรวมกัน 180°', [['มุมสมนัย', 0], ['มุมแย้งภายใน', 0], ['มุมภายในข้างเดียวกัน', 1], ['มุมแย้งภายนอก', 0], ['มุมภายนอกข้างเดียวกัน', 1], ['มุมตรงข้าม', 0]], ['เท่ากัน', 'รวม 180°'], i => ['ตำแหน่งเดียวกัน', 'รูปตัว Z', 'รูปตัว C', 'Z ด้านนอก', 'C ด้านนอก', 'เท่ากันเสมอ ไม่ต้องขนาน'][i]))),
+    h6dOld('สรุป 5 คู่', el => el.append(rjdPick('ถ้า ℓ // m คู่มุมแต่ละคู่เท่ากันหรือรวมกัน 180°', [['มุมสมนัย', 0], ['มุมแย้งภายใน', 0], ['มุมภายในข้างเดียวกัน', 1], ['มุมแย้งภายนอก', 0], ['มุมภายนอกข้างเดียวกัน', 1], ['มุมตรงข้าม', 0]], ['เท่ากัน', 'รวม 180°'], i => ['ตำแหน่งเดียวกัน', 'รูปตัว Z', 'รูปตัว C', 'Z ด้านนอก', 'C ด้านนอก', 'เท่ากันเสมอ ไม่ต้องขนาน'][i], i => lnFig({ th: 62, nums: 1, par: 1, hi: LN_P[['co', 'ai', 'ci', 'ae', 'ce', 'vt'][i]][0] })))),
     pgdTry(L, 'ภายนอกข้างเดียวกัน', 4)],
 
   8911: L => [
@@ -78481,7 +78578,7 @@ const LND_TEACH = {
   8912: L => [
     f6dEq('มุมที่เท่ากัน', [{ e: 'มุม 3 = มุม 6 (แย้งภายใน)' }, { e: '3x − 15 = 2x + 20', w: 'ตั้งสมการ', n: '' }, { e: '3x − 2x = 20 + 15', w: 'ย้ายข้าง', n: '' }, { e: 'x = *35', w: '', n: '', ans: 1 }], { q: 'ℓ // m มุม 3 = (3x − 15)° และมุม 6 = (2x + 20)° หาค่า x', fin: 'คู่ที่เท่ากัน: ตั้งให้เท่ากัน', say: 'เอ็กซ์เท่ากับสามสิบห้า' }),
     f6dEq('มุมที่รวมกัน 180°', [{ e: 'มุม 4 + มุม 6 = 180°' }, { e: '(2x + 30) + (x + 15) = 180', w: 'ตั้งสมการ', n: 'มุมภายในข้างเดียวกันรวม 180°' }, { e: '3x + 45 = 180', w: 'รวมพจน์', n: '' }, { e: '3x = 135 ได้ x = *45', w: '', n: '', ans: 1 }], { q: 'ℓ // m มุม 4 = (2x + 30)° และมุม 6 = (x + 15)° หาค่า x', fin: 'คู่ที่รวม 180°: ตั้งผลบวกเท่ากับ 180', say: 'เอ็กซ์เท่ากับสี่สิบห้า' }),
-    h6dOld('เท่ากันหรือรวม 180°', el => el.append(rjdPick('ถ้า ℓ // m ควรตั้งสมการแบบใด', [['มุม 2 กับมุม 6', 0], ['มุม 3 กับมุม 5', 1], ['มุม 4 กับมุม 5', 0], ['มุม 2 กับมุม 8', 1], ['มุม 1 กับมุม 8', 0], ['มุม 6 กับมุม 8', 1]], ['ตั้งให้เท่ากัน', 'ผลบวก = 180'], i => ['สมนัย', 'ภายในข้างเดียวกัน', 'แย้งภายใน', 'ภายนอกข้างเดียวกัน', 'แย้งภายนอก', 'อยู่บนเส้นตรงเดียวกัน'][i]))),
+    h6dOld('เท่ากันหรือรวม 180°', el => el.append(rjdPick('ถ้า ℓ // m ควรตั้งสมการแบบใด', [['มุม 2 กับมุม 6', 0], ['มุม 3 กับมุม 5', 1], ['มุม 4 กับมุม 5', 0], ['มุม 2 กับมุม 8', 1], ['มุม 1 กับมุม 8', 0], ['มุม 6 กับมุม 8', 1]], ['ตั้งให้เท่ากัน', 'ผลบวก = 180'], i => ['สมนัย', 'ภายในข้างเดียวกัน', 'แย้งภายใน', 'ภายนอกข้างเดียวกัน', 'แย้งภายนอก', 'อยู่บนเส้นตรงเดียวกัน'][i], i => lnFig({ th: 62, nums: 1, par: 1, hi: (['มุม 2 กับมุม 6', 'มุม 3 กับมุม 5', 'มุม 4 กับมุม 5', 'มุม 2 กับมุม 8', 'มุม 1 กับมุม 8', 'มุม 6 กับมุม 8'][i].match(/\d/g) || []).map(Number) })))),
     pgdTry(L, 'หาค่าตัวแปร', 5)],
 
   8913: L => [
