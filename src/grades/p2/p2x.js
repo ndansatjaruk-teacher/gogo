@@ -78,7 +78,7 @@ function mtHit(a, b, ok) { SAVE.mt = SAVE.mt || {}; const k = mtKey(a, b), v = S
 function mtFacts(tables, n, kMax = 12) {
   const all = []; tables.forEach(t => range(1, kMax).forEach(k => all.push([t, k])));
   const out = []; while (out.length < n && all.length) { const w = all.map(f => 6 - mtBox(f[0], f[1])), tot = w.reduce((a, b) => a + b, 0); let r = Math.random() * tot, i = 0; while ((r -= w[i]) > 0) i++; out.push(all.splice(Math.min(i, all.length - 1), 1)[0]); }
-  return out.map(([t, k]) => Math.random() < .5 ? [t, k] : [k, t]);
+  return out; /* v507 (ผู้ใช้ขอ): ถามสูตรคูณแม่ไหน ให้เลขแม่ขึ้นก่อนเสมอ (7 × 9 ไม่ใช่ 9 × 7) */
 }
 const mtChantTxt = (a, b) => `${thaiWords(a)}${thaiWords(b)}${thaiWords(a * b)}`;
 const mtNear = (a, b) => { const p = a * b, c = [p + b, p - b, p + a, p - a, (a + 1) * (b + 1), p + 1, p + 10].filter(x => x >= 0 && x !== p); return shuffle([...new Set(c)]).slice(0, 3); };
