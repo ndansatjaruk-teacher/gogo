@@ -679,6 +679,7 @@ function teachQFocus(vis, s) { if (!vis || !/ลงมือเอง/.test(Stri
   cq.classList.add('cap-q'); const ex = cq.firstElementChild; if (ex && /pn-nw|nw|fx|ex/.test(ex.className || '') && cq.firstChild === ex) ex.classList.add('cap-ex');
   vis.classList.add('qfocus'); setTimeout(() => vis.classList.remove('qfocus'), 1300); }
 function startTeach(li, at = 0, seen = false) {
+  if (LESSONS[li] && LESSONS[li].noTeach) return startGame(li); /* v506 (ผู้ใช้ขอ): ด่านทดสอบที่ไม่มีบทเรียน (เช่น 938) — ไม่ขึ้นหน้า “เรียนครบแล้ว” ไปเกมเลย */
   GAME_LID = 0;
   const L = LESSONS[li]; TEACH_LID = L.id; teachPractice(L); let i = at, dir = 1, gate = null; const doneSteps = new Set(seen ? L.teach.map((_, k) => k) : []);
   const back = h('button', { class: 'btn icon', 'aria-label': 'ย้อนกลับ' }, icon('left'));
@@ -1084,6 +1085,7 @@ const qIsMatch = q => !!q && (q.__ix === 'match' || q.__multi || /^\s*(<[^>]+>\s
 const matchLast = list => { const a = list.filter(q => !qIsMatch(q)), b = list.filter(qIsMatch); return a.length ? a.concat(b) : list; };
 function gameSet(L, N0) { return matchLast(gameSet0(L, N0)); }
 function gameSet0(L, N0) {
+  if (L.gameRaw) { const g = ixBundle(L.game()); g.forEach(qKind0); return g; } /* v506: เกมที่จัดชุดมาเองครบแล้ว (สูตรคูณ ป.2 ถามรวมทุกแม่ ~15 ข้อ) — ไม่กรองซ้ำกับหน้าเนื้อหา */
   const K = L.bonus ? [] : bossKeys(L), out = [], seen = new Set(), spare = [], boss = [];
   const first = ixBundle(L.game()); first.forEach(qKind0);
   const GM = gameMin(L), N = N0 || Math.max(GM, L.gameN || Math.min(15, Math.max(GAME_N, Math.ceil(2.5 * new Set(first.map(q => q.__kind)).size)))), NC = Math.max(N, Math.min(30, N * 2)); /* v190: เกม 40 ข้อ */
@@ -1138,21 +1140,23 @@ let GAME_LID = 0; // lesson id of the running game (0 = teaching / practice)
 function startGame(li) {
   if (LESSONS[li].boss) return startBoss(li);
   const L = LESSONS[li]; GAME_LID = L.id; const qs = gameFull(L); let i = 0, firstTry = 0; const missed = [];
-  const pbar = h('div', { class: 'pbar' }, h('b', { style: { width: '0%' } })), cnt = h('div');
+  const N0 = qs.length, missIdx = []; let streak = 0, best = 0, bonus = 0, rFixed = 0, retry = false; /* v505 (ผู้ใช้ขอ ลูกเล่น): คอมโบติดกัน · รอบแก้ตัว (ข้อที่พลาด เปลี่ยนตัวเลข ได้ดาวคืนครึ่งข้อ) */
+  const pbar = h('div', { class: 'pbar' }, h('b', { style: { width: '0%' } })), cnt = h('div'), combo = h('div', { class: 'fun-combo' });
+  const setCombo = () => { if (streak >= 2) { combo.innerHTML = `ติดกัน <b>×${streak}</b>`; combo.classList.add('on'); combo.classList.toggle('hot', streak >= 5); funBump(combo, 'bump'); } else combo.classList.remove('on', 'hot', 'bump'); };
   const review = h('button', { class: 'btn', 'aria-label': 'ทบทวนบทเรียน' }, icon('book'), h('span', { class: 'lbl-r' }, 'ทบทวน'));
   review.onclick = () => startTeach(li, 0, true); if (L.noTeach) review.style.visibility = 'hidden';
-  const stage = shell({ lesson: true, world: WORLD_OF(cityOf(L)), top: lessonTop(L, 'เกมผ่านด่าน'), bottom: [review, h('div', { class: 'mid' }, pbar, cnt), h('div', { class: 'bar-spacer', 'aria-hidden': 'true' })] });
+  const stage = shell({ lesson: true, world: WORLD_OF(cityOf(L)), top: lessonTop(L, 'เกมผ่านด่าน'), bottom: [review, h('div', { class: 'mid' }, combo, pbar, cnt), h('div', { class: 'bar-spacer', 'aria-hidden': 'true' })] });
   let awaiting = false;
   function show() {
     Scratch.clear();
     $('.sheet')?.remove(); awaiting = false;
-    const q = qs[i]; pbar.firstChild.style.width = (i / qs.length * 100) + '%'; cnt.textContent = `ข้อ ${i + 1} จาก ${qs.length}`;
+    const q = qs[i]; pbar.firstChild.style.width = (retry ? (i - N0) / (qs.length - N0) : i / N0) * 100 + '%'; cnt.textContent = retry ? `รอบแก้ตัว ข้อ ${i - N0 + 1} จาก ${qs.length - N0}` : `ข้อ ${i + 1} จาก ${N0}`;
     stage.innerHTML = '';
     promptOnce(q); qLiftFig(q); qSplitLong(q);
     const bub = bubbleRow(q.prompt + '<div class="bsub ph">&nbsp;</div>', { speak: q.say || q.prompt }), body = h('div', { class: 'qbody' });
     bub.classList.add('in-card');
     const card = h('div', { class: 'card stage-card', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, bub, body);
-    stage.append(h('div', { class: 'screen qwrap' }, card));
+    stage.append(h('div', { class: 'screen qwrap' + (retry ? ' fun-r' : '') }, card)); if (retry) card.append(h('div', { class: 'fun-rtag' }, 'รอบแก้ตัว'));
     let attempts = 0, done = false, extra = '', lastWhy = '', qh = null, stepMiss = 0, stT = 0; /* v474: stepMiss = ผิดในขั้นย่อย (ไม่นับเป็นการตอบ ไม่เฉลยกลางทาง) */
     const PH = '<div class="bsub ph">&nbsp;</div>'; // reserve the feedback line so the screen does not jump when feedback appears
     const withPrompt = () => q.prompt + (extra && extra !== q.prompt ? `<div class="bsub">${extra}</div>` : PH);
@@ -1160,7 +1164,8 @@ function startGame(li) {
       check(ok, hint) {
         if (done) return;
         if (ok) {
-          done = true; qh && qh.done(); markAns(body, true); if (!attempts && !stepMiss) firstTry++; else missed.push(q.say || q.prompt); clearTimeout(stT);
+          done = true; qh && qh.done(); markAns(body, true); const ft = !attempts && !stepMiss; if (retry) { if (ft) { bonus += .5; rFixed++; } } else if (ft) firstTry++; else { missed.push(q.say || q.prompt); missIdx.push(i); } clearTimeout(stT);
+          if (ft) { streak++; best = Math.max(best, streak); setCombo(); funPop(card, streak >= 3 ? `คอมโบ ×${streak}!` : '+★', streak >= 3 ? 'crit' : ''); } else { streak = 0; setCombo(); }
           sfx.ok(); const praise = pick(['ถูกต้อง! เก่งมาก', 'เยี่ยมไปเลย!', 'สุดยอด!', 'ถูกต้องแล้ว เก่งจัง']);
           const why = attempts && lastWhy ? `<div class="whyx"><b>ทำไมคำตอบก่อนหน้านี้ผิด</b> ${lastWhy}</div>` : ''; // wrong first, right later → still explain the mistake (ผู้ใช้ขอ)
           if (why) { bub.set(why, 'fix', 'proud'); say(String(lastWhy).replace(/<[^>]+>/g, '')); } /* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก → ไม่ต้องมีโจทย์และคำชม เหลือแค่คำอธิบาย บนพื้นสีแดงอ่อน */
@@ -1168,19 +1173,19 @@ function startGame(li) {
           try { ctx.onRight && ctx.onRight(); } catch (e) { console.warn('onRight', e); } // a failing after-effect must never block “ข้อต่อไป”
           card.querySelectorAll('.ans').forEach(a => a.reveal && a.classList.add('done'));
           awaiting = true;
-          pbar.firstChild.style.width = ((i + 1) / qs.length * 100) + '%';
-          const sh = h('div', { class: 'sheet' }, h('span', { class: 'ok' }, icon('check')), h('span', { class: 't' }, attempts || stepMiss ? 'ถูกต้อง!' : 'ถูกต้องตั้งแต่ครั้งแรก!'),
+          pbar.firstChild.style.width = (retry ? (i + 1 - N0) / (qs.length - N0) : (i + 1) / N0) * 100 + '%';
+          const sh = h('div', { class: 'sheet' }, h('span', { class: 'ok' }, icon('check')), h('span', { class: 't' }, attempts || stepMiss ? 'ถูกต้อง!' : retry ? 'แก้ตัวสำเร็จ! ได้ดาวคืน' : streak >= 3 ? `ถูกต้องติดกัน ${streak} ข้อ!` : 'ถูกต้องตั้งแต่ครั้งแรก!'),
             h('button', { class: 'btn primary', onclick: e => { e.stopPropagation(); advance(); } }, h('span', null, i + 1 < qs.length ? 'ข้อต่อไป' : 'ดูผล'), icon(i + 1 < qs.length ? 'right' : 'trophy')));
           document.body.append(sh);
           if (attempts === 0 && !stepMiss && i % 3 === 2) confetti(18);
         } else {
           attempts++; { const pk = ctx.__pick; ctx.__pick = null; const hs = hint ? String(hint) : ''; if (hs || pk) lastWhy = (pk && pk.length < 60 ? `เลือก “${pk}” ซึ่งไม่ถูก` + (hs ? ' — ' : '') : '') + hs; } sfx.no(); markAns(body, false); const r = tryStep(attempts, hint, body); if (qh && qh.hint && hint && !hintLeaks(String(hint), body)) qh.hint(hint); /* v208: ? บอกคำใบ้หลังตอบผิด */
           if (r.reveal) { // 3rd wrong try: show the answer, then move on
-            done = true; qh && qh.done(); clearTimeout(stT); missed.push(q.say || q.prompt); revealAll(body, ctx, q); awaiting = true;
+            done = true; qh && qh.done(); clearTimeout(stT); if (!retry) { missed.push(q.say || q.prompt); missIdx.push(i); } streak = 0; setCombo(); revealAll(body, ctx, q); awaiting = true;
             const qw = typeof q.why === 'function' ? q.why() : q.why; /* v474: เฉลยบอกวิธีคิดเต็ม ๆ แทน “ดูคำตอบที่ถูกบนจอ” */
             if (qw) { r.html = `<b>เฉลย</b> — ${qw}`; r.say = 'ดูเฉลยนะ ' + String(qw).replace(/<[^>]+>/g, ''); }
             bub.set(q.prompt + `<div class="bsub">${r.html}</div>`, 'bad', 'oops'); say(r.say);
-            pbar.firstChild.style.width = ((i + 1) / qs.length * 100) + '%';
+            pbar.firstChild.style.width = (retry ? (i + 1 - N0) / (qs.length - N0) : (i + 1) / N0) * 100 + '%';
             document.body.append(h('div', { class: 'sheet rv-sheet' }, h('span', { class: 'ok' }, icon('eye')), h('span', { class: 't' }, 'ดูเฉลยแล้ว จำไว้นะ'),
               h('button', { class: 'btn primary', onclick: e => { e.stopPropagation(); advance(); } }, h('span', null, i + 1 < qs.length ? 'ข้อต่อไป' : 'ดูผล'), icon(i + 1 < qs.length ? 'right' : 'trophy'))));
           } else { bub.set(q.prompt + `<div class="bsub">${r.html}</div>`, 'bad', 'sad'); say(r.say);
@@ -1197,11 +1202,18 @@ function startGame(li) {
     window.__dbg = { ctx, advance, q, i };
     say(q.say || q.prompt);
   }
-  function advance() { if (!awaiting) return; sfx.page(); i++; if (i < qs.length) show(); else finish(); }
+  function advance() { if (!awaiting) return; sfx.page(); i++; if (i < qs.length) show(); else if (!retry && missIdx.length && !L.noRetry) retryIntro(); else finish(); }
+  /* v505: รอบแก้ตัว — ข้อที่พลาด (สูงสุด 3 ข้อ) ชนิดเดิมแต่เปลี่ยนตัวเลข (สุ่มใหม่จากเกมเดียวกัน) · ถูกครั้งแรกได้ดาวคืนครึ่งข้อ */
+  function retryIntro() { $('.sheet')?.remove(); awaiting = false; combo.classList.remove('on', 'hot'); const pickI = missIdx.slice(0, 3); let fresh = []; try { fresh = gameFull(L); } catch (e) { fresh = []; }
+    const R = pickI.map(k => { const q0 = qs[k], src = String(q0.mount), c = fresh.find(x => x && String(x.mount) === src && x.prompt !== q0.prompt && !x.__used); if (c) { c.__used = 1; return c; } return q0; });
+    stage.innerHTML = ''; sfx.boing && sfx.boing(); say('รอบแก้ตัว! ตอบให้ถูกเพื่อเอาดาวคืน');
+    stage.append(h('div', { class: 'screen fun-retry' }, mascot('think', 'big react-hop'), h('span', { class: 'fun-badge' }, `${R.length} ข้อ`), h('h2', null, 'รอบแก้ตัว!'), h('p', null, 'ข้อที่พลาดไป เปลี่ยนตัวเลขใหม่ — ตอบถูกได้ดาวคืนครึ่งข้อ'),
+      h('div', { class: 'actions' }, h('button', { class: 'btn lg', onclick: () => finish() }, 'ข้ามไปดูผล'), h('button', { class: 'btn lg primary', onclick: () => { retry = true; qs.push(...R); streak = 0; setCombo(); show(); } }, h('span', null, 'เริ่มแก้ตัว'), icon('right')))));
+    cnt.textContent = 'รอบแก้ตัว'; }
   stage.addEventListener('click', e => { if (awaiting && !Scratch.on && !e.target.closest('.ia,button,canvas')) advance(); });
   function finish() {
     $('.sheet')?.remove();
-    const ratio = firstTry / qs.length, stars = ratio >= .85 ? 3 : ratio >= .55 ? 2 : 1;
+    const ratio = Math.min(1, (firstTry + bonus) / N0), stars = ratio >= .85 ? 3 : ratio >= .55 ? 2 : 1; combo.classList.remove('on', 'hot');
     const prev = SAVE.stars[L.id] || 0; SAVE.stars[L.id] = Math.max(prev, stars);
     if (stars > prev) SAVE.lastEarned = { id: L.id, stars };
     persist();
@@ -1213,7 +1225,7 @@ function startGame(li) {
       h('div', { class: 'halo' }, mascot('celebrate', 'big react-hop')),
       h('div', { class: 'bigstars' }, [0, 1, 2].map(k => { const s = starArt(k < stars); s.style.animationDelay = 300 + k * 220 + 'ms'; return s; })),
       h('h2', null, msg),
-      h('div', { class: 'sub' }, `ตอบถูกตั้งแต่ครั้งแรก ${firstTry} จาก ${qs.length} ข้อ`, stars < 3 ? ' · เล่นอีกครั้งเพื่อเก็บดาวเพิ่มได้' : ''),
+      h('div', { class: 'sub' }, `ตอบถูกตั้งแต่ครั้งแรก ${firstTry} จาก ${N0} ข้อ` + (rFixed ? ` · แก้ตัวสำเร็จ ${rFixed} ข้อ` : '') + (best >= 3 ? ` · คอมโบสูงสุด ×${best}` : ''), stars < 3 ? ' · เล่นอีกครั้งเพื่อเก็บดาวเพิ่มได้' : ''),
       h('div', { class: 'actions' },
         h('button', { class: 'btn lg', onclick: () => startGame(li) }, icon('replay'), 'เล่นอีกครั้ง'),
         h('button', { class: 'btn lg info', onclick: () => showMap(L.city) }, icon('map'), 'แผนที่'),
@@ -1420,7 +1432,7 @@ function startBoss(li, opt = {}) {
     m.snd && sfx[m.snd] && (m.snd === 'win' ? tone(392, 0, .18, 'triangle', .08) : sfx[m.snd]()); m.fx && fx(m.fx);
     setTimeout(() => { if (over) return; fig.classList.remove(m.cls); bubble.classList.remove('on'); setBoss('idle'); }, m.ms);
   }
-  window.__bossPerform = perform;
+  window.__bossPerform = perform; window.__bossCur = () => ex[i]; /* v505: ให้เทสต์/ภาพตัวอย่างรู้ข้อปัจจุบัน */
   if (mega && !REDUCED() && !opt.fromStory) { fig.classList.add('intro'); busy = Date.now() + 4200; setTimeout(() => quip('พวกเรา… รวมร่าง!!!'), 300); setTimeout(() => { sfx.roar(); quip('ข้าคือ' + L.bossName + '!'); }, 2600); setTimeout(() => fig.classList.remove('intro'), 4200); }
   const timer = setInterval(perform, 10000); cleanup.push(() => { over = true; clearInterval(timer); });
   function show() {
@@ -1477,6 +1489,7 @@ function startBoss(li, opt = {}) {
     const readQ = force => say(`ข้อ ${i + 1} ${speakText(q.q)} ` + q.opts.map((o, k) => `${LETTERS[k]} ${optSpeech(o)}`).join(' '), force);
     readQ();
   }
+  let bStreak = 0, raged = false; /* v505 (ผู้ใช้ขอ ลูกเล่น): ตอบถูกติดกัน 3 ข้อขึ้นไป = คริติคอล · พลังบอสเหลือครึ่ง = บอสโกรธ (เรืองแดง) */
   function answer(k, b, opts) {
     const q = ex[i], ok = k === q.a; answers[i] = k;
     busy = Date.now() + 1500; fig.classList.remove(...MOVES.map(x => x.cls)); bubble.classList.remove('on');
@@ -1485,9 +1498,11 @@ function startBoss(li, opt = {}) {
     if (ok) {
       score++; sfx.ok(); setBoss('hit'); quip(Math.random() < .6 ? CH.hit() : pick(LINES.hit)); fig.classList.remove('shake'); void fig.offsetWidth; fig.classList.add('shake');
       const left = N - score; hp.firstChild.style.width = left / N * 100 + '%'; bossCard.querySelector('.hpl .num').textContent = `${left}/${N}`;
-      const dmg = h('span', { class: 'dmg num' }, '−1'); bossCard.append(dmg); setTimeout(() => dmg.remove(), 900);
+      bStreak++; const crit = bStreak >= 3; const dmg = h('span', { class: 'dmg num' + (crit ? ' fun-crit' : '') }, crit ? `คริติคอล! −1` : '−1'); bossCard.append(dmg); setTimeout(() => dmg.remove(), crit ? 1300 : 900);
+      if (crit) { setTimeout(() => sfx.pop(9), 120); funBump(bossCard, 'fun-flash'); if (Math.random() < .7) quip(`โอ๊ย! ติดกัน ${bStreak} ครั้งเลยเหรอ!`); }
+      if (!raged && left > 0 && left <= N / 2) { raged = true; setTimeout(() => { if (!fig.isConnected) return; fig.classList.add('fun-angry'); const r = h('div', { class: 'fun-rage' }, 'บอสโกรธแล้ว!'); bossCard.append(r); setTimeout(() => r.remove(), 2300); sfx.roar && sfx.roar(); quip('ข้าไม่ยอมแพ้ง่าย ๆ หรอก!'); }, 800); }
       setTimeout(() => setBoss('idle'), 700);
-    } else { sfx.no(); setBoss('laugh'); quip(Math.random() < .6 ? CH.miss() : pick(LINES.miss)); if (octo) fx('ink'); if (snake) { fig.classList.remove('mv-hiss'); void fig.offsetWidth; fig.classList.add('mv-hiss'); setTimeout(() => fig.classList.remove('mv-hiss'), 1200); } setTimeout(() => setBoss('idle'), 1200); }
+    } else { bStreak = 0; sfx.no(); setBoss('laugh'); quip(Math.random() < .6 ? CH.miss() : pick(LINES.miss)); if (octo) fx('ink'); if (snake) { fig.classList.remove('mv-hiss'); void fig.offsetWidth; fig.classList.add('mv-hiss'); setTimeout(() => fig.classList.remove('mv-hiss'), 1200); } setTimeout(() => setBoss('idle'), 1200); }
     say(ok ? 'ถูกต้อง โจมตีบอสได้' : q.num != null ? `คำตอบที่ถูกคือ ${numTxt}` : `คำตอบที่ถูกคือ ข้อ ${LETTERS[q.a]}`);
     awaiting = true; cnt.textContent = `ข้อ ${i + 1} จาก ${N} · ถูก ${score} ข้อ`;
     document.body.append(h('div', { class: 'sheet' + (ok ? '' : ' miss') }, h('span', { class: 'ok' }, icon(ok ? 'check' : 'close')), h('span', { class: 't' }, ok ? 'ถูกต้อง! โจมตีบอส' : q.num != null ? `เฉลย: ${numTxt}` : `เฉลย: ข้อ ${LETTERS[q.a]}`),

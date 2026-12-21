@@ -203,6 +203,7 @@ Object.assign(Q, {
         h('div', { class: 'colstack' }, h('div', { class: 'sentence' }, h('span', { class: 'lab' }, `${n} ÷ ${d}`), blank), wordChoices(ctx, r ? 'หารไม่ลงตัว' : 'หารลงตัว', blank, r ? `จัดถุงละ ${d} แล้วยังเหลือ ${r}` : `จัดได้ ${n / d} ถุงพอดี ไม่มีเหลือ`, ['หารลงตัว', 'หารไม่ลงตัว'])))); } };
   }
 });
+const dvBal = (n, d) => { const q = n / d; return Q.balOne({ a: n, op: '÷', b: d, ans: q, near: [q + 1, q - 1, d, q + 2, n - d].filter(v => v > 0), hint: `ท่องแม่ ${d}: ${d} × อะไร = ${n}`, sig: 'dvb ' + n + '/' + d }); }; /* v506 ลูกโป่งหาร */
 const dvFacts = (tables, k) => mtFacts(tables, k).map(([a, b]) => [a * b, a]).filter(([n, d]) => d > 0);
 const dvExactQ = items => Q.ixGroup({ q: 'แตะการ์ด แล้วแตะกล่องที่ใช่', bins: ['หารลงตัว', 'หารไม่ลงตัว'], items: items.map(([n, d]) => ({ label: `${n} ÷ ${d}`, bin: n % d ? 1 : 0, why: n % d ? `${n} ÷ ${d} มีเศษ ${n % d}` : `${d} × ${n / d} = ${n} พอดี` })) });
 
@@ -392,10 +393,10 @@ const DV_GAMES = [
       { label: 'ดินสอ 24 แท่ง ใส่กล่องละ 8 ได้กี่กล่อง', bin: 0 }, { label: 'ดินสอ 24 แท่ง แบ่ง 3 คน ได้คนละกี่แท่ง', bin: 1 }, { label: 'ขนม 30 ชิ้น ใส่ถุงละ 5 ได้กี่ถุง', bin: 0 }, { label: 'ขนม 30 ชิ้น แบ่ง 6 คน ได้คนละกี่ชิ้น', bin: 1 }].map(x => ({ ...x, why: x.bin ? 'รู้จำนวนคน/กลุ่มแล้ว ถามว่าได้เท่าไร' : 'รู้ว่ากลุ่มละเท่าไร ถามว่าได้กี่กลุ่ม' })) })],
   () => pkF(DVW_CTR.filter(([n]) => n <= 45), 10).sort((a, b) => a[0] - b[0]).map(([n, d]) => Q.dvCtr({ n, d })),
   () => [...pkF(DVW_FAM, 7).map(([a, b]) => Q.dvFam({ a, b })), ...[0, 1, 2].map(() => Q.ixMatch({ q: 'จับคู่การหารกับการคูณที่ช่วยคิด', pairs: pkF([[24, 6], [35, 5], [36, 9], [42, 7], [18, 3], [40, 8], [27, 9], [32, 4], [54, 6]], 3).map(([n, d]) => [`${n} ÷ ${d}`, `${d} × ${n / d} = ${n}`]) }))],
-  () => [...pkF(DVW_FACT, 6).sort((a, b) => dvLv(...a) - dvLv(...b)).map(([n, d]) => Q.dvFact({ n, d })), Q.dvPop({ facts: dvFacts(range(2, 5), 5) }), Q.dvPop({ facts: dvFacts(range(6, 9), 5) }),
+  () => [...pkF(DVW_FACT, 6).sort((a, b) => dvLv(...a) - dvLv(...b)).map(([n, d], i) => i % 2 ? dvBal(n, d) : Q.dvFact({ n, d })), /* v506: สลับแตะลูกโป่ง */ Q.dvPop({ facts: dvFacts(range(2, 5), 5) }), Q.dvPop({ facts: dvFacts(range(6, 9), 5) }),
     Q.ixMatch({ q: 'จับคู่การหารกับผลหาร', pairs: pkF([[14, 2], [24, 3], [32, 4], [45, 5], [42, 6], [56, 7], [72, 8], [63, 9]], 4).map(([n, d]) => [`${n} ÷ ${d}`, String(n / d)]) }), Q.dvFam({ a: pick([6, 7, 8]), b: pick([4, 5, 9]) })],
   () => { const E = shuffle(DVW_EX.slice()), P = E.slice(0, 5), A = E.slice(5, 11), B = E.slice(9, 15), key = ([n, d]) => n + '/' + d, used = new Set([...P, ...A, ...B].map(key));
-    return [...P.map(([n, d]) => Q.dvExactPic({ n, d })), dvExactQ(A), dvExactQ(B), ...pkF(DVW_FACT.filter(x => !used.has(key(x)) && x[0] <= 60), 3).map(([n, d]) => Q.dvFact({ n, d }))]; },
+    return [...P.map(([n, d]) => Q.dvExactPic({ n, d })), dvExactQ(A), dvExactQ(B), ...pkF(DVW_FACT.filter(x => !used.has(key(x)) && x[0] <= 60), 3).map(([n, d], i) => i === 1 ? Q.dvFact({ n, d }) : dvBal(n, d))]; },
   () => [...pkF(DVW_REM.filter(([n]) => n <= 40), 4).map(([n, d]) => Q.dvRem({ n, d })), ...pkF(DVW_REM.filter(([n]) => n > 40), 4).map(([n, d]) => Q.dvRem({ n, d })), ...[0, 1].map(() => Q.ixMatch({ q: 'จับคู่การหารกับคำตอบ', pairs: pkF(DVW_LET, 4).map(([n, d]) => [`${n} ÷ ${d}`, n % d ? `${Math.floor(n / d)} เศษ ${n % d}` : String(n / d)]) }))],
   () => pkF(DVW_CMP1, 10).map(([l, r]) => Q.dvCmp({ l, r })),
   () => [...pkF(DVW_CMP2, 8).map(([l, r]) => Q.dvCmp({ l, r })), ...pkF(DVW_CMP1, 2).map(([l, r]) => Q.dvCmp({ l, r }))],

@@ -6262,3 +6262,47 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .rj1-end{display:flex;flex-direction:row;align-items:center;gap:14px;font-size:17px;line-height:1.3;color:#2B2550;animation:rj1In .5s ease-out}
 .rj1-stars{display:flex;gap:6px}.rj1-stars i{font-style:normal;font-size:38px;line-height:1;color:#E3DEF3;animation:rj1Pop .5s ease-out backwards}.rj1-stars i.on{color:#FFC93C;text-shadow:0 2px 0 #E0A800}
 @media (prefers-reduced-motion:reduce){.rj1-card.in,.rj1-card.shake,.rj1-pic.in,.rj1-pic.hit svg,.rj1-fly,.rj1-combo.show{animation:none}.rj1-combo.show{opacity:1;transform:none}}
+/* v505 ลูกเล่น: นักสืบหาที่ผิด (funSpot) */
+.fun-case > .fun-q{font-size:clamp(18px,2cqw,22px);font-weight:700;color:#6B6390}
+.fun-sol{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:min(520px,100%)}
+.fun-sol > .fun-ln{justify-content:flex-start;font-size:clamp(24px,2.9cqw,32px);font-weight:800;padding:10px 22px;min-height:62px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #E7E1F6,0 3px 0 #E7E1F6}
+.fun-sol > .fun-ln.first{background:#F6F3FF;box-shadow:none;cursor:default;color:#4A4270}
+.fun-sol > .fun-ln.fine{box-shadow:inset 0 0 0 2px #BFE6CD;color:#3E8A5C}
+.fun-sol > .fun-ln.bad{background:#FFF1EE;box-shadow:inset 0 0 0 2.5px #E5604A;color:#B4321E;text-decoration:line-through;text-decoration-thickness:3px}
+.fun-fix{align-self:stretch;margin:-2px 0 2px;padding:6px 22px;border-radius:12px;background:#E6F7EC;color:#1B6B3A;font-size:clamp(20px,2.4cqw,27px);font-weight:800;animation:rj1In .45s ease-out}
+.fun-case .rj1-stamp{font-size:20px}
+/* v505 ลูกเล่นในเกม: คอมโบ · ตัวเลขลอย · รอบแก้ตัว · บอส */
+.mid{position:relative}
+.fun-combo{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) scale(0);background:#FF7A45;color:#fff;font-weight:800;font-size:16px;padding:4px 14px;border-radius:999px;box-shadow:0 3px 0 #D9572A;white-space:nowrap;pointer-events:none;opacity:0}
+.fun-combo.on{opacity:1;transform:translateX(-50%) scale(1);transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.fun-combo.hot{background:linear-gradient(90deg,#FF7A45,#FFB020);animation:funHot .9s ease-in-out infinite alternate}
+@keyframes funHot{from{box-shadow:0 3px 0 #D9572A,0 0 0 0 rgba(255,150,40,.5)}to{box-shadow:0 3px 0 #D9572A,0 0 0 8px rgba(255,150,40,0)}}
+.fun-combo.bump{animation:funBumpK .45s ease-out}
+@keyframes funBumpK{0%{transform:translateX(-50%) scale(.6)}60%{transform:translateX(-50%) scale(1.25)}100%{transform:translateX(-50%) scale(1)}}
+.fun-pop{position:absolute;left:50%;top:30%;transform:translate(-50%,0);font-weight:900;font-size:34px;color:#FFB800;text-shadow:0 2px 0 #C98A00,0 0 12px rgba(255,255,255,.9);pointer-events:none;white-space:nowrap;z-index:9;animation:funPop 1.2s ease-out forwards}
+.fun-pop.dmg{color:#fff;font-size:38px;text-shadow:0 3px 0 #B4321E,0 0 0 #000;-webkit-text-stroke:2px #E5484D}
+.fun-pop.crit{color:#FFE14D;font-size:44px;-webkit-text-stroke:2px #D9572A;text-shadow:0 4px 0 #9C3B12}
+@keyframes funPop{0%{transform:translate(-50%,10px) scale(.5);opacity:0}15%{transform:translate(-50%,0) scale(1.2);opacity:1}30%{transform:translate(-50%,-6px) scale(1)}100%{transform:translate(-50%,-70px) scale(1);opacity:0}}
+.fun-retry{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;height:100%}
+.fun-retry h2{margin:0;font-size:clamp(30px,4cqw,44px);color:#2B2550}
+.fun-retry p{margin:0;font-size:20px;color:#5B5380}
+.fun-retry .fun-badge{font-size:16px;font-weight:800;color:#fff;background:#7C6CE0;padding:6px 16px;border-radius:999px;letter-spacing:.02em}
+.qwrap.fun-r .stage-card{box-shadow:inset 0 0 0 3px #FFB020,0 6px 20px rgba(43,37,80,.12)}
+.fun-rtag{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#FFB020;color:#5A3A00;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;z-index:3}
+.boss-fig.fun-angry svg{filter:drop-shadow(0 0 10px rgba(229,72,77,.75)) saturate(1.25)}
+.fun-rage{position:absolute;left:0;bottom:calc(100% + 6px);transform-origin:left bottom;background:#E5484D;color:#fff;font-weight:900;font-size:22px;padding:6px 16px;border-radius:12px;box-shadow:0 4px 0 #A42A2E;white-space:nowrap;z-index:9;pointer-events:none;animation:funRage 2.2s ease-out forwards}
+@keyframes funRage{0%{transform:scale(.3) rotate(-8deg);opacity:0}12%{transform:scale(1.15) rotate(3deg);opacity:1}22%{transform:scale(1) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.fun-pop,.fun-rage,.fun-combo.hot,.fun-combo.bump,.fun-fix{animation:none}}
+.dmg.fun-crit{font-size:34px;color:#FFE14D;-webkit-text-stroke:1.5px #D9572A;text-shadow:0 4px 0 #9C3B12;white-space:nowrap}
+.boss-card.fun-flash{animation:funFlash .5s ease-out}
+@keyframes funFlash{0%{box-shadow:0 0 0 0 rgba(255,210,60,.0)}30%{box-shadow:0 0 0 6px rgba(255,210,60,.85),0 0 30px rgba(255,190,40,.8)}100%{box-shadow:0 0 0 0 rgba(255,210,60,0)}}
+.fun-retry .actions .btn{white-space:nowrap}
+.qwrap.fun-r .stage-card{position:relative}
+
+/* v506 สูตรคูณบรรทัดที่หายไป (mtGap) */
+.mtgap{flex-direction:column;align-items:center;gap:18px}
+.mtgap-t{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 28px;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(43,37,80,.08)}
+.mtgap-l{font-size:clamp(26px,3cqw,34px);font-weight:700;color:#8E86B0;letter-spacing:.02em}
+.mtgap-l b{color:#3A7BD5}
+.mtgap-l.on{font-size:clamp(40px,4.8cqw,56px);color:#2B2550;padding:4px 16px;border-radius:14px;background:#FFF6D9;box-shadow:inset 0 0 0 2.5px #F5C451}
+.mtgap-l.on.ok{background:#E6F7EC;box-shadow:inset 0 0 0 2.5px #3FAE5A}

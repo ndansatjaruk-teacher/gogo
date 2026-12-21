@@ -301,4 +301,5 @@ app/colflip.js
 app/rootfix.js
 app/mulfix.js
 app/termcol.js
+app/fun.js
 app/app.js

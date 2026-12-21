@@ -259,6 +259,28 @@ Object.assign(Q, {
       sky.reveal = () => done(balls[opts.indexOf(p)]);
       bd.append(h('div', { class: 'colstack' }, head, sky)); } };
   },
+  /* v506 (ผู้ใช้ขอ ลูกเล่นลูกโป่ง): ข้อเดียว แตะลูกโป่งคำตอบ แบบทั่วไป — op ×/÷, ตัวลวง near */
+  balOne({ a, op, b, ans, near, hint, say: sy, sig }) { const opts = shuffle([ans, ...[...new Set(near.filter(v => v >= 0 && v !== ans))].slice(0, 3)]);
+    return { prompt: `${a} ${op} ${b} = ?  <small>แตะลูกโป่งที่เป็นคำตอบ</small>`, say: sy || `${a} ${op === '÷' ? 'หารด้วย' : 'คูณ'} ${b} เท่ากับเท่าไร`, __sig: sig || `bal ${a}${op}${b}`, mount(bd, ctx) {
+      const head = h('div', { class: 'fbig p4big mt-big', html: `${a} <span class="fop">${op}</span> ${b} <span class="fop">=</span> <span class="fsign">?</span>` }), sky = h('div', { class: 'mtsky ia rvl mtone' });
+      const done = bl => { bl.classList.add('pop'); popConfetti(bl); head.querySelector('.fsign').textContent = ans; };
+      const balls = opts.map((v, i) => { const bl = h('button', { class: 'mtball c' + i, style: { animationDelay: (i * .35) + 's' } }, h('span', null, String(v)));
+        bl.onclick = e => { e.stopPropagation(); if (sky.classList.contains('ia-off') || bl.disabled) return;
+          if (v === ans) { done(bl); sfx.pop(3); sky.classList.add('ia-off'); ctx.check(true); } else { bl.classList.remove('bad'); void bl.offsetWidth; bl.classList.add('bad', 'off'); bl.disabled = true; ctx.check(false, hint); } };
+        sky.append(bl); return bl; });
+      sky.reveal = () => done(balls[opts.indexOf(ans)]); bd.append(h('div', { class: 'colstack' }, head, sky)); } };
+  },
+  /* v506 (ผู้ใช้ขอ): แทนตารางเติมสูตรคูณ — สูตรคูณ 3 บรรทัดติดกัน บรรทัดกลางหาย ตัวใหญ่ แตะลูกโป่งคำตอบ */
+  mtGap({ n, k }) { const p = n * k, q = `สูตรคูณแม่ ${n} บรรทัดที่หายไป`, opts = shuffle([p, ...[...new Set([p + n, p - n, p + 1, p - 1, p + 10].filter(v => v > 0 && v !== p))].slice(0, 3)]);
+    return { prompt: q, say: `${q} ${n} คูณ ${k} เท่ากับเท่าไร`, __sig: 'mtg ' + mtKey(n, k), mount(bd, ctx) { const ln = (kk, hide) => h('div', { class: 'mtgap-l' + (hide ? ' on' : ''), html: `${n} <span class="fop">×</span> ${kk} <span class="fop">=</span> ${hide ? '<span class="fsign">?</span>' : `<b>${n * kk}</b>`}` });
+      const mid = ln(k, 1), sky = h('div', { class: 'mtsky ia rvl mtone' }), done = bl => { bl.classList.add('pop'); popConfetti(bl); mid.querySelector('.fsign').textContent = p; mid.classList.add('ok'); };
+      const balls = opts.map((v, i) => { const bl = h('button', { class: 'mtball c' + i, style: { animationDelay: (i * .35) + 's' } }, h('span', null, String(v)));
+        bl.onclick = e => { e.stopPropagation(); if (sky.classList.contains('ia-off') || bl.disabled) return;
+          if (v === p) { done(bl); sfx.pop(3); sky.classList.add('ia-off'); ctx.check(true); } else { bl.classList.remove('bad'); void bl.offsetWidth; bl.classList.add('bad', 'off'); bl.disabled = true; ctx.check(false, `${n} × ${k - 1} = ${n * (k - 1)} แล้วเพิ่มอีก ${n}`); } };
+        sky.append(bl); return bl; });
+      sky.reveal = () => done(balls[opts.indexOf(p)]);
+      bd.append(h('div', { class: 't6-q p4-q p2q mtgap' }, h('div', { class: 'mtgap-t' }, ln(k - 1), mid, ln(k + 1)), sky)); } };
+  },
   /* skip counting on a number line */
   mtSkip({ n, k = 8, blanks }) { const q = `นับเพิ่มทีละ ${n} แล้วเติมจำนวนที่หายไป`;
     return { prompt: q, say: q, mount(bd, ctx) { let bi = 0; const seq = h('div', { class: 'mtseq' }), slot = h('div');
@@ -295,9 +317,14 @@ Object.assign(Q, {
 const mtMatchQ = facts => Q.ixMatch({ q: 'จับคู่สูตรคูณกับผลคูณ', pairs: facts.map(([a, b]) => [`${a} × ${b}`, String(a * b)]) });
 /* unique products for matching */
 const mtUniq = (tables, n) => { const out = [], seen = new Set(); for (const f of mtFacts(tables, 40)) { const p = f[0] * f[1]; if (!seen.has(p)) { seen.add(p); out.push(f); } if (out.length >= n) break; } return out; };
-const mtTableGame = tabs => () => { const [t1, t2] = tabs, bl = (n) => shuffle(range(2, 11)).slice(0, 3).sort((x, y) => x - y);
-  return [Q.mtFill({ n: t1, ks: range(1, 12), blanks: bl(t1) }), ...(t2 ? [Q.mtFill({ n: t2, ks: range(1, 12), blanks: bl(t2) })] : []),
-    Q.mtPop({ facts: mtFacts(tabs, 5) }), ...mtFacts(tabs, 2).map(([a, b]) => Q.mtFact({ a, b })), mtMatchQ(mtUniq(tabs, 4)), Q.mtSkip({ n: pick(tabs), k: 8, blanks: shuffle(range(2, 8)).slice(0, 3).sort((x, y) => x - y) })]; };
+/* v506 (ผู้ใช้ขอ): เกมผ่านด่านสูตรคูณ = ถามรวมทุกแม่ของด่าน ~15 ข้อ ปนกัน (ไม่มีลูกโป่งจับเวลา — ย้ายไปท้ายแต่ละแม่ในหน้าเนื้อหา) */
+const MTX_ST = [['มี{o} {a} {g} {g}ละ {b} {u} มี{o}ทั้งหมดกี่{u}', ['ส้ม', 'ถุง', 'ผล'], ['ดินสอ', 'กล่อง', 'แท่ง'], ['ไข่', 'แผง', 'ฟอง'], ['ขนม', 'จาน', 'ชิ้น']], ['ครูจัดนักเรียน {a} แถว แถวละ {b} คน มีนักเรียนทั้งหมดกี่คน'], ['ซื้อ{o} {a} {g} {g}ละ {b} บาท ต้องจ่ายเงินกี่บาท', ['สมุด', 'เล่ม'], ['นม', 'กล่อง'], ['ปากกา', 'ด้าม']]];
+const mtxStory = (a, b) => { const [tp, ...vs] = pick(MTX_ST), v = vs.length ? pick(vs) : [], [o, g, u] = v;
+  const text = tp.replace(/\{o\}/g, o || '').replace(/\{g\}/g, g || '').replace(/\{u\}/g, u || '').replace('{a}', a).replace('{b}', b); return Q.mtStory({ text, a, b, unit: u || (/บาท/.test(tp) ? 'บาท' : 'คน') }); };
+const mtTableGame = tabs => () => { const bl = () => shuffle(range(2, 11)).slice(0, 3).sort((x, y) => x - y), F = mtFacts(tabs, 12);
+  const one = F.slice(0, 6).map(([a, b]) => Q.mtOne({ a, b })), typ = F.slice(6, 10).map(([a, b]) => Q.mtFact({ a, b })), oth = shuffle([(t => Q.mtGap({ n: t, k: rnd(3, 11) }))(pick(tabs)),
+    Q.mtSkip({ n: pick(tabs), k: 8, blanks: shuffle(range(2, 8)).slice(0, 3).sort((x, y) => x - y) }), ...F.slice(10, 12).map(([a, b]) => { const t = tabs.includes(b) ? b : a, k = t === b ? a : b; return mtxStory(Math.min(k, 9) || 2, t); })]);
+  const out = []; for (let i = 0; i < 6; i++) { out.push(one[i]); if (typ[i]) out.push(typ[i]); if (i % 2 && oth.length) out.push(oth.shift()); } return [...out, ...oth, mtMatchQ(mtUniq(tabs, 4))]; }; /* สลับชนิดข้อให้ปนกัน — จับคู่ไว้ท้าย */
 
 /* ---------- data: practice ---------- */
 const MTW_PIC = [{ g: 7, s: 4, e: 'orange', what: 'ส้ม', grp: 'ถุง', unit: 'ผล' }, { g: 6, s: 3, e: 'watermelon', what: 'แตงโม', grp: 'จาน', unit: 'ชิ้น' }, { g: 5, s: 2, e: 'flower', what: 'ดอกทานตะวัน', grp: 'ตะกร้า', unit: 'ดอก' },
@@ -369,7 +396,7 @@ const LESSONS_P2C5 = [
       'คูณ 1 ได้จำนวนเดิม · คูณ 0 ได้ 0'))),
      pexStep('ตัวอย่างทีละขั้น', 'ตัวอย่างทีละขั้น', [['① 6 × 1', '6 กลุ่ม กลุ่มละ 1 → 1, 2, 3, 4, 5, 6', mtGroupsSVG(6, 1, 'orange')], ['② ผล', '6 × 1 = <b>6</b>', null], ['③ 6 × 0', '6 กลุ่ม กลุ่มละ 0 → ไม่มีเลย', mtGroupsSVG(6, 0, 'orange')], ['④ ผล', '6 × 0 = <b>0</b>', null]], '6 × 1 = <b>6</b> · 6 × 0 = <b>0</b>'),
      T('ลองเอง: จานละ 0 จานละ 1', 'ลองเอง จานละศูนย์ จานละหนึ่ง', el => el.append(simMtZero()))],
-    () => [...pkF(MTW_01, 3).map(([a, b]) => Q.mtFact({ a, b, e: 'apple' })), Q.mtPop({ facts: pkF(MTW_01, 5) }), Q.ixGroup({ q: 'แตะการ์ด แล้วแตะกล่องที่ใช่', bins: ['ผลคูณเป็น 0', 'ผลคูณเท่ากับจำนวนเดิม'], items: pkF(MTW_01, 6).map(([a, b]) => ({ label: `${a} × ${b}`, bin: a && b ? 1 : 0, why: a && b ? 'คูณด้วย 1 ได้จำนวนเดิม' : 'มี 0 เป็นตัวคูณ ผลคูณเป็น 0' })) })]),
+    () => [...pkF(MTW_01, 3).map(([a, b]) => Q.mtFact({ a, b, e: 'apple' })), ...pkF(MTW_01, 3).map(([a, b]) => Q.mtOne({ a, b })) /* v506: ลูกโป่งทีละข้อแทนจับเวลา */, Q.ixGroup({ q: 'แตะการ์ด แล้วแตะกล่องที่ใช่', bins: ['ผลคูณเป็น 0', 'ผลคูณเท่ากับจำนวนเดิม'], items: pkF(MTW_01, 6).map(([a, b]) => ({ label: `${a} × ${b}`, bin: a && b ? 1 : 0, why: a && b ? 'คูณด้วย 1 ได้จำนวนเดิม' : 'มี 0 เป็นตัวคูณ ผลคูณเป็น 0' })) })]),
   L2X(4, 'หาดแม่สองห้าสิบ', 'การคูณจำนวนหนึ่งหลักกับจำนวนหนึ่งหลัก (1)', 'แม่ 2 · 5 · 10', 'ท่องและใช้สูตรคูณแม่ 2 แม่ 5 และแม่ 10',
     [...mtTablePages([2, 5, 10], 'รู้จัก<b>สูตรคูณ</b> แม่ 2 แม่ 5 แม่ 10'), mtBuildWalk(2, 'cookie'), ...[2, 5, 10].flatMap(mtTablePractice)],
     mtTableGame([2, 5, 10])),
@@ -386,7 +413,7 @@ const LESSONS_P2C5 = [
       { fig: lbig('3 × 2 = 6 → 3 × 20 = 60'), name: 'วิธีลัด', text: 'คูณตัวหน้าด้วยสูตรคูณ แล้ว<b>เติม 0</b> ต่อท้าย' }], 'คูณเลขหน้า 0 ด้วยสูตรคูณ แล้วเติม 0'),
      pexStep('ตัวอย่างทีละขั้น: 4 × 30', 'ตัวอย่างทีละขั้น', [['① 30 คือ', '3 สิบ', mtRodsSVG(1, 3, 0)], ['② 4 กลุ่ม', '4 กลุ่ม กลุ่มละ 3 สิบ', mtRodsSVG(4, 3, 0)], ['③ สูตรคูณ', '4 × 3 = 12 → 12 สิบ', null], ['④ ตอบ', '12 สิบ = <b>120</b>', null]], '4 × 30 = <b>120</b>'),
      T('ลองเอง: เพิ่มกลุ่ม เพิ่มสิบ', 'ลองเอง เพิ่มกลุ่ม เพิ่มสิบ', el => el.append(simMtTens()))],
-    () => pkF(MTW_TENS, 5).map(([a, t]) => Q.mtTens({ a, t }))),
+    () => pkF(MTW_TENS, 6).map(([a, t], i) => i % 2 ? Q.balOne({ a, op: '×', b: t, ans: a * t, near: [a * t + t, a * t - t, a * t + 10, a * (t / 10), a * t * 10 > 999 ? a * t + 20 : a * t * 10], hint: `${a} × ${t / 10} สิบ = ${a * t / 10} สิบ`, sig: 'mtt ' + a + 'x' + t }) : Q.mtTens({ a, t }))), /* v506: สลับลูกโป่ง */
   L2X(9, 'หาดตั้งคูณ', 'การคูณจำนวนหนึ่งหลักกับจำนวนสองหลัก โดยการตั้งคูณ (1)', 'ตั้งคูณ (1)', 'หาผลคูณของจำนวนหนึ่งหลักกับจำนวนสองหลักโดยการตั้งคูณ (ไม่มีการทด)',
     [...learnStep('การ<b>ตั้งคูณ</b>', 'การตั้งคูณ', [
       { fig: `<div class="mtcolwrap">${mtColHTML(23, 3, { q: 1 })}</div>`, name: 'ตั้งให้ตรงหลัก', text: 'ตัวคูณหนึ่งหลักอยู่ใต้หลักหน่วย' },
@@ -424,6 +451,7 @@ const LESSONS_P2C5 = [
    แตะลูกโป่ง (ถูก → แตกเป็นกระดาษสี) สลับกับพิมพ์คำตอบทุกข้อที่ 4 · ข้อที่ยังจำไม่แม่น (SAVE.mt) ถูกสุ่มบ่อยกว่า */
 const mtTest40 = () => { const F = [], seen = new Set(); mtFacts(range(2, 10), 120).forEach(f => { const k = mtKey(...f); if (f[0] > 1 && f[1] > 1 && !seen.has(k)) { seen.add(k); F.push(f); } });
   return F.slice(0, 40).map(([a, b], i) => i % 4 === 3 ? Object.assign(Q.mtFact({ a, b }), { __sig: 'mtf ' + mtKey(a, b) }) : Q.mtOne({ a, b })); };
+LESSONS_P2C5.forEach(L => { if (L.id >= 924 && L.id <= 927) { L.gameN = 15; L.gameRaw = true; } }); /* v506: เกมรวมทุกแม่ ~15 ข้อ */
 LESSONS_P2C5.splice(7, 0, { id: 938, bonus: true, place: 'ลานทดสอบสูตรคูณ', title: 'ด่านพิเศษ: ทดสอบสูตรคูณ 40 ข้อ', short: 'ทดสอบสูตรคูณ', tone: 'yellow', learned: true, noTeach: true, gameN: 40,
   goal: 'ทดสอบสูตรคูณแม่ 2 ถึงแม่ 10 จำนวน 40 ข้อ คละทุกแม่ — แตะลูกโป่งที่เป็นคำตอบ หรือพิมพ์คำตอบ ข้อที่ยังจำไม่แม่นจะถูกถามบ่อยขึ้น',
   teach: [], game: mtTest40 });
