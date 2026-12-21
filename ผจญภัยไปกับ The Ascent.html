@@ -6269,6 +6269,50 @@ body[data-world=polar] .mi-card.fc .f{background:linear-gradient(180deg,#E8F3FD,
 .rj1-end{display:flex;flex-direction:row;align-items:center;gap:14px;font-size:17px;line-height:1.3;color:#2B2550;animation:rj1In .5s ease-out}
 .rj1-stars{display:flex;gap:6px}.rj1-stars i{font-style:normal;font-size:38px;line-height:1;color:#E3DEF3;animation:rj1Pop .5s ease-out backwards}.rj1-stars i.on{color:#FFC93C;text-shadow:0 2px 0 #E0A800}
 @media (prefers-reduced-motion:reduce){.rj1-card.in,.rj1-card.shake,.rj1-pic.in,.rj1-pic.hit svg,.rj1-fly,.rj1-combo.show{animation:none}.rj1-combo.show{opacity:1;transform:none}}
+/* v505 ลูกเล่น: นักสืบหาที่ผิด (funSpot) */
+.fun-case > .fun-q{font-size:clamp(18px,2cqw,22px);font-weight:700;color:#6B6390}
+.fun-sol{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:min(520px,100%)}
+.fun-sol > .fun-ln{justify-content:flex-start;font-size:clamp(24px,2.9cqw,32px);font-weight:800;padding:10px 22px;min-height:62px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #E7E1F6,0 3px 0 #E7E1F6}
+.fun-sol > .fun-ln.first{background:#F6F3FF;box-shadow:none;cursor:default;color:#4A4270}
+.fun-sol > .fun-ln.fine{box-shadow:inset 0 0 0 2px #BFE6CD;color:#3E8A5C}
+.fun-sol > .fun-ln.bad{background:#FFF1EE;box-shadow:inset 0 0 0 2.5px #E5604A;color:#B4321E;text-decoration:line-through;text-decoration-thickness:3px}
+.fun-fix{align-self:stretch;margin:-2px 0 2px;padding:6px 22px;border-radius:12px;background:#E6F7EC;color:#1B6B3A;font-size:clamp(20px,2.4cqw,27px);font-weight:800;animation:rj1In .45s ease-out}
+.fun-case .rj1-stamp{font-size:20px}
+/* v505 ลูกเล่นในเกม: คอมโบ · ตัวเลขลอย · รอบแก้ตัว · บอส */
+.mid{position:relative}
+.fun-combo{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%) scale(0);background:#FF7A45;color:#fff;font-weight:800;font-size:16px;padding:4px 14px;border-radius:999px;box-shadow:0 3px 0 #D9572A;white-space:nowrap;pointer-events:none;opacity:0}
+.fun-combo.on{opacity:1;transform:translateX(-50%) scale(1);transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.fun-combo.hot{background:linear-gradient(90deg,#FF7A45,#FFB020);animation:funHot .9s ease-in-out infinite alternate}
+@keyframes funHot{from{box-shadow:0 3px 0 #D9572A,0 0 0 0 rgba(255,150,40,.5)}to{box-shadow:0 3px 0 #D9572A,0 0 0 8px rgba(255,150,40,0)}}
+.fun-combo.bump{animation:funBumpK .45s ease-out}
+@keyframes funBumpK{0%{transform:translateX(-50%) scale(.6)}60%{transform:translateX(-50%) scale(1.25)}100%{transform:translateX(-50%) scale(1)}}
+.fun-pop{position:absolute;left:50%;top:30%;transform:translate(-50%,0);font-weight:900;font-size:34px;color:#FFB800;text-shadow:0 2px 0 #C98A00,0 0 12px rgba(255,255,255,.9);pointer-events:none;white-space:nowrap;z-index:9;animation:funPop 1.2s ease-out forwards}
+.fun-pop.dmg{color:#fff;font-size:38px;text-shadow:0 3px 0 #B4321E,0 0 0 #000;-webkit-text-stroke:2px #E5484D}
+.fun-pop.crit{color:#FFE14D;font-size:44px;-webkit-text-stroke:2px #D9572A;text-shadow:0 4px 0 #9C3B12}
+@keyframes funPop{0%{transform:translate(-50%,10px) scale(.5);opacity:0}15%{transform:translate(-50%,0) scale(1.2);opacity:1}30%{transform:translate(-50%,-6px) scale(1)}100%{transform:translate(-50%,-70px) scale(1);opacity:0}}
+.fun-retry{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;height:100%}
+.fun-retry h2{margin:0;font-size:clamp(30px,4cqw,44px);color:#2B2550}
+.fun-retry p{margin:0;font-size:20px;color:#5B5380}
+.fun-retry .fun-badge{font-size:16px;font-weight:800;color:#fff;background:#7C6CE0;padding:6px 16px;border-radius:999px;letter-spacing:.02em}
+.qwrap.fun-r .stage-card{box-shadow:inset 0 0 0 3px #FFB020,0 6px 20px rgba(43,37,80,.12)}
+.fun-rtag{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#FFB020;color:#5A3A00;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;z-index:3}
+.boss-fig.fun-angry svg{filter:drop-shadow(0 0 10px rgba(229,72,77,.75)) saturate(1.25)}
+.fun-rage{position:absolute;left:0;bottom:calc(100% + 6px);transform-origin:left bottom;background:#E5484D;color:#fff;font-weight:900;font-size:22px;padding:6px 16px;border-radius:12px;box-shadow:0 4px 0 #A42A2E;white-space:nowrap;z-index:9;pointer-events:none;animation:funRage 2.2s ease-out forwards}
+@keyframes funRage{0%{transform:scale(.3) rotate(-8deg);opacity:0}12%{transform:scale(1.15) rotate(3deg);opacity:1}22%{transform:scale(1) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.fun-pop,.fun-rage,.fun-combo.hot,.fun-combo.bump,.fun-fix{animation:none}}
+.dmg.fun-crit{font-size:34px;color:#FFE14D;-webkit-text-stroke:1.5px #D9572A;text-shadow:0 4px 0 #9C3B12;white-space:nowrap}
+.boss-card.fun-flash{animation:funFlash .5s ease-out}
+@keyframes funFlash{0%{box-shadow:0 0 0 0 rgba(255,210,60,.0)}30%{box-shadow:0 0 0 6px rgba(255,210,60,.85),0 0 30px rgba(255,190,40,.8)}100%{box-shadow:0 0 0 0 rgba(255,210,60,0)}}
+.fun-retry .actions .btn{white-space:nowrap}
+.qwrap.fun-r .stage-card{position:relative}
+
+/* v506 สูตรคูณบรรทัดที่หายไป (mtGap) */
+.mtgap{flex-direction:column;align-items:center;gap:18px}
+.mtgap-t{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 28px;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(43,37,80,.08)}
+.mtgap-l{font-size:clamp(26px,3cqw,34px);font-weight:700;color:#8E86B0;letter-spacing:.02em}
+.mtgap-l b{color:#3A7BD5}
+.mtgap-l.on{font-size:clamp(40px,4.8cqw,56px);color:#2B2550;padding:4px 16px;border-radius:14px;background:#FFF6D9;box-shadow:inset 0 0 0 2.5px #F5C451}
+.mtgap-l.on.ok{background:#E6F7EC;box-shadow:inset 0 0 0 2.5px #3FAE5A}
 </style></head>
 <body><div id="app"></div>
 <script>'use strict';
@@ -22933,6 +22977,28 @@ Object.assign(Q, {
       sky.reveal = () => done(balls[opts.indexOf(p)]);
       bd.append(h('div', { class: 'colstack' }, head, sky)); } };
   },
+  /* v506 (ผู้ใช้ขอ ลูกเล่นลูกโป่ง): ข้อเดียว แตะลูกโป่งคำตอบ แบบทั่วไป — op ×/÷, ตัวลวง near */
+  balOne({ a, op, b, ans, near, hint, say: sy, sig }) { const opts = shuffle([ans, ...[...new Set(near.filter(v => v >= 0 && v !== ans))].slice(0, 3)]);
+    return { prompt: `${a} ${op} ${b} = ?  <small>แตะลูกโป่งที่เป็นคำตอบ</small>`, say: sy || `${a} ${op === '÷' ? 'หารด้วย' : 'คูณ'} ${b} เท่ากับเท่าไร`, __sig: sig || `bal ${a}${op}${b}`, mount(bd, ctx) {
+      const head = h('div', { class: 'fbig p4big mt-big', html: `${a} <span class="fop">${op}</span> ${b} <span class="fop">=</span> <span class="fsign">?</span>` }), sky = h('div', { class: 'mtsky ia rvl mtone' });
+      const done = bl => { bl.classList.add('pop'); popConfetti(bl); head.querySelector('.fsign').textContent = ans; };
+      const balls = opts.map((v, i) => { const bl = h('button', { class: 'mtball c' + i, style: { animationDelay: (i * .35) + 's' } }, h('span', null, String(v)));
+        bl.onclick = e => { e.stopPropagation(); if (sky.classList.contains('ia-off') || bl.disabled) return;
+          if (v === ans) { done(bl); sfx.pop(3); sky.classList.add('ia-off'); ctx.check(true); } else { bl.classList.remove('bad'); void bl.offsetWidth; bl.classList.add('bad', 'off'); bl.disabled = true; ctx.check(false, hint); } };
+        sky.append(bl); return bl; });
+      sky.reveal = () => done(balls[opts.indexOf(ans)]); bd.append(h('div', { class: 'colstack' }, head, sky)); } };
+  },
+  /* v506 (ผู้ใช้ขอ): แทนตารางเติมสูตรคูณ — สูตรคูณ 3 บรรทัดติดกัน บรรทัดกลางหาย ตัวใหญ่ แตะลูกโป่งคำตอบ */
+  mtGap({ n, k }) { const p = n * k, q = `สูตรคูณแม่ ${n} บรรทัดที่หายไป`, opts = shuffle([p, ...[...new Set([p + n, p - n, p + 1, p - 1, p + 10].filter(v => v > 0 && v !== p))].slice(0, 3)]);
+    return { prompt: q, say: `${q} ${n} คูณ ${k} เท่ากับเท่าไร`, __sig: 'mtg ' + mtKey(n, k), mount(bd, ctx) { const ln = (kk, hide) => h('div', { class: 'mtgap-l' + (hide ? ' on' : ''), html: `${n} <span class="fop">×</span> ${kk} <span class="fop">=</span> ${hide ? '<span class="fsign">?</span>' : `<b>${n * kk}</b>`}` });
+      const mid = ln(k, 1), sky = h('div', { class: 'mtsky ia rvl mtone' }), done = bl => { bl.classList.add('pop'); popConfetti(bl); mid.querySelector('.fsign').textContent = p; mid.classList.add('ok'); };
+      const balls = opts.map((v, i) => { const bl = h('button', { class: 'mtball c' + i, style: { animationDelay: (i * .35) + 's' } }, h('span', null, String(v)));
+        bl.onclick = e => { e.stopPropagation(); if (sky.classList.contains('ia-off') || bl.disabled) return;
+          if (v === p) { done(bl); sfx.pop(3); sky.classList.add('ia-off'); ctx.check(true); } else { bl.classList.remove('bad'); void bl.offsetWidth; bl.classList.add('bad', 'off'); bl.disabled = true; ctx.check(false, `${n} × ${k - 1} = ${n * (k - 1)} แล้วเพิ่มอีก ${n}`); } };
+        sky.append(bl); return bl; });
+      sky.reveal = () => done(balls[opts.indexOf(p)]);
+      bd.append(h('div', { class: 't6-q p4-q p2q mtgap' }, h('div', { class: 'mtgap-t' }, ln(k - 1), mid, ln(k + 1)), sky)); } };
+  },
   /* skip counting on a number line */
   mtSkip({ n, k = 8, blanks }) { const q = `นับเพิ่มทีละ ${n} แล้วเติมจำนวนที่หายไป`;
     return { prompt: q, say: q, mount(bd, ctx) { let bi = 0; const seq = h('div', { class: 'mtseq' }), slot = h('div');
@@ -22969,9 +23035,14 @@ Object.assign(Q, {
 const mtMatchQ = facts => Q.ixMatch({ q: 'จับคู่สูตรคูณกับผลคูณ', pairs: facts.map(([a, b]) => [`${a} × ${b}`, String(a * b)]) });
 /* unique products for matching */
 const mtUniq = (tables, n) => { const out = [], seen = new Set(); for (const f of mtFacts(tables, 40)) { const p = f[0] * f[1]; if (!seen.has(p)) { seen.add(p); out.push(f); } if (out.length >= n) break; } return out; };
-const mtTableGame = tabs => () => { const [t1, t2] = tabs, bl = (n) => shuffle(range(2, 11)).slice(0, 3).sort((x, y) => x - y);
-  return [Q.mtFill({ n: t1, ks: range(1, 12), blanks: bl(t1) }), ...(t2 ? [Q.mtFill({ n: t2, ks: range(1, 12), blanks: bl(t2) })] : []),
-    Q.mtPop({ facts: mtFacts(tabs, 5) }), ...mtFacts(tabs, 2).map(([a, b]) => Q.mtFact({ a, b })), mtMatchQ(mtUniq(tabs, 4)), Q.mtSkip({ n: pick(tabs), k: 8, blanks: shuffle(range(2, 8)).slice(0, 3).sort((x, y) => x - y) })]; };
+/* v506 (ผู้ใช้ขอ): เกมผ่านด่านสูตรคูณ = ถามรวมทุกแม่ของด่าน ~15 ข้อ ปนกัน (ไม่มีลูกโป่งจับเวลา — ย้ายไปท้ายแต่ละแม่ในหน้าเนื้อหา) */
+const MTX_ST = [['มี{o} {a} {g} {g}ละ {b} {u} มี{o}ทั้งหมดกี่{u}', ['ส้ม', 'ถุง', 'ผล'], ['ดินสอ', 'กล่อง', 'แท่ง'], ['ไข่', 'แผง', 'ฟอง'], ['ขนม', 'จาน', 'ชิ้น']], ['ครูจัดนักเรียน {a} แถว แถวละ {b} คน มีนักเรียนทั้งหมดกี่คน'], ['ซื้อ{o} {a} {g} {g}ละ {b} บาท ต้องจ่ายเงินกี่บาท', ['สมุด', 'เล่ม'], ['นม', 'กล่อง'], ['ปากกา', 'ด้าม']]];
+const mtxStory = (a, b) => { const [tp, ...vs] = pick(MTX_ST), v = vs.length ? pick(vs) : [], [o, g, u] = v;
+  const text = tp.replace(/\{o\}/g, o || '').replace(/\{g\}/g, g || '').replace(/\{u\}/g, u || '').replace('{a}', a).replace('{b}', b); return Q.mtStory({ text, a, b, unit: u || (/บาท/.test(tp) ? 'บาท' : 'คน') }); };
+const mtTableGame = tabs => () => { const bl = () => shuffle(range(2, 11)).slice(0, 3).sort((x, y) => x - y), F = mtFacts(tabs, 12);
+  const one = F.slice(0, 6).map(([a, b]) => Q.mtOne({ a, b })), typ = F.slice(6, 10).map(([a, b]) => Q.mtFact({ a, b })), oth = shuffle([(t => Q.mtGap({ n: t, k: rnd(3, 11) }))(pick(tabs)),
+    Q.mtSkip({ n: pick(tabs), k: 8, blanks: shuffle(range(2, 8)).slice(0, 3).sort((x, y) => x - y) }), ...F.slice(10, 12).map(([a, b]) => { const t = tabs.includes(b) ? b : a, k = t === b ? a : b; return mtxStory(Math.min(k, 9) || 2, t); })]);
+  const out = []; for (let i = 0; i < 6; i++) { out.push(one[i]); if (typ[i]) out.push(typ[i]); if (i % 2 && oth.length) out.push(oth.shift()); } return [...out, ...oth, mtMatchQ(mtUniq(tabs, 4))]; }; /* สลับชนิดข้อให้ปนกัน — จับคู่ไว้ท้าย */
 
 /* ---------- data: practice ---------- */
 const MTW_PIC = [{ g: 7, s: 4, e: 'orange', what: 'ส้ม', grp: 'ถุง', unit: 'ผล' }, { g: 6, s: 3, e: 'watermelon', what: 'แตงโม', grp: 'จาน', unit: 'ชิ้น' }, { g: 5, s: 2, e: 'flower', what: 'ดอกทานตะวัน', grp: 'ตะกร้า', unit: 'ดอก' },
@@ -23043,7 +23114,7 @@ const LESSONS_P2C5 = [
       'คูณ 1 ได้จำนวนเดิม · คูณ 0 ได้ 0'))),
      pexStep('ตัวอย่างทีละขั้น', 'ตัวอย่างทีละขั้น', [['① 6 × 1', '6 กลุ่ม กลุ่มละ 1 → 1, 2, 3, 4, 5, 6', mtGroupsSVG(6, 1, 'orange')], ['② ผล', '6 × 1 = <b>6</b>', null], ['③ 6 × 0', '6 กลุ่ม กลุ่มละ 0 → ไม่มีเลย', mtGroupsSVG(6, 0, 'orange')], ['④ ผล', '6 × 0 = <b>0</b>', null]], '6 × 1 = <b>6</b> · 6 × 0 = <b>0</b>'),
      T('ลองเอง: จานละ 0 จานละ 1', 'ลองเอง จานละศูนย์ จานละหนึ่ง', el => el.append(simMtZero()))],
-    () => [...pkF(MTW_01, 3).map(([a, b]) => Q.mtFact({ a, b, e: 'apple' })), Q.mtPop({ facts: pkF(MTW_01, 5) }), Q.ixGroup({ q: 'แตะการ์ด แล้วแตะกล่องที่ใช่', bins: ['ผลคูณเป็น 0', 'ผลคูณเท่ากับจำนวนเดิม'], items: pkF(MTW_01, 6).map(([a, b]) => ({ label: `${a} × ${b}`, bin: a && b ? 1 : 0, why: a && b ? 'คูณด้วย 1 ได้จำนวนเดิม' : 'มี 0 เป็นตัวคูณ ผลคูณเป็น 0' })) })]),
+    () => [...pkF(MTW_01, 3).map(([a, b]) => Q.mtFact({ a, b, e: 'apple' })), ...pkF(MTW_01, 3).map(([a, b]) => Q.mtOne({ a, b })) /* v506: ลูกโป่งทีละข้อแทนจับเวลา */, Q.ixGroup({ q: 'แตะการ์ด แล้วแตะกล่องที่ใช่', bins: ['ผลคูณเป็น 0', 'ผลคูณเท่ากับจำนวนเดิม'], items: pkF(MTW_01, 6).map(([a, b]) => ({ label: `${a} × ${b}`, bin: a && b ? 1 : 0, why: a && b ? 'คูณด้วย 1 ได้จำนวนเดิม' : 'มี 0 เป็นตัวคูณ ผลคูณเป็น 0' })) })]),
   L2X(4, 'หาดแม่สองห้าสิบ', 'การคูณจำนวนหนึ่งหลักกับจำนวนหนึ่งหลัก (1)', 'แม่ 2 · 5 · 10', 'ท่องและใช้สูตรคูณแม่ 2 แม่ 5 และแม่ 10',
     [...mtTablePages([2, 5, 10], 'รู้จัก<b>สูตรคูณ</b> แม่ 2 แม่ 5 แม่ 10'), mtBuildWalk(2, 'cookie'), ...[2, 5, 10].flatMap(mtTablePractice)],
     mtTableGame([2, 5, 10])),
@@ -23060,7 +23131,7 @@ const LESSONS_P2C5 = [
       { fig: lbig('3 × 2 = 6 → 3 × 20 = 60'), name: 'วิธีลัด', text: 'คูณตัวหน้าด้วยสูตรคูณ แล้ว<b>เติม 0</b> ต่อท้าย' }], 'คูณเลขหน้า 0 ด้วยสูตรคูณ แล้วเติม 0'),
      pexStep('ตัวอย่างทีละขั้น: 4 × 30', 'ตัวอย่างทีละขั้น', [['① 30 คือ', '3 สิบ', mtRodsSVG(1, 3, 0)], ['② 4 กลุ่ม', '4 กลุ่ม กลุ่มละ 3 สิบ', mtRodsSVG(4, 3, 0)], ['③ สูตรคูณ', '4 × 3 = 12 → 12 สิบ', null], ['④ ตอบ', '12 สิบ = <b>120</b>', null]], '4 × 30 = <b>120</b>'),
      T('ลองเอง: เพิ่มกลุ่ม เพิ่มสิบ', 'ลองเอง เพิ่มกลุ่ม เพิ่มสิบ', el => el.append(simMtTens()))],
-    () => pkF(MTW_TENS, 5).map(([a, t]) => Q.mtTens({ a, t }))),
+    () => pkF(MTW_TENS, 6).map(([a, t], i) => i % 2 ? Q.balOne({ a, op: '×', b: t, ans: a * t, near: [a * t + t, a * t - t, a * t + 10, a * (t / 10), a * t * 10 > 999 ? a * t + 20 : a * t * 10], hint: `${a} × ${t / 10} สิบ = ${a * t / 10} สิบ`, sig: 'mtt ' + a + 'x' + t }) : Q.mtTens({ a, t }))), /* v506: สลับลูกโป่ง */
   L2X(9, 'หาดตั้งคูณ', 'การคูณจำนวนหนึ่งหลักกับจำนวนสองหลัก โดยการตั้งคูณ (1)', 'ตั้งคูณ (1)', 'หาผลคูณของจำนวนหนึ่งหลักกับจำนวนสองหลักโดยการตั้งคูณ (ไม่มีการทด)',
     [...learnStep('การ<b>ตั้งคูณ</b>', 'การตั้งคูณ', [
       { fig: `<div class="mtcolwrap">${mtColHTML(23, 3, { q: 1 })}</div>`, name: 'ตั้งให้ตรงหลัก', text: 'ตัวคูณหนึ่งหลักอยู่ใต้หลักหน่วย' },
@@ -23098,6 +23169,7 @@ const LESSONS_P2C5 = [
    แตะลูกโป่ง (ถูก → แตกเป็นกระดาษสี) สลับกับพิมพ์คำตอบทุกข้อที่ 4 · ข้อที่ยังจำไม่แม่น (SAVE.mt) ถูกสุ่มบ่อยกว่า */
 const mtTest40 = () => { const F = [], seen = new Set(); mtFacts(range(2, 10), 120).forEach(f => { const k = mtKey(...f); if (f[0] > 1 && f[1] > 1 && !seen.has(k)) { seen.add(k); F.push(f); } });
   return F.slice(0, 40).map(([a, b], i) => i % 4 === 3 ? Object.assign(Q.mtFact({ a, b }), { __sig: 'mtf ' + mtKey(a, b) }) : Q.mtOne({ a, b })); };
+LESSONS_P2C5.forEach(L => { if (L.id >= 924 && L.id <= 927) { L.gameN = 15; L.gameRaw = true; } }); /* v506: เกมรวมทุกแม่ ~15 ข้อ */
 LESSONS_P2C5.splice(7, 0, { id: 938, bonus: true, place: 'ลานทดสอบสูตรคูณ', title: 'ด่านพิเศษ: ทดสอบสูตรคูณ 40 ข้อ', short: 'ทดสอบสูตรคูณ', tone: 'yellow', learned: true, noTeach: true, gameN: 40,
   goal: 'ทดสอบสูตรคูณแม่ 2 ถึงแม่ 10 จำนวน 40 ข้อ คละทุกแม่ — แตะลูกโป่งที่เป็นคำตอบ หรือพิมพ์คำตอบ ข้อที่ยังจำไม่แม่นจะถูกถามบ่อยขึ้น',
   teach: [], game: mtTest40 });
@@ -23332,6 +23404,7 @@ Object.assign(Q, {
         h('div', { class: 'colstack' }, h('div', { class: 'sentence' }, h('span', { class: 'lab' }, `${n} ÷ ${d}`), blank), wordChoices(ctx, r ? 'หารไม่ลงตัว' : 'หารลงตัว', blank, r ? `จัดถุงละ ${d} แล้วยังเหลือ ${r}` : `จัดได้ ${n / d} ถุงพอดี ไม่มีเหลือ`, ['หารลงตัว', 'หารไม่ลงตัว'])))); } };
   }
 });
+const dvBal = (n, d) => { const q = n / d; return Q.balOne({ a: n, op: '÷', b: d, ans: q, near: [q + 1, q - 1, d, q + 2, n - d].filter(v => v > 0), hint: `ท่องแม่ ${d}: ${d} × อะไร = ${n}`, sig: 'dvb ' + n + '/' + d }); }; /* v506 ลูกโป่งหาร */
 const dvFacts = (tables, k) => mtFacts(tables, k).map(([a, b]) => [a * b, a]).filter(([n, d]) => d > 0);
 const dvExactQ = items => Q.ixGroup({ q: 'แตะการ์ด แล้วแตะกล่องที่ใช่', bins: ['หารลงตัว', 'หารไม่ลงตัว'], items: items.map(([n, d]) => ({ label: `${n} ÷ ${d}`, bin: n % d ? 1 : 0, why: n % d ? `${n} ÷ ${d} มีเศษ ${n % d}` : `${d} × ${n / d} = ${n} พอดี` })) });
 
@@ -23521,10 +23594,10 @@ const DV_GAMES = [
       { label: 'ดินสอ 24 แท่ง ใส่กล่องละ 8 ได้กี่กล่อง', bin: 0 }, { label: 'ดินสอ 24 แท่ง แบ่ง 3 คน ได้คนละกี่แท่ง', bin: 1 }, { label: 'ขนม 30 ชิ้น ใส่ถุงละ 5 ได้กี่ถุง', bin: 0 }, { label: 'ขนม 30 ชิ้น แบ่ง 6 คน ได้คนละกี่ชิ้น', bin: 1 }].map(x => ({ ...x, why: x.bin ? 'รู้จำนวนคน/กลุ่มแล้ว ถามว่าได้เท่าไร' : 'รู้ว่ากลุ่มละเท่าไร ถามว่าได้กี่กลุ่ม' })) })],
   () => pkF(DVW_CTR.filter(([n]) => n <= 45), 10).sort((a, b) => a[0] - b[0]).map(([n, d]) => Q.dvCtr({ n, d })),
   () => [...pkF(DVW_FAM, 7).map(([a, b]) => Q.dvFam({ a, b })), ...[0, 1, 2].map(() => Q.ixMatch({ q: 'จับคู่การหารกับการคูณที่ช่วยคิด', pairs: pkF([[24, 6], [35, 5], [36, 9], [42, 7], [18, 3], [40, 8], [27, 9], [32, 4], [54, 6]], 3).map(([n, d]) => [`${n} ÷ ${d}`, `${d} × ${n / d} = ${n}`]) }))],
-  () => [...pkF(DVW_FACT, 6).sort((a, b) => dvLv(...a) - dvLv(...b)).map(([n, d]) => Q.dvFact({ n, d })), Q.dvPop({ facts: dvFacts(range(2, 5), 5) }), Q.dvPop({ facts: dvFacts(range(6, 9), 5) }),
+  () => [...pkF(DVW_FACT, 6).sort((a, b) => dvLv(...a) - dvLv(...b)).map(([n, d], i) => i % 2 ? dvBal(n, d) : Q.dvFact({ n, d })), /* v506: สลับแตะลูกโป่ง */ Q.dvPop({ facts: dvFacts(range(2, 5), 5) }), Q.dvPop({ facts: dvFacts(range(6, 9), 5) }),
     Q.ixMatch({ q: 'จับคู่การหารกับผลหาร', pairs: pkF([[14, 2], [24, 3], [32, 4], [45, 5], [42, 6], [56, 7], [72, 8], [63, 9]], 4).map(([n, d]) => [`${n} ÷ ${d}`, String(n / d)]) }), Q.dvFam({ a: pick([6, 7, 8]), b: pick([4, 5, 9]) })],
   () => { const E = shuffle(DVW_EX.slice()), P = E.slice(0, 5), A = E.slice(5, 11), B = E.slice(9, 15), key = ([n, d]) => n + '/' + d, used = new Set([...P, ...A, ...B].map(key));
-    return [...P.map(([n, d]) => Q.dvExactPic({ n, d })), dvExactQ(A), dvExactQ(B), ...pkF(DVW_FACT.filter(x => !used.has(key(x)) && x[0] <= 60), 3).map(([n, d]) => Q.dvFact({ n, d }))]; },
+    return [...P.map(([n, d]) => Q.dvExactPic({ n, d })), dvExactQ(A), dvExactQ(B), ...pkF(DVW_FACT.filter(x => !used.has(key(x)) && x[0] <= 60), 3).map(([n, d], i) => i === 1 ? Q.dvFact({ n, d }) : dvBal(n, d))]; },
   () => [...pkF(DVW_REM.filter(([n]) => n <= 40), 4).map(([n, d]) => Q.dvRem({ n, d })), ...pkF(DVW_REM.filter(([n]) => n > 40), 4).map(([n, d]) => Q.dvRem({ n, d })), ...[0, 1].map(() => Q.ixMatch({ q: 'จับคู่การหารกับคำตอบ', pairs: pkF(DVW_LET, 4).map(([n, d]) => [`${n} ÷ ${d}`, n % d ? `${Math.floor(n / d)} เศษ ${n % d}` : String(n / d)]) }))],
   () => pkF(DVW_CMP1, 10).map(([l, r]) => Q.dvCmp({ l, r })),
   () => [...pkF(DVW_CMP2, 8).map(([l, r]) => Q.dvCmp({ l, r })), ...pkF(DVW_CMP1, 2).map(([l, r]) => Q.dvCmp({ l, r }))],
@@ -56575,15 +56648,15 @@ const SB_FIN = {
   "921|กลุ่มเท่า ๆ กัน": ["= 4 + 4 + 4 = 12", "= 3 × 4 = 12", "· 3 กลุ่ม กลุ่มละ 4"],
   "922|แผนภาพจัดแถว": ["= 3 × 5 = 15", "= 5 × 3 = 15", "> สลับที่ ผลคูณ{g:เท่าเดิม}"],
   "923|คูณด้วย 1 และ 0": ["= 4 × 1 = 4", "= 4 × 0 = 0", "· คูณ 1 ได้ตัวเอง · คูณ 0 ได้ 0"],
-  "924|แม่ 2": ["[2] → [4] → [6] → [8]", "· ผลคูณแม่ 2 เป็นจำนวนคู่"],
-  "924|แม่ 5": ["[5] → [10] → [15] → [20]", "· หลักหน่วยเป็น 0 หรือ 5"],
-  "924|แม่ 10": ["[10] → [20] → [30] → [40]", "> คูณ 10 → {g:เติม 0} ข้างหลัง"],
-  "925|แม่ 3": ["[3] → [6] → [9] → [12]", "> นับเพิ่ม{g:ทีละ 3}"],
-  "925|แม่ 4": ["[4] → [8] → [12] → [16]", "> แม่ 4 = แม่ 2 {g:สองเท่า}"],
-  "926|แม่ 6": ["[6] → [12] → [18] → [24]", "= 6 × 4 = 5 × 4 + 4 = 24"],
-  "926|แม่ 7": ["[7] → [14] → [21] → [28]", "· 1 สัปดาห์ = 7 วัน"],
-  "927|แม่ 8": ["[8] → [16] → [24] → [32]", "> แม่ 8 = แม่ 4 {g:สองเท่า}"],
-  "927|แม่ 9": ["[9] → [18] → [27] → [36]", "= 3 × 9 = 30 − 3 = 27"],
+  "924|แม่ 2": ["[2] → [4] → [6]", "= 3 × 2 = 6", "· ผลคูณแม่ 2 เป็นจำนวนคู่"], /* v506 */
+  "924|แม่ 5": ["[5] → [10] → [15]", "= 3 × 5 = 15", "· หลักหน่วยเป็น 0 หรือ 5"], /* v506 */
+  "924|แม่ 10": ["[10] → [20] → [30]", "= 3 × 10 = 30", "> คูณ 10 → {g:เติม 0} ข้างหลัง"], /* v506 */
+  "925|แม่ 3": ["[3] → [6] → [9]", "= 3 × 3 = 9", "> นับเพิ่ม{g:ทีละ 3}"], /* v506 */
+  "925|แม่ 4": ["[4] → [8] → [12]", "= 3 × 4 = 12", "> แม่ 4 = แม่ 2 {g:สองเท่า}"], /* v506 */
+  "926|แม่ 6": ["[6] → [12] → [18]", "= 3 × 6 = 18", "> แม่ 5 แล้ว{g:เพิ่มอีก 3}"], /* v506 */
+  "926|แม่ 7": ["[7] → [14] → [21]", "= 3 × 7 = 21", "· สัปดาห์ละ 7 วัน 3 สัปดาห์ = 21 วัน"], /* v506 */
+  "927|แม่ 8": ["[8] → [16] → [24]", "= 3 × 8 = 24", "> แม่ 8 = แม่ 4 {g:สองเท่า}"], /* v506 */
+  "927|แม่ 9": ["[9] → [18] → [27]", "= 3 × 9 = 27", "> แม่ 10 แล้ว{g:ลบกลุ่มละ 1}"], /* v506 */
   "928|คูณกับ 10 20 30 …": ["= 3 × 20 = 60", "> คูณ 3 × 2 = 6 แล้ว{g:เติม 0}"],
   "929|การตั้งคูณ": ["[คูณหน่วยก่อน] → [คูณสิบ]", "= 23 × 3 = 69"],
   "930|ตั้งคูณที่มีการทด": ["> หน่วยได้ 24 → {g:เขียน 4 ทด 2}", "= 26 × 4 = 104"],
@@ -73991,10 +74064,16 @@ Object.assign(AD1_GAMES, {
    ========================================================= */
 const x2dG = (g, s, e, x = 10, y = 4, k = 1.1) => s9dG(mtGroupsSVG(g, s, e, { perRow: g > 5 ? 5 : g }), x, y, k);
 /* board for one table: groups → count by n → trick */
-const x2dTab = (n, e, trick, tsay) => h6dB(`แม่ ${n}`, [[x2dG(3, n, e, 10, 4, n > 6 ? .9 : 1.1), `3 × ${n} คือ 3 กลุ่ม กลุ่มละ ${n}`], [n3dHop(n2dSeq(n, n, 6), { y: 150 }), `แม่ ${n} = นับเพิ่มทีละ ${n}: ${n2dSeq(n, n, 6).join(', ')}, …`],
-  [h6dT(180, 190, trick, H6C.g, 'r4d-tx'), tsay]], `แม่ ${n} = นับเพิ่มทีละ ${n}`, { W: 360, H: 206 });
+/* v506 (ผู้ใช้ขอ: จัดองค์ประกอบใหม่) — ดูภาพแม่ n: ตัวอย่างเดียวทั้งหน้า 3 กลุ่ม กลุ่มละ n · ใต้แต่ละกลุ่มคือการกระโดด +n ของกลุ่มนั้น (0 → n → 2n → 3n) · 3 × n = 3n · เคล็ดลับของแม่นั้น (ใช้ตัวอย่างเดียวกัน) */
+const x2dTab = (n, e, trick, tsay, k = 3) => { const X = i => 52 + i * 85, gk = n > 9 ? .92 : n > 4 ? 1.08 : 1.02, gw = (n > 9 ? 88 : n > 4 ? 73 : n > 2 ? 82 : 64) * gk, gh = (n > 4 ? 75 : n > 2 ? 48 : 48) * gk, gy = 6;
+  const groups = range(0, k - 1).map(i => s9dG(mtGroupsSVG(1, n, e, { perRow: 1 }), (X(i) + X(i + 1)) / 2 - gw / 2, gy, gk)).join(''), ly = gy + gh + 62;
+  const hop = range(0, k).map(i => h6dT(X(i), ly, String(i * n), i ? H6C.ink : '#8E86B0', 'r4d-tx')).join('') + range(0, k - 1).map(i => h6dArc(X(i) + 10, X(i + 1) - 10, ly - 22, 9, H6C.g) + h6dT((X(i) + X(i + 1)) / 2, ly - 44, '+' + n, H6C.g, 'r4d-sm')).join('');
+  return h6dB(`แม่ ${n}`, [[groups, `${k} กลุ่ม กลุ่มละ ${n}`], [hop, `นับเพิ่มทีละ ${n} กลุ่มละครั้ง: ${range(1, k).map(i => i * n).join(', ')}`],
+    [h6dT(180, ly + 44, `${k} × ${n} = ${k * n}`, H6C.b, 'r4d-big'), `${k} กลุ่ม กลุ่มละ ${n} → <b>${k} × ${n} = ${k * n}</b>`], [h6dT(180, ly + 80, trick, H6C.g, 'r4d-tx'), tsay]], `แม่ ${n} = นับเพิ่มทีละ ${n}`, { W: 360, H: ly + 96 }); };
+/* v506 (ผู้ใช้ขอ): ท้ายแต่ละแม่ในหน้าเนื้อหา — แข่งเวลา แตะลูกโป่ง 5 ข้อ ของแม่นั้น (ย้ายมาจากเกมผ่านด่าน) */
+const x2dRace = (L, n) => ({ ...g5dTry(L.id, () => Q.mtPop({ facts: mtFacts([n], 9) }) /* v506 (ผู้ใช้ขอ): 9 ข้อ สุ่ม */, `แม่ ${n}`), t: `<b>แข่งเวลา</b> — แม่ ${n} แตะลูกโป่ง`, s: `แข่งเวลา แม่ ${n} แตะลูกโป่ง` });
 /* v501 (ผู้ใช้ขอ): สอนทีละแม่ — แต่ละแม่ ดูภาพ → การ์ดแตะฟังท่องตาม → พลิกการ์ดท่องเอง (แม่สุดท้ายของด่านมีเติมคำตอบต่อ) ไม่เอาทุกแม่มากองรวมกัน */
-const x2dPer = (L, B) => B.flatMap(([tab, ...ii]) => [tab, ...s9dKeep(L, ii)]);
+const x2dPer = (L, B) => B.flatMap(([tab, ...ii]) => [tab, ...s9dKeep(L, ii), x2dRace(L, +String(tab.t || '').replace(/<[^>]+>/g, '').match(/แม่ (\d+)/)[1])]);
 const x2dTabEq = (n, k) => f6dEq(`${k} × ${n}`, [{ e: `${k} × ${n}` }, { e: n2dSeq(n, n, k).join(', '), w: `นับทีละ ${n} ${k} ครั้ง`, n: '' }, { e: `${k} × ${n} = *${k * n}`, w: `${k} × ${n} = ${k * n}`, n: '', ans: 1 }], { q: `${k} × ${n} เท่ากับเท่าใด`, fin: `แม่ ${n} นับเพิ่มทีละ ${n}`, say: `แม่ ${n} นับเพิ่มทีละ ${n}` });
 const X2D_TEACH = {
   921: L => { const G = n2dCnt(3, 4, 'apple', 20, 6, 1.2);
@@ -74019,19 +74098,19 @@ const X2D_TEACH = {
     f6dEq('คูณด้วย 1 และ 0', [{ e: '8 × 1 , 0 × 6' }, { e: '8 × 1 = *8', w: 'คูณด้วย 1 ได้ตัวเอง', n: '', ans: 1 }, { e: '0 × 6 = *0', w: 'คูณด้วย 0 ได้ 0', n: '', ans: 1 }], { q: '8 × 1 และ 0 × 6 เท่ากับเท่าใด', fin: 'คูณด้วย 1 ได้ตัวเอง คูณด้วย 0 ได้ 0', say: 'คูณด้วยหนึ่งได้ตัวเอง คูณด้วยศูนย์ได้ศูนย์' }),
     w3dTry(L, 'คูณด้วย 1 และ 0')],
   924: L => [
-    ...x2dPer(L, [[x2dTab(2, 'strawberry', 'แม่ 2: หลักหน่วยเป็น 0 2 4 6 8', 'ผลคูณแม่ 2 เป็นจำนวนคู่เสมอ'), 6, 7], [x2dTab(5, 'fish', 'นิ้วมือ 1 ข้าง = 5 หลักหน่วยเป็น 0 หรือ 5', 'นับนิ้วมือทีละข้าง ข้างละ 5'), 9, 10], [x2dTab(10, 'apple', 'แม่ 10: เติม 0 ข้างหลัง 3 × 10 = 30', 'คูณด้วย 10 เติม 0 ข้างหลังตัวตั้ง'), 12, 13, 14]]),
+    ...x2dPer(L, [[x2dTab(2, 'strawberry', 'แม่ 2: หลักหน่วยเป็น 0 2 4 6 8', 'ผลคูณแม่ 2 เป็นจำนวนคู่เสมอ'), 6, 7], [x2dTab(5, 'fish', 'นิ้วมือ 1 ข้าง = 5 หลักหน่วยเป็น 0 หรือ 5', 'นับนิ้วมือทีละข้าง ข้างละ 5'), 9, 10], [x2dTab(10, 'apple', 'แม่ 10: เติม 0 ข้างหลัง 3 → 30', 'คูณด้วย 10 เติม 0 ข้างหลัง 3 × 10 = 30'), 12, 13, 14]]),
     x2dTabEq(5, 6),
     w3dTry(L, 'สูตรคูณแม่ 2 แม่ 5 แม่ 10')],
   925: L => [
-    ...x2dPer(L, [[x2dTab(3, 'orange', 'แม่ 3: 3, 6, 9, 12, 15, …', 'นับเพิ่มทีละ 3 ไปเรื่อย ๆ'), 5, 6], [x2dTab(4, 'apple', 'แม่ 4 = แม่ 2 สองเท่า 3 × 4 = 6 + 6', 'แม่ 4 คือแม่ 2 สองเท่า'), 8, 9, 10]]),
+    ...x2dPer(L, [[x2dTab(3, 'orange', 'แม่ 3: 3, 6, 9, 12, 15, …', 'นับเพิ่มทีละ 3 ไปเรื่อย ๆ ได้สูตรคูณแม่ 3'), 5, 6], [x2dTab(4, 'apple', 'แม่ 4 = แม่ 2 สองเท่า: 6 + 6', 'แม่ 4 คือแม่ 2 สองเท่า 3 × 4 = 6 + 6 = 12'), 8, 9, 10]]),
     x2dTabEq(4, 7),
     w3dTry(L, 'สูตรคูณแม่ 3 แม่ 4')],
   926: L => [
-    ...x2dPer(L, [[x2dTab(6, 'orange', 'แม่ 6 = แม่ 5 แล้วเพิ่มอีก 1 กลุ่ม', '6 × 4 = 5 × 4 + 4 = 24'), 5, 6], [x2dTab(7, 'apple', 'สัปดาห์ละ 7 วัน 3 สัปดาห์ = 21 วัน', 'แม่ 7 นับวันในสัปดาห์'), 8, 9, 10]]),
+    ...x2dPer(L, [[x2dTab(6, 'orange', 'แม่ 6 = แม่ 5 + 3: 3 × 6 = 15 + 3', 'แม่ 6 คิดจากแม่ 5 แล้วเพิ่มอีก 3 × 6 = 15 + 3 = 18'), 5, 6], [x2dTab(7, 'apple', 'สัปดาห์ละ 7 วัน 3 สัปดาห์ = 21 วัน', 'แม่ 7 นับวันในสัปดาห์'), 8, 9, 10]]),
     x2dTabEq(7, 6),
     w3dTry(L, 'สูตรคูณแม่ 6 แม่ 7')],
   927: L => [
-    ...x2dPer(L, [[x2dTab(8, 'strawberry', 'แม่ 8 = แม่ 4 สองเท่า', '8 × 3 = 12 + 12 = 24'), 5, 6], [x2dTab(9, 'apple', 'แม่ 9 = แม่ 10 แล้วลบออก 3 × 9 = 30 − 3', 'แม่ 9 คิดจากแม่ 10 แล้วลบออกกลุ่มละ 1'), 8, 9, 10]]),
+    ...x2dPer(L, [[x2dTab(8, 'strawberry', 'แม่ 8 = แม่ 4 สองเท่า: 12 + 12', 'แม่ 8 คือแม่ 4 สองเท่า 3 × 8 = 12 + 12 = 24'), 5, 6], [x2dTab(9, 'apple', 'แม่ 9 = แม่ 10 ลบกลุ่มละ 1: 30 − 3', 'แม่ 9 คิดจากแม่ 10 แล้วลบออกกลุ่มละ 1 3 × 9 = 30 − 3 = 27'), 8, 9, 10]]),
     x2dTabEq(9, 4),
     w3dTry(L, 'สูตรคูณแม่ 8 แม่ 9')],
   928: L => [
@@ -74065,6 +74144,7 @@ const X2D_TEACH = {
     w3dTry(L, 'โจทย์การคูณ')]
 };
 w3dSet(LESSONS_P2C5, X2D_TEACH);
+LESSONS_P2C5.forEach(L => { if (L.gameRaw && w3dG0[L.id]) L.game = w3dG0[L.id]; }); /* v506: สูตรคูณ 924–927 เกมรวม 15 ข้อ ปนกันตามที่จัดไว้ (ไม่เบิ้ล ไม่เรียงง่าย→ยาก) */
 /* 932: ใช้โจทย์ทั้ง 8 ข้อ (สุ่มซ้ำสองรอบแล้วซ้ำกันเหลือไม่ถึง 8) */
 (L => { if (!L) return; L.game = () => shuffle([...MTW_ST, { text: 'มีส้ม 4 ถุง ถุงละ 9 ผล มีส้มทั้งหมดกี่ผล', a: 4, b: 9, unit: 'ผล' }, { text: 'รถตู้ 3 คัน นั่งคันละ 12 คน มีคนทั้งหมดกี่คน', a: 3, b: 12, unit: 'คน' }]).map(s => Q.mtStory({ ...s, fig: s.fig ? s.fig() : null })); h6dOrd(L, t => 0); })(LESSONS_P2C5.find(L => L.id === 932));
 
@@ -82572,6 +82652,63 @@ function tclRun() { tclQ = false; if (!TCL_ON()) return; const st = document.get
 const tclKick = () => { if (tclQ) return; tclQ = true; requestAnimationFrame(tclRun); };
 if (typeof MutationObserver !== 'undefined' && typeof window !== 'undefined') { const tclStart = () => { new MutationObserver(tclKick).observe(document.body, { childList: true, subtree: true, characterData: true }); tclKick(); }; if (document.body) tclStart(); else addEventListener('DOMContentLoaded', tclStart); }
 
+/* v505 (ผู้ใช้ขอ: เพิ่มลูกเล่น) — ตัวช่วยลูกเล่นที่ใช้ทั้งเกม (prefix fun)
+   funCombo: ป้าย “ติดกัน ×N” · funPop: ตัวเลข/คำลอยขึ้นจากจุดหนึ่ง · funSpot: หน้าลงมือ “นักสืบหาที่ผิด” (ทีละการ์ด ใช้หน้าตาเดียวกับ rjdPick) */
+const funPop = (host, text, cls = '') => { if (!host || !host.isConnected) return; const d = h('span', { class: 'fun-pop ' + cls, html: text }); host.append(d); setTimeout(() => d.remove(), 1300); };
+const funX = t => String(t).replace(/^=\s*/, '\u0000').split(/\s=\s/).map(x => { const lead = x.startsWith('\u0000'), y = x.replace('\u0000', ''); let o; try { o = exprHTML(y); } catch (e) { o = y; } return (lead ? '= ' : '') + o; }).join(' = ');
+const funBump = (el, c) => { if (!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+
+/* นักสืบหาที่ผิด: items = [{ q, lines: ['นิพจน์', '= …', '= …'], bad, fix, why }] — แตะบรรทัดที่ผิด */
+function funSpot(cap, items) {
+  const wrap = pgdWrap(), out = fNote2(), done = new Set(), miss = new Set(), box = h('div', { class: 'pg-sort rj1-box' }), cnt = h('div', { class: 'rj1-n' }), nx = h('button', { class: 'btn primary rj1-nx' }, 'คดีถัดไป ›');
+  const dots = h('div', { class: 'rj1-dots' }, ...items.map(() => h('span', { class: 'rj1-dot' }))), combo = h('div', { class: 'rj1-combo' }), deck = h('div', { class: 'rj1-deck' }, box, combo); let cur = 0, streak = 0;
+  const show = i => { cur = i; [...box.children].forEach((c, k) => { c.hidden = k !== i; if (k === i) funBump(c, 'in'); }); [...dots.children].forEach((d, k) => d.classList.toggle('cur', k === i));
+    deck.dataset.left = Math.min(3, items.length - done.size - 1); cnt.textContent = `คดีที่ ${i + 1} จาก ${items.length}`; nx.style.visibility = 'hidden'; out.innerHTML = 'วิธีทำนี้มี<b>บรรทัดที่ผิด 1 บรรทัด</b> — แตะบรรทัดนั้น'; };
+  items.forEach((it, i) => { const card = h('div', { class: 'pg-card rj1-card fun-case' }, h('div', { class: 'fun-q', html: it.q }), h('div', { class: 'rj1-stamp' }, 'เจอแล้ว!')), sol = h('div', { class: 'fun-sol' });
+    it.lines.forEach((ln, j) => { const b = h('button', { class: 'btn fun-ln' + (j ? '' : ' first'), html: funX(ln), onclick: e => { e.stopPropagation(); if (done.has(i) || !j) return;
+      if (j !== it.bad) { sfx.no(); miss.add(i); streak = 0; combo.className = 'rj1-combo'; b.classList.add('fine'); funBump(card, 'shake'); out.innerHTML = 'บรรทัดนี้<b>ถูกแล้ว</b> ✓ — ลองหาบรรทัดอื่น'; return; }
+      done.add(i); card.classList.add('ok'); b.classList.add('bad'); b.after(h('div', { class: 'fun-fix', html: `แก้เป็น ${funX(it.fix)}` })); const d = dots.children[i]; d.classList.add(miss.has(i) ? 'ok' : 'star'); funBump(d, 'pop');
+      if (!miss.has(i)) streak++; else streak = 0; if (streak >= 2) { combo.innerHTML = `ติดกัน <b>×${streak}</b>`; combo.className = 'rj1-combo'; funBump(combo, 'show'); }
+      sfx.pop(done.size + 2 + streak); out.innerHTML = `จับได้แล้ว ✓ ${it.why}`;
+      if (done.size === items.length) { setTimeout(() => sfx.win(), 250); const first = items.length - miss.size, st = first === items.length ? 3 : first >= items.length - 1 ? 2 : 1;
+        nx.replaceWith(h('div', { class: 'rj1-end', html: `<div class="rj1-stars">${[0, 1, 2].map(k => `<i class="${k < st ? 'on' : ''}" style="animation-delay:${k * .18}s">★</i>`).join('')}</div><span><b>ปิดคดีครบ ${items.length} คดี!</b><br>จับได้ตั้งแต่ครั้งแรก ${first} คดี</span>` })); teachDone(wrap); }
+      else nx.style.visibility = ''; } }); sol.append(b); });
+    card.append(sol); box.append(card); });
+  nx.onclick = e => { e.stopPropagation(); const n = items.findIndex((_, k) => k > cur && !done.has(k)); if (n >= 0) { sfx.page(); show(n); } };
+  wrap.append(h('div', { class: 'cap', html: cap }), h('div', { class: 'rj1' }, h('div', { class: 'rj1-r' }, h('div', { class: 'rj1-top' }, cnt, dots), deck, nx)), out); show(0); return wrap; }
+
+/* ป.4 บทที่ 4 ด่าน 477 (ระคน มีและไม่มีวงเล็บ): หน้าลงมือ “นักสืบหาที่ผิด” ก่อนลองทำ */
+const FUN_SPOT_477 = [
+  { q: 'หาผลลัพธ์ 400 − (125 + 75)', lines: ['400 − (125 + 75)', '= 275 + 75', '= 350'], bad: 1, fix: '= 400 − 200 = 200', why: 'ต้องทำ<b>ในวงเล็บก่อน</b>: 125 + 75 = 200' },
+  { q: 'หาผลลัพธ์ 36 + 12 ÷ 4', lines: ['36 + 12 ÷ 4', '= 48 ÷ 4', '= 12'], bad: 1, fix: '= 36 + 3 = 39', why: '<b>หารก่อนบวก</b>: 12 ÷ 4 = 3' },
+  { q: 'หาผลลัพธ์ 500 − 120 − 80', lines: ['500 − 120 − 80', '= 500 − 40', '= 460'], bad: 1, fix: '= 380 − 80 = 300', why: 'ลบ<b>จากซ้ายไปขวา</b> ห้ามเอา 120 − 80 ก่อน' },
+  { q: 'หาผลลัพธ์ (18 + 6) × 5', lines: ['(18 + 6) × 5', '= 24 × 5', '= 100'], bad: 2, fix: '= 120', why: 'ลำดับถูกแล้ว แต่<b>คูณผิด</b>: 24 × 5 = 120' },
+  { q: 'หาผลลัพธ์ 72 ÷ 8 × 3', lines: ['72 ÷ 8 × 3', '= 72 ÷ 24', '= 3'], bad: 1, fix: '= 9 × 3 = 27', why: 'คูณหาร<b>จากซ้ายไปขวา</b>: 72 ÷ 8 = 9 ก่อน' }];
+const FUN_SPOT_1451 = [
+  { q: 'หาผลลัพธ์ 4.6 + 2.75', lines: ['4.6 + 2.75', '= 0.46 + 2.75', '= 3.21'], bad: 1, fix: '= 4.60 + 2.75 = 7.35', why: '4.6 = <b>4.60</b> เติม 0 ข้างหลัง ไม่ใช่เลื่อนจุด' },
+  { q: 'หาผลลัพธ์ 8 − 2.35', lines: ['8 − 2.35', '= 8.00 − 2.35', '= 6.35'], bad: 2, fix: '= 5.65', why: '8.00 − 2.35 ต้อง<b>กระจาย</b> ได้ 5.65' },
+  { q: 'หาผลลัพธ์ 0.4 + 0.08', lines: ['0.4 + 0.08', '= 0.40 + 0.08', '= 0.12'], bad: 2, fix: '= 0.48', why: '<b>จุดตรงจุด</b>: 40 ส่วนร้อย + 8 ส่วนร้อย = 48 ส่วนร้อย' },
+  { q: 'หาผลลัพธ์ 12.5 − 3.75', lines: ['12.5 − 3.75', '= 12.50 − 3.75', '= 9.25'], bad: 2, fix: '= 8.75', why: 'หลักส่วนร้อย 0 − 5 ลบไม่ได้ ต้อง<b>กระจาย</b> ห้ามเอา 5 − 0' },
+  { q: 'หาผลลัพธ์ 5.25 + 1.8', lines: ['5.25 + 1.8', '= 5.25 + 1.08', '= 6.33'], bad: 1, fix: '= 5.25 + 1.80 = 7.05', why: '1.8 = <b>1.80</b> ไม่ใช่ 1.08' }];
+const FUN_SPOT_508 = [
+  { q: 'หาผลลัพธ์ 1/2 + 1/3', lines: ['1/2 + 1/3', '= 2/5'], bad: 1, fix: '= 3/6 + 2/6 = 5/6', why: '<b>ห้ามบวกตัวส่วน</b> ทำตัวส่วนให้เท่ากันก่อน' },
+  { q: 'หาผลลัพธ์ 3/4 − 1/6', lines: ['3/4 − 1/6', '= 9/12 − 2/12', '= 7/24'], bad: 2, fix: '= 7/12', why: 'ตัวส่วนเท่ากันแล้ว ลบ<b>เฉพาะตัวเศษ</b> ตัวส่วนคงเดิม' },
+  { q: 'หาผลลัพธ์ 2/3 + 1/6', lines: ['2/3 + 1/6', '= 2/6 + 1/6', '= 3/6'], bad: 1, fix: '= 4/6 + 1/6 = 5/6', why: '2/3 = 4/6 ต้อง<b>คูณทั้งเศษและส่วน</b>ด้วย 2' },
+  { q: 'หาผลลัพธ์ 1/4 + 3/8', lines: ['1/4 + 3/8', '= 2/8 + 3/8', '= 5/16'], bad: 2, fix: '= 5/8', why: 'ตัวส่วนเท่ากันแล้ว บวก<b>เฉพาะตัวเศษ</b>' },
+  { q: 'หาผลลัพธ์ 7/10 − 2/5', lines: ['7/10 − 2/5', '= 7/10 − 2/10', '= 5/10'], bad: 1, fix: '= 7/10 − 4/10 = 3/10', why: '2/5 = <b>4/10</b> (คูณทั้งเศษและส่วนด้วย 2)' }];
+const FUN_SPOT_2612 = [
+  { q: 'แก้สมการ 5x − 2 = 2x + 10', lines: ['5x − 2 = 2x + 10', '5x − 2x = 10 − 2', '3x = 8'], bad: 1, fix: '5x − 2x = 10 + 2', why: 'ย้าย −2 ข้ามข้าง ต้อง<b>เปลี่ยนเป็น +2</b> (บวก 2 ทั้งสองข้าง)' },
+  { q: 'แก้สมการ 3x + 4 = x + 12', lines: ['3x + 4 = x + 12', '3x − x = 12 − 4', '2x = 8', 'x = 16'], bad: 3, fix: 'x = 4', why: '2x = 8 ต้อง<b>หารด้วย 2</b> ทั้งสองข้าง ไม่ใช่คูณ' },
+  { q: 'แก้สมการ 7x = 4x + 9', lines: ['7x = 4x + 9', '7x + 4x = 9', '11x = 9'], bad: 1, fix: '7x − 4x = 9 ได้ 3x = 9', why: 'ย้าย 4x ข้ามข้าง ต้อง<b>เปลี่ยนเป็น −4x</b>' },
+  { q: 'แก้สมการ 6x − 5 = 2x + 7', lines: ['6x − 5 = 2x + 7', '4x − 5 = 7', '4x = 2'], bad: 2, fix: '4x = 12', why: '<b>บวก 5 ทั้งสองข้าง</b>: 7 + 5 = 12' },
+  { q: 'แก้สมการ 2x + 9 = 5x', lines: ['2x + 9 = 5x', '9 = 7x'], bad: 1, fix: '9 = 3x ได้ x = 3', why: '<b>ลบ 2x ทั้งสองข้าง</b>: 5x − 2x = 3x' }];
+const funAddSpot = (id, cap, items) => { const L = typeof LESSONS !== 'undefined' && LESSONS.find(x => x.id === id); if (!L || !L.teach) return; const k = L.teach.findIndex(s => /ลองทำ/.test(s.t || ''));
+  L.teach.splice(k < 0 ? L.teach.length : k, 0, T('<b>ลงมือเอง</b> — นักสืบหาที่ผิด', 'ลงมือเอง นักสืบหาที่ผิด', el => el.append(funSpot(cap, items)))); };
+funAddSpot(477, 'นักสืบตรวจการบ้าน — วิธีทำแต่ละข้อ<b>ผิด 1 บรรทัด</b>', FUN_SPOT_477);
+funAddSpot(1451, 'นักสืบตรวจการบ้าน — บวกลบทศนิยม<b>ผิด 1 บรรทัด</b>', FUN_SPOT_1451);
+funAddSpot(508, 'นักสืบตรวจการบ้าน — บวกลบเศษส่วน<b>ผิด 1 บรรทัด</b>', FUN_SPOT_508);
+funAddSpot(2612, 'นักสืบตรวจการบ้าน — แก้สมการ<b>ผิด 1 บรรทัด</b>', FUN_SPOT_2612);
+
 'use strict';
 /* =========================================================
    APP: map, lesson intro, teach runner, game runner, results
@@ -83253,6 +83390,7 @@ function teachQFocus(vis, s) { if (!vis || !/ลงมือเอง/.test(Stri
   cq.classList.add('cap-q'); const ex = cq.firstElementChild; if (ex && /pn-nw|nw|fx|ex/.test(ex.className || '') && cq.firstChild === ex) ex.classList.add('cap-ex');
   vis.classList.add('qfocus'); setTimeout(() => vis.classList.remove('qfocus'), 1300); }
 function startTeach(li, at = 0, seen = false) {
+  if (LESSONS[li] && LESSONS[li].noTeach) return startGame(li); /* v506 (ผู้ใช้ขอ): ด่านทดสอบที่ไม่มีบทเรียน (เช่น 938) — ไม่ขึ้นหน้า “เรียนครบแล้ว” ไปเกมเลย */
   GAME_LID = 0;
   const L = LESSONS[li]; TEACH_LID = L.id; teachPractice(L); let i = at, dir = 1, gate = null; const doneSteps = new Set(seen ? L.teach.map((_, k) => k) : []);
   const back = h('button', { class: 'btn icon', 'aria-label': 'ย้อนกลับ' }, icon('left'));
@@ -83658,6 +83796,7 @@ const qIsMatch = q => !!q && (q.__ix === 'match' || q.__multi || /^\s*(<[^>]+>\s
 const matchLast = list => { const a = list.filter(q => !qIsMatch(q)), b = list.filter(qIsMatch); return a.length ? a.concat(b) : list; };
 function gameSet(L, N0) { return matchLast(gameSet0(L, N0)); }
 function gameSet0(L, N0) {
+  if (L.gameRaw) { const g = ixBundle(L.game()); g.forEach(qKind0); return g; } /* v506: เกมที่จัดชุดมาเองครบแล้ว (สูตรคูณ ป.2 ถามรวมทุกแม่ ~15 ข้อ) — ไม่กรองซ้ำกับหน้าเนื้อหา */
   const K = L.bonus ? [] : bossKeys(L), out = [], seen = new Set(), spare = [], boss = [];
   const first = ixBundle(L.game()); first.forEach(qKind0);
   const GM = gameMin(L), N = N0 || Math.max(GM, L.gameN || Math.min(15, Math.max(GAME_N, Math.ceil(2.5 * new Set(first.map(q => q.__kind)).size)))), NC = Math.max(N, Math.min(30, N * 2)); /* v190: เกม 40 ข้อ */
@@ -83712,21 +83851,23 @@ let GAME_LID = 0; // lesson id of the running game (0 = teaching / practice)
 function startGame(li) {
   if (LESSONS[li].boss) return startBoss(li);
   const L = LESSONS[li]; GAME_LID = L.id; const qs = gameFull(L); let i = 0, firstTry = 0; const missed = [];
-  const pbar = h('div', { class: 'pbar' }, h('b', { style: { width: '0%' } })), cnt = h('div');
+  const N0 = qs.length, missIdx = []; let streak = 0, best = 0, bonus = 0, rFixed = 0, retry = false; /* v505 (ผู้ใช้ขอ ลูกเล่น): คอมโบติดกัน · รอบแก้ตัว (ข้อที่พลาด เปลี่ยนตัวเลข ได้ดาวคืนครึ่งข้อ) */
+  const pbar = h('div', { class: 'pbar' }, h('b', { style: { width: '0%' } })), cnt = h('div'), combo = h('div', { class: 'fun-combo' });
+  const setCombo = () => { if (streak >= 2) { combo.innerHTML = `ติดกัน <b>×${streak}</b>`; combo.classList.add('on'); combo.classList.toggle('hot', streak >= 5); funBump(combo, 'bump'); } else combo.classList.remove('on', 'hot', 'bump'); };
   const review = h('button', { class: 'btn', 'aria-label': 'ทบทวนบทเรียน' }, icon('book'), h('span', { class: 'lbl-r' }, 'ทบทวน'));
   review.onclick = () => startTeach(li, 0, true); if (L.noTeach) review.style.visibility = 'hidden';
-  const stage = shell({ lesson: true, world: WORLD_OF(cityOf(L)), top: lessonTop(L, 'เกมผ่านด่าน'), bottom: [review, h('div', { class: 'mid' }, pbar, cnt), h('div', { class: 'bar-spacer', 'aria-hidden': 'true' })] });
+  const stage = shell({ lesson: true, world: WORLD_OF(cityOf(L)), top: lessonTop(L, 'เกมผ่านด่าน'), bottom: [review, h('div', { class: 'mid' }, combo, pbar, cnt), h('div', { class: 'bar-spacer', 'aria-hidden': 'true' })] });
   let awaiting = false;
   function show() {
     Scratch.clear();
     $('.sheet')?.remove(); awaiting = false;
-    const q = qs[i]; pbar.firstChild.style.width = (i / qs.length * 100) + '%'; cnt.textContent = `ข้อ ${i + 1} จาก ${qs.length}`;
+    const q = qs[i]; pbar.firstChild.style.width = (retry ? (i - N0) / (qs.length - N0) : i / N0) * 100 + '%'; cnt.textContent = retry ? `รอบแก้ตัว ข้อ ${i - N0 + 1} จาก ${qs.length - N0}` : `ข้อ ${i + 1} จาก ${N0}`;
     stage.innerHTML = '';
     promptOnce(q); qLiftFig(q); qSplitLong(q);
     const bub = bubbleRow(q.prompt + '<div class="bsub ph">&nbsp;</div>', { speak: q.say || q.prompt }), body = h('div', { class: 'qbody' });
     bub.classList.add('in-card');
     const card = h('div', { class: 'card stage-card', style: { flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 } }, bub, body);
-    stage.append(h('div', { class: 'screen qwrap' }, card));
+    stage.append(h('div', { class: 'screen qwrap' + (retry ? ' fun-r' : '') }, card)); if (retry) card.append(h('div', { class: 'fun-rtag' }, 'รอบแก้ตัว'));
     let attempts = 0, done = false, extra = '', lastWhy = '', qh = null, stepMiss = 0, stT = 0; /* v474: stepMiss = ผิดในขั้นย่อย (ไม่นับเป็นการตอบ ไม่เฉลยกลางทาง) */
     const PH = '<div class="bsub ph">&nbsp;</div>'; // reserve the feedback line so the screen does not jump when feedback appears
     const withPrompt = () => q.prompt + (extra && extra !== q.prompt ? `<div class="bsub">${extra}</div>` : PH);
@@ -83734,7 +83875,8 @@ function startGame(li) {
       check(ok, hint) {
         if (done) return;
         if (ok) {
-          done = true; qh && qh.done(); markAns(body, true); if (!attempts && !stepMiss) firstTry++; else missed.push(q.say || q.prompt); clearTimeout(stT);
+          done = true; qh && qh.done(); markAns(body, true); const ft = !attempts && !stepMiss; if (retry) { if (ft) { bonus += .5; rFixed++; } } else if (ft) firstTry++; else { missed.push(q.say || q.prompt); missIdx.push(i); } clearTimeout(stT);
+          if (ft) { streak++; best = Math.max(best, streak); setCombo(); funPop(card, streak >= 3 ? `คอมโบ ×${streak}!` : '+★', streak >= 3 ? 'crit' : ''); } else { streak = 0; setCombo(); }
           sfx.ok(); const praise = pick(['ถูกต้อง! เก่งมาก', 'เยี่ยมไปเลย!', 'สุดยอด!', 'ถูกต้องแล้ว เก่งจัง']);
           const why = attempts && lastWhy ? `<div class="whyx"><b>ทำไมคำตอบก่อนหน้านี้ผิด</b> ${lastWhy}</div>` : ''; // wrong first, right later → still explain the mistake (ผู้ใช้ขอ)
           if (why) { bub.set(why, 'fix', 'proud'); say(String(lastWhy).replace(/<[^>]+>/g, '')); } /* v452 (ผู้ใช้ขอ): ตอบผิดแล้วแก้ถูก → ไม่ต้องมีโจทย์และคำชม เหลือแค่คำอธิบาย บนพื้นสีแดงอ่อน */
@@ -83742,19 +83884,19 @@ function startGame(li) {
           try { ctx.onRight && ctx.onRight(); } catch (e) { console.warn('onRight', e); } // a failing after-effect must never block “ข้อต่อไป”
           card.querySelectorAll('.ans').forEach(a => a.reveal && a.classList.add('done'));
           awaiting = true;
-          pbar.firstChild.style.width = ((i + 1) / qs.length * 100) + '%';
-          const sh = h('div', { class: 'sheet' }, h('span', { class: 'ok' }, icon('check')), h('span', { class: 't' }, attempts || stepMiss ? 'ถูกต้อง!' : 'ถูกต้องตั้งแต่ครั้งแรก!'),
+          pbar.firstChild.style.width = (retry ? (i + 1 - N0) / (qs.length - N0) : (i + 1) / N0) * 100 + '%';
+          const sh = h('div', { class: 'sheet' }, h('span', { class: 'ok' }, icon('check')), h('span', { class: 't' }, attempts || stepMiss ? 'ถูกต้อง!' : retry ? 'แก้ตัวสำเร็จ! ได้ดาวคืน' : streak >= 3 ? `ถูกต้องติดกัน ${streak} ข้อ!` : 'ถูกต้องตั้งแต่ครั้งแรก!'),
             h('button', { class: 'btn primary', onclick: e => { e.stopPropagation(); advance(); } }, h('span', null, i + 1 < qs.length ? 'ข้อต่อไป' : 'ดูผล'), icon(i + 1 < qs.length ? 'right' : 'trophy')));
           document.body.append(sh);
           if (attempts === 0 && !stepMiss && i % 3 === 2) confetti(18);
         } else {
           attempts++; { const pk = ctx.__pick; ctx.__pick = null; const hs = hint ? String(hint) : ''; if (hs || pk) lastWhy = (pk && pk.length < 60 ? `เลือก “${pk}” ซึ่งไม่ถูก` + (hs ? ' — ' : '') : '') + hs; } sfx.no(); markAns(body, false); const r = tryStep(attempts, hint, body); if (qh && qh.hint && hint && !hintLeaks(String(hint), body)) qh.hint(hint); /* v208: ? บอกคำใบ้หลังตอบผิด */
           if (r.reveal) { // 3rd wrong try: show the answer, then move on
-            done = true; qh && qh.done(); clearTimeout(stT); missed.push(q.say || q.prompt); revealAll(body, ctx, q); awaiting = true;
+            done = true; qh && qh.done(); clearTimeout(stT); if (!retry) { missed.push(q.say || q.prompt); missIdx.push(i); } streak = 0; setCombo(); revealAll(body, ctx, q); awaiting = true;
             const qw = typeof q.why === 'function' ? q.why() : q.why; /* v474: เฉลยบอกวิธีคิดเต็ม ๆ แทน “ดูคำตอบที่ถูกบนจอ” */
             if (qw) { r.html = `<b>เฉลย</b> — ${qw}`; r.say = 'ดูเฉลยนะ ' + String(qw).replace(/<[^>]+>/g, ''); }
             bub.set(q.prompt + `<div class="bsub">${r.html}</div>`, 'bad', 'oops'); say(r.say);
-            pbar.firstChild.style.width = ((i + 1) / qs.length * 100) + '%';
+            pbar.firstChild.style.width = (retry ? (i + 1 - N0) / (qs.length - N0) : (i + 1) / N0) * 100 + '%';
             document.body.append(h('div', { class: 'sheet rv-sheet' }, h('span', { class: 'ok' }, icon('eye')), h('span', { class: 't' }, 'ดูเฉลยแล้ว จำไว้นะ'),
               h('button', { class: 'btn primary', onclick: e => { e.stopPropagation(); advance(); } }, h('span', null, i + 1 < qs.length ? 'ข้อต่อไป' : 'ดูผล'), icon(i + 1 < qs.length ? 'right' : 'trophy'))));
           } else { bub.set(q.prompt + `<div class="bsub">${r.html}</div>`, 'bad', 'sad'); say(r.say);
@@ -83771,11 +83913,18 @@ function startGame(li) {
     window.__dbg = { ctx, advance, q, i };
     say(q.say || q.prompt);
   }
-  function advance() { if (!awaiting) return; sfx.page(); i++; if (i < qs.length) show(); else finish(); }
+  function advance() { if (!awaiting) return; sfx.page(); i++; if (i < qs.length) show(); else if (!retry && missIdx.length && !L.noRetry) retryIntro(); else finish(); }
+  /* v505: รอบแก้ตัว — ข้อที่พลาด (สูงสุด 3 ข้อ) ชนิดเดิมแต่เปลี่ยนตัวเลข (สุ่มใหม่จากเกมเดียวกัน) · ถูกครั้งแรกได้ดาวคืนครึ่งข้อ */
+  function retryIntro() { $('.sheet')?.remove(); awaiting = false; combo.classList.remove('on', 'hot'); const pickI = missIdx.slice(0, 3); let fresh = []; try { fresh = gameFull(L); } catch (e) { fresh = []; }
+    const R = pickI.map(k => { const q0 = qs[k], src = String(q0.mount), c = fresh.find(x => x && String(x.mount) === src && x.prompt !== q0.prompt && !x.__used); if (c) { c.__used = 1; return c; } return q0; });
+    stage.innerHTML = ''; sfx.boing && sfx.boing(); say('รอบแก้ตัว! ตอบให้ถูกเพื่อเอาดาวคืน');
+    stage.append(h('div', { class: 'screen fun-retry' }, mascot('think', 'big react-hop'), h('span', { class: 'fun-badge' }, `${R.length} ข้อ`), h('h2', null, 'รอบแก้ตัว!'), h('p', null, 'ข้อที่พลาดไป เปลี่ยนตัวเลขใหม่ — ตอบถูกได้ดาวคืนครึ่งข้อ'),
+      h('div', { class: 'actions' }, h('button', { class: 'btn lg', onclick: () => finish() }, 'ข้ามไปดูผล'), h('button', { class: 'btn lg primary', onclick: () => { retry = true; qs.push(...R); streak = 0; setCombo(); show(); } }, h('span', null, 'เริ่มแก้ตัว'), icon('right')))));
+    cnt.textContent = 'รอบแก้ตัว'; }
   stage.addEventListener('click', e => { if (awaiting && !Scratch.on && !e.target.closest('.ia,button,canvas')) advance(); });
   function finish() {
     $('.sheet')?.remove();
-    const ratio = firstTry / qs.length, stars = ratio >= .85 ? 3 : ratio >= .55 ? 2 : 1;
+    const ratio = Math.min(1, (firstTry + bonus) / N0), stars = ratio >= .85 ? 3 : ratio >= .55 ? 2 : 1; combo.classList.remove('on', 'hot');
     const prev = SAVE.stars[L.id] || 0; SAVE.stars[L.id] = Math.max(prev, stars);
     if (stars > prev) SAVE.lastEarned = { id: L.id, stars };
     persist();
@@ -83787,7 +83936,7 @@ function startGame(li) {
       h('div', { class: 'halo' }, mascot('celebrate', 'big react-hop')),
       h('div', { class: 'bigstars' }, [0, 1, 2].map(k => { const s = starArt(k < stars); s.style.animationDelay = 300 + k * 220 + 'ms'; return s; })),
       h('h2', null, msg),
-      h('div', { class: 'sub' }, `ตอบถูกตั้งแต่ครั้งแรก ${firstTry} จาก ${qs.length} ข้อ`, stars < 3 ? ' · เล่นอีกครั้งเพื่อเก็บดาวเพิ่มได้' : ''),
+      h('div', { class: 'sub' }, `ตอบถูกตั้งแต่ครั้งแรก ${firstTry} จาก ${N0} ข้อ` + (rFixed ? ` · แก้ตัวสำเร็จ ${rFixed} ข้อ` : '') + (best >= 3 ? ` · คอมโบสูงสุด ×${best}` : ''), stars < 3 ? ' · เล่นอีกครั้งเพื่อเก็บดาวเพิ่มได้' : ''),
       h('div', { class: 'actions' },
         h('button', { class: 'btn lg', onclick: () => startGame(li) }, icon('replay'), 'เล่นอีกครั้ง'),
         h('button', { class: 'btn lg info', onclick: () => showMap(L.city) }, icon('map'), 'แผนที่'),
@@ -83994,7 +84143,7 @@ function startBoss(li, opt = {}) {
     m.snd && sfx[m.snd] && (m.snd === 'win' ? tone(392, 0, .18, 'triangle', .08) : sfx[m.snd]()); m.fx && fx(m.fx);
     setTimeout(() => { if (over) return; fig.classList.remove(m.cls); bubble.classList.remove('on'); setBoss('idle'); }, m.ms);
   }
-  window.__bossPerform = perform;
+  window.__bossPerform = perform; window.__bossCur = () => ex[i]; /* v505: ให้เทสต์/ภาพตัวอย่างรู้ข้อปัจจุบัน */
   if (mega && !REDUCED() && !opt.fromStory) { fig.classList.add('intro'); busy = Date.now() + 4200; setTimeout(() => quip('พวกเรา… รวมร่าง!!!'), 300); setTimeout(() => { sfx.roar(); quip('ข้าคือ' + L.bossName + '!'); }, 2600); setTimeout(() => fig.classList.remove('intro'), 4200); }
   const timer = setInterval(perform, 10000); cleanup.push(() => { over = true; clearInterval(timer); });
   function show() {
@@ -84051,6 +84200,7 @@ function startBoss(li, opt = {}) {
     const readQ = force => say(`ข้อ ${i + 1} ${speakText(q.q)} ` + q.opts.map((o, k) => `${LETTERS[k]} ${optSpeech(o)}`).join(' '), force);
     readQ();
   }
+  let bStreak = 0, raged = false; /* v505 (ผู้ใช้ขอ ลูกเล่น): ตอบถูกติดกัน 3 ข้อขึ้นไป = คริติคอล · พลังบอสเหลือครึ่ง = บอสโกรธ (เรืองแดง) */
   function answer(k, b, opts) {
     const q = ex[i], ok = k === q.a; answers[i] = k;
     busy = Date.now() + 1500; fig.classList.remove(...MOVES.map(x => x.cls)); bubble.classList.remove('on');
@@ -84059,9 +84209,11 @@ function startBoss(li, opt = {}) {
     if (ok) {
       score++; sfx.ok(); setBoss('hit'); quip(Math.random() < .6 ? CH.hit() : pick(LINES.hit)); fig.classList.remove('shake'); void fig.offsetWidth; fig.classList.add('shake');
       const left = N - score; hp.firstChild.style.width = left / N * 100 + '%'; bossCard.querySelector('.hpl .num').textContent = `${left}/${N}`;
-      const dmg = h('span', { class: 'dmg num' }, '−1'); bossCard.append(dmg); setTimeout(() => dmg.remove(), 900);
+      bStreak++; const crit = bStreak >= 3; const dmg = h('span', { class: 'dmg num' + (crit ? ' fun-crit' : '') }, crit ? `คริติคอล! −1` : '−1'); bossCard.append(dmg); setTimeout(() => dmg.remove(), crit ? 1300 : 900);
+      if (crit) { setTimeout(() => sfx.pop(9), 120); funBump(bossCard, 'fun-flash'); if (Math.random() < .7) quip(`โอ๊ย! ติดกัน ${bStreak} ครั้งเลยเหรอ!`); }
+      if (!raged && left > 0 && left <= N / 2) { raged = true; setTimeout(() => { if (!fig.isConnected) return; fig.classList.add('fun-angry'); const r = h('div', { class: 'fun-rage' }, 'บอสโกรธแล้ว!'); bossCard.append(r); setTimeout(() => r.remove(), 2300); sfx.roar && sfx.roar(); quip('ข้าไม่ยอมแพ้ง่าย ๆ หรอก!'); }, 800); }
       setTimeout(() => setBoss('idle'), 700);
-    } else { sfx.no(); setBoss('laugh'); quip(Math.random() < .6 ? CH.miss() : pick(LINES.miss)); if (octo) fx('ink'); if (snake) { fig.classList.remove('mv-hiss'); void fig.offsetWidth; fig.classList.add('mv-hiss'); setTimeout(() => fig.classList.remove('mv-hiss'), 1200); } setTimeout(() => setBoss('idle'), 1200); }
+    } else { bStreak = 0; sfx.no(); setBoss('laugh'); quip(Math.random() < .6 ? CH.miss() : pick(LINES.miss)); if (octo) fx('ink'); if (snake) { fig.classList.remove('mv-hiss'); void fig.offsetWidth; fig.classList.add('mv-hiss'); setTimeout(() => fig.classList.remove('mv-hiss'), 1200); } setTimeout(() => setBoss('idle'), 1200); }
     say(ok ? 'ถูกต้อง โจมตีบอสได้' : q.num != null ? `คำตอบที่ถูกคือ ${numTxt}` : `คำตอบที่ถูกคือ ข้อ ${LETTERS[q.a]}`);
     awaiting = true; cnt.textContent = `ข้อ ${i + 1} จาก ${N} · ถูก ${score} ข้อ`;
     document.body.append(h('div', { class: 'sheet' + (ok ? '' : ' miss') }, h('span', { class: 'ok' }, icon(ok ? 'check' : 'close')), h('span', { class: 't' }, ok ? 'ถูกต้อง! โจมตีบอส' : q.num != null ? `เฉลย: ${numTxt}` : `เฉลย: ข้อ ${LETTERS[q.a]}`),
