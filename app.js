@@ -16,6 +16,7 @@ const pad=n=>String(n).padStart(2,'0');
 const TZ='Asia/Bangkok', HORIZON=182;
 /* 24 dark colours: solid calendar blocks with white text. Old keys (blue, red, …) are part of the set. */
 const PALETTE=[['wine','#B83270'],['pink','#E91E63'],['coral','#E5674F'],['red','#E53935'],['tomato','#F4511E'],['orange','#F57C00'],['amber','#E39400'],['yellow','#D4A20B'],['olive','#A0A824'],['lime','#7CB342'],['green','#43A047'],['forest','#2E8B57'],['teal','#00A08A'],['cyan','#00ACC1'],['sky','#1E88E5'],['blue','#3F6FF0'],['navy','#3F51B5'],['indigo','#6656E0'],['purple','#8A5CD6'],['grape','#AB47BC'],['plum','#A84393'],['brown','#8D6E63'],['slate','#607D8B'],['gray','#7A7A82']];
+const PALHEX=Object.fromEntries(PALETTE);
 const COLORS=PALETTE.map(p=>p[0]);
 const CALIAS={};
 const ckey=c=>CALIAS[c]||c;
@@ -111,7 +112,7 @@ sample_loaded:['โหลดข้อมูลตัวอย่างแล้�
 mig_t:['พบข้อมูลที่เคยบันทึกในเบราว์เซอร์นี้ ({0} คาบ)','Found data saved earlier in this browser ({0} sessions)'],mig_b:['ย้ายเข้าบัญชี','Move to my account'],dismiss:['ไม่ใช่ตอนนี้','Not now'],
 err_quota:['พื้นที่เก็บข้อมูลเต็ม ลองลบคาบเก่าที่ไม่ใช้','Storage is full — delete some old sessions'],err_save:['บันทึกไม่สำเร็จ ลองอีกครั้ง','Couldn’t save — please try again'],err_ro:['หน้านี้ดูได้อย่างเดียว การแก้ไขจะไม่ถูกบันทึก','This view is read-only; changes won’t be saved'],
 keys:['คีย์ลัด: N สร้างคาบ · T วันนี้ · ← → เลื่อน · D W M มุมมอง · Ctrl+Z เลิกทำ','Keys: N new · T today · ← → move · D W M view · Ctrl+Z undo'],
-untitled:['คาบสอน','Session'],k_group:['กลุ่ม','Group'],f_group:['กลุ่ม','Group'],ph_group:['เลือกกลุ่ม หรือพิมพ์ชื่อกลุ่มใหม่','Pick a group or type a new name'],g_kids:['เด็กในคาบนี้','Students in this session'],ph_gadd:['+ เพิ่มเด็ก (พิมพ์ชื่อ)','+ Add a student (type a name)'],g_here:['มา','Here'],g_away:['ขาด','Absent'],g_h:['แตะ “มา/ขาด” เฉพาะคาบนี้ · เด็กที่ขาดไม่คิดเงิน · เพิ่ม เอาออก หรือแก้ราคา จะใช้กับคาบนี้และคาบต่อ ๆ ไปของกลุ่ม','“Here/Absent” is for this session only · absent students aren’t charged · adding, removing or changing a price applies to this and later sessions of the group'],g_none:['ยังไม่มีเด็ก — พิมพ์ชื่อด้านล่างเพื่อเพิ่ม','No students yet — type a name below to add one'],g_remove:['เอาออกจากกลุ่ม','Remove from group'],err_group:['เลือกหรือพิมพ์ชื่อกลุ่ม','Choose or type a group'],err_kids:['เพิ่มเด็กในกลุ่มอย่างน้อย 1 คน','Add at least one student'],f_color_grp:['สีของกลุ่มนี้','This group’s colour'],f_color_grp_h:['ใช้สีนี้กับทุกคาบของกลุ่มนี้','Used for every session of this group'],groups_h:['กลุ่มเรียน','Groups'],grp_new:['สร้างกลุ่ม','New group'],grp_edit:['แก้ไขกลุ่ม','Edit group'],grp_name:['ชื่อกลุ่ม','Group name'],ph_grp_name:['เช่น กลุ่ม ม.2 เสาร์เช้า','e.g. Grade 8 Saturday'],grp_kids:['เด็กในกลุ่ม และราคาต่อคน (฿/ชม.)','Students and price each (฿/hr)'],grp_kids_h:['แต่ละคนคิดราคาของตัวเอง เปลี่ยนแล้วมีผลกับคาบที่ยังไม่ถึงของกลุ่มนี้','Each student pays their own price; changes apply to the group’s upcoming sessions'],grp_empty:['ยังไม่มีกลุ่ม — กลุ่มคือการสอนเด็กหลายคนในคาบเดียว แต่ละคนคิดราคาของตัวเอง','No groups yet — a group is several students in one session, each at their own price'],grp_del:['ลบกลุ่มนี้?','Delete this group?'],grp_del_b:['คาบของกลุ่มที่สร้างไว้แล้วยังอยู่ในปฏิทินและประวัติ','Sessions already made for this group stay in the calendar and history'],grp_sess:['สร้างคาบของกลุ่มนี้','New session for this group'],n_kids:['{0} คน','{0} students'],n_here:['มา {0}/{1} คน','{0}/{1} here'],g_rate_sum:['รวม ฿{0}/ชม. จากเด็กที่มา {1} คน','฿{0}/hr from {1} students present'],in_grp:['กลุ่ม {0}','Group {0}'],trial:['ทดลองเรียน','Trial lesson'],f_kind:['ประเภทคาบ','Session type'],k_regular:['นักเรียนประจำ','Regular student'],k_trial:['ทดลองเรียน (ฟรี)','Trial (free)'],f_trial_name:['ชื่อเด็ก (ไม่ใส่ก็ได้)','Name (optional)'],ph_trial:['เช่น น้องมิว','e.g. Mew'],trial_h:['ไม่คิดค่าเรียน และไม่เพิ่มชื่อลงรายชื่อนักเรียน ถ้าเด็กสมัครเรียนต่อ เปิดคาบนี้แล้วเปลี่ยนเป็น “นักเรียนประจำ”','No charge, and the name isn’t added to your students. If they sign up, open this session and switch to “Regular student”.'],free:['ฟรี','Free'],online:['ออนไลน์','Online'],loading:['กำลังโหลดข้อมูล…','Loading your data…'],
+untitled:['คาบสอน','Session'],bill:['สรุปยอด','Bill'],bill_h:['สรุปยอดค่าเรียน','Monthly bill'],bill_month:['สรุปยอดรายเดือน','Monthly bill'],bill_for:['สรุปของ','Bill for'],bill_stu:['นักเรียน','Students'],bill_grp:['กลุ่ม (รวมทุกคน)','Groups (everyone)'],bill_title:['สรุปค่าเรียน','Tuition summary'],bill_mon:['เดือน{0}','{0}'],bill_none:['เดือนนี้ไม่มีคาบเรียน','No sessions this month'],bill_tot:['รวม {0} คาบ · {1}','{0} sessions · {1}'],bill_total:['ยอดที่ต้องชำระ','Amount due'],bill_scan:['สแกนจ่ายด้วยแอปธนาคาร · พร้อมเพย์','Scan with any Thai banking app · PromptPay'],bill_amt_in:['ยอดเงินใส่ไว้ใน QR แล้ว','The amount is already in the QR'],bill_away:['ขาด','Absent'],bill_kid:['มา {0} คาบ · {1}','{0} sessions · {1}'],bill_kid_away:[' · ขาด {0}',' · {0} absent'],bill_days:['วันที่สอน','Dates'],bill_save:['บันทึกรูป','Save image'],bill_share:['แชร์','Share'],bill_copy:['คัดลอกรูป','Copy image'],bill_text:['คัดลอกข้อความ','Copy text'],bill_copied:['คัดลอกแล้ว — วางในแชทได้เลย','Copied — paste it into a chat'],bill_nocopy:['เบราว์เซอร์นี้คัดลอกรูปไม่ได้ ใช้ “บันทึกรูป” แทน','This browser can’t copy images — use “Save image”'],bill_pp_need:['ใส่เบอร์พร้อมเพย์ที่ใช้รับเงินครั้งเดียว แล้ว QR จะขึ้นในใบสรุปทุกใบ','Enter the PromptPay number you receive money on once, and every bill gets a QR'],bill_pp_ok:['ใช้','Use'],bill_transfer:['โอนพร้อมเพย์','PromptPay'],set_pay:['รับเงิน (พร้อมเพย์)','Payments (PromptPay)'],set_pay_p:['ใช้สร้าง QR จ่ายเงินที่ใส่ยอดไว้ให้แล้ว ในใบสรุปยอดค่าเรียน','Used for the QR with the amount on monthly bills'],set_pp:['เบอร์โทร หรือเลขบัตรประชาชน ที่ผูกพร้อมเพย์','PromptPay phone or ID number'],set_payname:['ชื่อบัญชี (แสดงในใบสรุป)','Account name (shown on bills)'],ph_pp:['เช่น 0812345678','e.g. 0812345678'],ph_payname:['เช่น ครูแนน','e.g. Teacher Nan'],err_pp:['เบอร์พร้อมเพย์ต้องเป็นเบอร์มือถือ 10 หลัก หรือเลขบัตร 13 หลัก','PromptPay must be a 10-digit phone or 13-digit ID'],k_group:['กลุ่ม','Group'],f_group:['กลุ่ม','Group'],ph_group:['เลือกกลุ่ม หรือพิมพ์ชื่อกลุ่มใหม่','Pick a group or type a new name'],g_kids:['เด็กในคาบนี้','Students in this session'],ph_gadd:['+ เพิ่มเด็ก (พิมพ์ชื่อ)','+ Add a student (type a name)'],g_here:['มา','Here'],g_away:['ขาด','Absent'],g_h:['แตะ “มา/ขาด” เฉพาะคาบนี้ · เด็กที่ขาดไม่คิดเงิน · เพิ่ม เอาออก หรือแก้ราคา จะใช้กับคาบนี้และคาบต่อ ๆ ไปของกลุ่ม','“Here/Absent” is for this session only · absent students aren’t charged · adding, removing or changing a price applies to this and later sessions of the group'],g_none:['ยังไม่มีเด็ก — พิมพ์ชื่อด้านล่างเพื่อเพิ่ม','No students yet — type a name below to add one'],g_remove:['เอาออกจากกลุ่ม','Remove from group'],err_group:['เลือกหรือพิมพ์ชื่อกลุ่ม','Choose or type a group'],err_kids:['เพิ่มเด็กในกลุ่มอย่างน้อย 1 คน','Add at least one student'],f_color_grp:['สีของกลุ่มนี้','This group’s colour'],f_color_grp_h:['ใช้สีนี้กับทุกคาบของกลุ่มนี้','Used for every session of this group'],groups_h:['กลุ่มเรียน','Groups'],grp_new:['สร้างกลุ่ม','New group'],grp_edit:['แก้ไขกลุ่ม','Edit group'],grp_name:['ชื่อกลุ่ม','Group name'],ph_grp_name:['เช่น กลุ่ม ม.2 เสาร์เช้า','e.g. Grade 8 Saturday'],grp_kids:['เด็กในกลุ่ม และราคาต่อคน (฿/ชม.)','Students and price each (฿/hr)'],grp_kids_h:['แต่ละคนคิดราคาของตัวเอง เปลี่ยนแล้วมีผลกับคาบที่ยังไม่ถึงของกลุ่มนี้','Each student pays their own price; changes apply to the group’s upcoming sessions'],grp_empty:['ยังไม่มีกลุ่ม — กลุ่มคือการสอนเด็กหลายคนในคาบเดียว แต่ละคนคิดราคาของตัวเอง','No groups yet — a group is several students in one session, each at their own price'],grp_del:['ลบกลุ่มนี้?','Delete this group?'],grp_del_b:['คาบของกลุ่มที่สร้างไว้แล้วยังอยู่ในปฏิทินและประวัติ','Sessions already made for this group stay in the calendar and history'],grp_sess:['สร้างคาบของกลุ่มนี้','New session for this group'],n_kids:['{0} คน','{0} students'],n_here:['มา {0}/{1} คน','{0}/{1} here'],g_rate_sum:['รวม ฿{0}/ชม. จากเด็กที่มา {1} คน','฿{0}/hr from {1} students present'],in_grp:['กลุ่ม {0}','Group {0}'],trial:['ทดลองเรียน','Trial lesson'],f_kind:['ประเภทคาบ','Session type'],k_regular:['นักเรียนประจำ','Regular student'],k_trial:['ทดลองเรียน (ฟรี)','Trial (free)'],f_trial_name:['ชื่อเด็ก (ไม่ใส่ก็ได้)','Name (optional)'],ph_trial:['เช่น น้องมิว','e.g. Mew'],trial_h:['ไม่คิดค่าเรียน และไม่เพิ่มชื่อลงรายชื่อนักเรียน ถ้าเด็กสมัครเรียนต่อ เปิดคาบนี้แล้วเปลี่ยนเป็น “นักเรียนประจำ”','No charge, and the name isn’t added to your students. If they sign up, open this session and switch to “Regular student”.'],free:['ฟรี','Free'],online:['ออนไลน์','Online'],loading:['กำลังโหลดข้อมูล…','Loading your data…'],
 sync_off:['ออฟไลน์ · จะบันทึกขึ้นระบบเมื่อกลับมาออนไลน์','Offline · will save when you’re back online'],sync_off_n:['ออฟไลน์ · รอบันทึก {0} รายการ','Offline · {0} changes waiting'],
 load_err:['โหลดข้อมูลไม่สำเร็จ','Couldn’t load your data'],retry:['ลองอีกครั้ง','Try again'],
 acct:['บัญชี','Account'],acct_p:['ข้อมูลทั้งหมดผูกกับอีเมลนี้ เข้าสู่ระบบด้วยอีเมลเดียวกันจากเครื่องไหนก็เห็นข้อมูลชุดเดียวกัน','All data belongs to this email. Sign in with it on any device to see the same data.'],
@@ -152,7 +153,7 @@ const fmtK=v=>v>=1e6?fmtN(v/1e6,1)+'M':v>=1000?fmtN(v/1000,1)+'k':fmtN(v,1);
 const fmtDS=s=>fmtD(s,{day:'numeric',month:'short',year:'numeric'});
 
 /* ───────────── store & persistence ───────────── */
-const DEF={lang:'th',weekStart:1,dayStart:8,dayEnd:21,defaultDuration:60,defaultFee:500,defaultRate:400,defaultStart:'16:00',colorMode:'student',countNoShow:false,autoSettle:true,subjectColors:{},colorLabels:{}};
+const DEF={lang:'th',weekStart:1,dayStart:8,dayEnd:21,defaultDuration:60,defaultFee:500,defaultRate:400,defaultStart:'16:00',colorMode:'student',countNoShow:false,autoSettle:true,promptpay:'',payName:'',subjectColors:{},colorLabels:{}};
 const COLLS=['students','classes','sessions','series','groups'];
 const ST={students:new Map(),classes:new Map(),sessions:new Map(),series:new Map(),groups:new Map(),settings:{...DEF}};
 /* Backend: Supabase (email sign-in + Postgres). One table `items` holds every record as JSON,
@@ -673,7 +674,7 @@ function undoTx(tx){
   closePop();render();toast(t('undone'));
 }
 const undoLast=()=>{const tx=UNDO.at(-1);if(tx)undoTx(tx)};
-function setSetting(k,v){ST.settings={...ST.settings,[k]:v};persist('settings');if(k==='autoSettle'&&v)autoSettle();render()}
+function setSetting(k,v){ST.settings={...ST.settings,[k]:v};persist('settings');if(k==='autoSettle'&&v)autoSettle();render();if(UI.drawer==='bill')drawBill()}
 
 /* ───────────── UI state & routing ───────────── */
 const VIEWS=['calendar','students','income','prefs'];
@@ -1212,6 +1213,121 @@ function studentsHTML(){
 ${list.length?`<div class="grid-cards">${cards}</div>`:`<div class="empty"><p>${t('stu_empty')}</p><button class="btn pri" data-act="stu-new">${ic('plus')}${t('stu_add')}</button></div>`}
 ${groupsSection()}</div>`;
 }
+/* ── Monthly bill: one student (all their sessions) or a whole group, for one month, as an image with a PromptPay QR
+   that already carries the amount. EMVCo / Thai QR payload as in the promptpay-qr reference package. ── */
+const ppOK=d=>/^(0\d{9}|\d{13}|\d{15})$/.test(d);
+const crc16=str=>{let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let k=0;k<8;k++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return('000'+c.toString(16).toUpperCase()).slice(-4)};
+const tlv=(id,v)=>id+('0'+v.length).slice(-2)+v;
+function ppPayload(id,amount){
+  const d=String(id||'').replace(/\D/g,'');if(!ppOK(d))return'';
+  const acc=d.length===15?tlv('03',d):d.length===13?tlv('02',d):tlv('01',('0000000000000'+d.replace(/^0/,'66')).slice(-13));
+  const amt=+amount>0?tlv('54',(+amount).toFixed(2)):'';
+  const p=tlv('00','01')+tlv('01',amt?'12':'11')+tlv('29',tlv('00','A000000677010111')+acc)+tlv('58','TH')+tlv('53','764')+amt+'6304';
+  return p+crc16(p);
+}
+const ppShow=d=>{d=String(d||'');return d.length===10?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.length===13?`${d[0]}-${d.slice(1,5)}-${d.slice(5,10)}-${d.slice(10,12)}-${d[12]}`:d};
+const ppMask=d=>{d=String(d||'');return d.length===10?'xxx-xxx-'+d.slice(6):d.length>=13?'x-xxxx-xxxxx-'+d.slice(-3,-1)+'-'+d.slice(-1):d};
+const byDT=(a,b)=>(a.date+a.start).localeCompare(b.date+b.start);
+const billFee=v=>v.status==='noshow'?(ST.settings.countNoShow?+v.fee||0:0):+v.fee||0;
+function billData(b){
+  const r=[b.month,lastOfMonth(b.month)],all=allSessions().filter(s=>inRange(s,r)&&s.status!=='cancelled');
+  if(b.kind==='g'){
+    const g=grp(b.id),ss=all.filter(s=>s.groupId===b.id).sort(byDT),kids=new Map();
+    for(const s of ss)for(const a of s.att||[]){const k=kids.get(a.sid)||{sid:a.sid,name:stuName(a.sid)||t('deleted_name'),color:stu(a.sid)?.color||'gray',n:0,away:0,mins:0,fee:0};
+      if(a.here===false)k.away++;else{k.n++;k.mins+=durMin(s);k.fee+=feeFor(a.rate,durMin(s))}kids.set(a.sid,k)}
+    const kl=[...kids.values()].sort((x,y)=>x.name.localeCompare(y.name,'th'));
+    return{kind:'g',name:g?.name||t('k_group'),sess:ss,kids:kl,total:kl.reduce((a,k)=>a+k.fee,0),n:ss.length,mins:ss.reduce((a,s)=>a+durMin(s),0)};
+  }
+  const rows=kidRows(all).filter(v=>v.studentId===b.id).sort(byDT).map(v=>({date:v.date,start:v.start,end:v.end,mins:durMin(v),fee:billFee(v),away:v.status==='noshow',grp:v.grpView?titleOf(v):''}));
+  const on=rows.filter(x=>!x.away||x.fee);
+  return{kind:'s',name:stuName(b.id)||t('deleted_name'),rows,total:rows.reduce((a,x)=>a+x.fee,0),n:on.length,mins:on.reduce((a,x)=>a+x.mins,0)};
+}
+let BILL={canvas:null,blob:null,seq:0};
+const billLogo=(()=>{let p=null;return()=>p||(p=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='assets/logo-bill.png'}))})();
+function openBill(kind,id){
+  const studs=[...ST.students.values()].filter(x=>!x.archived).sort((a,b)=>a.name.localeCompare(b.name,'th'));
+  if(!kind){const l=UI.bill;kind=l?.kind||'s';id=l?.id||studs[0]?.id||[...ST.groups.values()][0]?.id;if(!id&&!studs.length&&ST.groups.size){kind='g'}}
+  UI.bill={kind:kind||'s',id:id||'',month:UI.bill?.month||firstOfMonth(today()),askPP:!ppOK(String(ST.settings.promptpay||''))};
+  openDrawer('bill',true);renderBill();
+}
+function renderBill(){
+  const b=UI.bill;if(!b||UI.drawer!=='bill')return;const S=ST.settings,pp=String(S.promptpay||'');
+  const studs=[...ST.students.values()].filter(x=>!x.archived||x.id===b.id).sort((x,y)=>x.name.localeCompare(y.name,'th'));
+  const grps=[...ST.groups.values()].filter(x=>!x.archived||x.id===b.id).sort((x,y)=>x.name.localeCompare(y.name,'th'));
+  const opt=(k,x)=>`<option value="${k}:${esc(x.id)}" ${b.kind===k&&b.id===x.id?'selected':''}>${esc(x.name)}</option>`;
+  $('#drawer').innerHTML=`<div class="dr-h"><h2>${t('bill_h')}</h2><button class="btn ghost ib" data-act="dclose" aria-label="${t('close')}">${ic('x')}</button></div>
+<div class="dr-b">
+ <div class="bill-ctl"><div class="field"><label for="bill-who">${t('bill_for')}</label><select id="bill-who" class="inp" data-bill="who">${!b.id?'<option value=""></option>':''}<optgroup label="${esc(t('bill_stu'))}">${studs.map(x=>opt('s',x)).join('')}</optgroup>${grps.length?`<optgroup label="${esc(t('bill_grp'))}">${grps.map(x=>opt('g',x)).join('')}</optgroup>`:''}</select></div>
+ <div class="field"><span class="lbl">${t('m_month')}</span><div class="mnav"><button class="btn ib" data-act="bill-m" data-v="-1" aria-label="${t('prev')}">${ic('left')}</button><b>${esc(fmtD(b.month,{month:'long',year:'numeric'}))}</b><button class="btn ib" data-act="bill-m" data-v="1" aria-label="${t('next')}">${ic('right')}</button></div></div></div>
+ ${b.askPP?`<div class="bill-pp"><p>${t('bill_pp_need')}</p><div class="r2"><div class="field"><label for="b-pp">${t('set_pp')}</label><input id="b-pp" class="inp num" inputmode="numeric" autocomplete="off" data-set="promptpay" value="${esc(pp)}" placeholder="${esc(t('ph_pp'))}"></div><div class="field"><label for="b-pn">${t('set_payname')}</label><input id="b-pn" class="inp" data-set="payName" value="${esc(S.payName||'')}" placeholder="${esc(t('ph_payname'))}"></div></div></div>`:''}
+ <div class="bill-prev" id="bill-prev"><div class="hint">…</div></div>
+</div>
+<div class="dr-f"><button class="btn ghost" data-act="bill-text">${ic('copy',16)} ${t('bill_text')}</button><span class="sp"></span>${window.ClipboardItem&&navigator.clipboard?.write?`<button class="btn" data-act="bill-copy">${ic('copy',16)} ${t('bill_copy')}</button>`:''}<button class="btn" data-act="bill-save">${ic('download',16)} ${t('bill_save')}</button>${navigator.share?`<button class="btn pri" data-act="bill-share">${t('bill_share')}</button>`:''}</div>`;
+  drawBill();
+}
+async function drawBill(){
+  const b=UI.bill;if(!b||!b.id){BILL.canvas=null;return}
+  const seq=++BILL.seq,d=billData(b),S=ST.settings,pp=String(S.promptpay||''),payload=ppOK(pp)&&d.total>0?ppPayload(pp,d.total):'';
+  try{if(document.fonts)await Promise.all(['600 56px Anuphan','500 30px "IBM Plex Sans Thai"','400 28px "IBM Plex Sans Thai"','600 30px "IBM Plex Sans Thai"'].map(f=>document.fonts.load(f).catch(()=>{})))}catch{}
+  const logo=await billLogo();if(seq!==BILL.seq)return;
+  const W=1080,P=72,HEAD='Anuphan,"IBM Plex Sans Thai",sans-serif',BODY='"IBM Plex Sans Thai",Anuphan,sans-serif';
+  const INK='#1d1b18',MUTE='#6f6a63',LINE='#e7e1d8',ACC='#145DA0',SOFT='#f5f2ed';
+  const lines=d.kind==='g'?d.kids.length:d.rows.length,rowH=d.kind==='g'?84:66;
+  const qrH=payload?560:0,H=Math.round(P+90+150+Math.max(1,lines)*rowH+(d.kind==='g'&&d.sess.length?90:0)+190+qrH+90);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle=ACC;x.fillRect(0,0,W,14);
+  const txt=(s,X,Y,font,col=INK,al='left')=>{x.font=font;x.fillStyle=col;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(s,X,Y)};
+  const fit=(s,font,max)=>{x.font=font;if(x.measureText(s).width<=max)return s;while(s.length>1&&x.measureText(s+'…').width>max)s=s.slice(0,-1);return s+'…'};
+  let y=P;
+  if(logo){const lh=64,lw=logo.width*lh/logo.height;x.drawImage(logo,P,y-8,lw,lh)}
+  txt(t('bill_title'),W-P,y+40,`500 30px ${BODY}`,MUTE,'right');
+  y+=150;txt(fit(d.name,`600 58px ${HEAD}`,W-2*P),P,y,`600 58px ${HEAD}`);
+  y+=52;txt(t('bill_mon',fmtD(b.month,{month:'long',year:'numeric'})),P,y,`400 30px ${BODY}`,MUTE);
+  y+=44;x.fillStyle=LINE;x.fillRect(P,y,W-2*P,2);y+=8;
+  if(!lines){y+=56;txt(t('bill_none'),P,y,`400 30px ${BODY}`,MUTE);y+=rowH-56}
+  if(d.kind==='g'){
+    for(const k of d.kids){y+=rowH;const col=PALHEX[ckey(k.color)]||'#7A7A82';
+      x.fillStyle=col;x.beginPath();x.arc(P+10,y-38,10,0,7);x.fill();
+      txt(fit(k.name,`600 32px ${BODY}`,520),P+36,y-30,`600 32px ${BODY}`);
+      txt(t('bill_kid',k.n,fmtH(k.mins))+(k.away?t('bill_kid_away',k.away):''),P+36,y+6,`400 25px ${BODY}`,MUTE);
+      txt(fmtB(k.fee),W-P,y-22,`600 34px ${BODY}`,INK,'right');
+      x.fillStyle=LINE;x.fillRect(P,y+24,W-2*P,1)}
+    if(d.sess.length){y+=74;const ds=d.sess.map(s=>fmtD(s.date,{day:'numeric'})).join(', ')+' '+fmtD(b.month,{month:'short'});txt(fit(`${t('bill_days')}: ${ds}`,`400 25px ${BODY}`,W-2*P),P,y,`400 25px ${BODY}`,MUTE);y+=16}
+  }else{
+    for(const r of d.rows){y+=rowH;const col=r.away&&!r.fee?MUTE:INK;
+      txt(fmtD(r.date,{weekday:'short',day:'numeric',month:'short'}),P,y-20,`500 30px ${BODY}`,col);
+      txt(`${r.start}–${r.end} · ${fmtH(r.mins)}${r.grp?' · '+r.grp:''}`.slice(0,60),P+250,y-20,`400 27px ${BODY}`,MUTE);
+      txt(r.away&&!r.fee?t('bill_away'):fmtB(r.fee),W-P,y-20,`600 30px ${BODY}`,col,'right');
+      x.fillStyle=LINE;x.fillRect(P,y+2,W-2*P,1)}
+  }
+  y+=44;x.fillStyle=SOFT;const bx=P-24,bw=W-2*P+48;x.beginPath();if(x.roundRect)x.roundRect(bx,y,bw,128,24);else x.rect(bx,y,bw,128);x.fill();
+  txt(t('bill_total'),P+8,y+56,`500 28px ${BODY}`,MUTE);txt(t('bill_tot',d.n,fmtH(d.mins)),P+8,y+98,`400 25px ${BODY}`,MUTE);
+  txt(fmtB(d.total),W-P-8,y+86,`700 62px ${HEAD}`,ACC,'right');y+=128;
+  if(payload&&window.qrcode){
+    const q=qrcode(0,'M');q.addData(payload);q.make();const n=q.getModuleCount(),cs=Math.floor(400/(n+8)),qs=cs*(n+8),qx=(W-qs)/2,qy=y+44;
+    x.fillStyle='#fff';x.fillRect(qx,qy,qs,qs);x.strokeStyle=LINE;x.lineWidth=2;x.strokeRect(qx-1,qy-1,qs+2,qs+2);x.fillStyle='#000';
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(qx+(k+4)*cs,qy+(r+4)*cs,cs,cs);
+    y=qy+qs+46;txt(t('bill_scan'),W/2,y,`500 28px ${BODY}`,INK,'center');
+    y+=40;txt(`${t('bill_transfer')} ${ppMask(pp)}${S.payName?' · '+S.payName:''}`,W/2,y,`400 26px ${BODY}`,MUTE,'center');
+    y+=36;txt(t('bill_amt_in'),W/2,y,`400 24px ${BODY}`,MUTE,'center');
+  }
+  BILL.canvas=c;BILL.blob=null;BILL.name=`${t('bill_title')} ${d.name} ${b.month.slice(0,7)}.png`.replace(/[^\p{L}\p{M}\p{N} ._-]/gu,'');
+  const el=$('#bill-prev');if(el){el.innerHTML='';const im=new Image();im.alt=`${t('bill_title')} ${d.name}`;im.src=c.toDataURL('image/png');el.appendChild(im)}
+  c.toBlob(bl=>{if(seq===BILL.seq)BILL.blob=bl},'image/png');
+}
+function billSave(){const c=BILL.canvas;if(!c)return;const a=document.createElement('a');a.download=BILL.name||'bill.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()}
+async function billShare(){const bl=BILL.blob;if(!bl){billSave();return}try{const f=new File([bl],BILL.name||'bill.png',{type:'image/png'});if(navigator.canShare&&!navigator.canShare({files:[f]})){billSave();return}await navigator.share({files:[f],title:BILL.name})}catch(e){if(e&&e.name!=='AbortError')billSave()}}
+async function billCopy(){try{const bl=BILL.blob||await new Promise(r=>BILL.canvas.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':bl})]);toast(t('bill_copied'))}catch{toast(t('bill_nocopy'),'bad')}}
+function billText(){
+  const b=UI.bill;if(!b||!b.id)return;const d=billData(b),S=ST.settings,pp=String(S.promptpay||'');
+  const L=[`${t('bill_title')} ${d.name} · ${fmtD(b.month,{month:'long',year:'numeric'})}`];
+  if(d.kind==='g')for(const k of d.kids)L.push(`• ${k.name}: ${t('bill_kid',k.n,fmtH(k.mins))}${k.away?t('bill_kid_away',k.away):''} = ${fmtB(k.fee)}`);
+  else for(const r of d.rows)L.push(`• ${fmtD(r.date,{weekday:'short',day:'numeric',month:'short'})} ${r.start}–${r.end} (${fmtH(r.mins)})${r.grp?' · '+r.grp:''} ${r.away&&!r.fee?t('bill_away'):fmtB(r.fee)}`);
+  L.push(`${t('bill_total')} ${fmtB(d.total)} (${t('bill_tot',d.n,fmtH(d.mins))})`);
+  if(ppOK(pp))L.push(`${t('bill_transfer')} ${ppShow(pp)}${S.payName?' ('+S.payName+')':''}`);
+  const s=L.join('\n');
+  (navigator.clipboard?.writeText?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t('bill_copied'))).catch(()=>{const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(t('bill_copied'))}catch{}ta.remove()});
+}
 function groupsSection(){
   const mo=[firstOfMonth(today()),lastOfMonth(today())],q=norm(UI.sq);
   const l=[...ST.groups.values()].filter(g=>(UI.arch||!g.archived)&&(!q||norm(g.name+' '+(g.members||[]).map(m=>stuName(m.sid)).join(' ')).includes(q))).sort((a,b)=>(a.archived-b.archived)||a.name.localeCompare(b.name,'th'));
@@ -1240,7 +1356,7 @@ function renderGroupForm(){
  <div class="field"><span class="lbl">${t('f_color_grp')}</span>${swatches(g.color,'gcolor')}</div>
  <p class="err" id="gerr" role="alert"></p>
 </form>
-<div class="dr-f">${g.id?`<button class="btn ghost danger" data-act="grp-del">${ic('trash',16)} ${t('del')}</button><button class="btn ghost" data-act="grp-arch">${ic('archive',16)} ${g.archived?t('unarchive'):t('archive')}</button><button class="btn ghost" data-act="grp-sess">${ic('plus',16)} ${t('grp_sess')}</button>`:''}<span class="sp"></span><button class="btn" data-act="dclose">${t('cancel')}</button><button class="btn pri" data-act="grp-save">${t('save')}</button></div>`;
+<div class="dr-f">${g.id?`<button class="btn ghost danger" data-act="grp-del">${ic('trash',16)} ${t('del')}</button><button class="btn ghost" data-act="grp-arch">${ic('archive',16)} ${g.archived?t('unarchive'):t('archive')}</button><button class="btn ghost" data-act="grp-sess">${ic('plus',16)} ${t('grp_sess')}</button><button class="btn ghost" data-act="bill" data-k="g" data-id="${esc(g.id)}">${ic('coin',16)} ${t('bill')}</button>`:''}<span class="sp"></span><button class="btn" data-act="dclose">${t('cancel')}</button><button class="btn pri" data-act="grp-save">${t('save')}</button></div>`;
 }
 function saveGroup(){
   readGF();const g=GF;g.name=(g.name||'').trim();
@@ -1291,7 +1407,7 @@ function renderStuDetail(){
  ${rows?`<table class="tbl stack-t"><thead><tr><th>${t('th_date')}</th><th>${t('f_start')}</th><th class="r">${t('th_fee')}</th><th>${t('th_status')}</th><th>${t('th_pay')}</th></tr></thead><tbody>${rows}</tbody></table>`:`<p class="hint">${t('no_hist')}</p>`}
  ${x.notes?`<p class="hint" style="white-space:pre-wrap">${esc(x.notes)}</p>`:''}
 </div>
-<div class="dr-f"><button class="btn ghost danger" data-act="stu-del">${ic('trash',16)} ${t('del')}</button><button class="btn ghost" data-act="stu-arch">${ic('archive',16)} ${x.archived?t('unarchive'):t('archive')}</button><span class="sp"></span><button class="btn" data-act="stu-edit">${ic('edit',16)} ${t('edit')}</button></div>`;
+<div class="dr-f"><button class="btn ghost danger" data-act="stu-del">${ic('trash',16)} ${t('del')}</button><button class="btn ghost" data-act="stu-arch">${ic('archive',16)} ${x.archived?t('unarchive'):t('archive')}</button><span class="sp"></span><button class="btn" data-act="bill" data-k="s" data-id="${esc(x.id)}">${ic('coin',16)} ${t('bill')}</button><button class="btn" data-act="stu-edit">${ic('edit',16)} ${t('edit')}</button></div>`;
   $$('#drawer .stack-t td').forEach(td=>{const i=td.cellIndex;td.dataset.l=td.closest('table').rows[0].cells[i]?.textContent||''});
 }
 
@@ -1386,6 +1502,7 @@ function incomeHTML(){
   const th=(k,l,cl='')=>`<th class="${cl}"><button data-act="sort" data-k="${k}">${l}${UI.sort.k===k?ic(UI.sort.dir>0?'up':'down',13):''}</button></th>`;
   const {g}=buckets(r);
   return`<div class="page"><div class="ph"><div><h1>${t('income')}</h1><p>${esc(fmtDS(r[0]))}${r[0]!==r[1]?' – '+esc(fmtDS(r[1])):''}</p></div>
+<button class="btn pri" data-act="bill">${ic('coin',16)} ${t('bill_month')}</button>
 <div class="rng"><div class="seg" role="group">${rngs}</div>${UI.rng==='custom'?`<label class="inline"><span class="hint">${t('from')}</span><input class="inp" type="date" data-q="from" value="${UI.from}"></label><label class="inline"><span class="hint">${t('to')}</span><input class="inp" type="date" data-q="to" value="${UI.to}"></label>`:''}</div></div>
 <section class="card hero"><div class="hero-l"><small>${t('b_head')} · ${esc(t('r_'+UI.rng))}</small><div class="big num">${fmtB(A.earned)}</div>
 <div class="stack" role="img" aria-label="${t('b_col')} ${fmtB(colPart)}, ${t('b_owe')} ${fmtB(A.owed)}"><i class="k-col" style="width:${pc}%"></i><i class="k-owe" style="width:${A.earned?100-pc:0}%"></i></div>
@@ -1460,6 +1577,7 @@ function settingsHTML(){
  <div class="seg" role="group">${['student','session'].map(x=>`<button data-act="cmode" data-v="${x}" aria-pressed="${S.colorMode===x}">${t('cm_'+x)}</button>`).join('')}</div>
  ${S.colorMode==='session'?`<span class="lbl">${t('set_labels')}</span><div class="lbl-grid">${COLORS.map(c=>`<label class="c-${c}"><i class="dot"></i><input class="inp" data-label="${c}" value="${esc(S.colorLabels?.[c]||'')}" placeholder="${t('c_'+c)}"></label>`).join('')}</div>`:''}
 ${false&&subjects.length?`<span class="lbl">${t('set_subj')}</span>${subjects.map(sb=>`<div class="field" style="width:100%"><span>${esc(sb)}</span>${swatches(subjColor(sb),'subjcolor').replace(/data-act="subjcolor"/g,`data-act="subjcolor" data-s="${esc(sb)}"`)}</div>`).join('')}`:''}</div></div>
+<div class="set-sec"><div><h3>${t('set_pay')}</h3><p>${t('set_pay_p')}</p></div><div class="ctl"><div class="r2" style="width:100%;max-width:520px"><div class="field"><label for="s-pp">${t('set_pp')}</label><input id="s-pp" class="inp num" inputmode="numeric" autocomplete="off" data-set="promptpay" value="${esc(S.promptpay||'')}" placeholder="${esc(t('ph_pp'))}"></div><div class="field"><label for="s-pn">${t('set_payname')}</label><input id="s-pn" class="inp" data-set="payName" value="${esc(S.payName||'')}" placeholder="${esc(t('ph_payname'))}"></div></div></div></div>
 <div class="set-sec"><div><h3>${t('set_income')}</h3><p>${t('set_income_p')}</p></div><div class="ctl"><label class="switch"><input type="checkbox" data-set="countNoShow" ${S.countNoShow?'checked':''}>${t('set_noshow')}</label><label class="switch"><input type="checkbox" data-set="autoSettle" ${S.autoSettle!==false?'checked':''}>${t('set_auto')}</label></div></div>
 ${P.mode==='cloud'&&P.user&&!P.user.is_anonymous&&P.user.email?`<div class="set-sec"><div><h3>${t('acct')}</h3><p>${t('acct_p')}</p></div><div class="ctl"><div class="inline">${ic('user',16)}<b>${esc(P.user.email||'')}</b></div><button class="btn" data-act="signout">${t('signout')}</button></div></div>`:''}
 ${P.mode==='cloud'&&P.user&&P.user.code?`<div class="set-sec"><div><h3>${t('cd_set')}</h3><p>${t('cd_set_p')}</p></div><div class="ctl"><div class="cd-box"><code class="cd-code">${UI.showCode?esc(P.code):'••••-••••-••••-'+esc(String(P.code).slice(-4))}</code><button class="btn sm" data-act="cd-show">${UI.showCode?t('cd_hide'):t('cd_showb')}</button><button class="btn sm" data-act="cd-copy2">${ic('copy',14)} ${t('cd_copy')}</button></div><p class="hint">${t('cd_set_hint')}</p><button class="btn" data-act="cd-forget">${t('cd_forget')}</button></div></div>`:''}
@@ -1565,6 +1683,12 @@ async function onClick(e){
     case'fatt':{const a=(F.s.att||[]).find(x=>x.sid===id);if(a){a.here=a.here===false;reFee(F.s);renderSessionForm()}break}
     case'fattdel':{F.s.att=(F.s.att||[]).filter(x=>x.sid!==id);reFee(F.s);renderSessionForm();break}
     case'patt':toggleAtt(UI.pop,id);break;
+    case'bill':{const k=a.dataset.k;if(UI.drawer)closeDrawer();setTimeout(()=>openBill(k,id),UI.drawer?0:0);break}
+    case'bill-m':UI.bill.month=addMonths(UI.bill.month,+a.dataset.v);renderBill();break;
+    case'bill-save':billSave();break;
+    case'bill-share':billShare();break;
+    case'bill-copy':billCopy();break;
+    case'bill-text':billText();break;
     case'grp-new':openGroupForm(null);break;
     case'grp-open':openGroupForm(id);break;
     case'grp-save':saveGroup();break;
@@ -1622,10 +1746,13 @@ function onInput(e){
     return;
   }
   if(el.id==='cd-ok'&&UI.login){UI.login.ok=el.checked;const b=$('[data-act="cd-start"]');if(b)b.disabled=!el.checked;return}
+  if(el.dataset.bill==='who'&&e.type==='change'&&UI.bill){const[k,id]=el.value.split(':');UI.bill={...UI.bill,kind:k,id};renderBill();return}
   const s=el.dataset.set;
   if(s&&e.type==='change'){
     let v=el.type==='checkbox'?el.checked:el.value;
     if(['weekStart','dayStart','dayEnd','defaultDuration','defaultFee','defaultRate'].includes(s))v=+v||0;
+    if(s==='promptpay'){v=String(v).replace(/\D/g,'');if(v&&!ppOK(v)){toast(t('err_pp'),'bad');return}}
+    if(s==='payName')v=String(v).trim();
     if(s==='dayStart'&&v>=+ST.settings.dayEnd)ST.settings={...ST.settings,dayEnd:Math.min(24,v+1)};
     if(s==='dayEnd'&&v<=+ST.settings.dayStart)ST.settings={...ST.settings,dayStart:Math.max(0,v-1)};
     setSetting(s,v);return;

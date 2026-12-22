@@ -394,3 +394,12 @@ textarea.inp{min-height:76px;resize:vertical}
 .gc .chips{gap:5px}.gc .qc{min-height:28px;font-size:12.5px;padding:0 10px}
 .gc .qc .dot{width:8px;height:8px;border-radius:99px;background:var(--ebg)}
 @media (max-width:600px){.gm{grid-template-columns:auto 1fr 96px auto}}
+
+/* monthly bill */
+.bill-ctl{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.mnav{display:flex;align-items:center;gap:6px}.mnav b{min-width:140px;text-align:center}
+.bill-pp{border:1.5px dashed var(--acc);border-radius:14px;padding:12px 14px;background:color-mix(in oklab,var(--acc) 5%,transparent)}
+.bill-pp p{margin:0 0 8px;font-size:14px}
+.bill-prev{display:flex;justify-content:center;background:var(--panel2);border-radius:16px;padding:14px}
+.bill-prev img{width:100%;max-width:460px;height:auto;border-radius:10px;box-shadow:0 2px 14px rgb(0 0 0/.12)}
+@media (max-width:600px){.bill-ctl{grid-template-columns:1fr}}
